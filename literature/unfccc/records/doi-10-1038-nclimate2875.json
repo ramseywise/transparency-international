@@ -1,0 +1,110 @@
+{
+  "id": "doi-10-1038-nclimate2875",
+  "citation": {
+    "authors": [
+      "Justin Farrell"
+    ],
+    "year": 2016,
+    "title": "Network structure and influence of the climate change counter-movement",
+    "venue_or_publisher": "Nature Climate Change, Vol 6, April 2016 (published online 30 November 2015)",
+    "doi_or_url": "https://doi.org/10.1038/NCLIMATE2875",
+    "type": "journal article (Letter)",
+    "peer_reviewed": "yes"
+  },
+  "question": "What is the institutional and corporate network structure of the US climate change counter-movement, and does corporate funding (from ExxonMobil and the Koch family foundations) predict how central an organisation is in that network and how similar its texts are to news media and political discourse?",
+  "data": "A bipartite network of 4,556 individuals with ties to 164 contrarian organisations (think tanks, foundations, PR firms, trade associations, ad hoc groups). Internal Revenue Service data on whether each organisation received ExxonMobil or Koch family foundation funding, 1993-2013. 40,785 texts about climate change from the contrarian organisations, 1993-2013 (over 39 million words). Comparison texts: 14,943 news articles (New York Times, Washington Times, USA Today, from LexisNexis), 1,930 US presidential texts (American Presidency Project), 7,786 US Congress floor texts (Government Printing Office). How the network was built is set out in Supplementary Methods, which is not part of this text.",
+  "method": "Network analysis: a bipartite graph of individuals and organisations, projected to a one-mode graph of organisations; betweenness centrality used to measure organisational power, compared between funded and unfunded organisations. Text analysis: latent semantic analysis (singular value decomposition, cosine similarity, using the R lsa package) comparing each organisation's texts with media, presidential and Congressional texts from the same year. OLS regression predicts each organisation's semantic similarity with news media from corporate-benefactor ties, controlling for mission focus, network centrality, organisation type, assets, year founded, year of texts and baseline score. Funding status is binary: whether an organisation received EM or KFF funding at all.",
+  "definitions": [
+    {
+      "term": "climate change counter-movement / contrarian network",
+      "definition": "Organisations and individuals promoting contrarian viewpoints on climate change: a network of think tanks, foundations, public relations firms, trade associations and ad hoc groups, with individuals tied through board memberships and informal ties.",
+      "quote": "The organizations include a complex network of think tanks, foundations, public relations firms, trade associations, and ad hoc groups.",
+      "page": 1
+    },
+    {
+      "term": "Koch family foundations (KFFs)",
+      "definition": "The philanthropic arm of Koch Industries: three named foundations.",
+      "quote": "The KFFs are the philanthropic arm of Koch Industries, and include the Charles G. Koch Charitable Foundation, the Claude R. Lambe Charitable Foundation, and the David H. Koch Charitable Foundation.",
+      "page": 1
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "corporate involvement / ties to corporate benefactors",
+      "indicator": "IRS records showing whether an organisation received any funding from ExxonMobil or the Koch family foundations, 1993-2013 (binary)",
+      "quote": "these two corporate actors supply the most reliable and theoretically important across-time indicators of corporate involvement.",
+      "page": 1
+    },
+    {
+      "concept": "organisational power / influence within the network",
+      "indicator": "betweenness centrality in the one-mode organisational network",
+      "quote": "I calculate betweenness centrality coeﬃcients, which are especially useful in this case for quantifying organizational influence",
+      "page": 3
+    },
+    {
+      "concept": "external influence on media and politics",
+      "indicator": "cosine similarity (latent semantic analysis) between organisation texts and same-year media, presidential and Congressional texts",
+      "quote": "I use latent semantic analysis21 to compare information in contrarian texts to information in all verbal and written texts about climate change",
+      "page": 1
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Organisations funded by ExxonMobil or the Koch family foundations were significantly more central in the contrarian network.",
+      "quote": "I found that organizations who received corporate funding from EM or KFFs had significantly higher betweenness centrality scores (P < 0.01).",
+      "page": 3
+    },
+    {
+      "claim": "Neither total assets nor the amount of corporate funding was associated with centrality; what mattered was having any tie to these benefactors at all.",
+      "quote": "I did not, however, find that an organization’s total assets had a significant impact on its centrality within the network.",
+      "page": 3
+    },
+    {
+      "claim": "Contrarian discourse became more similar over time to news media and presidential discourse, but not to Congressional discourse; similarity was highest with news media.",
+      "quote": "There is no discernible growth in semantic similarity with US Congress discourse.",
+      "page": 3
+    },
+    {
+      "claim": "Ties to corporate benefactors predicted higher semantic similarity with news media, net of controls.",
+      "quote": "organizations who had ties to these corporate benefactors (EM or KFFs) predicted significantly higher levels of semantic similarity in the news media (P < 0.001).",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Corporate involvement is measured only through two funders (ExxonMobil and the Koch family foundations), although organisations receive corporate money from many other sources.",
+      "stated_by_authors": true,
+      "quote": "It is important to note that although many of these organizations receive corporate funding from a wide variety of sources",
+      "page": 1
+    },
+    {
+      "point": "The study is US-only (US media, presidents, Congress, IRS data). It does not concern COPs, UNFCCC delegations, observers or badges, and it does not classify participants at climate conferences.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The construction of the network, its representativeness and the organisation variables are described only in Supplementary Methods, which is not in the text read.",
+      "stated_by_authors": false,
+      "quote": "I explain in detail in the Supplementary Methods how I constructed this network, its representativeness, and the variables I collect on each organization.",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Contrarian network of 164 organisations and 4,556 individuals",
+      "what_it_is": "The author's bipartite network of US climate contrarian organisations and the people tied to them; construction described in Supplementary Methods (not read)",
+      "page": 1
+    },
+    {
+      "name": "IRS funding data (ExxonMobil, Koch family foundations, 1993-2013)",
+      "what_it_is": "Internal Revenue Service records of whether each network organisation received funding from these benefactors",
+      "page": 1
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "whole source (3054 words). Searched the full text for: limitation, defin, we understand, refers to, proxy, indicator, COP, UNFCCC, fossil, lobby, delegat, observer. Every match (the 'we understand' and 'indicator' sentences on p.1, and 'lobbying' on p.4) was already in the passages read. There were no matches for COP, UNFCCC, fossil, delegate or observer. Read pp.1-5."
+}

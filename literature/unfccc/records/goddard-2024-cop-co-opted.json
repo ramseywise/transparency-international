@@ -1,0 +1,202 @@
+{
+  "id": "goddard-2024-cop-co-opted",
+  "citation": {
+    "authors": [
+      "Louis Goddard",
+      "Florian Hollenbach",
+      "Michael Hornsby",
+      "Sam Leon",
+      "David Szakonyi"
+    ],
+    "year": 2024,
+    "title": "COP Co-opted? How Corruption and Undue Influence Threaten Multilateral Climate Action",
+    "venue_or_publisher": "Transparency International and Anti-Corruption Data Collective (ACDC)",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "What risks to the integrity of COP does undue corporate and fossil fuel influence, corruption and kleptocracy create, using Azerbaijan's hosting of COP 29 as the case, and could a playbook for fossil fuel-exporting hosts be emerging (UAE COP 28, Azerbaijan COP 29, Brazil COP 30)?",
+  "data": "Public sources reviewed in September and October 2024: lists of people linked to the COP 29 organisation (COP29 Organising Committee, International Advisory Committee, Presidency Team, Azerbaijan's delegations to COP 28 and the 2024 Bonn intersessional meeting); a partial list of COP29 NGO Coalition members taken from screenshots of virtual meetings; the UNFCCC list of participants for COP 28; SOCAR annual reports, oil and gas trade press, a Wood Mackenzie report, Crude Accountability; Global Energy Monitor solar and wind trackers, TransitionZero TZ-SAM; ADS-B Exchange flight data; US FARA filings for the Teneo PR contract. No overall count of records is given.",
+  "method": "Mainly a qualitative review of public sources. For conflicts of interest: the authors compiled lists of people linked to the COP 29 organisation, categorised each person by primary affiliation (business, politics, government or civil society), added social media or Wikipedia links, then searched public sources (mainly Azerbaijani and international press) programmatically and recorded links between individuals and companies in a central database, partly using web-data tools from the Bright Initiative. Separately they tabulated how COP 28 participants described their relationship to the entity that nominated them in the UNFCCC participant list, and reviewed the COP 28 participant list for representatives of national oil companies in some delegations (Azerbaijan, Kazakhstan, Turkmenistan, Iraq).",
+  "definitions": [
+    {
+      "term": "conflict of interest (UNFCCC context)",
+      "definition": "An individual or organisation in the negotiation process has competing allegiances that may affect their ability to act in support of the UNFCCC's objective of stabilising greenhouse gas concentrations.",
+      "quote": "a conflict of interest occurs where an individual or organisation involved in the negotiation process has competing allegiances that may impact their ability to act in support of the UNFCCC’s guiding objective",
+      "page": 11
+    },
+    {
+      "term": "entities excluded from sponsorship (UNFCCC partner criteria, as cited)",
+      "definition": "The UNFCCC process for due diligence and selection of partners, as cited, excludes entities whose products, services or operations may harm the secretariat's objectives, including entities whose core products or related services include fossil fuels. The report proposes the same wording for disclosure by COP organisers and delegates.",
+      "quote": "including but not limited to entities whose core products or core related services include fossil fuels.",
+      "page": 8
+    },
+    {
+      "term": "observers (civil society)",
+      "definition": "The UNFCCC formalises civil society groups as observers, who may attend COPs once the Secretariat grants their application.",
+      "quote": "The UNFCCC formalises the role of civil society groups as “observers,” enabling them to participate and attend COPs once their application has been granted by the UNFCCC Secretariat.",
+      "page": 26
+    },
+    {
+      "term": "affiliation categories for individuals",
+      "definition": "Individuals linked to the COP 29 organisation were categorised by primary affiliation into four groups.",
+      "quote": "we categorised the individuals by their primary affiliation (business, politics, government or civil society)",
+      "page": 12
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel lobbyists at COP (Global Witness method, as described by the report)",
+      "indicator": "Corporate affiliations of delegates in the provisional UNFCCC delegates list",
+      "quote": "Global Witness pores over the provisional delegates list after its release during COP, reviewing corporate affiliations to determine which interests a specific delegate may be advocating for and to identify fossil fuel lobbyists.",
+      "page": 11
+    },
+    {
+      "concept": "fossil fuel industry presence in national delegations",
+      "indicator": "Named representatives of state oil and gas companies (SOCAR, KMG, Turkmengas/Turkmenoil) listed in a Party delegation in the COP 28 participant list",
+      "quote": "The list of in-person participants at COP 28 shows no fewer than five representatives from KMG attending as part of the Kazakh delegation.",
+      "page": 23
+    },
+    {
+      "concept": "lack of transparency about participants' interests",
+      "indicator": "The relationship field in the COP 28 participant list: not disclosed, 'Other' or 'Guest'",
+      "quote": "more than 58 per cent of COP delegates did not elaborate on their relationship to the organisation that invited them.",
+      "page": 12
+    },
+    {
+      "concept": "conflict of interest among COP 29 organisers",
+      "indicator": "Links between individuals and companies, especially SOCAR roles (executive, board) and regime-linked firms, found in press and public sources",
+      "quote": "We then programmatically searched for information on each individual using public sources – primarily the Azerbaijani and international press – and compiled the results into a central database",
+      "page": 12
+    }
+  ],
+  "findings": [
+    {
+      "claim": "In the COP 28 participant list, over 16% of attendees did not disclose their relationship (over 90% of these on Party badges), 19% said 'Other' and 23% said 'Guest'.",
+      "quote": "more than 16 per cent of all attendees chose not to disclose their relationship – more than 90 per cent of those being on a Party badge. Another 19 per cent indicated “Other” and a further 23 per cent declared themselves simply as “Guest.”",
+      "page": 12
+    },
+    {
+      "claim": "Citing Global Witness, the number of fossil fuel lobbyists at COP 28 reached a record 2,456.",
+      "quote": "the number of fossil fuel lobbyists in attendance rose to an all- time high of 2,456 at COP28 in Dubai in 2023.",
+      "page": 11
+    },
+    {
+      "claim": "Since COP 28, delegates are asked to declare their relationship to the entity that nominated them, but they can answer 'Other' or 'Guest'.",
+      "quote": "However, delegates have the possibility not to disclose their relationship and declare simply “Other” or “Guest.”",
+      "page": 11
+    },
+    {
+      "claim": "Most fossil fuel lobbyists attend as part of observer trade associations, but national oil companies and invited lobbyists in Party delegations get greater, less visible access.",
+      "quote": "Most fossil fuel lobbyists tend to attend COP as part of trade associations that are formally registered as “observer” organisations.",
+      "page": 16
+    },
+    {
+      "claim": "Azerbaijan's COP 28 delegation included eight SOCAR representatives.",
+      "quote": "The Azerbaijani government delegation at COP 28 in Dubai included eight SOCAR representatives.",
+      "page": 16
+    },
+    {
+      "claim": "Turkmenistan's COP 28 delegation included six representatives from Turkmengas and Turkmenoil.",
+      "quote": "Turkmenistan fielded a substantial team of fossil fuel executives at COP 28, consisting of six representatives from its state-owned enterprises Turkmengas and Turkmenoil.",
+      "page": 24
+    },
+    {
+      "claim": "Representatives of regime-linked conglomerates travelled in Azerbaijan's COP 28 government delegation (four from PASHA Holdings/Pasha Bank, eight from Azersun Holdings).",
+      "quote": "Four representatives of PASHA Holdings and Pasha Bank joined Azerbaijan’s official government delegation to COP 28 in Dubai.",
+      "page": 15
+    },
+    {
+      "claim": "No limits or transparency requirements apply to corporate sponsorship at COPs, and corporate guests can join national delegations without declaring their interests.",
+      "quote": "corporate guests can participate in national delegations without having to declare their interests",
+      "page": 5
+    },
+    {
+      "claim": "SOCAR executives and board members hold key roles in organising COP 29, including the president-designate (a former SOCAR executive) and SOCAR's president on the Organising Committee.",
+      "quote": "The COP 29 president-designate is a former senior executive at the company. SOCAR’s president is a member of the COP29 Organising Committee",
+      "page": 5
+    },
+    {
+      "claim": "A COP 29 official appeared to encourage NGOs without observer status to get badges through quotas from partners.",
+      "quote": "they can receive quotas from international partners and receive badges and participate at COP 29.",
+      "page": 28
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Non-disclosure of a participant's relationship does not in itself show a conflict of interest.",
+      "stated_by_authors": true,
+      "quote": "This does not necessarily mean that those participants have a conflict of interest, but demonstrates a troubling lack of transparency",
+      "page": 12
+    },
+    {
+      "point": "The COP29 NGO Coalition member list is partial, built from screenshots and a recording, because no membership list was published.",
+      "stated_by_authors": true,
+      "quote": "We also compiled a partial list of members of the COP29 NGO Coalition, based on several published screenshots of virtual meetings.",
+      "page": 12
+    },
+    {
+      "point": "Conflicts of interest are hard to detect in Azerbaijan because asset declarations and beneficial ownership data are not published.",
+      "stated_by_authors": true,
+      "quote": "Such conflicts are extremely difficult to detect in Azerbaijan, because the government does not publish information about the assets and liabilities of public officials and their families",
+      "page": 14
+    },
+    {
+      "point": "Mainly a qualitative review of public sources at one point in time (Sept–Oct 2024); COP 29 organisers did not respond to requests for comment.",
+      "stated_by_authors": true,
+      "quote": "based primarily on a qualitative review of public sources available at the time.",
+      "page": 12
+    },
+    {
+      "point": "The fossil fuel lobbyist count (2,456) is taken from Global Witness, not computed by the authors, and the report does not describe Global Witness's classification criteria beyond reviewing corporate affiliations.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 11
+    },
+    {
+      "point": "The counts of oil company staff in delegations cover a few hand-picked countries; there is no systematic count of business or fossil fuel delegates across the participant list.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC list of participants, COP 28",
+      "what_it_is": "Official participant list (unfccc.int/documents/636674), used for the relationship-disclosure shares and the delegation counts",
+      "page": 12
+    },
+    {
+      "name": "Global Witness (2023), 'Record number of fossil fuel lobbyists granted access to COP28 climate talks'",
+      "what_it_is": "Source of the 2,456 fossil fuel lobbyist count",
+      "page": 37
+    },
+    {
+      "name": "Climate Action Network (2020), position on conflicts of interest and polluting industry obstruction in the UNFCCC",
+      "what_it_is": "Civil society position cited on conflict-of-interest policy",
+      "page": 37
+    },
+    {
+      "name": "Global Standard on Responsible Climate Lobbying",
+      "what_it_is": "Standard cited for disclosure by business participants",
+      "page": 9
+    },
+    {
+      "name": "UNFCCC process for due diligence and criteria for selection of a partner",
+      "what_it_is": "Secretariat partner criteria excluding fossil fuel entities, proposed as a model for host country agreements (HCAs)",
+      "page": 8
+    },
+    {
+      "name": "Global Energy Monitor Global Solar/Wind Power Trackers; TransitionZero TZ-SAM; ADS-B Exchange; US FARA filings",
+      "what_it_is": "Datasets used for the energy project, flight and PR analyses",
+      "page": 12
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 45 of 244 passages, 3991 of 20925 words, from pages 1-2, 5-9, 11-12, 15-16, 20, 22, 24-25, 27-28, 31, 33, 35-37 of 46; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for lobbyist, observer, badge, delegation, defin, categoris/classif, proxy, indicator, limitation, caveat, refers to, we understand, unable/could not. Read as a result: pages 4-18 in full, 23-28, plus reference entries (footnotes 12, 37, 68, 70, 184). Other matches were in references only."
+}

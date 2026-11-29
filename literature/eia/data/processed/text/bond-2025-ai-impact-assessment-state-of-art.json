@@ -1,0 +1,617 @@
+{
+ "id": "bond-2025-ai-impact-assessment-state-of-art",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1080/14615517.2025.2594274",
+ "file": "literature/eia/data/raw/pdfs/Q2/bond-2025-ai-impact-assessment-state-of-art.pdf",
+ "title": "Artificial intelligence in impact assessment: the state of the art",
+ "authors": [],
+ "published": "2025-12-10",
+ "modified": "2026-10-27",
+ "page_count": 10,
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    "Impact Assessment and Project Appraisal",
+    "ISSN: 1461-5517 (Print) 1471-5465 (Online) Journal homepage: www.tandfonline.com/journals/tiap20",
+    "Artiﬁcial intelligence in impact assessment: the state of the art",
+    "Alan Bond & Jiří Dusík",
+    "To cite this article: Alan Bond & Jiří Dusík (27 Nov 2025): Artiﬁcial intelligence in impact assessment: the state of the art, Impact Assessment and Project Appraisal, DOI: 10.1080/14615517.2025.2594274",
+    "To link to this article: https://doi.org/10.1080/14615517.2025.2594274",
+    "© 2025 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group.",
+    "Published online: 27 Nov 2025.",
+    "Submit your article to this journal",
+    "Article views: 3405",
+    "View related articles",
+    "View Crossmark data",
+    "Citing articles: 3 View citing articles",
+    "Full Terms & Conditions of access and use can be found at https://www.tandfonline.com/action/journalInformation?journalCode=tiap20"
+   ],
+   "tables": []
+  },
+  {
+   "page": 2,
+   "blocks": [
+    "IMPACT ASSESSMENT AND PROJECT APPRAISAL https://doi.org/10.1080/14615517.2025.2594274",
+    "Artificial intelligence in impact assessment: the state of the art",
+    "Alan Bond a,b and Jiří Dusíkc",
+    "aSchool of Environmental Sciences, University of East Anglia, Norwich, UK; bResearch Unit for Environmental Sciences and Management, North-West University, South Africa; cSocial and Environmental Standards Team, Bureau for Policy and Programme Support, UNDP, New York, USA",
+    "ABSTRACT Artificial Intelligence (AI) is beginning to reshape impact assessment (IA), offering both promise and disruption. This paper reviews the current state of the art, situating recent advances within a broader historical trajectory. Although early applications of AI in environmental assessment date back to the 1990s, the advent of large language models (LLMs) has driven an exponential rise in interest and experimentation since 2023. Evidence from literature, the IAIA25 confer­ ence, and a targeted survey of practitioners demonstrates that AI is already supporting efficiency gains through automation of repetitive tasks, improved data integration, and enhanced accessibility of complex information. At the same time, concerns persist regarding reliability, bias, transparency, and unresolved issues of accountability. Opportunities lie in fostering inclusivity, innovation, and capacity building, while threats include loss of trust, over-reliance, and ethical risks. We conclude that the future of AI in IA will depend critically on safeguards, governance, and professional standards to ensure that benefits are realised while risks are managed.",
+    "1. The increasing role of AI in impact assessment",
+    "The suite of technologies that process data, identify patterns, and generate responses to specific queries operating under the broad term Artificial Intelligence (AI) holds tremendous potential for good. These tech­ nologies begin to increasingly ‘advise’ various deci­ sion-making processes (including impact assessments) and open enormous potential for enhan­ cing our individual and collective analytical capabilities but also create numerous risks. This paper aims to quickly sketch these potential benefits and risks for further debate. In considering the current level of research interest in artificial Intelligence (AI) specific to impact assessment, academic search engines have already started to embed AI into their search facilities. A search for ‘environmental impact assessment’ AND ‘artificial intelligence’ on the Scopus database (14 November 2025) identified 237 documents. However, the fact that the application of AI in IA is novel is hinted at through the first document being published on the topic in 1990, and only in the calendar years 2011 and 2023 were more than 10 articles published on this topic (13 in both cases) prior to 2024. Forty one were published in 2024, and the expectation is that this figure will rise dramatically (already 59 in 2025 by November 14th). We can hypothesise that the devel­ opment and use of LLMs has underpinned this",
+    "ARTICLE HISTORY Received 28 October 2025 Accepted 18 November 2025",
+    "KEYWORDS Artificial intelligence; impact assessment; LLM; AI agents; risks; impacts of AI increased interest in the role of AI given that ChatGPT was launched publicly at the end of November 2022 (Rudolph et al. 2023) (and allowing for the time it takes to conduct research either using, or focussing on the use of, an LLM, then write a paper, submit it and go through the review process – this could explain the increase in publications from 2024 onwards). Note that the term ‘environmental impact assessment’ is restric­ tive when considering the broader family of impact assessment tools; however, the term ‘impact assess­ ment’ includes a considerable volume of publications on methods and techniques including Life Cycle Assessment (LCA) which begins to make analysis con­ fusing. The term ‘environmental impact assessment’ is largely restricted to mandated decision-support pro­ cesses and therefore provides a useful surrogate for the type of ‘impact assessment’ processes we are inter­ ested in (including social impact assessment, health impact assessment, etc.).",
+    "We used the ChatGPT Timeline Generator (with the prompt: ‘How has AI begun to be used within environ­ mental impact assessment?’) to suggest different eras for the use of AI in EIA. These are indicated in Figure 1. Such a timeline is based on unclear data, albeit the authors consider that it fits in with their own percep­ tions of the development of AI in IA. In order to corro­ borate Figure 1, we followed the protocol for confirming AI findings set out in Bond et al. (2024)",
+    "CONTACT Alan Bond alan.bond@uea.ac.uk School of Environmental Sciences, University of East Anglia, Norwich Research Park, Norwich NR4 7TJ, UK This article has been corrected with minor changes. These changes do not impact the academic content of the article.",
+    "© 2025 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group. This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited. The terms on which this article has been published allow the posting of the Accepted Manuscript in a repository by the author(s) or with their consent."
+   ],
+   "tables": []
+  },
+  {
+   "page": 3,
+   "blocks": [
+    "Figure 1. AI in environmental impact assessment. Source references:1 Hsieh (2009); 2 Hsieh (2022); 3 Jain et al. (2020); 4 Kussul et al. (2011); 5 Villa et al. (2009); 6 Ma et al. (2019); 7 Pichler et al. (2020); 8 Norouzzadeh et al. (2018); 9 Platonov and Varentsov (2018); 10",
+    "Curmally et al. (2022); 11 Zhu et al. (2020); 12 Essamlali et al. (2024); 13 Kellenberger et al. (2021); 14 Abdollahi and Pradhan (2021).",
+    "and this did find evidence to substantiate the content of Figure 1, although there remains the possibility that evidence could also support other configurations that were not tested.",
+    "Assuming Figure 1 to be a reasonable depiction of the development of AI in IA, in this paper we focus on the state-of-the-art in the current era, 2023 to present. This is the era where the advent of LLMs has led to a dramatic increase in the engagement of all parts of society with AI tools, including in IA practice. It is an era in which the International Association for Impact Assessment (IAIA) has devel­ oped principles to govern the application of IA in IA (Bingham et al. 2025). IAIA’s annual international conference, held in Bologna from 1–4 May 2025 (https://2025.iaia.org/) focused on IA in the age of AI. At the same time, the journal of IAIA, Impact Assessment and Project Appraisal, launched a call for a special issue on the role of AI in the future of IA, published in Volume 43, Issue 4, 2025. Thus,"
+   ],
+   "tables": []
+  },
+  {
+   "page": 4,
+   "blocks": [
+    "there is clear interest and a direction of travel towards greater adoption of AI in IA practice.",
+    "The IAIA25 conference involved 1043 delegates from 83 countries, sharing experience through net­ working and 127 technical sessions. Reports from the chairs of these sessions were synthesised by IAIA using ChatGPT (IAIA, 2025) to extract the top 10 takeaways from the session chair reports (by copying all the reports listed at https://2025.iaia.org/session- chair-reports/ and pasting them into ChatGPT). IAIA staff then designed an infographic to highlight the key themes emerging from the conference (Figure 1). These indicate specific areas of focus, but also con­ cerns and appeals related to future practice.",
+    "In order to determine the state of the art of AI practice in IA, this paper is structured as follows: In Determining emerging practice of the application of AI in IA we explain how we went about determining the state of the art of practice of using AI in IA. Following this, we follow the format for this special issue by considering the strengths and weaknesses of current practice in Current strengths and weaknesses of the application of AI in IA, drawing on the key themes outlined in Figure 2 as well as drawing on analysis of emerging practice. Section 4 examines oppor­ tunities and threats, before Where to next? points to the future, based on an analysis of emerging practice and the innovations highlighted at IAIA25.",
+    "2. Determining emerging practice of the application of AI in IA",
+    "In considering the state of the art, we are cautious to try and distinguish between aspiration and pilot stu­ dies, and actual use of AI in practice related to man­ dated IAs. For example, Hurley and Patel (2025) indicate a variety of potential uses of AI in IA but are clear that current use within the consultancy AECOM is focused on saving time and improving consistency (albeit used to flag inconsistency at present rather than auto-correcting).",
+    "We are also aware that regulators are beginning to specify how AI should be used, for example, in England the Planning Inspectorate (2024) have published gui­ dance which focuses on transparency over use of AI, accountability for content, and legality of output.",
+    "Given this context, we chose to undertake a brief survey of IA professionals, focusing on AI experts present­ ing empirical examples of AI applications at the IAIA25 conference in Bologna, the authors of the principles for use of AI in IA (Bingham et al. 2025), and also the Multilateral Development Banks (MDB) working group on digital tools in IA, encompassing representatives of:",
+    "ADB – Asian Development Bank AfDB – African Development Bank AIIB – Asian Infrastructure Investment Bank",
+    "Figure 2. Emerging themes in the application of AI in IA. Source: IAIA conference session chairs’ reports (https://2025.iaia.org/ proceedings/), reproduced with permission of IAIA."
+   ],
+   "tables": []
+  },
+  {
+   "page": 5,
+   "blocks": [
+    "EBRD – European Bank for Reconstruction and Development",
+    "EIB – European Investment Bank FAO – Food and Agriculture Organization IADB – Inter-American Development Bank IFAD – International Fund for Agricultural Development",
+    "IFC – International Finance Corporation KfW – KfW Development Bank UNDP – United Nations Development Programme WFP – World Food Programme World Bank/World Bank Group The survey followed University of East Anglia ethical research protocols. All respondents had to consent to responding to the survey based on information pro­ vided about how the data would be used (in this paper). Every respondent was given the opportunity to remain anonymous. The draft paper was subse­ quently sent to every respondent that provided their email address, and every respondent has confirmed in writing that they are happy to have their name appear in the way it is presented (at the end of the paper).",
+    "The survey ran between the 6 August and 22 September 2025, and there were 20 respondents. Of these:",
+    "●four were authors of the principles for use of AI in IA (including three consultants and one academic);",
+    "●seven were attendees of the IAIA conference (including four consultants, two academics, and one person who is both a consultant and an academic);",
+    "●eight were from the MDB working group on digi­ tal tools in IA (three representing ADB, and one each from IFC, FAO, EBRD, UNDP, WFP); and",
+    "●one chose to remain anonymous.",
+    "One author of the principles for use of AI in IA (who is a consultant – E&S Solutions) has a specific mission to ‘to leverage modern AI technology to enable E&S perfor­ mance practitioners to work more efficiently and ulti­ mately deliver more impact’ (E&S Solutions 2025). This was the only respondent to answer ‘always applied’ to any question about the current application of AI in IA, which does influence the responses to the survey. Whilst not a large sample, it does provide sufficient information to see how IA is beginning to be used in IA and provides a useful benchmark for future studies. The Survey remains available at https://forms.office. com/e/Cy5sbxx7CY and can be consulted to find out the questions asked. It was structured to find out the level of existing use of AI in IA using a Likert scale, followed by nine open questions designed to find out what the strengths, weaknesses, opportunities, and threats are associated with the use of AI in IA, as well as suggestions for resources that might have been established to control the use of AI in IA, and expecta­ tions for the future use of AI in IA.",
+    "Figure 3 indicates the survey responses when asked about the level of current use of AI in the different stages of IA.",
+    "The survey responses do paint a picture of practice whereby significant application of AI in IA is starting to appear. As the note to Figure 3 indicates, cases where AI is always used in IA remains somewhat niche, but also it is clear that there is already at least one con­ sultancy that focuses on AI. On more typical practice, pilot studies are starting to point the way to increased future practice. Screening has been highlighted as a stage where AI is finding most purchase, as can be seen by the development of screening websites in",
+    "Figure 3. Survey responses identifying current practice in the application of AI within separate stages of IA. Note: X-axis indicates number of people responding according to the text in the key. The respondent from E&S Solutions was the only respondent to answer “always applied” to any question, all responses for “often applied” came from members of the MDB working group on digital tools in IA except one, for ‘8. Synthesizing conclusions’, from an academic."
+   ],
+   "tables": []
+  },
+  {
+   "page": 6,
+   "blocks": [
+    "jurisdictions (see, for example, https://www.eiascreen ing.co.uk/#/), albeit caution is recommended (Cilliers et al. 2025). There is also evidence of greater early prac­ tice in the use of AI to synthesize IA conclusions – which is perhaps understandable given such an appli­ cation is likely to be restricted to IA evidence gathered in the traditional way (and therefore less prone to some of the weaknesses and threats identified below).",
+    "Survey respondents commented on their expec­ tations for how AI might change the work of IA practitioners. Their responses indicated that practi­ tioners may move from ‘originators’ to ‘checkers’ of content, especially for simple or repetitive text, while still leading on complex analysis and interpre­ tation, also AI could take over routine drafting of text. Specifically, this was felt to present a risk of fewer opportunities being available for junior spe­ cialists. There is also an expectation that there will be significant time and cost savings expected and also that practitioners will need new competencies in AI literacy, validation, transparency, and ethical use. Ultimately, it was felt that business models may change with AI-driven efficiencies potentially dis­ rupting current fee structures (e.g. day rates), prompting new ways of charging for IA services.",
+    "Survey respondents commented on their expec­ tations for how AI might change the work of autho­ rities. They felt that AI has the potential to make IA reviews by authorities faster (potentially streamlin­ ing review timelines), more consistent, and better informed, while also helping them regain capacity in contexts where resources are stretched. There was also a suggestion that AI may help rebalance power between authorities and consultants, strengthening authorities’ autonomy where resources are limited. However, without safeguards, there are concerns about over-reliance on AI out­ puts, weakening quality assurance, potentially exa­ cerbated by increased pressure for faster reviews because of the potential of AI. Some respondents worried about the extreme scenario of authorities outsourcing review entirely to AI, undermining democratic legitimacy. The potential for AI to reduce expert involvement was felt to threaten democratic legitimacy and risks sidelining nuanced stakeholder input.",
+    "Survey respondents also commented on their expectations for how AI might change the work of other stakeholders in the IA process. They felt that AI could enable broader, more transparent, and informed stakeholder participation as it can make complex information more understandable, helping stakeholders provide better-informed responses. Specifically, there is potential to enhance public consultations, widen participation through social media, and summarise large volumes of information for broader audiences, thereby strengthening the legitimacy of IA pro­ cesses. However, without open access, training, and safeguards, it risks deepening inequalities, lowering trust, and encouraging superficial or even obstructive engagement (for example, by using AI strategically to generate statements that slow down agencies rather than improve dialogue).",
+    "The remainder of this paper presents results and conclusions based on interpretations of the survey results combined with evidence from the literature search undertaken (see section 1 above), combined with the special issue on the emerging role of AI in the future of IA (IAPA 43 (4), 2025) and the themes identified in the IAIA25 conference (see Figure 2). From these, themes were extracted using a process of cod­ ing, with the results summarized in Table 1. Section 3 provides more detail on the strengths and weaknesses, followed by Section 4 explaining the perceived threats and opportunities.",
+    "3. Current strengths and weaknesses of the application of AI in IA",
+    "At the IAIA25 conference taking place in Bologna, Italy, in May 2025 ‘AI was presented and perceived as both, a promising tool and a disruptive force’ (Aung and Fischer 2025, 166). This is certainly reflected in the strengths and weaknesses identified through this research. These will be considered in turn below.",
+    "Table 1. SWOT analysis of the state of the art of the practice of AI in IA.",
+    "Strengths Weaknesses",
+    "• Significant time and cost savings through automation of repetitive/manual tasks. • Risk of hallucinations.",
+    "• Improved data integration, analysis, and consistency",
+    "• Enhances expert workflows without replacing human judgment.",
+    "• Enhanced knowledge support",
+    "• Bias in training data; limited transparency and explainability.",
+    "• Capacity issues with understanding AI.",
+    "• High costs of deployment.",
+    "• Unresolved legal responsibility andaccountability.",
+    "Opportunities Threats",
+    "• Efficiency and productivity gains",
+    "• Improved quality and innovation in assessments",
+    "• Improved capacity building and human collaboration.",
+    "• Enhanced inclusivity and engagement.",
+    "• Loss of public trust and ownership.",
+    "• Unclear governance, standards; increased legal risk.",
+    "• Human and institutional risks.",
+    "• Environmental footprint of AI systems.",
+    "• Ethical concerns."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      64.0,
+      658.7,
+      531.3,
+      773.9
+     ],
+     "rows": [
+      [
+       "Strengths",
+       "Weaknesses"
+      ],
+      [
+       "• Significant time and cost savings through automation of repetitive/manual tasks .",
+       "• Risk of hallucinations ."
+      ],
+      [
+       "• Improved data integration, analysis, and consistency • Enhances expert workflows without replacing human judgment . • Enhanced knowledge support",
+       "• Bias in training data; limited transparency and explainability. • Capacity issues with understanding AI . • High costs of deployment . • Unresolved legal responsibility andaccountability."
+      ],
+      [
+       "Opportunities",
+       "Threats"
+      ],
+      [
+       "• Efficiency and productivity gains • Improved quality and innovation in assessments • Improved capacity building and human collaboration . • Enhanced inclusivity and engagement .",
+       "• Loss of public trust and ownership . • Unclear governance, standards; increased legal risk . • Human and institutional risks . • Environmental footprint of AI systems . • Ethical concerns ."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "blocks": [
+    "3.1. Strengths",
+    "Efficiency and cost savings are highlighted by survey respondents as a key strength, through significant time and resource savings, automation of repetitive/manual tasks and improved speed, completeness, and struc­ ture in analysis and reporting. Specifically, it is expected that data handling will become quicker, with improved quality, for example, through advances in our ability to integrate and analyse large sets of structured and unstructured data (Sandfort et al. 2024). There could be advances in pattern recognition and cumulative/complex analyses that are otherwise difficult for humans to interpret (Blakley and Noble 2025). It is also expected that consistency and objec­ tivity in outputs can be enhanced.",
+    "It is anticipated that AI will provide much needed support to humans by reducing the repetitive load experienced by specialists, providing that final judge­ ments of text in IA reports stays with the human authors. It is expected that AI will support experts in screening (e.g. Cilliers et al. 2025), drafting, or verifying content (Figure 3 indicates that these are the areas of practice where AI is gaining most purchase at present). AI can also be applied to process real-time monitoring data, delivering 24/7 analytical support (Mobo et al. 2025), thereby potentially removing temporal con­ straints that often delay assessment processes.",
+    "Finally, it is also anticipated that knowledge support will be enhanced, both in terms of helping newcomers to the field gain understanding and also through sup­ porting legal compliance through domain-specific data being used. Taking another viewpoint, AI can also prompt enhanced engineering design to improve predicted outcomes.",
+    "3.2. Weaknesses",
+    "A significant weakness (or perhaps fear in some cases) relates to accuracy and reliability risks, in particular, the propensity for AI to produce hallucinations, errors, and misleading outputs (Bond et al. 2024; Aung and Fischer 2025). AI can struggle to distinguish credible from non- credible data (Wang et al. 2006; Nadeem and Hameed 2008), and can also deliver outputs that are too generic without domain-specific training. Furthermore, ‘a study of newer, bigger versions of three major artificial intelli­ gence (AI) chatbots shows that they are more inclined to generate wrong answers than to admit ignorance’ (Jones 2024, first page).",
+    "Bias and transparency issues are also a concern, especially given that any bias in training data can distort results (McGovern et al. 2022). As a result, trans­ parency is key, but there is growing concern that AI applications are not fully disclosed, leading to a risk of over-trusting results without proper validation. The IAIA principles for the use of AI in IA (Bingham et al.",
+    "2025) specifically address this concern with expecta­ tions for full disclosure.",
+    "Capacity issues are highlighted by survey respon­ dents, highlighting that many users lack skills in prompt engineering (i.e. asking the right questions of Large Language Models, LLMs) or critical understand­ ing. This presents a risk of misuse or over-reliance, particularly by non-experts. It was also felt that it could hinder skills development in junior staff if over­ used. Expert oversight and competence in the use of AI are both required in the principles for use of AI in IA (Bingham et al. 2025) to address these weaknesses.",
+    "Another weakness highlighted counters the cost saving anticipated in Strengths. Specifically, costs and practical constraints were raised given the high costs of deploying and maintaining systems, alongside the fact that the benefits anticipated in Strengths are only realised with quality data and well-designed architec­ ture (neither of which are a given).",
+    "The lack of contextual knowledge leads the AI sys­ tems to frequently miss crucial local factors, including cultural sensitivities, historical grievances, informal gov­ ernance structures, and seasonal or temporal factors specific to affected communities (Kibuacha 2024). This issue is particularly prevalent where western-centric AI models are applied to indigenous cultures (Ray 2024).",
+    "Finally, the legal responsibility and accountability issues remain unresolved. The issue here focuses on legal accountability, which goes beyond the account­ ability principle in the principles for use of AI in IA (Bingham et al. 2025).",
+    "4. Current opportunities and threats in relation to the future application of AI in IA",
+    "Given the current level of use of AI in IA practice to date, ‘discussions among impact assessment profes­ sionals and specialists seem to focus on the opportunities and challenges that AI presents for the practice of envir­ onmental impact assessment’ (Fitzgerald and Taylor 2025, 298). This section synthesizes these, based on evidence from the survey, the literature review under­ taken, and the themes identified by IAIA25 session Chairs (Figure 2).",
+    "4.1. Opportunities",
+    "In the same way that efficiency is highlighted as a strength for the application of AI in IA, given that actual practice is still limited, it is also highlighted as an opportunity. Survey respondents specifically high­ lighted efficiency and productivity gains; time and cost savings, faster and more complete reviews; automa­ tion of repetitive tasks and data gathering; the expec­ tation that AI can free up experts to focus on higher- value work; and the potential to reduce health and safety risks by gathering baseline data in hazardous"
+   ],
+   "tables": []
+  },
+  {
+   "page": 8,
+   "blocks": [
+    "environments (albeit this relies on emerging technolo­ gies, like drones, also).",
+    "There is an expectation that quality may improve in assessments based on improved modelling, monitor­ ing, and verification of mitigation measures and sup­ port for cumulative and long-term impact assessments by better aggregation of data. Communication may improve because of development of more reader- friendly, accessible, and multilingual outputs.",
+    "Capacity Building is expected to increase as a result of growing expertise as practitioners and grad­ uates learn to use AI tools. There is also an expecta­ tion for advanced knowledge management and learning across projects. And, as AI is expected to complement, not replace, human judgment – safe­ guard specialists will have more time to focus on complex analysis.",
+    "Opportunities are also anticipated for inclusivity and engagement, through simplification and transla­ tion of technical material for public participation, with AI providing the potential to make consultation more meaningful and inclusive (Aung and Fischer 2025).",
+    "4.2. Threats",
+    "The effect of AI on trust, transparency, and reliability is highlighted as a major threat for the future use of AI in IA. For example, increasing the risk of inaccurate, incomplete, or biased outputs (‘garbage in, garbage out’) (see Enríquez-de-Salamanca 2025, for threats aso­ ciated with botanical data); further concerns have been raised by Sandfort et al. (2025) about existing deficien­ cies in data availability and quality, especially spatially, which undermines the evidence base for IA processes placing an over-reliance on AI. AI can also lead to reinforcement of systemic biases, including marginali­ zation of affected populations (Aung and Fischer 2025). Ultimately, it is felt that over-reliance on AI with­ out fact-checking will erode trust and ownership, and may lead to dilution of verified sources with unverified information. As Fitzgerald and Taylor (2025, 300) put it, ‘there is an ongoing (and embarrassing) paucity of impact monitoring and ex-post assessments in the digital public arena which can be drawn on for impact predic­ tion (the source material for AI)’.",
+    "The absence of clear frameworks, regulations, and quality assurance was highlighted as a key governance issue, whilst at the same time there was recognition that over-standardisation may discourage critical human analysis. There are also concerns about the potential for legal and data privacy risks, especially when handling sensitive information. And further con­ cerns that clients (or regulators) may start to impose restrictive requirements or demand faster outputs, reducing quality.",
+    "Whilst improving the capacity of IA practitioner has been seen as a significant opportunity, paradoxically, it is also seen as a threat as it could potentially lead to de- skilling of experts and reduced learning opportunities for junior staff. Furthermore, jobs and capacities of IA practitioners could be placed at risk if AI replaces rather than supports experts.",
+    "Finally, survey respondents highlighted environ­ mental and ethical concerns, for example, the high resource use and environmental footprint of AI sys­ tems, the risks of disinformation, manipulation, or mis­ use, and also ethical concerns around power dynamics and surveillance (Jiricka-Pürrer and Stöglehner 2025; Nooteboom 2025).",
+    "5. Where to next?",
+    "A common feature of current practice is that AI can be seen as both a strength and a weakness, or an oppor­ tunity and a threat, for the same topic. As such, there is frequent mention of the need for safeguards to ensure that strengths materialise and weaknesses do not, and that opportunities are realised and not threats. In order to deliver robust safeguards, all sources of evidence point to the need for some kind of regulation to ensure appropriate application of IA in IA practice.",
+    "One perspective that may be useful is to con­ sider where specific reference was made through the survey responses to young professionals. These people represent the future of the IA profession and are most likely to work with AI throughout their careers. For them, strengths were identified as delivering knowledge support and learning, given that AI can assist newcomers in gaining understanding of complex domains and methodol­ ogies. This can support onboarding and skills devel­ opment for young professionals entering the field. AI can also enhance guidance and consistency in situations where it can help junior consultants learn from clear, consistent examples of professional reporting and data handling. Weaknesses included the potential for AI to hinder the development of critical analytical, writing, and interpretive skills of junior staff, potentially limiting the capacity and expertise to conduct the much needed critical eva­ luations of AI outputs. Furthermore, extended use of AI could lead to dependence on non-contextual outputs that overlook local, cultural, or historical nuances. Opportunities for young professionals include the potential to accelerate capacity building as practitioners and graduates learn to use AI effec­ tively. There are also opportunities to enhance knowledge sharing and learning across projects, supporting skills development and early-career pro­ gression. And, by automating repetitive tasks, AI can free up young professionals to engage in more complex analysis and critical thinking. Threats for young professionals include de-skilling and reduced learning opportunities as the same"
+   ],
+   "tables": []
+  },
+  {
+   "page": 9,
+   "blocks": [
+    "automation that saves time can also limit hands-on experience and learning-by-doing for junior staff. There is also a perceived risk that AI could replace rather than support experts, potentially threatening early-career opportunities. Finally, overreliance on AI without critical oversight may undermine profes­ sional credibility – particularly affecting younger consultants who are still establishing trust and reputation.",
+    "To an extent, the issues raised for IA practitioners in general are already included in the IAIA Principles for use of AI in IA (Bingham et al. 2025), encompass­ ing the need to be transparent, to ensure AI support rather than replace human expertise, to guarantee data protection and privacy in general, and for responsibility to reside with human operators. However, these principles are entirely discretionary for practitioners. Given this lack of regulation, survey respondents called for Government standards and frameworks for both public and private sectors use of AI in IA, recognising that failure to regulate in this way risks abuse.",
+    "Further calls were made by the survey respon­ dents for the development of standardised IA repo­ sitories to ensure integrity of data sources (e.g. Kørnøv et al. 2025).",
+    "Acknowledgments",
+    "The authors gratefully acknowledge the assistance of the following survey respondents (and one other respondent who chose to remain anonymous) in generating some idea of the current use of, and issues with, the practice of AI in IA:",
+    "Charlotte Bingham, Independent ESIA Consultant. Neil Breton, Arcadis. Valentina Cavanna, University of Turin. Miguel Coutinho, UNDP. Gesa Geißler, Technische Universität Berlin. Isabel Gómez-Pineda Puebla, IDB. Ecaterina Harling, EBRD. Alexandra Jiricka-Pürrer, BOKU University. Lone Kørnøv, Danish EIA Centre. Simone Medonos, Ricardo PLC. Brian Rafor, ADB. Ilario Rea, WFP. Blaise Sandwidi, IFC. Olya Skotareva, ADB. Ildiko Almasi Simsic, E&S Solutions. Riccardo Soldan, FAO. Henri Souville, KHPC. Naushad Tahsildar, RPS/TetraTech. Alistair Walker, Quod.",
+    "Disclosure statement",
+    "No potential conflict of interest was reported by the author(s).",
+    "ORCID",
+    "Alan Bond http://orcid.org/0000-0002-3809-5805",
+    "References",
+    "Abdollahi A, Pradhan B. 2021. Urban vegetation mapping from aerial imagery using explainable AI (XAI). Sensors. 21(14):4738. https://doi.org/10.3390/s21144738 Aung TS, Fischer TB. 2025. Impact assessment in the age of artificial intelligence: reflections from IAIA25. Impact Assess Proj Apprais. 43(3):166–170. https://doi.org/10. 1080/14615517.2025.2505265 Bingham C et al. 2025. Principles for use of AI in IA. Special publication series no. 16. [accessed 2025 May 29]. https:// www.iaia.org/uploads/pdf/SP16_AI%20in%20IA.pdf Blakley J, Noble B. 2025. Cumulative effects assessment state-",
+    "of-the-art. Environ Manage. 75:2855–2861. https://doi.org/ 10.1007/s00267-025-02281-4 . Bond A et al. 2024. Using an artificial intelligence chatbot to critically review the scientific literature on the use of arti­ ficial intelligence in environmental impact assessment. Impact Assess Proj Apprais. 42(2):189–199. https://doi. org/10.1080/14615517.2024.2320591 Cilliers D, Bond A, Retief F, Alberts R, Roos C. 2025. Large language model-assisted EIA screening: a case study using GPT. Impact Assess Proj Apprais. 43(4):267–277. https:// doi.org/10.1080/14615517.2025.2523628 Curmally A, Sandwidi BW, Jagtiani A. 2022. Chapter 9:",
+    "Artificial intelligence solutions for environmental and social impact assessments”. In: Fonseca A, editor. Handbook of Environmental Impact Assessment (Edward Elgar Publishing Limited, Cheltenham)pp 163–177. Enríquez-de-Salamanca Á. 2025. Botanical databases in eia:",
+    "opportunities and challenges. Impact Assess Proj Apprais. 43(4):302–312. https://doi.org/10.1080/14615517.2025. 2482137 Essamlali I, Nhaila H, El Khaili M. 2024. Advances in machine learning and IoT for water quality monitoring: a compre­ hensive review. Heliyon. 10(6):e27920. https://doi.org/10. 1016/j.heliyon.2024.e27920 E&S Solutions. 2025, undated). About us. [accessed 2025 Aug",
+    "29]. https://www.essolutions.ai/about-us Fitzgerald G, Taylor CN. 2025. AI and SIA: some reflections.",
+    "Impact Assess Proj Apprais. 43(4):298–301. https://doi.org/ 10.1080/14615517.2024.2432730 Hsieh WW. 2009. 12: applications in environmental science.",
+    "In: Machine learning methods in the environmental sciences: neural networks and kernels. Cambridge University Press; pp 274–317. Hsieh WW. 2022. Evolution of machine learning in environ­",
+    "mental science—a perspective. Environ Data Sci. 1(e3):1– 8. https://doi.org/10.1017/eds.2022.2 Hurley P, Patel P. 2025. Artificial intelligence in impact assess­",
+    "ment: the state of the art & the art of the possible. [accessed 2025 May 21]. https://youtu.be/KumMWONIL2c Jain P et al. 2020. A review of machine learning applications in wildfire science and management. Environ Rev. 28 (4):478–505. https://doi.org/10.1139/er-2020-0019 Jiricka-Pürrer A, Stöglehner G. 2025. AI in strategic planning and assessment – a game changer in decision-making or a risk for reproduction of hidden biases? Impact Assess Proj"
+   ],
+   "tables": []
+  },
+  {
+   "page": 10,
+   "blocks": [
+    "Apprais. 43(4):319–323. https://doi.org/10.1080/14615517. 2025.2542081 Jones N. 2024. Bigger AI chatbots more inclined to spew nonsense-and people don’t always realize. Nature. https://doi.org/10.1038/d41586-024-03137-3 Kellenberger B, Veen T, Folmer E, Tuia D. 2021. 21 000 birds in",
+    "4.5 h: efficient large‐scale seabird detection with machine learning. Remote Sens Ecol Conserv. 7(3):445–460. https:// doi.org/10.1002/rse2.200 Kibuacha F. 2024. Closing the gap: how local context",
+    "improves AI performance in emerging regions. [accessed 2025 Oct 9]. https://www.geopoll.com/blog/closing-the- ai-gap-local-context/#:~:text=If%20the%20training% 20data%20lacks,ensure%20compliance%20with%20these %20regulations Kørnøv L, Lyhne I, Rasmus Sveding K. 2025. Laying the foun­",
+    "dation for generative AI and multi-agent systems in envir­ onmental assessment: building a curated dataset from the Danish EA Hub. Impact Assess Proj Apprais. 43(4):253–266. https://doi.org/10.1080/14615517.2025.2532919 Kussul N, Skakun S, Kravchenko O. 2011. Environmental risk assessment using geospatial data and intelligent methods. Inf Technol Knowl. 5(2):129–141. Ma L et al. 2019. Deep learning in remote sensing applications:",
+    "a meta-analysis and review. ISPRS J Photogramm. 152:166– 177. https://doi.org/10.1016/j.isprsjprs.2019.04.015 McGovern A, Ebert-Uphoff I, Gagne DJ, Bostrom A. 2022. Why we need to focus on developing ethical, responsible, and trustworthy artificial intelligence approaches for environ­ mental science. Environ Data Sci. 1:e6. https://doi.org/10. 1017/eds.2022.5 Mobo FD, Garcia ALR, Miłek K. 2025. Leveraging AI for real-",
+    "time environmental monitoring: innovations and impacts. In: Froilan D Mobo, editor. Tial technology for environ­ mental monitoring and management harnessing AI in Geospa. IGI Global Scientific Publishing; pp 201–212. Nadeem O, Hameed R. 2008. Evaluation of environmental impact assessment system in Pakistan. Environ Impact Assess Rev. 28(8):562–571. https://doi.org/10.1016/j.eiar. 2008.02.003 Nooteboom S. 2025. For sustainable development, impact assessment must build trust. Artificial intelligence could support and undermine that. Impact Assess Proj Apprais. 43(4):313–318. https://doi.org/10.1080/14615517.2025. 2537536 Norouzzadeh MS et al. 2018. Automatically identifying, counting, and describing wild animals in camera-trap images with deep learning. Proc Natl Acad Sci India, Sect",
+    "B Biol Sci. 115(25):E5716–E5725. https://doi.org/10.1073/ pnas.1719367115 Pichler M, Boreux V, Klein AM, Schleuning M, Hartig F. 2020.",
+    "Machine learning algorithms to infer trait‐matching and predict species interactions in ecological networks. Methods Ecol Evol. 11(2):281–293. https://doi.org/10. 1111/2041-210X.13329 Planning Inspectorate. 2024 Sep 6. Use of artificial intelligence in casework evidence: guidance on use of artificial intelli­ gence (AI) as part of any appeal, application or examination being dealt with by the Planning Inspectorate. [accessed 2025 May 21]. https://www.gov.uk/guidance/use-of-artifi cial-intelligence-in-casework-evidence Platonov VS, Varentsov MI. 2018. Supercomputer technolo­",
+    "gies as a tool for high-resolution atmospheric modelling towards the climatological timescales. Supercomput Front Innovations. 5(3):107–110. Ray S. 2024. Incorporating indigenous knowledge systems into AI governance: enhancing ethical frameworks with Maori and Navajo perspectives. In: Preprints.org, doi: https://doi.org/10.20944/preprints202410.2112.v2 Rudolph J, Tan S, Tan S. 2023. War of the chatbots: bard, Bing",
+    "Chat, ChatGPT, Ernie and beyond. The new AI gold rush and its impact on higher education. J Appl Learn Teach. 6 (1):364–389. Sandfort R, Knufinke JF, Koscher RA, Mattsson BJ, Jiricka-Pürrer",
+    "A. 2025. Accelerating climate change mitigation and con­ serving biodiversity – the role of advanced digitalization for a fast and environmentally sound energy transition linking SEA and EIA. Impact Assess Proj Apprais. 43(4):278–297. https://doi.org/10.1080/14615517.2025.2538951 Sandfort R, Uhlhorn B, Geißler G, Lyhne I, Jiricka-Pürrer A. 2024.",
+    "AI will change ea practice–but are we ready for it? A call for discussion based on developments in collecting and proces­ sing biodiversity data. Impact Assess Proj Apprais. 42(2):200– 208. https://doi.org/10.1080/14615517.2024.2318684 Villa F, Ceroni M, Bagstad K, Johnson G, Krivov S. 2009. “ARIES",
+    "(artificial intelligence for ecosystem services): a new tool for ecosystem services assessment, planning, and valua­ tion”. [last accessed 24 November]. https://bioecon-net work.org/pages/11th_2009/Villa.pdf> Wang YM, Yang JB, Xu DL. 2006. Environmental impact assessment using the evidential reasoning approach. Eur J Oper Res. 174(3):1885–1913. https://doi.org/10.1016/j. ejor.2004.09.059 Zhu M, Wu B, He Y, He Y. 2020. Land cover classification using high resolution satellite image based on deep learning. Int Archiv Photogrammetry, Remote Sens Spatial Inf Sci. 42:685–690."
+   ],
+   "tables": []
+  }
+ ],
+ "links": [
+  {
+   "url": "https://www.tandfonline.com/journals/tiap20?src=pdf",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "www.tandfonline.com/journals/tiap20",
+   "page": 1,
+   "context": "ISSN: 1461-5517 (Print) 1471-5465 (Online) Journal homepage: www.tandfonline.com/journals/tiap20"
+  },
+  {
+   "url": "https://www.tandfonline.com/action/showCitFormats?doi=10.1080%2F14615517.2025.2594274",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "10.1080/14615517.2025.2594274",
+   "page": 1,
+   "context": "To cite this article: Alan Bond & Jiří Dusík (27 Nov 2025): Artiﬁcial intelligence in impact assessment: the state of the art, Impact Assessment and Project Appraisal, DOI: 10.1080/14615517.2025.2594274"
+  },
+  {
+   "url": "https://www.tandfonline.com/action/authorSubmission?journalCode=tiap20&show=instructions&src=pdf",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "",
+   "page": 1,
+   "context": ""
+  },
+  {
+   "url": "https://www.tandfonline.com/doi/mlt/10.1080/14615517.2025.2594274?src=pdf",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "",
+   "page": 1,
+   "context": ""
+  },
+  {
+   "url": "http://crossmark.crossref.org/dialog/?doi=10.1080%2F14615517.2025.2594274&domain=pdf&date_stamp=27+Nov+2025",
+   "host": "crossmark.crossref.org",
+   "kind": "external",
+   "anchor": "",
+   "page": 1,
+   "context": ""
+  },
+  {
+   "url": "https://www.tandfonline.com/doi/citedby/10.1080/14615517.2025.2594274?src=pdf",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "",
+   "page": 1,
+   "context": ""
+  },
+  {
+   "url": "https://www.tandfonline.com/action/journalInformation?journalCode=tiap20",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "https://www.tandfonline.com/action/journalInformation?journalCode=tiap20",
+   "page": 1,
+   "context": "Full Terms & Conditions of access and use can be found at https://www.tandfonline.com/action/journalInformation?journalCode=tiap20"
+  },
+  {
+   "url": "http://orcid.org/0000-0002-3809-5805",
+   "host": "orcid.org",
+   "kind": "external",
+   "anchor": "",
+   "page": 2,
+   "context": "Alan Bond a,b and Jiří Dusíkc"
+  },
+  {
+   "url": "http://www.tandfonline.com/",
+   "host": "tandfonline.com",
+   "kind": "external",
+   "anchor": "",
+   "page": 2,
+   "context": ""
+  },
+  {
+   "url": "https://crossmark.crossref.org/dialog/?doi=10.1080%2F14615517.2025.2594274&domain=pdf&date_stamp=2025-12-10",
+   "host": "crossmark.crossref.org",
+   "kind": "external",
+   "anchor": "",
+   "page": 2,
+   "context": ""
+  },
+  {
+   "url": "https://2025.iaia.org/",
+   "host": "2025.iaia.org",
+   "kind": "external",
+   "anchor": "https://2025.iaia.org/",
+   "page": 3,
+   "context": "Assuming Figure 1 to be a reasonable depiction of the development of AI in IA, in this paper we focus on the state-of-the-art in the current era, 2023 to present. This is the era where the advent of LLMs has led to a dramatic increase in the engagement of all parts of society with AI tools, including in IA practice. It is an era in which the International Association for Impact Assessment (IAIA) has devel­ oped principles to govern the application of IA in IA (Bingham et al. 2025). IAIA’s annual international conference, held in Bologna from 1–4 May 2025 (https://2025.iaia.org/) focused on IA "
+  },
+  {
+   "url": "https://2025.iaia.org/session-chair-reports/",
+   "host": "2025.iaia.org",
+   "kind": "external",
+   "anchor": "https://2025.iaia.org/session-",
+   "page": 4,
+   "context": "The IAIA25 conference involved 1043 delegates from 83 countries, sharing experience through net­ working and 127 technical sessions. Reports from the chairs of these sessions were synthesised by IAIA using ChatGPT (IAIA, 2025) to extract the top 10 takeaways from the session chair reports (by copying all the reports listed at https://2025.iaia.org/session- chair-reports/ and pasting them into ChatGPT). IAIA staff then designed an infographic to highlight the key themes emerging from the conference (Figure 1). These indicate specific areas of focus, but also con­ cerns and appeals related to fu"
+  },
+  {
+   "url": "https://2025.iaia.org/proceedings/",
+   "host": "2025.iaia.org",
+   "kind": "external",
+   "anchor": "(https://2025.iaia.org/",
+   "page": 4,
+   "context": "Figure 2. Emerging themes in the application of AI in IA. Source: IAIA conference session chairs’ reports (https://2025.iaia.org/ proceedings/), reproduced with permission of IAIA."
+  },
+  {
+   "url": "https://forms.office.com/e/Cy5sbxx7CY",
+   "host": "forms.office.com",
+   "kind": "external",
+   "anchor": "https://forms.office.",
+   "page": 5,
+   "context": "One author of the principles for use of AI in IA (who is a consultant – E&S Solutions) has a specific mission to ‘to leverage modern AI technology to enable E&S perfor­ mance practitioners to work more efficiently and ulti­ mately deliver more impact’ (E&S Solutions 2025). This was the only respondent to answer ‘always applied’ to any question about the current application of AI in IA, which does influence the responses to the survey. Whilst not a large sample, it does provide sufficient information to see how IA is beginning to be used in IA and provides a useful benchmark for future studies."
+  },
+  {
+   "url": "https://www.eiascreening.co.uk/",
+   "host": "eiascreening.co.uk",
+   "kind": "external",
+   "anchor": "https://www.eiascreen",
+   "page": 6,
+   "context": "jurisdictions (see, for example, https://www.eiascreen ing.co.uk/#/), albeit caution is recommended (Cilliers et al. 2025). There is also evidence of greater early prac­ tice in the use of AI to synthesize IA conclusions – which is perhaps understandable given such an appli­ cation is likely to be restricted to IA evidence gathered in the traditional way (and therefore less prone to some of the weaknesses and threats identified below)."
+  },
+  {
+   "url": "https://doi.org/10.3390/s21144738",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.3390/s21144738",
+   "page": 9,
+   "context": "Abdollahi A, Pradhan B. 2021. Urban vegetation mapping from aerial imagery using explainable AI (XAI). Sensors. 21(14):4738. https://doi.org/10.3390/s21144738 Aung TS, Fischer TB. 2025. Impact assessment in the age of artificial intelligence: reflections from IAIA25. Impact Assess Proj Apprais. 43(3):166–170. https://doi.org/10. 1080/14615517.2025.2505265 Bingham C et al. 2025. Principles for use of AI in IA. Special publication series no. 16. [accessed 2025 May 29]. https:// www.iaia.org/uploads/pdf/SP16_AI%20in%20IA.pdf Blakley J, Noble B. 2025. Cumulative effects assessment state-"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2505265",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.",
+   "page": 9,
+   "context": "Abdollahi A, Pradhan B. 2021. Urban vegetation mapping from aerial imagery using explainable AI (XAI). Sensors. 21(14):4738. https://doi.org/10.3390/s21144738 Aung TS, Fischer TB. 2025. Impact assessment in the age of artificial intelligence: reflections from IAIA25. Impact Assess Proj Apprais. 43(3):166–170. https://doi.org/10. 1080/14615517.2025.2505265 Bingham C et al. 2025. Principles for use of AI in IA. Special publication series no. 16. [accessed 2025 May 29]. https:// www.iaia.org/uploads/pdf/SP16_AI%20in%20IA.pdf Blakley J, Noble B. 2025. Cumulative effects assessment state-"
+  },
+  {
+   "url": "https://www.iaia.org/uploads/pdf/SP16_AI%20in%20IA.pdf",
+   "host": "iaia.org",
+   "kind": "download",
+   "anchor": "https://",
+   "page": 9,
+   "context": "Abdollahi A, Pradhan B. 2021. Urban vegetation mapping from aerial imagery using explainable AI (XAI). Sensors. 21(14):4738. https://doi.org/10.3390/s21144738 Aung TS, Fischer TB. 2025. Impact assessment in the age of artificial intelligence: reflections from IAIA25. Impact Assess Proj Apprais. 43(3):166–170. https://doi.org/10. 1080/14615517.2025.2505265 Bingham C et al. 2025. Principles for use of AI in IA. Special publication series no. 16. [accessed 2025 May 29]. https:// www.iaia.org/uploads/pdf/SP16_AI%20in%20IA.pdf Blakley J, Noble B. 2025. Cumulative effects assessment state-"
+  },
+  {
+   "url": "https://doi.org/10.1007/s00267-025-02281-4",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/",
+   "page": 9,
+   "context": "of-the-art. Environ Manage. 75:2855–2861. https://doi.org/ 10.1007/s00267-025-02281-4 . Bond A et al. 2024. Using an artificial intelligence chatbot to critically review the scientific literature on the use of arti­ ficial intelligence in environmental impact assessment. Impact Assess Proj Apprais. 42(2):189–199. https://doi. org/10.1080/14615517.2024.2320591 Cilliers D, Bond A, Retief F, Alberts R, Roos C. 2025. Large language model-assisted EIA screening: a case study using GPT. Impact Assess Proj Apprais. 43(4):267–277. https:// doi.org/10.1080/14615517.2025.2523628 Curmally A, Sandwidi BW,"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2024.2320591",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.",
+   "page": 9,
+   "context": "of-the-art. Environ Manage. 75:2855–2861. https://doi.org/ 10.1007/s00267-025-02281-4 . Bond A et al. 2024. Using an artificial intelligence chatbot to critically review the scientific literature on the use of arti­ ficial intelligence in environmental impact assessment. Impact Assess Proj Apprais. 42(2):189–199. https://doi. org/10.1080/14615517.2024.2320591 Cilliers D, Bond A, Retief F, Alberts R, Roos C. 2025. Large language model-assisted EIA screening: a case study using GPT. Impact Assess Proj Apprais. 43(4):267–277. https:// doi.org/10.1080/14615517.2025.2523628 Curmally A, Sandwidi BW,"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2523628",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://",
+   "page": 9,
+   "context": "of-the-art. Environ Manage. 75:2855–2861. https://doi.org/ 10.1007/s00267-025-02281-4 . Bond A et al. 2024. Using an artificial intelligence chatbot to critically review the scientific literature on the use of arti­ ficial intelligence in environmental impact assessment. Impact Assess Proj Apprais. 42(2):189–199. https://doi. org/10.1080/14615517.2024.2320591 Cilliers D, Bond A, Retief F, Alberts R, Roos C. 2025. Large language model-assisted EIA screening: a case study using GPT. Impact Assess Proj Apprais. 43(4):267–277. https:// doi.org/10.1080/14615517.2025.2523628 Curmally A, Sandwidi BW,"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2482137",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1080/14615517.2025.",
+   "page": 9,
+   "context": "opportunities and challenges. Impact Assess Proj Apprais. 43(4):302–312. https://doi.org/10.1080/14615517.2025. 2482137 Essamlali I, Nhaila H, El Khaili M. 2024. Advances in machine learning and IoT for water quality monitoring: a compre­ hensive review. Heliyon. 10(6):e27920. https://doi.org/10. 1016/j.heliyon.2024.e27920 E&S Solutions. 2025, undated). About us. [accessed 2025 Aug"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.heliyon.2024.e27920",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.",
+   "page": 9,
+   "context": "opportunities and challenges. Impact Assess Proj Apprais. 43(4):302–312. https://doi.org/10.1080/14615517.2025. 2482137 Essamlali I, Nhaila H, El Khaili M. 2024. Advances in machine learning and IoT for water quality monitoring: a compre­ hensive review. Heliyon. 10(6):e27920. https://doi.org/10. 1016/j.heliyon.2024.e27920 E&S Solutions. 2025, undated). About us. [accessed 2025 Aug"
+  },
+  {
+   "url": "https://www.essolutions.ai/about-us",
+   "host": "essolutions.ai",
+   "kind": "external",
+   "anchor": "https://www.essolutions.ai/about-us",
+   "page": 9,
+   "context": "29]. https://www.essolutions.ai/about-us Fitzgerald G, Taylor CN. 2025. AI and SIA: some reflections."
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2024.2432730",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/",
+   "page": 9,
+   "context": "Impact Assess Proj Apprais. 43(4):298–301. https://doi.org/ 10.1080/14615517.2024.2432730 Hsieh WW. 2009. 12: applications in environmental science."
+  },
+  {
+   "url": "https://doi.org/10.1017/eds.2022.2",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1017/eds.2022.2",
+   "page": 9,
+   "context": "mental science—a perspective. Environ Data Sci. 1(e3):1– 8. https://doi.org/10.1017/eds.2022.2 Hurley P, Patel P. 2025. Artificial intelligence in impact assess­"
+  },
+  {
+   "url": "https://youtu.be/KumMWONIL2c",
+   "host": "youtu.be",
+   "kind": "external",
+   "anchor": "https://youtu.be/KumMWONIL2c",
+   "page": 9,
+   "context": "ment: the state of the art & the art of the possible. [accessed 2025 May 21]. https://youtu.be/KumMWONIL2c Jain P et al. 2020. A review of machine learning applications in wildfire science and management. Environ Rev. 28 (4):478–505. https://doi.org/10.1139/er-2020-0019 Jiricka-Pürrer A, Stöglehner G. 2025. AI in strategic planning and assessment – a game changer in decision-making or a risk for reproduction of hidden biases? Impact Assess Proj"
+  },
+  {
+   "url": "https://doi.org/10.1139/er-2020-0019",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1139/er-2020-0019",
+   "page": 9,
+   "context": "ment: the state of the art & the art of the possible. [accessed 2025 May 21]. https://youtu.be/KumMWONIL2c Jain P et al. 2020. A review of machine learning applications in wildfire science and management. Environ Rev. 28 (4):478–505. https://doi.org/10.1139/er-2020-0019 Jiricka-Pürrer A, Stöglehner G. 2025. AI in strategic planning and assessment – a game changer in decision-making or a risk for reproduction of hidden biases? Impact Assess Proj"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2542081",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1080/14615517.",
+   "page": 10,
+   "context": "Apprais. 43(4):319–323. https://doi.org/10.1080/14615517. 2025.2542081 Jones N. 2024. Bigger AI chatbots more inclined to spew nonsense-and people don’t always realize. Nature. https://doi.org/10.1038/d41586-024-03137-3 Kellenberger B, Veen T, Folmer E, Tuia D. 2021. 21 000 birds in"
+  },
+  {
+   "url": "https://doi.org/10.1038/d41586-024-03137-3",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "",
+   "page": 10,
+   "context": ""
+  },
+  {
+   "url": "https://doi.org/10.1002/rse2.200",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://",
+   "page": 10,
+   "context": "4.5 h: efficient large‐scale seabird detection with machine learning. Remote Sens Ecol Conserv. 7(3):445–460. https:// doi.org/10.1002/rse2.200 Kibuacha F. 2024. Closing the gap: how local context"
+  },
+  {
+   "url": "https://www.geopoll.com/blog/closing-the-ai-gap-local-context/",
+   "host": "geopoll.com",
+   "kind": "external",
+   "anchor": "https://www.geopoll.com/blog/closing-the-",
+   "page": 10,
+   "context": "improves AI performance in emerging regions. [accessed 2025 Oct 9]. https://www.geopoll.com/blog/closing-the- ai-gap-local-context/#:~:text=If%20the%20training% 20data%20lacks,ensure%20compliance%20with%20these %20regulations Kørnøv L, Lyhne I, Rasmus Sveding K. 2025. Laying the foun­"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2532919",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "",
+   "page": 10,
+   "context": "dation for generative AI and multi-agent systems in envir­ onmental assessment: building a curated dataset from the Danish EA Hub. Impact Assess Proj Apprais. 43(4):253–266. https://doi.org/10.1080/14615517.2025.2532919 Kussul N, Skakun S, Kravchenko O. 2011. Environmental risk assessment using geospatial data and intelligent methods. Inf Technol Knowl. 5(2):129–141. Ma L et al. 2019. Deep learning in remote sensing applications:"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.isprsjprs.2019.04.015",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1016/j.isprsjprs.2019.04.015",
+   "page": 10,
+   "context": "a meta-analysis and review. ISPRS J Photogramm. 152:166– 177. https://doi.org/10.1016/j.isprsjprs.2019.04.015 McGovern A, Ebert-Uphoff I, Gagne DJ, Bostrom A. 2022. Why we need to focus on developing ethical, responsible, and trustworthy artificial intelligence approaches for environ­ mental science. Environ Data Sci. 1:e6. https://doi.org/10. 1017/eds.2022.5 Mobo FD, Garcia ALR, Miłek K. 2025. Leveraging AI for real-"
+  },
+  {
+   "url": "https://doi.org/10.1017/eds.2022.5",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.",
+   "page": 10,
+   "context": "a meta-analysis and review. ISPRS J Photogramm. 152:166– 177. https://doi.org/10.1016/j.isprsjprs.2019.04.015 McGovern A, Ebert-Uphoff I, Gagne DJ, Bostrom A. 2022. Why we need to focus on developing ethical, responsible, and trustworthy artificial intelligence approaches for environ­ mental science. Environ Data Sci. 1:e6. https://doi.org/10. 1017/eds.2022.5 Mobo FD, Garcia ALR, Miłek K. 2025. Leveraging AI for real-"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.eiar.2008.02.003",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1016/j.eiar.",
+   "page": 10,
+   "context": "time environmental monitoring: innovations and impacts. In: Froilan D Mobo, editor. Tial technology for environ­ mental monitoring and management harnessing AI in Geospa. IGI Global Scientific Publishing; pp 201–212. Nadeem O, Hameed R. 2008. Evaluation of environmental impact assessment system in Pakistan. Environ Impact Assess Rev. 28(8):562–571. https://doi.org/10.1016/j.eiar. 2008.02.003 Nooteboom S. 2025. For sustainable development, impact assessment must build trust. Artificial intelligence could support and undermine that. Impact Assess Proj Apprais. 43(4):313–318. https://doi.org/10.1"
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2537536",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1080/14615517.2025.",
+   "page": 10,
+   "context": "time environmental monitoring: innovations and impacts. In: Froilan D Mobo, editor. Tial technology for environ­ mental monitoring and management harnessing AI in Geospa. IGI Global Scientific Publishing; pp 201–212. Nadeem O, Hameed R. 2008. Evaluation of environmental impact assessment system in Pakistan. Environ Impact Assess Rev. 28(8):562–571. https://doi.org/10.1016/j.eiar. 2008.02.003 Nooteboom S. 2025. For sustainable development, impact assessment must build trust. Artificial intelligence could support and undermine that. Impact Assess Proj Apprais. 43(4):313–318. https://doi.org/10.1"
+  },
+  {
+   "url": "https://doi.org/10.1073/pnas.1719367115",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1073/",
+   "page": 10,
+   "context": "B Biol Sci. 115(25):E5716–E5725. https://doi.org/10.1073/ pnas.1719367115 Pichler M, Boreux V, Klein AM, Schleuning M, Hartig F. 2020."
+  },
+  {
+   "url": "https://doi.org/10.1111/2041-210X.13329",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.",
+   "page": 10,
+   "context": "Machine learning algorithms to infer trait‐matching and predict species interactions in ecological networks. Methods Ecol Evol. 11(2):281–293. https://doi.org/10. 1111/2041-210X.13329 Planning Inspectorate. 2024 Sep 6. Use of artificial intelligence in casework evidence: guidance on use of artificial intelli­ gence (AI) as part of any appeal, application or examination being dealt with by the Planning Inspectorate. [accessed 2025 May 21]. https://www.gov.uk/guidance/use-of-artifi cial-intelligence-in-casework-evidence Platonov VS, Varentsov MI. 2018. Supercomputer technolo­"
+  },
+  {
+   "url": "https://www.gov.uk/guidance/use-of-artificial-intelligence-in-casework-evidence",
+   "host": "gov.uk",
+   "kind": "external",
+   "anchor": "https://www.gov.uk/guidance/use-of-artif",
+   "page": 10,
+   "context": "Machine learning algorithms to infer trait‐matching and predict species interactions in ecological networks. Methods Ecol Evol. 11(2):281–293. https://doi.org/10. 1111/2041-210X.13329 Planning Inspectorate. 2024 Sep 6. Use of artificial intelligence in casework evidence: guidance on use of artificial intelli­ gence (AI) as part of any appeal, application or examination being dealt with by the Planning Inspectorate. [accessed 2025 May 21]. https://www.gov.uk/guidance/use-of-artifi cial-intelligence-in-casework-evidence Platonov VS, Varentsov MI. 2018. Supercomputer technolo­"
+  },
+  {
+   "url": "https://doi.org/10.20944/preprints202410.2112.v2",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "",
+   "page": 10,
+   "context": ""
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2025.2538951",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "",
+   "page": 10,
+   "context": ""
+  },
+  {
+   "url": "https://doi.org/10.1080/14615517.2024.2318684",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1080/14615517.2024.2318684",
+   "page": 10,
+   "context": "AI will change ea practice–but are we ready for it? A call for discussion based on developments in collecting and proces­ sing biodiversity data. Impact Assess Proj Apprais. 42(2):200– 208. https://doi.org/10.1080/14615517.2024.2318684 Villa F, Ceroni M, Bagstad K, Johnson G, Krivov S. 2009. “ARIES"
+  },
+  {
+   "url": "https://bioecon-network.org/pages/11th_2009/Villa.pdf%3E",
+   "host": "bioecon-network.org",
+   "kind": "external",
+   "anchor": "https://bioecon-net",
+   "page": 10,
+   "context": "(artificial intelligence for ecosystem services): a new tool for ecosystem services assessment, planning, and valua­ tion”. [last accessed 24 November]. https://bioecon-net work.org/pages/11th_2009/Villa.pdf> Wang YM, Yang JB, Xu DL. 2006. Environmental impact assessment using the evidential reasoning approach. Eur J Oper Res. 174(3):1885–1913. https://doi.org/10.1016/j. ejor.2004.09.059 Zhu M, Wu B, He Y, He Y. 2020. Land cover classification using high resolution satellite image based on deep learning. Int Archiv Photogrammetry, Remote Sens Spatial Inf Sci. 42:685–690."
+  },
+  {
+   "url": "https://doi.org/10.1016/j.ejor.2004.09.059",
+   "host": "doi.org",
+   "kind": "internal",
+   "anchor": "https://doi.org/10.1016/j.",
+   "page": 10,
+   "context": "(artificial intelligence for ecosystem services): a new tool for ecosystem services assessment, planning, and valua­ tion”. [last accessed 24 November]. https://bioecon-net work.org/pages/11th_2009/Villa.pdf> Wang YM, Yang JB, Xu DL. 2006. Environmental impact assessment using the evidential reasoning approach. Eur J Oper Res. 174(3):1885–1913. https://doi.org/10.1016/j. ejor.2004.09.059 Zhu M, Wu B, He Y, He Y. 2020. Land cover classification using high resolution satellite image based on deep learning. Int Archiv Photogrammetry, Remote Sens Spatial Inf Sci. 42:685–690."
+  }
+ ],
+ "counts": {
+  "pages": 10,
+  "words": 5969,
+  "links": 45,
+  "links_by_kind": {
+   "external": 20,
+   "internal": 24,
+   "download": 1
+  },
+  "tables": 1,
+  "pages_without_text": []
+ }
+}

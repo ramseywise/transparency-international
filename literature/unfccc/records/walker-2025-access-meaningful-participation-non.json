@@ -1,0 +1,206 @@
+{
+  "id": "walker-2025-access-meaningful-participation-non",
+  "citation": {
+    "authors": [
+      "Hayley Walker",
+      "Lisanne Groen"
+    ],
+    "year": 2025,
+    "title": "Access and meaningful participation of non-state actors in the UNFCCC process: path-dependencies in the era of 'mega-COPs'",
+    "venue_or_publisher": "Climate Policy (Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/14693062.2025.2531096",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How the UNFCCC process and non-state actors' (NSAs') expectations of it changed from 1997 to 2024, and why NSAs experience a material and perceived lack of meaningful participation in the post-Paris era of 'mega-COPs'.",
+  "data": "A dataset of 110 official UNFCCC texts: all documents under the agenda item 'Arrangements for Intergovernmental Meetings' (AIM) since 1997, from the UNFCCC archives, including NSA submissions to four formal reviews, secretariat synthesis, workshop reports and information notes, and Party conclusions and decisions. Also observations from the 2022 informal review of observer engagement (20 focus groups, 72 written submissions; one author co-facilitated it) and interviews with experts averaging 21.5 years' experience, lasting 60-90 minutes (details in Appendix 3, which was not available). Participation figures come from UNFCCC statistics and the COP28 list of participants.",
+  "method": "Qualitative, pragmatic and exploratory. First round of coding: documents coded for NSA requests for access (indicators: badges, recognition of constituencies, access to meetings, access to documents) or for meaningful participation (written inputs, speaking rights, side-events, advocacy actions, deliberative forums), and for actions taken in response. Second round: coding on mega-COP dynamics using the 2022 review observations and interviews. Abductive analysis within a path-dependence framework. The authors did not classify organisations or delegates by sector.",
+  "definitions": [
+    {
+      "term": "non-state actor (NSA)",
+      "definition": "A broad definition: NGOs and civil society, but also businesses and sub-state actors such as cities.",
+      "quote": "We employ a broad definition of NSAs, which includes not only non-governmental organizations (NGOs) and civil society, but also businesses and sub-state actors such as cities.",
+      "page": 3
+    },
+    {
+      "term": "NSA modes of participation",
+      "definition": "NSAs take part either as observers or as members of Party delegations.",
+      "quote": "the UNFCCC opens its doors to NSAs, who participate either as 'observers' or are included in Party delegations.",
+      "page": 3
+    },
+    {
+      "term": "admitted observer organisation",
+      "definition": "Admission criteria for organisations, which the authors say are interpreted broadly.",
+      "quote": "Organizations wishing to be admitted to the UNFCCC must have independent legal personality, non-profit status and competence in matters relating to the Convention.",
+      "page": 4
+    },
+    {
+      "term": "Party overflow",
+      "definition": "A badge category that until 2023 let Parties include delegation members without their names appearing on the official list of participants.",
+      "quote": "Until then, Party overflow badges allowed Parties to include participants in their delegation without their name appearing on the official list",
+      "page": 6,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 5, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "term": "meaningful participation",
+      "definition": "Taken from the UNFCCC 2022 review: being able to inform and influence decision-making and to hold two-way conversations with Parties, as opposed to simply gaining access.",
+      "quote": "'the possibility to inform and influence decision-making, to establish two-way conversations with Parties, convey concerns and contribute to the process with their expertise and experience' (UNFCCC, 2024, p. 25)",
+      "page": 5
+    },
+    {
+      "term": "Blue Zone / Green Zone",
+      "definition": "The Blue Zone is UN-controlled, hosts the negotiations and is open only to accredited participants. The Green Zone is provided by the Presidency for side events and is open to the public.",
+      "quote": "COPs are divided into two different zones: the UN-controlled 'Blue Zone', where the negotiations take place, and the 'Green Zone'",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "NSA access",
+      "indicator": "Four indicators: the ability to register for Blue Zone badges, recognition of constituencies, access to meetings, and access to key documents.",
+      "quote": "The first indicator we use to measure access is the ability of NSAs to register for badges that allow them access to the Blue Zone, where they can interact with Party delegates.",
+      "page": 5
+    },
+    {
+      "concept": "meaningful participation",
+      "indicator": "Written inputs, speaking rights, side-events, advocacy actions, and deliberative forums.",
+      "quote": "These are captured by the indicators 'written inputs' and 'speaking rights'.",
+      "page": 5
+    },
+    {
+      "concept": "NSAs inside Party delegations",
+      "indicator": "Party overflow badges, assumed (not measured) to include many NSAs.",
+      "quote": "While the lack of data makes reliable analysis impossible, our assumption is that this category includes a large number of NSAs.",
+      "page": 6
+    }
+  ],
+  "findings": [
+    {
+      "claim": "COP28 had 83,884 participants, of whom 25,360 were NSA delegates (citing UNFCCC 2023).",
+      "quote": "COP28 in late 2023 in Dubai was attended by 83,884 participants, of which 25,360 non-state actor (NSA) delegates (UNFCCC, 2023)",
+      "page": 3
+    },
+    {
+      "claim": "Party overflow was publicly reported for the first time in 2023, which explains the apparent jump in Party participation at COP28.",
+      "quote": "a previously hidden category known as 'Party overflow' was publicly reported in 2023 for the first time – this explains the seemingly huge jump in Party participation at COP28.",
+      "page": 6
+    },
+    {
+      "claim": "Party overflow badges were 27% of Party delegation numbers at COP23 and over 50% at COP28. The authors infer that NSA participation is growing faster than governmental participation.",
+      "quote": "these badges constituted 27% of the total Party delegation numbers at COP23 (Müller et al., 2021b, p. 23),while at COP28, they constituted over 50% (UNFCCC, 2023).",
+      "page": 6
+    },
+    {
+      "claim": "The UNFCCC sets no limits on whom states include in their delegations, which gives well-connected NSAs an incentive to enter through Party delegations.",
+      "quote": "the UNFCCC does not impose limits on who sovereign states can include in their delegations. This provides further incentives for well-connected NSAs to gain access via a Party delegation.",
+      "page": 6
+    },
+    {
+      "claim": "The authors cite a Kick Big Polluters Out analysis that counted Party overflow delegates and found that fossil fuel lobbyists at COP28 almost quadrupled from COP27.",
+      "quote": "An analysis of fossil fuel lobbyists at COP28, also taking Party overflow delegates into consideration, saw the number almost quadruple from COP27",
+      "page": 6
+    },
+    {
+      "claim": "Observers range from climate justice NGOs to fossil fuel lobbyists. Fossil fuel lobbyists' participation is cited as a key critique of the UNFCCC.",
+      "quote": "Observers to the UNFCCC are heterogenous in nature – from climate justice NGOs to fossil fuel lobbyists – and have diverse purposes of participation.",
+      "page": 4
+    },
+    {
+      "claim": "Demand for observer badges far exceeds supply. Allocation depends on venue capacity and on the number of badges Parties request.",
+      "quote": "NSA demand for access far outstrips the number of observer badges available (see Figure 2).",
+      "page": 6
+    },
+    {
+      "claim": "Party overflow participants are often NSAs without an active negotiating role. At COP28 they were over half of Party delegates (23,740). This is a finding, but it is stated alongside a recommendation to limit or remove the category.",
+      "quote": "These participants are often NSAs who do not play an active role in the negotiations, yet at COP28 constituted over half of all Party delegates – or 23,740 participants.",
+      "page": 11
+    },
+    {
+      "claim": "Recommendation, not a finding: pressure governments to limit or remove Party overflow badges, and investigate which actors benefit from them.",
+      "quote": "we encourage further investigation of 'Party overflow' badges to analyse which actors are benefitting at the expense of admitted observer organizations",
+      "page": 12,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 11, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "No reliable data on who holds Party overflow badges. The claim that they are mostly NSAs is an assumption, partly from the authors' own experience of holding such badges.",
+      "stated_by_authors": true,
+      "quote": "While the lack of data makes reliable analysis impossible, our assumption is that this category includes a large number of NSAs.",
+      "page": 6
+    },
+    {
+      "point": "The argument does not fit NSAs who attend for networking or non-negotiating functions rather than to influence decisions.",
+      "stated_by_authors": true,
+      "quote": "One important limitation of our argument is that many NSAs attend the COP with no intention of becoming core players and influencing decision-making",
+      "page": 12
+    },
+    {
+      "point": "The approach is exploratory and pragmatic. It aims at useful knowledge, not firm validity claims.",
+      "stated_by_authors": true,
+      "quote": "It is explorative in nature, and the new insights we present in our analysis are intended as the basis for further development in future research.",
+      "page": 5
+    },
+    {
+      "point": "Interview quotes are anonymised and not attributed to individuals, and interviewees do not necessarily endorse the authors' arguments.",
+      "stated_by_authors": true,
+      "quote": "in order to preserve their anonymity, quotes are not individually attributed.",
+      "page": 6
+    },
+    {
+      "point": "The source gives two COP28 Party overflow counts: 23,774 in the key policy insights (p.2) and 23,740 in the conclusions (p.11). The fossil fuel lobbyist figure is cited from an advocacy release (Kick Big Polluters Out), not produced by the authors, and they give no method for it.",
+      "stated_by_authors": false,
+      "quote": "'Party overflow' badges, of which 23,774 were issued at COP28.",
+      "page": 2
+    },
+    {
+      "point": "The source does not define 'business', 'fossil fuel' or 'lobbyist', and classifies no participants by sector. It does not address the business constituency (BINGO) or conflict-of-interest rules, beyond citing Dambacher et al. (2020) on fossil fuel lobbyists.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC AIM document dataset (110 texts)",
+      "what_it_is": "The authors' corpus of official texts under 'Arrangements for Intergovernmental Meetings' since 1997, from the UNFCCC archives. Described in Appendix 1 (supplementary, not read).",
+      "page": 5
+    },
+    {
+      "name": "UNFCCC COP28 list of participants (UNFCCC, 2023)",
+      "what_it_is": "Official participant list, the source of the COP28 totals and Party overflow numbers.",
+      "page": 3
+    },
+    {
+      "name": "UNFCCC statistics on non-Party stakeholders' participation and in-session engagement",
+      "what_it_is": "Source of Figure 2 (badge nominations vs confirmations).",
+      "page": 9
+    },
+    {
+      "name": "Kick Big Polluters Out (2023), Record number of fossil fuel lobbyists at COP28",
+      "what_it_is": "Advocacy analysis counting fossil fuel lobbyists at COP28, including Party overflow delegates.",
+      "page": 6
+    },
+    {
+      "name": "UNFCCC (2024) Project report: Process to strengthen observer engagement",
+      "what_it_is": "Report of the 2022 review of observer engagement (20 focus groups, 72 submissions).",
+      "page": 5
+    },
+    {
+      "name": "Dambacher, Stilwell & McGee (2020), Clearing the air: Avoiding conflicts of interest within the UNFCCC",
+      "what_it_is": "Cited source on fossil fuel lobbyists and conflicts of interest.",
+      "page": 3
+    },
+    {
+      "name": "Müller et al. (2021b)",
+      "what_it_is": "Cited source for the Party overflow share (27% at COP23) and Party delegation growth.",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 32 of 70 passages, 4000 of 8218 words, from pages 1-7, 11-12, 14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: fossil, lobby, business, BINGO, industry, corporat, defin, conflict of interest, limitation, proxy, indicator, refers to, we understand, classif, Party overflow. Read the passages that matched and had not been read: pp. 2-4 (key policy insights, introduction, the end of the NSA definition, admission criteria), p. 6 (plateau pattern), pp. 10-12 (framing reproduction, conclusions, notes) and reference-list entries on pp. 13-14. No matches for BINGO, corporat, industry, proxy or classif. Pages 8-10 were read only where they matched. Appendices 1-3 (supplementary material) were not available."
+}

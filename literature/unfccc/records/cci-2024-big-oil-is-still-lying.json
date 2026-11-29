@@ -1,0 +1,152 @@
+{
+  "id": "cci-2024-big-oil-is-still-lying",
+  "citation": {
+    "authors": [
+      "Center for Climate Integrity"
+    ],
+    "year": 2024,
+    "title": "Big Oil Is Still Lying: Five Ways the Fossil Fuel Industry Deceives the Public and Policymakers About its Ongoing Climate Destruction (title from the PDF; 'Big Oil Is Still Lying' taken from the source id; the report URL is climateintegrity.org/big-oil-lies-report)",
+    "venue_or_publisher": "Center for Climate Integrity",
+    "doi_or_url": "climateintegrity.org/big-oil-lies-report",
+    "type": "advocacy / NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "To document five tactics that big oil and gas companies (mainly ExxonMobil, Shell, BP, Chevron) use to mislead the public and policymakers about climate action, and to serve as a guide for recognising and countering them.",
+  "data": "Secondary material: company advertisements, press releases and statements, U.S. House Oversight Committee documents and hearing testimony (2021-2022), news reports, and third-party analyses (InfluenceMap, Climate Action 100+, Oil Change International, Production Gap Report 2023, among others). Examples run roughly 2016-2024. No dataset of its own, no sample size.",
+  "method": "A narrative compilation of illustrative cases, grouped under five 'lies' (clean energy investment, decreasing emissions, climate 'solutions', supporting climate action, blaming consumers). It sets no classification procedure and does not count anything itself. The COP lobbyist figures are cited from Guardian articles.",
+  "definitions": [
+    {
+      "term": "front groups (used for industry trade associations and allied groups)",
+      "definition": "Trade associations and allied groups to which oil companies hand off lobbying against climate policy, so that the companies keep an acceptable public image. Given as a description, not a formal definition.",
+      "quote": "Big Oil companies often delegate their dirty lobbying to front groups and other industry allies to maintain a more socially acceptable public image.",
+      "page": 18
+    },
+    {
+      "term": "deceptive front groups",
+      "definition": "Groups with environmentally friendly names whose funding can be traced to fossil fuel-funded organisations.",
+      "quote": "groups with eco-friendly sounding names, such as Protect Our Coast New Jersey and Save Our Beach View, have urged local residents and officials to oppose new wind energy infrastructure",
+      "page": 20
+    },
+    {
+      "term": "Scope 3 emissions",
+      "definition": "Emissions from a company's products.",
+      "quote": "reduce emissions from its prod­ ucts — known as Scope 3 emissions, which make up 83% of the company’s total emissions",
+      "page": 9
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel industry links of front groups",
+      "indicator": "Funding traced to fossil fuel-funded organisations",
+      "quote": "The funding of these groups has been traced back to fossil fuel-funded organizations like the Caesar Rodney Institute and the American Fuel and Pet­ rochemical Manufacturers.",
+      "page": 20
+    },
+    {
+      "concept": "company ties to obstructive trade associations",
+      "indicator": "Membership of trade associations (e.g. the API members list) and executives sitting on association boards",
+      "quote": "Shell, Exxon, Chevron, and BP are all members of API,82 which strongly opposes greenhouse gas emissions regulations, carbon taxes, and renewable energy standards.",
+      "page": 20
+    },
+    {
+      "concept": "obstructive trade associations",
+      "indicator": "Lobbying records and advertising spending, as analysed by InfluenceMap (cited)",
+      "quote": "two of the most obstructive trade associations on climate policy in the nation, according to lobbying records and advertising expenditures analyzed by InfluenceMap.",
+      "page": 19
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Citing the Guardian, it reports that the oil and gas industry sent 636 lobbyists to the 2022 UN climate talks (COP27), the second largest delegation after the UAE's.",
+      "quote": "In 2022, the oil and gas industry sent 636 lobbyists to the UN climate talks — the second largest delegation, rivaled only by representatives for the United Arab Emirates.",
+      "page": 21
+    },
+    {
+      "claim": "Citing the Guardian, it reports 2,456 fossil fuel lobbyists at COP28 in Dubai in 2023.",
+      "quote": "That number pales in comparison to the record-setting 2,456 fossil fuel lobbyists recorded at COP28 in Dubai in 2023.",
+      "page": 21
+    },
+    {
+      "claim": "It presents lobbying as a way for oil companies to keep their executives out of view while they protect the status quo.",
+      "quote": "outsource the protection of the status quo to a legion of lobbyists.",
+      "page": 21
+    },
+    {
+      "claim": "Citing an Unearthed/HuffPost investigation, it reports that Shell and BP belonged to at least eight anti-climate trade organisations that their public lobbying reports did not disclose.",
+      "quote": "Shell and BP were still active members of at least eight trade organizations lobbying against climate measures — ties that were not disclosed in public lobbying reports.",
+      "page": 20
+    },
+    {
+      "claim": "Oil majors use trade associations such as the API as stand-ins in policy debates (based on statements by a former Exxon lobbyist).",
+      "quote": "The oil industry, according to McCoy, often employs its trade associations, such as the American Petroleum Institute (API), to serve as so-called “whip­ ping boy[s],”",
+      "page": 19
+    },
+    {
+      "claim": "Oil major executives hold leadership positions in obstructive trade associations (NAM, U.S. Chamber of Commerce).",
+      "quote": "major oil and gas corporations and their execu­ tives are key players in leadership positions at industry trade associations that act as roadblocks to climate policy progress.",
+      "page": 19
+    },
+    {
+      "claim": "Citing InfluenceMap, it reports that more than 80% of the CCS policies oil and gas companies advocated in 2021-2023 do not align with IPCC science.",
+      "quote": "more than 80% of CCS policies that oil and gas companies advocated for from 2021 to 2023 do not align with the climate science accepted by the UN Intergovernmental Panel on Climate Change.",
+      "page": 16
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors say the report covers only a small part of industry tactics.",
+      "stated_by_authors": true,
+      "quote": "it’s just a small glimpse at their ongoing efforts to mislead the public.",
+      "page": 25
+    },
+    {
+      "point": "Many examples are U.S.-centred, clustered around the Inflation Reduction Act of 2022.",
+      "stated_by_authors": true,
+      "quote": "Many of the examples cited in this report take place in the lead up to the pas­ sage of the Inflation Reduction Act of 2022.",
+      "page": 4
+    },
+    {
+      "point": "The COP lobbyist counts are taken from news articles. The report does not say how 'fossil fuel lobbyists' were defined or identified. It is an advocacy report, not peer reviewed, and has no methods section.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 21
+    },
+    {
+      "point": "No author names are given. Attribution is to the organisation only.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "American Petroleum Institute members list",
+      "what_it_is": "API membership page, cited as evidence of company membership (footnote 82)",
+      "page": 20
+    },
+    {
+      "name": "InfluenceMap analyses (Corporate Climate Policy Footprint 2021; API profile; NAM board report)",
+      "what_it_is": "Third-party ratings of company and trade association climate lobbying",
+      "page": 19
+    },
+    {
+      "name": "Guardian articles on fossil fuel lobbyists at COP27 and COP28",
+      "what_it_is": "Source of the counts of 636 and 2,456 fossil fuel lobbyists (footnotes 89, 90)",
+      "page": 21
+    },
+    {
+      "name": "U.S. House Committee on Oversight and Reform fossil fuel documents (2021-2022)",
+      "what_it_is": "Internal industry documents and hearing transcripts used as evidence",
+      "page": 8
+    },
+    {
+      "name": "Climate Action 100+ company assessments",
+      "what_it_is": "Benchmark assessments of Exxon and Chevron climate goals",
+      "page": 11
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 46 of 102 passages, 3993 of 7914 words, from pages 1-8, 10-21, 23-25 of 26; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, methodolog, COP, UNFCCC, delegat, observer, conflict of interest, front group, classif. Read the full blocks of the pages with matches or passages left out by the chunk file: pages 3, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 (page 26 is empty). Found no definition of 'fossil fuel lobbyist' or of business or delegate categories, no methods section and no stated proxy for COP participants."
+}

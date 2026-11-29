@@ -1,0 +1,233 @@
+{
+  "id": "doi-10-1016-j-erss-2018-11-017",
+  "citation": {
+    "authors": [
+      "Marco Grasso"
+    ],
+    "year": 2019,
+    "title": "Oily politics: A critical assessment of the oil and gas industry's contribution to climate change",
+    "venue_or_publisher": "Energy Research & Social Science 50 (2019) 106-115, Elsevier",
+    "doi_or_url": "https://doi.org/10.1016/j.erss.2018.11.017",
+    "type": "journal article (review)",
+    "peer_reviewed": "yes"
+  },
+  "question": "What role the oil and gas industry has played in climate change: directly through greenhouse gas emissions and indirectly through funding and promoting climate denial. The aim is to lay the groundwork for analysing the moral and political implications for oil and gas companies and for climate policy.",
+  "data": "A narrative review of scientific peer-reviewed articles, books and reports; news pieces (e.g. The Guardian, The New Yorker, Reuters); and other non-scientific sources (e.g. Chatham House, InsideClimate News, Union of Concerned Scientists) from roughly the last thirty years. Company tables come from secondary sources: company websites and refs [31,32] for NOC ownership; revenues for 2016; production and reserves for 2015 from ref [27]; emissions for 1988-2015 from The Carbon Majors Database 2017 Dataset Release. Figures on denial funding come from Greenpeace's 'Exxonsecrets' for 1998-2014.",
+  "method": "A narrative review that gives 'an exploratory evaluation' of the literature. Sources were selected for 'authoritativeness', independence, reliability and rigour. The author does not identify or classify organisations himself. He describes the industry structure as privately-owned International Oil Companies (IOCs) and state-owned National Oil Companies (NOCs), labels each company in Tables 2-5 IOC or NOC, and reuses the Carbon Majors Database (Heede) to attribute emissions to companies. There is no analysis of COP or UNFCCC participation.",
+  "definitions": [
+    {
+      "term": "oil and gas industry",
+      "definition": "The major oil and gas companies: large multinational companies that explore, produce, refine and distribute conventional oil, unconventional oil and unconventional liquids.",
+      "quote": "those large multinational companies that engage in the exploration, production, refinement, and distribution of hydrocarbons, i.e. 'conventional oil' 'unconventional oil', and 'unconventional liquids'.",
+      "page": 2
+    },
+    {
+      "term": "oil and gas industry (exclusions)",
+      "definition": "Excludes 'independents' (smaller upstream-only companies) and 'oilfield service companies', because the author judges them irrelevant to global emissions and denial.",
+      "quote": "This analysis excludes two other types of oil and gas companies, given their irrelevance in terms of contribution to global GHG emissions and to climate denial",
+      "page": 2
+    },
+    {
+      "term": "oil and gas industry (coal excluded)",
+      "definition": "The coal industry is deliberately left out of scope, despite its emissions and its role in denial.",
+      "quote": "It should also be specified that the coal industry, despite its substantial contribution in terms of GHG emissions ([21]: Table 4, 17) and its active involvement in the climate change denial campaign [9], is not considered",
+      "page": 2
+    },
+    {
+      "term": "conventional / unconventional oil / unconventional liquids",
+      "definition": "Conventional oil is crude oil, condensate and natural gas liquids. Unconventional oil is less accessible resources needing unconventional techniques (extra heavy oil, oil shale, oil sands, tight oil). Unconventional liquids are synthetic hydrocarbons (coal-to-liquids, gas-to-liquids, biofuels).",
+      "quote": "unconventional liquids are those liquid hydrocarbons produced synthetically, such as coal-to-liquids, gas-to-liquids, and biofuels",
+      "page": 2
+    },
+    {
+      "term": "International Oil Companies (IOCs)",
+      "definition": "Private entities whose business covers the full cycle from exploration to distribution.",
+      "quote": "IOCs are private entities whose business operations traditionally cover the full cycle from exploration, through production and refinement, to distribution of petroleum products.",
+      "page": 3
+    },
+    {
+      "term": "National Oil Companies (NOCs)",
+      "definition": "Structured like IOCs but fully or largely owned by a state.",
+      "quote": "NOCs are by and large similarly structured, but they are fully or largely owned by a state.",
+      "page": 3
+    },
+    {
+      "term": "carbon majors",
+      "definition": "The world's largest public and private investor-owned, state-owned and government-run oil and gas, coal and cement producers, following the term used by Heede and colleagues.",
+      "quote": "'Carbon majors', as these studies term the big carbon business, are the world's largest public and private investor-owned, state-owned, and government-run oil and gas, coal, and cement producers.",
+      "page": 5
+    },
+    {
+      "term": "scope 1 / scope 3 emissions",
+      "definition": "Following the WRI GHG Protocol as used for Table 5: scope 1 is direct combustion; scope 3 is downstream combustion of the oil and gas the companies distribute.",
+      "quote": "scope 1 emissions refer to direct oil and gas combustions; scope 3 emissions originate from the downstream combustion (for energy and non-energy purposes) of oil and gas that they have distributed",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "IOC vs NOC typology",
+      "indicator": "State ownership share, taken from company websites and secondary sources (Table 1)",
+      "quote": "Table 1 Largest National Oil Companies' Ownership. Source: Companies' websites; [31,32].",
+      "page": 3
+    },
+    {
+      "concept": "Size or importance of oil and gas companies",
+      "indicator": "Rankings by 2016 revenues, 2015 production and 2015 reserves (Tables 2-4), each company labelled IOC or NOC",
+      "quote": "Table 2 Oil and gas companies by revenues, 2016 (US$ million). Source: Data taken from [32].",
+      "page": 4
+    },
+    {
+      "concept": "Contribution to climate change (direct)",
+      "indicator": "Scope 1 + 3 emissions for 1988-2015 attributed to companies in the Carbon Majors Database",
+      "quote": "Source: Elaboration from The Carbon Majors Database – 2017 Dataset Release.",
+      "page": 6
+    },
+    {
+      "concept": "Carbon majors' emissions",
+      "indicator": "The carbon content of fuels marketed, plus process, flaring, venting, own-use and fugitive emissions",
+      "quote": "The emissions traced to carbon majors are calculated based on the carbon content of fuels marketed (subtracting non-energy uses), carbon dioxide from cement production process, carbon dioxide from flaring, venting, own fuel use",
+      "page": 6
+    },
+    {
+      "concept": "Involvement in climate denial",
+      "indicator": "Funding of climate denial organisations as recorded in Greenpeace's Exxonsecrets database, which is built from company documents",
+      "quote": "this database uses data from the company's official documents (covering the years 1998-2014).",
+      "page": 8
+    },
+    {
+      "concept": "Obstruction through associations",
+      "indicator": "Membership or leadership in trade associations and industry groups that spread disinformation (cited from ref [35])",
+      "quote": "'maintain membership – and in many cases have leadership positions – in trade associations and other industryaffiliated groups that spread disinformation about climate science and/ or seek to block climate action'",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The 100 currently active carbon majors account for 62% of global industrial CO2 and methane emissions from 1751 to 2015 (Heede, as cited).",
+      "quote": "62% of the global industrial emissions of carbon dioxide and methane from 1751 to 2015 can be traced to the activities of 100 currently active carbon majors",
+      "page": 5
+    },
+    {
+      "claim": "The 60 largest oil and gas companies contributed more than 40% of global cumulative industrial emissions in 1988-2015. The top 10 contributed almost 22% and the top 20 more than 30%.",
+      "quote": "The biggest 60 oil and gas companies contributed to more than 40% of global cumulative industrial emissions in the period 1988–2015; the top 10 accounted for almost 22%",
+      "page": 6
+    },
+    {
+      "claim": "NOCs control roughly 90% of world oil and gas reserves and 75% of production.",
+      "quote": "currently NOCs control roughly 90% of the world's oil and gas reserves, while in 1970 they had access to only 1% of such reserves",
+      "page": 3
+    },
+    {
+      "claim": "Major IOCs used the Global Climate Coalition, a business advocacy group, to cast doubt on climate science and oppose emission cuts.",
+      "quote": "Through the Global Climate Coalition, the biggest IOCs cast doubt on the science of climate change and opposed policies against emission cuts.",
+      "page": 4
+    },
+    {
+      "claim": "Climate denial was largely US-based and limited to IOCs. It amounted to successful lobbying against climate policy, including ExxonMobil's efforts against US ratification of the Kyoto Protocol.",
+      "quote": "has meant successful lobbying against climate policy and regulations, with serious international repercussions, such as for instance ExxonMobil's effective efforts against the United States' ratification of the Kyoto Protocol.",
+      "page": 7
+    },
+    {
+      "claim": "The fossil fuel industry spent over $2 billion to influence US climate legislation in 2000-2016, ten times what environmental groups and renewable companies spent (cited).",
+      "quote": "between 2000 and 2016 the fossil fuel industry spent over $2 billion to influence climate legislation in the United States Congress [83], a sum 10 times larger",
+      "page": 7
+    },
+    {
+      "claim": "ExxonMobil funded 69 climate denial organisations in 1998-2014.",
+      "quote": "Over the period 1998–2014, the company funded 69 climate denial organisations.",
+      "page": 8
+    },
+    {
+      "claim": "Oil and gas companies are generally treated only as secondary agents in global climate governance (argument).",
+      "quote": "these companies are generally considered only as secondary agents in global climate governance.",
+      "page": 6
+    },
+    {
+      "claim": "Several NOCs (CNPC, Pemex, Petrobras, Statoil, Saudi Aramco) joined the Oil and Gas Climate Initiative, a voluntary industry alliance.",
+      "quote": "some of them (CNPC, Pemex, Petrobras, Statoil, Saudi Aramco) eventually joined the 'Oil and Gas Climate Initiative', a voluntary alliance",
+      "page": 4
+    },
+    {
+      "claim": "Recommendation, not a finding: oil and gas companies should be placed at the centre of climate policy as primary agents, and fossil fuels treated as a harmful product like tobacco.",
+      "quote": "should place these companies at the centre of the climate debate as primary agents of climate policy.",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Sources were chosen for authoritativeness within the scientific consensus, so the review may appear biased toward the mainstream narrative.",
+      "stated_by_authors": true,
+      "quote": "the article at first sight might seem biased toward the – so to speak – orthodox and politically correct narrative of climate change.",
+      "page": 2
+    },
+    {
+      "point": "Shareholder resolutions, lawsuits and similar issues are not examined, for reasons of space.",
+      "stated_by_authors": true,
+      "quote": "are not thoroughly examined because of space constraints.",
+      "page": 2
+    },
+    {
+      "point": "The methane emissions of the oil and gas industry cannot be separated from those of other producers, and they may be underestimated in Heede's data.",
+      "stated_by_authors": true,
+      "quote": "Unfortunately, it is not possible here to disaggregate the specific contribution of the oil and gas industry.",
+      "page": 6
+    },
+    {
+      "point": "Evidence on denial is US-centric because public information is more available there.",
+      "stated_by_authors": true,
+      "quote": "Such 'Americanness' results from the greater availability of public information regarding engagement in denial efforts",
+      "page": 7
+    },
+    {
+      "point": "The scope leaves out coal, independents and oilfield service companies, so the article's 'oil and gas industry' is narrower than 'fossil fuel-linked'.",
+      "stated_by_authors": true,
+      "quote": "This analysis excludes two other types of oil and gas companies",
+      "page": 2
+    },
+    {
+      "point": "The article does not address COP or UNFCCC participation, delegations, badges or observers. Its only mention of delegates is the 1992 Rio Conference.",
+      "stated_by_authors": false,
+      "quote": "during the Rio Conference, heads of state and delegates were officially informed about a global scientific consensus",
+      "page": 4
+    },
+    {
+      "point": "Most quantitative claims are taken from secondary sources (Heede, Exxonsecrets, news reports) and were not produced by the author.",
+      "stated_by_authors": false,
+      "quote": "These figures, as already emphasised, are reported by Greenpeace's website 'Exxonsecrets'",
+      "page": 8
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "The Carbon Majors Database – 2017 Dataset Release (CDP / Heede)",
+      "what_it_is": "Company-level attribution of historical industrial emissions to investor-owned, state-owned and government-run fossil fuel and cement producers. It is used for Table 5.",
+      "page": 6
+    },
+    {
+      "name": "Exxonsecrets (Greenpeace)",
+      "what_it_is": "A database of ExxonMobil's funding of climate denial organisations, built from company documents (1998-2014).",
+      "page": 8
+    },
+    {
+      "name": "Tables 1-5 (IOC/NOC lists)",
+      "what_it_is": "The largest oil and gas companies by ownership, revenues, production, reserves and emissions, each labelled IOC or NOC.",
+      "page": 3
+    },
+    {
+      "name": "DeSmog UK Greenwash database",
+      "what_it_is": "Records funding of UK community activities, awards and events by BP, Shell, ExxonMobil, Total and Chevron (2016-17).",
+      "page": 7
+    },
+    {
+      "name": "Oil and Gas Climate Initiative",
+      "what_it_is": "A voluntary industry alliance whose named members include several NOCs.",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 31 of 113 passages, 3977 of 12687 words, from pages 1-10 of 10; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, observer, lobby, conflict of interest, badge, defin, we understand, refers to, means, proxy, indicator, limitation, classif, trade association, IOC/NOC, Table 1, Kyoto, ALEC, Exxonsecrets, Global Climate Coalition, think tank, Paris, 'not possible', 'space constraints'. No match for COP, UNFCCC, observer, badge, conflict of interest or classif. As a result I read the body text of pages 2 (footnotes 1-2, the coal exclusion), 3 (IOC/NOC definitions, Table 1), 4 (Tables 2-4, Rio delegates, Global Climate Coalition), 5, 6 (footnotes 5-9, Table 5), 7 (footnotes 10-16) and 8 (footnotes 17-20). I did not read pages 9-10 (references) beyond the chunk passages."
+}

@@ -1,0 +1,125 @@
+{
+  "id": "doi-10-1017-s0007680519000321",
+  "citation": {
+    "authors": [
+      "Marten Boon"
+    ],
+    "year": 2019,
+    "title": "A Climate of Change? The Oil Industry and Decarbonization in Historical Perspective",
+    "venue_or_publisher": "Business History Review 93 (Spring 2019): 101–125, Cambridge University Press / President and Fellows of Harvard College",
+    "doi_or_url": "https://doi.org/10.1017/S0007680519000321",
+    "type": "journal article (historical review)",
+    "peer_reviewed": "yes"
+  },
+  "question": "How the oil industry, mainly publicly listed U.S. and European multinational oil companies, responded to the pressure to decarbonize from the late 1980s onward, set against the industry's longer history of environmental regulation.",
+  "data": "Secondary literature and company documents (annual and sustainability reports of Shell, BP, Statoil and others), plus energy statistics (IEA, BP Statistical Review). Focus on eight top U.S. and European public oil and gas companies (Table 1, from Forbes 2018 ranking and Forbes 2016 production list). Period roughly 1970s to 2018. No COP participant or delegation data.",
+  "method": "Qualitative historical narrative 'based on extensive secondary material'. Companies were chosen for scale (Table 1 ranks by market value, revenue and production) and membership of the group of major carbon emitters. The article does not classify organisations or delegates and does not count COP participants.",
+  "definitions": [
+    {
+      "term": "decarbonization",
+      "definition": "Eradication of anthropogenic CO2 emissions.",
+      "quote": "Decarbonization—the eradication of anthropogenic carbon dioxide (CO2) emissions—is necessary to keep global warming from reaching levels that endanger ecosystems and human lives.",
+      "page": 1
+    },
+    {
+      "term": "Global Climate Coalition (GCC)",
+      "definition": "Described as a business advocacy group of U.S. fossil fuel industries, set up in 1989.",
+      "quote": "the Global Climate Coalition (GCC), a business advocacy group of U.S. fossil fuel industries, established in 1989.",
+      "page": 9
+    },
+    {
+      "term": "scope 1 emissions",
+      "definition": "The oil industry's own emissions, excluding emissions from the use of its products.",
+      "quote": "so-called scope 1 emissions that exclude emissions from the use of its products",
+      "page": 16
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "major (multinational) oil companies chosen for study",
+      "indicator": "Publicly listed U.S. and European oil companies ranked by market value, revenue and hydrocarbon production (Forbes lists), and membership of the roughly one hundred major carbon emitters (Carbon Majors)",
+      "quote": "the article focuses on publicly listed U.S. and European multinational oil companies because of their global scale and presence across energy value chains (Table 1).",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Business advocacy groups have been admitted as observers to UNFCCC meetings and COPs since the 1992 Earth Summit.",
+      "quote": "From the Earth Summit onward, moreover, business advocacy groups were allowed as observers to attend the subsequent meetings and conferences of the parties that were held under the UNFCCC.",
+      "page": 12
+    },
+    {
+      "term_note": "",
+      "claim": "Through its access to UNFCCC meetings the oil industry gained influence and helped secure flexible, market-based mechanisms instead of mandatory emission limits.",
+      "quote": "Through its access to the UNFCCC meetings, the industry gained an inﬂuential voice in the global climate regime, contributing to the adoption of ﬂexible, market-based mechanisms rather than mandatory emissions limits",
+      "page": 15
+    },
+    {
+      "claim": "Oil companies lobbied for CCS to be included in the Clean Development Mechanism, which was agreed at COP17 in Durban in 2011.",
+      "quote": "oil companies lobbied intensively for the inclusion of CCS projects in the Kyoto Protocol’s Clean Development Mechanism, which was accomplished during the UNFCCC 2011 Conference of the Parties in Durban.",
+      "page": 16
+    },
+    {
+      "claim": "The industry's first response to climate change was collective denial, partly through the GCC; the industry as a whole opposed regulatory responses.",
+      "quote": "The ﬁrst response was to close ranks and deny the existence of human-made climate change, such as through the Global Climate Coalition (GCC)",
+      "page": 9
+    },
+    {
+      "claim": "European oil companies (BP, Shell) left the GCC, supported Kyoto and adopted proactive climate strategies; U.S. companies, notably ExxonMobil, stayed opposed.",
+      "quote": "Companies such as BP and Shell began to acknowledge climate change, left the GCC, supported the Kyoto Protocol, and adopted voluntary measures to mitigate climate change.",
+      "page": 11
+    },
+    {
+      "claim": "Corporate influence has made corporate lobbying in the climate regime increasingly controversial.",
+      "quote": "Such instances of corporate inﬂuence have made corporate lobbying in the global climate regime increasingly controversial.",
+      "page": 15
+    },
+    {
+      "claim": "Overall, the industry's lobbying for flexibility produced a governance regime imposing little direct pressure on it, and little meaningful decarbonization has followed.",
+      "quote": "By actively lobbying for ﬂexibility and limited regulation, the oil industry contributed to a climate governance regime that imposed little direct pressure on the industry.",
+      "page": 24
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Broad overview only. The author says much work remains for business historians to place these aspects in context and understand their significance.",
+      "stated_by_authors": true,
+      "quote": "The article has touched on many different aspects of this question and it is clear that much work remains to be done by business historians",
+      "page": 24
+    },
+    {
+      "point": "Self-reported company emissions data lack transparency and comparability, which limits assessment of company progress.",
+      "stated_by_authors": true,
+      "quote": "transparency and comparability of self-reported results remain problematic.",
+      "page": 24
+    },
+    {
+      "point": "Rests on secondary material and covers only publicly listed U.S. and European oil majors (not state-owned or other fossil fuel firms). Gives no data on COP delegations, participants or badges, and no method for identifying fossil fuel-linked participants.",
+      "stated_by_authors": false,
+      "quote": "Based on extensive secondary material, the article focuses on publicly listed U.S. and European multinational oil companies",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: Top Eight U.S. and European Public Oil and Gas Companies",
+      "what_it_is": "ExxonMobil, Royal Dutch Shell, Chevron, Total, BP, Equinor, ConocoPhillips, ENI, with market value, revenue (Forbes Global 2000, 2018) and production (Forbes, 2016)",
+      "page": 5
+    },
+    {
+      "name": "Carbon Majors Database (CDP Carbon Majors Report 2017, Griffin) / Ekwurzel et al. 2017",
+      "what_it_is": "Cited source for the group of around one hundred major carbon emitters responsible for over half of cumulative CO2 emissions since 1980",
+      "page": 4
+    },
+    {
+      "name": "Industry advocacy groups named: International Emissions Trading Association, Carbon Pricing Leadership Coalition, WBCSD, Global Climate Coalition",
+      "what_it_is": "Business groups named as carrying the oil industry's climate positions (footnote 73) or as fossil fuel advocacy (GCC)",
+      "page": 15
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 36 of 113 passages, 3999 of 10400 words, from pages 1-7, 9-10, 12, 14-18, 21, 23-24 of 25; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, observer, delegat, lobby, conflict of interest, classif, COP, Conference of the Parties, Business History Review, Table 1, Global Climate Coalition, industry/business advocacy. Read as a result: p.1 (venue line), pp.3-5 (aims, structure, Table 1), pp.9-12 (GCC, Kyoto, observers), pp.14-16 (lobbying at UNFCCC, Durban CCS), p.24. No matches for delegat, conflict of interest, classif, proxy, indicator, or definitions of business presence at COPs."
+}

@@ -1,0 +1,124 @@
+{
+  "id": "tansey-2023-cold-homes-hot-profits",
+  "citation": {
+    "authors": [
+      "Rachel Tansey"
+    ],
+    "year": 2023,
+    "title": "Cold homes, hot profits: How polluters persuade politicians to put profits before people",
+    "venue_or_publisher": "Fossil Free Politics coalition",
+    "doi_or_url": "",
+    "type": "advocacy report (NGO coalition, five case studies)",
+    "peer_reviewed": "no"
+  },
+  "question": "How fossil fuel companies and lobby groups influenced European governments' responses to the 2022-23 energy crisis (EU, Italy, Czech Republic, UK, Spain), including windfall taxes, gas infrastructure and energy-poverty measures.",
+  "data": "Five case studies, 2022-2023. Sources include documents obtained from the European Commission (meeting minutes and letters, DG ENER), the European Commission Transparency Register (lobby spending of SEC Newgate EU's clients, 2019-2022), records of UK ministerial meetings (more than 210 OEUK and operator-member meetings in the year after the invasion), Spanish government data on State Lawyers, and media reports. Based on research by Fossil Free Parliament UK, Alliance against Energy Poverty Cataluña, Recommon IT and ReSet CZ. No sample size or period is stated overall.",
+  "method": "Qualitative case studies built from documents and counts of lobby meetings. No formal method or classification procedure is described. Organisations are labelled 'fossil fuel lobby group' or 'fossil fuel' companies by their sector (oil and gas production, coal, gas infrastructure, fossil-powered electricity) and by trade-association membership. They are not classified by any stated rule.",
+  "definitions": [],
+  "proxies": [
+    {
+      "concept": "fossil fuel lobby group",
+      "indicator": "Membership of oil and gas majors on the trade association's board or member list",
+      "quote": "IOGP – whose board of directors includes BP, ENI, Equinor, and ExxonMobil – presents itself to the Commission’s DG Energy as a trusted adviser",
+      "page": 3
+    },
+    {
+      "concept": "lobby consultancy paid by the fossil fuel industry",
+      "indicator": "Client list and declared payment ranges in the EU Transparency Register (clients such as IOGP, FuelsEurope, NGVA, Gasunie)",
+      "quote": "Brussels-based SEC Newgate EU was paid between €375,000 and €760,000 by the fossil fuel industry between 2019-2022 to lobby the EU.",
+      "page": 4
+    },
+    {
+      "concept": "fossil fuel lobbyist (individual)",
+      "indicator": "Being chief executive of a lobby consultancy whose clients include oil and gas companies",
+      "quote": "chose to appoint as adviser an experienced lobbyist whose company works for some of the world’s biggest oil and gas companies.",
+      "page": 4
+    },
+    {
+      "concept": "polluting / fossil-linked energy company",
+      "indicator": "Fossil fuel-powered electricity production and natural gas distribution; emissions ranking",
+      "quote": "among the top 10 most polluting companies in Spain, thanks to a combination of fossil fuel-powered electricity production and natural gas distribution.",
+      "page": 7
+    },
+    {
+      "concept": "fossil fuel industry access",
+      "indicator": "Count of meetings between officials or ministers and fossil fuel companies or lobby groups",
+      "quote": "OEUK and its North Sea operating members such as Equinor, Harbour Energy, BP, and Shell met with UK government ministers more than 210 times",
+      "page": 6
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Top European Commission officials met fossil fuel companies more than 200 times in the year after Russia's invasion of Ukraine.",
+      "quote": "top European Commission officials met with fossil fuel companies over 200 times, more than once every other day.",
+      "page": 3
+    },
+    {
+      "claim": "An industry advisory group with fossil fuel company members was set up to advise the Commission on gas supply and infrastructure.",
+      "quote": "the EU Energy Platform Industry Advisory Group was set-up to advise the Commission on new sources of non-Russian gas and new fossil fuel infrastructure in the EU.",
+      "page": 3
+    },
+    {
+      "claim": "DG ENER repeatedly invited IOGP to advise it.",
+      "quote": "Released documents also show that DG ENER has repeatedly invited the oil and gas lobby group to advise it.",
+      "page": 3
+    },
+    {
+      "claim": "Italy's energy minister appointed an adviser linked to an oil and gas lobby consultancy, who declared no conflicts of interest.",
+      "quote": "Maurizio Ravidà was appointed as “strategic communication expert” in February 2023, declaring no conflicts of interest.",
+      "page": 4
+    },
+    {
+      "claim": "OEUK and its members met UK ministers more than 210 times in a year, and the meetings doubled in the month the windfall tax was drafted.",
+      "quote": "OEUK and its operator members had twice as many meetings with government Ministers as it did in the month before or after.",
+      "page": 6
+    },
+    {
+      "claim": "The UK Fiscal Forum is an advisory group to the Treasury made up only of the oil and gas industry.",
+      "quote": "the ‘Fiscal Forum’, an oil and gas industry-only ‘advisory group’ to the Treasury that invites OEUK and its members to shape their own tax regime.",
+      "page": 6
+    },
+    {
+      "claim": "Revolving door: almost half of Spain's State Lawyers work in the private sector, and 13 are employed by the three electricity companies.",
+      "quote": "government data shows that almost half of Spain’s State Lawyers are working in the private sector.",
+      "page": 7
+    }
+  ],
+  "limitations": [
+    {
+      "point": "There is no public lobbyist register in the Czech Republic, so the frequency of company meetings with the government cannot be shown.",
+      "stated_by_authors": true,
+      "quote": "the absence of a public lobbyist registry in the country makes it difficult to prove the frequency of their meetings with the government.",
+      "page": 5
+    },
+    {
+      "point": "Lobby transparency in Spain is limited: only 10 per cent of MPs publish their lobby meetings.",
+      "stated_by_authors": true,
+      "quote": "A lack of lobby transparency in Spain keeps us in the dark about the frequency of meetings with these companies",
+      "page": 7
+    },
+    {
+      "point": "The report gives no methodology and no definition of 'fossil fuel lobby' or 'fossil fuel industry', and it does not cover COP or the UNFCCC. It is an advocacy publication with recommendations mixed into the text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "European Commission Transparency Register",
+      "what_it_is": "EU lobby register, used as the source of SEC Newgate EU's fossil fuel clients and payment ranges",
+      "page": 4
+    },
+    {
+      "name": "European Commission meeting minutes and correspondence (DG ENER), obtained through document requests",
+      "what_it_is": "Released documents on IOGP's meetings with and letters to the Commission",
+      "page": 3
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 29 of 39 passages, 3984 of 5173 words, from pages 1-9 of 10; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then I searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, methodolog, COP, UNFCCC, conflict of interest, delegat, observer, classif, transparency register, data, freedom of information, access to documents, LobbyFacts. The source text is short, so I read all page blocks in the text file (pages 1-10; page 10 is empty), including the passages left out of the selection on pages 2, 4, 5, 6 and 7. I also read the link-context entries that matched (pages 7-8). The search found no definition of the key terms, no methodology section, and no mention of COP, the UNFCCC, delegations or observers. Recommendations (page 8: a conflict of interest framework like the tobacco firewall, and Commission advisory groups free from corporate control) are the authors' advocacy, not findings."
+}

@@ -1,0 +1,194 @@
+{
+  "id": "kamijo-2020-eia-report-quality-japan",
+  "citation": {
+    "authors": [
+      "Tetsuya Kamijo",
+      "Guangwei Huang"
+    ],
+    "year": 2020,
+    "title": "Decision factors and benchmarks of EIA report quality for Japan's cooperation projects",
+    "venue_or_publisher": "Environment, Development and Sustainability 23:2552–2569 (2021; published online 25 March 2020), Springer Nature",
+    "doi_or_url": "https://doi.org/10.1007/s10668-020-00686-1",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Which of the possible factors decide the overall quality of EIA reports for JICA (Japan's cooperation) projects, what benchmarks mark a satisfactory report, and whether the effect of these factors can be confirmed in a causal model. Bears on Q2 (how effectiveness and report quality are measured and what drives them) and Q3 (public participation). It does not address Q1 (corruption or undue influence) or Q4 (climate and emissions).",
+  "data": "160 EIA/IEE reports prepared by JICA between 2001 and 2016, 10 a year for 16 years, chosen with a random number table from lists of each year's reports on the JICA Library website. The reports cover six sectors (transport, power, water resources, regional development, pollution control, agriculture) and six regions.",
+  "method": "One reviewer graded each report with the Lee–Colley review package. The package grades 4 areas, 17 categories and their subcategories from A to F (or N/A), and the grade at each higher level is an overall judgement, not an average. The paper names six possible factors, drawn from earlier studies and from consultation with researchers and practitioners: the JICA guidelines of 2004 and 2010 (tested by period), sector and region, project scale (EIA level vs IEE level), whether alternatives and public involvement were present, the number of public-involvement stages (PI0–PI3), and the number of alternatives and evaluation criteria. Each was tested with Kruskal–Wallis or Mann–Whitney U tests. Factors significant at p<0.01 then went into Ward's hierarchical cluster analysis and a decision-tree analysis (R rpart), which identified the decision factors. Scatter diagrams with regression lines gave the benchmarks. A covariance structure analysis (path model through scoping and mitigation) tested the causal effects. Letter grades A–F were converted to rank scores 6–1.",
+  "definitions": [
+    {
+      "term": "EIA report",
+      "definition": "The output of the EIA process",
+      "quote": "A product of the environmental impact assessment (EIA) process is an EIA report.",
+      "page": 1
+    },
+    {
+      "term": "EIA vs IEE (JICA)",
+      "definition": "Large-scale projects require a full EIA; small-scale projects require an initial environmental examination (IEE)",
+      "quote": "Large-scale projects require EIA, and small-scale projects require the initial environmental examination (IEE).",
+      "page": 2
+    },
+    {
+      "term": "Satisfactory report (grade C)",
+      "definition": "Lee–Colley grade C is the threshold for 'just satisfactory'; grades A–C count as satisfactory and D–F as unsatisfactory",
+      "quote": "C Can be considered just satisfactory despite omissions and/or inadequacies. D Parts are well attempted but must, as a whole, be considered just unsatisfactory because of omissions or inadequacies.",
+      "page": 4
+    },
+    {
+      "term": "Public involvement stages (PI0–PI3)",
+      "definition": "Four levels of public involvement: none; at the draft-report stage; at scoping and draft report; at scoping, between scoping and draft report, and at draft report",
+      "quote": "(1) no involvement (PI0); (2) involvement at the draft reporting stage (PI1); (3) involvement at the scoping and the draft reporting stages (PI2)",
+      "page": 5
+    },
+    {
+      "term": "Decision factors",
+      "definition": "The set of branching conditions in the decision tree that lead to the clusters of satisfactory reports",
+      "quote": "A set of branching conditions to reach the clusters of satisfactory reports could be the decision factors of EIA report quality.",
+      "page": 5
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA report quality",
+      "indicator": "Lee–Colley review package grades (A–F) for 4 areas: description of the development and environment; identification and evaluation of key impacts; alternatives and mitigation; communication of results",
+      "quote": "The quality of EIA reports was assessed and graded in accordance with the Lee–Colley review package (Lee et al. 1999)",
+      "page": 3
+    },
+    {
+      "term_note": "",
+      "concept": "Effectiveness of the EIA system",
+      "indicator": "Report quality, which the authors treat as likely to go with an effective EIA system, citing earlier studies",
+      "quote": "is likely to be associated with the effective EIA system (Sandham and Pretorius 2008; Pölönen et al. 2011; Momtaz and Kabir 2013; Gwimbi and Nhamo 2016)",
+      "page": 1
+    },
+    {
+      "concept": "Public involvement / public pressure",
+      "indicator": "Number of stages at which the public was involved (0–3); the authors read this as public pressure",
+      "quote": "The public involvement can represent the public pressure.",
+      "page": 15
+    },
+    {
+      "concept": "Will of project proponents",
+      "indicator": "Lee–Colley grade for alternatives (category 3.1)",
+      "quote": "The grade of alternatives can represent the will of project proponents.",
+      "page": 15
+    },
+    {
+      "concept": "Project funding",
+      "indicator": "Project scale (EIA level vs IEE level), taken to stand for the size of the funding",
+      "quote": "The study found that the presence of alternatives and public involvement were more important for improving the quality of reports than the project scale (funding).",
+      "page": 13
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Only 38% of reports (61 of 160) were satisfactory (A–C). None was graded A or F.",
+      "quote": "No reports were well performed (A grade), and no reports were very unsatisfactory (F grade). The number and percentage of satisfactory reports (A to C) were 61 and 38%.",
+      "page": 6
+    },
+    {
+      "claim": "The description parts scored better than the analysis parts. Impact identification, alternatives and mitigation, and communication were weaker.",
+      "quote": "Portions of description were better, while analysis was weak.",
+      "page": 6
+    },
+    {
+      "claim": "Quality differed significantly across the periods of the JICA guidelines, by project scale, by presence of alternatives and public involvement, by number of PI stages, and by number of alternatives and criteria. It did not differ by sector or region.",
+      "quote": "The effects on the quality by sector and region could not be recognized.",
+      "page": 7
+    },
+    {
+      "claim": "The decision tree identified the presence of alternatives and of public involvement as the decision factors of satisfactory reports.",
+      "quote": "The decision tree showed that the decision factors of satisfactory reports (Cluster 1 and Cluster 4) were the presence of alternatives and public involvement.",
+      "page": 8
+    },
+    {
+      "claim": "Satisfactory reports rose from 13% with no public involvement and 29% with one stage to 74% and 76% with two or three stages.",
+      "quote": "the regression lines of PI2 and PI3 showed an improvement in the quality of reports with the majority of reports at a satisfactory level (ditto 74% and 76%).",
+      "page": 13
+    },
+    {
+      "claim": "Public involvement improves quality only when the alternatives analysis is already satisfactory.",
+      "quote": "The public involvement may be effective in improving the quality of reports with satisfactory alternatives (grades A, B, and C) but not effective in the case of unsatisfactory alternatives (grades D, E, and F).",
+      "page": 13
+    },
+    {
+      "claim": "Benchmark: grade C for alternatives plus two stages of public involvement gives an overall grade of C (just satisfactory).",
+      "quote": "grade C of alternatives and two periods of public involvement could be the benchmarks for grade C (just satisfactory) in the overall quality of JICA reports.",
+      "page": 14
+    },
+    {
+      "claim": "In the causal model (R2=0.77), alternatives had a total effect of 0.54 on overall quality and public involvement 0.27, working mainly through scoping and mitigation.",
+      "quote": "The effect of alternatives on the report quality (0.54) was larger than that of public involvement (0.27)",
+      "page": 14
+    },
+    {
+      "claim": "Alternatives and public involvement mattered more for quality than project scale (funding).",
+      "quote": "The study found that the presence of alternatives and public involvement were more important for improving the quality of reports than the project scale (funding).",
+      "page": 13
+    },
+    {
+      "claim": "From earlier literature (not this study's finding): the factors said to influence report quality include consultants' experience, the review system, public pressure and proponents' ownership. Weak enforcement is the major problem in developing countries.",
+      "quote": "The factors influencing the report quality are legislation, the experience of consultants, the scale of projects, funds, access to data, study time, a review system, public involvement and public pressure",
+      "page": 2
+    }
+  ],
+  "limitations": [
+    {
+      "point": "A single reviewer graded all reports, although the Lee–Colley package advises two independent reviewers. The authors tried to reduce bias by random sampling, re-reviewing reports and using statistical tests.",
+      "stated_by_authors": true,
+      "quote": "However, it was not possible to have two independent reviewers for this study.",
+      "page": 3
+    },
+    {
+      "point": "The regression results on ordinal grades turned into rank scores should be read cautiously",
+      "stated_by_authors": true,
+      "quote": "the statistical results of regression analysis should be assessed cautiously (Healey 2009, p. 16).",
+      "page": 6
+    },
+    {
+      "point": "Comparative and case studies are needed to show the real effect of the two processes",
+      "stated_by_authors": true,
+      "quote": "Further research using comparative studies and case studies needs to be undertaken to show the actual effect of the two processes on the report quality.",
+      "page": 15
+    },
+    {
+      "point": "The causal model is presented as only one possible correct model",
+      "stated_by_authors": true,
+      "quote": "This causal model could be one of correct models.",
+      "page": 12
+    },
+    {
+      "point": "Scope: the sample is EIA reports from a single donor (JICA). The first author works at the JICA Research Institute, and the study was part of a JICA research project. The paper does not address corruption, undue influence, independence of review bodies, or climate and greenhouse-gas emissions.",
+      "stated_by_authors": false,
+      "quote": "This study was conducted as a part of the “Improving the Planning Stage of JICA Environmental and Social Considerations” research Project of the JICA Research Institute.",
+      "page": 15
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Lee–Colley review package (Lee et al. 1999, Occasional paper 55, University of Manchester)",
+      "what_it_is": "Review criteria (4 areas, 17 categories) and grading symbols A–F for assessing the quality of EIA reports",
+      "page": 3
+    },
+    {
+      "name": "JICA Library EIA reports 2001–2016",
+      "what_it_is": "The population the 160 sampled reports were drawn from; JICA publishes its EIA reports on its website",
+      "page": 3
+    },
+    {
+      "name": "JICA Guidelines for Environmental and Social Considerations (2004, 2010)",
+      "what_it_is": "Binding EIA guidelines whose introduction was tested as a factor affecting quality",
+      "page": 2
+    },
+    {
+      "name": "Sample sizes of earlier report-quality studies",
+      "what_it_is": "Comparison list of earlier report-quality reviews (Germany 145, Sri Lanka 130, UK 89, Bangladesh 40, Cambodia 39, South Africa 26, Zimbabwe 22, Nigeria 19)",
+      "page": 3
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 32 of 68 passages, 3996 of 7875 words, from pages 1-9, 12-18 of 18; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for: defin, refers to, we understand, means, proxy, indicator, limitation, limited, bias, corrupt, influence, political, consultant, independen, climate, greenhouse, emission, fossil, transparen, accountab, consultation, participation, public involvement, effectiveness. As a result I read the full text of pages 1-8 and 11-15 (including passages not in the chunk file on pages 2, 3, 5-8, 11-14) and the page 10 figure and table captions. The searches for corrupt, political, climate, greenhouse, emission, fossil, transparen and accountab found nothing. 'Independen' appears only for the single reviewer (p.3), and 'consultant' only in the literature list of quality factors (p.2) and in the references."
+}

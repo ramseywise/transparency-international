@@ -1,0 +1,212 @@
+{
+  "id": "supran-2022-three-shades-green-washing",
+  "citation": {
+    "authors": [
+      "Geoffrey Supran",
+      "Cameron Hickey",
+      "Kaitlyn Dowling",
+      "Abbie Richards",
+      "Algorithmic Transparency Institute"
+    ],
+    "year": 2022,
+    "title": "Three Shades of Green(washing): Content Analysis of Social Media Discourse by European Oil, Car, and Airline Companies",
+    "venue_or_publisher": "Working paper, Harvard University / Algorithmic Transparency Institute",
+    "doi_or_url": "",
+    "type": "working paper",
+    "peer_reviewed": "no"
+  },
+  "question": "A pilot study that tested a manual content-analysis coding scheme and identified the main narratives in the social media posts of EU-based 'fossil fuel interests' (oil and gas producers, car makers, airlines). It then compared those narratives with the companies' actual low-carbon commitments to judge whether the posts are greenwashing.",
+  "data": "33,969 organic posts collected 1 June to 31 July 2022 from 375 accounts of 22 EU-based companies on Facebook, Instagram, TikTok, Twitter and YouTube. Collection used CrowdTangle, the Twitter API, the PushShift API, the YouTube API and TikTok scraping. Filtered to English, general-channel posts from the EU or an unspecified region, which gave 2,416 posts; 2,325 were analysed. Low-carbon capital expenditure was taken from the companies' financial reports (H1 2022). Airline ratings came from InfluenceMap and the Transition Pathway Initiative.",
+  "method": "Companies were chosen per industry: the 5 largest EU-headquartered car makers and the 5 largest airlines by 2019 market capitalisation, and the 5 largest EU-headquartered oil, gas and coal producers by cumulative historical GHG emissions 1965-2018. Accounts were found through Google Knowledge Graph, company websites and manual platform search, and coded by channel type and region. Seven coders coded each post's text and visuals with a codebook of 145 variables in 14 thematic categories, using a custom integration of the Junkipedia platform. The codebook was refined over six rounds on a 229-post training set. Intercoder reliability was measured with Krippendorff's alpha (all variables above 0.70). Codes were then grouped into three 'master narratives'. Green-to-dirty ratios were compared with low-carbon capex, EV sales and policy-engagement ratings. Statistical tests of independence related the text codes to the visual codes.",
+  "definitions": [
+    {
+      "term": "fossil fuel interests",
+      "definition": "Includes coal, oil, gas, utility and car companies. In this study's sample: fossil fuel producers, car manufacturers and airlines.",
+      "quote": "fossil fuel interests (including coal, oil, gas, utility, and car companies) and libertarian businessmen abetted by public relations firms",
+      "page": 4
+    },
+    {
+      "term": "fossil fuel interests (sample scope)",
+      "definition": "The authors deliberately went beyond fossil fuel producers to include car companies and airlines.",
+      "quote": "we chose to investigate a variety of fossil fuel interests beyond just fossil fuel producers themselves",
+      "page": 7
+    },
+    {
+      "term": "Green Innovation",
+      "definition": "Text or visual discourse presenting a company as environmentally conscious or committed to low-carbon technology or innovation.",
+      "quote": "We define the ‘Green Innovation’ narrative as a combination of textual and/or visual discourses that present a company as environmentally-conscious, engaged in or committed to low-carbon technologies and/or technological innovation.",
+      "page": 18
+    },
+    {
+      "term": "Misdirection",
+      "definition": "Messaging about sports, fashion and social causes unrelated to the firm's core business.",
+      "quote": "We use the term ‘Misdirection’, by contrast, to characterize messaging about sports, fashion, and social causes unrelated to the firms’ core business operations.",
+      "page": 18
+    },
+    {
+      "term": "Business-as-Usual",
+      "definition": "Narratives describing or depicting core business operations and their outcomes.",
+      "quote": "we use ‘Business-as-Usual’ to refer to narratives describing and/or depicting those core business operations and any outcomes associated with them.",
+      "page": 18
+    },
+    {
+      "term": "greenwashing",
+      "definition": "Adopted from Nemes et al. (2021): misleading communications that induce false positive perceptions of environmental performance.",
+      "quote": "“intentionally, or not, induce false positive perceptions of an organization’s environmental performance”",
+      "page": 27
+    },
+    {
+      "term": "claim / executional greenwashing",
+      "definition": "Claim greenwashing: text that exaggerates how green a company is. Executional greenwashing: nature-evoking imagery that creates the same false impression without making a specific claim.",
+      "quote": "‘claim greenwashing’ (wherein textual claims exaggerate a company’s greenness) and ‘executional greenwashing’ (which does not make specific claims, but uses nature-evoking imagery",
+      "page": 27
+    },
+    {
+      "term": "Conflation",
+      "definition": "Following InfluenceMap (2020): leaving out climate change when talking about the environmental impacts of fossil fuels.",
+      "quote": "we define as the omission of climate change when talking about the environmental impacts of fossil fuels and energy",
+      "page": 31
+    },
+    {
+      "term": "organic content",
+      "definition": "Posts by an official company-controlled account, visible to followers. The authors treat all such posts as a form of paid promotion.",
+      "quote": "we consider all posts from the companies included in this research to be a form of paid promotion, even if they are not strictly “advertisements.”",
+      "page": 8
+    },
+    {
+      "term": "sportswashing",
+      "definition": "Quoted from the literature: using the positive image of sport to wash off negative associations.",
+      "quote": "“harness the positive impacts of sport to wash off negative associations with problems such as environmental degradation and human rights abuses”",
+      "page": 36
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "major fossil fuel producer",
+      "indicator": "Ranking of EU-headquartered oil, gas and coal producers by cumulative historical GHG emissions 1965-2018. The source is a personal communication from Richard Heede of the Climate Accountability Institute (ref. 45).",
+      "quote": "5 largest EU-headquartered oil, gas, and coal (excluding cement) producers by cumulative historical greenhouse gas emissions (1965-2018)",
+      "page": 7
+    },
+    {
+      "concept": "major car maker / airline",
+      "indicator": "2019 market capitalisation among EU-headquartered firms (ref. 44, Transition Pathway Initiative)",
+      "quote": "5 largest EU-headquartered airlines by 2019 market capitalization",
+      "page": 7
+    },
+    {
+      "concept": "company's real commitment to decarbonisation",
+      "indicator": "Share of capital expenditure going to low-carbon technologies (H1 2022, from quarterly financial reports)",
+      "quote": "Based on each company’s quarterly financial reports, we estimate that even their most recent reported expenditures, for the first half of 2022, average only 32%",
+      "page": 26
+    },
+    {
+      "concept": "airlines as fossil fuel-dependent",
+      "indicator": "Over 97% of airline GHG emissions come from oil-derived jet fuel (European Environment Agency), so airplane visuals were coded as Business-as-Usual",
+      "quote": "the European aviation industry is entirely fossil fuel-dependent: the European Environment Agency estimates that oil-derived jet fuel accounts for over 97% of airline greenhouse gas emissions",
+      "page": 29
+    },
+    {
+      "concept": "airline climate policy obstruction",
+      "indicator": "InfluenceMap engagement ratings (A to F) on EU aviation climate policy",
+      "quote": "Lufthansa scored a D- rating (on a scale of A to F)",
+      "page": 30
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Two-thirds of the posts carry a Green Innovation narrative: 72% for oil and gas, 60% for cars, 60% for airlines.",
+      "quote": "Two-thirds of oil and gas (72%), auto (60%), and airline (60%) companies’ social media posts paint a ‘Green Innovation’ narrative sheen on their ‘Business-as-usual’ operations",
+      "page": 3
+    },
+    {
+      "claim": "Fossil fuel producers' green posts roughly double the implied share of low-carbon activity compared with their capex (72% against 38%).",
+      "quote": "it almost doubles the implied extent of the companies’ low-carbon portfolios compared to reality (72% versus 38%)",
+      "page": 27
+    },
+    {
+      "claim": "The companies were almost silent on climate change during record heat: only 0.3% of posts mentioned it explicitly.",
+      "quote": "only a negligible handful (0.3%) making explicit reference to “climate change” or “global warming”",
+      "page": 5
+    },
+    {
+      "claim": "One in five posts (21%) carry the Misdirection narrative.",
+      "quote": "one-in-five (21%) of their posts offer a narrative of ‘Misdirection’",
+      "page": 5
+    },
+    {
+      "claim": "The results agree with DeSmog (2021) and InfluenceMap analyses of oil and gas communications.",
+      "quote": "Our results are also in line with those of the think tank InfluenceMap",
+      "page": 45
+    }
+  ],
+  "limitations": [
+    {
+      "point": "This is a pilot, proof-of-concept study that does not yet address most limitations of the field: time window, number and diversity of actors, platforms, and transparency of methods.",
+      "stated_by_authors": true,
+      "quote": "It does not yet address most of the limitations discussed above, but rather serves as a proof-of-concept scoping exercise",
+      "page": 5
+    },
+    {
+      "point": "The sample is not exhaustive: organic posts only, English only, a two-month window.",
+      "stated_by_authors": true,
+      "quote": "We recognize that this sample is not exhaustive",
+      "page": 8
+    },
+    {
+      "point": "Industry-level aggregation fits some companies better than others.",
+      "stated_by_authors": true,
+      "quote": "A limitation of this simplification is that it yields industry-level insights that are likely to be more applicable to some companies than others.",
+      "page": 14
+    },
+    {
+      "point": "The low-carbon capex figures probably overstate true low-carbon investment, because companies report it in aggregated categories. RWE data is missing for 2010-18.",
+      "stated_by_authors": true,
+      "quote": "Note that these figures likely overestimate true low-carbon investments.",
+      "page": 26
+    },
+    {
+      "point": "Intercoder reliability (alpha above 0.70) is described as acceptable for exploratory research only.",
+      "stated_by_authors": true,
+      "quote": "Having reached acceptable levels of intercoder reliability for exploratory research",
+      "page": 13
+    },
+    {
+      "point": "The source does not deal with COP or UNFCCC delegations, badges, observers, lobbyists at conferences, or conflict-of-interest rules. COP26 and COP21 appear only in titles in its reference list.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Climate Accountability Institute (Heede) cumulative emissions data",
+      "what_it_is": "Used to rank EU fossil fuel producers by cumulative emissions 1965-2018 (personal communication, ref. 45)",
+      "page": 7
+    },
+    {
+      "name": "Transition Pathway Initiative (Dietz et al. 2020)",
+      "what_it_is": "Source for market capitalisation and carbon performance of transport companies (ref. 44)",
+      "page": 7
+    },
+    {
+      "name": "InfluenceMap climate policy engagement ratings",
+      "what_it_is": "A-to-F ratings of airlines' engagement on EU aviation climate policy",
+      "page": 30
+    },
+    {
+      "name": "Junkipedia (Algorithmic Transparency Institute)",
+      "what_it_is": "Social media research platform used for coding",
+      "page": 13
+    },
+    {
+      "name": "Codebook / taxonomy (Table 1)",
+      "what_it_is": "145 variables in 14 thematic categories for coding posts",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 39 of 239 passages, 3994 of 18748 words, from pages 1-8, 10, 14-15, 17-19, 21, 23-24, 27, 29-31, 36, 44-46, 48, 50 of 54; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, lobby, observer, conflict of interest, limitation, intercoder, Krippendorff, 'we define', defin, future research, caveat, not exhaustive, scope of this, capital expenditure, and reference numbers 44/45. As a result I also read the full text of pages 4-5 (limitations list and objectives), 7 (company selection criteria), 8 (filters), 13 (coder training and intercoder reliability), 27 (capex footnotes), 45-47 (discussion), and reference entries 44-45. The search found no COP/UNFCCC delegation content: only COP26 and COP21 in reference titles (refs 39, 41, 42), and 'lobbying' only in general background on p.4 and p.30."
+}

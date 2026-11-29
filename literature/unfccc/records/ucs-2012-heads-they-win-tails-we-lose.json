@@ -1,0 +1,150 @@
+{
+  "id": "ucs-2012-heads-they-win-tails-we-lose",
+  "citation": {
+    "authors": [
+      "Union of Concerned Scientists, Scientific Integrity Program"
+    ],
+    "year": 2012,
+    "title": "Heads They Win, Tails We Lose: How Corporations Corrupt Science at the Public's Expense",
+    "venue_or_publisher": "Union of Concerned Scientists, Cambridge, MA",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How corporate interests improperly influence the science behind US federal decisions, what the Obama administration had done about it, and which reforms are still needed. The report covers US federal agencies, Congress and the courts, not the UNFCCC or COPs.",
+  "data": "A synthesis of earlier UCS investigations and surveys of federal scientists (for example a 2010 survey of FDA food safety scientists), reports by other public-interest groups, press coverage, and secondary data on lobbying and political spending from the Center for Responsive Politics. The report does not describe a single dataset, period or sample size.",
+  "method": "A narrative case-study review. Examples are grouped into types of influence (corrupting the science, shaping public perception, curbing federal agencies, influencing Congress, using the courts), followed by policy recommendations. The report gives no explicit rules for classifying organisations or individuals and no coding or counting procedure.",
+  "definitions": [
+    {
+      "term": "revolving door",
+      "definition": "Officials moving between senior government posts and regulated industries or corporations, which can lead to regulatory capture.",
+      "quote": "Officials shuttle between high-level government positions and regulated industries or corporations. This revolving door can lead to regulatory capture",
+      "page": 12
+    },
+    {
+      "term": "financial conflicts of interest (advisory panels)",
+      "definition": "Ties of panel members to companies that stand to win or lose from the committee's findings.",
+      "quote": "panel members often have undisclosed financial con­ flicts of interest: ties to companies that stand to win or lose based on the findings of these advi­ sory committees.",
+      "page": 12
+    },
+    {
+      "term": "reverse revolving door",
+      "definition": "Special-interest lobbyists taking jobs in congressional offices or committees.",
+      "quote": "In the “reverse revolving door,” special-interest lobbyists go to work for congressional offices or committees.",
+      "page": 35
+    },
+    {
+      "term": "front groups",
+      "definition": "Groups that corporations use to influence opinion and gain access to policy makers while appearing independent, often without disclosing their funding.",
+      "quote": "Corporations use front groups, public relations firms, and other paid consultants to influence pub­ lic opinion, undermine science, and gain access to policy makers while maintaining the illusion of inde­ pendence.",
+      "page": 27
+    },
+    {
+      "term": "lobbyist (recommended wider definition)",
+      "definition": "A recommendation, not a definition the report uses: the legal definition of lobbyist should be widened to cover people who give 'strategic advice'.",
+      "quote": "The definition of lobbyist should be expanded to include those who work for lob­ bying firms and give “strategic advice” on legisla­ tive advocacy.",
+      "page": 48
+    },
+    {
+      "term": "conflict-of-interest disclosure (recommended standard)",
+      "definition": "Recommended disclosure standard, quoted from Science: all financial affiliations, funding sources and financial relationships that could be seen as potential sources of bias.",
+      "quote": "the disclosure of “all financial affiliations, funding sources and financial relationships that could be perceived as potential sources of bias” (Science 2012).",
+      "page": 52
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "oil and gas industry lobbying effort",
+      "indicator": "Numbers of registered lobbyists and lobbying spending attributed to the oil and gas industry, taken from Center for Responsive Politics data",
+      "quote": "In 2009 and 2010, the industry employed 800 reg­ istered lobbyists and spent $175 million and $145 million on lobbying expenses, respectively (Center for Responsive Politics 2011d).",
+      "page": 34
+    },
+    {
+      "concept": "industry ties / conflict of interest of advisory panel members",
+      "indicator": "Being retained by an industry association (for example as an expert witness) or having ties to the industry concerned",
+      "quote": "The Lead Industries Association had retained one of the scientists, Dr. William Banner, a toxicologist, as an expert witness",
+      "page": 31
+    },
+    {
+      "concept": "energy-sector backing of legislation",
+      "indicator": "Lobbying organisations counted as energy trade groups or corporations among supporters of the REINS Act; the basis of the count is not explained",
+      "quote": "Of the 48 organizations that lobbied in support of the REINS Act, 26 were energy trade groups or corporations.",
+      "page": 31
+    },
+    {
+      "concept": "front group's industry funding",
+      "indicator": "Funding sources of an organisation with an innocuous name (for example oil, chemical and automotive industries)",
+      "quote": "the Foundation for Clean Air Progress (funded by oil, trucking, and chemical companies)",
+      "page": 27
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Oil companies, with ExxonMobil and the American Petroleum Institute, formed the Global Climate Coalition and the Global Climate Science Team, which played up uncertainty in climate science before the Kyoto negotiations (secondary, citing Shulman et al. 2007).",
+      "quote": "These groups inflated the debate surrounding uncertainties of climate science leading up to the Kyoto climate negotia­ tions in 1998.",
+      "page": 25
+    },
+    {
+      "claim": "ExxonMobil gave more than $15 million between 1998 and 2005 to organisations spreading climate disinformation (secondary, citing a UCS report).",
+      "quote": "Exxon donated more than $15 million from 1998 to 2005 to organizations promoting disinforma­ tion on climate change",
+      "page": 28
+    },
+    {
+      "claim": "The oil and gas industry's lobbying spending was eight times that of environmental organisations during the 2009-2010 US climate legislation debate.",
+      "quote": "Total lobbying expenses of the oil and gas industry were eightfold those of environmental organizations (Mackinder 2010).",
+      "page": 34
+    },
+    {
+      "claim": "The report says the manufactured 'climategate' controversy before COP15 in Copenhagen undermined the summit.",
+      "quote": "the manufactured controversy eroded pub­ lic support for climate action and undermined the Copenhagen summit, which failed to produce a multilateral agreement",
+      "page": 28
+    },
+    {
+      "claim": "Revolving-door example: a former American Petroleum Institute official who edited federal climate reports was hired by ExxonMobil after resigning.",
+      "quote": "Two days after the interference was exposed, Cooney resigned, and he was soon hired by ExxonMobil.",
+      "page": 34
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors say the extent of one practice they document (ghostwriting) is hard to measure.",
+      "stated_by_authors": true,
+      "quote": "While the exact extent to which ghostwriting occurs is difficult to measure, confirmed instances reveal that it is abundant.",
+      "page": 24
+    },
+    {
+      "point": "Reader's note: the report is about US federal policy-making only. It does not address UNFCCC/COP delegations, badges, observers or registration.",
+      "stated_by_authors": false,
+      "quote": "This report explores the breadth and depth of corporate influence on the science informing federal decision making.",
+      "page": 17
+    },
+    {
+      "point": "Reader's note: the climate and fossil-fuel evidence is largely secondary (cited from other reports), and the report sets out no systematic method or rules for classifying organisations. It is advocacy, with recommendations mixed in with findings.",
+      "stated_by_authors": false,
+      "quote": "Drawing on numerous investigations by the Union of Concerned Scientists (UCS) and other public-interest groups",
+      "page": 17
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Center for Responsive Politics (OpenSecrets) lobbying and political spending data",
+      "what_it_is": "Data on lobbying spending and registered lobbyists by industry sector (for example oil and gas), cited for US lobbying figures",
+      "page": 34
+    },
+    {
+      "name": "Shulman, Abend and Meyer 2007, 'Smoke, mirrors, and hot air' (UCS)",
+      "what_it_is": "Earlier UCS report on ExxonMobil funding of climate disinformation groups; the source of the report's climate findings",
+      "page": 60
+    },
+    {
+      "name": "Project on Government Oversight list of MMS officials who moved to industry",
+      "what_it_is": "A list of revolving-door cases between the Minerals Management Service and the oil industry",
+      "page": 32
+    }
+  ],
+  "relevant_to": [
+    "context",
+    "Q2"
+  ],
+  "pages_read": "selected by code: 49 of 286 passages, 3999 of 23288 words, from pages 1, 3-4, 9-10, 12-15, 17, 19, 23-25, 27, 29, 31-36, 39, 41-42, 47-48, 51-53, 58-60 of 64; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: UNFCCC, COP, delegat, observer, fossil, climate, ExxonMobil, oil, coal, defin, defined as, definition, we understand, refers to, proxy, indicator, limitation, methodolog, classif, conflict(s) of interest, revolving door. No matches for UNFCCC, COP, delegate, observer or fossil (the 'unfccc' match was the file path; the 'Proxy' match was a reference title). Extra passages read as a result: pages 12, 17-18, 25-29, 31, 34-35, 48-49, 60-61."
+}

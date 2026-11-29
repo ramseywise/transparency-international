@@ -1,0 +1,297 @@
+{
+  "id": "ortolano-1995-eia-challenges",
+  "citation": {
+    "authors": [
+      "Leonard Ortolano",
+      "Anne Shepherd"
+    ],
+    "year": 1995,
+    "title": "Environmental Impact Assessment: Challenges and Opportunities",
+    "venue_or_publisher": "Impact Assessment, 13:1, 3-30 (Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/07349165.1995.9726076",
+    "type": "journal article (narrative review)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How EIA requirements have influenced projects, programs and organisations; why EIA has had less influence than its supporters hoped (organisational and methodological reasons); and how EIA might be used more productively, including for international problems such as climate change. Bears on Q1, Q2, Q3, Q4.",
+  "data": "No original dataset. A narrative review of published case studies and evaluations, mostly from 1987-1994: the US (NEPA), Canada (Ontario, Hydro-Quebec), Australia, the Netherlands, France, the Philippines, Kenya, Brazil, Taiwan, Thailand and China, plus development aid agencies. Secondary figures are cited, e.g. Formby (1987) on the Commonwealth of Australia programme from 1975 to 1985.",
+  "method": "A qualitative synthesis of the literature, organised around (a) alternative conceptions of EIA (technocratic vs political), (b) impact assessment methods, (c) EIA's influence on projects, administrative processes and project proponents, (d) 'perennial problems' in implementation, (e) new international applications (global commons, development aid, trade). There is no systematic search or counting method.",
+  "definitions": [
+    {
+      "term": "EIA (technocratic conception / planning tool)",
+      "definition": "An assessment to forecast and evaluate the impacts of a proposed project and its alternatives, as part of the rational model of planning.",
+      "quote": "Perhaps the most common conception of EIA is as a ‘planning tool’: assess- ments are done to forecast and evaluate the impacts of a proposed project and its alternatives.",
+      "page": 2
+    },
+    {
+      "term": "EIA (political conception)",
+      "definition": "The authors adopt a broader conception: EIA sits in a political context, and its purpose is to improve decisions, not only to assess impacts.",
+      "quote": "“the ultimate purpose of EIA is not just to assess impacts; it is to improve the quality of decisions” (Formby 1990: 193)",
+      "page": 3
+    },
+    {
+      "term": "environment (scope in EIA)",
+      "definition": "Used broadly to cover all non-monetary impacts, so social, risk, visual and cumulative impact studies are elements of EIA. In practice EIA often focuses narrowly on biophysical impacts.",
+      "quote": "EIAs were meant to include all non- monetary impacts (i.e., impacts not included in a benefit-cost analysis).",
+      "page": 4
+    },
+    {
+      "term": "environmental impact statement (EIS)",
+      "definition": "The detailed statement on the environmental impacts of a proposed action and its alternatives required by NEPA §102(2)(C).",
+      "quote": "This detailed statement came to be called an ‘environmental impact statement’ (EIS)",
+      "page": 4
+    },
+    {
+      "term": "impact assessment exercise (narrow)",
+      "definition": "For the methods discussion: the identification, prediction and evaluation of impacts.",
+      "quote": "the impact assessment exercise is viewed narrowly; it involves the identification, prediction, and evaluation of impacts.",
+      "page": 6
+    },
+    {
+      "term": "mitigation",
+      "definition": "In order of desirability: dropping damaging elements, minimising effects by scaling down or redesigning, repairing or restoring affected environments, and creating or acquiring similar environments.",
+      "quote": "In EIA work, it is common to use ‘mitigation’ to describe one or more of the following:",
+      "page": 8
+    },
+    {
+      "term": "integration problem",
+      "definition": "The use of EIA as an after-the-fact rationalisation of decisions already taken, i.e. a failure to integrate EIA into project planning.",
+      "quote": "This use of EIA as an ex post facto rationalization for decisions reflects a failure to integrate",
+      "page": 14
+    },
+    {
+      "term": "control mechanism",
+      "definition": "A mechanism that makes project proponents conduct an EIA, e.g. the power of environmental agencies or citizens acting through the courts to block projects with inadequate EIAs.",
+      "quote": "these cases involve a ‘control mechanism’ that causes prqject proponents to conduct an EIA.",
+      "page": 14
+    },
+    {
+      "term": "strategic environmental assessment (SEA)",
+      "definition": "The application of EIA in strategic planning and policy making. The authors note it is hard to distinguish from programmatic EIA.",
+      "quote": "The term ‘strategic environmental assessment’ (SEA) has been introduced to mean the application of EIA in strategic planning and policy making.",
+      "page": 16
+    },
+    {
+      "term": "cumulative impacts",
+      "definition": "Cited from Contant and Wiggins (1993): impacts of additive (repeated similar) and aggregative (dissimilar) actions that accumulate over time and space.",
+      "quote": "“result of additive and aggregative actions producing impacts that accuinulate incrementally or synergistically over time and space” (Contant and Wiggins 1993: 341)",
+      "page": 17
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA effectiveness / positive influence on projects",
+      "indicator": "Observed project outcomes, from a Dutch evaluation: withdrawal of unsound projects, legitimation of sound ones, better location, reformulated plans, redefined proponent goals.",
+      "quote": "the range of positive influences of EIA on pro-jects included (1) withdrawal of unsound projects, (2) legitimation of sound pro-jects, (3) selection of improved project location, (4) reformulation of plans",
+      "page": 8
+    },
+    {
+      "concept": "EIA influence (most common positive outcome)",
+      "indicator": "Mitigation measures suggested in EIAs, as opposed to changes in project type, scale or location.",
+      "quote": "the most common positive outcomes of EIA are suggestions for measures needed to ‘mitigate’ the adverse effects of a proposed plan.",
+      "page": 8
+    },
+    {
+      "concept": "avoidance of EIA requirements",
+      "indicator": "The share of significant proposals for which an EIS was called for (Formby 1987: fewer than 10 per year, 4 percent).",
+      "quote": "fewer than 10 EISs per year were called for. This constituted only 4 percent of the proposals considered significant.",
+      "page": 13
+    },
+    {
+      "concept": "effect of EIA on project proponents",
+      "indicator": "Organisational change: new environmental units, environmental staff hired, rewritten planning procedures, status of the environment function (e.g. a vice presidency).",
+      "quote": "Several hundred environmental professionals were hired.",
+      "page": 12
+    },
+    {
+      "concept": "EIA report quality (predictions)",
+      "indicator": "Whether predictions can be validated, and whether model assumptions are disclosed (cited from surveys by Leon 1993 and Culhane 1987).",
+      "quote": "predictions are often so vague they cannot be validated.",
+      "page": 6
+    },
+    {
+      "concept": "follow-through on EIA",
+      "indicator": "Post-project monitoring / post-EIS audits and checks on whether mitigations were implemented.",
+      "quote": "“Relatively few post-EIS audits have been conducted by anyone.”",
+      "page": 19
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIA has had far less influence than its original supporters had hoped.",
+      "quote": "EIAs have had far less influence than their original supporters had hoped.",
+      "page": 2
+    },
+    {
+      "claim": "Real decisions are shaped by agency and corporate power and by interest-group politics more than by impact studies (cited from Formby and Culhane).",
+      "quote": "Instead, decisions are influenced by ‘nonscientific’ factors, such as agency and corporate power, and interest group politics.",
+      "page": 3
+    },
+    {
+      "claim": "Political pressure has led to exemption from EIA (Linha Vermelha highway, Rio de Janeiro). Q1, screening stage.",
+      "quote": "the agency responsible for environmental assessments in the state of Rio de Janeiro was put under substantial political pressure to exempt the project from EIA requirements.",
+      "page": 13
+    },
+    {
+      "claim": "Where the minister proposing an action decides whether an EIS is needed, few EISs are required (Australia). This is a conflict-of-interest design at the screening stage. Q1, Q3.",
+      "quote": "The siiiall number of EISs resulted because tlie decision to initiate tlie commonwealth EIS process was in tlie hands of tlie minister proposing an action, not tlie minister responsible for environmental affairs.",
+      "page": 13
+    },
+    {
+      "claim": "Proponents threatened by EIA may avoid it entirely or comply only pro forma (Philippines, Kenya).",
+      "quote": "Sometimes the reaction involves efforts to avoid the EIA requirement entirely or to comply with it in a pro forma manner.",
+      "page": 11
+    },
+    {
+      "claim": "Proponents view EIA as a hurdle because disclosure of impacts strengthens opponents.",
+      "quote": "Rather, project proponents often view EIA as a requirement to be completed, a hurdle to be jumped along the way to prqject implementation.",
+      "page": 12
+    },
+    {
+      "claim": "Development-oriented ministries obstructed environmental agencies that tried to use EIA to influence their decisions (Philippines, Kenya). Q3, independence/power of the reviewing body.",
+      "quote": "When the environmental unit attempted to influence decisions normally made by economic development-oriented ministries, those ministries impeded implementation of the EIA program (Abracosa, 1987).",
+      "page": 10
+    },
+    {
+      "claim": "Independent review boards usually only advise. Ontario's Environmental Assessment Board is an exception that makes final decisions, subject to cabinet.",
+      "quote": "In most cases, independent environmental review boards (e.g., the EIA Commission in the Netherlands) do not make final decisions; they offer advice to government decision-making authorities.",
+      "page": 11
+    },
+    {
+      "claim": "EIA is integrated effectively where a control mechanism exists, e.g. the power of agencies or courts to block projects with inadequate EIAs. Q2.",
+      "quote": "An example of a control mechanism is an EIA program that gives environmental protection agencies (or citizens acting through courts) the ability to block pro-jects with inadequate ElAs or with adverse effects that could be mitigated.",
+      "page": 14
+    },
+    {
+      "claim": "In the US, administrative change from EIA depended on NGO litigation, freedom-of-information laws and citizen participation. Q3.",
+      "quote": "(2) freedom-of-information laws make it relatively easy for citizens to obtain copies of documents in the files of government agencies",
+      "page": 9
+    },
+    {
+      "claim": "Public participation often comes too late and is reduced to public relations. Q3.",
+      "quote": "Public involvement is often reduced to public relations or defending a decision that has (with the possible exception of mitigation measures) already been made.",
+      "page": 18
+    },
+    {
+      "claim": "Even in democracies, EIA need not increase participation. In France, technical specialists and civil servants dominate.",
+      "quote": "the decision process is dominated by technical specialists and civil servants and not heavily influenced by public participation in EIA (Sanchez 1993).",
+      "page": 10
+    },
+    {
+      "claim": "Mitigations are often not implemented, and post-project monitoring is rare. In New South Wales, citizens can sue proponents who do not implement agreed mitigations.",
+      "quote": "there are many cases in which prqject proponents completely ignored mitigations (in an EIA) which they could implement (see, e.g., Hirji, 1990).",
+      "page": 18
+    },
+    {
+      "claim": "Risk assessments are often left out even for high-risk projects, including offshore oil drilling.",
+      "quote": "Examples include industrial projects where explosives and toxics are stored, and offshore oil drilling facilities.",
+      "page": 20
+    },
+    {
+      "claim": "EISs have begun to be used to analyse greenhouse gas production. CEQ issued draft guidance on climate change in EIA in 1989. Q4.",
+      "quote": "Attempts have also been made to use environmental impact statements to analyze how proposed actions influence production of ‘greenhouse gases’, such as carbon dioxide and methane (Cushnian et al. 1993).",
+      "page": 21
+    },
+    {
+      "claim": "Climate in EIA faces prediction difficulties, and NEPA has minimal influence on GHG emissions because of its limited scope. Q4.",
+      "quote": "There is also concern that the NEPA process has a minimal influence in reducing emissions of greenhouse gases since NEPA applies to a limited set of actions",
+      "page": 22
+    },
+    {
+      "claim": "Cumulative impacts are central to global-commons problems and are consistently underassessed.",
+      "quote": "Cumulative impacts are of central importance in this context, since even moderately scaled domestic projects can, collectively, have dramatic effects on the global commons.",
+      "page": 21
+    },
+    {
+      "claim": "Many EIAs for development-aid projects became meaningless procedural exercises.",
+      "quote": "There are numerous examples in which EIAs for development pro-jects have turned into meaning- less efforts only to satisfy procedural requirements (Hirji 1990).",
+      "page": 22
+    },
+    {
+      "claim": "A systemic shortcoming: EIA is a one-time, late exercise, after proponents are attached to a design.",
+      "quote": "the EIA exercise is often conducted late in planning, often long after pro-ject proponents have become attached to a particular design concept.",
+      "page": 24
+    }
+  ],
+  "limitations": [
+    {
+      "point": "There is little systematic study of what EIA has achieved. The evidence is mostly case studies.",
+      "stated_by_authors": true,
+      "quote": "While there have been few systematic studies of how a government’s EIA program has affected the organizational structures and decision-making procedures of pro-ject proponents",
+      "page": 8
+    },
+    {
+      "point": "The listed positive influences are illustrative, not representative.",
+      "stated_by_authors": true,
+      "quote": "The delineation of positive influences above is neither exhaustive nor typical.",
+      "page": 8
+    },
+    {
+      "point": "A narrative review with no stated search or selection method. The cases are chosen to illustrate, so frequency claims ('often', 'many') are not quantified.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The source does not use the terms corruption, bribery, conflict of interest, capture or lobbying. Undue influence appears only as 'political pressure', 'corporate power' and 'interest group politics'. A full-text search confirmed this.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Dated (1995). The climate section predates scope 3 and downstream-emissions debates and does not discuss fossil-fuel emissions specifically.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The text is OCR with many character errors (e.g. 'tlie', 'prqject'). Quotes are copied as they appear in the extracted text. Page numbers are PDF pages, where p.2 is journal page 3.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Formby 1987, Commonwealth of Australia EIA programme 1975-1985",
+      "what_it_is": "Analysis counting EISs called for relative to significant proposals",
+      "page": 13
+    },
+    {
+      "name": "van de Gronden 1994, 'Use and Effectiveness of Environmental Impact Assessments in Decision Making' (BCR Consultants pilot study)",
+      "what_it_is": "Dutch evaluation of EIA effectiveness, the source of the five positive influences",
+      "page": 8
+    },
+    {
+      "name": "Ensminger and McLean 1993",
+      "what_it_is": "Survey of EIA specialists on NEPA deficiencies (mitigation, cumulative impacts)",
+      "page": 19
+    },
+    {
+      "name": "Ortolano 1993, 'Controls on Project Proponents and EIA Effectiveness'",
+      "what_it_is": "Article on control mechanisms and EIA effectiveness, including the Linha Vermelha case",
+      "page": 14
+    },
+    {
+      "name": "U.S. Council on Environmental Quality 1989 draft guidance",
+      "what_it_is": "Draft guidance to federal agencies on considering global climate change in EIA",
+      "page": 21
+    },
+    {
+      "name": "Cushman et al. 1993",
+      "what_it_is": "Work on analysing greenhouse gases in EISs",
+      "page": 21
+    },
+    {
+      "name": "Leon 1993; Culhane 1987, 1993",
+      "what_it_is": "Surveys of prediction methods and post-EIS audits",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 40 of 107 passages, 3990 of 9703 words, from pages 1-7, 9-13, 16-18, 20-23, 25-26, 28-29 of 29; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for: corrupt, brib, conflict of interest, capture, lobby, consultant, independen, effectiveness, quality of, defin, we understand, refers to, means, proxy, indicator, limitation, transparen, accountab, emission, fossil, oil, sponsor, pro forma, monitor. To follow up the matches I read the full-text pages 2-25 (the body of the article, including pages 8, 14, 15, 19 and 24, which the chunk file left out). I did not read reference-list pages 26-29 beyond the chunk file. The search found nothing for corruption, bribery, conflict of interest, capture, lobbying, transparency, accountability or fossil fuel."
+}

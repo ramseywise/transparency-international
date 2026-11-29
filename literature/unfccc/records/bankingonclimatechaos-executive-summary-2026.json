@@ -1,0 +1,146 @@
+{
+  "id": "bankingonclimatechaos-executive-summary-2026",
+  "citation": {
+    "authors": [],
+    "year": 2026,
+    "title": "Executive Summary (Banking on Climate Chaos 2026, 17th edition)",
+    "venue_or_publisher": "BankingonClimateChaos.org",
+    "doi_or_url": "http://www.bankingonclimatechaos.org/executive-summary-2026",
+    "type": "NGO report (executive summary)",
+    "peer_reviewed": "no"
+  },
+  "question": "How much the world's largest banks financed fossil fuel companies in 2025 and since the Paris Agreement, including financing for fossil fuel expansion, and how concentrated this financing is by bank, borrower and jurisdiction.",
+  "data": "The BOCC+ dataset: the 65 largest banks by asset size, within a wider set of about 2,000 banks, and about 2,500 group-level fossil fuel companies. It covers bank lending and underwriting from 2016 to 2025, with a focus on 2021-2025 and on 2025. The executive summary does not name the underlying financial data source.",
+  "method": "The summary adds up the lending and underwriting that banks committed to companies 'conducting business in fossil fuels' (oil, gas, coal). It counts at parent-company or group level, and treats 'expansion financing' as a separate class: money to companies expanding fossil fuel production, assets or infrastructure. It ranks banks and borrowers and breaks totals down by bank region. The summary does not set out how companies were selected or classified. It says the methodology detail and footnotes are in the full report.",
+  "definitions": [
+    {
+      "term": "fossil fuel financing",
+      "definition": "Bank financing committed through lending and underwriting to companies conducting business in fossil fuels (oil, gas, coal).",
+      "quote": "the world’s largest banks on balance committed $906 billion to companies conducting business in fossil fuels in 2025",
+      "page": 3
+    },
+    {
+      "term": "expansion financing",
+      "definition": "Financing to companies expanding fossil fuel production, assets and infrastructure.",
+      "quote": "Rapidly reducing and ending support for the companies expanding fossil fuel production, assets, and infrastructure is one of the most important steps banks can take",
+      "page": 9
+    },
+    {
+      "term": "Dirty Dozen",
+      "definition": "The twelve banks with the largest fossil fuel financing.",
+      "quote": "Just twelve banks — the “Dirty Dozen” — control nearly 39% of all bank fossil deals in 2025",
+      "page": 3
+    },
+    {
+      "term": "Big Six",
+      "definition": "The six financial centres through which most bank fossil fuel financing flows: the US, Canada, Japan, China, the UK and the EU.",
+      "quote": "Nearly all global bank fossil fuel ﬁnancing ﬂows through just six ﬁnancial centers — the United States, Canada, Japan, China, the United Kingdom and the European Union.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel company",
+      "indicator": "A group-level firm active in the oil, gas or coal industry, as included in the BOCC+ universe of about 2,500 firms",
+      "quote": "across a universe of almost 2,500 group-level ﬁrms active in the fossil fuel industry and almost 2,000 banks",
+      "page": 10
+    },
+    {
+      "concept": "bank involvement in fossil fuels",
+      "indicator": "The amount of lending and underwriting committed to fossil fuel companies",
+      "quote": "In the decade since the Paris agreement, top banks — through their lending and underwriting decisions — ﬁnanced almost $9 trillion in oil, gas and coal operations",
+      "page": 3
+    },
+    {
+      "concept": "largest banks",
+      "indicator": "Ranking by asset size (top 65)",
+      "quote": "The largest banks by asset size",
+      "page": 2
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The 65 largest banks committed $906 billion to fossil fuel companies in 2025, up 7.6% from 2024.",
+      "quote": "the world’s 65 largest banks committed $906 billion to companies conducting business in fossil fuels in 2025, up $64 billion or 7.6% from 2024",
+      "page": 5
+    },
+    {
+      "claim": "Expansion financing rose to $508 billion in 2025, up about 27%.",
+      "quote": "The top 65 banks committed $508 billion to companies expanding fossil fuel developments in 2025 — a $108 billion increase since 2024",
+      "page": 3
+    },
+    {
+      "claim": "Twelve banks account for nearly 39% of bank fossil fuel deals in 2025.",
+      "quote": "control nearly 39% of all bank fossil deals in 2025",
+      "page": 3
+    },
+    {
+      "claim": "Ten fossil fuel companies received about 13% of total financing from 2021 to 2025. Enbridge is at the top.",
+      "quote": "just ten fossil fuel companies received $718 billion, or almost 13% of the total ﬁnancing",
+      "page": 10
+    },
+    {
+      "claim": "87% of fossil fuel financing comes from six jurisdictions. US banks account for over 32% of it.",
+      "quote": "87% of fossil fuel deals across the BOCC+ dataset of almost 2,000 banks originated in the US, China, Canada, Japan, the UK and the EU",
+      "page": 11
+    },
+    {
+      "claim": "26 of the 65 banks reduced their fossil fuel financing in 2025.",
+      "quote": "Over a third of the world’s largest banks (26 of 65) reduced their fossil ﬁnancing from the previous year",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "This is an executive summary. The demands, footnotes and methodology detail are left out and are in the full report.",
+      "stated_by_authors": true,
+      "quote": "Find the full report at BankingonClimateChaos.org, which includes the demands, footnotes, and acknowledgements omitted from this executive summary.",
+      "page": 2
+    },
+    {
+      "point": "The summary does not give the data source or the criteria for including companies. This was checked by searching the full text for 'methodolog', 'defin' and 'classif', which found nothing.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The headline labels on p.2 come out garbled in the extracted text. For example, the label 'Total companies in full BOCC+ research dataset' sits beside the ~2,000 figure, which elsewhere in the summary is the number of banks. The figures are therefore read from the body text.",
+      "stated_by_authors": false,
+      "quote": "BOCC+ DATASET ~2,000 Total companies in full BOCC+ research dataset",
+      "page": 2
+    },
+    {
+      "point": "The source is about bank finance. It says nothing about COP, UNFCCC delegations, observers or lobbying.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Recommendations in the source (banks must end expansion financing; policymakers must require a phase-out) are advocacy, not findings.",
+      "stated_by_authors": false,
+      "quote": "Banks must immediately end ﬁnancing for fossil expansion, wind down all sector ﬁnancing and scale capital toward proven renewable alternatives.",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "BOCC+ dataset (Banking on Climate Chaos)",
+      "what_it_is": "A dataset of about 2,000 banks and about 2,500 group-level fossil fuel companies, with lending and underwriting amounts from 2016 to 2025. It could be used to identify banks heavily invested in fossil fuels, and fossil fuel borrowers, at parent-company level.",
+      "page": 2
+    },
+    {
+      "name": "Dirty Dozen list (2021-2025)",
+      "what_it_is": "The 12 largest bank financiers of fossil fuels, with amounts and shares",
+      "page": 6
+    },
+    {
+      "name": "Biggest Borrowers (2021-2025)",
+      "what_it_is": "The 10 parent companies receiving the most bank fossil fuel financing",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q2"
+  ],
+  "pages_read": "whole source (2514 words). The chunk file held all 35 passages, pp.2-12; chunk 32 is not among them. Searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, methodolog, delegat, observer, lobby, COP, UNFCCC, conflict of interest, classif, expansion, BOCC+. Apart from p.1 (title only, read in the full text) and the p.10 table rows, every match was in passages already read. No methodology, delegation or COP content was found."
+}

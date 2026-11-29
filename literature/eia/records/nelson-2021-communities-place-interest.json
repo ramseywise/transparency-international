@@ -1,0 +1,242 @@
+{
+  "id": "nelson-2021-communities-place-interest",
+  "citation": {
+    "authors": [
+      "Hal T. Nelson",
+      "Samantha Hass",
+      "Kirsten Sarle",
+      "Alex Renirie"
+    ],
+    "year": 2021,
+    "title": "Communities of place vs communities of interest in the United States: Citizen information and locally unwanted land uses in EIA",
+    "venue_or_publisher": "Environmental Impact Assessment Review (Elsevier)",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2020.106534",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How the location of citizen opponents (local 'communities of place' vs geographically dispersed 'communities of interest'), their concerns, and the type of information they submit in EIA (missing information, contested knowledge, social learning) relate to project outcomes for controversial US energy projects. Bears on Q3 (public participation) and Q4 (climate in fossil-fuel EIAs), and touches Q1 (political and agency preferences deciding outcomes).",
+  "data": "Six controversial US energy projects (Alberhill substation, Carty II gas plant, Constitution gas pipeline, Ocotillo and Tule wind farms, Tesoro-Savage crude-by-rail terminal), with EIA dates from 2007 to 2018. Three data sources: (1) citizen comments from the public EIA record: 4,834 addresses, of which 4,329 were geocoded; (2) an online survey of about 100 questions, January 2018 to February 2019, sent to 30,578 people (people who commented in the EIA plus random samples from county voter lists), with 2,413 responses (7.9%); (3) project outcome evidence from project websites, EIA documents, CBO websites, social media, local government records and news articles.",
+  "method": "Projects were selected on their level of citizen opposition, not their outcome. Five were found through Google News searches; one pipeline was chosen at random from the 10 FERC pipelines with the most comments, all of which had 1,300 or more. Commenters' addresses were geocoded and the Euclidean distance to the project measured in ArcGIS. Each project's 'half-length' (the median distance of comments) was used to classify opposition as place (local), interest (regional) or mixed. Survey answers gave the largest concern overall, locally (<8 km) and regionally (>80 km). Using O'Faircheallaigh's (2010) framework, the information in comments was coded as missing information, contested knowledge or social learning. The authors then inferred links to outcomes qualitatively, case by case. Only opposition comments were analysed.",
+  "definitions": [
+    {
+      "term": "Community of place",
+      "definition": "Citizens who live in a specific geography and share a sense of community: a common feeling of membership of the place, an emotional connection to it and their neighbours, and social norms about appropriate behaviour.",
+      "quote": "Locals’ comments represent the “Community of Place”: citizens who live in a specific ge­ ography with some sense of community.",
+      "page": 2
+    },
+    {
+      "term": "Community of interest",
+      "definition": "Citizens who belong to an organisation or network of other citizens with a common goal of learning, and an understanding of how the organisation is acting; they can be geographically dispersed.",
+      "quote": "A community of interest in this context are citizens who are members of an organization or network of other citizens with a common goal of learning as well as an under­ standing of how the organization is acting.",
+      "page": 2
+    },
+    {
+      "term": "Community of practice",
+      "definition": "Informal groups and networks that create opportunities for knowledge exchange (citing Li et al., 2009). The authors say significant learning by NGO network members would make a group a community of practice rather than a community of interest.",
+      "quote": "Significant learning would imply a Community of Practice instead of a Community of Interest.",
+      "page": 3
+    },
+    {
+      "term": "Half-length",
+      "definition": "The distance from the locally unwanted land use (LULU) within which half of the comments fall, measured as the median distance in kilometres. A smaller value means more localised opposition.",
+      "quote": "Half-length is the distance from the LULU that encompasses half of the number of comments and is measured as the median distance in kilo­ meters",
+      "page": 4
+    },
+    {
+      "term": "Legitimacy",
+      "definition": "Suchman's (1995) definition, adopted by the authors: a generalised perception that an entity's actions are desirable, proper or appropriate within a socially constructed system of norms.",
+      "quote": "a generalized perception or assump­ tion that the actions of an entity are desirable, proper, or appropriate within some socially constructed system of norms, values, beliefs, and definitions",
+      "page": 2
+    },
+    {
+      "term": "Local knowledge",
+      "definition": "Fischer's (2000) definition: knowledge about a local context or setting, including empirical knowledge of its specific characteristics and the normative understanding of what they mean.",
+      "quote": "knowledge about a local context or setting, including empirical knowledge of specific charac­ teristics, circumstances, events, and relationships, as well as the normative understandings of their meaning",
+      "page": 2
+    },
+    {
+      "term": "Missing or overlooked information (citizen information function 1)",
+      "definition": "Citizens supply information missing from the assessment of the project or its impacts, including requests to include cumulative impacts such as climate change.",
+      "quote": "This category includes citizen requests to include the cumulative impacts of the project that could include climate change, ecosystem degradation, as well as air and water quality impacts.",
+      "page": 2
+    },
+    {
+      "term": "Contesting knowledge (citizen information function 2)",
+      "definition": "Citizens contest the knowledge that the developers of the scoping document thought appropriate, including benefit-cost tests, project need, and different evaluative criteria such as cultural values.",
+      "quote": "This includes in­ formation to change the benefit-cost tests performed for the project, especially the need for the project developed by the project pro­ ponents.",
+      "page": 2
+    },
+    {
+      "term": "Social learning (citizen information function 3)",
+      "definition": "Citizens offer innovative solutions that lie outside the alternatives developed for the siting project.",
+      "quote": "Providing social learning by providing innovative solutions that were outside the alternatives developed for the siting project.",
+      "page": 2
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Community of place vs community of interest",
+      "indicator": "The geocoded distance between each commenter's street address and the project (boundary, nearest turbine or nearest line section), summarised by the project's half-length (median distance) and minimum distance. Examples: Alberhill 3.2 km and Tule 5.9 km (place); Carty II 227 km and Ocotillo 100.4 km (interest); Constitution 16.9 km and Tesoro 15.4 km (mixed).",
+      "quote": "To delineate this boundary requires geo-coding both the citizen addresses and project locations and measuring the distance between them.",
+      "page": 4
+    },
+    {
+      "concept": "Local vs regional concern",
+      "indicator": "The largest concern named by survey respondents living less than 8 km or more than 80 km from the project.",
+      "quote": "Largest local concern (< 8 km)",
+      "page": 6
+    },
+    {
+      "concept": "Citizen opposition",
+      "indicator": "Opposition comments in the public EIA record; supportive comments (about 1.6%) were excluded.",
+      "quote": "Also, the results include only opposition comments.",
+      "page": 4
+    },
+    {
+      "concept": "Project outcome",
+      "indicator": "The permit decision (denied, approved with modifications, on hold), traced through EIA documents, news, social media and stakeholder websites.",
+      "quote": "The evidence used for inferences comes from project websites, EIA documents, community-based organization websites, social media accounts, local government records, and elec­ tronic news articles.",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The three projects denied permits were all fossil-fuel projects with heavy opposition from communities of interest, and that opposition engaged elected or appointed officials.",
+      "quote": "the three projects that were denied permits (Carty II, Constitution, Tesoro) were all fossil fuel projects and all had huge doses of opposition from communities of in­ terest.",
+      "page": 6
+    },
+    {
+      "claim": "In five of the six cases, missing information from communities of place did not appear to influence outcomes. Pro-development preferences of the lead agency cut short its influence in the Constitution and Ocotillo cases.",
+      "quote": "The ability of community of place-based opposition to influence decisions was truncated by pro-development lead agency preferences of the Constitution Pipeline and Ocotillo wind project.",
+      "page": 7
+    },
+    {
+      "claim": "Contesting knowledge about project need, by both kinds of community, appeared more influential than supplying missing information.",
+      "quote": "contesting knowledge about the need for the projects by both communities of place and interest appeared to be more influential in determining outcomes.",
+      "page": 7
+    },
+    {
+      "claim": "Lead agencies tended to approve projects that fit their institutional preferences. Outcomes were largely set by decision-maker preferences (consistent with Jay et al., 2007).",
+      "quote": "The data show that for this sample of projects, lead agencies tend to approve projects that conform to their institutional preferences.",
+      "page": 7
+    },
+    {
+      "claim": "FERC's final EIA for the Constitution pipeline did not include climate impacts. FERC was accused (by a cited news source) of rubber-stamping industry projects. The state's later permit denial appears driven by elected officials' preferences, shifted by large-scale opposition and a primary election challenge.",
+      "quote": "FERC’s final EIA did not include climate impacts and FERC was accused of rubber-stamping approval of industry projects (Northey, 2014).",
+      "page": 6
+    },
+    {
+      "claim": "For Constitution, the authors find no clear evidence that overlooked information changed the outcome. Political preferences explain most of the denial.",
+      "quote": "Large-scale opposition to the pipeline likely modified NY state elected officials’ preferences, which appears to explain a large part of the NY agency permit denial.",
+      "page": 6
+    },
+    {
+      "claim": "Climate change from fracked gas (methane leakage and CO2 from combustion) was the main overlooked-information argument against Carty II. CO2 emissions were respondents' largest concern overall and regionally. The plant was rejected after the need for it was contested.",
+      "quote": "Membership-based NGOs rallied strong opposition to the Central Oregon facility based primarily on overlooked information: climate change from fracked gas (methane leakage as well as CO2 from com­ bustion)",
+      "page": 6
+    },
+    {
+      "claim": "Communities of interest commonly objected, at the scoping stage, that cumulative-effects analysis was missing. Both kinds of community objected to the significance of impact predictions.",
+      "quote": "communities of interest commonly objected to missing cumulative effects analysis in the scoping phase for this sample.",
+      "page": 7
+    },
+    {
+      "claim": "For fossil-fuel projects, opposition from communities of interest precluded identifying environmentally superior alternatives, because fossil-fuel pollution is long-term and global.",
+      "quote": "communities of interest opposition to fossil fuel projects precluded the identification of environmentally superior alternatives due to the long-term, global na­ ture of the fossil fuels’ pollution.",
+      "page": 7
+    },
+    {
+      "claim": "Missing information from a community of place was effective for Tesoro, where place attachment to the Columbia Gorge combined with climate opposition from communities of interest. Tesoro's outcome followed an electoral change at the Port of Vancouver.",
+      "quote": "The place attachment, combined with community of interest climate change opposition, triggered the massive citizen response that resulted in the permit being denied by Washington State regulator.",
+      "page": 7
+    },
+    {
+      "claim": "Authors' argument (theory section, not an empirical finding): EIA participation is consultative, which limits its influence. Under mass participation, backroom deals, electoral politics and lawsuits can decide outcomes.",
+      "quote": "In these cases, EIA becomes less important, as backroom deals, electoral politics, as well as lawsuits decide whether LULU projects proceed (Jay et al., 2007).",
+      "page": 3
+    },
+    {
+      "claim": "Authors' recommendation: EIA managers should group concerns by community of place or interest. Staffing, including outside consultants, should be planned for participation volume.",
+      "quote": "The staffing plan (including outside consultants) for projects with significant participa­ tion from communities of iinterest is likely to be much different than projects with communities of place-based opposition.",
+      "page": 7
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Six case studies. Results are offered as working hypotheses, not universal inferences; generalisability is limited.",
+      "stated_by_authors": true,
+      "quote": "The results are not offered as universal inferences about Type of Com­ munity → Concern/Type of Information → Project Outcome.",
+      "page": 8
+    },
+    {
+      "point": "NGO capacity and participation norms vary across space; the approach needs testing in other jurisdictions.",
+      "stated_by_authors": true,
+      "quote": "Additional research needs to be done to extend the approach to EIA in other jurisdictions.",
+      "page": 8
+    },
+    {
+      "point": "Addresses were not required at every comment stage, so the comments may not reflect opposition at all stages.",
+      "stated_by_authors": true,
+      "quote": "so the comments are not necessarily reflective of opposition at all stages of the project.",
+      "page": 4
+    },
+    {
+      "point": "Only opposition comments were analysed; supportive comments were excluded.",
+      "stated_by_authors": true,
+      "quote": "Also, the results include only opposition comments.",
+      "page": 4
+    },
+    {
+      "point": "There was no way to confirm that a citizen lived at the address submitted.",
+      "stated_by_authors": true,
+      "quote": "There was no way to confirm if a citizen lived at a submitted address.",
+      "page": 4
+    },
+    {
+      "point": "The survey had a low response rate (7.9%), and small response counts for some projects (Constitution 26, Ocotillo 18). A coding error left Tule with no top-concern data.",
+      "stated_by_authors": false,
+      "quote": "Due to a coding error, the Tule wind survey instrument had no option for re­ spondents to provide a top concern.",
+      "page": 5
+    },
+    {
+      "point": "The data give limited information on social learning and cannot attribute it to a particular type of community.",
+      "stated_by_authors": true,
+      "quote": "the data are not able to distinguish if the social learning that did occur was due to communities of place or interest, or from non-membership NGOs or government agencies.",
+      "page": 7
+    },
+    {
+      "point": "The source reports, citing a news article, that FERC was accused of rubber-stamping. The paper does not itself test agency capture or undue influence.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 6
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1 Project data",
+      "what_it_is": "The six projects: type, location, EIA dates, lead agencies, size and outcome.",
+      "page": 4
+    },
+    {
+      "name": "Table 2 Geo-coded citizen information",
+      "what_it_is": "The number of geocoded comments, minimum, maximum and half-length distances, and the primary comment type for each project.",
+      "page": 5
+    },
+    {
+      "name": "Table 3 Citizen concerns",
+      "what_it_is": "Survey results: the largest concern overall, locally (<8 km) and regionally (>80 km) for each project.",
+      "page": 6
+    },
+    {
+      "name": "FERC database of pipeline projects",
+      "what_it_is": "Source of the randomly selected pipeline (pipelines with 1,300 or more comments).",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q3",
+    "Q4",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 37 of 86 passages, 3968 of 8964 words, from pages 1-9 of 9; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: defin, refers to, we understand, means, proxy, indicator, limitation, community of place/interest, NIMBY, capture, rubber, lobby, corrupt, independen, greenhouse, methane, emission, cumulative, plus section headings. Read as a result: the passages not in the chunk file on p.1 (indicators paragraph), p.2 (sections 2.1-2.3, community definitions), p.3 (communities of practice and interest, negotiation and backroom deals, Coastal GasLink), p.4 (geocoding method, Table 1), p.5 (section 3.3 outcome data, Table 2 text), p.6 (Tesoro, Alberhill and wind case outcomes), p.7 (Tesoro place attachment, contested knowledge, trust and procedural justice, social learning limits, consultants and staffing). The reference list was not read beyond the chunk file's passages. No corruption, bribery, lobbying, conflict of interest, independence of reviewing agency, Aarhus beyond one introductory mention, scope 3 or downstream-emissions content was found."
+}

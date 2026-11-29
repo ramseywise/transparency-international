@@ -1,0 +1,148 @@
+{
+  "id": "doi-10-1088-1748-9326-ab6394",
+  "citation": {
+    "authors": [
+      "Ulrike Kornek",
+      "Christian Flachsland",
+      "Chris Kardish",
+      "Sebastian Levi",
+      "Ottmar Edenhofer"
+    ],
+    "year": 2020,
+    "title": "What is important for achieving 2 °C? UNFCCC and IPCC expert perceptions on obstacles and response options for climate change mitigation",
+    "venue_or_publisher": "Environmental Research Letters 15 024005 (IOP Publishing)",
+    "doi_or_url": "https://doi.org/10.1088/1748-9326/ab6394",
+    "type": "journal article (letter)",
+    "peer_reviewed": "yes"
+  },
+  "question": "How IPCC and UNFCCC experts rate the importance of 13 obstacles and 13 response options for keeping warming below 2 °C, and what drives differences in their ratings (region, academic training, home-country characteristics). It does not count or classify business or fossil fuel participants at COPs.",
+  "data": "Online survey (Survey Monkey, English only). Sampling frame: IPCC AR5 contributors from Annex I of the report (3,562 listed, not unique; 3,013 unique contacts emailed) and UNFCCC country delegates from the COP 19, 20 and 21 participant lists (21,647 names, not unique; 2,236 unique contacts whose email addresses could be found online). 917 respondents; response rate 28% IPCC, 11% UNFCCC. Analysed respondents: 683 IPCC, 158 UNFCCC, 76 both. Country-level variables (GNI, size of science sector, carbon intensity, economic freedom, government effectiveness and others) are defined in the supplementary information, which was not read.",
+  "method": "Respondents gave their background themselves (IPCC or UNFCCC role, delegation and role such as Party or Observer, home country, education, age, gender), then rated each item on a 5-point Likert scale. Chi-squared tests compared each item's rating distribution with the average. Ordered logistic regressions (R, polr; marginal effects with ocME; Delta-method standard errors) related ratings to respondent and home-country characteristics, with variables selected through OLS R-square fitting plus the authors' judgement. Affiliation was self-reported, not classified by the authors: 'other' or blank respondents were excluded.",
+  "definitions": [
+    {
+      "term": "special interest groups",
+      "definition": "Defined only by example in the survey items: emission-intensive industries.",
+      "quote": "(11) Opposition from special interest groups (for example emission-intensive industries)",
+      "page": 4,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "term": "UNFCCC expert / country delegate (survey category)",
+      "definition": "Respondents who self-identified as a UNFCCC country delegate. Contacts came from COP 19-21 participant lists. Respondents were asked for their delegation and their role in it.",
+      "quote": "Experts from the UNFCCC were asked which country delegation they belonged to and their role therein (Party, Observer, etc).",
+      "page": 9
+    },
+    {
+      "term": "size of scientific sector",
+      "definition": "Scientific and technical journal articles per capita in the expert's home country.",
+      "quote": "Experts from countries with a larger scientiﬁc sector, deﬁned as scientiﬁc and technical journal articles per capita",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "UNFCCC delegate population",
+      "indicator": "Names on the COP 19, 20 and 21 participant lists, limited to those whose email addresses could be found online",
+      "quote": "Contacts for the UNFCCC country delegates were derived from the COP 19, 20, and 21 participant lists.",
+      "page": 9
+    },
+    {
+      "concept": "respondent affiliation (IPCC vs UNFCCC)",
+      "indicator": "Respondent's self-reported role; 'other' or no answer excluded",
+      "quote": "(ii) an UNFCCC country delegate (iii) both or (iv) other (participants who clicked other or nothing were excluded from the analysis).",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "On average, respondents rated opposition from special interest groups the most important obstacle and technological R&D the most important response.",
+      "quote": "On average, respondents consider opposition from special interest groups the most important obstacle and technological R&D the most important response.",
+      "page": 2
+    },
+    {
+      "claim": "More than 70% rated 'Opposition from special interests' as very or extremely important. 'Compensation to special interests' had the lowest average importance among responses (under 40%).",
+      "quote": "more than 70% of experts rated the obstacle ‘Opposition from special interests’ and the response ‘Technological R&D’ as very or extremely important.",
+      "page": 3
+    },
+    {
+      "claim": "The high rating of the special-interest obstacle is driven by experts from the Global North (North America, Europe, Oceania).",
+      "quote": "In particular, opposition from special interest groups is a top priority among experts from North America, Europe and Oceania.",
+      "page": 2
+    },
+    {
+      "claim": "Ratings differ little between IPCC and UNFCCC respondents.",
+      "quote": "We ﬁnd that importance ratings do not differ substantially across afﬁliation with either the IPCC or the UNFCCC.",
+      "page": 3
+    },
+    {
+      "claim": "Experts from countries with effective government institutions rate the special-interest obstacle as somewhat less important (low significance). The authors suspect this reflects less corruption and lobbying there; this is a conjecture, not a tested finding.",
+      "quote": "We suspect that countries with effective government institutions suffer less from corruption and lobbyism and experts from those countries are hence less likely to experience special interest inﬂuence on government policy.",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The UNFCCC contact list is incomplete and may be biased toward delegates whose email addresses are online.",
+      "stated_by_authors": true,
+      "quote": "meaning our contact list is not complete and may be subject to a bias for experts that provided an E-mail address online.",
+      "page": 9
+    },
+    {
+      "point": "Low response rates (28% IPCC, 11% UNFCCC) mean possible non-response bias. The survey was only in English, which may have deterred UNFCCC experts.",
+      "stated_by_authors": true,
+      "quote": "The response rate was 28% for IPCC scientists and 11% for UNFCCC experts, hence our results may be subject to non-response bias.",
+      "page": 9
+    },
+    {
+      "point": "Respondents are mostly IPCC scientists, male and from Europe or North America. This over-representation of the Global North drives the high special-interest rating.",
+      "stated_by_authors": true,
+      "quote": "From the 917 respondents, the vast majority are IPCC scientists, male and from Europe or North America",
+      "page": 3
+    },
+    {
+      "point": "The data cannot explain why experts hold their views, for example why compensating special interests is rated low.",
+      "stated_by_authors": true,
+      "quote": "Our data does not allow further investigating the reasons behind expert perceptions.",
+      "page": 9
+    },
+    {
+      "point": "The item list is not comprehensive. 'Lack of political will' was dropped as too vague.",
+      "stated_by_authors": true,
+      "quote": "which hints at the difﬁculty of deﬁning a comprehensive list.",
+      "page": 10
+    },
+    {
+      "point": "Reviewer note: the paper measures perceptions of special-interest opposition. It gives no count, definition or classification of business or fossil fuel participants in COP delegations, so its relevance to Q1 and Q2 is limited to using COP participant lists as a sampling frame.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "COP 19, 20 and 21 participant lists (UNFCCC)",
+      "what_it_is": "Source of contacts for UNFCCC country delegates; 21,647 names, not unique",
+      "page": 9
+    },
+    {
+      "name": "IPCC Fifth Assessment Report, Annex I contributor list",
+      "what_it_is": "Source of IPCC expert contacts; 3,562 names, not unique",
+      "page": 9
+    },
+    {
+      "name": "Supplementary information (Table S1, 'Data Sources')",
+      "what_it_is": "Categorised open answers and definitions and sources of explanatory variables; not in the text read",
+      "page": 10
+    },
+    {
+      "name": "Survey data",
+      "what_it_is": "Available from the corresponding author on reasonable request",
+      "page": 11
+    }
+  ],
+  "relevant_to": [
+    "method",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 41 of 65 passages, 3997 of 6260 words, from pages 1-11 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text Grep for: fossil, lobby, business, observer, delegat, industr, corporat, conflict of interest, special interest, defin, proxy, indicator, limitation, bias. Matching passages not in the chunk file were read on pages 2-6, 9 and 10 (page 6 on government effectiveness and lobbyism; page 9 on survey design; page 10 on variable scaling). No matches for fossil, business, corporat (except the acknowledgements), conflict of interest or proxy. Supplementary material not available."
+}

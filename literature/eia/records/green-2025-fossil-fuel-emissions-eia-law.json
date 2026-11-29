@@ -1,0 +1,328 @@
+{
+  "id": "green-2025-fossil-fuel-emissions-eia-law",
+  "citation": {
+    "authors": [
+      "Fergus Green"
+    ],
+    "year": 2025,
+    "title": "The Overflowing Bucket: The Significance of Fossil Fuel Emissions under Environmental Impact Assessment Law",
+    "venue_or_publisher": "Working Paper, version 1.3 as at 7 July 2025 (author at University College London; UCL Centre for Law and Environment)",
+    "doi_or_url": "",
+    "type": "working paper (legal-academic article)",
+    "peer_reviewed": "no"
+  },
+  "question": "Mainly Q4: how the 'significance' of fossil fuel extraction (FFE) projects' climate impacts, including scope 3 (downstream combustion) emissions, should be assessed in EIA law. It critiques the 'drop in the bucket' argument and proposes the 'Committed Remaining Global Carbon Budget (CRGCB) Approach'. It touches on Q1 (proponents and decision-makers exploiting ambiguity in significance assessment, proponent control of EIA), Q2 (consistency, standardisation and transparency of significance assessments) and Q3 (EIA's purpose of informed public participation).",
+  "data": "No empirical dataset. It is a doctrinal and normative legal analysis of case law, administrative decisions and regulatory guidance in four jurisdictions: the UK, Norway, the EU and Australia, with US materials largely excluded apart from the withdrawn 2023 CEQ NEPA GHG interim guidance. Key materials: R (Finch) v Surrey CC [2024] UKSC 20; EFTA Court Advisory Opinion E-18/24 (May 2025); Gloucester Resources [2019] NSWLEC 7; Waratah Coal [2022] QLC 21; Mount Pleasant coalmine decision; UK DESNZ Scope 3 Guidance (June 2025); IEMA Guide (2022). Its worked example uses published estimates: committed emissions of 915 GtCO2 (Trout et al. 2022 plus the 2023 update) and IPCC/Forster et al. remaining carbon budgets of 80 GtCO2 (1.5°C, 67%) and 390 GtCO2 (1.7°C, 67%) as at the beginning of 2025.",
+  "method": "Legal and normative argument. It reviews how EIA law and practice treat impact 'significance' (scientific magnitude combined with value judgement), critiques the benchmarks used in practice (cumulative historic, annual global or annual national emissions), and builds a 'climate significance ratio' (Ep + Ec)/B. Ep = the project's scope 1, 2 and 3 CO2 emissions. Ec = total global committed CO2 emissions, taken from commitment-accounting studies of fossil fuel-producing infrastructure. B = the remaining global carbon budget for 1.5–1.7°C with at least 67% probability. The ratio is illustrated with a hypothetical 500-million-barrel North Sea oil field and compared with three alternatives: downscaled fair shares, energy-economic models, and the social cost of carbon.",
+  "definitions": [
+    {
+      "term": "EIA (environmental impact assessment)",
+      "definition": "An analytical tool for assessing a project's potential environmental impact so that the assessment can inform the decision on whether, and on what terms, the project goes ahead. The author quotes Fisher, Lange and Scotford.",
+      "quote": "‘by which the potential environmental impact of a project can be assessed so that that assessment can be taken into account in making a decision about whether that project can go ahead",
+      "page": 7
+    },
+    {
+      "term": "scoping",
+      "definition": "In project-level EIA, the step in which proponents determine which impacts of a project should be assessed.",
+      "quote": "proponents of projects covered by the relevant obligation32 must determine which impacts of a project should be assessed (‘scoping’)",
+      "page": 7
+    },
+    {
+      "term": "screening",
+      "definition": "The process that decides whether an EIA must be done for a particular project.",
+      "quote": "Whether an EIA must be undertaken for a particular project is usually determined through a ‘screening’ process",
+      "page": 7
+    },
+    {
+      "term": "impact significance",
+      "definition": "There is no universal legal definition. The author reports broad agreement that it combines (i) scientific information on the size, magnitude or extent of an impact with (ii) value judgements about how important the affected environmental feature is.",
+      "quote": "‘[t]here is no universal legal deﬁnition for the impact signiﬁcance concept in EIA and no single agreed method for determining signiﬁcance’.",
+      "page": 8
+    },
+    {
+      "term": "scope 1 emissions",
+      "definition": "A project's direct emissions from extraction operations.",
+      "quote": "a project’s direct (‘scope 1’) emissions from extraction operations (e.g., the venting, ﬂaring or unintended escape of methane from wells or mines)",
+      "page": 3
+    },
+    {
+      "term": "scope 2 emissions",
+      "definition": "Indirect emissions from energy produced offsite and used to power the extraction operations.",
+      "quote": "its indirect emissions from the use of energy produced oƯsite to power those extraction operations (‘scope 2’ emissions)",
+      "page": 3
+    },
+    {
+      "term": "scope 3 emissions (for FFE projects)",
+      "definition": "In this paper, only the downstream combustion emissions of the fossil fuels produced.",
+      "quote": "when referring to ‘scope 3 emissions’ from FFE projects, I mean only downstream combustion emissions.",
+      "page": 3
+    },
+    {
+      "term": "global carbon budget",
+      "definition": "Following the IPCC glossary: the maximum cumulative anthropogenic CO2 emissions consistent with limiting warming to a given level with a given probability.",
+      "quote": "a ‘global carbon budget’—the maximum cumulative anthropogenic CO2 emissions that would result in limiting global warming to a given level with a given probability",
+      "page": 12
+    },
+    {
+      "term": "committed emissions / commitment accounting",
+      "definition": "Future cumulative emissions implied by existing and/or planned infrastructure, assuming the infrastructure is used for its historically typical economic lifespan.",
+      "quote": "The ﬁeld of ‘commitment accounting’ has been developed as a means of quantifying future cumulative emissions implied by such infrastructure (whether existing and/or planned) within a deﬁned part of the energy system",
+      "page": 17
+    },
+    {
+      "term": "climate significance ratio",
+      "definition": "(Ep + Ec)/B, in GtCO2. A ratio above 1 means the project adds to an 'overflowing bucket'. The higher the ratio, the more significant the project's emissions.",
+      "quote": "If the ratio is greater than 1, the project is adding water to an overﬂowing ‘bucket’.",
+      "page": 22
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "cumulative emissions from current and reasonably foreseeable future sources",
+      "indicator": "Published peer-reviewed estimates of 'committed emissions' from project-based CO2 sources globally, preferably extraction-based: oil and gas fields and coal mines that are operating or under construction.",
+      "quote": "(those being a proxy for cumulative emissions from current and reasonably foreseeable future emissions sources)",
+      "page": 6
+    },
+    {
+      "concept": "significance of a project's climate (atmospheric warming) impact",
+      "indicator": "The climate significance ratio (Ep + Ec)/B: project scope 1–3 CO2 plus global committed CO2, over the Paris-aligned remaining carbon budget.",
+      "quote": "Ep is the (scope 1, 2 and 3) CO2139 emissions of the project; Ec is the total global committed CO2 emissions; and B is the remaining global carbon budget",
+      "page": 22
+    },
+    {
+      "concept": "appropriate normative benchmark (size of the 'bucket')",
+      "indicator": "A carbon budget range for staying within 1.5–1.7°C with at least a 67% probability, derived from the Paris Agreement temperature goal.",
+      "quote": "the appropriate benchmark is arguably a carbon budget range reﬂecting at least a two-thirds (67%) probability—and arguably a higher probability86—of staying within a temperature limit of 1.5–1.7°C.",
+      "page": 14
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Scope 3 combustion emissions, the largest part of an FFE project's climate impact, have often been left out of EIAs on the legal assumption that they are not 'effects' of the project. This made it easier to dismiss the smaller scope 1 and 2 emissions as insignificant.",
+      "quote": "they have often been excluded from consideration in EIAs and administrative decisions concerning such projects on the assumption that they are not, in law, ‘eƯects’ of the FFE project.",
+      "page": 3
+    },
+    {
+      "claim": "Finch (UK Supreme Court, 2024) and the EFTA Court Advisory Opinion (2025) held that combustion emissions are likely effects under the EU EIA Directive, so across Europe FFE EIAs will now need to include scope 3 emissions.",
+      "quote": "Both held that combustion emissions were likely ‘eƯects’ of proposed petroleum extraction projects within the meaning of the EU Environmental Impact Assessment Directive",
+      "page": 4
+    },
+    {
+      "claim": "The US is an exception. In May 2025 the Supreme Court held that NEPA assessments need not consider the effects of upstream and downstream projects that are separate in time or place.",
+      "quote": "The US is the exception to this trend, with the Supreme Court ruling in May 2025 that assessments under the National Environmental Policy Act (‘NEPA’) are not required to consider",
+      "page": 3
+    },
+    {
+      "claim": "(Q1) Fossil fuel producers and decision-makers inclined to approve projects exploit the ambiguity in how significance is assessed. Even when scope 3 emissions are included, proponents argue 'drop in the bucket' and decision-makers often accept the argument.",
+      "quote": "This ambiguity has been adroitly exploited in practice by fossil fuel producers and administrative decision-makers (who are often minded to approve new extraction projects)",
+      "page": 4
+    },
+    {
+      "claim": "Proponents' 'drop in the bucket' arguments are often accepted by administrative decision-makers. The example given is the Mount Pleasant coalmine decision.",
+      "quote": "proponents of FFE projects typically make the same kinds of ‘drop in the bucket’ arguments about signiﬁcance that they make when scope 3 emissions are excluded, and these arguments are often accepted by administrative decision-makers.",
+      "page": 4
+    },
+    {
+      "claim": "(Q1, secondary source) In a footnote the author cites Wood (2008): the complexity and subjectivity of significance assessment tends to favour proponents, who control much of the EIA process.",
+      "quote": "the complexity and subjectivity of impact signiﬁcance assessment tends to favour project proponents, who have extensive control over the EIA process",
+      "page": 5
+    },
+    {
+      "claim": "(Q1) Ecological consultants carry out EIAs on behalf of proponents.",
+      "quote": "ecological consultants (who conduct EIAs on behalf of proponents)",
+      "page": 2
+    },
+    {
+      "claim": "(Q2) Because significance involves value judgements, assessments of similar projects can vary widely. Standardisation through guidance and industry standards is increasingly used to reduce discretion.",
+      "quote": "Standardisation—for instance, through regulatory guidance and industry standards— provides one increasingly prevalent means of reducing the scope for discretion in signiﬁcance assessments",
+      "page": 10
+    },
+    {
+      "claim": "In practice, proponents and decision-makers have compared a project's emissions with annual global or national emissions. The author argues such benchmarks are uninformative and perverse.",
+      "quote": "proponents and/or decision-makers have compared a project’s average annual emissions to annual global emissions,62 or to the annual emissions of the relevant country.",
+      "page": 11
+    },
+    {
+      "claim": "Comparing a project with cumulative or annual totals makes every new project look less significant as total emissions grow.",
+      "quote": "such comparisons have the perverse eƯect that the greater the volume of cumulative emissions is, the less signiﬁcant any new project will appear.",
+      "page": 12
+    },
+    {
+      "claim": "Australian courts (Gloucester Resources; Waratah Coal) used Paris-aligned carbon budgets as the benchmark. In Waratah Coal, lifetime scope 3 emissions of 1.58 GtCO2 were judged a 'material' share of the budget, which was a factor in refusal.",
+      "quote": "The Court characterised the project’s lifetime scope 3 (combustion) emissions of 1.58 GtCO2 as using up a ‘material’ amount of the remaining carbon budget in each of those scenarios",
+      "page": 14
+    },
+    {
+      "claim": "In the worked example, the hypothetical North Sea oil field emits 0.2235 GtCO2 over its lifetime. Committed emissions are 915 GtCO2, against remaining budgets of 80–390 GtCO2.",
+      "quote": "The project’s lifetime scope 1, 2 and 3 emissions are therefore 223,488,200 tCO2, rounded up to 223.5 MtCO2, or 0.2235 GtCO2.",
+      "page": 23
+    },
+    {
+      "claim": "Committed emissions alone exceed Paris-aligned remaining carbon budgets, so under the approach any new FFE project has a highly significant climate impact.",
+      "quote": "reasonably foreseeable (i.e. ‘committed’) cumulative emissions alone dwarf remaining global carbon budgets for the Paris Agreement’s temperature goal.",
+      "page": 24
+    },
+    {
+      "claim": "Courts give decision-makers wide latitude on significance, which tempers expectations for litigation once scope 3 emissions are routinely included.",
+      "quote": "Courts exercising a judicial review function in respect of such decisions, moreover, tend to give decision-makers wide latitude in assessing signiﬁcance and in weighing these diƯerent types of impacts.",
+      "page": 28
+    },
+    {
+      "claim": "(Q1) Fossil fuel producers have treated the scope 3 rulings as box-ticking on the way to approval.",
+      "quote": "fossil fuel producers have tended to see these recent scope 3 developments as mere technicalities—simply adding another box to be ticked on the road to inevitable approval of further FFE projects.",
+      "page": 28
+    },
+    {
+      "claim": "(Argument, not finding; Q3) The author argues that the approach's transparency supports informed public participation, which he treats as a core purpose of EIA alongside the Aarhus Convention.",
+      "quote": "This transparency facilitates informed public participation in decision-making about climate-aƯecting projects, without compromising the appropriateness of the assessment.",
+      "page": 25
+    },
+    {
+      "claim": "(Argument; Q3) Wider stakeholder involvement in significance judgements cannot practically cover everyone affected by climate change, so the author proposes international agreements as the benchmark instead.",
+      "quote": "it is practically impossible to incorporate the perspectives of all who will be aƯected by climate change into an assessment of signiﬁcance.",
+      "page": 10
+    },
+    {
+      "claim": "(Argument) Alternatives (fair shares, energy-economic models, social cost of carbon) are less transparent or less tied to project emissions. The author says they should be used only as supplements.",
+      "quote": "the key limitation of both model-based approaches for EIA is that they are insensitive to the speciﬁc quantity of emissions from the project under examination.",
+      "page": 26
+    },
+    {
+      "claim": "(Recommendation) The approach could be adopted now through guidance and industry practice, without law reform. The author argues that informed participation raises the chance that elected decision-makers refuse projects.",
+      "quote": "the proposal could be implemented immediately in most jurisdictions, without requiring law reform",
+      "page": 29
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Covers four jurisdictions (UK, Norway, EU, Australia). US materials are largely excluded because NEPA is in flux.",
+      "stated_by_authors": true,
+      "quote": "I largely exclude US cases and other US materials from the analysis since the scope and requirements of NEPA review are in a state of ﬂux",
+      "page": 6
+    },
+    {
+      "point": "The 'market substitution' argument, another hurdle, is not addressed.",
+      "stated_by_authors": true,
+      "quote": "Another remaining hurdle, not discussed in the present article, is the so-called ‘market substitution’ argument",
+      "page": 4
+    },
+    {
+      "point": "Screening is not discussed.",
+      "stated_by_authors": true,
+      "quote": "Since most fossil fuel extraction projects are required to undergo an EIA, I do not discuss screening further.",
+      "page": 7
+    },
+    {
+      "point": "Focuses on atmospheric warming and assumes standardisation is desirable. Local and stakeholder-specific impacts are set aside.",
+      "stated_by_authors": true,
+      "quote": "I focus primarily on the atmospheric warming eƯects, and assume that standardisation of signiﬁcance assessments for atmospheric warming is desirable.",
+      "page": 11
+    },
+    {
+      "point": "The ratio uses CO2 only, so scope 1 methane is excluded and must be assessed separately.",
+      "stated_by_authors": true,
+      "quote": "For consistency, I use CO2 only (since carbon budgets are expressed using CO2: see above note 70), which means excluding scope 1 methane emissions.",
+      "page": 22
+    },
+    {
+      "point": "The Paris temperature goal is imprecise, and carbon budgets carry uncertainty, including about how fast non-CO2 emissions are reduced.",
+      "stated_by_authors": true,
+      "quote": "But the Paris Agreement’s temperature goal is imprecise, since it does not specify a single temperature limit, nor does it specify a probability",
+      "page": 13
+    },
+    {
+      "point": "The UK Scope 3 Guidance, which the author says is consistent with his proposal, has not been tested in court.",
+      "stated_by_authors": true,
+      "quote": "It is consistent with the proposal developed in the present article, but has not yet been tested in court.",
+      "page": 5
+    },
+    {
+      "point": "The author discloses that parts of the paper build on his own submission to the UK government consultation. The paper is normative and advocacy-oriented, not a neutral survey.",
+      "stated_by_authors": true,
+      "quote": "Some of the material in the paper builds on a submission by myself and Pedro Schilling de Carvalho to the UK Government’s consultation",
+      "page": 1
+    },
+    {
+      "point": "This is a working paper (version 1.3), with no sign of peer review.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 1
+    },
+    {
+      "point": "There is no systematic sample of EIA reports or decisions. Claims that 'drop in the bucket' arguments are 'typically' made and 'often accepted' rest on selected cases, not counts.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Corruption, bribery, conflict of interest, lobbying, regulatory capture and reviewing-agency independence are not discussed. A full-text search found none of these terms. Proponent influence appears only as exploitation of ambiguity and proponent control of EIA, the latter via a cited secondary source (Wood 2008).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Sabin Centre, Climate Change Litigation Databases (climatecasechart.com)",
+      "what_it_is": "Database of climate cases, including cases against governments on environmental assessment and permitting.",
+      "page": 2
+    },
+    {
+      "name": "Sabin Centre, Climate Backtracker",
+      "what_it_is": "Tracker of US federal climate rollbacks.",
+      "page": 5
+    },
+    {
+      "name": "Nelson and Shirley (2023), Transnational Environmental Law",
+      "what_it_is": "Identifies 186 countries with a national EIA law.",
+      "page": 2
+    },
+    {
+      "name": "Mayembe et al. (2023), Science of the Total Environment",
+      "what_it_is": "Review of climate change requirements across 19 EIA regimes.",
+      "page": 3
+    },
+    {
+      "name": "DESNZ, UK Scope 3 Guidance (June 2025), and the consultation draft (October 2024)",
+      "what_it_is": "UK government guidance on assessing downstream scope 3 emissions from offshore oil and gas projects in EIA.",
+      "page": 5
+    },
+    {
+      "name": "IEMA Guide: Assessing Greenhouse Gas Emissions and Evaluating their Significance (2nd ed., 2022)",
+      "what_it_is": "Industry standard for GHG significance assessment in EIA.",
+      "page": 9
+    },
+    {
+      "name": "EU EIA Report Guidance (2017); EU Guidance on Integrating Climate Change and Biodiversity into EIA (2013)",
+      "what_it_is": "EU guidance documents on EIA reports and on climate in EIA.",
+      "page": 10
+    },
+    {
+      "name": "CEQ NEPA GHG Interim Guidance (2023, withdrawn May 2025)",
+      "what_it_is": "US guidance on considering GHG emissions and climate change under NEPA.",
+      "page": 6
+    },
+    {
+      "name": "Trout et al. (2022) and the Sky's Limit Data Update (2023)",
+      "what_it_is": "Bottom-up estimates of committed CO2 from existing fossil fuel-producing infrastructure (936 Gt in 2019; combined update 915 GtCO2).",
+      "page": 19
+    },
+    {
+      "name": "Forster et al. (2025), Indicators of Global Climate Change 2024",
+      "what_it_is": "Estimates of the remaining global carbon budget.",
+      "page": 14
+    },
+    {
+      "name": "Carbon Tracker Initiative, Oil and Gas Least-Cost Analysis methodology (2024)",
+      "what_it_is": "Model-based transition-risk method, discussed as a supplementary alternative.",
+      "page": 26
+    }
+  ],
+  "relevant_to": [
+    "Q4",
+    "Q1",
+    "Q3",
+    "Q2"
+  ],
+  "pages_read": "selected by code: 24 of 107 passages, 3989 of 14270 words, from pages 1-5, 7-8, 12, 18-19, 25-28 of 29; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text Grep searches: corrupt, undue, capture, lobby, conflict of interest, consultant, independen, subjectiv, limitation, defin, we understand, refers to, public participation, proxy, indicator, quality, effectiveness, climate significance ratio, hypothetical, uncertaint, committed emissions. The corruption, lobbying, conflict-of-interest, capture and independence searches found nothing relevant. As a result, these additional pages were read in full: 2-14, 17, 22-23, 24 (Discussion), 25-29. Pages 15-16 and 18-21 were read only where they were in the chunk file."
+}

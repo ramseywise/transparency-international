@@ -1,0 +1,195 @@
+{
+  "id": "doi-10-1007-s10584-013-1018-7",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle"
+    ],
+    "year": 2013,
+    "title": "Institutionalizing delay: foundation funding and the creation of U.S. climate change counter-movement organizations",
+    "venue_or_publisher": "Climatic Change (Springer Science+Business Media Dordrecht)",
+    "doi_or_url": "https://doi.org/10.1007/s10584-013-1018-7",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Three questions about the U.S. climate change counter-movement (CCCM): what it is and which organisations make it up; how those organisations are kept going financially (resource mobilization); and how the organisations and the foundations that fund them interact as a network.",
+  "data": "U.S. IRS data from the National Center for Charitable Statistics and the Foundation Center, 2003-2010. A roster of 118 CCCM organisations, of which 91 had IRS data. 140 foundations made 5,299 grants totalling $558 million to these organisations; 69 organisations appear in the Foundation Center database. Covers the U.S. only, with no COP or UNFCCC data.",
+  "method": "Roster built in two steps: (1) a combined list of every organisation named in earlier CCCM studies; (2) each organisation checked one by one for a substantive focus on climate change (coding sheet and procedures are in Supplemental Tables S-1 to S-3, not read here). Organisations were then grouped by their IRS legal status (501(c)(3), (c)(4), (c)(5)/(c)(6)) rather than by how they describe themselves. Income by category and source came from IRS filings. Foundation grants were analysed by funder and by recipient. Network analysis in UCINET measured each funder's share of all funding (relative node strength) and its share of all funding links (relative node degree).",
+  "definitions": [
+    {
+      "term": "counter-movement",
+      "definition": "Organised efforts opposed to a social movement's objectives, seeking to keep the status quo; often representing economic interests that the movement challenges.",
+      "quote": "counter-movements are those organized efforts that are opposed to the objectives of social movements.",
+      "page": 3
+    },
+    {
+      "term": "counter-movement (cited definition)",
+      "definition": "Networks of individuals and organisations sharing the concerns of the movement they oppose and making competing claims on the state (Meyer and Staggenbord 1996).",
+      "quote": "networks of individuals and organizations that share many of the same objects of concern as the social movements that they oppose.",
+      "page": 3
+    },
+    {
+      "term": "climate change counter-movement (CCCM)",
+      "definition": "The side opposing the climate change movement: it opposes any legislative attempt to impose mandatory limits on carbon emissions.",
+      "quote": "Opposing the efforts of this movement is the CCCM, which engages in a wide variety of activities opposing any legislative attempts to enact mandatory restrictions on carbon emissions.",
+      "page": 3
+    },
+    {
+      "term": "CCCM organisational makeup",
+      "definition": "In the existing literature: for-profit corporations and their trade associations, conservative think tanks, advocacy/front groups and foundations.",
+      "quote": "Common to all of these descriptions is the inclusion of for-profit corporations and their allied trade associations, conservative think tanks, advocacy/front groups, and foundations.",
+      "page": 4
+    },
+    {
+      "term": "climate change movement (CCM)",
+      "definition": "Defined by its focus on legislation that would significantly cut carbon emissions.",
+      "quote": "the defining characteristic is a focus on legislative actions that would result in significant reductions of carbon emissions (Brulle 2014).",
+      "page": 3
+    },
+    {
+      "term": "501(c)(6) (used as trade associations, with 501(c)(5))",
+      "definition": "IRS category for business leagues, chambers of commerce and real estate boards.",
+      "quote": "501(c)(6) Business leagues, chambers of commerce, and real estate boards",
+      "page": 4
+    },
+    {
+      "term": "donor directed foundation",
+      "definition": "A foundation that receives money from individuals or other foundations and makes grants by the contributor's wishes while hiding the contributor's identity.",
+      "quote": "This process ensures that the intent of the contributor is met while also hiding that contributor’s identity.",
+      "page": 7
+    },
+    {
+      "term": "relative node strength",
+      "definition": "A foundation's share of all funding in a year, taken as a measure of its influence in the network.",
+      "quote": "This fraction, technically known as relative node strength, measures the overall influence of any specific foundation within the network",
+      "page": 10
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "membership of the CCCM",
+      "indicator": "Named in earlier CCCM studies AND, on individual review, having a substantive focus on climate change",
+      "quote": "These organizations were then individually examined to identify those that had a substantive focus on climate change. This process identified 118 CCCM organizations.",
+      "page": 4
+    },
+    {
+      "concept": "organisation type (trade association vs think tank/advocacy)",
+      "indicator": "IRS legal designation (501(c)(3)/(c)(4) vs (c)(5)/(c)(6)) instead of self-description",
+      "quote": "The legally assigned IRS designations4 provide a robust means to examine the structure of CCCM organizations in contrast to their arbitrary self-descriptions.",
+      "page": 4
+    },
+    {
+      "concept": "institutional capacity / potential influence",
+      "indicator": "Level and sources of financial resources (IRS income)",
+      "quote": "An examination of both the levels and sources of financial resources available to an organization provides a means to assess its institutional capacity, and thus its potential influence within the CCCM.",
+      "page": 4
+    },
+    {
+      "concept": "funder influence",
+      "indicator": "Relative node strength (share of funding) and relative node degree (share of funding ties)",
+      "quote": "the more ties to different organizations a foundation has, the more power that the foundation exerts in directing the overall activities of the network.",
+      "page": 10
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The 91 CCCM organisations had a total income of over $7 billion in 2003-2010, more than $900 million a year on average.",
+      "quote": "the 91 CCCM organizations had a total income of more than $7 billion over the eight year period 2003–2010, with an annual average income exceeding $900 million.",
+      "page": 5
+    },
+    {
+      "claim": "By IRS category: 65% are 501(c)(3), 13% are 501(c)(4) and 22% are 501(c)(5)/(c)(6) organisations.",
+      "quote": "65 % (59/91) of CCCM organizations are classified as 501 C3 organizations, 13 % (12/91) are 501 C4 organizations, and 22 % (20/91) are designated as 501 C5 or C6 organizations.",
+      "page": 4
+    },
+    {
+      "claim": "Trade associations have the largest income, mainly from membership dues; the contributions of individual member companies are unknown.",
+      "quote": "Trade associations (501 C5/C6) have the largest annual income, reaching over $800 million for 2010.",
+      "page": 5
+    },
+    {
+      "claim": "More than a third of 501(c)(3)/(c)(4) CCCM organisations get over 90% of their income from undisclosed sources.",
+      "quote": "more than one third (36 %–26/71) of 501 C3 and C4 CCCM organizations obtain more than 90 % of their income from undisclosed sources.",
+      "page": 5
+    },
+    {
+      "claim": "Donors Trust/Donors Capital Fund was the largest funder, giving over $78 million in 2003-2010.",
+      "quote": "Over the 2003–2010 period, they provided more than $78 million in funding to CCCM organizations.",
+      "page": 7
+    },
+    {
+      "claim": "ExxonMobil Foundation's share of funding fell from 4.7% in 2003 to zero by 2008; the Donors Trust/Capital share rose from 3.3% to 23.7%.",
+      "quote": "ExxonMobil Foundation giving peaked at 4.7 % of total foundation funding of CCCM organizations in 2003 and declined to zero by 2008.",
+      "page": 10
+    },
+    {
+      "claim": "Since 2008 the Koch and ExxonMobil foundations no longer make publicly traceable contributions to CCCM organisations.",
+      "quote": "But since 2008, they are no longer making publicly traceable contributions to CCCM organizations.",
+      "page": 12
+    },
+    {
+      "claim": "The funding network is a single, stable network whose core actors overlap with the wider conservative movement.",
+      "quote": "It is important to note that there is only one unified network between foundations and CCCM organizations.",
+      "page": 9
+    }
+  ],
+  "limitations": [
+    {
+      "point": "IRS data were available for only 91 of the 118 organisations identified.",
+      "stated_by_authors": true,
+      "quote": "Out of the 118 CCCM organizations identified (see above), IRS data were available for only 91.",
+      "page": 4
+    },
+    {
+      "point": "Most organisations work on many issues, so not all of their income went to climate change activity.",
+      "stated_by_authors": true,
+      "quote": "Since the majority of the organizations are multiple focus organizations, not all of this income was devoted to climate change activities.",
+      "page": 5
+    },
+    {
+      "point": "How much individual member companies pay trade associations is unknown.",
+      "stated_by_authors": true,
+      "quote": "However, the actual contributions from individual member companies is unknown.",
+      "page": 5
+    },
+    {
+      "point": "Whether ExxonMobil and Koch still fund the CCCM through Donors Trust or through direct corporate contributions cannot be determined.",
+      "stated_by_authors": true,
+      "quote": "it is impossible to determine for certain whether or not ExxonMobil and the Koch Foundations continue to fund CCCM organizations via Donors Trust/Capital or direct corporate contributions.",
+      "page": 10
+    },
+    {
+      "point": "Much of the funding cannot be traced in public records.",
+      "stated_by_authors": true,
+      "quote": "only a fraction of the contributions to CCCM organizations can be specifically accounted for from public records.",
+      "page": 12
+    },
+    {
+      "point": "Study of U.S. organisations and IRS foundation data only: no data on COP or UNFCCC participation, delegations or direct corporate funding. Coding sheet and procedures are in supplementary material, which was not available here.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Roster of 118 CCCM organisations (Supplemental Tables S-1 to S-3)",
+      "what_it_is": "Coding sheet, procedures and list of selected U.S. counter-movement organisations",
+      "page": 4
+    },
+    {
+      "name": "Supplemental Tables S-5 to S-12",
+      "what_it_is": "Organisation-level income sources, grants by foundation and by recipient, and network measures",
+      "page": 5
+    },
+    {
+      "name": "National Center for Charitable Statistics; Foundation Center database",
+      "what_it_is": "IRS-based income and grant data, 2003-2010",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 34 of 61 passages, 3997 of 6625 words, from pages 1-7, 9-10, 12-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: defin, refers to, we understand, means, proxy, indicator, limitation, caution, fossil, industry, coal, oil, COP, UNFCCC, lobby, delegat, observer, conflict of interest, classif, coding, criteria. As a result, read additional passages on pages 2-5, 7-12 of the full text (including page 3's counter-movement definitions, and pages 8 and 11, which were not in the chunk file). No mention of COP, UNFCCC, delegations, observers or conflict of interest was found."
+}

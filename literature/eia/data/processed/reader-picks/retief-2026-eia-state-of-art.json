@@ -1,0 +1,553 @@
+{
+ "id": "retief-2026-eia-state-of-art",
+ "title": "The state of the art of environmental impact assessment (EIA)",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1080/14615517.2026.2612894",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 37,
+  "passages_total": 77,
+  "words_given": 3997,
+  "words_total": 7780,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "pages_total": 13,
+  "note": "selected by code: 37 of 77 passages, 3997 of 7780 words, from pages 1-13 of 13; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Impact Assessment and Project Appraisal ISSN: 1461-5517 (Print) 1471-5465 (Online) Journal homepage: www.tandfonline.com/journals/tiap20 The state of the art of environmental impact assessment (EIA) F.P. Retief, A.J. Bond, R.C. Alberts, C. Roos & D.P. Cilliers To cite this article: F.P. Retief, A.J. Bond, R.C. Alberts, C. Roos & D.P. Cilliers (21 Jan 2026): The state of the art of environmental impact assessment (EIA), Impact Assessment and Project Appraisal, DOI: 10.1080/14615517.2026.2612894"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "To link to this article: https://doi.org/10.1080/14615517.2026.2612894 Published online: 21 Jan 2026. Submit your article to this journal Article views: 687 View related articles View Crossmark data Citing articles: 11 View citing articles Full Terms & Conditions of access and use can be found at https://www.tandfonline.com/action/journalInformation?journalCode=tiap20"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "IMPACT ASSESSMENT AND PROJECT APPRAISAL https://doi.org/10.1080/14615517.2026.2612894 The state of the art of environmental impact assessment (EIA) F.P. Retief a, A.J. Bond a,b, R.C. Alberts a, C. Roos a and D.P. Cilliers a aUnit for Environmental Sciences and Management, North West University, Potchefstroom, South Africa; bSchool of Environmental Sciences, University of East Anglia, UK ABSTRACT Environmental impact assessment (EIA) continues to evolve in response to new environmental, social, and regulatory challenges. The aim of this paper is to provide a current perspective on the state of the art of EIA in terms of practice and effectiveness. This is achieved through a literature review and SWOT analysis (strengths, weaknesses, opportunities, and threats). Results show that EIA practice is globally established, with over 190 countries maintaining some form of EIA legislation, supported by growing numbers of professional networks and best practice guidelines. On effectiveness, while strengths include legal frameworks and institu­ tional maturity, weaknesses, such as poor follow-up, limited stakeholder engagement, and political interference persist. Opportunities lie in leveraging technology, enhancing commu­ nication, and strengthening participatory approaches. However, streamlining pressures, poli­ tical and development agendas, and substitution by other instruments remain significant threats."
+  },
+  {
+   "chunk": 3,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "1. Setting the scene Environmental impact assessment (EIA) has been a cornerstone of environmental governance for over five decades, but the context in which it operates is evolving rapidly. Persistent global challenges, such as climate change, biodiversity loss, and social justice con­ cerns, are reshaping the expectations of assessment systems (Retief et al. 2016; UN Environment 2018; Morrison-Saunders et al. 2020; Fischer et al. 2023). At the same time, methodological innovations, artificial intelligence tools, and shifts in regulatory frameworks continue to influence practice worldwide (Bond et al. 2024). Periodic updates of the ‘state of the art’ are there­ fore needed to evaluate the extent to which EIA is effective in achieving its objectives, to highlight advances in policy and practice, and to continually reflect on in its theoretical grounding. While the context in which EIA is practiced continues to change, the basic understanding of EIA process elements (i.e. screening, scoping, assessment, decision-making, public participa­ tion, follow-up), and fundamental best practice princi­ ples (IAIA and IEA, 1999) has remained essentially unchanged. EIA has always been understood as a decision aiding policy implementation instrument that functions as both a ‘science’ and an ‘art,’ after Kennedy (1988, 257):"
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "●“EIA as ‘science’ has to do with the methodologies and techniques for identifying, predicting, and ARTICLE HISTORY Received 12 November 2025 Accepted 30 December 2025 KEYWORDS Environmental impact assessment; theory; practice; participation; quality; effectiveness evaluating the environmental impacts associated with particular development actions. ●EIA as an ‘art’ or procedure for decision-making has to do with those mechanisms for ensuring an envir­ onmental analysis of such actions and influencing the decision-making process.”"
+  },
+  {
+   "chunk": 7,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 1. Conceptual framework – EIA ‘state of the art’ (adapted from Retief 2010; Morgan 2012). asks: What is EIA achieving? Importantly, these three themes are interconnected and evolve iteratively. The SWOT analysis synthesised updated under­ standings of EIA theory, practice, and effectiveness. Strengths and weaknesses stem from the internal design and application of EIA, while opportunities and threats arise from external factors, such as techno­ logical, political, social, and economic change. The next section outlines the methodology, whereafter the state of the art of EIA theory, practice, and effectiveness is discussed. The paper concludes with a SWOT analysis highlighting key future directions for EIA."
+  },
+  {
+   "chunk": 8,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2. Methodology To update the state of the art of EIA, a structured literature review using Scopus and Google Scholar was undertaken. After retrieving the initial body of the literature, irrelevant, duplicate, and pre-2012 publications were screened out (for practice and effectiveness considerations). For EIA theory, this review synthesised past and present perspectives to provide an overview of the concepts underpinning EIA development. The review was organised around the three themes identified in the conceptual frame­ work (Figure 1). For each theme, the following tai­ lored search strings were developed as a basis for the review. The results were systematically screened and analysed based on relevance, quality, and applicability:"
+  },
+  {
+   "chunk": 9,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "●EIA Theory: The search string was ‘environmental impact assessment’ AND ‘theory’. This deductive approach identified publications exploring how theoretical concepts from different disciplines have been integrated into or have informed the development of EIA. ●EIA Practice: This search started with identifying best practice principles on the International Association for Impact Assessment (IAIA) website, supplemented by the search string ‘environmental impact assessment’ AND ‘best practice principles’. Importantly, the review excluded country-specific best practice principles to focus on universally applicable global principles, aiming to provide a global perspective."
+  },
+  {
+   "chunk": 11,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "‘[country name]’ captured research evaluating EIA effectiveness across different countries and regions. We searched for all member states of the United Nations. Terminological variations across the EIA systems may have affected the search results, with regions using different terms for ‘EIA’ or ‘effectiveness’ potentially under-represented. Search terms were not refined to local contexts (e.g. Canada’s use of ‘impact assessment’ rather than EIA). Although potentially limiting, this was a pragmatic choice to keep the dataset manageable. The following sections synthesise the findings from the literature for each theme. Section 6 then presents a SWOT analysis developed through coding and thematic analysis of the papers identified across all three themes."
+  },
+  {
+   "chunk": 15,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "●Law: As EIA is embedded in legal systems (UN Environment 2018), theories of administrative jus­ tice, regulatory compliance, and governance are foundational (Retief et al. 2020; Alberts et al. 2022). There are, however, many other scientific disciplines that underpin the direction of EIA development, but these are not considered foundational: ●Decision-making sciences: As EIA is a decision sup­ port tool, insights from decision-making sciences are valuable. Theories of rationality, bounded rationality, and policy-making processes have been explored in the context of environmental assessment (Kørnøv and Thissen 2000; Nilsson and Dalkmann 2001; Nitz and Brown 2001)."
+  },
+  {
+   "chunk": 17,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "●Management Sciences: Contribute concepts such as tiering, strategic thinking, leadership, and understanding decision-making, project, and pro­ duct cycles. Deeper theoretical understanding of these concepts has also informed the relationship between EIA and other forms of impact assess­ ment (such as SEA) and different environmental governance instruments (see, for example, Lee and Walsh 1992, Wood and Dejeddour, 1992). ●Information Technology (IT) Science: Supports complex decision-making and data integration through Geographic Information Systems (GIS), Artificial Intelligence (AI), and Machine Learning. Combined with Communication Theory, these technologies raise new theoretical questions around transparency, legitimacy, accountability, bias, data management, stakeholder communica­ tion, and public participation in EIA (Fothergill and Murphy 2021)."
+  },
+  {
+   "chunk": 19,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "others operate under weaker or less formalised frameworks. The state of EIA practice is further reflected in the International Association for Impact Assessment (IAIA) global network of practitioners and affiliates. IAIA has over 1800 individual members from more than 120 coun­ tries, with annual conferences typically attracting over 1000 participants from around 90 countries. Its 23 regio­ nal and national affiliates are independent entities that share IAIA’s mission of improving impact assessment capacity, either regionally or thematically - see Figure 3."
+  },
+  {
+   "chunk": 20,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Although the basic legislative design of EIA systems globally is generally comparable, key differences remain, shaped by national context: ●Screening mechanisms: Screening determines the number and scope of EIAs conducted and is a pivotal regulatory element. Consequently, it often becomes the focus of legal reform (aimed Figure 3. IAIA country affiliate members. at expanding or streamlining EIA practices), and litigation."
+  },
+  {
+   "chunk": 22,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Table 1. Summary of IAIA best practice principles supporting EIA. Best practice principle Citation For use of Artificial Intelligence (AI) in Impact Assessment (IA) Bingham et al. (2025) Impact Assessment of Extraterrestrial Activities Mustow et al. (2024) Environmental/Social Impact Assessment Compliance and Enforcement Wasserman et al. (2023) Public Participation in Impact Assessment Follow-up Morrison-Saunders and Arts (2023) Impact Assessment Follow-up Arts and Morrison-Saunders (2022) Resilience Assessment Robertson et al. (2021) Health Impact Assessment Winkler et al. (2021) Teaching Impact Assessment IAIA (2018) Biodiversity and Ecosystem Services in Impact Assessment Brownlie and Treweek (2018) Climate Change in Impact Assessment Byer et al. (2018) Respecting Indigenous Peoples and Traditional Knowledge Croal et al. (2012) Publishing EIA-Related Primary Biodiversity Data Cadman et al. (2011) Public Participation André et al. (2006) Social Impact Assessment Vanclay (2003) SEA Performance Criteria IAIA (2002) Principles of Environmental Impact Assessment Best Practice IAIA and IEA (1999)"
+  },
+  {
+   "chunk": 24,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5. State of the art of global EIA effectiveness – theme 3 At the time of Morgan’s (2012) review, the limited scope of global EIA effectiveness research made regional analysis unfeasible. This has since changed and, in this section, we review the literature on EIA effectiveness across six world regions. Within these regions, the published literature remains incom­ plete. Figure 4 illustrates the countries for which academic effectiveness literature was found in the literature review (and was available in English)."
+  },
+  {
+   "chunk": 25,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 4. Global effectiveness research − 2012 to 2025. Research methods to determine effectiveness varied across the entire literature, including literature reviews, legislative evaluations, document analyses, surveys, case studies, and stakeholder interviews. The synthesis below takes the results at face value based on all publications having undergone peer review. 5.1. Africa Africa’s EIA effectiveness is shaped by a diverse and complex governance landscape (see Sandham et al. 2022). While systems show promise through evolving legal structures and learning potential, they continue to face challenges requiring strategic reform and inclu­ sive practice to enhance effectiveness and legitimacy."
+  },
+  {
+   "chunk": 27,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "and Ghana, leading to poor implementation of mitiga­ tion measures (Aryee et al. 2024). Broader institutional, resource, and financial constraints, complex legislation, and limited expertise characterise EIA systems (Sandham et al. 2022). The effectiveness of public par­ ticipation is also questioned, with engagement often weak or poorly adapted to local contexts, complicating stakeholder involvement (Aucamp et al. 2024). The drive for economic development in the region underpins efforts to streamline the EIA and subse­ quently erode transparency and participation, as seen in South Africa and Ghana (Alberts et al. 2023). Implementation gaps persist, with a disconnect between EIA design and practice, and weak enforce­ ment mechanisms further diminish effectiveness. Public trust is at risk due to weak follow-up and dis­ satisfaction with compensation and relocation, which can lead to increased conflict. Finally, capacity and resource shortages across Namibia, Ghana, and Ethiopia continue to restrict credible assessments and institutional coordination (Yigzaw 2020; Nakwaya- Jacobus et al. 2023; Aryee et al. 2024)."
+  },
+  {
+   "chunk": 28,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5.2. Asia Asia exhibits well-established legal foundations for EIA but faces persistent challenges with participation, stra­ tegic integration, and implementation. The literature review revealed that effectiveness research covers over 20 countries, most prominently China, Japan, India, Malaysia, and Thailand. Practice in Thailand was char­ acterised by clear, well-regulated procedures, and institutional frameworks (Chanchitpricha and Bond 2020), while both Thailand and China have defined activity lists and a good stakeholder understanding of the process (Suwanteep et al. 2016; Chang et al. 2018). Public participation is formally recognised in several jurisdictions, and the use of quantitative data and standardised documentation enhances the credibility and consistency of assessments (Byambaa and De Vries 2020). There is also growing acceptance and legitimacy of EIA processes, with structured consultation and operational experience contributing to their institutio­ nalisation (Zhao et al. 2023)."
+  },
+  {
+   "chunk": 29,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, there is evidence of superficial considera­ tion of residual impacts and alternatives (Rahman 2014), and poor report quality (Dangi et al. 2015). Weak ecological assessments, combined with late implementation and limited stakeholder involvement, are common issues (Naser 2015). Public participation remains weak across several Asians contexts, including Vietnam, South Korea, Japan, and Indonesia, due to weak engagement methods, insufficient involvement of local authorities, and poor communication (Syafiq 2015; Kamijo and Huang 2016; Clarke and Vu 2021; Çolakkadıoğlu 2021; Park et al. 2025). Consultant capa­ city (Khan et al. 2020), and scientific rigour (Hegde et al."
+  },
+  {
+   "chunk": 30,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2022) are often limited, leading to insufficient analysis of alternatives (Rathi 2022). Strategic alignment of projects and transboundary impact assessments are emerging areas of focus that could strengthen regional cooperation and environ­ mental governance (Chang et al. 2018). However, mar­ ginalised decision-making roles, poor policy integration, and fragile legitimacy continue to under­ mine effectiveness (Naser 2015). Public trust remains tenuous, with perceptions of tokenism and procedural manipulation. Political interference and weak political will are anticipated to further weaken enforcement and reform efforts in countries, such as Pakistan and Indonesia (Khan et al. 2020; Kurniawan et al. 2020)."
+  },
+  {
+   "chunk": 31,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5.3. Europe The review identified the EIA effectiveness literature for 18 countries, with many strengths stemming from the European Union (EU) EIA Directive, which provides a consistent framework across member states (Pröbstl- Haider 2022). Legal compliance is found to drive EIA practice though many authorities exceed minimum requirements (Arts et al. 2012; Lyhne et al. 2017; Runhaar et al. 2019). EIA has been found to lead to tangible project modifications, for example, wind farm adjustments in the UK and Germany (Phylip-Jones and Fischer 2013), demonstrating real effects of applica­ tion. Additionally, EIA enhances awareness and trans­ parency, with developers in Austria and Scotland reporting increased understanding and openness (Smart et al. 2014; Pröbstl-Haider 2022). Capacity build­ ing is typically supported regionally through guidance, training, and knowledge-sharing networks (e.g. Arts et al. 2012; Wende et al. 2012)."
+  },
+  {
+   "chunk": 32,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, EIA quality and scope vary. Countries, such as the UK and Slovakia, struggle with poor monitoring and fragmented legislation (Zvijáková et al. 2014; Jha-Thakur and Fischer 2016), while reports in Austria are often overly technical and lengthy (Pröbstl-Haider 2022). Procedural inefficien­ cies persist in Greece and Italy, where EIAs are often delayed or treated as mere formalities (Banias et al. 2017; Cannaos and Onni 2019). Public participation remains inconsistent, with weak engagement in Slovakia, Italy, Romania, and the UK (Smart et al. 2014; Rozema and Bond 2015; Gavrilidis et al. 2022). Moreover, in Denmark, EIAs often result in only minor changes and are viewed as bureaucratic rather than transformative. Concerns about bias and legiti­ macy also arise, with perceptions of consultant influ­ ence and formalism undermining trust (Lyhne et al. 2017). Tiering, particularly between Strategic Environmental Assessment (SEA) and EIA, offers the potential for more coherent and effective assess­ ments, as attempted in Ireland and Germany (Byer"
+  },
+  {
+   "chunk": 34,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5.4. Oceania region Literature for the Oceania region covers only Australia and New Zealand, with no studies found for the Pacific Island nations. EIA in both countries features strong civil society engagement and research foundations, reflecting a broader commitment to participatory environmental governance. However, governance and transparency challenges remain (Hapuarachchi et al. 2016). For example, in several regions, public involvement has been curtailed, and some decisions, such as single-minister approvals in South Australia, lack transparency, and consistency (Clarke and Menadue 2016). These governance issues are com­ pounded by bureaucratic incentives to fast-track pro­ jects, driven by resource constraints, time pressures, and developer lobbying (Macintosh and Waugh 2014)."
+  },
+  {
+   "chunk": 35,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Promising opportunities include strengthening transparency, accountability, and monitoring, and broadening public participation to rebuild trust and consistency. Institutional learning is another key opportunity, with models like rapid scientific response and bibliometric analysis offering pathways for adaptive evolution of EIA systems (Caro-Gonzalez et al. 2023; Collings et al. 2024). Motivated regulators and practitioners have shown that systemic weak­ nesses can be overcome, particularly in areas like mine closure planning (Getty and Morrison- Saunders 2019)."
+  },
+  {
+   "chunk": 37,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The Canadian system maintains a strong legal and institutional framework emphasising accountability, evidence-based assessments, and strong integration of EIA results with decision-making (Hanna and Noble 2015). In regions like Québec and the Yukon Territory, structured knowledge management processes pro­ mote cumulative learning and organisational effi­ ciency. The Yukon’s institutional processes formally recognise Indigenous rights and participation, marking a progressive shift toward inclusive governance (Darling et al. 2023). This is mirrored in Québec (Sánchez and André 2013)."
+  },
+  {
+   "chunk": 38,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, EIA processes often remain overly proce­ dural, prioritising compliance over substantive envir­ onmental or socio-cultural outcomes. Monitoring and follow-up mechanisms are underutilised, with limited data access outside regulatory bodies, constraining adaptive learning and cumulative knowledge genera­ tion (Muir 2018). Feedback loops can be weak, and lessons from past assessments are inconsistently applied. Institutional rigidity, rooted in colonial-era frameworks, still limits genuine Indigenous engage­ ment (Sánchez and André 2013). Additionally, resource constraints and high staff turnover within agencies and Indigenous communities constrain participation and long-term institutional learning."
+  },
+  {
+   "chunk": 39,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Limited transparency and perceived tokenism further erode trust among Indigenous communities in some cases, threatening the legitimacy of EIA (Muir 2018; Darling et al. 2023). Capacity and resource shortages remain a threat to meaningful engagement and follow-through, particularly in Indigenous commu­ nities and public–private partnerships. 5.6. South America Most EIA effectiveness studies in South America focus on Brazil, with additional research from Argentina, Chile, and Colombia. Regional strengths include well- established policy and legal frameworks (Hochstetler 2018; Loomis et al. 2022). Brazil stands out with a conceptually advanced EIA system featuring compre­ hensive regulations and formal public participation requirements."
+  },
+  {
+   "chunk": 42,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "limited oversight leading to superficial implementa­ tion. Competency gaps persist, especially in Brazil and Colombia, where assessments frequently lack depth in impact identification, cumulative effects, and alterna­ tive appraisals (Duarte et al. 2017; Veronez and Montaño 2024). Many EIA reports are perceived to be overly procedural and technocratic, often generic, or ‘copy-paste,’ producing weak evaluations (Castelblanco et al. 2023). Public participation, though widely required, is often ineffective due to weak com­ munication and limited stakeholder influence. Additionally, EIA processes are frequently slow and bureaucratic, exacerbated by understaffed and under­ funded agencies. Delays, coupled with high costs, rein­ force perceptions—especially among developers— that EIA is expensive and inefficient (Duarte et al. 2017; Hochstetler 2018; Loomis et al. 2021). Technical guidelines and standardised methodolo­ gies present opportunities to enhance consistency and quality across assessments (Fonseca et al. 2020). However, law reforms aimed at streamlining EIA, through reduced consultation and exemptions, threa­ ten process integrity (Duarte et al. 2017; Fonseca et al. 2020). Neoliberal development agendas, which prior­ itise speed and cost-reduction, further pressure EIA systems to compromise thoroughness (Hochstetler 2018). Political interference, especially in strategic sec­ tors, often leads to fast-tracking and shortened review timeframes, diminishing oversight and objectivity (Da Silva Dias et al. 2017). Collectively, these issues erode public trust and credibility, as weak follow-up and superficial analyses increase the risk"
+  },
+  {
+   "chunk": 47,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "reflect emerging concerns. For instance, improving life cycle impacts in EIA to mitigate significant effects. A 2024 UK court case confirmed that indirect emis­ sions, such as future emissions from hydrocarbon extraction, must be included in EIA assessments (R v Surrey County Council, 2024). Perceived opportu­ nities to improve weak communication in EIA were identified, which could improve the apparent value of EIA in the future. Lastly, opportunities to better reflect the concerns of affected communities in the design and conduct of EIAs were identified."
+  },
+  {
+   "chunk": 48,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Disclosure statement No potential conflict of interest was reported by the author(s). ORCID F.P. Retief http://orcid.org/0000-0001-7164-9593 A.J. Bond http://orcid.org/0000-0002-3809-5805 R.C. Alberts http://orcid.org/0000-0001-6840-4405 C. Roos http://orcid.org/0000-0002-6290-6129 D.P. Cilliers http://orcid.org/0000-0001-9777-0463 References Alberts RC et al. 2022. EIA decision-making and administra­ tive justice: the substance of just decisions. Impact Assess Project Appraisal. 40(4):296–304. https://doi.org/10.1080/ 14615517.2022.2066445 Alberts RC, Retief FP, Roos C, Cilliers DP. 2023. Three decades of EIA streamlining: lessons from South Africa. Impact Assess Project Appraisal. 41(3):205–211. https://doi.org/ 10.1080/14615517.2023.2173852 André P, Enserink B, Connor D, Croal P. 2006. Public partici­"
+  },
+  {
+   "chunk": 52,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Managing uncertainty, ambiguity and ignorance in impact assessment by embedding evolutionary resilience, partici­ patory modelling and adaptive management. J Environ Manag. 151:97–104. https://doi.org/10.1016/j.jenvman. 2014.12.030 Bond A, Pope J, Morrison-Saunders A, Retief FP. 2021. Taking an environmental ethics perspective to understand what we should expect from EIA in terms of biodiversity protection. Environ Impact Assess Rev. 86:106508. https://doi.org/10.1016/j.eiar.2020.106508 Bond A, Pope J, Retief F, Morrison-Saunders A. 2018. On legitimacy in impact assessment: an epistemologically-based conceptualisation. Environ Impact Assess Rev. 69:16–23. https://doi.org/10.1016/j. eiar.2017.11.006 Brownlie S, Treweek J. 2018. Biodiversity and ecosystem services in impact assessment. Special publication series no. 3. Fargo (USA): International Association for Impact Assessment. https://iaia.org/wp-content/uploads/2025/ 02/BEST-PRACTICE-Biodiversity-Ecosystem-Services.pdf Byambaa B, De Vries WT. 2020. Evaluating the effectiveness of the environmental impact assessment process in Mongolia for nomadic-pastoral land users. Impact Assess Project Appraisal. 38(1):39–49. https://doi.org/10.1080/ 14615517.2019.1643629 Byer P et al. 2018. Climate Change in impact assessment:"
+  },
+  {
+   "chunk": 53,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "international best practice principles, Special Publication Series 8. Vol 8. International Association for Impact Assessment. https://iaia.org/wp-content/uploads/2025/ 02/BEST-PRACTICE-Climate-Change.pdf Byer PH, Lalani MJ, Yeomans JS. 2009. Addressing and com­ municating climate change and its uncertainties in project environmental impact assessments. J Env Assmt Pol Mgmt. 11(1):29–50. https://doi.org/10.1142/ S1464333209003245 Cadman M et al. 2011 Aug. Publishing EIA-related primary biodiversity data: gBIF-IAIA best practice guide. Iaia Spec Publ Ser No 7. 6. https://iaia.org/wp-content/uploads/ 2025/02/BEST-PRACTICE-Publishing-Biodiversity-Data.pdf Caldwell L. 1998. The national environmental policy act: an agenda for the future. Greenwood Press. Cannaos C, Onni G. 2019. A methodological approach on the procedural effectiveness of EIA: the case of Sardinia. City Territ Archit. 6(1):1–17. https://doi.org/10.1186/s40410- 019-0100-5"
+  },
+  {
+   "chunk": 57,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Respecting indigenous peoples and traditional knowledge. Special publication series no. 9. Fargo (USA): International Association for Impact Assessment. https:// iaia.org/wp-content/uploads/2025/02/BEST-PRACTICE- Indigenous-Peoples-Traditional-Knowledge.pdf Dangi MB, Fernandez D, Bom UB, Belbase S, Kaphle R. 2015. Evaluation of environmental impact assessment report preparation and public participation in landfill projects in Nepal. Habitat Int. 46(1):72–81. https://doi.org/10.1016/j. habitatint.2014.10.021 Darling S, Harvey B, Hickey GM. 2023. From ‘stakeholders’ to rights holders: how approaches to impact assessment affect indigenous participation in the Yukon Territory, Canada. Environ Impact Assess Rev. 99(1):107025. https:// doi.org/10.1016/j.eiar.2022.107025 Da Silva Dias AM, Fonseca A, Paglia AP. 2017. Biodiversity monitoring in the environmental impact assessment of mining projects: a (persistent) waste of time and money? Perspectives Ecol Conserv. 15(3):206–208. https://doi.org/ 10.1016/j.pecon.2017.06.001 Duarte CG, Dibo APA, Siqueira-Gay J, Sánchez LE. 2017."
+  },
+  {
+   "chunk": 61,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Hegde M, Patel K, Diduck AP. 2022. Environmental clearance conditions in impact assessment in India: moving beyond greenwash. Impact Assess Project Appraisal. 40 (3):214–227. https://doi.org/10.1080/14615517.2022. 2025689 Hochstetler K. 2018. Environmental impact assessment: evidence-based policymaking in Brazil. Contemp Soc Sci. 13(1):100–111. https://doi.org/10.1080/21582041.2017. 1393556 . Holling CS. 1978. Adaptive environmental assessment and management Chichester: John Wiley & Sons. IAIA. 2002. Strategic environmental assessment performance criteria. Iaia special publication series no. 1. Fargo: International Association for Impact Assessment. IAIA. 2018. Best practice: teaching in impact assessment. IAIA. IAIA and IEA – International Association for Impact"
+  },
+  {
+   "chunk": 62,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Assessment and Institute for Environmental Assessment UK. 1999. Principles of environmental impact assessment best practice. availablewww.iaia.org/uploads/pdf/ principlesEA_1.pdf Jha-Thakur U, Fischer TB. 2016. 25 years of the UK EIA system: strengths, weaknesses, opportunities and threats. Environ Impact Assess Rev. 61(1):19–26. https://doi.org/10.1016/j. eiar.2016.06.005 Kamijo T, Huang G. 2016. Improving the quality of environ­ mental impacts assessment reports: effectiveness of alter­ natives analysis and public involvement in JICA supported projects. Impact Assess Project Appraisal. 34(2):143–151. https://doi.org/10.1080/14615517.2016.1176402 Kennedy W. 1988. Environmental impact assessment in"
+  },
+  {
+   "chunk": 63,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "North America, Western Europe: what has worked where, how and why? Int Environ Report. 11:257–262. Khan M, Chaudhry MN, Ahmad SR, Saif S, Mehmood A. 2020. Performance of EIA authority and effectiveness of EIA system in Pakistan. Environ Impact Assess Rev. 81 (1):106357. https://doi.org/10.1016/j.eiar.2019.106357 Kolhoff AJ, Driessen PPJ, Runhaar HAC. 2013. An analysis framework for characterizing and explaining development of EIA legislation in developing countries—illustrated for Georgia, Ghana and Yemen. Environ Impact Assess Rev. 38:1–15. https://doi.org/10.1016/j.eiar.2012.04.004 Kørnøv L, Thissen W. 2000. Rationality in decision- and policy-making: implications for strategic environmental assessment. Impact Assess Project Appraisal. 18 (3):191–200. https://doi.org/10.3152/147154600781 767402 Kurniawan AR, Murayama T, Nishikizawa S. 2020. A qualitative content analysis of environmental impact assessment in Indonesia: a case study of nickel smelter processing. Impact Assess Project Appraisal. 38(3):194–204. https:// doi.org/10.1080/14615517.2019.1672452 Lawrence D. 2000. Planning theories and environmental impact assessment. Environ Impact Assess Rev. 20 (6):607–625. https://doi.org/10.1016/S0195-9255(00) 00036-6 Lee N, Walsh F. 1992. Strategic environmental assessment: an overview. Project Appraisal. 7(3):126–136. https://doi.org/ 10.1080/02688867.1992.9726853 Loomis JJ, Bond A, Dziedzic M. 2022. Transformative effec­"
+  },
+  {
+   "chunk": 76,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "onmental impact assessment effectiveness in Slovakia. Impact Assess Project Appraisal. 32(2):150–161. https:// doi.org/10.1080/14615517.2014.893124"
+  }
+ ]
+}

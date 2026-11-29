@@ -1,0 +1,98 @@
+{
+  "id": "doi-10-1016-j-gloenvcha-2013-08-012",
+  "citation": {
+    "authors": [
+      "Stuart Bryce Capstick",
+      "Nicholas Frank Pidgeon"
+    ],
+    "year": 2014,
+    "title": "What is climate change scepticism? Examination of the concept using a mixed methods study of the UK public",
+    "venue_or_publisher": "Global Environmental Change 24 (2014) 389–401, Elsevier",
+    "doi_or_url": "https://doi.org/10.1016/j.gloenvcha.2013.08.012",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "What climate change scepticism held by members of the UK public consists of, and whether there are distinct types of it.",
+  "data": "Ten focus group transcripts: 47 members of the public in Bristol, UK, five groups each meeting twice, March–April 2010. Online survey of a nationally representative quota sample of 500 British adults, February 2011 (348 cases kept for the full PCA).",
+  "method": "Sequential mixed methods. (1) Thematic analysis of the focus group talk, combining inductive and theoretical coding within two prior categories, 'scientific/physical' and 'social/behavioural' scepticism. (2) Twenty survey items on 5-point agreement scales, analysed by principal components analysis with oblimin rotation, plus regression on cultural worldviews (Egalitarianism, Individualism) and demographics. (3) Synthesis of the two phases. The paper does not classify organisations or delegates.",
+  "definitions": [
+    {
+      "term": "epistemic scepticism",
+      "definition": "Doubts about the status of climate change as a scientific and physical phenomenon.",
+      "quote": "epistemic scepticism, relating to doubts about the status of climate change as a scientiﬁc and physical phenomenon",
+      "page": 1
+    },
+    {
+      "term": "response scepticism",
+      "definition": "Doubts about whether action to address climate change works, and whether social actors are able and willing to act.",
+      "quote": "This theme we term response scepticism – encompassing doubts about the effectiveness of responding to climate change, and concerning the ability and willingness of social actors to respond to it.",
+      "page": 5
+    },
+    {
+      "term": "scientific/physical scepticism (category)",
+      "definition": "Doubts about the evidence base, physical reality and human component of climate change.",
+      "quote": "The former category incorporates doubts towards the scientiﬁc and physical aspects of climate change – such as regarding the evidence base, physical reality and human component to climate change.",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "climate change scepticism (public)",
+      "indicator": "Agreement with 20 survey items on a 5-point scale, e.g. 'Climate change is a scam'",
+      "quote": "Twenty items were used to measure climate change scepticism utilising the dual framework developed in the qualitative phase.",
+      "page": 6
+    },
+    {
+      "concept": "self-identified scepticism",
+      "indicator": "Agreement with the statement 'I consider myself to be a climate change sceptic'",
+      "quote": "Self-identifying climate scepticism was measured through (dis)- agreement with the statement ‘I consider myself to be a climate change sceptic’.",
+      "page": 6
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Two main types of public scepticism should be distinguished: epistemic and response. Response scepticism is more strongly associated with a lack of concern.",
+      "quote": "we ﬁnd that the latter is more strongly associated with a lack of concern about climate change.",
+      "page": 1
+    },
+    {
+      "claim": "Focus group participants were sceptical about the political response to climate change, with reference to COP15.",
+      "quote": "With the COP15 conference having occurred just prior to the group discussions, substantial scepticism was also expressed regarding the political response to climate change.",
+      "page": 5
+    },
+    {
+      "claim": "Individualism is a strong predictor of response scepticism.",
+      "quote": "the regression analysis of the present study which ﬁnds Individualism to be a powerful predictor of response scepticism.",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The qualitative and quantitative phases match only partly. The folk psychology items did not load on response scepticism.",
+      "stated_by_authors": true,
+      "quote": "correspondence between the qualitative and quantitative phase distinctions is partial.",
+      "page": 11
+    },
+    {
+      "point": "Some survey items are new and untested, and other measures could have been used.",
+      "stated_by_authors": true,
+      "quote": "In the present study we have used some novel items, such as to gauge climate ‘fatigue’, which require further attention as to their association with scepticism.",
+      "page": 11
+    },
+    {
+      "point": "Findings are from the UK only.",
+      "stated_by_authors": true,
+      "quote": "That the present ﬁndings are obtained in a UK context is an additional limitation",
+      "page": 11
+    },
+    {
+      "point": "Off-topic for this study: the paper is about public attitudes. It says nothing about business or fossil fuel presence at COPs, delegations, observers, lobbying or how to classify organisations.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [],
+  "relevant_to": [],
+  "pages_read": "selected by code: 39 of 135 passages, 3983 of 13832 words, from pages 1-12 of 13; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: business, fossil, delegat, observer, lobby, industr, corporat, conflict of interest, COP, UNFCCC, classif, defin, we understand, refers to, we term, we refer to, proxy, indicator, limitation. There are no matches for business, fossil, delegate, observer, lobby, industry, conflict of interest, UNFCCC or classification. 'corporat' matched only 'incorporate', and 'unfccc' matched only the library path. Read as a result: p.3 (COP15 discussion topic), p.5 (response scepticism definition; COP15 passage), p.8 (epistemic scepticism component), pp.10-11 (discussion sections 3.2-3.4, full limitations)."
+}

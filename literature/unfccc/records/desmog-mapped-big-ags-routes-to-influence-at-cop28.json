@@ -1,0 +1,166 @@
+{
+  "id": "desmog-mapped-big-ags-routes-to-influence-at-cop28",
+  "citation": {
+    "authors": [
+      "Claire (first name only, from the PDF metadata; surname not given)"
+    ],
+    "year": 2023,
+    "title": "World's worst climate denial groups, climate policy obstructors, and fossil fuel PR firms granted access to COP28",
+    "venue_or_publisher": "unknown. The stored URL is a DeSmog article, but the text says it presents research by Corporate Accountability",
+    "doi_or_url": "https://www.desmog.com/2023/12/01/mapped-big-ags-routes-to-influence-at-cop28/",
+    "type": "advocacy briefing / grey literature",
+    "peer_reviewed": "no"
+  },
+  "question": "Which climate denial groups, climate policy obstructors and fossil fuel PR firms were given access to COP28, through which delegations or badges, and how long they have attended COPs.",
+  "data": "UNFCCC registration and participant data for COP28 (Dubai, 2023), plus earlier COP attendance going back to COP6 (2000). The source does not give the number of records. Background on each organisation comes from press and NGO sources such as Clean Creatives' F-List and the Climate Investigations Center.",
+  "method": "This is a set of case profiles, not a systematic count. The author picks named organisations (3 'climate denial & obstructor' groups and 3 PR firms), notes the delegation or badge each was registered under at COP28 (its own observer delegation, host country badges, or another party's or observer's delegation) and lists past COP attendance 'from available UNFCCC data'. A PR firm counts as a 'climate disinformation and fossil fuel PR firm' if it appears on Clean Creatives' F-List. The source does not state any selection criteria or coding rules.",
+  "definitions": [
+    {
+      "term": "accredited observer organizations",
+      "definition": "Organisations whose presence has official UNFCCC approval and whose delegates can take part in the negotiations as a public interest civil society group would.",
+      "quote": "officially accredited observed organizations, meaning that their presence has been given the official stamp of approval by the UNFCCC",
+      "page": 1
+    },
+    {
+      "term": "climate obstructors",
+      "definition": "A broader group than fossil fuel corporations: climate change denial front groups, groups that obstruct climate policy, and PR firms that spread disinformation.",
+      "quote": "Other climate obstructors—including climate change denial front groups, climate action policy obstructors, and disinformation PR firms that sowed doubt on climate science",
+      "page": 1
+    },
+    {
+      "term": "astroturfing",
+      "definition": "Campaigns run by industry that are made to look like grassroots movements.",
+      "quote": "campaigns aimed to look like grassroots movements, a textbook industry playbook move known as “astroturfing.”",
+      "page": 2
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "climate disinformation / fossil fuel PR firm",
+      "indicator": "The firm is listed on Clean Creatives' F-List",
+      "quote": "other major climate disinformation and fossil fuel PR firms (according to Clean Creatives’ F-List) that also attended COP28 include Teneo, CARMA, OMNICOM, Brunswick Group, and All About Brands",
+      "page": 5
+    },
+    {
+      "concept": "fossil fuel ties of a PR firm",
+      "indicator": "The number of contracts the firm, through its holding companies, has with fossil fuel companies, and its named oil and gas clients",
+      "quote": "As of 2023, WPP had 55 contracts with fossil fuel companies through its holding companies",
+      "page": 4
+    },
+    {
+      "concept": "route of access to COP",
+      "indicator": "The delegation or badge type recorded at registration (own observer delegation, host country badges, or another party's or observer's delegation)",
+      "quote": "At COP28 via various delegations: UAE, Host Country Badges* – UAE, Malaysia, Canada, Global Ethical Finance Initiative Limited",
+      "page": 3
+    },
+    {
+      "concept": "conflict of interest / affiliation",
+      "indicator": "The affiliation a registrant discloses to the nominating entity",
+      "quote": "disclosed his affiliation as having “a paid relationship/contract with the nominating entity.”",
+      "page": 4
+    },
+    {
+      "concept": "long-term presence at COPs",
+      "indicator": "Attendance at earlier COPs, taken from UNFCCC data",
+      "quote": "From available UNFCCC data, his PR firm has also attended COP6, COP26, and COP27.",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Besides fossil fuel corporations, climate denial groups, policy obstructors and disinformation PR firms had access to COP28, and many have attended COPs since at least COP6 in 2000.",
+      "quote": "many of these climate obstructors have been attending UNFCCC COPs for over 20 years, since at least COP6 in 2000",
+      "page": 1
+    },
+    {
+      "claim": "API, CEI and EEI each attended COP28 as their own accredited observer delegation.",
+      "quote": "At COP28 as its own accredited observer delegation",
+      "page": 2
+    },
+    {
+      "claim": "Edelman's CEO registered for COP28 under the host country badges.",
+      "quote": "Edelman’s CEO Richard Edelman registered for COP28 under the Host Country Badges",
+      "page": 4
+    },
+    {
+      "claim": "PR firms are commonly placed on COP Presidency teams and host country badges. The source says this was not unique to the UAE presidency.",
+      "quote": "COP Presidency teams often have PR firms as part of their teams to boost their image and on host country badges",
+      "page": 3
+    },
+    {
+      "claim": "FTI Consulting staff registered through the delegations of The Climate Registry and the Canadian Hydrogen and Fuel Cell Association.",
+      "quote": "Its staff registered for COP28 via the Climate Registry and the Canadian Hydrogen and Fuel Cell Association.",
+      "page": 5
+    },
+    {
+      "claim": "Hill+Knowlton Strategies, a WPP company, registered for COP28.",
+      "quote": "One of WPP’s companies known for promoting oil & gas industry interests that registered for COP28 is Hill+Knowlton Strategies",
+      "page": 4
+    },
+    {
+      "claim": "Other groups that registered for COP28 include CFACT, the US Chamber of Commerce and BusinessEurope.",
+      "quote": "Other major climate denial and obstructor groups that registered to attend COP28 include Committee for a Constructive Tomorrow (CFACT), US Chamber of Commerce, and BusinessEurope.",
+      "page": 5
+    },
+    {
+      "claim": "Argument and recommendation, not a finding: the UNFCCC lacks strong mechanisms against the influence of Big Polluters and should adopt an Accountability Framework that includes a conflict of interest policy.",
+      "quote": "This framework would include a conflict of interest policy and therefore restore integrity and credibility, prevent undue influence, and protect the public interest",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors say the cases are only a partial view.",
+      "stated_by_authors": true,
+      "quote": "These findings only scratch the surface of a deep-rooted and heavily polluted network of fossil fuel industry enablers",
+      "page": 5
+    },
+    {
+      "point": "The method is not systematic. The source gives no criteria for choosing the organisations, no full counts, and no rules for classifying them. Labels such as 'climate denial group' rest on narrative evidence and on outside lists.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Attendance histories depend on UNFCCC data that the source says are incomplete ('available').",
+      "stated_by_authors": false,
+      "quote": "From available UNFCCC data, his PR firm has also attended COP6, COP26, and COP27.",
+      "page": 4
+    },
+    {
+      "point": "Provenance is unclear. The stored URL slug points to a DeSmog article on Big Ag at COP28, but the text is about climate denial groups and PR firms and credits Corporate Accountability's research. The publisher, author and date need checking against the original.",
+      "stated_by_authors": false,
+      "quote": "Research by Corporate Accountability illustrates that it’s not just fossil fuel corporations that flooded the halls of COP28.",
+      "page": 1
+    },
+    {
+      "point": "The source is an advocacy text that names individuals and organisations with adverse labels. It should be read as an argument, not neutral evidence.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Clean Creatives F-List",
+      "what_it_is": "A list of PR and advertising firms with fossil fuel clients, used here to identify climate disinformation and fossil fuel PR firms at COP28 (https://cleancreatives.org/f-list)",
+      "page": 5
+    },
+    {
+      "name": "UNFCCC COP participant and registration data",
+      "what_it_is": "Registration records showing each organisation's delegation or badge, the affiliation registrants disclosed, and attendance at past COPs",
+      "page": 4
+    },
+    {
+      "name": "CAAD Deny, Deceive, Delay Vol. 3",
+      "what_it_is": "The source for the claim about Facebook greenwashing ads by WPP clients (linked)",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "whole source (1674 words). All 14 passages read (pp.1-6). Because the chunk file covered the whole source, I searched the full text only to confirm: 'defin', 'methodolog', 'limitation', 'proxy', 'indicator', 'refers to', 'we understand', 'data', 'F-List', 'participant list'. The matches were the 'available UNFCCC data' line (p.4), the F-List mention (p.5), the link metadata to cleancreatives.org/f-list (pp.4-5) and the file metadata (author 'Claire', published 2023-12-21). The search found no definition or methodology text beyond the passages already read."
+}

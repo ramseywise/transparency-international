@@ -1,0 +1,188 @@
+{
+  "id": "doi-10-1162-glep-2008-8-4-9",
+  "citation": {
+    "authors": [
+      "Joanna Depledge"
+    ],
+    "year": 2008,
+    "title": "Striving for No: Saudi Arabia in the Climate Change Regime",
+    "venue_or_publisher": "Global Environmental Politics 8:4 (MIT Press)",
+    "doi_or_url": "https://doi.org/10.1162/glep.2008.8.4.9",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "To examine Saudi Arabia's involvement in the climate change regime, arguing that its delegation has long acted as an obstructionist. The article asks what circumstances enabled this, which tactics it used, how effective they were, and how obstructionism can be addressed.",
+  "data": "Qualitative case study, mainly drawing on Earth Negotiations Bulletin (ENB) and ECO newsletter reports, secondary literature (e.g. Oberthür and Ott 1999, Leggett 1999, Dessai 2004, Kjellén 2008), UNFCCC documents, Saudi official statements and national communication, an interview the author conducted in 2000 with a veteran negotiator, and personal communications from G-77 delegates (2008). It covers negotiations from 1991 to the June 2008 sessions, with most tactic examples from 1999 onwards. Figures on delegation size cover sessions from 2002 onwards (source of the count not explicitly stated; Müller 2003 is cited for comparative analysis).",
+  "method": "Narrative and interpretive analysis of negotiating behaviour. Obstructionism is diagnosed from the delegation's stated aims and tactics, from how delegates and observers perceive it (ECO 'fossil of the day' awards, ENB reports, other authors) and from documented episodes, grouped into a typology of tactics: parallel progress, repetition and propagation, postponement and delay, refusal to negotiate, holding out, exploiting the G-77 coordinator role, and procedural blockage. Delegation composition is described by size and by ministry of origin. The article states no formal coding or counting procedure.",
+  "definitions": [
+    {
+      "term": "obstructionism",
+      "definition": "Negotiators who take part with the aim of preventing an agreement.",
+      "quote": "cases of obstructionism, that is, negotiators who are at the table with the aim of preventing an agreement",
+      "page": 1
+    },
+    {
+      "term": "systematic obstructionist",
+      "definition": "Distinguished from an occasional obstructionist by sustained, aggressive use of obstructionist tactics over time on the general thrust of the negotiation; seeks as little progress as possible, as late as possible.",
+      "quote": "What distinguishes a systematic obstructionist from an occasional one, however, is the sustained and aggressive use of obstructionist tactics over time",
+      "page": 2
+    },
+    {
+      "term": "holding out",
+      "definition": "Refusing to join the consensus, alone or with a few supporters, for as long as possible.",
+      "quote": "holding out—that is, refusing to join the consensus, either alone or with a small number of supporters—for as long as possible",
+      "page": 17
+    },
+    {
+      "term": "parallel progress",
+      "definition": "Threatening to block progress on one item unless enough progress is made on another the delegation cares about.",
+      "quote": "the delegation has repeatedly and openly threatened to block progress on an item it is less concerned about, if insufficient progress is made on another issue",
+      "page": 13,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "term": "repetition and propagation",
+      "definition": "Repeatedly proposing new agenda items on adverse effects and continuously invoking the issue under other agenda items.",
+      "quote": "repeatedly proposing new agenda items on the matter and continuously invoking the issue under other agenda items",
+      "page": 14
+    },
+    {
+      "term": "Conference of the Parties (COP)",
+      "definition": "The regime's supreme decision-making body.",
+      "quote": "The annual Conference of the Parties is the regime’s supreme decision-making body.",
+      "page": 4
+    },
+    {
+      "term": "observer (Kyoto non-Parties at CMP)",
+      "definition": "Kyoto Protocol non-Parties may attend the CMP as observers but not take part in decision-making.",
+      "quote": "Kyoto Protocol non-Parties may participate as observers, but may not take part in decision-making.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "obstructionist / environmentally regressive delegation",
+      "indicator": "Frequency of the ECO 'fossil of the day' awards given to a delegation",
+      "quote": "ECO awards a “fossil of the day” to the delegation deemed to have taken the most environmentally regressive stance that day. Saudi Arabia is a frequent recipient",
+      "page": 3,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 3 (similarity 0.82): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "concept": "economic (fossil-fuel) rather than environmental orientation of a delegation",
+      "indicator": "Ministry of origin of delegation members: the share of the delegation from the Ministry of Petroleum and Mineral Resources compared with environment ministries",
+      "quote": "This dominance by an energy ministry is atypical in the climate change negotiations, where environment ministries tend to enjoy the greatest representation on the average delegation.",
+      "page": 11
+    },
+    {
+      "concept": "perceived obstructionism",
+      "indicator": "Perceptions held by delegates and observers, as reported in ENB, ECO, the press, interviews and secondary literature",
+      "quote": "Perceptions of Saudi obstructionism are also widely held among climate change delegates and other observers of the climate negotiations.",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The Saudi delegation averaged about 13 members at subsidiary body sessions and nearly 18 at COP/CMP sessions since 2002, roughly what its population and GDP would predict.",
+      "quote": "averaging around 13 members since 2002 at subsidiary body sessions, and nearly 18 members at COP/CMP sessions",
+      "page": 11,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 10 (similarity 0.92): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "claim": "The Ministry of Petroleum and Mineral Resources has the largest number of representatives on the Saudi delegation, and the delegation's membership is very stable over time.",
+      "quote": "the MPMR, which has the largest number of representatives on the delegation",
+      "page": 11
+    },
+    {
+      "claim": "Saudi Arabia is allied with oil and coal industry lobbies from industrialized countries. OPEC delegates are seen with industry lobbyists in the corridors, and climate-skeptic lobbyists have advised OPEC delegations.",
+      "quote": "OPEC delegates deep in conversation with well-known industry lobbyists are a familiar sight in the corridors of the climate change meeting halls",
+      "page": 8
+    },
+    {
+      "claim": "Well-funded climate-skeptic lobbyists (e.g. the Climate Council under Don Pearlman) provided strategic and legal advice to OPEC delegations, and rumours held that the 1997 compensation proposal was drafted by a US climate-skeptic lobby group.",
+      "quote": "Rumors claimed that the proposal was drafted by a US climate-skeptic lobby group.",
+      "page": 7
+    },
+    {
+      "claim": "Saudi Arabia and OPEC have kept continuous representation on the COP Bureau and often served as G-77 issue coordinators, which gives them procedural power.",
+      "quote": "Saudi Arabia and OPEC colleagues have, for example, secured continuous representation on the COP Bureau",
+      "page": 12
+    },
+    {
+      "claim": "Saudi Arabia failed to stop the regime from developing, but it succeeded in diverting the agenda towards adverse effects, slowing work on bunker fuels and on policies and measures, and deepening North-South mistrust.",
+      "quote": "Saudi Arabia has been extremely successful in diverting the agenda and debates of the climate change regime away from those issues it opposes",
+      "page": 19
+    },
+    {
+      "claim": "The UN system rarely limits who may take part in environmental negotiations, which makes obstructionism easier.",
+      "quote": "the UN system rarely places constraints on participation in global negotiations, especially on environmental matters",
+      "page": 2
+    },
+    {
+      "claim": "Up to the June 2008 sessions, the Saudi negotiating position showed no sign of softening.",
+      "quote": "For now (up to the June 2008 sessions), any signs of a soften-ing in the Saudi negotiating position remained well hidden.",
+      "page": 23
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Obstructionism is hard to diagnose because it is a matter of degree and hard to separate from legitimate hardball bargaining.",
+      "stated_by_authors": true,
+      "quote": "The study of obstructionism can face a tricky problem of diagnosis.",
+      "page": 2
+    },
+    {
+      "point": "Side payments and trade-offs outside the regime are hard to establish with certainty.",
+      "stated_by_authors": true,
+      "quote": "Examples of such trade-offs are, of course, difficult to pin down with any certainty",
+      "page": 21,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 20 (similarity 0.87): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "point": "The author warns against overstating Saudi influence: the collapse at COP 6 and the outcome at Bali were driven by other actors.",
+      "stated_by_authors": true,
+      "quote": "It is therefore important not to overstate Saudi Arabia’s inºuence.",
+      "page": 19
+    },
+    {
+      "point": "The tactic examples were deliberately taken mainly from 1999 onwards, so earlier activity is underrepresented.",
+      "stated_by_authors": true,
+      "quote": "most of the examples below have been taken from the post-Kyoto period, specifically from 1999 onwards",
+      "page": 13,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 12 (similarity 0.89): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "point": "Claims about industry lobbyists' role, financial incentives and the lobby-drafted proposal rest on accounts, rumours and anonymous personal communications, not on systematic data. The article does not count or classify business or fossil fuel participants in delegations or observer lists.",
+      "stated_by_authors": false,
+      "quote": "Reportedly, Saudi Arabia has also offered financial incentives to poorer developing countries in return for their support in the negotiations.",
+      "page": 9,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 8 (similarity 0.92): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Earth Negotiations Bulletin (ENB)",
+      "what_it_is": "Independent daily reporting on UNFCCC sessions, the main source for the documented episodes",
+      "page": 3
+    },
+    {
+      "name": "ECO newsletter 'fossil of the day' awards",
+      "what_it_is": "Environmental NGO newsletter's daily award to the most environmentally regressive delegation",
+      "page": 3
+    },
+    {
+      "name": "Dessai 2004, An Analysis of the Role of OPEC As A G-77 Member at the UNFCCC (report for WWF)",
+      "what_it_is": "Report including interviews with developing country delegates on OPEC's role",
+      "page": 3
+    },
+    {
+      "name": "OPEC / GCC membership list (footnote 50)",
+      "what_it_is": "List of the 11 OPEC members and which are GCC members and Convention Parties",
+      "page": 9
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 34 of 109 passages, 3988 of 11962 words, from pages 1-2, 4-8, 10-15, 17, 20-21, 23-26 of 28; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: lobby, industry, business, observer, corporate, conflict of interest, defin, we understand, refers to, means, proxy, indicator, limitation, interview, author, list of participants, fossil. As a result I also read the full text of pages 2-23 (including the uncovered pages 3, 9, 16, 18, 19 and 22). The matches for 'business' were in reference titles only (pp. 24-26). No matches for conflict of interest, proxy, indicator, limitation or list of participants."
+}

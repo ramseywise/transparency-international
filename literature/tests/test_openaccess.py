@@ -159,3 +159,12 @@ def test_fetch_tries_the_open_copy_first_and_notes_the_version(tmp_path, monkeyp
     assert pages == ["https://repo.example.org/item/1.pdf", "https://arxiv.org/pdf/1"]  # never the publisher
     assert (root / paths.PDFS / "open.pdf").read_bytes().startswith(b"%PDF")
     assert "open copy: submittedVersion, from arXiv" in Ledger(root).get("open")["reason"]
+
+
+def test_citation_counts_keep_only_the_dois_asked_for():
+    def handler(request):
+        return httpx.Response(200, json={"results": [
+            {"doi": "https://doi.org/10.1000/ASKED", "cited_by_count": 7},
+            {"doi": "https://doi.org/10.1000/not-asked", "cited_by_count": 3}]})
+    with openalex.client(httpx.MockTransport(handler)) as c:
+        assert openalex.citation_counts(["10.1000/asked"], c) == {"10.1000/asked": 7}

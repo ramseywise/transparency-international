@@ -1,0 +1,157 @@
+{
+  "id": "doi-10-1162-152638001317146372",
+  "citation": {
+    "authors": [
+      "Jon Birger Skjærseth",
+      "Tora Skodvin"
+    ],
+    "year": 2001,
+    "title": "Climate Change and the Oil Industry: Common Problems, Different Strategies",
+    "venue_or_publisher": "Global Environmental Politics 1:4, November 2001 (MIT Press)",
+    "doi_or_url": "https://doi.org/10.1162/152638001317146372",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How different are the climate strategies of Shell and ExxonMobil, and why do two similar multinational oil companies choose different strategies? It tests a Corporate Actor model (company features) against a Domestic Politics model (home-country political context).",
+  "data": "In-depth interviews conducted March to November 2000 with ExxonMobil, Shell International, Shell Nederland, the American Petroleum Institute, EUROPIA, the European Commission DG XI, the Dutch environment ministry, the Pew Center, the Global Climate Coalition, Greenpeace USA and International, and WRI. Also company annual reports (1996-2000), speeches, opinion polls and policy documents. Two-company case comparison (Shell and ExxonMobil). No delegate or participant data.",
+  "method": "Qualitative comparative case study. Company strategies are classed as 'reactive' or 'proactive' using four 'soft' indicators. Explanations are tested by comparing expected with observed patterns for two models: Corporate Actor (environmental risk, reputation, organisational learning) and Domestic Politics (societal demand, government supply of policy, political institutions).",
+  "definitions": [
+    {
+      "term": "oil industry",
+      "definition": "The industry that earns its living from oil, natural gas and coal, the main sources of greenhouse gas emissions.",
+      "quote": "The oil industry earns its livelihood from oil, natural gas and coal—the main sources of emissions of greenhouse gases—and will be severely affected by regulatory measures to curb GHG emissions.",
+      "page": 2
+    },
+    {
+      "term": "societal demands",
+      "definition": "Public values and attitudes to environmental issues, plus the actors who turn public support into political power.",
+      "quote": "Societal demands is here understood in terms of public values and attitudes to environmental issues as well as actors translating public support for environmental protection into political power.",
+      "page": 5
+    },
+    {
+      "term": "political institutions",
+      "definition": "Corporate channels in which nongovernmental and governmental organisations meet to consult and negotiate.",
+      "quote": "By political institutions we mean corporate channels in which nongovernmental and governmental organizations meet to consult and negotiate.",
+      "page": 5
+    },
+    {
+      "term": "regulatory capture",
+      "definition": "When the regulated party takes control over the regulator.",
+      "quote": "a conict-oriented approach aims to avoid regulatory capture; that is, where the regulated takes control over the regulator.",
+      "page": 6,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 5, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "term": "reactive strategy",
+      "definition": "Responding to the climate problem only 'as needed'. Illustrated by ExxonMobil: it opposes Kyoto and has no emission targets.",
+      "quote": "ExxonMobil responds to the climate problem on an “as needed”-basis, and its strategy can be characterized as reactive.",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "corporate climate strategy (reactive vs proactive)",
+      "indicator": "Four 'soft' indicators: whether the company acknowledges human-induced climate change; its position on the Kyoto Protocol; whether it sets its own GHG reduction targets; and its level of commitment, measured by the organisational change the strategy implies",
+      "quote": "We therefore have to rely mainly on a set of “soft” indicators, which nevertheless can provide a clear indication of the kind of climate policy futures the two companies are preparing for.",
+      "page": 6
+    },
+    {
+      "concept": "level of commitment",
+      "indicator": "How much organisational change the strategy implies",
+      "quote": "The level of commitment in its climate strategies, operationalized in terms of the extent of organizational change implied by the strategy.",
+      "page": 7
+    },
+    {
+      "concept": "environmental risk",
+      "indicator": "Main areas of activity and reserves, i.e. the share of coal and oil versus gas in the fossil fuel portfolio",
+      "quote": "The environmental risk associated with the oil industry’s operations in relation to the climate problem are analyzed in terms of each corporations’ main areas of activity—now and in the future (reserves).",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Shell has a proactive climate strategy and ExxonMobil a reactive one.",
+      "quote": "The Shell Group has adopted a proactive strategy, while ExxonMobil has adopted a reactive strategy.",
+      "page": 18
+    },
+    {
+      "claim": "The two companies have very similar business features, so these features cannot explain the difference in strategy.",
+      "quote": "Because the company-specic features of the two corporations are so similar, they alone cannot explain the observed differences in their climate strategies.",
+      "page": 18,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 17, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "claim": "The Domestic Politics model fits the evidence well: home-country political context shapes strategy.",
+      "quote": "The match between expected and actual empirical patterns of the Domestic Politics model is strong, thus supporting this explanatory model.",
+      "page": 19
+    },
+    {
+      "claim": "In the US, a legalistic tradition and the exclusion of the oil industry from climate policy led to an adversarial process with intense lobbying. The Dutch approach included industry.",
+      "quote": "an adversarial process characterized by mistrust and intense lobbying efforts. In the Netherlands, the government has developed an inclusive and collaborative approach in which the oil industry has participated actively all the way.",
+      "page": 19
+    },
+    {
+      "claim": "The oil industry was split around COP-6. Large companies leaving lobby groups such as the Global Climate Coalition could tilt the industry. The authors present this as a possibility, not a finding.",
+      "quote": "the recent exodus of large companies from powerful lobbying groups, such as the Global Climate Coalition, may tilt the industry towards a more ambitious climate policy.",
+      "page": 20,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 19 (similarity 0.90): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "claim": "Industry groups formed the American Energy Alliance to defeat the 1993 BTU tax.",
+      "quote": "API and a wide range of other industry interests mobilized by forming the American Energy Alliance to defeat the tax.",
+      "page": 17
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Strategy is hard to measure because a company's public profile may differ from its actual behaviour, so the study relies on 'soft' indicators.",
+      "stated_by_authors": true,
+      "quote": "Measuring differences in current strategies, however, is by no means a simple task. The public prole of a corporation may diverge signicantly from their actual behavior, for strategic or practical reasons.",
+      "page": 6,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 5, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "point": "The differences between the companies show more in public profiles than in current operations.",
+      "stated_by_authors": true,
+      "quote": "Although the differences in their approaches are more visible in their public proles than in their current operations",
+      "page": 8,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 7, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "point": "It is unclear whether decarbonisation and renewables are the cause or the effect of a proactive strategy.",
+      "stated_by_authors": true,
+      "quote": "it is difcult to assess the cause-effect relationship between a proactive strategy to climate change and a strategy of decarbonization of fuels and renewables",
+      "page": 7,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 6, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "point": "Only two companies are compared, and other US firms (Chevron, Texaco) differ from ExxonMobil.",
+      "stated_by_authors": true,
+      "quote": "other US-based oil companies such as Chevron and Texaco have chosen more ambitious approaches than ExxonMobil, but they nevertheless oppose the Kyoto Protocol.",
+      "page": 2
+    },
+    {
+      "point": "Not stated by the authors: the paper does not study COP delegations, badges or the counting or classification of business participants. Its relevance to Q1 and Q2 is therefore indirect.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Interview list (title-page footnote)",
+      "what_it_is": "Organisations interviewed March to November 2000, including the API, EUROPIA and the Global Climate Coalition",
+      "page": 1
+    },
+    {
+      "name": "Shell and ExxonMobil annual reports 1996-2000",
+      "what_it_is": "Company data on production, reserves and strategy",
+      "page": 20
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 34 of 94 passages, 4000 of 9706 words, from pages 1-10, 12, 14-17, 19-22 of 22; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: indicator, defin, we understand, refers to, means, proxy, limitation, reactive, proactive, COP, lobby, Global Climate Coalition, delegat, observer, membership, member of. Search matches led to reading the full text of pages 1-8 and 18-20 (including page 7 and the footnotes on pages 2, 4 and 5, which are not in the chunk file). 'delegat' and 'membership' found no matches. 'observer' matched once on p.12, as a quoted interviewee; that passage was not read."
+}

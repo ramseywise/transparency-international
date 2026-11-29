@@ -1,0 +1,179 @@
+{
+  "id": "bond-2024-eia-from-scratch",
+  "citation": {
+    "authors": [
+      "Alan Bond",
+      "Francois Pieter Retief",
+      "Reece Cronje Alberts",
+      "Claudine Roos",
+      "Dirk Cilliers",
+      "Jurie Moolman"
+    ],
+    "year": 2024,
+    "title": "What would environmental impact assessment look like if we started from scratch today? Designing better EIA for developed neoliberal nations",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal, 42:5, 410-422 (Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/14615517.2024.2426117",
+    "type": "journal article (conceptual thought piece)",
+    "peer_reviewed": "yes"
+  },
+  "question": "How EIA would be designed if started from scratch today, so that it fits developed neoliberal nations: which weaknesses of current EIA justify change, and which strategies (better scoping, satisficing with acceptable harm rules, an externality tax) would fix them. Bears on Q2 (effectiveness, report length and value for money) and Q1 (political trade-offs and developer lobbying in EIA decisions); marginally on Q3 (consultation, under-funded agencies) and Q4 (climate only listed as an EU EIA component).",
+  "data": "No primary data. Draws on the literature and the authors' 'cumulative knowledge ... gathered over decades of research and practice'. It is explicitly not a systematic review.",
+  "method": "Conceptual thought piece. The authors list six weaknesses they find compelling (not value for money; reports too long; motivated reasoning; trade-offs that fail to protect the environment; AI; EIA stops at the decision). From these they derive five conditions for a fit-for-purpose EIA and propose three strategies, checked against the conditions in Table 1. There is no structured method and no case study.",
+  "definitions": [
+    {
+      "term": "satisficing",
+      "definition": "Choosing the first course of action that is evaluated as satisfactory, as opposed to optimisation (quoting Merkhofer and Maxwell 1999). The authors apply it as a streamlined assessment that is 'good enough'.",
+      "quote": "‘the first course of action found to have a satisfactory evaluation is selected’ (Merkhofer and Maxwell 1999, p. 249)",
+      "page": 9
+    },
+    {
+      "term": "procedural vs substantive effectiveness",
+      "definition": "Procedural effectiveness means the legal process has been followed. Substantive effectiveness means the promised environmental outcomes are actually delivered.",
+      "quote": "the focus has always been on procedural effectiveness, whereby the enforcement ensures the legal process has been followed and does not ensure that the environmental outcomes promised are actually delivered",
+      "page": 10
+    },
+    {
+      "term": "EIA (role)",
+      "definition": "A decision-support tool that delivers evidence to decision makers. It is not a decision-making tool.",
+      "quote": "EIA is a decision-support tool and not a decision- making tool.",
+      "page": 9
+    },
+    {
+      "term": "heuristic",
+      "definition": "Quoted from Gigerenzer and Gaissmaier (2011).",
+      "quote": "‘a strategy that ignores part of the information, with the goal of making decisions more quickly, frugally, and/or accurately than more complex methods’",
+      "page": 5
+    },
+    {
+      "term": "system 1 / system 2 thinking",
+      "definition": "Following Kahneman, system 1 is fast, automatic and needs little effort. System 2 is slow and needs attention, concentration and effort. The authors say EIA is built on the assumption of system 2 thinking.",
+      "quote": "system 1 thinking operates quickly with little effort and is largely auto­ matic. System 2 thinking requires attention, concentra­ tion and considerable mental effort.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "report quality / usability (reports too long)",
+      "indicator": "Length of EISs in pages, compared with regulatory limits (cited from Lyles 2017 and Glasson and Therivel 2019)",
+      "quote": "Lyles (2017) reports EISs in the United States being 700 pages in length on average, despite the Council on Environmental Quality (CEQ) regula­ tions limiting this to 150 pages",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "(Literature-based argument) No one has demonstrated that EIA is worth its time and expense, and doubts over its value are now primary concerns about its effectiveness.",
+      "quote": "the inability of protagonists of the deci­ sion-support tool to ever demonstrate it is worth the time and expense",
+      "page": 4
+    },
+    {
+      "claim": "EISs are far longer than regulatory limits. Offshore wind EISs in the UK reached almost 10,000 pages in 2013, which is too long to read.",
+      "quote": "EISs for off­ shore wind farms (which are complex projects) had reached a typical size of almost 10,000 pages in 2013",
+      "page": 4
+    },
+    {
+      "claim": "Short political cycles make political trade-offs at the point of EIA decision-making inevitable, and these trade-offs disadvantage the environment over the long term.",
+      "quote": "Political trade-offs at the point of decision-making subject to EIA is therefore inevita­ ble",
+      "page": 5
+    },
+    {
+      "claim": "Motivated reasoning, including control over the consultation process (Pimenova 2021, a Canadian case), lets decision makers ensure that arguments supporting their own position dominate.",
+      "quote": "controlling (through the exercise of power) the consultation process to ensure the predomi­ nance of arguments in favour of their own position",
+      "page": 5
+    },
+    {
+      "claim": "The authors argue that EIA's continued legal requirement is partly explained by its usefulness to the neoliberal agenda as a way to legitimise development.",
+      "quote": "it suits the neoliberal agenda to have a decision-support tool that can legitimise development, irrespective of their actual impacts on the environment and society",
+      "page": 4
+    },
+    {
+      "claim": "Scope creep is driven by fear of legal challenge rather than environmental precaution (Snell and Cowell 2006, UK).",
+      "quote": "‘the tendency to scope issues in rather than exclude them reflects a pervasive concern for legal challenge, rather than environmental precaution’",
+      "page": 7
+    },
+    {
+      "claim": "The agencies that regulate environmental media are often under-funded, and as publicly funded bodies they are subject to political budget decisions.",
+      "quote": "the agencies mandated with implementing the requirements to protect water, air, biodiversity, and so on, are often publicly funded and subject to political decision- making associated with the allocation of finite bud­ gets",
+      "page": 10
+    },
+    {
+      "claim": "Radical reform would face developer lobbying and a lack of political will. Decision makers face political lobbying.",
+      "quote": "a radical upheaval of EIA systems is dependent on political will, and the reality is that this is currently absent (and that powerful developers would lobby hard to maintain this situa­ tion)",
+      "page": 3
+    },
+    {
+      "claim": "Most EIA processes stop at the decision, so developers bear no responsibility for impacts after consent, which conflicts with the polluter pays principle.",
+      "quote": "devel­ opers have one-off costs associated with gaining deci­ sion consent, and no responsibility for future, unintended or unforeseen impacts",
+      "page": 6
+    },
+    {
+      "claim": "Climate appears only as one item in the EU list of environmental components for which impacts must be predicted. The paper does not discuss greenhouse gas or fossil-fuel emissions.",
+      "quote": "water; air; biodiversity; landscape, human health; population; soil; land; cul­ tural heritage; climate; material assets",
+      "page": 9
+    },
+    {
+      "claim": "(Recommendation, not a finding) Three strategies are proposed. First, an annual externality tax on each component that is scoped in, to encourage evidence-based scoping. Second, leaving out of EISs any components already governed by licensing regimes. Third, ring-fencing the tax to fund agencies, a public data hub and adaptive management, with government call-in powers kept.",
+      "quote": "if a component is scoped in, then the developer should be mandated to pay an annual externality tax to an agency to enable them to manage the impact",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "No structured method. The paper is a thought piece based on experience, perception and possible bias.",
+      "stated_by_authors": true,
+      "quote": "There is no structured method for any of the analysis in this paper – it represents a thought piece based on experience, perception and, probably, biases.",
+      "page": 3
+    },
+    {
+      "point": "The authors chose the weaknesses without a systematic review, and other researchers might choose different ones.",
+      "stated_by_authors": true,
+      "quote": "Other researchers may have different ideas about which are the key issues with EIA practice",
+      "page": 4
+    },
+    {
+      "point": "The proposals apply only to developed economies with legal enforcement and trusted agencies. For most contexts, and for transboundary impacts, they are a road map only.",
+      "stated_by_authors": true,
+      "quote": "The approach we recommend would only be appropriate for well developed economies, with a track record of legal enforcement and some levels of basic trust in agencies",
+      "page": 3
+    },
+    {
+      "point": "The proposals are untested and conceptual, with no case study, and may be politically implausible.",
+      "stated_by_authors": true,
+      "quote": "the ideas we propose might be theoretically possible, but politically implausible",
+      "page": 7
+    },
+    {
+      "point": "Corruption is not discussed. The term appears only in a cited reference title (Williams and Dupuy 2017). Public participation and climate or GHG emissions are not treated substantively.",
+      "stated_by_authors": false,
+      "quote": "Williams A, Dupuy K. 2017. Deciding over nature: corruption and environmental impact assessments.",
+      "page": 14
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Offshore Wind Evidence and Knowledge Hub (OWEKH)",
+      "what_it_is": "Public data centre for offshore development data, run under Crown Estate licensing conditions. The authors cite it as a precedent for a data hub.",
+      "page": 10
+    },
+    {
+      "name": "Williams and Dupuy 2017, 'Deciding over nature: corruption and environmental impact assessments'",
+      "what_it_is": "Cited reference on corruption in EIA. It may be relevant to Q1.",
+      "page": 14
+    },
+    {
+      "name": "Sadler 1996, International Study of the Effectiveness of Environmental Assessment",
+      "what_it_is": "Cited effectiveness study",
+      "page": 14
+    },
+    {
+      "name": "Commission of the European Communities 1997 and 2003 reports on the application and effectiveness of the EIA Directive",
+      "what_it_is": "Cited EU effectiveness reviews",
+      "page": 12
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 31 of 91 passages, 3989 of 10757 words, from pages 1-9, 11-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched full text for: corrupt, brib, capture, lobby, conflict of interest, consultant, independen, climate, greenhouse, emission, fossil, carbon, participat, consultation, public, Aarhus, transparen, accountab. As a result I read the full-text blocks for pages 1-12 (abstract; p.3-11 body including p.10, which was not in the chunk file; references p.12). 'corrupt' matched only a reference title (p.14). No matches for greenhouse, fossil, carbon, Aarhus, participat, capture, brib, independen. Page numbers are PDF pages (PDF p.2 = journal p.410)."
+}

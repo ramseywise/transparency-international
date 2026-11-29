@@ -1,0 +1,214 @@
+{
+  "id": "delmas-2016-corporate-environmental-performance-lobbying",
+  "citation": {
+    "authors": [
+      "Magali A. Delmas",
+      "Jinghui Lim",
+      "Nicholas Nairn-Birch"
+    ],
+    "year": 2016,
+    "title": "Corporate Environmental Performance and Lobbying",
+    "venue_or_publisher": "Academy of Management Discoveries (forthcoming at the time of this SSRN version; SSRN abstract 2603359, PDF dated 2015-06-04)",
+    "doi_or_url": "https://ssrn.com/abstract=2603359",
+    "type": "journal article (pre-publication SSRN version)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Whether firm-level performance on a salient political issue (GHG emissions) shapes corporate lobbying on US federal climate change legislation. The authors test for a U-shaped link between GHG emissions and climate lobbying expenditure.",
+  "data": "GHG emissions from Trucost (Scope 1-3, 2004-2008). Federal lobbying disclosure reports filed under the Lobbying Disclosure Act, as standardised by the Center for Responsive Politics (CRP), 2006-2009. Control variables from Compustat, RiskMetrics (climate shareholder resolutions) and state-level climate policy data. After merging, 3,194 firm-year observations; 460 of them had positive climate lobbying expenditure (54 in 2006, 105 in 2007, 141 in 2008, 160 in 2009); 210 firms lobbied in at least one year.",
+  "method": "Climate lobbying was identified by searching the issue descriptions in lobbying reports for keywords and the bill numbers and names of two climate bills. The full amount of a matching report was coded as climate lobbying. Lobbying was counted as outside lobbying when the lobbyist firm's name differed from the client firm or its parent. Amounts were aggregated to the parent firm. A two-step Heckman selection model was used: a probit for whether a firm lobbied, then OLS on expenditure with linear and squared log-centred GHG emissions, lagged one year. Controls included ICB super-sector dummies and year dummies. Robustness checks used subsamples (the five most polluting sectors; the five sectors with the highest climate lobbying spend), firm fixed effects, and three outside-lobbying measures.",
+  "definitions": [
+    {
+      "term": "climate change lobbying",
+      "definition": "Operational: any lobbying report whose issue description contains one of the search terms; the entire amount in the report is coded as climate change lobbying.",
+      "quote": "If an issue description in a report contained any of the search terms, we coded the entire amount in the report as climate change lobbying.",
+      "page": 9
+    },
+    {
+      "term": "outside lobbying",
+      "definition": "Lobbying spend where the registrant lobbying firm differs from the client firm or its parent (per CRP).",
+      "quote": "if the name of the lobbyist firm was different than the name of the client firm or the client's parent firm (as provide by CRP), we considered that amount to be outside lobbying.",
+      "page": 9
+    },
+    {
+      "term": "lobbying",
+      "definition": "Firms directly conveying to policy makers information that supports their preferred political outcome.",
+      "quote": "We focus on lobbying, wherein firms directly convey to policy makers information (e.g., political, technical, and economic assessment) that supports their preferred political outcome",
+      "page": 8
+    },
+    {
+      "term": "issue salience",
+      "definition": "Cited from Schuler and Rehbein (1997): a policy's net impact on the firm.",
+      "quote": "Schuler and Rehbein (1997: 121) define issue salience as \"a policy's net impact on the firm's competitive strategies and performance.\"",
+      "page": 4
+    },
+    {
+      "term": "issue performance",
+      "definition": "A firm's performance on a political issue, taken as an indication of its interest in maintaining the regulatory order.",
+      "quote": "Issue performance is the outcome of each firm's management philosophy and strategic choices, and thus an indication of its interest in maintaining the current regulatory order.",
+      "page": 6
+    },
+    {
+      "term": "Scope 1/2/3 emissions",
+      "definition": "Per the GHG Protocol: Scope 1 is direct emissions from owned or operated sources; Scope 2 is purchased electricity, heat or steam; Scope 3 is all other sources.",
+      "quote": "Scope 1 emissions are all GHGs emitted from sources directly owned or operated by the responsible firm; Scope 2 are all indirect emissions resulting from purchased electricity, heat or steam",
+      "page": 11
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "climate-related lobbying",
+      "indicator": "Keywords in the issue descriptions of LDA lobbying reports (climate, global warming, greenhouse, GHG, GHGs) plus the Waxman-Markey and Lieberman-Warner bill numbers and names",
+      "quote": "we searched issue descriptions for keywords (\"climate,\" \"global warming,\" \"greenhouse,\" \"GHG,\" and \"GHGs\") and bill numbers and names of two major climate bills",
+      "page": 9
+    },
+    {
+      "concept": "environmental (issue) performance",
+      "indicator": "Total firm GHG emissions (Scope 1+2+3, tons CO2-e) from Trucost, log-transformed",
+      "quote": "Issue performance is examined in the context of climate change environmental performance and measured through greenhouse gas (GHG)",
+      "page": 8
+    },
+    {
+      "concept": "firm stance on climate legislation",
+      "indicator": "Not measured directly; inferred from environmental performance",
+      "quote": "this is inferred indirectly from environmental performance.",
+      "page": 28
+    },
+    {
+      "concept": "sectors most affected by climate legislation",
+      "indicator": "Amount of climate lobbying by sector (top five sectors by mean spend); separately, the five most polluting sectors by average emissions",
+      "quote": "While it is difficult to determine which sectors are most affected by legislation that was not passed, the amount of lobbying might be a good proxy.",
+      "page": 24
+    },
+    {
+      "concept": "sector of firm (including oil and gas)",
+      "indicator": "Industrial Classification Benchmark (ICB) super-sector dummies",
+      "quote": "we include sector dummy variables, based on Industrial Classification Benchmark (ICB) super sectors",
+      "page": 12
+    },
+    {
+      "concept": "firm performance",
+      "indicator": "Return on assets",
+      "quote": "We proxy Firm Performance as return on assets (ROA)",
+      "page": 12
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Both high-emitting and low-emitting firms lobby on climate change: a U-shaped relationship between GHG emissions and climate lobbying expenditure.",
+      "quote": "Our results based on 3,194 firm-observations during a 4 year-period, suggest that both dirty and clean firms are active in lobbying",
+      "page": 1
+    },
+    {
+      "claim": "The likelihood of lobbying rises with GHG emissions, while lobbying intensity is curvilinear in emissions.",
+      "quote": "All else equal, the likelihood of lobbying increases as a firm's GHG emissions increase.",
+      "page": 26
+    },
+    {
+      "claim": "Expenditure is lowest at about 0.80 million tons of emissions.",
+      "quote": "the minimum expenditure corresponding to 0.80 million tons of emissions (logged emission of 13.59)",
+      "page": 23
+    },
+    {
+      "claim": "14% of firms lobbied on climate. Mean annual expenditure was about $2.3 million; the maximum was Exxon Mobil's $29 million in 2008.",
+      "quote": "In our sample, 14% of the firms lobbied on climate change.",
+      "page": 13
+    },
+    {
+      "claim": "Automobiles and parts, basic resources and utilities were the most active sectors. Less carbon-sensitive sectors (banks, financial services, healthcare) also lobbied.",
+      "quote": "The automobiles and parts, basic resources, and utilities sectors appear most active in lobbying",
+      "page": 13
+    },
+    {
+      "claim": "The dirtiest and cleanest firms rely more on outside lobbyist firms.",
+      "quote": "Not only are the dirtiest and cleanest firms spending the most, they are also more reliant on outside lobbyist firms to influence policy makers.",
+      "page": 26
+    },
+    {
+      "claim": "Nearly all climate-lobbying firm-years lobbied both houses of Congress.",
+      "quote": "Of the 460 firm-years that engaged in climate lobbying, 459 (99.8%) lobbied both houses of Congress",
+      "page": 9
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Firms' policy positions are inferred from emissions, not observed; lobbying disclosures do not require firms to state their stance.",
+      "stated_by_authors": true,
+      "quote": "firms are currently not legally obligated to report this information in their lobbying disclosures (OECD, 2014).",
+      "page": 28
+    },
+    {
+      "point": "Lobbying through trade associations (e.g. US Chamber of Commerce, American Petroleum Institute) could not be attributed to member firms.",
+      "stated_by_authors": true,
+      "quote": "they are not required to disclose each member-firm's contribution to the trade association's lobbying budget and strategy. Thus, we could not account for it in our study.",
+      "page": 29
+    },
+    {
+      "point": "Simultaneity: emissions and lobbying may be jointly determined; only partly addressed by a one-year lag.",
+      "stated_by_authors": true,
+      "quote": "it is nonetheless possible that firms simultaneously determine both GHG emissions and lobbying.",
+      "page": 29
+    },
+    {
+      "point": "Keyword coding assigns a report's entire amount to climate lobbying, even when the report covers several issues.",
+      "stated_by_authors": false,
+      "quote": "we coded the entire amount in the report as climate change lobbying.",
+      "page": 9
+    },
+    {
+      "point": "Reporting thresholds in the disclosure data: amounts under $5,000 are reported as $0, and larger amounts are rounded.",
+      "stated_by_authors": false,
+      "quote": "Amounts less than $5,000 are reported as $0 and amounts of $5,000 or more are rounded to the nearest $10,000.",
+      "page": 8
+    },
+    {
+      "point": "Trucost emissions are partly imputed from a proprietary model when firms do not disclose.",
+      "stated_by_authors": false,
+      "quote": "imputed by conducting a detailed sector breakdown of each firm and applying a proprietary input-output economic model",
+      "page": 8
+    },
+    {
+      "point": "US federal scope only. The study does not concern UNFCCC/COP participation, delegations or observers, and gives no definition of fossil fuel-linked organisations.",
+      "stated_by_authors": true,
+      "quote": "while our research focused on the United States",
+      "page": 30
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Center for Responsive Politics (OpenSecrets) lobbying data",
+      "what_it_is": "Standardised US Lobbying Disclosure Act reports (from the Senate Office of Public Records), with client, registrant, amount and issue description",
+      "page": 8
+    },
+    {
+      "name": "Trucost GHG emissions data",
+      "what_it_is": "Firm-level Scope 1-3 emissions, disclosed or modelled, 2004-2008",
+      "page": 8
+    },
+    {
+      "name": "Compustat",
+      "what_it_is": "Financial data and concentration ratios at the NAICS level",
+      "page": 11
+    },
+    {
+      "name": "RiskMetrics",
+      "what_it_is": "Climate-related shareholder resolutions",
+      "page": 12
+    },
+    {
+      "name": "Industrial Classification Benchmark (ICB) super sectors",
+      "what_it_is": "Sector classification used for dummies, including oil and gas",
+      "page": 12
+    },
+    {
+      "name": "Carbon Disclosure Project questionnaire",
+      "what_it_is": "Voluntary disclosure that includes companies' climate lobbying positions, suggested for future research",
+      "page": 28
+    }
+  ],
+  "relevant_to": [
+    "method",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 49 of 159 passages, 3999 of 11866 words, from pages 1-6, 8-13, 19, 22-24, 26-29, 31-35 of 38; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: defin, we understand, refers to, means, proxy, indicator, limitation, fossil, COP, UNFCCC, delegat, observer, conflict of interest, classif, keyword, coded, search. Additional passages read as a result: pp. 7-8 (methods intro, data, footnote 3), p. 9 (keyword coding of climate lobbying, outside lobbying rule), pp. 10-12 (full variable construction), pp. 13-14 (sector results), pp. 23-24 (sector subsample robustness, lobbying-as-proxy), pp. 26-30 (discussion and limitations). No matches for fossil, COP, UNFCCC, delegation/delegate, observer or conflict of interest (the 'cop' hits were 'scope' and similar)."
+}

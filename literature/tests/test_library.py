@@ -104,7 +104,9 @@ def test_every_path_in_the_ledger_exists(ROOT):
 
 @pytest.mark.usefixtures("needs_data")
 def test_every_download_still_on_disk_unless_marked_removed(ROOT):
-    log = [json.loads(l) for l in (ROOT / paths.FETCH_LOG).read_text().splitlines() if l.strip()]
+    # A library built only from local files (``add``) has downloaded nothing, so has no log.
+    text = (ROOT / paths.FETCH_LOG).read_text() if (ROOT / paths.FETCH_LOG).exists() else ""
+    log = [json.loads(l) for l in text.splitlines() if l.strip()]
     missing = [e["id"] for e in log if e.get("path") and not e.get("removed") and not _exists(e["path"])]
     assert missing == []
 

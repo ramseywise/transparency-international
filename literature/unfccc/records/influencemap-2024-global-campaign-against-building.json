@@ -1,0 +1,141 @@
+{
+  "id": "influencemap-2024-global-campaign-against-building",
+  "citation": {
+    "authors": [],
+    "year": 2025,
+    "title": "The Global Campaign Against Building Electrification: An Analysis of How Oil & Gas and Utilities Industries Advocate to Prolong Fossil Gas Use in Buildings",
+    "venue_or_publisher": "InfluenceMap",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How the oil & gas and utilities industries lobby against building electrification and fossil gas phase-out policies in Australia, the EU and the US, which narratives they use, and how these compare with IPCC science.",
+  "data": "InfluenceMap's LobbyMap dataset of corporate and industry-association policy engagement evidence. LobbyMap scores over 500 companies and 300 industry associations. Three case studies: the Victoria Gas Substitution Roadmap (Australia, 2021-2024), the EU Energy Performance of Buildings Directive, and US subnational gas bans and preemption laws. Coded instances include 38 lobbying positions (Australia), 23 (EU) and 117 (US). Industry association membership lists. Published February 2025; the id says 2024.",
+  "method": "Each evidence piece in the LobbyMap dataset was coded for themes, arguments and narratives, then grouped into categories to find recurring patterns. The narratives were fact-checked against the IPCC and IEA. Corporate engagement is scored for 'alignment' with science-based and government policy benchmarks. Membership of the most active industry associations was compared across regions. Regions were chosen for the highest volume of engagement assessed by LobbyMap and high mitigation potential.",
+  "definitions": [
+    {
+      "term": "policy engagement",
+      "definition": "Based on the UN Guide for Responsible Corporate Engagement in Climate Policy (2013): a range of corporate activities, including advertising, social media, public relations, sponsoring research, and direct contact with regulators and elected officials.",
+      "quote": "InfluenceMap defines ‘policy engagement’ based on the UN Guide for Responsible Corporate Engagement in Climate Policy (2013), which defines a range of corporate activities as engagement, such as advertising, social media, public relations",
+      "page": 8
+    },
+    {
+      "term": "alignment",
+      "definition": "How far company policy positions match science-based policy pathways, judged against two external benchmarks: science-based policy benchmarks and government policy benchmarks.",
+      "quote": "A core objective of the LobbyMap methodology is to assess the “alignment” of company policy positions with these pathways.",
+      "page": 8
+    },
+    {
+      "term": "front groups",
+      "definition": "Campaigns or coalitions with broad- or benign-sounding names that present themselves as grassroots but are heavily funded by large corporations and industry associations.",
+      "quote": "Despite presenting themselves as grassroots campaigns, these groups wield significant influence over the policy agenda, leveraging targeted ads and deep involvement in the policymaking process— all while being heavily funded by large corporations and industry associations.",
+      "page": 10,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 9 (similarity 0.92): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "companies driving pro-fossil fuel obstruction across regions (overlapping members of industry associations)",
+      "indicator": "A LobbyMap Organization Score below 75% plus pro-fossil fuel positions shown in engagements at parent and/or subsidiary level",
+      "quote": "These companies have been identified from a larger shared group, as the companies that all have Organization Scores below 75% and that have demonstrated pro-fossil fuel positions in their engagements at the parent company and/or subsidiary level.",
+      "page": 11
+    },
+    {
+      "concept": "global coordination among oil & gas companies",
+      "indicator": "Overlapping corporate membership of the most active industry associations across regions",
+      "quote": "A comparison of membership of the most active industry associations on building electrification policy reveals overlap in membership across regions, including for major oil and gas companies.",
+      "page": 3
+    },
+    {
+      "concept": "obstructive narratives",
+      "indicator": "Themes coded in LobbyMap evidence pieces and grouped into categories",
+      "quote": "Each evidence piece within the dataset underwent a meticulous coding process to identify distinct themes, arguments, and narratives employed by the companies and associations.",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Concerted advocacy by the oil & gas and utilities industries, using a common playbook, is prolonging fossil gas use in buildings.",
+      "quote": "concerted advocacy by the oil & gas sector and the energy utilities industry, reliant on a common and highly nuanced playbook, is prolonging the role of fossil gas in the buildings sector.",
+      "page": 3
+    },
+    {
+      "claim": "Sustained corporate advocacy weakened building electrification ambition in the regions studied; Victoria withdrew its plans.",
+      "quote": "InfluenceMap’s analysis indicates that sustained corporate advocacy in these regions has succeeded in weakening the ambition of building electrification efforts.",
+      "page": 3
+    },
+    {
+      "claim": "The most used narrative in Australia was energy affordability and security, at 45% (38 instances) of positions analysed.",
+      "quote": "These appeared on 45% (38 instances of lobbying) of the positions analyzed",
+      "page": 14
+    },
+    {
+      "claim": "The most used narrative in the EU was technology-neutral policy, at 50% (23 instances) of positions analysed, from 11 companies and associations.",
+      "quote": "These appeared on 50% (23 instances of lobbying) of the positions analyzed with 11 companies and industry",
+      "page": 16
+    },
+    {
+      "claim": "The most used narrative in the US was consumer choice, at 52% (117 instances), from 23 companies and associations.",
+      "quote": "These appeared on 52% (117 instances of lobbying) of the positions analyzed, with 23 companies and industry associations promoting these narratives",
+      "page": 19
+    },
+    {
+      "claim": "Industry used front groups, ads, direct contact with policymakers and legal action.",
+      "quote": "The gas industry depends on various coalitions and front groups, especially at the state level, to push back on proposed gas bans.",
+      "page": 18
+    },
+    {
+      "claim": "Some companies and associations (e.g. EDF, Iberdrola, Schneider Electric, Eurelectric) took science-aligned positions on building electrification.",
+      "quote": "InfluenceMap identifies EDF, Iberdrola, Schneider Electric, Trane Technologies, Advanced Energy United, Clean Energy Council, Energy Efficiency Council, and Eurelectric, among others, as entities that have demonstrated science-aligned positions",
+      "page": 3
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The extent of membership overlap between industry associations cannot be fully determined because association membership is not transparent.",
+      "stated_by_authors": true,
+      "quote": "However, the extent of this overlap is difficult to determine due to lack of transparency around the membership of these associations.",
+      "page": 3
+    },
+    {
+      "point": "The full methodology, including how fossil gas is assessed in the energy mix, is not in the report but on an external LobbyMap web page.",
+      "stated_by_authors": true,
+      "quote": "Full details of InfluenceMap’s methodology, including its assessment of the role of fossil gas in the energy mix, are provided on the page linked here.",
+      "page": 8
+    },
+    {
+      "point": "Not stated by the authors: the report does not mention COP, the UNFCCC, delegations, observers, badges or conflict of interest. It is about national and subnational building policy lobbying, so it is relevant to this study only for its classification method.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Not stated by the authors: some US examples rely on other parties' reporting (e.g. DeSmog, 'according to various reports') rather than InfluenceMap's own coding.",
+      "stated_by_authors": false,
+      "quote": "The gas industry has also directly engaged with policymakers, according to various reports.",
+      "page": 19
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "LobbyMap (lobbymap.org)",
+      "what_it_is": "InfluenceMap platform that scores and ranks over 500 companies and 300 industry associations on climate policy engagement, with Organization Scores",
+      "page": 8
+    },
+    {
+      "name": "UN Guide for Responsible Corporate Engagement in Climate Policy (2013)",
+      "what_it_is": "The basis of InfluenceMap's definition of policy engagement (unglobalcompact.org/library/501)",
+      "page": 8
+    },
+    {
+      "name": "Graphic 2: Corporate Members of Industry Associations Obstructing Building Electrification",
+      "what_it_is": "Membership mapping of Australian, EU and US industry associations",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 51 of 123 passages, 3996 of 8752 words, from pages 1-6, 8-21 of 22; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: COP, UNFCCC, delegat, observer, lobbyist, conflict of interest, defin, refers to, we understand, proxy, indicator, limitation, transparen, classif, Organization Score, methodolog, membership, front group, lack of, difficult, not disclos, identified from, scores. Read as a result: full-text p.3 (executive summary), p.5-6 (IPCC context), p.8 link contexts (UN Guide and methodology links). No match for COP, UNFCCC, delegation, observer, lobbyist or conflict of interest. Pages 7 and 22 were not read."
+}

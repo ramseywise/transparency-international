@@ -1,0 +1,580 @@
+{
+ "id": "bradeen-2026-climate-in-eia",
+ "title": "Integrating climate considerations into environmental impact assessments: Lessons from Latin America and Asia Emily Bradeen, Sam Bookman and Tiffanie Chan Policy report March 2026",
+ "kind": "pdf",
+ "url": "https://doi.org/10.21953/researchonline.lse.ac.uk.00137799",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 38,
+  "passages_total": 220,
+  "words_given": 4000,
+  "words_total": 20351,
+  "pages_given": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   20,
+   21,
+   22,
+   24,
+   25,
+   26,
+   29,
+   30,
+   31,
+   35,
+   36,
+   37,
+   39,
+   40,
+   41
+  ],
+  "pages_total": 46,
+  "note": "selected by code: 38 of 220 passages, 4000 of 20351 words, from pages 1-2, 4-6, 8-9, 11-14, 20-22, 24-26, 29-31, 35-37, 39-41 of 46; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Integrating climate considerations into environmental impact assessments: Lessons from Latin America and Asia Emily Bradeen, Sam Bookman and Tiffanie Chan Policy report March 2026"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "The Grantham Research Institute on Climate Change and the Environment was established in 2008 at the London School of Economics and Political Science. The Institute brings together international expertise on economics, as well as finance, geography, the environment, international development and political economy to establish a world-leading centre for policy-relevant research, teaching and training in climate change and the environment. It is hosted by the Global School of Sustainability at LSE and funded by the Grantham Foundation for the Protection of the Environment. www.lse.ac.uk/granthaminstitute"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "About the authors Emily Bradeen is a Policy Analyst at the Grantham Research Institute on Climate Change and the Environment. Sam Bookman is a Lecturer at Melbourne Law School and former Senior Staff Attorney at the Cyrus R. Vance Center for International Justice. Tiffanie Chan is a Policy Analyst at the Grantham Research Institute on Climate Change and the Environment."
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The views expressed in this report represent those of the authors and do not necessarily represent those of the host institutions, funders or research partners. The authors declare no conflict of interest in the preparation of this report. This paper was first published in March 2026 by the Grantham Research Institute on Climate Change and the Environment. © The authors, 2026"
+  },
+  {
+   "chunk": 14,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "• Most jurisdictions lack specific guidance on whether climate impacts must be assessed cumulatively, and how such assessments should inform the determination of the significance of a project’s environmental impact. • Most EIA regimes focus primarily on assessing a project’s direct greenhouse gas emissions. Very few EIA regimes expressly require the assessment of Scope 3 emissions (those produced by combusting the fossil fuel downstream) leaving a major gap in decision-making on fossil fuel projects."
+  },
+  {
+   "chunk": 20,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "• Regulators and relevant public authorities should develop detailed regulations and technical guidance that operationalise climate impact assessment across the EIA process. These methodologies, aligned with global best practice while sensitive to national socioeconomic, political and institutional contexts, should clarify how significance is measured and how mitigation and monitoring obligations are defined. Regulatory reforms should prioritise sectors with the greatest climate relevance and, where appropriate, this should include Scope 3 emissions."
+  },
+  {
+   "chunk": 29,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This report supports this process by focusing on how climate impacts have been integrated into the EIA regimes of 20 of the largest economies across two regions: Latin America and the Caribbean (LAC) and East, South and Southeast Asia (ESSEA) (see Table 1.1). We focus on the largest economies because they are most likely to be the sites of greenhouse gas-intensive"
+  },
+  {
+   "chunk": 33,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Well-designed EIAs can be effective tools for helping to achieve climate commitments. Some states have designed EIA processes to enhance climate change mitigation, requiring that project assessments include analysis of greenhouse gas emissions and potential measures to mitigate these emissions (Mayer, 2025). Such assessments are particularly important for projects from high-emitting sectors, where poorly designed EIA processes can lock economies into carbon-intensive development pathways. For example, for fossil fuel extraction projects, downstream Scope 3 emissions — or the emissions that are produced by combusting the fossil fuel — are highly significant, and can account for 80–95% of the project’s total greenhouse gas emissions (Higham and Parekh, 2024). Failing to consider Scope 3 emissions in EIAs can therefore substantially underestimate the negative climate impacts of a project and shape approval decisions."
+  },
+  {
+   "chunk": 42,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Scopes of emissions: As defined by the Greenhouse Gas Protocol, Scope 1 greenhouse gas emissions are direct emissions from a company’s operations; Scope 2 emissions are indirect emissions from the generation of purchased or acquired electricity consumed by the company; and Scope 3 are all indirect emissions (not included in Scope 2) that occur in the company’s value chain. Structure of the report"
+  },
+  {
+   "chunk": 54,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Greenhouse gas emissions share this cumulative character. Although the contribution of a single project to global warming may appear relatively small in isolation, it is important to consider emissions in terms of their cumulative contribution to climate change (Mayer, 2024; Eccleston, 2010). Assessing the effects of a single project’s greenhouse gas emissions requires decision-makers to consider how those emissions interact with greenhouse gases emitted across the country and around the world. As a result, evaluating a project’s climate impacts in isolation may fail to capture the full extent of its climate-related consequences."
+  },
+  {
+   "chunk": 56,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Box 2.1. ‘Rolling back’ environmental impact assessments (EIAs) — an emerging trend? As the climate crisis deepens, governments must grapple with ensuring that their economies undergo rapid decarbonisation, while also ensuring that these efforts do not produce other ecological, environmental and potential climate harms. However, in the sphere of environmental and planning regulations, a concerning trend is on the rise: many governments are choosing to eliminate more stringent environmental protections on the grounds of streamlining development processes. Some of these regulatory ‘carveouts’ are being justified on climate-adjacent grounds — by speeding up the licensing process, renewable energy projects may be brought ‘online’ faster — while others are framed as contributing to development, economic growth or energy security. However, where these reforms bypass crucial stages such as impact assessment and public consultation, they may be subject to legal challenge, on the basis that they curtail other procedural rights, such as access to information and public participation in decision-making."
+  },
+  {
+   "chunk": 59,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Brazil illustrates some of these challenges. CONAMA Resolution No. 001/1986 regulates EIAs and requires proponents to adopt a comprehensive approach to impact assessment, taking into account direct and indirect impacts as well as short-, medium- and long-term effects. Climate considerations are incorporated into the federal-level EIA regime through Normative Instruction No. 12/2010, which introduces a mandatory requirement to assess greenhouse gas emissions and identify mitigation measures for relevant activities falling under federal jurisdiction. However, neither the Resolution nor the Normative Instruction clearly stipulate that Scope 3 emissions must be accounted for in a project’s cumulative impact assessment, even for high-emitting fossil fuel extraction projects. Instead, the question is largely left to project proponents, regulators and"
+  },
+  {
+   "chunk": 64,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The CRGCB approach provides a pragmatic alternative to assessing significance, by firmly situating the emissions from projects within a shrinking — and ‘over-committed’ — remaining global carbon budget. New supplementary guidance produced by the UK’s Department for Energy Security and Net Zero in June 2025 on the assessment of Scope 3 emissions in EIAs reflects elements of the CRGCB approach: EIAs for fossil fuel extraction projects “must consider the cumulative effects of the proposed project with other existing and planned future projects, in a global context” and should consider “how the [greenhouse gas] emissions associated with a proposed project impact climate” at both a global and national level, likely involving the “assessment of the project’s emissions against global climate objectives … as well as against national objectives and targets, where appropriate” (DESNZ, 2025)."
+  },
+  {
+   "chunk": 66,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Very few EIA regimes clearly require the assessment of Scope 3 emissions, leaving a major gap in decision-making on fossil fuel projects For fossil fuel production projects, including Scope 3 emissions in EIAs is essential for understanding the full impact of the project’s emissions. Such emissions will often comprise the majority of the emissions that will result from a single project. An application to establish an oil well, for instance, will involve some emissions released in the development of the project. But many more emissions will result from the oil that is subsequently extracted, transported, sold and combusted. Yet among the countries reviewed, very few regimes refer to emissions beyond those directly produced by a project (otherwise known as Scope 1 emissions). A few regimes, such as Argentina and Peru, refer to the assessment of indirect impacts (or effects) but this terminology remains ambiguous. By not specifying whether the project’s indirect effects include Scope 3 emissions, regulators leave room for proponents to adopt a discretionary approach, or for courts to fill this definitional gap, as has occurred in the UK Supreme Court’s ruling in Finch v. Surrey County Council."
+  },
+  {
+   "chunk": 95,
+   "loc": "p.20",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Although most project-level cases target fossil fuel projects, an increasing number of challenges have been filed against other large-scale infrastructure projects such as airports, highways and data centres Given that emissions from fossil fuels are the largest driver of climate change, it is unsurprising that the vast majority (38 out of 57) of project-level cases have been filed against fossil fuel extraction and energy-generation projects. For example, in Argentina, one of Latin America’s largest fossil fuel producers, multiple cases have been brought against government issuances of blocks of licences for oil and gas exploration, on the basis that expanding oil and gas production is incompatible with the remaining global carbon budget and commitments under the Paris Agreement. Similarly, at least three cases have been filed against the Guaíba mining project — an open-pit coal mine — in Rio Grande do Sul, Brazil, with cases often brought on grounds related to climate-compatibility and lack of adequate public consultation with communities directly affected by the mining project (see Box 3.1 on public participation)."
+  },
+  {
+   "chunk": 96,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Box 3.1. Project cases often combine climate impact and public participation-related arguments Public participation is widely recognised as an essential — and valuable — feature of EIA regimes, allowing communities to participate in public decision-making processes (Glucker et al., 2013; O’Faircheallaigh, 2010). In the jurisdictions reviewed for this report, almost all regimes set requirements around how communities affected by a potential project must either be provided with information about the project or consulted with as part of the project’s approval process. Yet, proponents and decision-makers may not always adhere to these requirements when proposing and evaluating projects; where they fail to do so, litigation has served as a strong corrective to enforce rights to participation and access to information."
+  },
+  {
+   "chunk": 97,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In many of the project cases we identify, applicants have challenged a project’s EIA on grounds relating to both deficient climate impact assessment and inadequate public consultation. In Thailand, for example, Indigenous communities have successfully challenged the approval of a coal mine in Thailand’s Omkoi District on the basis that the mine had exposed the community to a variety of harmful impacts, including by contributing to global warming through its emissions. The applicants also alleged that parts of the project’s original EIA had been falsified, including the forging of signatures of community members, and that public participation procedures had not been adhered to by proponents (see Residents of Omkoi v. Expert Committee on EIA Consideration and the Office of Natural Resources and Environmental Policy and Planning)."
+  },
+  {
+   "chunk": 100,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, relatively few cases have sought to challenge such projects’ downstream Scope 3 emissions. This holds true for most jurisdictions around the world, although recent jurisprudence in the UK and various regional and international courts has recognised that downstream Scope 3 emissions must be included as part of the assessment of a proposed fossil fuel project’s indirect effects (see Setzer and Higham, 2025)."
+  },
+  {
+   "chunk": 101,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "An exception in our dataset of LAC and ESSEA jurisdictions, although ultimately not successful, is the Brazilian case brought in 2025 by the Federal Public Prosecutor’s Office (the MPF), Brazil’s independent public prosecutor body, to challenge the auctioning of exploratory licences for oil production in the Amazon River basin. In comparison to the other jurisdictions examined for this report, public authorities such as the MPF are the most active claimants in Brazilian climate cases (Moreira et al., 2025). Citing the UK Supreme Court’s decision in the Finch case as reinforcement, the MPF argued that a climate impact assessment should have been conducted prior to granting the exploratory licence — including an account of the oil’s Scope 3 emissions, associated with combusting the fuel. In September 2025, the Federal Court of Pará denied the MPF’s request to suspend the exploratory licences, finding that a climate impact study can only take place at a"
+  },
+  {
+   "chunk": 102,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "later stage in the licensing process, and the decision remained silent on the consideration of Scope 3 emissions in the impact study. Whether Scope 3 emissions must be assessed as part of a project’s “significant cumulative and indirect effects” thus remains open to interpretation under Brazil’s CONAMA EIA regulations (see Table 2.1). It is likely that the number of cases challenging government approvals for new fossil fuel projects will continue to increase, in light of the spate of recent international advisory opinions clarifying states’ legal obligations in the context of climate change (see Box 3.2), and growing evidence that supply-side fossil fuel measures (such as restrictions on oil production) can be effective levers for reducing greenhouse gas emissions (Prest et al., 2024; Fæhn et al., 2017)."
+  },
+  {
+   "chunk": 104,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In May 2024, the International Tribunal for the Law of the Sea (ITLOS) recognised greenhouse gas emissions as a form of marine pollution, finding that any activity which is likely to result in “substantial pollution to the marine environment … through anthropogenic [greenhouse gas] emissions, including cumulative effects”, must be subject to an EIA (ITLOS Advisory Opinion No. 31). In May 2025, the Inter-American Court of Human Rights (IACtHR) clarified a detailed set of requirements for EIAs, derived from the American Convention on Human Rights. The Court stressed that such assessment must include projects led by private actors (such as fossil fuel-related projects), and “must cover the cumulative impact, include the participation of interested parties, respect the traditions and culture of Indigenous Peoples, and be based on the best available science” (IACtHR Advisory Opinion AO-32/25). While the Court’s opinion formally applies only to those states which have ratified the American Convention on Human Rights, the Opinion sets a benchmark for human rights-consistent EIAs."
+  },
+  {
+   "chunk": 106,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Lastly, in October 2025 the European Court of Human Rights (ECtHR) issued its opinion in Greenpeace Nordic v. Norway. The ECtHR found that EIAs for fossil fuel projects should account for the impacts of Scope 3 emissions domestically and abroad and ensure public consultation at an early and meaningful stage."
+  },
+  {
+   "chunk": 113,
+   "loc": "p.24",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "cases that invoke constitutional arguments, slightly more cases have received decisions that are unfavourable to climate action (16 out of 52) rather than favourable (13 out of 52).7 Box 3.3. As data centres rapidly expand, regulators must consider climate impacts The rapid development of AI is accelerating the expansion of new facilities and electricity consumption by data centres. In the race to expand, data centres are largely being connected to whatever power sources are available, including fossil fuels; in some instances, fossil fuel projects are being opened to supply future data centres (Muir, 2025; IEA, 2025b; Skidmore, 2025). Yet, emissions are not the only risk data centres present in a warming world: for their energy and operating processes, data centres must withdraw and consume large amounts of water, much of which comes from freshwater or other potable water sources (Li et al., 2025)."
+  },
+  {
+   "chunk": 123,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Even when unsuccessful in court, litigation can still play an important role in policy reform. For example, in an ‘amparo’ action (a constitutional challenge) filed by the Municipality of Yala in Argentina over deforestation and land clearance activities, the Environmental Court of the Province of Jujuy rejected the request, determining that an EIA was not necessary as the land area was too small to meet EIA threshold criteria. Nevertheless, the Court suggested that the defendants, a group of individuals, reforest the area under dispute and noted that the Provincial Constitution requires municipalities to enact urban and territorial planning codes that consider mitigation and adaptation to climate change. Recognising that no such planning had yet been implemented in Yala, the Court also requested the Municipality (the claimant in this case) to take measures to integrate environmental and climate variables into its territorial planning code (see"
+  },
+  {
+   "chunk": 127,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "temporarily suspended the awarded contracts, the regional government eventually withdrew its petition in light of the Chilean Supreme Court’s rulings in other cases which ordered the nullification of the awarded lithium mining contracts due to the lack of public consultation with Indigenous peoples living near the salt flats. These cases highlight the complex array of impacts and competing interests that policymakers must consider in their decision-making. The urgency of phasing out fossil fuel-dependent economies and approving new climate-aligned projects should not marginalise communities. Adopting a human rights-based approach to impact assessment is crucial to implementing inclusive energy transitions with public buy-in and support. Although policymakers may have broad discretion in deciding to approve a project or enact a policy once all considerations have been assessed, transparency and public engagement on the evaluation of such considerations can help to reduce future risk of litigation and community backlash."
+  },
+  {
+   "chunk": 136,
+   "loc": "p.29",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "− Regulatory reforms should prioritise sectors with the greatest climate relevance, including fossil fuel and energy production, agriculture, and the industrial and infrastructure sectors. − Where appropriate, particularly for fossil fuel extraction and high-emitting industrial projects, this should include Scope 3 emissions. Regulators should consider adopting carbon budget-based or similar cumulative approaches to significance, situating individual projects within national or sectoral decarbonisation pathways."
+  },
+  {
+   "chunk": 141,
+   "loc": "p.30",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "BNAmericas (2025) Brazil overturns vetoes and relaxes environmental licensing. https://www.bnamericas.com/en/news/brazil-overturns-vetoes-and-relaxes-environmental-licensing Burger M and Wentz J (2017) Downstream and upstream greenhouse gas emissions: the proper scope of NEPA review. Harvard Environmental Law Review 41: 109. https://scholarship.law.columbia.edu/sabin_climate_change/100/ Business and Human Rights Resource Centre (n.d.) Just transition litigation tracking tool. https://www.business-humanrights.org/en/from-us/just-transition-litigation-tracking-tool/ Byer P, Cestti R, Croal P, Fisher W, Hazell S, Kolhoff A, et al.(2018) Climate change in impact assessment:"
+  },
+  {
+   "chunk": 143,
+   "loc": "p.30",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Department for Energy Security and Net Zero [DESNZ] (2025) Environmental impact assessment (EIA) — assessing effects of downstream scope 3 emissions on climate: supplementary guidance for assessing the effects of downstream scope 3 emissions on climate from offshore oil and gas projects. https://assets.publishing.service.gov.uk/media/6853fa3d1203c00468ba2b15/Supplementary_guidan ce_-_Effects_of_Scope_3_Emissions.pdf Eccleston C (2010) Assessing cumulative significance of greenhouse gas emissions: resolving the paradox— the sphinx solution. Environmental Practice 12(2). doi:10.1017/S1466046610000207"
+  },
+  {
+   "chunk": 145,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Green F (2025) ‘The overflowing bucket’: fossil fuel emissions and environmental impact assessment law. UCL Working Paper. https://www.ucl.ac.uk/social-historical-sciences/political-science/research/climate-politics/overflowing-bucket-fossil-fuel-emissions-and-environmental-impact-assessment-law He X and Ouyang H (2023) Evaluating EIA implementation in China: an empirical study of 161 EIA judicial cases. Environmental Impact Assessment Review 100: 107075. https://doi.org/10.1016/j.eiar.2023.107075 Herrera C (2019) Chile’s ongoing water crisis: threats and needed actions. Natural Resources Defense Council. https://www.nrdc.org/bio/carolina-herrera/chiles-ongoing-water-crisis-threats-and-needed-actions"
+  },
+  {
+   "chunk": 147,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Institute of Environmental Management and Assessment [IEMA] (2022) Assessing Greenhouse Gas Emissions and Evaluating their Significance. 2nd edition. https://www.iema.net/media/xmgpoopk/2022_iema_greenhouse_gas_guidance_eia.pdf International Energy Agency [IEA] (2025a) General Environmental Licensing Law Bill 2159/2021. https://www.iea.org/policies/27563-general-environmental-licensing-law-bill-21592021 International Energy Agency [IEA] (2025b) Energy and AI. https://www.iea.org/reports/energy-and-ai Joseph C, Gunton TI, Hoffele J, and Baldwin M (2022) Improving cumulative effects assessment: alternative approaches based upon an expert survey and literature review. Impact Assessment and Project Appraisal 41(2): 162–174. https://doi.org/10.1080/14615517.2023.2170093"
+  },
+  {
+   "chunk": 168,
+   "loc": "p.35",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "4. Whether the project’s greenhouse gas emissions are assessed cumulatively with other existing, approved or planned projects 5. Whether a project’s Scope 3 emissions must be quantified as part of the impact assessment. Findings across the 20 jurisdictions are summarised in Table 2.1. We then classified each country’s EIA regime into one of four categories that indicate the level of integration of climate impact assessment into the EIA regime, adapting Mayembe et al.’s (2023) approach which first categorises integration as ‘radical’, ’partial’ or ‘non-integration’, before sub-dividing these initial categories into more granular subcategories. As we only examine 20 countries for this report, and the regimes display a wide variety in their levels of integration of climate change impacts into EIA practices, we chose to adapt Mayembe et al.’s higher level categories — ‘radical’, ‘partial’ and ‘non-integration’ — to our own framework, where we discern between moderate and low levels of integration, both of which might fall under Mayembe et al.’s ‘partial integration’ label. We also adapted the ‘radical’ category to indicate a high level of integration of climate impact assessment across multiple stages of the EIA process. We provide further explanation of each category in our framework below:"
+  },
+  {
+   "chunk": 172,
+   "loc": "p.36",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In developing the above assessment criteria, we referred to the Institute of Environmental Management and Assessment’s (IEMA) 2022 guide on Assessing Greenhouse Gas Emissions and Evaluating Their Significance, in addition to more recent guidance provided by the UK’s Department for Energy Security and Net Zero on Assessing Effects of Downstream Scope 3 Emissions on Climate (IEMA, 2022; DESNZ, 2025). We also drew on existing literature that advocates for holistic integration from the scoping stage onwards (Kørnøv et al., 2020)."
+  },
+  {
+   "chunk": 173,
+   "loc": "p.36",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Section 3: Climate impact assessments in litigation Data collection For our initial review of cases relevant to climate impact assessment, we relied on the dataset developed for the Grantham Research Institute’s annual Global Trends in Climate Litigation Snapshot report. We isolated cases from the 20 jurisdictions in Table 1.1, selecting those that had been classified as ‘integrating climate considerations’ (or ICC) cases in the 2025 report (Setzer and Higham, 2025). ICC cases are defined as cases that challenge policies and projects over their failure to properly consider or integrate climate-related considerations into decision-making processes. This dataset was last updated on 15 May 2025. See Annex 1 of the Global Trends in Climate Litigation 2025 Snapshot report for further detail on the process for case classification. We supplemented this list of cases with a review of those identified by the law firms described above. Two cases met our case selection criteria and were added to our dataset."
+  },
+  {
+   "chunk": 174,
+   "loc": "p.36",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Since the relaunch of the Sabin Center’s Climate Change Litigation Database in September 2025 with Climate Policy Radar, the interface of the database is now underpinned by large language models that auto-identify search terms at the passage level in case documents (see further detail on the database’s FAQ page). We relied on this to update our dataset with cases that have been added since May 2025, and to identify cases that may be relevant to this report but have not been classified as ICC cases by Setzer and Higham (2025). This entailed searching for key search terms (‘environmental impact assessment’, ‘EIA’, ‘impact study’, ‘indirect emissions’ and ‘scope 3’) and manually reviewing the cases that were identified through the search function to determine whether they met the relevance criteria for our report. We conducted these searches at the end of November 2025 and identified 13 additional cases for our dataset."
+  },
+  {
+   "chunk": 175,
+   "loc": "p.37",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "We also conducted a manual review of new cases filed in these 20 jurisdictions at the beginning of February 2025. Of the countries examined for this report, Brazil is particularly prolific with over 350 cases recorded in the database as of the end of February 2025.9 We cross-checked the set of Brazilian cases we identified using the Sabin Center’s Climate Change Litigation Database with cases available on the Brazilian Climate Litigation Platform, a database developed by the Research Group on Law, Environment and Justice in the Anthropocene (JUMA) based out of the Pontifical Catholic University of Rio de Janeiro (PUC-Rio). During the peer review process for this report, a case in the Philippines was brought to our attention by a reviewer which fell within the scope of our case selection criteria and we have included this case in our dataset."
+  },
+  {
+   "chunk": 187,
+   "loc": "p.39",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Appendix 3. Outline of the EIA process EIAs typically involve several stages of assessment: Screening In an initial screening stage, proposed projects are evaluated to determine whether they require a full EIA (and, where there are different levels of impact assessment, which type of assessment needs to be undertaken). In many systems, projects deemed to have minimal environmental impact are excluded from further review. In the context of EIA regimes that consider climate impacts, at the screening stage, projects of a certain size from high-emitting sectors (such as a proposed oil and gas project) may automatically qualify for further assessment and review before a decision is made on whether to grant approval for the project."
+  },
+  {
+   "chunk": 195,
+   "loc": "p.40",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2. Technical Guidelines for Greenhouse Gas Emission Environmental Impact Assessment of Construction Projects in the Fossil Fuel Power Generation Sector 3. Technical Guidelines for Carrying Out Pilot Carbon Emission Environment Impact Assessment for Construction Projects in Key Sectors 4. National Standards GB/T 32150 ‘General Guideline of the Greenhouse Gas Emissions Accounting and Reporting for Industrial Enterprises’ 5. Notice of the General Office of the National Development and Reform Commission on the Issuance of the Accounting Methodologies and Reporting Guidelines for Greenhouse Gas Emissions by Enterprises in the Ten Sectors of the First Batch"
+  },
+  {
+   "chunk": 201,
+   "loc": "p.41",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5. Ministerial Resolution No. 00100-2025-MINAM on publication of the draft ‘Guide for the description of investment projects within the framework of the National Environmental Impact Assessment System’"
+  }
+ ]
+}

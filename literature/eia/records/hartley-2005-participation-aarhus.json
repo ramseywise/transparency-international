@@ -1,0 +1,222 @@
+{
+  "id": "hartley-2005-participation-aarhus",
+  "citation": {
+    "authors": [
+      "Nicola Hartley",
+      "Christopher Wood"
+    ],
+    "year": 2005,
+    "title": "Public participation in environmental impact assessment—implementing the Aarhus Convention",
+    "venue_or_publisher": "Environmental Impact Assessment Review 25 (2005) 319–340, Elsevier",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2004.12.002",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How far UK EIA public participation practice already met the Aarhus Convention principles of 'early' and 'effective' participation (undefined in the Convention and in Directive 2003/35/EC), what the participation methods achieved, which barriers prevented early and effective participation, and how the principles might best be put into practice in the UK. Bears on Q3 (public participation) and partly on Q2 (how participation effectiveness is evaluated).",
+  "data": "Four waste disposal EIA case studies in North West England (Oldham, Wigan/Astley Green, Winsford, Barrow), with planning applications from 1992 to 1999, some before and some after 1998. 22 interviews held in 2002: five planning officers, one developer, eight local action group members and eight members of the public. Planning files, environmental statements and planning inquiry reports were used to add to and check the interview data.",
+  "method": "Case study evaluation against ten 'practice evaluation criteria'. The authors took eight sub-sections of Aarhus Article 6, reduced them to six requirements for early and effective participation, and added criteria from the literature (compromise, fairness, communication, trust). Interviewees ranked the criteria from 1 to 10 for importance. For each criterion, importance = sum of (rank integer x number of interviewees giving that rank), with n=16. Interviewees then rated how far each criterion was fulfilled on a four-point scale (unfulfilled, partially, nearly, completely), reported as percentages. Barriers were identified by qualitative thematic analysis of the interviews.",
+  "definitions": [
+    {
+      "term": "effective public participation (as quoted from EC Directive 2003/35/EC preamble)",
+      "definition": "Participation that lets the public express, and the decision-maker take account of, relevant opinions and concerns, which increases accountability and transparency.",
+      "quote": "bEffective public participation in the taking of decisions enables the public to express, and the decision-maker to take account of, opinions and concerns which may be relevant to those decisions",
+      "page": 2
+    },
+    {
+      "term": "early and effective participation (Aarhus)",
+      "definition": "The authors state that both terms are undefined in the Convention and in the Directive, and that Member States are left to interpret them.",
+      "quote": "the interpretation of the terms dearlyT and deffectiveT participation, which are not defined in Directive 2003/35/EC, is left to the discretion of Member States",
+      "page": 4
+    },
+    {
+      "term": "Timing",
+      "definition": "Participation begins early enough for all participants to have an input.",
+      "quote": "Timing—The participation process begins early enough to ensure that all participants can have an input.",
+      "page": 8
+    },
+    {
+      "term": "Accessibility",
+      "definition": "The public can see all documents relevant to the decision.",
+      "quote": "Accessibility—The public have access to all documentation relevant to the decision-making process.",
+      "page": 8
+    },
+    {
+      "term": "Information provision",
+      "definition": "The public are told where relevant material can be obtained.",
+      "quote": "Information provision—The public are informed where material relevant to the decision-making process can be obtained.",
+      "page": 8
+    },
+    {
+      "term": "Interaction",
+      "definition": "The techniques used let stakeholders contribute effectively.",
+      "quote": "Interaction—The participation techniques used allow stakeholders to contribute effectively.",
+      "page": 8
+    },
+    {
+      "term": "Competence",
+      "definition": "The public can challenge experts and have the information needed to do so.",
+      "quote": "Competence—The public have the ability to challenge experts and have access to the necessary information to do this effectively.",
+      "page": 8
+    },
+    {
+      "term": "Influence on decision-making",
+      "definition": "The outcome of participation influences the decision.",
+      "quote": "Influence on decision-making— The outcome of participation influences the decision-making process.",
+      "page": 8
+    },
+    {
+      "term": "Compromise / Fairness / Communication / Trust",
+      "definition": "Compromise: a consensus can be reached. Fairness: the full range of affected individuals is identified. Communication: material is non-technical and understandable to lay people. Trust: the process builds trust.",
+      "quote": "Compromise—The process used allows a consensus to be achieved. Fairness—The full range of potentially affected individuals is identified.",
+      "page": 8
+    },
+    {
+      "term": "effective participation (authors' finding)",
+      "definition": "The term remains undefined. In the authors' finding, whether participation is effective depends on two factors: stakeholder attitudes and how the participation process is operated.",
+      "quote": "the extent to which public participation is deffectiveT appears to be determined by two key factors:",
+      "page": 20
+    },
+    {
+      "term": "public alienation (citing Petts 1999)",
+      "definition": "The public's belief that decisions were made before they were informed and that their influence was limited.",
+      "quote": "decisions had largely been made before they were informed, a problem referred to by Petts (1999) as dpublic alienation.T",
+      "page": 13
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "effective / early public participation in EIA",
+      "indicator": "Stakeholders' perceived fulfilment of ten practice evaluation criteria, rated on a four-point scale and reported as percentages",
+      "quote": "using a four point scale: unfulfilled; partially fulfilled; nearly fulfilled; completely fulfilled.",
+      "page": 6
+    },
+    {
+      "concept": "importance of each participation criterion",
+      "indicator": "Weighted sum of interviewee rankings (rank integer x number of respondents)",
+      "quote": "calculated by equating the (ordinal) ranking to the equivalent integer, multiplying the score by the number of interviewees who awarded it that ranking and then adding the results.",
+      "page": 7
+    },
+    {
+      "concept": "Aarhus access-to-documentation requirement",
+      "indicator": "Tested with the accessibility and information provision criteria",
+      "quote": "This was interpreted as a need to provide the public with access to all relevant documentation and was thus tested using accessibility and information provision criteria.",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Interviewees ranked communication as the most important criterion and trust as the least important.",
+      "quote": "the rankings provided by the remaining 16 interviewees indicated that they believed that dcommunicationT was the most important criterion and dtrustT the least important.",
+      "page": 9
+    },
+    {
+      "claim": "Timing was rated well where developers took a pro-active approach.",
+      "quote": "In two cases pro-active approaches were adopted and 18 out of the 22 interviewees (over 80%) considered this criterion to be either completely or nearly fulfilled.",
+      "page": 12
+    },
+    {
+      "claim": "Planning officers said public views were considered. Action group members saw their influence as limited and the process as political.",
+      "quote": "members of action groups believed that their influence on the final decision was limited, that the planning process was too political and that decisions had largely been made before",
+      "page": 13
+    },
+    {
+      "claim": "There was an imbalance of resources: the public could not question experts as effectively as a well-resourced waste company.",
+      "quote": "it was almost impossible for the public to question experts effectively, particularly in comparison with the effectiveness of the questioning by the waste disposal company, which had access to greater resources.",
+      "page": 14
+    },
+    {
+      "claim": "Action groups had to hire their own experts to understand complex EIA material.",
+      "quote": "the action groups felt obliged to hire experts to help them to understand the complex material describing the projects and their impacts.",
+      "page": 12
+    },
+    {
+      "claim": "Interviewees identified eight barriers: poor knowledge, poor information, poor access to legal advice, mistrust of industry, NIMBY, failure to influence, poor execution, and regulatory constraints.",
+      "quote": "4. mistrust of the waste disposal industry 5. not in my back yard (NIMBY) syndrome; 6. failure to influence the decision-making process; 7. poor execution of participation methods; and 8. regulatory constraints.",
+      "page": 15
+    },
+    {
+      "claim": "Developers were seen as sometimes failing to present the facts objectively, which reduced trust.",
+      "quote": "McBride (2002) commented that developers occasionally fail to present all the facts objectively.",
+      "page": 16
+    },
+    {
+      "claim": "The EIA Regulations themselves were a barrier: the 21-day comment period and no mandatory participation before the application.",
+      "quote": "there is no mandatory requirement for public participation prior to the submission of the planning application and applicants are, therefore, fully justified in not involving the public at this stage.",
+      "page": 17
+    },
+    {
+      "claim": "Public inquiries can be undermined by late information. At Winsford, protocol information was supplied only on the first day of the inquiry.",
+      "quote": "Information regarding inquiry protocol was supplied only on the day the inquiry commenced",
+      "page": 18
+    },
+    {
+      "claim": "Planning officers thought Article 6(8) was met. The public were far less convinced that their input had an effect.",
+      "quote": "members of the public in each of the cases were far less convinced that their input into the decision-making process had an effect.",
+      "page": 19
+    },
+    {
+      "claim": "Liaison committees set up after consent were generally well organised. The Winsford public meeting was seen as a platform for the developer.",
+      "quote": "this (Table 2) was perceived merely as an opportunity for Minosus Ltd. to present its proposals since only a short period of time was allotted for questions",
+      "page": 17
+    },
+    {
+      "claim": "Recommendation (argued, not a finding): extend the UK consultation period from three to about six weeks, or make scoping with public participation mandatory, and add guidance on good practice.",
+      "quote": "allowing more time for public participation by modifying the UK EIA legislation to extend the consultation period from three to,",
+      "page": 20
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The Aarhus terms 'early' and 'effective' are undefined, so the evaluation framework is the authors' own operationalisation. Some criteria, such as trust, do not map onto the Convention text.",
+      "stated_by_authors": true,
+      "quote": "Some of the criteria, for example trust, cannot be mapped so clearly onto a specific section of the Convention.",
+      "page": 9
+    },
+    {
+      "point": "Interviewees found ranking the criteria difficult, and some declined, so the importance ranking rests on 16 of 22 interviewees.",
+      "stated_by_authors": true,
+      "quote": "Most interviewees commented that this was a very difficult exercise and a small proportion felt that all of the criteria were equally important.",
+      "page": 9
+    },
+    {
+      "point": "Not stated by the authors (reader's note): small sample of four waste-disposal cases in one English region; only one developer interviewed; results are stakeholder perceptions. A search for generalisability or limitation wording found no explicit discussion.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Not stated by the authors (reader's note): the source does not address corruption, bribery, lobbying, regulatory capture, consultant independence or the independence of the review agency, and does not cover climate, greenhouse gases or fossil-fuel emissions. 'Political' appears only in interviewee perceptions of the planning process.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 2: Formulation of Aarhus practice evaluation criteria",
+      "what_it_is": "Maps Aarhus Article 6 principles to six requirements and ten evaluation criteria",
+      "page": 8
+    },
+    {
+      "name": "Table 3: Perceived importance of Aarhus practice evaluation criteria",
+      "what_it_is": "Weighted importance scores for the ten criteria (n=16)",
+      "page": 10
+    },
+    {
+      "name": "Table 4: Fulfilment of Aarhus practice evaluation criteria in case studies",
+      "what_it_is": "Percentage perceived fulfilment per criterion, with commentary",
+      "page": 11
+    },
+    {
+      "name": "Table 1: Case studies of public participation in EIA practice",
+      "what_it_is": "Characteristics and participation methods of the four UK waste disposal cases",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q3",
+    "Q2",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 40 of 105 passages, 3990 of 9831 words, from pages 1-4, 6-11, 13, 15-22 of 22; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search (Grep) for: corrupt, brib, undue, conflict of interest, capture, lobby, political, consultant, independen, climate, greenhouse, emission, fossil, limitation, defin, refers to, we understand, proxy, indicator, two key factors, regulatory constraint, mistrust, bias, developer, generalis, caution, small sample, subjective, shortcoming, weakness; and the method wording (were asked to, 1)/2)/3)). The search found nothing on corruption, lobbying, capture, independence, consultants or climate/emissions. The only 'emission' hits were 'noise emissions' in Table 1 and the Habermas reference; 'conflict of interest' appeared only in a reference title (Weston 1997). As a result, the following full-text passages were also read: pp. 2-3 (Aarhus pillars, Directive changes), p. 4 (sample of 22 interviews), p. 6 (research steps 1-3), pp. 7-9 (evaluation framework, Table 2 definitions), p. 12 (Table 4 continued, fairness, timing), pp. 13-21 (criteria results, barriers 7.1-7.8, sections 8.1-8.6, conclusion)."
+}

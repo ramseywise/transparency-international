@@ -1,0 +1,169 @@
+{
+  "id": "weinmann-2024-power-trip",
+  "citation": {
+    "authors": [
+      "Karlee Weinmann",
+      "Itai Vardi"
+    ],
+    "year": 2024,
+    "title": "Power Trip: How utilities use customer money to fund lobbying, corporate branding, and luxury lifestyle expenses",
+    "venue_or_publisher": "Energy and Policy Institute",
+    "doi_or_url": "",
+    "type": "advocacy/watchdog report",
+    "peer_reviewed": "no"
+  },
+  "question": "How US utilities charge customers for staff lobbying, image-boosting advertising, executive perks and investor-relations ('Wall Street') expenses, and what laws and regulations can stop it. The report covers US state utility ratemaking only. It does not deal with COP, the UNFCCC or delegations.",
+  "data": "Regulatory filings and rate-case records from dozens of US utilities, including consumer-advocate and regulatory-staff testimony. FERC Form 1 filings (through Catalyst Cooperative's PUDL project) for advertising Account 930.1 at some of the largest electric utilities, 2014-2023. State laws, commission rules and precedents on advertising and lobbying cost recovery.",
+  "method": "A qualitative case review of filings, looking for expenses that 'appeared to fall outside the scope of utility service provision', using disputes already raised by consumer advocates and regulators. Advertising spending was summed by the FERC Uniform System of Accounts code the utilities themselves assigned (Accounts 909, 913, 930.1). Ads were reviewed and sorted by theme: greenwashing, self-promotion and swag, PR mixed into informational messages, sports venues.",
+  "definitions": [
+    {
+      "term": "lobbying (FERC Account 426.4, as cited)",
+      "definition": "Spending meant to influence public opinion on elections, referenda, legislation, ordinances or franchises, or to influence the decisions of public officials. The authors call this definition comprehensive and recommend it for ratemaking.",
+      "quote": "for the purpose of influencing public opinion with respect to the election or appointment of public officials, referenda, legislation, or ordinances",
+      "page": 15
+    },
+    {
+      "term": "lobbying (variation across states)",
+      "definition": "States define lobbying in different ways. Some cover only legislative lobbying, and some include grassroots lobbying. These definitions were not written for ratemaking.",
+      "quote": "Definitions of lobbying vary state by state. Some only cover legislative lobbying. Some include grassroots lobbying, and some do not.",
+      "page": 14
+    },
+    {
+      "term": "political advertising (PURPA)",
+      "definition": "Advertising meant to influence public opinion on legislative, administrative or electoral matters, or on controversial issues.",
+      "quote": "any advertising for the purpose of influencing public opinion with respect to legislative, administrative, or electoral matters, or with respect to any controversial issue of public importance.",
+      "page": 16
+    },
+    {
+      "term": "promotional advertising (PURPA)",
+      "definition": "Advertising that encourages people to use utility service or energy-using appliances.",
+      "quote": "any advertising for the purpose of encouraging any person to select or use the service or additional service of an electric utility",
+      "page": 16
+    },
+    {
+      "term": "institutional advertising",
+      "definition": "A utility's effort to enhance or sustain its image or goodwill with the public.",
+      "quote": "typically defined as a utility’s effort to enhance or sustain its image or goodwill with the public.",
+      "page": 17
+    },
+    {
+      "term": "goodwill/institutional advertising (FERC Account 930.1)",
+      "definition": "Advertising of a goodwill or institutional nature, designed mainly to improve the image of the utility or the industry.",
+      "quote": "advertising activities on a local or national basis of a good will or institutional nature, which is primarily designed to improve the image of the associate utility company or the industry.",
+      "page": 21
+    },
+    {
+      "term": "advertising (authors' proposed definition)",
+      "definition": "Communication meant to get people to use a product, service or industry, to promote a brand, or to influence public opinion on legislative, administrative or electoral matters. This is a policy recommendation by the authors.",
+      "quote": "communication intended to induce a person to patronize a product, service, business, or industry; promote a business’s brand",
+      "page": 33
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "staff lobbying not otherwise visible",
+      "indicator": "Lobbying by employees who are not registered lobbyists, identified from letters, talking points and presentations to officials, from rate-case intervenor findings, and from a review of executive calendars and itineraries (Missouri staff, 2019).",
+      "quote": "Utilities frequently appear to be recovering the salaries for their staffers who engage in lobbying during the course of their jobs, but who may not be registered lobbyists.",
+      "page": 11
+    },
+    {
+      "concept": "image-boosting (goodwill) advertising spending",
+      "indicator": "Expenses that utilities booked to FERC Account 930.1 in their Form 1 filings",
+      "quote": "EPI collected and analyzed the costs utilities classify as Account 930.1 for some of the largest electric utilities between 2014 through 2023",
+      "page": 22
+    },
+    {
+      "concept": "political organisation (trade association)",
+      "indicator": "The bright-line test in Colorado and New York law: if a trade association does any lobbying at all, the utility's membership dues cannot be charged to customers.",
+      "quote": "if a trade association conducts any amount of lobbying, then the utility cannot recover the costs of its membership in that trade association from rates.",
+      "page": 14
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Utilities that file FERC Form 1 reported over $1.1 billion in goodwill or institutional advertising between 2014 and 2023. Georgia Power spent the most, almost $150 million.",
+      "quote": "reported spending over $1.1 billion on goodwill or institutional advertising aimed at promoting the utilities’ corporate brands.",
+      "page": 22
+    },
+    {
+      "claim": "Employees whose job titles do not suggest it (for example 'Key Account Manager') lobbied officials, and executives communicate with officials without being registered lobbyists.",
+      "quote": "utility executives also regularly communicate with key officials both formally and informally, despite not typically being registered lobbyists.",
+      "page": 11
+    },
+    {
+      "claim": "Xcel counted lobbying time only for staff who lobby regularly. Staff who lobby less often stayed in rates.",
+      "quote": "it tallies time spent lobbying only for staffers who engage in lobbying on a regular basis",
+      "page": 13
+    },
+    {
+      "claim": "FirstEnergy subsidiaries agreed to refund nearly $42 million in improperly charged 'corporate support' costs, including lobbying.",
+      "quote": "have agreed to refund nearly $42 million to customers who were inappropriately charged for “corporate support” expenses",
+      "page": 8
+    },
+    {
+      "claim": "Utility ads greenwash fossil gas and promote false decarbonisation solutions.",
+      "quote": "in particular by greenwashing the harms of fossil fuels and extolling false decarbonization solutions.",
+      "page": 23
+    },
+    {
+      "claim": "Colorado, Connecticut and Maine laws restricting recovery of political costs have saved ratepayers measurable amounts.",
+      "quote": "saving Connecticut ratepayers at least $555,000 and saving Colorado ratepayers at least $775,000 annually.",
+      "page": 8,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 7 (similarity 0.90): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The advertising total is an undercount. Only electric utilities file Form 1, so gas utilities are missing.",
+      "stated_by_authors": true,
+      "quote": "This total figure is likely an undercount since the data are incomplete and selective. Only electric utilities are required to submit Form 1 to FERC",
+      "page": 22
+    },
+    {
+      "point": "Not all of the advertising spending in the chart was paid by customers.",
+      "stated_by_authors": true,
+      "quote": "Not all of this money is paid for by customers",
+      "page": 20
+    },
+    {
+      "point": "Estimating the share of staff time spent lobbying (for example from calendars) is imprecise, and utilities hold the information.",
+      "stated_by_authors": true,
+      "quote": "it is onerous for consumer advocates and regulatory staff, and is inherently imprecise.",
+      "page": 13
+    },
+    {
+      "point": "The cases were chosen from disputes in filings, not sampled, so the report cannot estimate how often these practices occur.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The author is an advocacy watchdog with a stated mission against fossil fuel and utility interests.",
+      "stated_by_authors": false,
+      "quote": "a watchdog organization working to expose attacks on renewable energy and counter misinformation by fossil fuel and utility interests.",
+      "page": 3
+    },
+    {
+      "point": "The scope is US state utility regulation only. There is nothing on COP, the UNFCCC, delegations, observers or the classification of participants.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "FERC Form 1 (via Catalyst Cooperative PUDL)",
+      "what_it_is": "Annual federal filings by major electric utilities, with advertising expense accounts",
+      "page": 56
+    },
+    {
+      "name": "FERC Uniform System of Accounts (Accounts 426.4, 909, 913, 930.1)",
+      "what_it_is": "Standard US utility expense categories, including lobbying (426.4) and advertising",
+      "page": 20
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 48 of 260 passages, 3995 of 20684 words, from pages 3-4, 7-8, 10, 12, 14-15, 19-26, 28, 31, 33, 35-37, 39, 42-48, 51, 55-57 of 65; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, observer, conflict of interest, classif, methodolog, we defin, defined as, refers to, proxy, indicator, limitation, lobbyist, fossil fuel, trade association, Edison Electric, American Gas Association. No hits for COP, UNFCCC, delegate, observer, conflict of interest, proxy or indicator. Extra pages read as a result: 7-11, 13, 15-21, 47-48 (trade-association passages)."
+}

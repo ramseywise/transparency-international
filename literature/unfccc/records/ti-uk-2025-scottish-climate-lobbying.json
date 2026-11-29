@@ -1,0 +1,156 @@
+{
+  "id": "ti-uk-2025-scottish-climate-lobbying",
+  "citation": {
+    "authors": [
+      "Transparency International UK (Researcher: Rose Whiffen; Editor: Steve Goodrich)"
+    ],
+    "year": 2025,
+    "title": "Power Politics: Emerging insights into climate lobbying in Scotland",
+    "venue_or_publisher": "Transparency International UK",
+    "doi_or_url": "",
+    "type": "NGO briefing / grey literature",
+    "peer_reviewed": "no"
+  },
+  "question": "Who lobbies on climate issues in Scotland (compared with UK Government), how often, with which officials, on what topics and with which narratives, and where disclosure gaps leave evidence missing.",
+  "data": "UK ministerial departmental disclosures and the Scottish statutory lobbying register, March 2018 to September 2024: 7,009 engagements in Scotland and, for comparison, 14,300 with the UK Government. Published on TI-UK's Open Access platform.",
+  "method": "Five stages: (1) machine learning and generative AI tools tagged meetings into four policy areas (climate, defence, housing, health), keeping climate; (2) meetings with several lobbyists or targets split into separate rows (Named Entity Recognition for UK data), so 'engagements' = lobbyist-target interactions; (3) lobbyist names standardised with OpenRefine and AI tools; (4) lobbyists categorised by machine learning plus human quality assurance into high-level labels (private companies, trade associations, charities etc.); (5) engagement topics grouped into ten themes by machine learning and seeded clustering. Narratives in disclosures compared with InfluenceMap's fossil fuel playbook categories.",
+  "definitions": [
+    {
+      "term": "engagement",
+      "definition": "Each interaction between a lobbyist and a target; one meeting with several lobbyists counts as several engagements.",
+      "quote": "the headline statistics in the paper count ‘engagements’ as the number of interactions between lobbyists and their targets, which could involve several lobbyists in one meeting.",
+      "page": 5
+    },
+    {
+      "term": "lobbyist categories",
+      "definition": "High-level sector labels assigned to lobbyists, e.g. private companies, trade associations, charities; charts use Private Company, Trade Association, Public Affairs/Public Relations, NGO/Charity/Think Tank, Other.",
+      "quote": "we categorised lobbyists into a high-level set of labels; for example, private companies, trade associations, charities etc.",
+      "page": 5
+    },
+    {
+      "term": "corporate interests",
+      "definition": "Used to cover companies, trade associations and consultant lobbyists together.",
+      "quote": "Two in every three recorded lobbying meetings in Scotland were with companies, trade associations and consultant lobbyists.",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "lobbying activity / access",
+      "indicator": "Recorded meetings in ministerial disclosures and the Scottish lobbying register",
+      "quote": "Data for this paper comes from two sources: UK ministerial departmental disclosures and the Scottish statutory lobbying register",
+      "page": 5
+    },
+    {
+      "concept": "climate lobbying",
+      "indicator": "Meetings tagged as climate-related by machine learning and generative AI tools",
+      "quote": "Using a series of machine learning and generative AI tools, we tagged all lobbying meetings across the UK and Scotland where they related to four key policy areas",
+      "page": 5
+    },
+    {
+      "concept": "fossil fuel industry influence (indirect)",
+      "indicator": "Membership of trade associations and use of consultant lobbyists, documented via company trade association disclosures and lobbying registers",
+      "quote": "BP engages governments directly; indirectly via trade associations, including Offshore Energies UK (OEUK),11 the Aberdeen & Grampian Chamber of Commerce,12 and the UK Petroleum Industry Association (UKPIA)",
+      "page": 6
+    },
+    {
+      "concept": "fossil fuel lobbying narratives",
+      "indicator": "Presence of InfluenceMap playbook arguments ('energy mix', 'energy security', solution skepticism) in disclosure descriptions",
+      "quote": "Our analysis of the data found these arguments in lobbying disclosures, particularly narratives 2 and 3.",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "One in ten UK and Scottish ministerial engagements are with ten companies, all oil and gas majors or energy generation/transmission companies.",
+      "quote": "1 in 10 UK and Scottish ministerial engagements are with just 10 companies, all of whom are either oil and gas majors, or involved in the generation and transmission of energy.",
+      "page": 6
+    },
+    {
+      "claim": "Two in three Scottish lobbying meetings were with companies, trade associations and consultant lobbyists; five of the ten most active lobbyists are energy companies and their trade associations.",
+      "quote": "Five of the ten most active lobbyists on the Scottish register are energy companies and their trade associations.",
+      "page": 7
+    },
+    {
+      "claim": "Fossil fuel firms lobby directly, through trade associations, and through consultant lobbyists.",
+      "quote": "This shows those with deep pockets and a major role in producing greenhouse gas emissions have a sophisticated and multi-pronged lobbying strategy",
+      "page": 6
+    },
+    {
+      "claim": "Almost one in five engagements with Scottish ministers were with civil society, against one in ten in Whitehall.",
+      "quote": "Almost one in five meetings with Scottish ministers were with non-profits, compared to only one in ten in Whitehall.",
+      "page": 11
+    },
+    {
+      "claim": "Just over half of meetings concerned renewable energy or the energy transition, but these include fossil fuel industry talking points.",
+      "quote": "Just over half of meetings had descriptions that broadly covered renewable energy or the energy transition to net zero",
+      "page": 13
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Organisations with fewer than 10 employees are exempt from reporting, so non-profits may be under-represented.",
+      "stated_by_authors": true,
+      "quote": "Smaller organisations with less than 10 employees are exempt from reporting their lobbying activity.",
+      "page": 7
+    },
+    {
+      "point": "Cross-party group engagement, written communications, phone calls and spending are not reportable; the picture is incomplete.",
+      "stated_by_authors": true,
+      "quote": "This means we still do not have a full picture of what is happening in Holyrood.",
+      "page": 7
+    },
+    {
+      "point": "Access does not necessarily equal influence; engagement quality varies.",
+      "stated_by_authors": true,
+      "quote": "Access does not necessarily equate to influence – it is possible to have one organisation with greater impact than a hundred",
+      "page": 7
+    },
+    {
+      "point": "Narrative-only disclosures allow climate-friendly buzzwords, which affects topic classification.",
+      "stated_by_authors": true,
+      "quote": "there appears to be a tendency for some to use climate-friendly buzzwords and phrases to burnish their credentials with their advocacy targets.",
+      "page": 13
+    },
+    {
+      "point": "UK disclosures cover ministers only, not MPs or Lords.",
+      "stated_by_authors": true,
+      "quote": "South of the border, transparency disclosures relate to meetings with ministers, not members of the legislature.",
+      "page": 11
+    },
+    {
+      "point": "No explicit criterion for what makes a company 'fossil fuel'; classification accuracy of the ML/AI categorisation is not reported. Not about COP/UNFCCC delegations.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Open Access (TI-UK)",
+      "what_it_is": "Free platform republishing standardised UK and Scottish lobbying data used in the analysis",
+      "page": 5
+    },
+    {
+      "name": "Scottish lobbying register",
+      "what_it_is": "Statutory register under the Lobbying (Scotland) Act 2016, live from March 2018",
+      "page": 5
+    },
+    {
+      "name": "UK ministerial departmental disclosures",
+      "what_it_is": "Government transparency releases of ministerial meetings",
+      "page": 5
+    },
+    {
+      "name": "InfluenceMap fossil fuel playbook narratives",
+      "what_it_is": "Categorisation of fossil fuel lobbying arguments (policy neutrality, solution skepticism, affordability and energy security)",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "whole source (3297 words); all 43 passages, pp.1-15. Full text grep for defin, we understand, refers to, proxy, indicator, limitation, COP, UNFCCC, delegat, observer, conflict of interest found no further passages (only the library name 'unfccc' in metadata)."
+}

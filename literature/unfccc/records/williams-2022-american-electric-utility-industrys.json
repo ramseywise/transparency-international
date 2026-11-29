@@ -1,0 +1,209 @@
+{
+  "id": "williams-2022-american-electric-utility-industrys",
+  "citation": {
+    "authors": [
+      "Emily L Williams",
+      "Sydney A Bartone",
+      "Emma K Swanson",
+      "Leah C Stokes"
+    ],
+    "year": 2022,
+    "title": "The American electric utility industry's role in promoting climate denial, doubt, and delay",
+    "venue_or_publisher": "Environmental Research Letters 17 094026 (IOP Publishing)",
+    "doi_or_url": "https://doi.org/10.1088/1748-9326/ac8ab3",
+    "type": "journal article (letter)",
+    "peer_reviewed": "yes"
+  },
+  "question": "To what extent the public messaging of American electric utilities and affiliated organisations (trade associations, research groups, front groups) contributed to climate denial, doubt and delay, 1968-2019.",
+  "data": "188 primary documents on climate change, 1968-2019, by 26 organisations in the American electric utility industry. Sources: known denial and doubt documents from the Climate Investigation Center, Climate Files and an Energy and Policy Institute report (Anderson et al 2017); all publicly available ICE and GES documents; a temporally representative sample of Global Climate Coalition (GCC) documents; added documents (including shareholder reports) from utilities often named on GCC membership lists; documents and membership lists of ALEC, UARG and ACCCE; a random sample of articles from Electric Perspectives (1995-2019) and EPRI Journal (1976-2019) that mention climate terms. Membership lists were taken from the sample, two outside reports, online repositories and Brulle (2019). Pollution measures came from Romankiewicz et al (2020) and Bradley (2021). The data are at https://doi.org/10.7910/DVN/RVFTCP.",
+  "method": "Qualitative coding in Atlas.TI. Documents were classified by author, type (internal or external) and year. Passages were coded on existence (EP), cause (HP), impacts (IP) and solvability (SP), with mutually exclusive levels, using a scheme based on Supran and Oreskes (2017) and Lamb et al (2020). Code combinations were then sorted into four categories: acknowledgement, delay, doubt, denial. Two coding rounds were done, each document coded independently by two coders, with a third coder where they disagreed. Inter-coder agreement was 92% (EP/HP/IP) and 88% (SP). Relationships between organisations were mapped from membership lists, and a utility counted as 'extensively involved' if it had documented participation or membership in three or more known climate denial, doubt and/or delay organisations.",
+  "definitions": [
+    {
+      "term": "front groups",
+      "definition": "Generally short-lived organisations designed to advance certain messaging while hiding their motives and funding sources.",
+      "quote": "front groups, which are generally short-lived organizations designed to advance certain messaging while hiding their motives and funding sources",
+      "page": 3
+    },
+    {
+      "term": "significant involvement (in climate denial, doubt and/or delay)",
+      "definition": "Membership in, funding of, or founding of climate front groups, or directly communicating climate doubt, denial and/or delay.",
+      "quote": "Significant involvement is defined by membership in, funding of, or founding of climate front groups, or directly communicating climate doubt, denial, and/or delay.",
+      "page": 4
+    },
+    {
+      "term": "Acknowledgement",
+      "definition": "The document recognises that the climate is changing (EP1), that human activity is the primary cause (HP1), and that the impacts are mainly bad or unknown (IP1 or IP2).",
+      "quote": "'Acknowledgement' documents recognize that the climate is changing or will change (EP1), that human activity is the primary cause (HP1), and that impacts are primarily bad or unknown (IP1 or IP2).",
+      "page": 4
+    },
+    {
+      "term": "Doubt",
+      "definition": "The document conveys uncertainty about whether the climate is changing (EP2) and/or whether human activity is the cause (HP2) and whether the impacts are serious.",
+      "quote": "'Doubt' documents convey uncertainty that the climate is changing or will change (EP2) and/or uncertainty as to whether human activity is the primary cause (HP2)",
+      "page": 4
+    },
+    {
+      "term": "Denial",
+      "definition": "The document denies climate change (EP3), human cause (HP3), or significant negative impacts (IP3).",
+      "quote": "'Denial' documents either deny that the climate is changing or will change (EP3), deny that human activity is the primary cause of that change (HP3), or deny that there will be significant negative impacts (IP3).",
+      "page": 4
+    },
+    {
+      "term": "Delay",
+      "definition": "The document accepts the scientific consensus but uses rhetoric to deflect from, delay or distract from solutions (SP2/SP3). SP2 covers: more research is needed, another entity is primarily responsible, or solutions must include continued fossil fuel use.",
+      "quote": "'delay' documents acknowledge the scientific consensus (EP1, HP1, IP1/2), yet use rhetoric to deflect, delay, or distract from solutions (SP2/SP3).",
+      "page": 4
+    },
+    {
+      "term": "American electric utility industry",
+      "definition": "Investor-owned, municipal, cooperative and federal entities that produce and distribute electricity and that coordinate through trade associations and networks such as EEI and EPRI.",
+      "quote": "The American electric utility industry is made up of a variety of utilities including investor-owned, municipal, cooperative, and federal entities who produce and distribute electricity.",
+      "page": 3
+    },
+    {
+      "term": "U.S. Climate Change Countermovement",
+      "definition": "Brulle's (2019) term, which the authors adopt, for the widespread disinformation campaign built by corporations, trade associations, lobbying firms, think-tanks and faith-based organisations.",
+      "quote": "An array of corporations, trade associations, lobbying firms, conservative think-tanks, and faith-based organizations collectively built climate disinformation campaigns.",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "utility extensively involved in climate denial, doubt and delay",
+      "indicator": "Documented participation or membership in three or more known climate denial, doubt and/or delay organisations (GCC, ICE, GES, ALEC, UARG, ACCCE)",
+      "quote": "These utilities had documented participation or membership in three or more known climate denial, doubt and/or delay organizations",
+      "page": 7
+    },
+    {
+      "concept": "involvement with an organisation whose membership is not public",
+      "indicator": "Documented contributions, coordination or other cooperation, used in place of formal membership lists",
+      "quote": "As formal membership lists are not available for ALEC and ICE, we detail contributions, coordination, or otherwise documented cooperation.",
+      "page": 7
+    },
+    {
+      "concept": "organisation's relationship to front groups and networks",
+      "indicator": "Membership lists from the sample, outside reports, online repositories and peer-reviewed research; founding, membership and meeting participation shown as network links",
+      "quote": "we retrieved membership lists from the sample, two external reports (Anderson et al 2017, Triedman et al 2019), online repositories, and peerreviewed research (Brulle 2019).",
+      "page": 4
+    },
+    {
+      "concept": "current fossil fuel exposure or pollution of a utility",
+      "indicator": "Climate score for the 50 dirtiest utilities' plans (coal retirement, new gas, clean energy) from Romankiewicz et al (2020), and standardised emissions in lbs CO2/MWh from Bradley (2021)",
+      "quote": "The climate score is based on the 50 dirtiest utilities' plans to retire coal, build new gas capacity, and build clean energy infrastructure (Romankiewicz et al 2020).",
+      "page": 7
+    },
+    {
+      "concept": "industry climate messaging (representative sample)",
+      "indicator": "Random sample of trade periodical articles that mention 'climate change', 'global warming', 'carbon dioxide' or 'greenhouse gas'",
+      "quote": "We drew a random sample of articles from these organization's periodicals, Electric Perspectives (1995–2019) and EPRI Journal (1976– 2019), that mentioned the terms",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Before 1980 utility messaging was broadly in line with the science. From 1990 to 2000 utility organisations founded and funded front groups that promoted doubt and denial.",
+      "quote": "Before 1980, electric utilities' messaging was generally in-line with the scientific understanding of climate change. However, from 1990 to 2000, utility organizations founded and funded front groups",
+      "page": 2
+    },
+    {
+      "claim": "After 2000, most documents acknowledged climate change, but over half contained delay rhetoric.",
+      "quote": "while most (95%) documents implicitly or explicitly acknowledged that climate change existed and was human-caused, over half of the documents contained 'delay' rhetoric",
+      "page": 8
+    },
+    {
+      "claim": "EEI, AEP, Consumers Energy and Southern Company co-founded the GCC, and over a quarter of GCC members came from the utility industry.",
+      "quote": "Over a quarter of the GCC's members–and by extension funders–came from the industry",
+      "page": 5
+    },
+    {
+      "claim": "Ten utilities were extensively involved, and nine of the ten have poor climate plans.",
+      "quote": "Nine out of ten utilities who were extensively involved in promoting climate denial, doubt and delay have poor climate plans.",
+      "page": 7
+    },
+    {
+      "claim": "During the Kyoto Protocol negotiations, EEI called the targets unrealistic and argued that the US should not cut emissions if other countries kept emitting.",
+      "quote": "As the Kyoto Protocol negotiations unfolded, the industry argued that the U.S. should not reduce emissions if other countries continued to emit.",
+      "page": 10
+    },
+    {
+      "claim": "The utility industry spent over $500 million lobbying against renewable energy and climate policy over two decades (citing other studies).",
+      "quote": "the utility industry spent over $500 million lobbying against renewable energy and climate policy over the past two decades",
+      "page": 11
+    },
+    {
+      "claim": "After 2000, EEI and EPRI presented CCS and 'clean coal' as much as all other carbon-free technologies combined.",
+      "quote": "'clean coal' and CCS were discussed as much as all other carbon-free technologies combined",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The sample is designed to capture utilities significantly involved in denial, so it is not representative of the whole industry. Only the EEI and EPRI sample is representative.",
+      "stated_by_authors": true,
+      "quote": "It therefore does not provide a representative sample of the full industry which could help determine the messaging of the average utility over time.",
+      "page": 4
+    },
+    {
+      "point": "Some utilities on front-group membership lists were not examined because no denial or doubt documents by them were known.",
+      "stated_by_authors": true,
+      "quote": "some utilities that were found on membership lists for climate denial front groups were not examined further because there were no known denial or doubt documents",
+      "page": 4
+    },
+    {
+      "point": "Many denial documents are internal, so further evidence of involvement that is not public probably exists.",
+      "stated_by_authors": true,
+      "quote": "Since many climate denial documents are internal, it is likely that further information exists on utilities' involvement in climate denial organizations that is not public.",
+      "page": 4,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "point": "A missing connection in Table 2 does not mean there was no connection; ALEC and ACCCE do not publish their membership.",
+      "stated_by_authors": true,
+      "quote": "a lack of reported connection does not mean no connection exists, but that no connection was identified in this research.",
+      "page": 6
+    },
+    {
+      "point": "Not about COP or UNFCCC participation. The paper does not deal with delegations, observers, badges or conflict-of-interest rules. Its only international-negotiation content is EEI messaging on the Kyoto Protocol. US-only, and limited to the electricity sector.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Harvard Dataverse dataset (doi:10.7910/DVN/RVFTCP)",
+      "what_it_is": "The 188 coded documents and data behind the findings (Williams et al 2021)",
+      "page": 11
+    },
+    {
+      "name": "Table 2: utilities' involvement in CCCM organisations",
+      "what_it_is": "Utility-by-organisation matrix of membership, founding, sponsorship and funding (GCC, ICE, ALEC, UARG, ACCCE), with climate score and CO2/MWh",
+      "page": 6
+    },
+    {
+      "name": "GCC membership lists (GCC 1991; see SI)",
+      "what_it_is": "Membership lists of the Global Climate Coalition used to identify utility members",
+      "page": 7
+    },
+    {
+      "name": "ACCCE 2018 Members; SourceWatch 2022 ALEC corporations; DeSmog 2022a/b; Smyth 2016; UARG 2017; EEI 2019 members list; EPRI 2006 annual report",
+      "what_it_is": "Outside sources for organisation membership used to map links",
+      "page": 6
+    },
+    {
+      "name": "Climate Investigation Center, Climate Files, Energy and Policy Institute (Anderson et al 2017 'Utilities knew')",
+      "what_it_is": "Repositories and report from which the known denial and doubt documents were taken",
+      "page": 3
+    },
+    {
+      "name": "Romankiewicz et al 2020; Bradley 2021",
+      "what_it_is": "Utility climate-plan score (50 dirtiest utilities) and benchmark of emissions per MWh",
+      "page": 7
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 32 of 78 passages, 3991 of 8061 words, from pages 1-4, 6-13 of 13; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I also searched the full text for: COP, UNFCCC, delegat, observer, lobby, limitation, conflict of interest, Global Climate Coalition/GCC, defin, refers to, proxy, indicator, we understand, front group. As a result I read the text blocks on pages 3-11 and the reference blocks on pages 12-13, including pages 5-7 (Table 1, the Table 2 notes, the network mapping, and the GCC, ICE, ACCCE and UARG passages), which the chunk file did not hold. The search found no matches for COP, UNFCCC, delegation, observer, conflict of interest, proxy or indicator."
+}

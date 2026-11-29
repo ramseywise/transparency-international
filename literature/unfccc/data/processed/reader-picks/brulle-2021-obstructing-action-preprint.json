@@ -1,0 +1,324 @@
+{
+ "id": "brulle-2021-obstructing-action-preprint",
+ "title": "Preprints are preliminary reports that have not undergone peer review. They should not be considered conclusive, used to inform clinical practice, or referenced by the media as validated information. ",
+ "kind": "pdf",
+ "url": null,
+ "coverage": {
+  "mode": "whole",
+  "passages_given": 33,
+  "passages_total": 33,
+  "words_given": 2777,
+  "words_total": 2777,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "pages_total": 8,
+  "note": "whole source (2777 words)"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Preprints are preliminary reports that have not undergone peer review. They should not be considered conclusive, used to inform clinical practice, or referenced by the media as validated information. Obstructing Action: Foundation Funding and U.S. Climate Change Counter-movement Organizations Research Square Obstructing Action: Foundation Funding and U.S. Climate Change Counter-movement Organizations Robert J. Brulle ( rbrulle@gmail.com ) Robert J. Brulle (  rbrulle@gmail.com )"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Brown University https://orcid.org/0000-0003-3852-3379 Galen Hall Galen Hall Brown University Loreclana Loy Loredana Loy Cornell University Kennedy Schell-Smith Kennedy Schell-Smith Brown University Research Article Research Article Keywords: Keywords: funding , Climate Change , analysis, CCCM Posted Date: Posted Date: February 11th, 2021 DOI: DOI: https://doi.org/10.21203/rs.3.rs-178750/v1 License: License:   This work is licensed under a Creative Commons Attribution 4.0 International License. Read Full License"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Abstract Abstract This paper updates the analysis of funding of the Climate Change Countermovement from 2003 – 2010 to 2003 – 2018, doubling the time period of the previous analysis. Funding for the organizations in the CCCM has continually increased at a rate of 3.4% throughout the time period. The source of the vast majority (74%) of this funding cannot be identified. Where funding can be identified, it is dominated by contributions from a few large conservative philanthropies."
+  },
+  {
+   "chunk": 3,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Background Background In a 2016 congressional hearing on the climate crisis, Senator Sheldon Whitehouse (D-RI) held up a book entitled “Why Scientists Disagree About Climate Change,” and asked: “Who funded this phony climate science denial textbook that the Heartland Institute published and mailed to thousands of schoolteachers around the country? ... We know it costs a lot of money to print [but] we don’t know who paid for it!” (SDC, 2019). The publisher of the “textbook” was the Heartland Institute, a central organization in the Climate Change Counter-Movement (CCCM), a complex network of organizations that functions to obstruct climate action (Brulle, 2020). Senator Whitehouse’s question points to the extensive network of anonymous funders that supports the CCCM. This anonymous funding allows unaccountable, unknown entities to promote climate misinformation and obstruct climate action. A number of analyses have shown that one major factor driving the misunderstanding of climate science and an overall lack of legislative action on the issue is a deliberate and organized effort to misdirect the public discussion and distort the public’s understanding of climate change (NRC, 2011, p. 35)."
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "In order for these ongoing efforts to continue, it is imperative that CCCM organizations mobilize sufficient financial resources (Jenkins, 1983). Thus an examination of the funding sources of the CCCM can provide a deeper understanding of the institutional dimensions of this effort. The effort to understand the financial support of the CCCM has been the topic of scholarly concern (Brulle, 2014; Farrell, 2015,"
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "2016, 2019). The most extensive such analysis was that of Brulle (2014). In his analysis, he found that over the time period 2003 to 2010, the majority of identifiable CCCM funding came from a number of conservative philanthropies and, increasingly, through Donors Trust, a donor-directed philanthropy designed to preserve funders’ anonymity. In this research, we revisit and update Brulle’s initial analysis. We double the time-span of the prior study, analyzing data from 2003 to 2018, and add in an analysis of the amount of unidentifiable funds supporting the CCCM."
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Methods Methods This research was conducted using two distinct procedures. First, we compiled a list of organizations identified as belonging to the CCCM. A preliminary list of 508 potential CCCM organizations was assembled from the CCCM censuses found in Brulle (2014), Farrell (2016), and McKie (2018) as well as organizations listed in the database of climate misinformation actors maintained by DeSmog, all members of the State Policy Network, and all members of the Atlas Network in the United States. These"
+  },
+  {
+   "chunk": 7,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "508 organizations were then reviewed and coded as either being part of the CCCM or not. To better focus the analysis, we included only 501(c)(3) and 501(c)(4) members of the CCCM. This procedure allowed for collection of income data from these organizations’ IRS tax returns. The resulting sample contains 128 organizations. After the census of CCCM organizations was completed, a dataset was compiled containing all publicly available private grants to CCCM groups utilizing three sources: Foundation Directory Online (FDO), IRS 990 forms filed by grantmaking institutions, and publicly reported grantee lists published on the websites of grantmaking institutions. Analysis of these grants was then conducted using Python. A full description of the data collection and analysis procedures are provided in the Supplemental Material."
+  },
+  {
+   "chunk": 8,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Our dataset contains 49,354 grants from 3,787 foundations to 116 out of the 128 eligible CCCM members, totaling $2.65 billion, over the period 2003 to 2018. Total contributions to the CCCM during this time totaled $9.77 billion. It is important to note that only a fraction of the contributions reported here supports work directly related to climate change. We cannot ascertain that any particular grant supports activities directly related to climate change unless specifically stated on the grant records, but the majority of such records include no meaningful information about the purpose of the grant. We therefore report total grants and contributions on the understanding that they show only broad financial support for CCCM organizations, some of which goes towards climate-related endeavors. We use “(total) contributions” to refer to all contributions received by CCCM organizations as reported by the IRS and “(foundation) grants” to refer to the donations captured in our dataset."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Findings Findings The CCCM grew steadily between 2003 and 2018 in terms of both total contributions and foundation grants at an annual rate of 3.4% in 2020 dollars. Figure One displays yearly total contributions to the 128 recipient organizations, with grants from the top 100 donors distinguished by the category of the grant maker. Contributions increased steadily over the sample period, from $357 million in 2003 to $808 million in 2018, with a peak at $811 million in 2012. A similar trend holds for grants, which account for"
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "26% (standard deviation = 4%) of yearly contributions to the CCCM on average. Family foundations provided the most grants to CCCM organizations. Notably, donor-advised funds (DAFs), which anonymize their donors, grew to account for 18% of all grants to the CCCM in 2018. A small group of foundations constitute the core of financial support for the CCCM. Figure Two shows the top grant makers and recipients in the CCCM by total grants given or received. The top 1% of grant makers account for 67% of grants, and the top 10% of grant makers account for 94% of grants. Similarly, seven CCCM organizations (5%) receive 50% of all grants. The top three grant recipients—the American Enterprise Institute, the Heritage Foundation, and the Hoover Institution—have remained unchanged since"
+  },
+  {
+   "chunk": 11,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Brulle’s (2014) analysis, with some shifts in the order of smaller grant recipients. The top grant makers have changed slightly: The network remains dominated by Donors Trust and Donors Capital Fund (DCF), and the Scaife, Bradley, and Koch family foundations, with the Devos family foundations now among the top ten as well. Donors Trust and DCF alone account for 13.7% of grants. These organizations are DAFs"
+  },
+  {
+   "chunk": 12,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "with a central role in coordinating donations to CCCM and conservative organizations while keeping their core donors anonymous. Alongside the rise in donations through DAFs, 74% of all contributions to CCCM organizations over the sample period come from completely unidentified sources. Figure Three shows a sociogram of the top 1% of grant makers and recipients in the network by total grants given/received, where each line represents all grants between two actors over the sample period, with contribution totals less than $5,000 removed for clarity. Unidentified contributions are represented by a single node to demonstrate their prevalence, although they come from many anonymous donors. Individual organizations received between 25% and 100% of their contributions from unidentified sources, with no strong (p < 0.05)"
+  },
+  {
+   "chunk": 13,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "correlations with organizational assets, revenues, or the nature of their engagement on climate change. These results confirm and extend the initial analysis in Brulle (2014). Our analysis shows that the size and composition of the CCCM has remained remarkably consistent over the time period of analysis. Funding from conservative family foundations and Donors Trust plays a central role in providing this sort of stability. Beyond simply donating, prior research has shown the key coordinating role that family foundations play within the conservative movement, and by extension the CCCM (Hertel-Fernandez et al., 2018). The overall finding of this analysis of funding patterns shows that both the organizations that receive the funding and the foundations that provide the funds are core institutional actors in the larger conservative movement. The organizational structure of the CCCM is thus fundamentally identical to that of the overall conservative movement, making it legitimate to view the former as a component of the latter. This finding lends increased empirical verification to previous analyses of the CCCM (McCright & Dunlap, 2000)."
+  },
+  {
+   "chunk": 14,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "It also lends support to the finding that funding strategies differ between progressive and conservative philanthropists. The analysis shows a striking stability in funding patterns over the sixteen year time period. The funding strategy of the conservative movement was laid out in the so-called “Fat Memo” (Miller 2005), which informed the giving practices of the Olin Foundation, the first major conservative philanthropy. This strategy has informed subsequent conservative giving strategies. The objective of these funding efforts is to focus on the development and promulgation of a clear conservative viewpoint. To realize that effort, conservative philanthropies have funded a range of organizations that can act to realize that goal on a long-term basis. This strategy focused on the creation and maintenance of conservative think tanks, development of public intellectuals (“thought leaders”), and promulgation of a consistent ideological message. Additionally, conservative foundations focus on building institutional capacity in organizations with strong communications capabilities (Covington, 1997; Bartley, 2010)."
+  },
+  {
+   "chunk": 15,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "This consistent and long-term funding strategy has enabled the development of a cohesive institutional network of conservative organizations that work collectively to promulgate a consistent message. This strategy stands in marked contrast to the funding strategy of progressive foundations, which focus on individual research projects and short-term efforts. As a consequence, the progressive activist organizations and think tanks form a very loose and disconnected network (Bartley, 2010, p. 792). This"
+  },
+  {
+   "chunk": 16,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "differs significantly from the very tight network of organizations and think tanks that comprise the conservative movement. The analysis confirms the long term stable funding that maintains the CCCM. This analysis still leaves Senator Whitehouse’s question unanswered. The source of over three- quarters of the funding of the CCCM cannot be identified. While some of this funding could come from small donations, the existing IRS disclosure rules do not enable any further investigation in this area. Further research is needed to develop new means to extend our understanding of the unidentified funders that created and maintain the CCCM."
+  },
+  {
+   "chunk": 17,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "References References 1. Barley, S. (2010). Building an Institutional Field to Corral a Government: A Case to Set an Agenda for Organization Studies. Organization Studies 31:6: 777-805. 2. Brulle, R. J. (2014). Institutionalizing delay: foundation funding and the creation of US climate change counter-movement organizations. Climatic change, 122(4), 681-694. 3. Brulle, R. J. (2020). Denialism: organized opposition to climate change action in the United States. In Handbook of US Environmental Policy. Edward Elgar Publishing."
+  },
+  {
+   "chunk": 18,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "4. Covington, S. (1997). Moving A Public Policy Agenda: The Strategic Philanthropy of Conservative Foundations. National Committee for Responsive Philanthropy. 5. Dunlap, R. E., & Jacques, P. J. (2013). Climate Change Denial Books and Conservative Think Tanks. American Behavioral Scientist, 57(6), 699-731. doi:10.1177/0002764213477096 6. Farrell, J. (2015). Network structure and influence of the climate change counter-movement. Nature Climate Change, 6(4), pp.370-74. doi:10.1038/nclimate2875."
+  },
+  {
+   "chunk": 19,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "7. Farrell, J. (2016). Corporate funding and ideological polarization about climate change. Proceedings of the National Academy of Sciences, 113(1), 92-97. doi:10.1073/pnas.1509433112 8. Farrell, J. (2019). The growth of climate change misinformation in US philanthropy: Evidence from natural language processing. Environmental Research Letters, 14(3), 034013. https://doi.org/10.1088/1748-9326/aaf939 9. Hertel-Fernandez, A., Skocpol, T., & Sclar, J. (2018). When Political Mega-Donors Join Forces: How the Koch Network and the Democracy Alliance Influence Organized U.S. Politics on the Right and Left. Studies in American Political Development, 32(2), 127–165."
+  },
+  {
+   "chunk": 20,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "10. Jacques, P.J., Dunlap, R.E., & Freeman, M. (2008). The organisation of denial: Conservative think tanks and environmental scepticism. Environmental Politics, 17(3), 349–385. 11. McCright A.M., & Dunlap R.E. (2000). Challenging global warming as a social problem: an analysis of the conservative movement’s counter-claims. Social Problems 47(4):499–522. 12. McKie, R.E. (2018). Rebranding the Climate Change Counter Movement through a Criminological and Political Economic Lens. PhD dissertation available at https://dora.dmu.ac.uk/handle/2086/15355."
+  },
+  {
+   "chunk": 21,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "13. Miller, J. (2005). A Gift of Freedom. San Francisco CA: Encounter Books."
+  },
+  {
+   "chunk": 22,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "14. National Research Council (NRC). (2011). America’s climate choices. National Academies Press, Washington. 15. Plehwe, D. (2014). Think tank networks and the knowledge-interest nexus: The case of climate change. Critical Policy Studies, 8(1), 101-115. doi: 10.1080/19460171.2014.883859 16. SDC (Senate Democrats’ Special Committee on the Climate Crisis) (2019). Dark Money and Barriers to Climate Action. Washington DC. Figures Figures 0 ~ 7"
+  },
+  {
+   "chunk": 23,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "0 N ~6 Donor type - Unknown SmaU Donors 1::::1 Operating 1::::1 Independent c=J Family c::i Donor-Advis-ed Fund C .21 = 5 E l:n o , 04 ~ Compa1ny-Sponsored - Community 0 u 2004 2006 2008 2010 ~ar 20 12 2014 2016 Figure 1 Figure 1 Contributions to CCCM organizations over time"
+  },
+  {
+   "chunk": 24,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "(a) Dooors Trust & Donors Capital Fund $363 MM (1-3 'Ill -------- 18 other Independent foundations USO MM 15 %) 5 other Donor-Advised Fund foundiltions USB MM IS%) 40 other Family roundations S377 MM (14 %) ____ ....,,, (b) 91 Qtne,s $497 MM (19 'Ill---------~ Amoricans for Prosperity 538 MM 11 %1 ~ A'fft Rand lnsijtute $40 MM Cl 'Ill"
+  },
+  {
+   "chunk": 25,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Te~H f'ul)IIC Policy Foun<lation $40 MM Cl 'Ill ~ ......... Mac~inoc Center For Public Policy $41 MM 11 ,i,1 ......__ -........._, DiSC0•(,(y Institute S42 MM 11 %1 --......._ John Locke Foundatfon S46 MM 11 'Ill competitive ~nlerpMse lnsmute $49 MM 11 ,i,1 --- Heartland Institute 549 MM 11 %) YOung Ametlca·s Foun(latlon sso MM 11 'Ill Atlas Networl< 561 MM 12 %) -----"
+  },
+  {
+   "chunk": 26,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Media ReseaKh Center 563 MM 12 ')I) ~ ~--,~--~-·\"\"'\"\"__/~ / State Polley N. etwo . r1< $7.0 MM C2 'Ill___/ / Acton ln5'ltute sn MM 12 %1 . MCt'Cfltu~ CMtCr' Gt!Oll!C Mai on, UnivtrSity 577 MM ~2 %) --------' Hudson Institute $101 MM U %) ----------- Figure2 Figure 2 I --------L)'Tlde And Har,y Brad ey Foundation 598 MM 13 %)"
+  },
+  {
+   "chunk": 27,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "~----------- s.co;re Family Foun(latlon$ $125 MM C4 'Ill /-;= ~a~e Freedom Trust S91 MM 13 %) Cl>ark,$ l(O(h ln<titute And Found,.tion 574 MM (2 %) / ~ Da•ls family Foundations $70 MM (2 %) ~ John Templeton foundation $69 MM (2 %) ---- Oe•os family foundations $68 MM (2 %) John WIiiiam P<>pe Foundation S&C MM 12 %) Smith Rlcharoson Foundation $Sl MM U %) ----- ~r,;er Fomlly Foundotlon $45 MM (1 %)"
+  },
+  {
+   "chunk": 28,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Kem Family Foundation $40 MM (1 %) ~ ...........___ Howard Charitable Foundation $37 MM (l %) ~ ~ Kovner Foundation The $32 MM (!%) Beth And Ra•enel Curry Foundation SJO MM 11 %) Bill And Melinda Gate,; Foun<latlon $29 MM Cl 'II) HerTick: Foundation S28 MM (1 %, E><xonmobll Foundation S26 MM (1 %) c_ ___________ 3719 Small Donors S516 MM (19 'II)"
+  },
+  {
+   "chunk": 29,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Ameri<on enterprise ln!tituto 5380 MM (14 %1 ~ --- He~tage Foun<latlon $275 MM (10 %1 ~ Hooser Insr,1u1Ion $15 7 MM (6 %1 ~Cato lr>$tltUle $144 MM (S %) '---------- Federalist Society S 126 MM (4 %) L------------- Manl>atton Institute For Pol.:y Re1eal'Cih S119 MM (4 %) (a) Top grant makers to CCCM organizations, and (b) Top recipients in the CCCM. Note: Shows organizations making or receiving 1% or more of total grants over the period 2003-2018."
+  },
+  {
+   "chunk": 30,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "\\ (\\', __ ·•~·\\ Kem FamilyFdn. Herrick Fdn. '<,\">-/I \\ \\,, . : \\ . \\ ',. • \\·, //;-, M·-- Devos Family Fd~s \\ -,::._,,~,____ x ' ' \"\"•, ~ ; 1': > : \\ ' : I ' Acton I I Media Resea Americans For P \\ Young Am ---··· -· - Figure3 Figure 3 The Kovner Fdn."
+  },
+  {
+   "chunk": 31,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "100% 75% Bill And Melinda Gates Fdn. _ 50% • 25% Discovery Inst. CCCM organizations recieving 1 % or more of total grants N = 22 out of 131 total 501(c)(3)s and 501(c)(4)s Texas Public Policy Fdn. / I Foundations giving 1 % or more of total grants. N = 19 out of 3787 total. Sociogram of the CCCM core. Note: Lines indicate grants greater than $5,000. Node sizes correspond to the total number of grants given or received. Only foundations and CCCM organizations which give or receive 1% or more of total grants are shown."
+  },
+  {
+   "chunk": 32,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Supplementary Files Supplementary Files This is a list of supplementary files associated with this preprint. Click to download. • SupplementaryMaterial.docx"
+  }
+ ]
+}

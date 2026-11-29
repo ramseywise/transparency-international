@@ -1,0 +1,147 @@
+{
+  "id": "bond-2025-ai-impact-assessment-state-of-art",
+  "citation": {
+    "authors": [
+      "Alan Bond",
+      "Jiří Dusík"
+    ],
+    "year": 2025,
+    "title": "Artificial intelligence in impact assessment: the state of the art",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal (Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/14615517.2025.2594274",
+    "type": "journal article (state-of-the-art review with practitioner survey)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "What is the current state of the art in using AI in impact assessment (IA): its strengths, weaknesses, opportunities and threats. AI is not one of the study's questions. The source touches the study only in passing: Q2 (review quality and quality assurance), Q3 (public participation, authority-consultant power balance, how authorities review) and Q1 (pressure from clients or regulators to speed things up, and principles with no binding force). It has nothing on corruption or on climate and emissions in EIA (Q4).",
+  "data": "Three sources: (1) a Scopus search on 14 November 2025 for 'environmental impact assessment' AND 'artificial intelligence', which found 237 documents; (2) the session chair reports from the IAIA25 conference (Bologna, 1-4 May 2025; 1043 delegates, 127 technical sessions), synthesised by IAIA with ChatGPT; (3) a survey of IA professionals run 6 August to 22 September 2025, with 20 respondents: authors of the IAIA principles for AI in IA, IAIA25 attendees, and members of the Multilateral Development Bank working group on digital tools in IA. The paper also draws on the IAPA special issue 43(4), 2025.",
+  "method": "The survey used a Likert scale for current use of AI at each stage of IA, followed by nine open questions on strengths, weaknesses, opportunities and threats (SWOT). The authors coded themes from the survey, the literature and the conference themes into a SWOT table (Table 1). They built a historical timeline with the ChatGPT Timeline Generator and checked it against the literature using the protocol in Bond et al. (2024).",
+  "definitions": [
+    {
+      "term": "environmental impact assessment (as a search surrogate for impact assessment)",
+      "definition": "The authors treat 'environmental impact assessment' as limited mainly to mandated decision-support processes, and use it as a stand-in for the IA processes they study, which include social and health impact assessment.",
+      "quote": "The term ‘environmental impact assessment’ is largely restricted to mandated decision-support processes and therefore provides a useful surrogate for the type of ‘impact assessment’ processes we are interested in",
+      "page": 2
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "research interest in AI in IA",
+      "indicator": "Count of Scopus documents matching 'environmental impact assessment' AND 'artificial intelligence', by year",
+      "quote": "A search for ‘environmental impact assessment’ AND ‘artificial intelligence’ on the Scopus database (14 November 2025) identified 237 documents.",
+      "page": 2
+    },
+    {
+      "concept": "current use of AI at each stage of IA",
+      "indicator": "Survey respondents' Likert-scale ratings of how often AI is applied at each IA stage",
+      "quote": "It was structured to find out the level of existing use of AI in IA using a Likert scale, followed by nine open questions",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Screening is the IA stage where AI is being taken up most.",
+      "quote": "Screening has been highlighted as a stage where AI is finding most purchase",
+      "page": 5
+    },
+    {
+      "claim": "Respondents expect AI to make reviews by authorities faster and more consistent, and possibly to rebalance power between authorities and consultants (bears on Q3 and Q1).",
+      "quote": "There was also a suggestion that AI may help rebalance power between authorities and consultants, strengthening authorities’ autonomy where resources are limited.",
+      "page": 6
+    },
+    {
+      "claim": "Respondents are concerned that over-reliance on AI and pressure for faster reviews could weaken quality assurance by authorities (bears on Q2 and Q3).",
+      "quote": "there are concerns about over-reliance on AI outputs, weakening quality assurance, potentially exacerbated by increased pressure for faster reviews because of the potential of AI.",
+      "page": 6
+    },
+    {
+      "claim": "Respondents fear that authorities outsourcing review entirely to AI, or AI reducing expert involvement, would undermine democratic legitimacy and sideline stakeholder input (bears on Q3).",
+      "quote": "The potential for AI to reduce expert involvement was felt to threaten democratic legitimacy and risks sidelining nuanced stakeholder input.",
+      "page": 6
+    },
+    {
+      "claim": "AI could broaden participation and strengthen the legitimacy of the process, but without safeguards it could deepen inequalities and enable obstructive engagement (bears on Q3).",
+      "quote": "it risks deepening inequalities, lowering trust, and encouraging superficial or even obstructive engagement (for example, by using AI strategically to generate statements that slow down agencies rather than improve dialogue).",
+      "page": 6
+    },
+    {
+      "claim": "Respondents are concerned that clients or regulators may demand faster outputs, which would reduce quality (bears on Q1 and Q2).",
+      "quote": "further concerns that clients (or regulators) may start to impose restrictive requirements or demand faster outputs, reducing quality.",
+      "page": 8
+    },
+    {
+      "claim": "The authors cite a lack of impact monitoring and ex-post assessment, which weakens the evidence base (bears on Q2).",
+      "quote": "‘there is an ongoing (and embarrassing) paucity of impact monitoring and ex-post assessments in the digital public arena which can be drawn on for impact prediction (the source material for AI)’.",
+      "page": 8
+    },
+    {
+      "claim": "The IAIA principles for AI in IA are entirely discretionary. Respondents called for government standards and warned that failing to regulate risks abuse. This is a finding about governance and a recommendation from respondents, not evidence of abuse.",
+      "quote": "However, these principles are entirely discretionary for practitioners. Given this lack of regulation, survey respondents called for Government standards and frameworks",
+      "page": 9
+    },
+    {
+      "claim": "Respondents listed the environmental footprint of AI systems, and risks of disinformation and manipulation, as threats. The paper does not address climate or emissions in EIA itself.",
+      "quote": "the high resource use and environmental footprint of AI systems, the risks of disinformation, manipulation, or misuse",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The survey sample is small, and one AI-focused consultancy respondent skews the results.",
+      "stated_by_authors": true,
+      "quote": "This was the only respondent to answer ‘always applied’ to any question about the current application of AI in IA, which does influence the responses to the survey. Whilst not a large sample",
+      "page": 5
+    },
+    {
+      "point": "The historical timeline was generated by ChatGPT from unclear data. Other configurations of the timeline could also fit the evidence.",
+      "stated_by_authors": true,
+      "quote": "Such a timeline is based on unclear data, albeit the authors consider that it fits in with their own perceptions of the development of AI in IA.",
+      "page": 2
+    },
+    {
+      "point": "The conference themes come from a ChatGPT synthesis of the session chair reports, not from a systematic analysis.",
+      "stated_by_authors": false,
+      "quote": "Reports from the chairs of these sessions were synthesised by IAIA using ChatGPT (IAIA, 2025) to extract the top 10 takeaways",
+      "page": 4
+    },
+    {
+      "point": "Respondents were chosen for AI expertise or from development banks: mostly consultants, academics and MDB staff. There are no regulators or affected communities, so the views are expectations rather than observed outcomes.",
+      "stated_by_authors": false,
+      "quote": "focusing on AI experts presenting empirical examples of AI applications at the IAIA25 conference in Bologna, the authors of the principles for use of AI in IA",
+      "page": 4
+    },
+    {
+      "point": "The source has no data on corruption, undue influence, effectiveness measurement or emissions treatment in EIA. Its relevance to Q1-Q4 is indirect.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "IAIA Principles for use of AI in IA (Bingham et al. 2025, Special publication no. 16)",
+      "what_it_is": "Voluntary professional principles on transparency, human responsibility, data protection, expert oversight and disclosure",
+      "page": 9
+    },
+    {
+      "name": "Planning Inspectorate (England) 2024 guidance on AI in casework evidence",
+      "what_it_is": "Regulator guidance on transparency over AI use, accountability for content and legality of output",
+      "page": 4
+    },
+    {
+      "name": "Survey instrument (https://forms.office.com/e/Cy5sbxx7CY)",
+      "what_it_is": "The practitioner survey questionnaire, still publicly available",
+      "page": 5
+    },
+    {
+      "name": "IAPA special issue 43(4), 2025, on AI in IA",
+      "what_it_is": "Collection of papers used as evidence",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 40 of 59 passages, 3990 of 5969 words, from pages 1-10 of 10; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: corrupt, brib, undue, conflict of interest, capture, lobby, political, independen, effectiv, quality, participat, consult, Aarhus, accountab, climate, greenhouse, emission, fossil, defin, refers to, we understand, proxy, indicator, limitation, surrogate. As a result I read pages 4-9 of the full text, including the passages not in the chunk file: paper structure and AECOM example (p.4), MDB list, ethics and survey sample (p.5), screening caution (p.6), strengths and weaknesses detail (p.7), threats and 'Where to next?' (p.8), regulation call (p.9). No matches for corruption, bribery, undue influence, capture, lobbying, Aarhus, greenhouse gas, emissions or fossil fuel. 'climate' appears only in a reference title (p.10). 'conflict of interest' appears only in the authors' disclosure statement (p.9)."
+}

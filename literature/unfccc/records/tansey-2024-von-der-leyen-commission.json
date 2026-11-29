@@ -1,0 +1,160 @@
+{
+  "id": "tansey-2024-von-der-leyen-commission",
+  "citation": {
+    "authors": [
+      "Rachel Tansey"
+    ],
+    "year": 2024,
+    "title": "Von der Leyen's 2019-2024 Commission: Full-Time Report",
+    "venue_or_publisher": "Fossil Free Politics (campaign coordinated by Friends of the Earth Europe with Corporate Europe Observatory, Food and Water Europe and Greenpeace)",
+    "doi_or_url": "fossilfreepolitics.org (no direct URL recorded for the report itself; methodology at https://fossilfreepolitics.org/wp-content/uploads/2024/09/von-der-leyen-2019-2024-commission-full-time-report-l-methodology.pdf)",
+    "type": "NGO campaign report",
+    "peer_reviewed": "no"
+  },
+  "question": "How many meetings Von der Leyen Commission Commissioners and their cabinets held with fossil fuel lobbyists over the full 2019-2024 term, which Commissioners met them most, which companies and topics came up most, and how this changed after Russia's invasion of Ukraine.",
+  "data": "The European Commission's online meetings transparency data for Commissioners and their cabinets, 1 December 2019 to 15 May 2024. Compared with Friends of the Earth Europe's mid-term analysis (December 2019 to May 2022). The report counts nearly 900 meetings in total.",
+  "method": "Counted meetings between Commissioners or their cabinets and (a) fossil fuel companies and (b) organisations with one or more fossil fuel company members, the latter only for meetings on climate and energy topics. Commissioners were ranked by fossil fuel company meetings only. Meetings with renewable energy associations that have fossil fuel company members were counted separately and left out of the total. Meeting topics were tallied, and meeting rates per week were compared before and after 24 February 2022. The full method is in a separate methodology document (footnote 11). That document is not part of this source and was not read.",
+  "definitions": [
+    {
+      "term": "fossil fuel companies",
+      "definition": "Companies with vested interests in the continued use of fossil fuels.",
+      "quote": "116 meetings with fossil fuel companies, companies with vested interests in the continued use of fossil fuels.",
+      "page": 5
+    },
+    {
+      "term": "fossil fuel lobbyists (meetings counted)",
+      "definition": "Fossil fuel companies, plus organisations with fossil fuel members.",
+      "quote": "a total of nearly 500 meetings with fossil fuel companies or organisations with fossil fuel members.",
+      "page": 3
+    },
+    {
+      "term": "fossil fuel lobby groups / organisations with fossil fuel members",
+      "definition": "Some trade associations are plainly fossil fuel groups, for example IOGP. Cross-sectoral business groups count through their membership and lobbying record even when their name does not show it.",
+      "quote": "might not have names that scream ‘fossil fuels’, but their memberships and lobbying records speak for themselves.",
+      "page": 13
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel-linked organisation (indirect)",
+      "indicator": "The organisation has one or more fossil fuel company members (for example Hydrogen Europe, BusinessEurope, ENTSOG, CEFIC, France Industrie, Finnish Energy), counted only for meetings on climate and energy issues",
+      "quote": "a further 78 meetings during the Von der Leyen Commission on climate and energy issues with organisations that have one or more fossil fuel company members.",
+      "page": 6
+    },
+    {
+      "concept": "fossil fuel lobby group",
+      "indicator": "Membership lists of trade associations naming oil and gas majors, for example BusinessEurope's partner companies",
+      "quote": "BusinessEurope’s partner companies, for example, include ExxonMobil, Shell, BP and TotalEnergies",
+      "page": 13
+    },
+    {
+      "concept": "renewable energy association with fossil fuel members (separate category)",
+      "indicator": "A renewables trade association with one or more fossil fuel company members, for example SolarPower Europe and WindEurope. Counted separately and not in the total.",
+      "quote": "counted separately and are n ot included in the total number of meeti ngs by all Commissioners",
+      "page": 15
+    },
+    {
+      "concept": "fossil fuel company status for mixed energy firms",
+      "indicator": "Share of generation from fossil fuels and plans to expand gas (given for RWE)",
+      "quote": "NEARLY 80% OF THE ELECTRICITY IT GENERATED IN 2020 WAS FROM FOSSIL FUELS, AND IT PLANS TO EXPAND ITS GAS BUSINESS.",
+      "page": 18
+    },
+    {
+      "concept": "fossil fuel lobbying access",
+      "indicator": "Meetings recorded in the Commission's online meetings transparency data",
+      "quote": "LAG TIME FO R MEETINGS WITH LOBBYISTS BEING ADDED TO THE COMMISSION’S ONLINE MEETINGS TRANSPARENCY DATA.",
+      "page": 18
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Nearly 900 meetings between the Von der Leyen Commission and fossil fuel lobbyists over the term, close to one every working day.",
+      "quote": "There have been nearly 900 meetings between Von der Leyen’s Commission and fossil fuel lobbyists during its term of office.",
+      "page": 3
+    },
+    {
+      "claim": "Nearly 400 more meetings with the fossil fuel industry from May 2022 to May 2024, after nearly 500 in the first two and a half years.",
+      "quote": "the Von der Leyen Commission has had nearly 400 more meetings with the fossil fuel industry",
+      "page": 3
+    },
+    {
+      "claim": "Energy Commissioner Simson and her cabinet had the most meetings with fossil fuel companies: 116 in total, 56 in the first half and 60 in the second.",
+      "quote": "56 in the first two and a half years followed by 60 in the subsequent two years.",
+      "page": 6
+    },
+    {
+      "claim": "Timmermans and his cabinet had 105 fossil fuel company meetings and 147 more with organisations with fossil fuel members. Shell was met 26 times.",
+      "quote": "also had a further 147 meetings on climate and energy issues with organisations that have one or more fossil fuel company members.",
+      "page": 8
+    },
+    {
+      "claim": "After the Ukraine invasion, Simson's office met fossil fuel companies 50% more often, and the President's office went from one meeting to seven.",
+      "quote": "the Energy Commissioner and her cabi net met fossil fuel companies 50% more frequently than in the two and a quarter years before the invasion.",
+      "page": 7
+    },
+    {
+      "claim": "483 climate and energy meetings with organisations with fossil fuel members, plus nearly 100 more with renewables associations that have fossil fuel members.",
+      "quote": "These meetings are additional to the 483 meetings we counted on climate/energy topics with organisations that have fossil fuel members.",
+      "page": 15
+    },
+    {
+      "claim": "Shell was the company met most often, and hydrogen was the topic discussed most.",
+      "quote": "oil g iant Shell topped the list of companies being the most commonly met.",
+      "page": 17
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors say the count is likely an under-estimate because of the 15 May 2024 cut-off and the lag before meetings are added to the transparency data.",
+      "stated_by_authors": true,
+      "quote": "THIS IS DUE TO THE CUT OFF POINT FOR THE ANALYSIS BEING THE 15TH MAY 2024 AND THE LAG TIME FO R MEETINGS WITH LOBBYISTS BEING ADDED",
+      "page": 18
+    },
+    {
+      "point": "Only meetings of Commissioners and their cabinets are counted. The authors note meetings are not the only channel of influence: revolving doors, industrial alliances and advisory groups also count.",
+      "stated_by_authors": true,
+      "quote": "Lobby meetings with the Commission’s highest levels are far from the fossil fuel industry’s only channel of influence",
+      "page": 4
+    },
+    {
+      "point": "The full classification rules are in a separate methodology document, which is not in this source and was not read. Organisations with fossil fuel members are counted on any single fossil fuel member, a broad rule.",
+      "stated_by_authors": false,
+      "quote": "11. METHODOLOGY; HTTPS://FOSSILFREEPOLITICS.ORG/WP-CONTENT/UPLOADS/2024/09/VON-DER-LEYEN-2019-2024-COMMISSION-FULL-TIME-REPORT-L-METHODOLOGY.PDF",
+      "page": 18
+    },
+    {
+      "point": "This is an advocacy report from a campaign seeking a firewall between the fossil fuel industry and decision-makers. It is not peer reviewed. It concerns EU Commission meetings, not COP delegations or UNFCCC registration.",
+      "stated_by_authors": false,
+      "quote": "putting in place a firewall between the fossil f uel industry and decision-makers is more urgent than ever.",
+      "page": 17
+    },
+    {
+      "point": "Bibliographic: the PDF metadata names 'Yvonne Lemmen' as author, while the acknowledgements credit Rachel Tansey for writing and research. The extracted text also repeats passages many times, which is an extraction artefact.",
+      "stated_by_authors": false,
+      "quote": "WRITING & RESEARCH: RACHEL TANSEY",
+      "page": 19
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "European Commission online meetings transparency data",
+      "what_it_is": "Public record of meetings between Commissioners or cabinets and lobbyists, used as the data source",
+      "page": 18
+    },
+    {
+      "name": "Fossil Free Politics full-time report methodology (separate PDF)",
+      "what_it_is": "Methodology document setting out counting and classification rules; linked, not included",
+      "page": 18
+    },
+    {
+      "name": "Friends of the Earth Europe mid-term analysis and methodology (June 2022)",
+      "what_it_is": "Earlier analysis of Dec 2019 to May 2022 meetings, with its own methodology PDF (friendsoftheearth.eu/wp-content/uploads/2022/06/Methodology.pdf)",
+      "page": 3
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 28 of 85 passages, 3976 of 11281 words, from pages 1-4, 6-7, 9, 12-13, 16-19 of 19; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text for: methodolog, defin, we understand, refers to, means, proxy, indicator, limitation, under-estimate, transparency register, COP, UNFCCC, delegat, observer, conflict of interest, classif, member. As a result I read pages 3, 5, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17 and 18 (footnotes 1-12) of the full text, and the link list on page 3. There were no matches for COP, UNFCCC, delegate, observer, conflict of interest, classification or proxy. Page 10 (Table 2) was not read."
+}

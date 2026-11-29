@@ -1,0 +1,161 @@
+{
+  "id": "environmental-defence-2024-big-oils-big-year",
+  "citation": {
+    "authors": [
+      "Emilia Belliveau (Environmental Defence Canada)"
+    ],
+    "year": 2024,
+    "title": "Big Oil's Big Year: A Summary of Big Oil's 2023 Federal Lobbying",
+    "venue_or_publisher": "Environmental Defence Canada",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How often oil and gas companies and industry associations lobbied the Canadian federal government in 2023, and which ministries, officials and MPs they targeted.",
+  "data": "Canada's Federal Registry of Lobbyists (Office of the Commissioner of Lobbying of Canada), communication reports for calendar year 2023, for 31 oil and gas companies and industry associations (listed in Appendix I). Found at least 1,255 meetings.",
+  "method": "Tracks registry meetings for a fixed list of 31 of the largest oil and gas companies and industry associations chosen by the authors. Meetings are cross-referenced by registration number, date and participants to remove duplicates where several lobbyists report the same meeting, which gives a minimum count. A meeting with many officials counts once. MP attendance is also counted per individual (241 meetings vs 410 MP attendances). Pathways Alliance meetings are combined with its member companies' meetings to give a coalition total.",
+  "definitions": [
+    {
+      "term": "lobbying",
+      "definition": "A company employee or representative meeting government officials to influence policies, programmes, funding or contracts. Points to the Government of Canada's full definition.",
+      "quote": "Lobbying is when someone employed by or representing a company meets with government officials to try to influence policies, government programs, funding decisions, or the awarding of government contracts.",
+      "page": 5
+    },
+    {
+      "term": "Big Oil / fossil fuel lobbyists (vs NGO lobbyists)",
+      "definition": "Distinguishes corporate from NGO lobbyists by the interests they represent. Big Oil lobbies for private interests in extracting oil, coal and gas.",
+      "quote": "An important distinction between NGOs and corporate lobbyists is the interests they represent.",
+      "page": 5
+    },
+    {
+      "term": "Big Oil",
+      "definition": "Lobbies for private interests in extracting fossil fuels for profit.",
+      "quote": "Big Oil lobbies for its private interests, namely extracting and exploiting oil, coal, and gas for profit.",
+      "page": 5
+    },
+    {
+      "term": "Pathways Alliance",
+      "definition": "An industry group of the six largest oil sands companies.",
+      "quote": "the Pathways Alliance, an industry group representing the six largest oil sands companies",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel industry / oil and gas lobbyists",
+      "indicator": "Membership of a fixed author-chosen list of 31 of the largest oil and gas producing companies and industry associations (Appendix I), which includes pipeline, gas utility and LNG firms",
+      "quote": "In 2023, we monitored 31 of the largest oil and gas companies and industry associations",
+      "page": 6
+    },
+    {
+      "concept": "lobbying activity / access",
+      "indicator": "Meetings disclosed in the federal lobby registry (communication reports), de-duplicated to a minimum count",
+      "quote": "so that we can accurately report the minimum number of lobby meetings.",
+      "page": 6
+    },
+    {
+      "concept": "issue focus of lobbying",
+      "indicator": "Subject registered in lobby communication reports (\"environment\"), as reported by The Hill Times Lobby Monitor",
+      "quote": "More than half of the lobby communication reports filed by the fossil fuel industry were on the subject.",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "At least 1,255 meetings between the 31 tracked fossil fuel companies and associations and the federal government in 2023.",
+      "quote": "Fossil fuel companies and their main industry associations had at least 1,255 meetings with the federal government in 2023.",
+      "page": 7
+    },
+    {
+      "claim": "Industry associations were the most active: Pathways Alliance 104 meetings, CAPP 91.",
+      "quote": "The Pathways Alliance registered 104 meetings making it the top lobbyist and the only one to surpass one hundred meetings.",
+      "page": 7
+    },
+    {
+      "claim": "Pathways Alliance plus its member companies: at least 469 meetings.",
+      "quote": "we found that the government had at least 469 registered meetings to discuss the coalition's interests.",
+      "page": 7
+    },
+    {
+      "claim": "NRCan was the most-lobbied ministry (337 meetings), then ECCC (261), Finance (121) and PCO (108).",
+      "quote": "Environment and Climate Change Canada was the second most targeted ministry, taking 261 meetings, followed by Finance Canada (121) and the Privy Council Office (108).",
+      "page": 9
+    },
+    {
+      "claim": "110 MPs attended meetings 410 times, across 241 meetings that included MPs.",
+      "quote": "we identified 241 meetings that included MPs. However, when considering individual MP attendance, we found that 110 MPs participated in meetings a total of 410 times in 2023.",
+      "page": 12
+    },
+    {
+      "claim": "14 Deputy Ministers took part in 74 lobby meetings.",
+      "quote": "Collectively, 14 Deputy Ministers across targeted ministries participated in 74 lobby meetings.",
+      "page": 11
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The tracked list does not cover all firms that may lobby for oil and gas, and tracked meetings understate the industry's total lobbying.",
+      "stated_by_authors": true,
+      "quote": "The lobby meetings we are able to track don't reflect the full extent of oil and gas lobbying of the federal government",
+      "page": 6
+    },
+    {
+      "point": "Only meetings initiated by lobbyists must be registered. Invited meetings and working groups are not disclosed.",
+      "stated_by_authors": true,
+      "quote": "When lobbyists are invited to meetings by decision-makers, those meetings do not need to be disclosed.",
+      "page": 6
+    },
+    {
+      "point": "Disclosure thresholds: in-house lobbyists register only if lobbying exceeds 20% of their work time.",
+      "stated_by_authors": true,
+      "quote": "Lobbyists are only required to register and disclose their lobbying if they are paid on a contract to lobby or are lobbying more than 20 per cent of their work time",
+      "page": 6
+    },
+    {
+      "point": "The registry does not record what was said, only general topics. ATIP requests are slow and redacted.",
+      "stated_by_authors": true,
+      "quote": "In Canada, what is said in lobbying meetings does not need to be reported. Lobbyists only document general topics they discuss.",
+      "page": 6
+    },
+    {
+      "point": "Counting a meeting once understates meetings with many MPs.",
+      "stated_by_authors": true,
+      "quote": "This approach can minimize the impact of meetings with large numbers of MPs.",
+      "page": 12
+    },
+    {
+      "point": "No stated criteria for choosing the 31 organisations beyond 'largest'. This is an advocacy NGO report with a policy recommendation, and it does not cover COP or UNFCCC.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Appendix I: List of Oil and Gas Producing Companies and Industry Associations",
+      "what_it_is": "The 31 Canadian oil and gas companies and associations tracked (e.g. CAPP, Pathways Alliance, Suncor, Enbridge, TC Energy)",
+      "page": 16
+    },
+    {
+      "name": "Federal Registry of Lobbyists (Office of the Commissioner of Lobbying of Canada)",
+      "what_it_is": "Public registry of lobbying communication reports, the source of all meeting data",
+      "page": 6
+    },
+    {
+      "name": "Lobby bot data",
+      "what_it_is": "Data used for cross-referencing meeting registration numbers, dates and participants (named in footnote 7, not described)",
+      "page": 6
+    },
+    {
+      "name": "Appendix II: MPs lobbied by Big Oil in 2023; Appendix III: Deputy Ministers lobbying chart",
+      "what_it_is": "Lists of officials met with meeting counts (names not reproduced here)",
+      "page": 17
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 43 of 58 passages, 3265 of 4019 words, from pages 1-17, 21 of 21; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Grep of full text for: defin, we understand, refers to, proxy, indicator, limitation, COP, UNFCCC, delegat, observer, conflict of interest, classif, Table 1, registry, lobby bot, footnote 11. New matches read: p.7 'Table 1. Industry Associations' (title only, no table content extracted) and p.11 footnote 11 ('See table in Appendix III'). No COP/UNFCCC, delegate, observer, conflict-of-interest or classification terms found. Pages 18-20 (rest of the MP list) not read."
+}

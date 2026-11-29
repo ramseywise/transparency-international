@@ -1,0 +1,605 @@
+{
+ "id": "ortolano-1995-eia-challenges",
+ "title": "ENVIRONMENTAL IMPACT ASSESSMENT: CHALLENGES AND OPPORTUNITIES",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1080/07349165.1995.9726076",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 40,
+  "passages_total": 107,
+  "words_given": 3990,
+  "words_total": 9703,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12,
+   13,
+   16,
+   17,
+   18,
+   20,
+   21,
+   22,
+   23,
+   25,
+   26,
+   28,
+   29
+  ],
+  "pages_total": 29,
+  "note": "selected by code: 40 of 107 passages, 3990 of 9703 words, from pages 1-7, 9-13, 16-18, 20-23, 25-26, 28-29 of 29; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "ISSN: 0734-9165 (Print) Journal homepage: www.tandfonline.com/journals/tiap19 ENVIRONMENTAL IMPACT ASSESSMENT: CHALLENGES AND OPPORTUNITIES Leonard Ortolano & Anne Shepherd To cite this article: Leonard Ortolano & Anne Shepherd (1995) ENVIRONMENTAL IMPACT ASSESSMENT: CHALLENGES AND OPPORTUNITIES, Impact Assessment, 13:1, 3-30, DOI: 10.1080/07349165.1995.9726076 To link to this article: https://doi.org/10.1080/07349165.1995.9726076 Published online: 06 Feb 2012. Submit your article to this journal Article views: 53112 View related articles"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Citing articles: 19 View citing articles Full Terms & Conditions of access and use can be found at https://www.tandfonline.com/action/journalInformation?journalCode=tiap19"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "ENVIRONMENTAL IMPACT ASSESSMENT: CHALLENGES AND OPPORTUNITIES Leonard Ortolano and Anne Shepherd‘ Environmental impact assessment (EIA) is required, in one form or another, in more than half the nations of the world. This paper examines how EIA requirements have influenced projects, programs, and organizations. EIAs have had far less influence than their original supporters had hoped. This paper provides organizational and methodological reasons for this disparity and indicates ways in which EIA might be used more productively in the future."
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "’ Leonard Ortolaiio is UPS Foundation Professor of Civil Engineering. and Anne Slieplierd is a postdoctoral researcher-. Civil Eiigineeriiig, Stanford University, Stanford CA USA. A version of this article will appear iii ~/?i,;~~~/t/~?~/?r~il ond Sociul briprrcf Assrwrieuf. to be published by John Wiley and Soils (UK) in 1995. impact Assessment"
+  },
+  {
+   "chunk": 7,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This technocratic paradigm for EIA has been criticized because it ignores politics and models decision making in an unrealistic way (Formby 1990). As noted by Culhane (1993: 74), “The critical literature on EISs [environ- mental impact statements] has consistently documented the failure of EISs, written both in the United States and abroad, to meet basic tests of the rational-scientific model. ” Decisions on significant public or private develop- ment projects are not, in fact, made following the logic of the rational model. Instead, decisions are influenced by ‘nonscientific’ factors, such as agency and corporate power, and interest group politics. Courses of action are often determined more by the prqject sponsor’s narrow goals, intra- organizational politics, and interorganizational rivalries than by scientific studies of environmental impacts. As Formby (1990: 193) adds, “[The] disadvantage of the technocratic view of EIA is that it can blind those concerned to the political realities of the EIA process and the need to take account of these.” He argues that “while EIA continues to be carried out, it becomes decreasingly related to actual decisions. ”"
+  },
+  {
+   "chunk": 8,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "A more realistic conception of decision making embraces political realities and recognizes that “the ultimate purpose of EIA is not just to assess impacts; it is to improve the quality of decisions” (Formby 1990: 193). EIA is placed in a political context: requirements to conduct EIAs can influence the attitudes of top officials, the strategies of project opponents, and the standard operating procedures of organizations proposing projects. Using this broader conception of EIA, the focus is not just on scientific studies or environmental impact statements, it is on improving decisions."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The scope of the term ‘environment’ as commonly used in EIA work is clarified to show its links with other types of iinpact studies. The early literature on EIA (in the 1970s) sometimes was equivocal on whether ‘environment’ meant only the biophysical (or natural) environment. How- ever, by the 1990s, the norinative literature on EIA generally used the term ‘environment’ in a broad sense, and EIAs were meant to include all non- monetary impacts (i.e., impacts not included in a benefit-cost analysis). Thus, social impact evaluations, risk assessments, visual impact studies, cumulative impact analyses, etc., are all viewed herein as elements of an environmental impact assessment. In practice, EIA is often narrowly focused on biophysical impacts, in part because social impacts and other nonbio- physical effects are not fully included in environmental impact assessment legislation."
+  },
+  {
+   "chunk": 11,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "NEPA changed that; with a single act of Congress, all federal agencies were required to consider the environmental impacts of their decisions. The act included ‘action-forcing provisions’ to ensure that agencies gave more than lip service to their new responsibilities. The most widely known of these provisions is in $ 102(2)(C), which states that “all agencies of the Federal Government shall include in every recommendation or report on proposals for legislation and other major Federal actions significantly affecting the quality of the human environment, a detailed statement by the responsible official” on the environmental impacts of the proposed action and its alternatives. This detailed statement came to be called an ‘environmental impact statement’ (EIS), and the activity of preparing and distributing the lmgact Assessment"
+  },
+  {
+   "chunk": 12,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "statement became the ‘NEPA process’. This process, which was formalized by regulations (U .S. Council on Environmental Quality 1986), includes pre- liminary assessments to determine if an EIS is necessary, a ‘scoping process’ to identify the main environmental issues to be examined, provisions for the public and agencies to comment on a draft EIS, and opportunities for citizens to sue federal agencies that fail to meet their responsibilities under NEPA."
+  },
+  {
+   "chunk": 14,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The influence of NEPA has not been limited to the United States. By the early 1990s, over 40 countries had EIA programs (Robinson 1992). Some, like the EIA program in the Philippines under former president Ferdinand Marcos, included language similar to 5 102(2)(C) of NEPA. Others (e.g., the Chinese EIA program) were quite different and retlected well-thought-out efforts to tailor requirements for environmental impact statements to the local political context. Some countries set up their EIA programs using laws, while others (e.g., Taiwan) relied on executive actions and administrative orders. In addition to national-level programs, the states (or provinces) in some countries (e.g., Brazil, Canada, and Australia) have established their own EIA requirements. Not surprisingly, there are enormous variations in the scope and quality of EIA among and within countries."
+  },
+  {
+   "chunk": 16,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "‘sustainable development’. IMPACT ASSESSMENT METHODS The early 1970s witnessed much activity on the development of ‘EIA methodologies’ as government agencies and consultants struggled to figure"
+  },
+  {
+   "chunk": 17,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "out what constituted an EIA and what methods could be used to conduct one. Attempts to discover a single, applicable methodology were creative, but they did not yield a widely agreed-upon algorithm. While these attempts generated information helpful in conducting EIAs, the results are not usefully termed a ‘methodology’. (Many reviews of what are called ‘EIA method- ologies’ exist; see, for example, Jain et al. 1993.)"
+  },
+  {
+   "chunk": 21,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Perhaps the most difficult aspect of environmental impact assessment involves evuluutirzg predicted impacts. Attempts have been made to develop algorithms which combine predictions and the subjective values of affected parties to create an overall index to rate individual projects. While these algorithms are sometimes employed in preparing EIAs, they are not univer- sally embraced and their use is controversial (Lawrence 1993). For example, Tu (1993) reports on a major political battle over the validity of applying Battelle’s ‘environmental evaluation system’ (Dee et al. 1972) to appraise a proposed dam on the Liwu River in Taiwan. This prqject would have destroyed a treasured scenic resource in Taiwan, and the application of the Battelle approach attempted to evaluate the loss of visual resources using a numerical rating. Public criticism of this approach was intense and project opponents ridiculed the effort. After a second, independent EIA was conducted and the economic aspects of the dam were reevaluated, the project was halted and the project area was made into a national park."
+  },
+  {
+   "chunk": 22,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In some contexts, consultants preparing EIAs deal with impact evaluation by presenting impact predictions without evaluative judgments or rankings. Regardless of whether an evaluation of impacts is attempted, the amount of information presented in EIA documents can sometimes overwhelm even the most persistent reader. This has prompted the search for clearer formats to display EIA results, for example, network diagrams and matrices to compare the environmental impacts of project alternatives. Some formats display qualitative descriptions of impacts or ordinally scaled ratings, while others show results as quantitative, weighted impact scores."
+  },
+  {
+   "chunk": 23,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In summary, EIA practitioners use a variety of methods for involving citizens and agencies in planning and for identifying, predicting, and evaluating impacts. Each project requires a set of methods tailored to the local situation and the time and budget available. There is no single, universally applicable EIA methodology. INFLUENCE OF EIA ON PROJECTS AND ORGANIZATIONS What has all the effort in setting up policies and programs to implement EIA led to‘? Unfortunately, most of the resources devoted to EIA have gone to the day-to-day work of preparing environmental documents and administering programs, and relatively little has gone to investigating systematically what"
+  },
+  {
+   "chunk": 30,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Administrative changes effected by EIA in the U.S. are somewhat unique for at least three reasons: ( I ) EIA implementation is heavily intluenced by court actions brought by NGOs; (2) freedom-of-information laws make it relatively easy for citizens to obtain copies of documents in the files of government agencies; and ( 3 ) the NEPA process encourages citizen participation in agency decision making. In many countries, citizens are neither accustomed nor encouraged to participate in agency decision making. Thus, EIA may not"
+  },
+  {
+   "chunk": 31,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Leonard Ortolano, Anne SheDherd 1 1 always increase citizen involvement, as in the U.S. Moreover, even in countries with strong democratic traditions and a highly informed citizenry, implementation of EIA does not necessarily translate into increased citizen participation in government decision making. This is demonstrated by EIA in France. The French EIA program requires an explicit consideration of environmental factors in decision making for a large number of projects and plans. However, the decision process is dominated by technical specialists and civil servants and not heavily influenced by public participation in EIA (Sanchez 1993). This appears to be changing, however, as NGOs have made increased use of appeals to administrative tribunals to ensure that France’s EIA requirements are iniplemented carefully."
+  },
+  {
+   "chunk": 32,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "EIA programs often influence administrative processes by enhancing inter- agency coordination. Many EIA programs require that environmental assessment documents be reviewed by an environmental protection agency (or ministry) and, possibly, other governmental bodies. These reviews help disseminate information about proposed actions and their impacts, which is generally viewed as an administrative improvement. Another influence of EIA programs on administrative processes concerns power relations between ministries. These effects can be notable. For example, in the Philippines (under Marcos), the environmental agency in charge of EIA upset the traditional power balance among national ministries. When the environmental unit attempted to influence decisions normally made by economic development-oriented ministries, those ministries impeded implementation of the EIA program (Abracosa, 1987). A similar outcome was reported in Kenya where the concerns of development-oriented minis- tries were so great that the environmental unit was incapable of promoting an EIA program, except for private industrial projects unconnected to the ministries (Hirji 1990)."
+  },
+  {
+   "chunk": 33,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Sometimes the introduction of an EIA program enhances the influence of environmental protection agencies or environmental review boards or both. As an example, the Ministry of Environment for the province of Ontario, Canada, was granted significant authority when legislation establishing the provincial EIA program was passed. Gibson (1993: 18) reports that in Ontario, “Reviews and decision making on cases subject to full individual assessment requirements are the responsibility of the minister of the environ- ment, and in controversial cases there is usually a referral to an independent administrative tribunal, the Environmental Assessment Board, which carries"
+  },
+  {
+   "chunk": 34,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "out public hearings and makes the final decision (subject to Cabinet revision or reversal). ” In most cases, independent environmental review boards (e.g., the EIA Commission in the Netherlands) do not make final decisions; they offer advice to government decision-making authorities. However, in the cases that the Environmental Assessment Board in Ontario reviews, it is the decision maker. Effects of EIA on Project Proponents Few studies have investigated the influence of impact assessment programs on organizations that propose projects subject to EIA requirements. Organi- zation theory suggests that if an EIA program were to threaten the autonomy or survival of a pro-ject proponent, it would cause an organizational reaction. Sometimes the reaction involves efforts to avoid the EIA requirement entirely or to comply with it in a pro forma manner. These responses are demon-"
+  },
+  {
+   "chunk": 37,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "than 35 Corps district and division offices were each augmented by creating new environmental units to meet EIA and related requirements. Several hundred environmental professionals were hired. For the first time, specialists with disciplinary training in environmental science and environ- mental engineering were integrated (at some level) into the Corps’ prqject planning and decision-making processes. While many of the new environ- mental specialists were hired to produce EISs, some learned how to influence the engineers responsible for prqject design. For example, some environ- mental specialists were able to engage in internal politicking to derail or modify environmentally insensitive proposals. In addition to creating new units and hiring environmental specialists, the Corps rewrote its planning procedures to (1) enhance the importance of environmental quality as a planning objective, (2) accommodate requirements for EIAs under the NEPA process, and (3) facilitate the direct participation of citizens in some aspects of prqject planning."
+  },
+  {
+   "chunk": 40,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "environmental impacts of proposed projects are significant. This is illustrated by EIA programs in Australia, where a relatively small fraction of develop- ment projects are subject to EIA procedures. Critics argue that this is a result of the discretionary iiature of the various programs. For example, in analyzing the Commonwealth of Australia EIA program between 1975 and 1985 inclusive, Formby (1987) found that fewer than 10 EISs per year were called for. This constituted only 4 percent of the proposals considered significant. The siiiall number of EISs resulted because tlie decision to initiate tlie commonwealth EIS process was in tlie hands of tlie minister proposing an action, not tlie minister responsible for environmental affairs."
+  },
+  {
+   "chunk": 41,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In addition, citizens not directly harmed by the project were unable to gain standing to sue governnienr agencies in tlie courts of the commonwealth. Sometimes pure politics leads to efforts to get around EIA requirements. Ati illustrative case is the Linlia Vermelha, a highway in Brazil that connects the airport serving Rio de Janeiro with downtown Rio. As reported by Ortolano (1993: 356), the agency responsible for environmental assessments in the state of Rio de Janeiro was put under substantial political pressure to exempt the project from EIA requirements. The exemption was granted. Ironically, political pressure to build tlie highway in time to serve the 1992 United Nations Conference on Environment and Development was partially respon- sible for the short-circuiting of EIA procedures. Other examples of political maneuvering to avoid EIA requirements are given by Abracosa (1987) and Hirji (1990)."
+  },
+  {
+   "chunk": 51,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "EIA Is Done Primarily for Projects, Not Programs or Policies The influence of EIA could be far greater if it were applied at the level of programs; i.e., collections of individual projects, such as a coordinated series of dams, or an integrated set of research investigations. Some have even argued that ElAs should be done for proposed policies and legislation. The term ‘strategic environmental assessment’ (SEA) has been introduced to mean the application of EIA in strategic planning and policy making. (The ternis ‘programmatic EIA’ and ‘strategic environmental assessment’ are sometimes difficult to distinguish, since EIA specialists have only recently started using the latter term. As Rosario Partidario (1993: 37) explains, the concept of strategic environmental assessment ‘‘still lacks a practical conceptualization. ”"
+  },
+  {
+   "chunk": 54,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "If programmatic EIAs have such advantages, why are they not conducted more frequently’? One reason is that program and policy decisions often evolve over time, making it difficult to identify what constitutes ‘the program’. The scope of a program may be difficult to define, both spatially and temporally, and this makes assessing impacts even more uncertain than usual. Even when spatial boundaries can be delineated, the land areas involved may be huge and involve inany decision-making authorities. In addition, agencies or private developers trying to promote an entire program may be wary of giving potential opponents a complete perspective on prograni impacts. Project proponents who view EIA as an administrative"
+  },
+  {
+   "chunk": 55,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "18 En vironmental impact assessment hurdle would resist a requirement that arms opponents with information on the effects of an entire program. I n many countries, the absence of top-level commitments to programmatic EIA-from either legislative bodies or agency leaders-has led to their underutilization. (For an example of a case where high-level commitments to programmatic EIA have been made, see Gibson’s (1993) analysis of EIA in the province of Ontario, Canada.)"
+  },
+  {
+   "chunk": 56,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Cumulative Impacts Are Not Assessed Frequently Cumulative impacts have been defined as the “result of additive and aggregative actions producing impacts that accuinulate incrementally or synergistically over time and space” (Contant and Wiggins 1993: 341). Using this definition, “additive actions are repeated similar activities,” such as a series of sniall darns to generate hydroelectric energy; and “aggregative actions are groupings of dissimilar activities,” such as a collection ofdenion- stration prqjects to improve the commercial feasibility of using oil shale to produce energy. (See Contant and Wiggins (1993) for more complex charac- terizations of cumulative impacts; the definition above suffices for this discussion.)"
+  },
+  {
+   "chunk": 57,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "One reason cumulative impacts continue to be, in the words of Ensminger and McLean (1993: 53), “consistently underassessed” is that the program- niatic EIA is one of the few workable approaches for dealing with them. For reasons mentioned above, programmatic EIAs are not performed frequently. In addition to methodological difficulties in assessing cumulative impacts, there are institutional impediments. For example, Contant (1984) developed a procedure for the U.S. Army Corps of Engineers to account for the cumulative impacts of Corps decisions permitting land development projects affecting navigable waterways. Contant’s approach required the Corps to influence land use explicitly by using a carrying capacity analysis to propose limits on waterfront development. The Corps chose not to implement Contant’s procedure, in part because the agency was wary of encroaching on the prerogatives of local governments to control land use. Examples presented by Irving and Bain (1993) demonstrate that when there are appro- priate institutional arrangements for addressing cumulative impacts, an analysis of those impacts can yield beneficial results."
+  },
+  {
+   "chunk": 58,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Public Participation in EIA Is Often Inadequate Many, but certainly not all, countries with EIA programs have mandated some level of public participation in EIA. A continuing problem plaguing many EIA programs is that public involvement occurs too late to take advantage fully of information that citizens can contribute concerning values, impacts and alternative projects. Consider, for example, the NEPA process in the United States, which has had formal requirements for public involvement since its establishment, and is frequently lauded for involving citizens in decision making. Public involvement opportunities in the NEPA process allow citizens to be informed and to influence the scope of an EIA. However, those opportunities are limited since, by the time they occur, agency decision makers have often become attached to a particular course of action. Public involvement is often reduced to public relations or defending a decision that has (with the possible exception of mitigation measures) already been made. In many cases, the influence of citizens opposed to a plan is limited to attempts at either halting a project or forcing the inclusion of mitigation measures."
+  },
+  {
+   "chunk": 59,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In many countries with democratic political traditions, opportunities for public involvement in EIA typically consist of making environmental assess- ment documents available to the public and, in some cases, conducting public hearings to discuss the EIS. Although some pro-ject proponents (e.g., the U.S. Army Corps of Engineers and Hydro-Quebec) sometimes conduct more elaborate citizen participation programs, those programs are not required by EIA regulations. In countries where governments are not elected, public involvement in EIA, as would be expected, is not a priority."
+  },
+  {
+   "chunk": 66,
+   "loc": "p.20",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Assessments of Risk and Social Impacts Are Often Omitted from EIAs Social impact assessment and risk assessment have long been considered an integral part of EIA in the normative literature on impact assessment. However, they are frequently left out of EIAs for prqjects in which either social impacts or risks to human health and the environment are significant. Sometimes social impacts are left out of EIAs because the legislation estab- lishing EIA requirements defines ‘environment’ narrowly with an emphasis on the biophysical environment. Beckwith’s ( I 994) analysis of how ‘environ- ment’ is defined in the EIA program in Western Australia illustrates this point: the environmental agency interprets the Environmental Protection Act of Western Australia to restrict the range of social impacts to be included in an EIA. However, even when social impact assessments are required by law, they are often not conducted. An analysis of the institutional factors contri- buting to the underassessnient of social impacts has been given by Rickson et al. (1990)."
+  },
+  {
+   "chunk": 69,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Problems Concerning the Global Commons There is increased use of EIA to help identify how proposed projects will influence global climate change, depletion of the ozone layer, loss of biological diversity, and other inLernational environmental concerns. Cumula- tive impacts are of central importance in this context, since even moderately scaled domestic projects can, collectively, have dramatic effects on the global commons."
+  },
+  {
+   "chunk": 70,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Difficulties in using EIA to identify effects of domestic projects on global environmental problenis are illustrated by considering, for example, requiring an EIS to examine how a proposed project affects biodiversity (Henderson, Noss, and Ross 1993). This raises many complex questions: How should biodiversity be defined? What indicators should be used to measure it? And what guidance can be offered on how to include impacts on biodiversity in EIAs? These questions notwithstanding, some agencies have made a solid start towards using EIA to examine a proposed project’s effects on biodiversity (Hirsch 1993)."
+  },
+  {
+   "chunk": 71,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Attempts have also been made to use environmental impact statements to analyze how proposed actions influence production of ‘greenhouse gases’, such as carbon dioxide and methane (Cushnian et al. 1993). I n 1989, the U.S. Council on Environmental Quality issued draft guidance to federal agencies on how to consider global climate change in the context of EIAs."
+  },
+  {
+   "chunk": 72,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Even those who advocate increasing the scope of EIAs to include global climate change are troubled by the “technical difficulties in making accurate predictions” (Cushman et al. 1993: 460). There is also concern that the NEPA process has a minimal influence in reducing emissions of greenhouse gases since NEPA applies to a limited set of actions (typically those involving federal agency prqjects, permits, grants, or loans), and it has no influence on past actions that have contributed to the climate change problem."
+  },
+  {
+   "chunk": 80,
+   "loc": "p.23",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The momentum for free trade is increasing and the number of international agreements that involve both trade and the environment will probably increase in the future. Unfortunately, since trade policy is so politically charged, it is not clear whether countries will take advantage of the"
+  },
+  {
+   "chunk": 87,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Investment and Environnient. ” ESCAP Eiiviro/ii/ieiit Nm3s 1 l(3): 4-5. Arquiaga, M.C.. L.W. Canter. and D.I. Nelson. 1994. “Integration of Health Impact Considerations in Environmental Impact Studies.” Iiiipict As.se.ss- 12(2): 175-197. I/~c/I~ Beckwith, J., 1994. ”Social Impact Assessment in Western Australia at a Cross- roads.” //ll/mt ASSoSSI/Ie/It 12(2): 199-213. Brown, A.L., R.A. Hindmarsh, and G.T. McDonald. 1991. “Environmental Assessiiient Procedures and Issues in the Pacific Basin-Southeast Asia Region. ” E/ii,ir~/i/ii~~iit(/l /iiip(/ct Assrssiireiit Review 1 I : 143- 156."
+  },
+  {
+   "chunk": 92,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fedra. K. 1991. Expert Systems for Environmental Screening. Iiiteriiational Institute for Applied Systems Analysis. Laxenburg. Austria. Fogleman, V. 1993. “Toward a Stronger National Policy On Enviroiiment.“ Forrriii ,fi)r Applied Resetrrch oiirl Piihlic Policy 8(2) : 79-84. Formby. J.. 1987. “The Australian Goveriiiiieiit’s Experience with Environmental R~vieiv 7(3): 207- Impact Assessiiieiit. ‘’ Etr~iroiri~i~~ir/(r/ liiipmt A.SSCSSI~I~W/ 226. Formby, J. 1990. “The Politics of Environmental Impact Assessinent.” Itnpoct"
+  },
+  {
+   "chunk": 101,
+   "loc": "p.28",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Ortolano, L. 1993. “Controls on Project Proponents and EIA Effectiveness.” The Prof?ssio/itil 15(4): 352-363. ~/ii,iroii/~ic~/itt~/ Payer. C. 1982. The World Btuik: A Criticol Anrrlysis. New York: Monthly Review Press. Rickson, R.E.. et al. 1990. “Institutional Constraints to Adoption of Social Impact Assessment as a Decision-Making and Planning Tool .” Eirviro/iirie/itd I/tip(rct Assess/rre/it Revitw 10( 1.2): 233-243. Ridgway, B.M. and G.P. Codner. 1994. “Design. Management and the Environ-"
+  },
+  {
+   "chunk": 106,
+   "loc": "p.29",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "United States Interiiational Trade Commission. I99 I . Operations of Trade Agreemelit Program, 42nd report. USlTC 2403. van de Grondeii, E.D. 1994. ”Use and Effectiveness of Environmental Impact Assessiiieiits in Decision Making. ” Report of a pilot study by BCR Consultants, Rotterdam, the Netherlands (May 25, 1994). Y o5t, N.C. 1990. ” NEPA’s Promise-Partially Fulfilled. ’‘ E/rvire~ir/rrentrrl Lrnc 20( 3) 68 1-702."
+  }
+ ]
+}

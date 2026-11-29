@@ -1,0 +1,205 @@
+{
+  "id": "caad-2023-deny-deceive-delay-vol",
+  "citation": {
+    "authors": [
+      "Climate Action Against Disinformation (CAAD) coalition"
+    ],
+    "year": 2023,
+    "title": "Deny, Deceive, Delay (Vol 2): Exposing New Trends in Climate Mis- and Disinformation at COP27",
+    "venue_or_publisher": "Climate Action Against Disinformation",
+    "doi_or_url": "",
+    "type": "NGO coalition report (grey literature)",
+    "peer_reviewed": "no"
+  },
+  "question": "What climate mis- and disinformation and greenwashing circulated online around COP27 (Meta advertising by fossil-linked and contrarian actors, key narratives, prolific amplifiers, and their audience networks)?",
+  "data": "(1) Meta Ad Library: actor list of 857 possible advertisers, ads active 1 Sept to 23 Nov 2022; 3,781 ads from 87 unique pages, roughly USD 3-4 million spend. (2) ISD/CASM Beam dashboards on Facebook and Twitter, 29 Oct to 27 Nov 2022: over 700 keyword combinations, actor monitoring of over 3,000 accounts; 267,606 original posts by 139,889 unique actors, shared 1,284,969 times. (3) CARDS samples: 1,000 random posts (General Sample) and 319 unique high-engagement posts. (4) Graphika follower network of 14,000 accounts built from the 50 most prominent Twitter accounts. (5) #ClimateScam Twitter volume 1 Oct 2021 to 13 Dec 2022.",
+  "method": "Advertisers: list assembled from CAAD COP27 dashboard entities (571), University of Exeter list of US 'climate contrarian' organisations (258), Energy and Policy Institute list of American fossil fuel entities and front groups (17), and fossil-linked pages found by exploratory research (9); run through Meta's Ad Library, filtered by climate keywords, ranked by ad volume and spend. Narratives: keyword monitoring of five 'battleground topics' plus actor monitoring. Claims: CARDS peer-reviewed machine learning classifier for contrarian claims. Networks: Graphika follower mapping, with accounts clustered computationally and then labelled by hand. The report does not count COP delegates or classify delegations itself.",
+  "definitions": [
+    {
+      "term": "Carbon Majors",
+      "definition": "100 companies said to be responsible for over 70% of historic greenhouse gas emissions (CDP / Climate Accountability Institute); includes publicly listed, investor-owned and state-run entities.",
+      "quote": "The Carbon Majors comprise 100 companies allegedly responsible for over 70% of all historic global greenhouse gas emissions.",
+      "page": 42
+    },
+    {
+      "term": "Carbon Majors (scope)",
+      "definition": "Includes publicly listed, investor-owned and state-run companies.",
+      "quote": "spans a range of publicly-listed, investor-owned and state-run entities.",
+      "page": 42
+    },
+    {
+      "term": "Fossil Fuel Necessity (narrative)",
+      "definition": "Content promoting the expansion of, or investment in, new fossil fuel extraction and exploration, including fracking and claims about the long-term importance of fossil fuels.",
+      "quote": "The ‘Fossil Fuel Necessity’ narrative covered content promoting the expansion of or investment in new fossil fuel extraction and exploration.",
+      "page": 40
+    },
+    {
+      "term": "Climate denial",
+      "definition": "Open rejection of climate change, its causes and its impacts.",
+      "quote": "refers to the overt rejection of climate change as a phenomenon, as well as its related causes and impacts.",
+      "page": 42
+    },
+    {
+      "term": "Discourses of delay / delayism",
+      "definition": "Discourses that accept climate change but justify inaction (citing Lamb et al. 2020).",
+      "quote": "“accept the existence of climate change but justify inaction or inadequate efforts.",
+      "page": 43
+    },
+    {
+      "term": "Fossil-fuel-aligned advertiser pages",
+      "definition": "Pages described as formally part of, or explicitly aligned with, the fossil fuel industry (for example CAPP, Enbridge). The criteria are not stated.",
+      "quote": "Five of the remaining eight pages are formally part of, or explicitly aligned with, the fossil fuel industry",
+      "page": 12
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil-fuel-linked actors (advertisers)",
+      "indicator": "Listed by the Energy and Policy Institute as American fossil fuel entities and front groups, or identified as fossil-linked through exploratory research",
+      "quote": "a list of American fossil fuel entities and front groups published by the Energy and Policy Institute (17); and additional fossil-linked pages identified through exploratory research (9)",
+      "page": 39
+    },
+    {
+      "concept": "climate contrarian organisations",
+      "indicator": "Included in a University of Exeter list of US-based climate contrarian organisations",
+      "quote": "a set of US-based ‘climate contrarian’ organisations compiled by University of Exeter (258)",
+      "page": 39
+    },
+    {
+      "concept": "fossil industry affiliation of COP27 delegates",
+      "indicator": "Affiliation with a 'Carbon Majors' company. Asserted, with no counting method given; it links to Global Witness.",
+      "quote": "Many of these delegates were affiliated with ‘Carbon Majors’, i.e. the 100 companies allegedly responsible for over 70% of all historic greenhouse",
+      "page": 14
+    },
+    {
+      "concept": "industry front or PR group",
+      "indicator": "Funding or sponsorship by an industry association (for example America's Plastic Makers funded by the American Chemistry Council; Energy Citizens as a PR group of the American Petroleum Institute)",
+      "quote": "Energy For Progress and Energy Citizens (‘front groups’ for the American Petroleum Institute)",
+      "page": 12
+    },
+    {
+      "concept": "political or issue advertising",
+      "indicator": "Ads labelled by the platform or the advertiser as relating to 'social issues, elections or politics'",
+      "quote": "Only ads labelled by the platform or advertiser as relating to ‘social issues, elections or politics’ could be collected from the official API.",
+      "page": 39
+    }
+  ],
+  "findings": [
+    {
+      "claim": "COP27 had a record number of industry lobbyists, with official delegates up more than 25% on the previous year. This is a secondary claim, hyperlinked to Global Witness's '636 fossil fuel lobbyists granted access to COP27'; CAAD did not count delegates itself.",
+      "quote": "COP27 broke records for the presence of industry lobbyists at the summit, with official delegates rising more than 25% on the previous year",
+      "page": 7
+    },
+    {
+      "claim": "Fossil fuel industry representatives attended COP27 in large numbers, and many delegates were affiliated with Carbon Majors (secondary claim, hyperlinked to Global Witness).",
+      "quote": "COP27 was well-attended (arguably more so than ever) by representatives of the fossil fuel industry, including oil giants such as Shell, Chevron and Total.",
+      "page": 14
+    },
+    {
+      "claim": "State-owned oil companies of China and Brazil were highlighted for lobbying at the summit while advertising green initiatives.",
+      "quote": "The state-owned oil companies of China and Brazil - also highlighted for their lobbying activity at the summit - touted similar ‘green’ initiatives.",
+      "page": 13
+    },
+    {
+      "claim": "3,781 ads from 87 pages, roughly USD 3-4 million in spend, with activity peaking around COP27.",
+      "quote": "A total of 3,781 ads were active in the monitored timeframe, posted by 87 unique pages.",
+      "page": 10
+    },
+    {
+      "claim": "Energy Citizens (API PR group) ran more daily active ads than all other monitored pages combined.",
+      "quote": "There were more daily active ads run by Energy Citizens (a PR group of the American Petroleum Institute) than all other pages in the collection combined.",
+      "page": 10
+    },
+    {
+      "claim": "Carbon Major companies (Shell, Chevron, ExxonMobil) advertised green credentials during COP27.",
+      "quote": "Ads from ‘Carbon Major’ companies including Shell, Chevron and ExxonMobil touted their green credentials and contributions to achieving Net Zero during COP27",
+      "page": 5
+    },
+    {
+      "claim": "Over a quarter of the CARDS General Sample contained at least one contrarian message.",
+      "quote": "Well over a quarter of the content analysed contained at least one climate contrarian message.",
+      "page": 29
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The ad research covers only Facebook and Instagram and is limited by API access and by platform distinctions between political or issue ads and other ads.",
+      "stated_by_authors": true,
+      "quote": "This research only covers Facebook and Instagram in the period before, during and immediately after COP27, and should be considered the tip of the iceberg",
+      "page": 11
+    },
+    {
+      "point": "The keyword-based approach misses content and also draws in irrelevant content. The narratives do not claim to capture disinformation.",
+      "stated_by_authors": true,
+      "quote": "This is also why our narratives are not explicitly claiming to capture climate disinformation.",
+      "page": 39
+    },
+    {
+      "point": "Reliable classification would need manual coding, which was too labour-intensive to do.",
+      "stated_by_authors": true,
+      "quote": "The only reliable method would be to manually code the hundreds of thousands of posts collected by our dashboards during COP27, a prohibitively labour-intensive task.",
+      "page": 40
+    },
+    {
+      "point": "The method for building the advertiser list is only partly documented.",
+      "stated_by_authors": true,
+      "quote": "Further details can be provided on request.",
+      "page": 39
+    },
+    {
+      "point": "Engagement metrics are accurate only up to 7 days (actors) or 48 hours (CrowdTangle queries) after posting.",
+      "stated_by_authors": true,
+      "quote": "metrics are known to be accurate as-of/up-to 7 days after their original creation (actors), or 48 hours for CT queries.",
+      "page": 40
+    },
+    {
+      "point": "Figures on COP delegates and lobbyists are second-hand (linked to Global Witness) with no method, counts or definition of 'lobbyist' given in the report. 'Fossil-linked' and 'aligned with the fossil fuel industry' are applied to advertisers without stated criteria.",
+      "stated_by_authors": false,
+      "quote": "Many of these delegates were affiliated with ‘Carbon Majors’",
+      "page": 14
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Energy and Policy Institute list of American fossil fuel entities and front groups",
+      "what_it_is": "External list used to identify fossil fuel advertisers (17 entities)",
+      "page": 39
+    },
+    {
+      "name": "University of Exeter list of US climate contrarian organisations",
+      "what_it_is": "List of 258 organisations used as advertiser seeds",
+      "page": 39
+    },
+    {
+      "name": "CAAD global COP27 dashboards",
+      "what_it_is": "571 monitored entities; ISD/CASM Beam monitoring of over 3,000 accounts and over 700 keyword combinations",
+      "page": 39
+    },
+    {
+      "name": "Carbon Majors (CDP / Climate Accountability Institute)",
+      "what_it_is": "List of 100 companies responsible for over 70% of historic emissions, used to describe the affiliation of fossil fuel delegates",
+      "page": 42
+    },
+    {
+      "name": "Global Witness analyses of fossil fuel lobbyists at COP27 (hyperlinks: '636 fossil fuel lobbyists granted access to COP27'; 'over 100 more fossil fuel lobbyists than last year')",
+      "what_it_is": "Source behind the report's COP27 lobbyist and delegate claims; cited only by hyperlink",
+      "page": 7
+    },
+    {
+      "name": "Meta Ad Library",
+      "what_it_is": "Platform ad archive queried for the 857 actors",
+      "page": 39
+    },
+    {
+      "name": "CARDS machine learning model (Exeter, Trinity College Dublin, Monash)",
+      "what_it_is": "Peer-reviewed classifier of contrarian claims",
+      "page": 41
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 50 of 186 passages, 3995 of 14520 words, from pages 1-12, 14-17, 19, 22-23, 27-29, 32-33, 36-42 of 44; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search (Grep) for: delegat, lobbyist, observer, conflict of interest, Global Witness, badge, UNFCCC, registration, front group, refers to, we define, defined as, for the purposes, lobbying activity. As a result I also read the full text of pages 7, 8-14, 39-44 (methodology annex, glossary, About CAAD) and the hyperlink records for pages 7, 13 and 14 (Global Witness and other link targets). There were no matches for observer, conflict of interest, badge or registration. The source has no definition of delegate or lobbyist and no method for counting COP participants."
+}

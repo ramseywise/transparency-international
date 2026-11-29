@@ -1,0 +1,181 @@
+{
+  "id": "doi-10-1080-09644016-2022-2058815",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle"
+    ],
+    "year": 2023,
+    "title": "Advocating inaction: a historical analysis of the Global Climate Coalition",
+    "venue_or_publisher": "Environmental Politics, 32:2, 185-206 (Taylor & Francis; published online 11 Apr 2022)",
+    "doi_or_url": "https://doi.org/10.1080/09644016.2022.2058815",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "A historical and analytic review of the structure, finances, activities and core arguments of the Global Climate Coalition (GCC), 1989-2001, an industry coalition that opposed mandatory carbon emission cuts, as a case study of how industry coalitions obstruct climate action.",
+  "data": "Seven kinds of source covering 1989-2001: academic and advocacy literature on the GCC; a Lexis-Nexis media search for 'Global Climate Coalition' (842 unique press mentions); Climate Investigations Center files; NAM archives at the Hagley Archives; all 18 instances of GCC Congressional testimony; GCC tax documents (IRS 1023 application, 1996 and 1997 returns) and IRS filing data for 1994-2001 from the National Center for Charitable Statistics; four interview transcripts with GCC and IPCC officials. COP 1 delegation size comes from the UN document 'Organizational Matters: Admission of Organizations as Observers' (note 26).",
+  "method": "A qualitative historical narrative built from documents. Organisational membership was compiled from GCC membership lists in Congressional testimony and from press reports, and members were grouped by industry sector (utility, coal/steel/rail, gas & oil, chemical, transportation). Membership was inferred across gaps of up to two years where there was no evidence of resignation. The paper does not state the sector-classification rules.",
+  "definitions": [
+    {
+      "term": "climate change countermovement (CCCM)",
+      "definition": "A loosely coordinated set of groups, led by fossil fuel-linked corporations and allied trade associations, that opposes reductions in carbon emissions.",
+      "quote": "corporations with strong ties to fossil fuels, acting in coordination with allied trade associations, and a number of other organizations mounted a series of efforts to oppose reductions in carbon emissions",
+      "page": 2
+    },
+    {
+      "term": "industry coalitions (within the CCCM)",
+      "definition": "Coalitions of fossil-fuel related corporations and their trade associations that oppose mandatory emission reductions. They promote the industry's legitimacy and pool resources across industry sectors.",
+      "quote": "coalitions composed of fossil-fuel related corporations and their affiliated trade associations to oppose mandatory reductions in carbon emissions",
+      "page": 2
+    },
+    {
+      "term": "countermovement",
+      "definition": "An organised effort to keep a dominant field frame in place when it is challenged.",
+      "quote": "An organized effort to maintain a culture field in the face of challenges takes the form of a countermovement.",
+      "page": 4
+    },
+    {
+      "term": "field frames",
+      "definition": "Shared definitions of the situation in a policy arena that order which actors and practices are appropriate.",
+      "quote": "Field frames ‘identify categories of social actors and their appropriate activities or relationships",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "GCC membership (an organisation's affiliation with the coalition)",
+      "indicator": "Appearing on GCC membership lists submitted with Congressional testimony or in press reports. Membership was inferred across gaps of up to two years where there was no evidence of resignation.",
+      "quote": "Organizational membership in the GCC was com­ piled utilizing membership lists provided by the GCC as part of their Congressional Testimony and press reports on its membership.",
+      "page": 6
+    },
+    {
+      "concept": "Inferred continuity of membership",
+      "indicator": "A gap in reported membership of up to two years, with no evidence of resignation",
+      "quote": "Where organizations had interruptions of up to two years in reported member­ ship, but there was no evidence that they had resigned from the GCC, membership was inferred.",
+      "page": 6
+    },
+    {
+      "concept": "Oil industry representation in the coalition",
+      "indicator": "Membership of the trade association API, taken as representing the major oil companies",
+      "quote": "all of the major oil companies were represented in the coalition from the very beginning of the GCC by the American Petroleum Institute (API).",
+      "page": 8
+    },
+    {
+      "concept": "GCC presence at COP 1",
+      "indicator": "Size of its official delegation, from the UN document admitting organisations as observers (note 26)",
+      "quote": "The GCC attended this meeting in force, with an official delegation of twenty-five individuals.",
+      "page": 12
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The GCC engaged in four activities to obstruct climate action: contesting climate science, commissioning economic studies, public relations campaigns, and aggressive lobbying.",
+      "quote": "the GCC engaged in four distinct activities to obstruct climate action",
+      "page": 2
+    },
+    {
+      "claim": "Membership grew from 16 organisations at founding (June 1989) to a peak of 79 in June 1991, then varied between 45 and 70 until 2001.",
+      "quote": "reached its peak membership in June of 1991 with seventy-nine members.",
+      "page": 7
+    },
+    {
+      "claim": "Utility and coal/steel/rail members together averaged about 45% of membership, and gas & oil about 15%. The GCC was never primarily made up of oil and gas organisations.",
+      "quote": "The GCC was never primarily comprised of organizations from the gas & oil sector.",
+      "page": 8
+    },
+    {
+      "claim": "Power and control inside the GCC are unknown.",
+      "quote": "The actual distribution of power and control within the GCC remains unknown.",
+      "page": 8
+    },
+    {
+      "claim": "The GCC became a formal organisation separate from NAM because participation in UNCED 1992 was open only to recognised nonprofit organisations.",
+      "quote": "participation in the upcoming 1992 United Nations Conference on Environment and Development (UNCED) was open only to recognized nonprofit organizations, the GCC became a formal organiza­ tion",
+      "page": 10
+    },
+    {
+      "claim": "The GCC sent an official delegation of 25 individuals to COP 1 in Berlin (1995) and lobbied there against mandatory emission requirements.",
+      "quote": "with an official delegation of twenty-five individuals.",
+      "page": 12
+    },
+    {
+      "claim": "The GCC lobbied at COP 3 in Kyoto and used its members to lobby against the Kyoto Protocol.",
+      "quote": "the GCC lobbied vigorously at the COP 3 meeting in Kyoto and leveraged its members to lobby against the Kyoto Protocol.",
+      "page": 14
+    },
+    {
+      "claim": "The GCC lobbied international negotiations from the Rio process through the COP meetings to keep binding emission reductions out.",
+      "quote": "The GCC actively lobbied international climate negotiations starting with the Rio Treaty process and the subsequent COP meetings to ensure that there were no binding emissions reductions.",
+      "page": 18
+    },
+    {
+      "claim": "Funding came entirely from membership dues. Total spending from 1994 to 2001 was $8.3 million.",
+      "quote": "the GCC was funded entirely by membership dues",
+      "page": 7
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The study covers a single coalition; other coalitions are not compared.",
+      "stated_by_authors": true,
+      "quote": "It is based on the analysis of a single coalition.",
+      "page": 19
+    },
+    {
+      "point": "Links to conservative think-tanks are not examined.",
+      "stated_by_authors": true,
+      "quote": "this study does not examine the linkages between the GCC and conservative think-tanks (CTT).",
+      "page": 19
+    },
+    {
+      "point": "Much about the GCC's activities remains unknown, including its internal power structure, committee functions and detailed budget.",
+      "stated_by_authors": true,
+      "quote": "there is a great deal of information regarding the GCC’s activities that remains unknown.",
+      "page": 19
+    },
+    {
+      "point": "There are no financial records before 1994, when NAM supported the GCC.",
+      "stated_by_authors": true,
+      "quote": "Until 1994, there are no financial records available for the GCC, as it was financially supported by NAM.",
+      "page": 7
+    },
+    {
+      "point": "Some membership was inferred rather than observed. The sector-classification criteria are not stated, and the interview transcripts cannot be made public.",
+      "stated_by_authors": false,
+      "quote": "These interviews were conducted under conditions of anonymity and the transcripts of the interviews cannot be made public.",
+      "page": 20
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "GCC membership lists (in Congressional testimony) and press reports",
+      "what_it_is": "Basis for the compiled GCC membership by sector, 1989-2001 (Figures 2-3)",
+      "page": 6
+    },
+    {
+      "name": "UN, COP 1 Berlin, Organizational Matters: Admission of Organizations as Observers",
+      "what_it_is": "UNFCCC document cited for the GCC's 25-person delegation at COP 1 (note 26)",
+      "page": 21
+    },
+    {
+      "name": "UN 1991, INC for a Framework Convention on Climate Change: List of Participants, 12 February 1991",
+      "what_it_is": "Participant list of the first treaty negotiating session (note 13)",
+      "page": 20
+    },
+    {
+      "name": "Climate Files / Climate Investigations Center",
+      "what_it_is": "Archive of GCC documents used as a source; the paper's references are posted there",
+      "page": 20
+    },
+    {
+      "name": "National Center for Charitable Statistics IRS filing data",
+      "what_it_is": "GCC income and expenditure data for 1994-2001",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context",
+    "method"
+  ],
+  "pages_read": "selected by code: 33 of 72 passages, 3983 of 8780 words, from pages 1-7, 10-14, 16, 18-23 of 23; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched full text for: delegat, observer, defin, we understand, refers to, proxy, indicator, limitation, membership list, fossil, sector, classif, COP, lobbyist. Read the matching passages not in the chunk file, on pages 2-3, 6-11, 13-15, 17-21 and 23. Pages 8, 9, 15 and 17 had not been in the chunk file; the rest was additional text on pages already partly given."
+}

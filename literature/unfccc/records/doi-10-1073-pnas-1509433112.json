@@ -1,0 +1,155 @@
+{
+  "id": "doi-10-1073-pnas-1509433112",
+  "citation": {
+    "authors": [
+      "Justin Farrell"
+    ],
+    "year": 2016,
+    "title": "Corporate funding and ideological polarization about climate change",
+    "venue_or_publisher": "Proceedings of the National Academy of Sciences (PNAS), vol. 113 no. 1, pp. 92-97",
+    "doi_or_url": "https://doi.org/10.1073/pnas.1509433112",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Of the organisations in the US climate contrarian movement (1993-2013), which produced discourse, what themes that discourse contained, and whether receiving corporate funding (ExxonMobil, Koch family foundations) shaped its thematic content and how much of it there was over time.",
+  "data": "A bipartite network of 4,556 individuals linked to 164 US climate contrarian organisations (think tanks, foundations, trade associations, grassroots lobby firms), 1993-2013. Built mainly from published peer-reviewed censuses of organisations and funding, with lists from Union of Concerned Scientists added. A corpus of 40,785 texts on climate change (more than 39 million words) from these organisations: press releases, website articles, policy statements, conference transcripts, papers, blogs. Funding from ExxonMobil and the Koch family foundations taken from prior research and Internal Revenue Service data. Organisational covariates: founding year, total assets, mission focus, type, betweenness centrality. Not about COP/UNFCCC participants.",
+  "method": "Organisations counted as 'contrarian' if prior peer-reviewed research identified them as overtly producing and promoting doubt about the climate science consensus. Corporate funding coded as a yes/no variable: did the organisation receive money from ExxonMobil or the Koch family foundations in 1993-2013. Texts collected with automated Python scraping, and PDFs converted to text by OCR. Social network analysis: a one-mode organisation network built from shared individuals, with betweenness centrality. Structural topic modelling (STM, an extension of LDA) with funding and year as covariates, plus interaction plots of how common each topic was over time. Topic numbers and labels were set by human interpretation. Details of collection, cleaning and validation are in an SI Appendix that is not in the library.",
+  "definitions": [
+    {
+      "term": "contrarian organizations",
+      "definition": "Organisations that prior peer-reviewed research identifies as overtly producing and promoting skepticism and doubt about the scientific consensus on climate change.",
+      "quote": "contrarian organizations are those identified by prior peer-reviewed research as overtly producing and promoting skepticism and doubt about scientific consensus on climate change.",
+      "page": 2
+    },
+    {
+      "term": "corporate funding",
+      "definition": "Receiving funding from ExxonMobil or the Koch family foundations between 1993 and 2013 (a binary measure).",
+      "quote": "this measure records whether or not an organization in the network received funding from either of these entities between 1993 and 2013.",
+      "page": 2
+    },
+    {
+      "term": "discourse",
+      "definition": "Communication in an authoritative fashion about a particular topic or debate.",
+      "quote": "the term discourse here refers to communication in an authoritative fashion about a particular topic or debate",
+      "page": 1
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "corporate (fossil fuel-linked) funding of an organisation",
+      "indicator": "Funding received from ExxonMobil or the Koch family foundations, as recorded in prior research and IRS data",
+      "quote": "Relying on this past research, along with Internal Revenue Service data (see SI Appendix for important details), this measure records whether or not an organization in the network received funding",
+      "page": 2
+    },
+    {
+      "concept": "membership of the climate contrarian movement",
+      "indicator": "Being listed in published censuses of organisations and funding, plus Union of Concerned Scientists lists",
+      "quote": "This population of organizations was built-up primarily from a published census of organizations and funding (12, 14, 15), and supplemented with lists from reputable non-profit organizations (27, 28).",
+      "page": 2
+    },
+    {
+      "concept": "organisational influence in the network",
+      "indicator": "Betweenness centrality",
+      "quote": "higher betweenness centrality scores, which is a reliable indicator that they exert more organizational influence in the network (29).",
+      "page": 3
+    },
+    {
+      "concept": "ties between organisations",
+      "indicator": "Individuals the organisations share (for example board members or employees)",
+      "quote": "ties between organizations are a function of a tie they share with individuals",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Organisations with corporate funding were more likely to write and disseminate polarising texts.",
+      "quote": "organizations that received corporate funding were more likely to have written and disseminated contrarian texts.",
+      "page": 5
+    },
+    {
+      "claim": "Corporate funding is associated with the thematic content of polarising discourse and with how common each theme was over time.",
+      "quote": "The main empirical and theoretical contribution of this analysis is that corporate funding influences the actual language and thematic content of polarizing discourse.",
+      "page": 5
+    },
+    {
+      "claim": "Organisations that produced texts, and those that produced texts and received corporate funds, were more central in the network.",
+      "quote": "organizations who produced texts and received corporate funds were also significantly more likely (P < 0.002) to have higher betweenness centrality scores.",
+      "page": 3
+    },
+    {
+      "claim": "In funded organisations, temperature trends, energy production, the benefits of CO2 and 'climate change is a long-term cycle' rose over time. In unfunded organisations these topics stayed more constant.",
+      "quote": "all showed distinctly positive trends over time for organizations who received corporate funding, whereas those who did not receive corporate funding remained more constant",
+      "page": 4
+    },
+    {
+      "claim": "The differences between funded and unfunded organisations centred on energy production, the effects of CO2 and the scientific veracity of long-term climate change.",
+      "quote": "these differences tended to revolve around energy production, debates about the effects of CO2, and questions about the scientific veracity of long-term climate change.",
+      "page": 4,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 4, but the extracted text splits the sentence with a figure's labels after \"revolve around energy\"; check against the PDF before citing"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Funding is hidden, so causality is uncertain: funding may drive discourse, or organisations already producing discourse may attract funding. The evidence is correlational.",
+      "stated_by_authors": true,
+      "quote": "A notable limitation of these findings concerns the furtive nature of modern foundation funding and political action committees",
+      "page": 6
+    },
+    {
+      "point": "The data cannot show how funding works at the micro level.",
+      "stated_by_authors": true,
+      "quote": "Investigating how this happens at the microlevel is beyond the scope of this paper, and the data cannot address such questions.",
+      "page": 6
+    },
+    {
+      "point": "Topic modelling relies on human judgement for the number of topics and their interpretation.",
+      "stated_by_authors": true,
+      "quote": "they require a deep human understanding of the corpus that guides the number of topics that are estimated, and a process of recursive interpretation",
+      "page": 3
+    },
+    {
+      "point": "The funding measure covers only two funders (ExxonMobil, Koch family foundations) and is binary. Other fossil fuel or corporate funders are not captured.",
+      "stated_by_authors": false,
+      "quote": "a measure of corporate funding from entities that prior literature on contrarian movements have identified as especially influential (8, 9, 14, 15): ExxonMobil (EM) and the Koch family foundations (KFF).",
+      "page": 2
+    },
+    {
+      "point": "The scope is US domestic organisations and their texts. The study does not cover COP/UNFCCC delegations, observers, badges or registration. Methodological details are in an SI Appendix that is not in the library and was not read.",
+      "stated_by_authors": false,
+      "quote": "Comprehensive information about the data collection, cleaning, and statistical analyses are provided in SI Appendix.",
+      "page": 6
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Union of Concerned Scientists (2013) Global Warming Skeptic Organizations",
+      "what_it_is": "A non-profit list of climate skeptic organisations, used to supplement the organisation population (ref. 27)",
+      "page": 6
+    },
+    {
+      "name": "Union of Concerned Scientists (2006) Smoke, Mirrors and Hot Air",
+      "what_it_is": "A report on ExxonMobil's funding of efforts to create uncertainty about climate science, used as a list source (ref. 28)",
+      "page": 6
+    },
+    {
+      "name": "Published censuses of countermovement organisations and funding (McCright & Dunlap 2000, 2003; Brulle 2013)",
+      "what_it_is": "Peer-reviewed sources from which the 164-organisation population was mainly built (refs. 12, 14, 15)",
+      "page": 2
+    },
+    {
+      "name": "Internal Revenue Service data",
+      "what_it_is": "US tax filings used to record ExxonMobil and Koch family foundation funding",
+      "page": 2
+    },
+    {
+      "name": "SI Appendix (pnas.1509433112.sapp.pdf)",
+      "what_it_is": "Supplementary information on data collection, cleaning, network construction and topic model validation. Not read.",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 28 of 43 passages, 3980 of 5407 words, from pages 1-6 of 6; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for: defin, refers to, we understand, means, proxy, indicator, limitation, fossil, lobby, delegat, observer, UNFCCC, COP, conflict of interest, classif, industry, SI Appendix, IRS/Internal Revenue. I read the matching passages on pages 2-6, including the STM passage on p.2, the full topic list on p.3, the topic-correlation passage on p.4, the Discussion on p.5 and the reference list on p.6. The search found nothing on delegat, observer, UNFCCC, COP, fossil (as a term) or classif. 'Conflict of interest' appears only in the author's own declaration of none (p.1). The SI Appendix was not available and was not read."
+}

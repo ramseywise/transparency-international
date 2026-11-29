@@ -1,0 +1,139 @@
+{
+  "id": "caad-2024-extreme-weather-extreme-content",
+  "citation": {
+    "authors": [
+      "Climate Action Against Disinformation (CAAD)"
+    ],
+    "year": 2024,
+    "title": "Extreme Weather, Extreme Content: How Big Tech Enables Climate Disinformation In a World on the Brink",
+    "venue_or_publisher": "Climate Action Against Disinformation (CAAD) coalition report (Deny, Deceive, Delay series); hurricane addendum by Media Matters for America",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How Big Tech platforms enable climate mis- and disinformation over the year after COP28. It has three case studies: posts attacking renewables on X and in online news; wildfire and hurricane misinformation on X, YouTube, Reddit and TikTok; and fossil fuel advertising on Meta.",
+  "data": "Case 1: X posts from 1 Sep 2023 to 1 Sep 2024, found with keyword searches in Brandwatch, plus articles from the top 50 online news sources in Australia, the UK and the US at chosen moments (including COP28, 30 Nov-13 Dec 2023). Case 2: samples of 50k messages each from X and Reddit, and 50k comments from the 100 most-watched wildfire videos on YouTube; TikTok hurricane content (Media Matters). Case 3: Meta Ad Library API data via AdWatch on 'Social Issues, Elections or Politics' (SIEP) ads, 24 Oct 2023 to 24 Oct 2024, covering 8 entities. The report is dated 2024-11-10 in the text metadata.",
+  "method": "Case 1: Boolean keyword searches with exclusion terms; 14 advertising-only accounts removed by hand; high-engagement content reviewed by hand. Case 2: machine-learning topic modelling into clusters, 50 posts per cluster labelled by hand, then the full dataset labelled computationally. Case 3: the list of fossil fuel entities came from earlier Deny, Deceive, Delay reports (the top 10 accounts by reach and spend in Vol. 2, plus all accounts in Vol. 3). Accounts were looked up in the Meta ads API and kept if they had at least US$10,000 in SIEP ad spend. Ads were sorted from highest to lowest spend and analysts classified the narratives, mainly greenwashing, fossil fuel essentialism and lobbying.",
+  "definitions": [
+    {
+      "term": "greenwashing",
+      "definition": "'Talk clean, act dirty': the aim is to give fossil fuel producers a social licence to operate while promoting marginal or experimental green projects.",
+      "quote": "Greenwashing is best summarised as “talk clean, act dirty”. The purpose is to provide fossil fuel producers with a “social licence” to operate, while touting marginal or experimental green projects to the public.",
+      "page": 40
+    },
+    {
+      "term": "astroturf / front groups",
+      "definition": "Industry actors use front groups to lobby and message at arm's length. Astroturfing hides who is behind a message so that it seems to come from the grassroots.",
+      "quote": "astroturf (‘the deceptive practice of hiding sponsors of an orchestrated message or organization... to make it appear as though it originates from, and is supported by, unsolicited grassroots participants’)",
+      "page": 42
+    },
+    {
+      "term": "fossil fuel entities (scope of advertisers)",
+      "definition": "The report counts fossil fuel companies together with their lobby groups, trade associations and related entities as fossil fuel advertisers.",
+      "quote": "fossil fuel companies and their lobby groups, trade associations and related entities spend heavily on advertising throughout the year.",
+      "page": 40
+    },
+    {
+      "term": "climate disinformation (recommended definition for platforms)",
+      "definition": "False or misleading content that undermines understanding of climate change, misrepresents scientific data, or falsely presents efforts as supporting climate goals, including greenwashing. This is a policy recommendation, not a definition used to classify anything.",
+      "quote": "Falsely publicises efforts as supportive of climate goals that in fact contribute to climate warming or contravene the scientific consensus on mitigation and adaptation, including greenwashing content.",
+      "page": 56
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel-linked advertisers",
+      "indicator": "Being listed in earlier CAAD Deny, Deceive, Delay reports (Vol. 2 top 10 by reach and spend, and all of Vol. 3), and having at least US$10,000 of SIEP ad spend on Meta in the past year",
+      "quote": "Any advertising account from this list that passed the threshold of US$10,000 was included in our dataset.",
+      "page": 61
+    },
+    {
+      "concept": "industry front group / lobby group",
+      "indicator": "The report names entities as such (Energy Citizens as an 'industry front group'; America's Plastic Makers as 'the oil industry's plastic lobby group') but does not state the criteria it used",
+      "quote": "America’s Plastic Makers, the oil industry’s plastic lobby group, spent between an estimated $2,789,100 and $3,458,003 on advertising. The top spender, industry front group Energy Citizens",
+      "page": 43
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Eight fossil fuel entities paid Meta more than $17.6 million for ads and received about 700 million impressions over one year.",
+      "quote": "From 24 October 2023 to 24 October 2024, just eight fossil fuel entities paid Meta upwards of $17.6 million for advertising and garnered 700 million impressions.",
+      "page": 7
+    },
+    {
+      "claim": "Two industry-backed lobby groups (Energy Citizens and America's Plastic Makers) spent more than the companies. Energy Citizens alone spent more than the four companies combined.",
+      "quote": "The top spender, industry front group Energy Citizens, spent between $5.9 and $7.3 million – more than the four fossil fuel companies combined.",
+      "page": 43
+    },
+    {
+      "claim": "Analysts classified most of the SIEP ads as greenwashing, fossil fuel essentialism or lobbying on US policy.",
+      "quote": "CAAD analysts classified the majority of these SIEP-labelled adverts as greenwashing, pushing fossil fuel essentialism or outright lobbying around state and federal environmental and energy policies in the US.",
+      "page": 54
+    },
+    {
+      "claim": "CAAD documented daily greenwashing by companies during COP28.",
+      "quote": "Greenwashing is now consistently prominent from companies, as CAAD documented daily during COP28.",
+      "page": 40
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The spend figures are a low estimate. They cover only SIEP ads on Meta, only English-language content, and only entities CAAD already knew.",
+      "stated_by_authors": true,
+      "quote": "We are only able to pull spend data specific to SIEP adverts on Meta and have only done so for entities that we were already familiar with, posting content in English",
+      "page": 42
+    },
+    {
+      "point": "Advertisers label their own ads as SIEP. Ads without that label cannot be measured, so no platform-level total is possible.",
+      "stated_by_authors": true,
+      "quote": "We cannot quantify the scale or targeting of these ads, preventing any ‘headline’ statistics of fossil fuel spend at the platform level.",
+      "page": 53
+    },
+    {
+      "point": "The dataset is incomplete, although the authors believe the missed spend is negligible.",
+      "stated_by_authors": true,
+      "quote": "This means the data is by no means complete, but we believe missed amounts of fossil fuel industry spend on Meta for the period should be negligible relative to the eight entities listed in this report.",
+      "page": 61
+    },
+    {
+      "point": "Keyword-based collection is only indicative. It can miss relevant language and pull in noise.",
+      "stated_by_authors": true,
+      "quote": "Due to the inherent limitations of keyword-based approaches (see Annex 1), these should be seen as indicative and cannot fully reflect the debate surrounding renewables on the platform.",
+      "page": 9
+    },
+    {
+      "point": "Limited platform data access restricted the topic-modelling sample.",
+      "stated_by_authors": true,
+      "quote": "Due to data access limitations, only a sample of content from each platform could be used for this process.",
+      "page": 26
+    },
+    {
+      "point": "The source says nothing on COP delegations, badges, observers, participant lists or classifying COP attendees. COP28 appears only as a time window for the analysis and as an event CAAD monitored for greenwashing. Its use for Q1 is nil and for Q2 indirect: a way to identify fossil fuel-linked organisations (company plus lobby, trade association and front group) from earlier watchdog lists.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Deny, Deceive, Delay Vol. 2 and Vol. 3 (CAAD)",
+      "what_it_is": "Earlier CAAD reports whose profiled fossil fuel advertisers formed the starting list of entities",
+      "page": 61
+    },
+    {
+      "name": "Meta Ad Library API / AdWatch",
+      "what_it_is": "Tool for SIEP ad spend, impressions and demographic data on Facebook and Instagram",
+      "page": 61
+    },
+    {
+      "name": "Brandwatch",
+      "what_it_is": "Third-party tool used to collect X posts by Boolean keyword search",
+      "page": 58
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 47 of 219 passages, 3999 of 18335 words, from pages 1-3, 5, 7-9, 14-15, 25-26, 40, 42-46, 51, 53-57, 59-62 of 63; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: delegat, observer, lobbyist, conflict of interest, UNFCCC, defin, we understand, refers to, proxy, indicator, limitation, front group, trade association, COP, caveat, inherent, by no means, self-declar, labelled as, Annex. Results: no matches for delegation, delegate, lobbyist (except in link URLs), observer (except a newspaper name) or conflict of interest. 'COP2' matches were mostly 'CO2'. As a result I also read pages 4 (part), 6, 40-43, 56 and 58 (part)."
+}

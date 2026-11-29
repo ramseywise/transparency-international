@@ -1,0 +1,114 @@
+{
+  "id": "ti-2025-corruption-undermines-climate",
+  "citation": {
+    "authors": [
+      "Gvantsa Gverdtsiteli",
+      "Roberto Martinez B. Kukutschka"
+    ],
+    "year": 2025,
+    "title": "How corruption undermines global climate efforts",
+    "venue_or_publisher": "Transparency International (Transparency.org, News)",
+    "doi_or_url": "https://www.transparency.org/en/news/how-corruption-undermines-global-climate-efforts",
+    "type": "web article / news analysis (saved as PDF print, accessed 25/11/2026)",
+    "peer_reviewed": "no"
+  },
+  "question": "How corruption and undue influence undermine climate action: climate policy and negotiations, climate finance, climate justice, and the safety of environmental activists, with reference to the Corruption Perceptions Index 2024.",
+  "data": "Corruption Perceptions Index 2024 scores, compared with Yale's 2024 Environmental Performance Index (Environmental Health and mitigation subcomponents) and the ND-GAIN Country Index (readiness to adapt). It also cites secondary figures: Global Witness counts of environmental defenders killed since 2012, the Organized Crime Index, Climate Policy Initiative, the IPCC 2022 report, and country case examples. It gives no sample sizes or primary participant data for COP.",
+  "method": "Descriptive comparison (figures) of CPI scores against environmental and adaptation-readiness indices, plus illustrative country cases and cited secondary evidence. The article gives no method for counting or classifying COP participants. The COP28 fossil fuel lobbyist claim is stated without a stated source or method.",
+  "definitions": [],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "Countries with better CPI scores tend to perform better at preserving healthy environments.",
+      "quote": "countries with a better Corruption Perceptions Index (CPI) score tend to perform better at preserving healthy environments, according to data from the Environmental Performance Index",
+      "page": 2
+    },
+    {
+      "claim": "The fossil fuel industry exerts undue influence on international climate negotiations. The authors say weak conflict-of-interest provisions let its lobbyists take part in UN climate talks.",
+      "quote": "The absence of robust provisions around conflict of interest made it easier for their lobbyists to slip under the radar, participate in UN climate talks and secure outcomes that benefited their industries",
+      "page": 3
+    },
+    {
+      "claim": "A record number of fossil fuel lobbyists attended COP28. The number was larger than the total participants from the 10 countries most affected by climate change. No figure or source is given.",
+      "quote": "a record number of fossil fuel lobbyists were present. This is more than the total number of participants from the 10 countries most afected by climate change",
+      "page": 3
+    },
+    {
+      "claim": "Fossil fuel companies and car manufacturers have obstructed climate governance through lobbying, conflicts of interest, revolving doors, regulatory capture and bribery.",
+      "quote": "particularly fossil fuel companies and car manufacturers, have lobbied policymakers and relied on conflicts of interest, revolving doors, regulatory capture and outright bribery to obstruct climate governance",
+      "page": 3
+    },
+    {
+      "claim": "The UNFCCC and COP operate independently of anti-corruption mechanisms such as UNCAC. Transparency mechanisms in climate finance are fragmented and largely voluntary.",
+      "quote": "the Conference of the Parties (COP) operate independently from other mechanisms designed to address corruption at national and international levels, such as the UN Convention against Corruption (UNCAC).",
+      "page": 6
+    },
+    {
+      "claim": "Between 2012 and 2021, the top ten recipients of climate finance scored below the CPI global average.",
+      "quote": "Between 2012 and 2021, the top ten recipients of climate finance scored under the CPI global average of 43.",
+      "page": 5
+    },
+    {
+      "claim": "Almost all of the more than 2,000 killings of environmental defenders since 2012 (Global Witness) occurred in countries with CPI scores below 50.",
+      "quote": "over 2,000 environmental defenders have been murdered globally since 2012. Almost all these killings took place in countries with CPI scores below 50.",
+      "page": 7
+    },
+    {
+      "claim": "Recommendation, not a finding: the authors call for conflict-of-interest mechanisms, such as declarations of interests and lobbying registers, at UNFCCC and COP.",
+      "quote": "Establishing mechanisms to detect and manage conflicts of interest (such as through declarations of interests and lobbying registers) is essential in global climate fora like UNFCCC and COP.",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The COP28 fossil fuel lobbyist claim gives no number, no source, and no definition of who counts as a fossil fuel lobbyist. Hyperlinks in the web original may have pointed to sources, but they are not preserved in this text.",
+      "stated_by_authors": false,
+      "quote": "a record number of fossil fuel lobbyists were present",
+      "page": 3
+    },
+    {
+      "point": "The CPI-environment links are shown as correlations only. The article does not claim or test causation.",
+      "stated_by_authors": false,
+      "quote": "The graphic shows the correlation between Transparency International’s Corruption Perception’s Index and two subcomponents of the Environmental performance Index",
+      "page": 2
+    },
+    {
+      "point": "The authors name no limitations. This is a short advocacy article from TI itself, not a research study.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Corruption Perceptions Index 2024",
+      "what_it_is": "TI's country corruption perception scores (0-100), used throughout the article",
+      "page": 4
+    },
+    {
+      "name": "2024 Environmental Performance Index (Yale Center for Environmental Law & Policy)",
+      "what_it_is": "Environmental Health (HLT) and mitigation (PCC) subcomponents, compared with CPI in Figure 1",
+      "page": 2
+    },
+    {
+      "name": "ND-GAIN Country Index (University of Notre Dame)",
+      "what_it_is": "Readiness to adapt to climate change, compared with CPI in Figure 2",
+      "page": 6
+    },
+    {
+      "name": "Global Witness data on environmental defenders",
+      "what_it_is": "Count of environmental defenders killed since 2012",
+      "page": 7
+    },
+    {
+      "name": "Organized Crime Index",
+      "what_it_is": "Cited to show environmental crime is concentrated in countries with CPI below 50",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "context",
+    "Q2"
+  ],
+  "pages_read": "whole source (2862 words). All 38 passages read, pp. 1-8 of the printed web page. I searched the full text for defin, we understand, refers to, means, proxy, indicator, limitation, delegat, observer, badge and classif. The only match was 'means' (p.8, 'a means to improve quality'), which I had already read. The article contains no definitions, proxies or stated limitations."
+}

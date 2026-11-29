@@ -1,0 +1,234 @@
+{
+  "id": "gulden-2025-tracing-sources-of-funds",
+  "citation": {
+    "authors": [
+      "Lindsey E. Gulden",
+      "Charles Harvey"
+    ],
+    "year": 2025,
+    "title": "Tracing sources of funds used to lobby the US government about carbon capture, use, and storage",
+    "venue_or_publisher": "Environmental Science and Policy 171, 104171 (Elsevier)",
+    "doi_or_url": "https://doi.org/10.1016/j.envsci.2025.104171",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Who paid for US federal lobbying on carbon capture, use and storage (CCUS) and related subjects from 2005 to 2024, broken down by organisation and sector, and in particular how much came from the fossil fuel sector compared with 'hard-to-abate' industries.",
+  "data": "US federal lobbying disclosures filed under the Lobbying Disclosure Act (US Senate LDA database, queried through its API, accessed January 2025), 2005-2024. Result: $954 million (2024 USD) in CCUS lobbying and at least 54,243 contacts with government agencies. Code and the pre- and post-processed datasets are public on GitHub.",
+  "method": "Exhaustive keyword and rule-based query of lobbying activity descriptions. An activity counts as CCUS if it meets one of five conditions: CCUS terms or adjacent technologies (Table A.1); names of CCUS-focused bills (Table A.2); bill numbers for the matching Congress; Federal Register citations of CCUS rules; or a filer whose sole or primary business is CCUS or fossil-based hydrogen. Each filing's dollars are split across its activities in proportion to the number of lobbyist listings. Dollars are adjusted to 2024 USD with CPI. Organisation names are standardised, and subsidiaries and merged firms are grouped under the current parent. Each organisation is assigned by hand to a detailed sector, using its own website and public descriptions, and the detailed sectors are grouped into general sectors (FOSSIL-FUEL, POWER-UTILITIES, CHEMICALS, BUSINESS-ADVOCACY, Fossil-Fuel Adjacent, OTHER, etc.; Table A.3). Mixed utilities go to 'renewable energy' if renewables are a non-negligible and growing share. Indirect fossil fuel ties of non-fossil organisations (funding, board members) are assessed qualitatively from secondary sources.",
+  "definitions": [
+    {
+      "term": "CCUS lobbying activity",
+      "definition": "A lobbying activity whose description meets one or more of five conditions: CCUS terms, CCUS legislation names, CCUS bill numbers, CCUS Federal Register rules, or a filer whose primary business is CCUS or fossil-based hydrogen.",
+      "quote": "If a lobbying activity's description met one or more of the following five conditions, we identified the lobbying efforts described to have covered CCUS",
+      "page": 3
+    },
+    {
+      "term": "traditional fossil-fuel sector",
+      "definition": "Oil and gas E&P, petrochemicals, refining, oilfield services, midstream and pipelines, and coal- and gas-fired power generation.",
+      "quote": "The traditional fossil-fuel sector, including oil and gas exploration and production, petrochemicals, petroleum refining, oilfield services, midstream and pipelines, and coal- and gas-fired power generation",
+      "page": 4
+    },
+    {
+      "term": "industries that indirectly profit from fossil fuels",
+      "definition": "Industries that benefit indirectly from fossil fuel sales or combustion, for example the traditional automotive industry and maritime shipping. Grouped with the traditional sector for the 89% figure.",
+      "quote": "Traditional fossil-fuel companies combined with those industries that indirectly profit from fossil fuels (e.g., the traditional automotive in­ dustry, maritime shipping) account for 89 % of the lobbying efforts",
+      "page": 4
+    },
+    {
+      "term": "fossil fuel-linked organisations (abstract)",
+      "definition": "Organisations that directly or indirectly benefit from fossil fuel sales or combustion.",
+      "quote": "Organizations that directly or indirectly benefit from fossil-fuel sales or combustion were responsible for 89 % of CCUS lobbying spending",
+      "page": 1
+    },
+    {
+      "term": "contact",
+      "definition": "At least one lobbyist contacting at least one official in a government agency during a quarter. Multiple contacts within one entity count once.",
+      "quote": "one 'contact' means that at least one lobbyist contacted at least one official in a government agency during a 3-month quarter.",
+      "page": 4
+    },
+    {
+      "term": "greenwashing (cited from Nemes et al. 2022)",
+      "definition": "Dissemination of false or deceptive information about an organisation's environmental strategies, goals, motivations and actions.",
+      "quote": "Nemes et al. (2022) define greenwashing as \"the dissemination of false or deceptive information regarding an organization's environ­ mental strategies, goals, motivations, and actions\".",
+      "page": 6
+    },
+    {
+      "term": "registered lobbyist (US universities)",
+      "definition": "University staff must register as lobbyists only when their goal is to change a bill, law or regulation, not when they are simply educating legislators.",
+      "quote": "they must only register as lobbyists when their goal is to change a bill, law, or regulation.",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "sector membership, including fossil fuel",
+      "indicator": "The organisation's own website and public descriptions, used to assign it to a detailed sector, which is then grouped into a general sector",
+      "quote": "Using companies' own websites and other publicly available de­ scriptions, we assigned each company to a sector (e.g., 'oil and gas', 'air transit','think tanks and issue advocacy', etc.).",
+      "page": 3
+    },
+    {
+      "concept": "corporate identity / grouping",
+      "indicator": "Subsidiaries and merged companies grouped under the current parent, identified from press releases, websites and news",
+      "quote": "We lumped all subsidiaries under the same corporate umbrella: e.g., 'XTO Energy', a subsidiary of Exxon Mobil Corporation, was lumped as part of 'ExxonMobil'.",
+      "page": 3
+    },
+    {
+      "concept": "renewable vs fossil utility",
+      "indicator": "Whether renewables are a non-negligible and growing share of the utility's generation assets",
+      "quote": "we assigned those utilities to the 'renewable energy' sector if renewables were deemed to provide a non-negligible and growing component of their electricity generation assets.",
+      "page": 3
+    },
+    {
+      "concept": "indirect fossil fuel ties of non-fossil organisations",
+      "indicator": "Funding from oil majors, board members with fossil fuel ties, or documented ties in news reports (e.g. US Chamber funded by ExxonMobil, TNC funded by Shell, CATF board members)",
+      "quote": "the Clean Air Task Force (with multiple board members who have ties to fossil-fuel organizations (Clean Air Task Force (CATF), 2024) spent $2.2 million",
+      "page": 5
+    },
+    {
+      "concept": "lobbying effort on a topic",
+      "indicator": "Filing dollars apportioned by the share of lobbyist listings assigned to the activity",
+      "quote": "we apportioned a disclosure document's total dollars reported to individual lobbying activities using the fraction of the total count of lobbyists on the filing disclosure that were assigned to a given lobbying activity.",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "$954 million (2024 USD) was spent lobbying the US federal government on CCUS between 2005 and 2024, $518 million of it since 2019.",
+      "quote": "between January 1, 2005, and December 31, 2024, $954 million were spent to lobby the U.S. federal government about CCUS.",
+      "page": 3
+    },
+    {
+      "claim": "The traditional fossil fuel sector accounted for 77% of CCUS lobbying spending, and 89% with indirect fossil fuel beneficiaries included.",
+      "quote": "was responsible for 77 % of the total expenditures dedicated to direct lobbying of the federal government about CCUS since 2005.",
+      "page": 4
+    },
+    {
+      "claim": "Fifteen organisations, led by Occidental, Southern Company and ExxonMobil, accounted for half of the spending, and all have direct fossil fuel ties.",
+      "quote": "half of the CCUS lobbying has been done by just fifteen organizations, all of which have direct ties to fossil fuels",
+      "page": 4
+    },
+    {
+      "claim": "Hard-to-abate industries spent only 3% ($6.1M) on CCUS lobbying.",
+      "quote": "made up only 3 % of all dollars used to lobby the U.S. federal government about CCUS.",
+      "page": 5
+    },
+    {
+      "claim": "Most of the largest CCUS lobbyists in other sectors (business advocacy groups, NGOs, think tanks, universities) have ties to the fossil fuel industry.",
+      "quote": "most of the 'other sector' organizations with the largest CCUS lobbying expenditures maintain ties to the fossil-fuel industry.",
+      "page": 5
+    },
+    {
+      "claim": "Business advocacy groups spent $24.8M on CCUS lobbying, the US Chamber of Commerce $17M of it.",
+      "quote": "the US Chamber of Commerce, a business advocacy group generously supported by oil majors such as ExxonMobil (ExxonMobil, 2024), spent $17 million",
+      "page": 5
+    },
+    {
+      "claim": "Lobbying waves coincided with CCUS legislative results (45Q in 2008, the IRA).",
+      "quote": "The timing of CCUS lobbying coincides with significant legislative results.",
+      "page": 3
+    },
+    {
+      "claim": "(Authors' argument, not a measured finding) Promoting CCUS as a climate solution is greenwashing, and partnerships with NGOs and universities create a facade of cross-sector consensus.",
+      "quote": "Our work provides substantial evidence that the narrative of hard-to-abate industries wanting and needing CCUS is part of a greenwashing campaign",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Vague activity descriptions mean some CCUS lobbying is missed, for example mixed bills and SAF or bioenergy, so the totals are conservative.",
+      "stated_by_authors": true,
+      "quote": "Many descriptions of lobbying activities did not provide sufficient detail for us to definitively identify CCUS as a topic of discussion.",
+      "page": 3
+    },
+    {
+      "point": "Lobbying on CCUS does not show whether an organisation was for or against it.",
+      "stated_by_authors": true,
+      "quote": "Simply being identified as having lobbied about CCUS can not alone characterize an organization's sentiment toward the technology.",
+      "page": 3
+    },
+    {
+      "point": "The utility sector rule may overstate the number of renewable energy companies (NextEra is classified as renewable although about half of its power comes from gas).",
+      "stated_by_authors": true,
+      "quote": "This approach resulted in a categorization that could be consid­ ered to overestimate the number of 'renewable energy' companies involved in CCUS lobbying.",
+      "page": 3
+    },
+    {
+      "point": "A causal link between lobbying and legislation cannot be proven.",
+      "stated_by_authors": true,
+      "quote": "It is rarely possible to prove that specific legislation passed because of a particular lobbying effort",
+      "page": 6
+    },
+    {
+      "point": "A contact counts one per agency per quarter, so the number of contacts is understated.",
+      "stated_by_authors": true,
+      "quote": "Multiple contacts of a single official and contacts of multiple officials within a single government entity both show up in this dataset as a 'single' contact.",
+      "page": 4
+    },
+    {
+      "point": "Sector assignment is a hand judgement from websites. No inter-coder check or validation is reported, and the 'indirect ties' assessment is qualitative and based on selected examples. (Reader's observation; no passage found stating this.)",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Competing interests: the corresponding author formerly worked at ExxonMobil and is suing it, and the co-author does paid expert testimony for the Massachusetts AG.",
+      "stated_by_authors": true,
+      "quote": "Lindsey Gulden (corresponding author) previously worked for Exxon Mobil Corporation and is suing the company for wrongful termination under Sarbanes Oxley.",
+      "page": 7
+    },
+    {
+      "point": "US federal lobbying only, not COP or UNFCCC participation.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "US Senate Lobbying Disclosure Act database / API (lda.senate.gov)",
+      "what_it_is": "Quarterly federal lobbying disclosures: client, spending, activity descriptions, lobbyists, agencies contacted",
+      "page": 17
+    },
+    {
+      "name": "Table A.1 Terms indicating CCUS",
+      "what_it_is": "Representative keyword list; the full list is in the code",
+      "page": 7
+    },
+    {
+      "name": "Table A.2 CCUS legislation",
+      "what_it_is": "CCUS-focused bills by Congress, used for matching",
+      "page": 8
+    },
+    {
+      "name": "Table A.3 Organisations by sector",
+      "what_it_is": "Every organisation found lobbying on CCUS, with its detailed sector and general sector (e.g. FOSSIL-FUEL, Fossil-Fuel Adjacent)",
+      "page": 9
+    },
+    {
+      "name": "Table A.4 CCUS lobbying by sector",
+      "what_it_is": "Total spending per detailed and general sector, 2005-2024",
+      "page": 13
+    },
+    {
+      "name": "Table A.5 Top 50 organisations",
+      "what_it_is": "Largest CCUS lobbyists, with sector and the CCUS share of their lobbying",
+      "page": 14
+    },
+    {
+      "name": "GitHub leg-up repository (lindseygulden/leg-up, projects/lobbying)",
+      "what_it_is": "Query and processing code, with links to the pre- and post-processed datasets",
+      "page": 7
+    },
+    {
+      "name": "Data for Progress 2023",
+      "what_it_is": "Cited source on fossil fuel funding of universities",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 34 of 147 passages, 3996 of 13468 words, from pages 1-9, 15-17 of 18; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text for: defin, we consider/deem/classif, sector, indirect, limitation, proxy, indicator, assign, categor, inflation/adjust. As a result read: p.2 (LDA background), p.3 full (sections 2.1-2.5, including the limitations, apportioning and sector assignment), p.4 (section 3.2 fossil-fuel sector definition), p.5 (section 3.4 and the discussion), p.6 (discussion), and the Table A.4 headers on p.13-14. Did not read all rows of Tables A.3 and A.5 (pp.9-15) or the full reference list."
+}

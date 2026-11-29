@@ -1,0 +1,194 @@
+{
+  "id": "doi-10-1007-s10584-018-2241-z",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle"
+    ],
+    "year": 2018,
+    "title": "The climate lobby: a sectoral analysis of lobbying spending on climate change in the USA, 2000 to 2016",
+    "venue_or_publisher": "Climatic Change 149:289–303 (Springer Nature)",
+    "doi_or_url": "https://doi.org/10.1007/s10584-018-2241-z",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How much was spent on lobbying the U.S. Congress on climate change legislation from 2000 to 2016, which sectors spent it, and whether spending tracks the introduction and likelihood of passage of major climate legislation.",
+  "data": "Quarterly lobbying reports filed under the 1995 Lobbying Disclosure Act, downloaded from the Center for Responsive Politics (Open Secrets) website: the LobbyIssues and Lobbying files, matched to make 1,934,446 records for 1988-2016. A keyword search found 64,162 climate-related reports. Spending was analysed for 2000-2016. Further data: congressional hearings on climate change (Lexis-Nexis Congressional), climate bills (Center for Climate and Energy Solutions summary), the party make-up of each Congress, and major legislative efforts as identified by McGarity (2014).",
+  "method": "Climate-related reports were found by a sequential keyword search of the lobbying descriptions (climate change, global warming, greenhouse, Keystone, renewable energy, carbon, clean energy, Kyoto, cap and trade, CAFE, fuel economy, renewable electricity). For each sector and year, the share of climate-relevant reports was calculated, and that year's sector spending was apportioned by that share. Sectors are those defined by Open Secrets. Seven key sectors were compared using Drutman's 'comparative power ratio'. Peak business associations plus the transportation, utility and fossil fuel sectors were combined and compared with environmental organisations plus renewable energy. Spending was then compared by Congress with the number of hearings, the number of bills and party control. Dollar figures are in 2016 values. Full methods are in the supplemental material, which was not in the text supplied.",
+  "definitions": [
+    {
+      "term": "lobbying (classical)",
+      "definition": "Milbrath's definition: communication by someone other than a citizen acting on his own behalf, directed to a government decision-maker, meant to influence a decision.",
+      "quote": "the stimulation and transmission of a communication, by which someone other than a citizen acting on his own behalf, directed to a governmental decision-maker, with the hope of influencing his decision.",
+      "page": 3
+    },
+    {
+      "term": "lobbying (as used in this paper)",
+      "definition": "A narrow working definition: advocacy aimed at government or legislators, carried out by actors with or on behalf of a group or organisation.",
+      "quote": "directed at government/legislators and carried out by actors with or on behalf of a group or organizations",
+      "page": 4
+    },
+    {
+      "term": "lobbying contact (legal, Lobbying Disclosure Act 1995)",
+      "definition": "Any oral or written communication to a covered executive or legislative branch official, made on behalf of a client, about federal legislation, rules, policy, programmes, contracts or nominations.",
+      "quote": "The term ‘lobbying contact’ means any oral or written communication (including an electronic communication) to a covered executive branch official or a covered legislative branch official that is made on behalf of a client",
+      "page": 5
+    },
+    {
+      "term": "governing network",
+      "definition": "Grossmann's term for the organisational and political actors that regularly take part in policymaking and are largely responsible for it.",
+      "quote": "the organizational and political actors that regularly engage and are largely responsible for policymaking (2014: 183)",
+      "page": 3
+    },
+    {
+      "term": "comparative power ratio",
+      "definition": "Drutman's metric for comparing the relative lobbying power of sectors. Here it is the ratio of total direct climate lobbying spending between two groups of sectors.",
+      "quote": "Figure 6 shows the comparative power ratio, as defined by ratio of total direct climate lobbying expenditures.",
+      "page": 9
+    },
+    {
+      "term": "organisational sector (including fossil fuel sector)",
+      "definition": "Sector categories were taken from Open Secrets, not defined by the author. The paper does not say which industries or companies make up the 'fossil fuel' sector.",
+      "quote": "the percentage of climate-change-relevant lobbying reports was calculated for each organizational sector (as defined by the Open Secrets web site) by year",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "climate lobbying",
+      "indicator": "A lobbying report whose issue description contains one of 12 climate-related keywords",
+      "quote": "utilizing a sequential key word search of the description of the nature of lobbying, lobbying reports that were associated with climate change were identified.",
+      "page": 6
+    },
+    {
+      "concept": "climate lobbying spending per sector",
+      "indicator": "Each sector's total lobbying spending, multiplied by its yearly share of climate-relevant reports",
+      "quote": "the spending for each sector by year was apportioned based on this percentage.",
+      "page": 6
+    },
+    {
+      "concept": "fossil fuel-linked / industry sector membership",
+      "indicator": "The sector code that Open Secrets assigns to each lobbying organisation",
+      "quote": "(as defined by the Open Secrets web site)",
+      "page": 6
+    },
+    {
+      "concept": "relative lobbying power / influence",
+      "indicator": "The ratio of direct climate lobbying spending between groups of sectors",
+      "quote": "This metric, defined as the Bcomparative power ratio,^ allows for a comparison of the relative organizational power and influence of various sectors in the lobbying arena.",
+      "page": 9
+    },
+    {
+      "concept": "salience of pending legislation",
+      "indicator": "The number of congressional hearings on climate change, the number of climate bills, and party control of each Congress",
+      "quote": "data on congressional activity related to climate change was compiled in three areas: (1) congressional hearings on climate change, obtained from Lexis-Nexus Congressional; (2) bills related to climate change",
+      "page": 10
+    }
+  ],
+  "findings": [
+    {
+      "claim": "From 2000 to 2016, more than $2 billion was spent on climate lobbying, 3.9% of all lobbying spending.",
+      "quote": "over the 16year period from 2000 to 2016, more than $2 billion was expended on climate lobbying. This figure represented 3.9% of total lobbying expenditures.",
+      "page": 13
+    },
+    {
+      "claim": "Climate lobbying peaked in 2009 at $362 million, more than 9% of all lobbying that year.",
+      "quote": "peaking in 2009 at $362 million, and amounted to more than 9% of total lobbying expenditures for that year.",
+      "page": 7
+    },
+    {
+      "claim": "Electrical utilities spent the most ($554m, 26.4%), followed by fossil fuels ($370m) and transportation ($252m).",
+      "quote": "This was followed by the fossil fuel sector, with total expenditures of $370 million, and the transportation sector, at $252 million.",
+      "page": 7
+    },
+    {
+      "claim": "231 industry types that fit no larger category made up 30% of spending ($628m). Each was under 2%, and they were left out of the trend analysis.",
+      "quote": "These organizational types accounted for lobbying expenditures of $628 million, or 30% of the total during this period.",
+      "page": 7
+    },
+    {
+      "claim": "Fossil fuel-related sectors outspent environmental organisations and renewable energy by about 10 to 1.",
+      "quote": "Environmental organizations and the renewable energy sector lobbying expenditures were dwarfed by a ratio of 10:1 by the spending of the sectors engaged in the supply and use of fossil fuels.",
+      "page": 13
+    },
+    {
+      "claim": "Environmental organisations and renewable energy never exceeded 5% of total spending in any year, except briefly in 2002.",
+      "quote": "neither of these sectors accounted for more than 5% of total lobbying spending in any year, with one brief exception in 2002.",
+      "page": 9
+    },
+    {
+      "claim": "Lobbying spending rose and fell with the chance of climate legislation passing, and with the number of bills and hearings.",
+      "quote": "lobbying expenditures correspond to the number of bills introduced addressing climate change issues and the number of Congressional hearings on these topics.",
+      "page": 13
+    },
+    {
+      "claim": "Positions within a sector differ; sectors are not monolithic (the author's interpretation, drawn from the literature).",
+      "quote": "Different industry sectors are not monolithic, and thus a dichotomous approach to studying political conflicts and lobbying levels among sectors is neither empirically correct nor likely efficacious.",
+      "page": 13
+    },
+    {
+      "claim": "The author recommends (a recommendation, not a finding) corporate-level research that links legislative impact, positions taken and lobbying effort.",
+      "quote": "To extend this research, more detailed analysis of lobbying at the corporate level is needed.",
+      "page": 14
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Covers only reported direct lobbying. It leaves out lobbyists below the reporting threshold, grassroots mobilisation, media and PR work, so the figures are a conservative estimate.",
+      "stated_by_authors": true,
+      "quote": "direct lobbying expenditures provided in these reports represent a conservative estimate of the total expenditures involved in attempting to influence legislative outcomes.",
+      "page": 6
+    },
+    {
+      "point": "Sector-level analysis cannot show the positions organisations took. Splitting sectors into for and against is problematic, and studying individual organisations is out of scope.",
+      "stated_by_authors": true,
+      "quote": "the dichotomization of lobbying interests for or against climate legislation based on sectors is problematic. Any analysis on this basis requires a detailed study of individual organizational behaviors and is beyond the scope of this analysis",
+      "page": 6
+    },
+    {
+      "point": "Spending alone does not measure influence. The paper does not assess the effect of lobbying on outcomes.",
+      "stated_by_authors": true,
+      "quote": "Determination of the impact of lobbying is well beyond the scope of this descriptive summary.",
+      "page": 12
+    },
+    {
+      "point": "30% of climate lobbying spending, from 231 unclassified industry types, was left out of the trend analysis.",
+      "stated_by_authors": true,
+      "quote": "Thus, these data were not carried forward into the trend analysis.",
+      "page": 7
+    },
+    {
+      "point": "Volunteer lobbying by nonprofits is not counted in the environmental organisations' figure.",
+      "stated_by_authors": true,
+      "quote": "This figure does not count volunteer lobbying activities, such as those conducted by nonprofit organizations.",
+      "page": 13
+    },
+    {
+      "point": "Reader's note: the paper covers U.S. Congress lobbying only and says nothing about COP or UNFCCC delegations, badges or observers. Sector membership depends on Open Secrets' coding, which the paper does not describe. Keyword matching and apportioning by share of reports may misassign spending. The paper does not discuss this risk.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Open Secrets (Center for Responsive Politics) LobbyIssues and Lobbying files",
+      "what_it_is": "Lobbying Disclosure Act reports coded electronically since 1998, with Open Secrets sector codes. The source of all spending data.",
+      "page": 6
+    },
+    {
+      "name": "Supplemental material (Tables S-3, S-4)",
+      "what_it_is": "The full method for building the dataset, annual totals and sector-by-year spending. Not included in the text supplied.",
+      "page": 6
+    },
+    {
+      "name": "Table 1 (congressional activity)",
+      "what_it_is": "Climate hearings (Lexis-Nexis Congressional), bills (Center for Climate and Energy Solutions) and party composition for each Congress, set against lobbying spending",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 30 of 67 passages, 3995 of 7139 words, from pages 1-3, 5-10, 12-14, 16 of 16; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text for: defin, sector (, fossil fuel sector, Open Secrets, supplement, limitation, caveat, proxy, indicator, categor, classif, trade association, means, UNFCCC, COP, delegat, observer, conflict of interest, Table 1, seven sectors. As a result read further passages on p.3 (governing network), p.4 (working definition of lobbying, lobbying tactics), p.5 (literature on climate lobbying), p.6 (no correspondence between sectors and positions), p.7 (the seven key sectors), p.9 (positions vary within sectors), p.13 (limits of measuring lobbying impact) and p.14 (closed nature of lobbying). No COP, UNFCCC, delegation, observer or conflict-of-interest content was found. Pages 11 and 15 (references) were read only where the search matched."
+}

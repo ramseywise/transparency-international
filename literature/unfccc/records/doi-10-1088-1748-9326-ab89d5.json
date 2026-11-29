@@ -1,0 +1,154 @@
+{
+  "id": "doi-10-1088-1748-9326-ab89d5",
+  "citation": {
+    "authors": [
+      "Geoffrey Supran",
+      "Naomi Oreskes"
+    ],
+    "year": 2020,
+    "title": "Addendum to 'Assessing ExxonMobil's climate change communications (1977–2014)' Supran and Oreskes (2017 Environ. Res. Lett. 12 084019)",
+    "venue_or_publisher": "Environmental Research Letters 15 (2020) 119401, IOP Publishing",
+    "doi_or_url": "https://doi.org/10.1088/1748-9326/ab89d5",
+    "type": "journal article (addendum); the PDF also contains the original 2017 letter (Environ. Res. Lett. 12 084019, doi 10.1088/1748-9326/aa815f) on pp. 20-37",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether Exxon, Mobil and ExxonMobil Corp misled the public about anthropogenic global warming (AGW): it compares positions in internal documents, peer-reviewed and non-peer-reviewed publications with those in New York Times advertorials. The 2020 addendum extends the advertorial archive in response to ExxonMobil's critiques. The source is not about COP delegations, UNFCCC participation or the classification of organisations.",
+  "data": "2017 letter: 187 documents from 1977-2014 (32 internal documents, 53 peer-reviewed and 48 'Additional' publications from ExxonMobil's 'Contributed Publications' list, 36 NYT advertorials compiled by PolluterWatch from ProQuest, 18 'Other'). 2020 addendum: two Boolean ProQuest searches of NYT advertisements (1923-2018 keyword search, 1412 documents; 1970-2018 Thursday search, 138 documents). After deduplication, 1448 advertorials from 1924-2013, of which 267 were 'not irrelevant' and 61 expressed a position.",
+  "method": "Manual content analysis. Each document's manifest content is coded for topic, for its position on AGW as real and human-caused, serious and solvable (Endorsement, Impact and Solvable Points rolled up to overall levels), and for mentions of stranded fossil fuel assets. 'Reasonable doubt' is filtered using IPCC dates (1990, 1995). Intercoder reliability is checked on random subsets (percentage agreement and Krippendorff's alpha). In the addendum, eight research assistants screened the advertorials for relevance. Positions are compared across document categories with Fisher's exact test.",
+  "definitions": [
+    {
+      "term": "inside lobbying / outside lobbying",
+      "definition": "Two classes of special interest group spending. Inside lobbying is direct contact with policymakers. Outside lobbying brings public opinion to bear on decision makers. Advertorials are a technique of outside lobbying.",
+      "quote": "inside lobbying is direct access to and contact with those who make and implement public policy, whereas outside lobbying aims to bring the views of the special interest and the pressure of public opinion to bear on decision makers",
+      "page": 33
+    },
+    {
+      "term": "advertorials",
+      "definition": "Paid, editorial-style advertisements on the NYT Op-Ed page.",
+      "quote": "available advertorials—paid, editorial-style advertisements on the Op-Ed page of the NYT—published by Mobil and ExxonMobil Corp",
+      "page": 3
+    },
+    {
+      "term": "document categories",
+      "definition": "Documents are binned by how accessible they are to the public.",
+      "quote": "The documents are binned into four categories as shown in table 1: Internal, Peer-Reviewed, Non-Peer-Reviewed, and Advertorial. This allows us to distinguish communications according to degree of accessibility",
+      "page": 22
+    },
+    {
+      "term": "stranded assets discussion",
+      "definition": "Two kinds of mention are recognised: qualitative links between fossil fuels and greenhouse gas limits, and explicit carbon-budget quantification.",
+      "quote": "(i) Implicit, qualitative connections between fossil fuel reserves/resources/use and either greenhouse gas limits or possible climate mitigation policies; and (ii) explicit quantiﬁcations of 'cumulative emissions' and/or 'carbon budgets'",
+      "page": 30
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "mainstream climate science (benchmark for misleading statements)",
+      "indicator": "IPCC conclusions and ExxonMobil's own science",
+      "quote": "Using as proxies for mainstream climate science both the conclusions of the IPCC (our analysis filters for 'reasonable' doubt—see [1]) and the science of Exxon and ExxonMobil Corp itself",
+      "page": 15
+    },
+    {
+      "concept": "reasonable versus unreasonable doubt",
+      "indicator": "publication date relative to the IPCC's first conclusions (1990 real; 1995 human-caused)",
+      "quote": "in documents published on or before 1990, we exempt expressions of doubt that AGW is real",
+      "page": 22
+    },
+    {
+      "concept": "AGW-relevant advertorials",
+      "indicator": "NYT ads naming Mobil/Exxon/ExxonMobil plus one of 13 AGW keywords, then manual relevance binning",
+      "quote": "refer to 'Mobil' or 'Exxon' or 'ExxonMobil' and to one or more of 13 keywords pertaining to AGW",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "From 1989 to 2004, Mobil and ExxonMobil advertorials overwhelmingly expressed doubt, while peer-reviewed and internal documents mostly acknowledged AGW.",
+      "quote": "between 1989–2004, Mobil and ExxonMobil Corp advertorials overwhelmingly expressed doubt about AGW as real and human-caused, serious, and solvable",
+      "page": 13
+    },
+    {
+      "claim": "Over 1989-2004, 72% of the advertorials that took a position expressed 'Doubt'.",
+      "quote": "72% (28/39) take the position of 'Doubt'",
+      "page": 7
+    },
+    {
+      "claim": "Stranded assets are mentioned in 24 internal and academic documents and in no advertorial.",
+      "quote": "the threat of stranded assets is recognized in internal and academic documents, but never mentioned in advertorials",
+      "page": 13
+    },
+    {
+      "claim": "After 2004, advertorial 'acknowledgments' were mostly implicit and framed as 'risk'.",
+      "quote": "in no case does ExxonMobil Corp state that climate change is real and human-caused",
+      "page": 13
+    },
+    {
+      "claim": "Mobil was an active member of the American Petroleum Institute, which was aware early on of AGW dangers.",
+      "quote": "Mobil was also an active member of the American Petroleum Institute (API), and numerous documents record API's early awareness",
+      "page": 15
+    },
+    {
+      "claim": "The authors judge the communications misleading but make no legal finding.",
+      "quote": "we judge that ExxonMobil's AGW communications were misleading; we are not in a position to judge whether they violated any laws",
+      "page": 34
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Some advertorials may have been missed.",
+      "stated_by_authors": true,
+      "quote": "Despite our comprehensive search, additional unidentified advertorials may, of course, exist.",
+      "page": 3
+    },
+    {
+      "point": "Textual coding is subjective.",
+      "stated_by_authors": true,
+      "quote": "We acknowledge that textual analysis is inherently subjective: words have meaning in context. Particular coding assignments may therefore be debatable",
+      "page": 33
+    },
+    {
+      "point": "Only NYT advertorials are covered. Other communications, including those from funded lobbyists and think-tanks, are excluded.",
+      "stated_by_authors": true,
+      "quote": "third-party communications (for example, from lobbyists, think-tanks, and politicians funded by ExxonMobil). These documents are potentially important, but are not the focus of the present study.",
+      "page": 21
+    },
+    {
+      "point": "The new non-peer-reviewed documents in the addendum were not systematically coded.",
+      "stated_by_authors": true,
+      "quote": "we do not systematically assess their positions using content analysis",
+      "page": 3
+    },
+    {
+      "point": "Relevance only for this study: the source covers corporate communications, not COP participation, badges, delegations or the identification of fossil fuel organisations. A full-text search found no mention of UNFCCC, COP, delegates, observers or conflict of interest (except the authors' own declaration).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Exxon Mobil Contributed Publications list",
+      "what_it_is": "ExxonMobil's list of peer-reviewed and 'Additional' publications, used as the document source",
+      "page": 22
+    },
+    {
+      "name": "PolluterWatch advertorial collection (ProQuest)",
+      "what_it_is": "Compiled NYT Mobil/ExxonMobil advertorials",
+      "page": 21
+    },
+    {
+      "name": "Climate Files archive (Climate Investigations Center)",
+      "what_it_is": "Archive of internal and other company documents",
+      "page": 3
+    },
+    {
+      "name": "Supplementary information (stacks.iop.org/ERL/15/119401/mmedia; ERL/12/084019/mmedia)",
+      "what_it_is": "Coding scheme details, reliability and table S4 listing the advertorials; not in this text",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 40 of 265 passages, 3999 of 25739 words, from pages 1-5, 10-11, 13, 17-18, 20-22, 25, 27, 29-33, 35 of 37; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: UNFCCC, COP, delegat, observer, lobby, conflict of interest, classif, defin, limitation, we understand, refers to, proxy, indicator, reliab, coded/coding. UNFCCC/COP/delegat/observer/classif: no matches. Lobby matched pp. 21 and 33; conflict of interest only in the acknowledgments. As a result, also read pp. 3, 4, 5-7, 13-15, 21-22, 26 (stranded-assets method passage) and 33-34."
+}

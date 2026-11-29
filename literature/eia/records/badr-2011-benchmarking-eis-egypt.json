@@ -1,0 +1,216 @@
+{
+  "id": "badr-2011-benchmarking-eis-egypt",
+  "citation": {
+    "authors": [
+      "El-Sayed A. Badr",
+      "Ashraf A. Zahran",
+      "Matthew Cashmore"
+    ],
+    "year": 2011,
+    "title": "Benchmarking performance: Environmental impact statements in Egypt",
+    "venue_or_publisher": "Environmental Impact Assessment Review 31 (2011) 279–285, Elsevier",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2010.10.004",
+    "type": "journal article (short paper)",
+    "peer_reviewed": "yes"
+  },
+  "question": "How well the Egyptian EIA process works in practice, judged by the quality of environmental impact statements (EISs), and which variables affect EIS quality. Bears on Q2 (effectiveness and report quality measurement) and partly Q3 (public consultation; how the review agency handles poor EISs).",
+  "data": "45 EISs for Category C (full-EIA) projects produced 2000–2007, taken from the archive of the Egyptian Environmental Affairs Agency (EEAA). That is 3.12% of the 1,440 Category C EISs submitted in that period. By sector: industry 10, energy 10, tourism 10, infrastructure 8, landfill 4, agriculture 3. The authors also recorded publication date, length, language and consultant type.",
+  "method": "Quality review with the amended Lee and Colley Environmental Statement Review Package (Lee et al., 1999). The authors added category 1.6 (environmental legislation and standards) and sub-category 3.3.3 (environmental management plan). Grades A–F are given across a hierarchy of 4 review areas, their categories and sub-categories. A–C counts as satisfactory and D–F as unsatisfactory. Two researchers reviewed each EIS independently, then agreed a consensus mark. The authors aimed for a random representative sample, but availability limited it. They report correlations of quality with year and length, and compare quality by project type, consultant type and language.",
+  "definitions": [
+    {
+      "term": "environmental impact assessment (EIA)",
+      "definition": "A process that assesses a proposed development's potential environmental impacts early in decision-making (cited from Glasson et al., 2005).",
+      "quote": "Environmental impact assessment (EIA) is a process by which the potential environmental impacts of a proposed development are assessed at an early stage of decision-making in order to promote sound environmental management",
+      "page": 1
+    },
+    {
+      "term": "effectiveness of an EIA system",
+      "definition": "Whether EIA improves environmental protection, decision making and sustainable development (cited from Glasson et al., 2005).",
+      "quote": "The effectiveness of an EIA system in any nation is tested by whether EIA results in improved environmental protection, better decision making and sustainable development",
+      "page": 1
+    },
+    {
+      "term": "satisfactory / unsatisfactory EIS",
+      "definition": "An overall grade of A, B or C is satisfactory; D, E or F is unsatisfactory.",
+      "quote": "satisfactory (i.e. those receiving an overall score of A, B or C) and unsatisfactory (i.e. those receiving an overall score of D, E or F)",
+      "page": 3
+    },
+    {
+      "term": "good / borderline / poor EIS",
+      "definition": "A or B is good, C or D is borderline, E or F is poor.",
+      "quote": "good (a score of A or B), borderline (a score of C or D) and poor (a score of E or F)",
+      "page": 3
+    },
+    {
+      "term": "grades A–F (Lee and Colley)",
+      "definition": "From A, tasks well performed, to F, very unsatisfactory.",
+      "quote": "A Relevant tasks well performed, no important tasks left incomplete. B Generally satisfactory and complete, only minor omissions and inadequacies. C Can be considered just satisfactory despite omissions and/or inadequacies.",
+      "page": 2
+    },
+    {
+      "term": "Category C project (Egypt screening)",
+      "definition": "Projects that always have the potential for significant impacts and need a full EIA study.",
+      "quote": "Category C: projects which, due their nature, always have the potential for signiﬁcant environmental impacts and require the completion of an EIA study",
+      "page": 2
+    },
+    {
+      "term": "aggregated vs disaggregated EIS quality studies",
+      "definition": "Aggregated studies look at overall quality or quality by project type. Disaggregated studies look at individual environmental components or specific tasks.",
+      "quote": "Aggregated approaches consider overall EIS quality or EIS quality for a speciﬁc project type such as landﬁll or roads.",
+      "page": 1
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "performance / effectiveness of the EIA system",
+      "indicator": "Quality of EIS documentation, graded with the Lee and Colley Review Package",
+      "quote": "Reviewing the quality of documentation contained in EISs is used in this study as a good, albeit imperfect, indicator of the performance of the Egyptian EIA process in practice.",
+      "page": 2
+    },
+    {
+      "concept": "EIA effectiveness (in the wider literature)",
+      "indicator": "EIS quality",
+      "quote": "many studies concerning effectiveness have focused on the quality of environmental impact statements (EISs) as an indicator of performance of the EIA process",
+      "page": 1
+    },
+    {
+      "concept": "quality of public consultation",
+      "indicator": "Grade on the public consultation element within review area 2",
+      "quote": "Public consultation practices in the EIA process also appear to be problematic as more than half of the EISs sampled (53%) were unsatisfactory in quality.",
+      "page": 3
+    },
+    {
+      "concept": "rigour of review by the competent authority",
+      "indicator": "Whether the EEAA approved unsatisfactory EISs without asking for further information",
+      "quote": "the EEAA approved half of the unsatisfactory EISs without requesting any further details",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "69% (31 of 45) of the EISs were satisfactory, 35.5% good and 4.5% poor. Only three were graded A overall.",
+      "quote": "The results show that 69% (31) of the EISs sampled were of a satisfactory quality.",
+      "page": 3
+    },
+    {
+      "claim": "Descriptive tasks were done better than scientific ones. Impact prediction, significance evaluation, scoping and alternatives were the weakest.",
+      "quote": "descriptive tasks tend to be performed better than scientiﬁc tasks",
+      "page": 1
+    },
+    {
+      "claim": "Identification and evaluation of key impacts was the weakest review area. Only 40% were satisfactory, and 69% were poor on prediction of impact magnitude.",
+      "quote": "This was the least well performed review area, with only 40% (18) of EISs assessed as satisfactory and 22% (10) assessed as poor",
+      "page": 3
+    },
+    {
+      "claim": "Public consultation is often ignored in practice because the law does not require it. The EEAA has recently begun asking developers to consult before submission.",
+      "quote": "public consultation has often been ignored in practice as it is not a mandatory requirement of the legislation",
+      "page": 3
+    },
+    {
+      "claim": "Consideration of alternatives was the worst-performed category in review area 3, with 58% unsatisfactory. The authors link this to EIA being done late in project design.",
+      "quote": "Consideration of alternatives (review category 3.1) was the worst performed review category, with more than half of the EISs sampled (58%, 25) assessed as unsatisfactory.",
+      "page": 3
+    },
+    {
+      "claim": "The review agency accepted every unsatisfactory EIS: half without asking for more detail, the rest after supplementary information.",
+      "quote": "the rest of the unsatisfactory EISs were accepted after the developer/consultant provided supplementary information",
+      "page": 5
+    },
+    {
+      "claim": "EISs by a single consultant were poorer (50% satisfactory) than those by consultancy firms (81%).",
+      "quote": "EISs prepared by a single consultant were systematically poorer in quality (50%, 9, satisfactory) than those prepared by consultancy ﬁrms (81%, 22, satisfactory).",
+      "page": 5
+    },
+    {
+      "claim": "Quality correlates strongly with length (+0.68) and only weakly with year (+0.17).",
+      "quote": "there is a strong positive correlation (+0.68) between the length of an EIS and its quality in the sampled population",
+      "page": 4
+    },
+    {
+      "claim": "EISs in English were better than EISs in Arabic (78.5% vs 53% satisfactory).",
+      "quote": "EISs written in English were systematically higher in quality (78.5%, 22, satisfactory) than those written in Arabic (53%, 9, satisfactory)",
+      "page": 5
+    },
+    {
+      "claim": "Quality varied by sector: infrastructure 87.5%, energy and industry 80%, tourism and landfill 50%, agriculture 33% satisfactory. Energy EISs were the best, with 70% graded good.",
+      "quote": "EISs for energy and industrial projects were particularly good in quality, with 70% (7) and 40% (4) of EISs assessed as good respectively.",
+      "page": 4
+    },
+    {
+      "claim": "Overall quality in Egypt is broadly similar to recent European studies (UK 68%, EU 71% satisfactory).",
+      "quote": "The data indicate that EIS quality in Egypt is broadly similar to the results obtained in the more recent research conducted in other (predominantly European) countries",
+      "page": 4
+    },
+    {
+      "claim": "Egyptian legislation lacks some core elements of a comprehensive EIA process.",
+      "quote": "the Egyptian legislation does not include all the core elements of a comprehensive EIA process",
+      "page": 6
+    },
+    {
+      "claim": "Recommendation (not a finding): give the EEAA resources to commission independent EIS reviews, and accept only EISs from accredited consultants (Law No. 9 of 2009). Other recommendations: SEA, guidance on non-technical summaries, national databases.",
+      "quote": "The EIA centre at EEAA should be given greater ﬁnancial resources so that they can commission independent EIS reviews where necessary",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "EIS quality is an imperfect indicator of EIA system performance.",
+      "stated_by_authors": true,
+      "quote": "a good, albeit imperfect, indicator of the performance of the Egyptian EIA process in practice",
+      "page": 2
+    },
+    {
+      "point": "The EEAA archive is incomplete and poorly catalogued. The sample was constrained by availability and is not fully random (landfill and agriculture especially). It covers only 3.12% of Category C EISs and excludes those before 2000 and after 2007.",
+      "stated_by_authors": true,
+      "quote": "the sample for certain development categories (landﬁll and agriculture) was constrained by the availability of EISs",
+      "page": 2
+    },
+    {
+      "point": "Sector comparisons rest on small samples.",
+      "stated_by_authors": true,
+      "quote": "the data should be interpreted with caution given the small sample for some categories",
+      "page": 4
+    },
+    {
+      "point": "Sector-level conclusions need a larger sample to confirm them.",
+      "stated_by_authors": true,
+      "quote": "further research with a larger EIS sample would be required to conﬁrm this",
+      "page": 6
+    },
+    {
+      "point": "The review package was designed for the UK and adapted only slightly for Egypt.",
+      "stated_by_authors": true,
+      "quote": "Although the Review Package was designed for use in the UK, with primarily a best practice focus",
+      "page": 2
+    },
+    {
+      "point": "Reviewer note: the paper does not address corruption, undue influence, lobbying, conflict of interest, or climate, greenhouse gas or fossil-fuel emissions. A full-text search for these terms found nothing.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Lee and Colley Environmental Statement Review Package (Lee et al., 1999), amended",
+      "what_it_is": "A hierarchical review checklist: 4 review areas and their categories, graded A–F. Full list in Appendix 1.",
+      "page": 6
+    },
+    {
+      "name": "Table 7: Variations in EIS overall quality",
+      "what_it_is": "Comparison of % satisfactory EISs across Lee and Colley studies (Egypt, South Africa, UK, Greece, EU, Ireland)",
+      "page": 4
+    },
+    {
+      "name": "EEAA archive of Category C EISs",
+      "what_it_is": "Source of the 45 EISs reviewed. Per the authors it is incomplete and poorly catalogued.",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 35 of 55 passages, 4000 of 6002 words, from pages 1-7 of 7; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: limitation, imperfect, caution, corrupt, brib, influence, conflict of interest, capture, lobby, political, independen, climate, greenhouse, emission, fossil, transparen, accountab, participation, consultation, defin, refers to, means, proxy, indicator, developer, fee, recommend. As a result I also read the unselected passages on page 1 (aggregated/disaggregated studies, footnote 1), page 2 (legal framework, EEAA role, land reclamation categories), page 4 (5.1 key findings, Table 7, 5.2 project types, 5.3 length), page 5 (language) and page 6 (conclusions and full recommendations). No matches for corruption, political, lobbying, capture, climate, greenhouse, emissions, fossil, transparency or accountability. Page numbers are PDF pages 1–7 (journal pp. 279–285)."
+}

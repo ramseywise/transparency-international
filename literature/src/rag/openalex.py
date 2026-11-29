@@ -76,9 +76,10 @@ def citation_counts(dois: list[str], c: httpx.Client | None = None) -> dict[str,
             r = c.get(API, params={"filter": "doi:" + "|".join(batch), "per-page": 200,
                                    "select": "doi,cited_by_count"})
             r.raise_for_status()
+            asked = set(batch)
             for w in r.json().get("results") or []:
                 doi = doi_of(w.get("doi"))
-                if doi:
+                if doi in asked:  # OpenAlex can answer with a work that was not asked for
                     out[doi] = w.get("cited_by_count")
     finally:
         if own:

@@ -1,0 +1,267 @@
+{
+  "id": "williams-2017-deciding-over-nature",
+  "citation": {
+    "authors": [
+      "Aled Williams",
+      "Kendra Dupuy"
+    ],
+    "year": 2017,
+    "title": "Deciding over nature: Corruption and environmental impact assessments",
+    "venue_or_publisher": "Environmental Impact Assessment Review 65 (2017) 118–124, Elsevier",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2017.05.002",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Which corruption risks arise at each of four stages of a generic EIA process (screening, scoping, report preparation, submission and review), and how relevant are they in practice? Tested with an exploratory case study of Albania, from a principal-agent view. Bears on Q1, Q2 and Q3.",
+  "data": "(1) A literature review using Google Scholar, Web of Science, Jstor and Academic Search Complete, with the search terms listed in Appendix 1. (2) 16 semi-structured interviews of about 1 hour each, held in Tirana in November 2015: 5 national environment/energy authority staff, 4 regional environment authority staff, 2 national NGO staff, 4 nationally accredited private EIA experts and 1 foreign public agency representative. (3) A validation workshop some weeks later with a focus group of 30 EIA stakeholders. Funded by GIZ Albania.",
+  "method": "From the literature, the authors drew up a list of theoretical corruption risks for each stage of a generic EIA (Table 1). They then ran an exploratory small-n 'plausibility probe' case study of Albania to test how relevant these risks are and to find further ones. Interviews followed a common guide (Appendix 2). Corruption was raised cautiously, so as not to lead interviewees to call practices 'corrupt'. The data are qualitative and perception-based. The initial anonymised findings were checked with the 30-person focus group, and the description of the formal system was revised after its feedback.",
+  "definitions": [
+    {
+      "term": "corruption",
+      "definition": "The abuse of entrusted power for private benefit. A footnote says this is Transparency International's definition, slightly broader than the World Bank's, which refers to public rather than entrusted power.",
+      "quote": "Following a widely accepted view, we deﬁne corruption as the abuse of entrusted power for private beneﬁt.",
+      "page": 2
+    },
+    {
+      "term": "corruption (TI vs World Bank definition)",
+      "definition": "Footnote 2 compares the definition with others.",
+      "quote": "This is the Transparency International deﬁnition of corruption. It is slightly broader than that advocated by the World Bank (which focuses on public rather than entrusted power)",
+      "page": 2
+    },
+    {
+      "term": "corruption (utilitarian framing)",
+      "definition": "Corruption undermines utilitarian goals by putting narrow interests ahead of the goals of society or a group, without this being visible.",
+      "quote": "all relate to the surreptitious prioritization of narrow interests at the expense of societal- or group-level goals (Søreide and Williams, 2014).",
+      "page": 1
+    },
+    {
+      "term": "principal-agent theory (of corruption)",
+      "definition": "Corruption is likely where individuals hold too much power over decisions, where too little information about those decisions is public, and where decision-makers cannot be held to account.",
+      "quote": "corruption is particularly likely to occur in contexts where some individuals have too much power over decision-making, where there is not enough publicly available information about how those decisions are made",
+      "page": 3
+    },
+    {
+      "term": "environmental impact assessment (EIA)",
+      "definition": "A tool used before a project goes ahead to identify, predict, mitigate and communicate the project's environmental and social consequences.",
+      "quote": "EIAs identify, predict, estimate, mitigate, minimize, and communicate to the public the biophysical (environmental) and social consequences of proposed projects, and are undertaken prior to the implementation of those projects",
+      "page": 3
+    },
+    {
+      "term": "environmental decision-making",
+      "definition": "The processes by which choices are made about activities that use natural resources or alter the landscape.",
+      "quote": "Environmental decision-making entails the processes by which choices are made about activities that use natural resources or alter the landscape in some way.",
+      "page": 3
+    },
+    {
+      "term": "screening (EIA stage)",
+      "definition": "The stage that decides whether a project will have adverse impacts, and so whether an EIA is needed.",
+      "quote": "Screening: Determines whether a project will have adverse environmental impacts, and thus whether an EIA is needed",
+      "page": 3
+    },
+    {
+      "term": "scoping (EIA stage)",
+      "definition": "The stage that sets the extent of the EIA and its Terms of Reference.",
+      "quote": "Scoping: Determines the extent of the EIA – which impacts and issues should be considered in the assessment and drafting of the assessment's Terms of Reference",
+      "page": 3
+    },
+    {
+      "term": "report preparation / report submission and review (EIA stages)",
+      "definition": "In report preparation, data are collected to identify impacts, alternatives and mitigation. The report is then submitted to the proponent and to government authorities for review.",
+      "quote": "Report submission and review: Report is submitted to the project proponent and relevant government authorities for review.",
+      "page": 3
+    },
+    {
+      "term": "experts (EIA)",
+      "definition": "The individuals who actually carry out EIAs. In Albania these are private experts licensed by the Ministry of Environment, who work for project proponents.",
+      "quote": "the individuals who actually carry out EIAs (“experts”)",
+      "page": 3
+    },
+    {
+      "term": "copy-pasting (poor EIA practice)",
+      "definition": "Copying text from old EIAs into new reports for completely different projects.",
+      "quote": "“copy-pasting” (where sections of text from old EIAs are copied and pasted into “new” reports for completely diﬀerent projects)",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "corruption in EIA (Albania)",
+      "indicator": "Qualitative, perception-based interview data, chosen over counts of sanctions or court cases, which the authors consider unreliable.",
+      "quote": "qualitative, perceptions-based data is often more useful in understanding the types and scope of corrupt behaviors in a given sector, particularly in an exploratory study such as ours.",
+      "page": 2
+    },
+    {
+      "concept": "country-level corruption context",
+      "indicator": "Transparency International's 2014 cross-country corruption perceptions data and the European Commission's 2015 Albania report.",
+      "quote": "scores poorly on cross-country corruption perceptions indicators (Transparency International, 2014).",
+      "page": 4
+    },
+    {
+      "concept": "poor EIA report quality",
+      "indicator": "Interviewees' examples: copy-pasting, missing key technical data (hydrological, habitat, biodiversity), irrelevant or false information, poor technical and analytic work, poor translation.",
+      "quote": "the absence of key technical data (e.g. hydrological, habitat, and biodiversity data), the inclusion of irrelevant or false information, and poor technical and analytic work.",
+      "page": 6
+    },
+    {
+      "concept": "weak accountability of the EIA system",
+      "indicator": "The approval rate of proposed projects (around 70%) and the near absence of sanctions or licence revocations for experts.",
+      "quote": "Around 70% of all proposed projects are approved and there are few, if any, reported examples of EIA experts being sanctioned for poor EIAs.",
+      "page": 6
+    },
+    {
+      "concept": "likelihood of corruption in an EIA process",
+      "indicator": "Expected from a lack of transparency, participation and accountability, and from conflicts of interest of EIA experts (stated as a hypothesis from the literature).",
+      "quote": "we expect an increased likelihood of corrupt behavior in EIA processes that demonstrate a lack of transparency, participation, and accountability for the actors involved.",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "From the literature: corruption risks exist at every EIA stage. At screening, bribes are paid so that no EIA is required. At scoping, impacts are ignored. In preparation, data are falsified and communities bribed. At review, officials are bribed to authorise.",
+      "quote": "Project proponent may bribe government oﬃcials to determine that a proposed project does not need an EIA, or government oﬃcials may solicit bribes from project proponents for the same reason",
+      "page": 4
+    },
+    {
+      "claim": "From the literature: when proponents hire and pay the EIA consultants, this creates a direct conflict of interest (Guatemala, Bangladesh, Sri Lanka, Czech Republic, India).",
+      "quote": "private expert consultants are hired by mining companies to conduct EIAs, creating a direct conﬂict of interest",
+      "page": 3
+    },
+    {
+      "claim": "From the literature: in Guatemala, companies hold back the consultant's second payment and so gain leverage over the findings.",
+      "quote": "companies often delay or omit the second payment, and as a result, exert considerable leverage over consultants in terms of the ﬁndings that are presented.",
+      "page": 3
+    },
+    {
+      "claim": "From the literature: if public consultation and review procedures are skipped or not transparent, EIAs are open to capture. At review, kickbacks have been paid (China), and in Peru companies helped ministry staff edit studies.",
+      "quote": "“mining companies routinely sneaked into the ministry with ﬂash drives and helped government workers edit environmental impact studies”.",
+      "page": 4
+    },
+    {
+      "claim": "From the literature: in India, review committees rarely or never make the site visits required to check data, and EIAs containing false or copied data have been reported.",
+      "quote": "committee members should carry out site visits to conﬁrm data presented in EIA reports, this is rarely or never done.",
+      "page": 4
+    },
+    {
+      "claim": "From the literature: certifying individual experts, rather than firms, can let companies pay experts to lend their name to a report.",
+      "quote": "relying on state-certiﬁed individuals (rather than on certiﬁed ﬁrms or organizations) to carry out and assess EIA reports can create opportunities for companies to, for example, pay oﬀexperts in order to use their good name.",
+      "page": 4
+    },
+    {
+      "claim": "Albania: the interviews confirmed the expected heightened corruption risk around the expert consultants who carry out EIAs.",
+      "quote": "The interviews we conducted conﬁrmed one of our major theoretical expectations regarding the heightened risk of corruption linked to the role of expert consultants who carry out EIAs.",
+      "page": 4
+    },
+    {
+      "claim": "Albania: experts may be more accountable to proponents than to the authorities, and understaffed agencies rely too much on data from the experts.",
+      "quote": "private EIA experts may be more accountable to project proponents than to relevant authorities",
+      "page": 6
+    },
+    {
+      "claim": "Albania: interviewees gave reasons for poor EIA quality, including limited public participation in scrutinising drafts, too few staff in the agencies to assess drafts, and no sanctions for experts.",
+      "quote": "(v) Limited public participation in scrutinizing draft EIAs; (vi) Inadequate human resources within public agencies to assess draft EIAs; (vii) A lack of formal sanctions",
+      "page": 6
+    },
+    {
+      "claim": "Albania: some interviewees said public consultations were not transparent enough and were sometimes rigged by local officials. Others disagreed, pointing to EIAs posted on the NEA website.",
+      "quote": "Some public consultations had reportedly been rigged by local oﬃcials, with only those friendly to a particular project invited to the consultation.",
+      "page": 6
+    },
+    {
+      "claim": "Albania: EIAs were historically seen as documents bought for a payment. Experts' licences are rarely, if ever, revoked, even though the law allows revocation after three poor EIAs.",
+      "quote": "EIAs were historically seen as “pieces of paper” to be obtained upon payment within one month.",
+      "page": 6
+    },
+    {
+      "claim": "Albania: there are almost no formal sanctions against experts who submit poor reports. The authors argue that this absence does not mean corruption is absent.",
+      "quote": "there have been zero (or very close to zero) cases of formal sanctions against private experts who have consistently submitted poor EIA reports.",
+      "page": 2
+    },
+    {
+      "claim": "Conclusion: the rationalist model behind EIA does not match how decisions are actually made, especially in less mature EIA systems.",
+      "quote": "the fundamentally rationalist approach behind EIAs do not necessarily match the empirical realities of public environmental decision-making, particularly in less mature EIA systems.",
+      "page": 6
+    },
+    {
+      "claim": "Recommendation (the authors' argument, not a finding): reduce officials' discretion, improve data transparency, and sanction consistently poor EIAs. Interviewees suggested letting the NEA withdraw experts' accreditation and introducing a code of conduct for experts.",
+      "quote": "reducing discretionary authority on the part of public oﬃcials and improving data transparency may be helpful in reducing some EIA implementation challenges.",
+      "page": 6
+    },
+    {
+      "claim": "Climate/emissions (Q4): the paper does not discuss GHG or fossil-fuel emissions in EIA. It mentions climate change only as context, and in Albania only a general requirement to describe potential emissions (gases, dust, wastewater).",
+      "quote": "A description of the potential environmental emissions, such as wastewater, gases and dust, noise, vibrations, as well as waste production",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Exploratory small-n case study of one country, meant to generate hypotheses rather than test them.",
+      "stated_by_authors": true,
+      "quote": "An exploratory study is particularly appropriate where limited research exists on a topic, as it can help to generate hypotheses for future research.",
+      "page": 2
+    },
+    {
+      "point": "Quantitative data on corruption are scarce and unreliable, so the study relies on perception-based interviews.",
+      "stated_by_authors": true,
+      "quote": "the availability and quality of numeric data is extremely limited and notoriously unreliable in corruption studies.",
+      "page": 2
+    },
+    {
+      "point": "With so few interviews, anonymity may be limited.",
+      "stated_by_authors": true,
+      "quote": "they understood that there may be limitations to their anonymity given relatively few interviews were to be conducted for the study.",
+      "page": 2
+    },
+    {
+      "point": "Uses only the principal-agent perspective. Collective-action explanations are not explored.",
+      "stated_by_authors": true,
+      "quote": "scholars may wish to depart from the still-dominant principal-agent perspective of corruption we adopt in this study",
+      "page": 6
+    },
+    {
+      "point": "Published research on corruption in EIA is thin, so the risk list rests on a sparse literature.",
+      "stated_by_authors": true,
+      "quote": "we would add a caveat that corruption and corruption control studies of EIAs remain thin on the ground.",
+      "page": 6
+    },
+    {
+      "point": "The study was commissioned and funded by GIZ Albania, and the interview guide was written with development agency practitioners.",
+      "stated_by_authors": false,
+      "quote": "this guide was formulated in collaboration with development agency practitioners concerned with problems of corruption in EIAs in Albania.",
+      "page": 2
+    },
+    {
+      "point": "The Albanian findings are allegations reported by interviewees, not verified cases. The approval rate (around 70%) has no stated source.",
+      "stated_by_authors": false,
+      "quote": "Some public consultations had reportedly been rigged by local oﬃcials",
+      "page": 6
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: Theoretical corruption risks in the stages of a generic EIA process",
+      "what_it_is": "A list of corruption risks for each stage (screening, scoping, report preparation, submission and review), drawn from the literature.",
+      "page": 4
+    },
+    {
+      "name": "Appendix 1: Literature review search terms",
+      "what_it_is": "The Boolean combinations of corruption terms with EIA, SEA, sectors (dams, hydropower, mining, oil, gas and others) and countries.",
+      "page": 6
+    },
+    {
+      "name": "Appendix 2: Semi-structured interview questions",
+      "what_it_is": "The 15-question interview guide used with the Albanian EIA stakeholders.",
+      "page": 7
+    },
+    {
+      "name": "Table 2: Schematic of the formal EIA process in Albania",
+      "what_it_is": "A diagram of the 2015 Albanian EIA procedure: Ministry of Environment, NEA, public hearings, environmental declaration.",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 34 of 66 passages, 3982 of 7401 words, from pages 1-7 of 7; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text for: limitation, generaliz, caveat, climate, greenhouse, fossil, aarhus, participation, consultation, hearing, independen, quality, conflict, lobby, capture, political, proxy, indicator, refers to, defin, interviewee, respondent, reported, anonym. Read the unread passages that matched, on pp.1-6 (the introduction's aims, methodology on ethics/objectives/focus group, sections 3.2 and 3.3, the Albania case 4.1-4.4, and footnotes 1, 4-7). Matches on p.7 and the reference anchors were reference-list entries only. 'Aarhus', 'greenhouse', 'fossil' and 'lobby' found nothing. 'Climate' appears only in the introduction and the reference list."
+}

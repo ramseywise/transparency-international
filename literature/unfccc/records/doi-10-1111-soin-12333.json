@@ -1,0 +1,182 @@
+{
+  "id": "doi-10-1111-soin-12333",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle"
+    ],
+    "year": 2021,
+    "title": "Networks of Opposition: A Structural Analysis of U.S. Climate Change Countermovement Coalitions 1989–2015",
+    "venue_or_publisher": "Sociological Inquiry, Vol. 91, No. 3, August 2021, 603–624 (Alpha Kappa Delta / Wiley)",
+    "doi_or_url": "https://doi.org/10.1111/soin.12333",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "What the overall structure and size of the US climate change countermovement (CCCM) coalitions were from 1989 to 2015, which sectors made them up, and which organizations and sectors were most engaged and most influential in them.",
+  "data": "Membership of twelve national/regional US CCCM coalitions active 1989–2015 (e.g. Global Climate Coalition, Alliance for Energy & Economic Growth, Coalition for Vehicle Choice). 2,020 organizations, 15,959 distinct yearly connections, 2,317 coalition memberships (Table 1). A core of 179 organizations belonged to two or more coalitions. Membership found through 'a detailed search utilizing several different data sources'. The sources are listed only in methodological Appendix S1, which is not in the text.",
+  "method": "Coalitions were picked by two criteria: they had opposed climate action, and there was a way to identify their objectives and member organizations. Each member organization was coded into one of 26 sectors (coding procedure in Appendix S1). Descriptive statistics were run in SPSS and network analysis in NodeXL/UCINET. A cross-sectional approach treats all coalition activity over the period as one network. Sector shares were counted by appearances across years. Sector-to-sector and coalition-to-coalition networks were analysed (eigenvector centrality). Core organizations (members of 2+ coalitions) were analysed separately, with influence measured by Bonacich beta centrality. No COP/UNFCCC delegate data is used.",
+  "definitions": [
+    {
+      "term": "climate change countermovement (CCCM)",
+      "definition": "Loosely coordinated groups (corporations tied to fossil fuels, trade associations, conservative think tanks, foundations, PR firms) that opposed action to cut carbon emissions.",
+      "quote": "These efforts form an amalgam of loosely coordinated groups that can be understood as the climate change countermovement (CCCM) (Brulle 2014).",
+      "page": 1
+    },
+    {
+      "term": "CCCM (defining characteristic)",
+      "definition": "Opposition to any legislative attempt to impose mandatory limits on carbon emissions.",
+      "quote": "the deﬁning characteristic is a focus on opposing any legislative attempts to enact mandatory restrictions on carbon emissions (Brulle 2014).",
+      "page": 6
+    },
+    {
+      "term": "CCCM (membership)",
+      "definition": "The kinds of organization counted as part of the countermovement.",
+      "quote": "the CCCM has grown to include a number of organizations, including corporations, trade associations, conservative think tanks, philanthropic foundations, advocacy groups, lobby groups, and public relations ﬁrms",
+      "page": 6
+    },
+    {
+      "term": "coalition",
+      "definition": "Taken from Levi and Murphy (2006): formal entities made up of specific organizations. Covers both 501(c)(6) bodies and informal arrangements based on written agreements.",
+      "quote": "I deﬁne coalitions as “collaborative, means-oriented arrangements that permit distinct organizational entities to pool resources in order to effect change.”",
+      "page": 8
+    },
+    {
+      "term": "core organizations",
+      "definition": "Organizations that were members of two or more coalitions, 1989–2015.",
+      "quote": "this section focuses on the 179 organizations that were a member of two or more coalitions over the time period 1989–2015.",
+      "page": 13
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "organizational field / institutional extent of opposition to climate action",
+      "indicator": "Membership in formal coalitions",
+      "quote": "Coalitions deﬁne formalized and regular patterns of cooperation in the development of collective action. So they can be seen as providing an empirical indicator of the extent and boundaries of an organizational ﬁeld",
+      "page": 5
+    },
+    {
+      "concept": "inclusion of a coalition in the CCCM sample",
+      "indicator": "The coalition had opposed climate action, and its objectives and member organizations could be identified",
+      "quote": "The only criteria that were common to all of the coalitions were that the coalitions had engaged in efforts to oppose climate action, and there was a mechanism to identify its objectives and membership organizations.",
+      "page": 8
+    },
+    {
+      "concept": "fossil fuel-related organizations",
+      "indicator": "Sector codes for the production or use of fossil fuels: Coal/Rail/Steel, Electric Utilities, Oil & Gas (one of 26 sector codes). The full coding rules are in Appendix S1, not in the text.",
+      "quote": "Organizations from sectors involved in the production or use of fossil fuels make up about one-third of the organizations involved in the coalitions.",
+      "page": 10
+    },
+    {
+      "concept": "sector of an organization",
+      "indicator": "Coding into one of 26 sectors",
+      "quote": "A coding procedure was then developed, and each organization was coded into one of twenty-six different sectors.",
+      "page": 9
+    },
+    {
+      "concept": "organizational influence",
+      "indicator": "Bonacich normalized beta centrality in the core network",
+      "quote": "This measure combines both power and centrality, and provides an estimate of the overall inﬂuence of any organization in the overall network.",
+      "page": 16
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Over 2,000 organizations belonged to the twelve coalitions. A core of 179 belonged to more than one.",
+      "quote": "over 2,000 organizations were members of these coalitions and that a core of 179 organizations belonged to multiple coalitions.",
+      "page": 1
+    },
+    {
+      "claim": "Coalition size ranged from 4 to 1,416 organizations, with a median of 65.",
+      "quote": "Overall, the median size for the twelve coalitions is 65 organizations.",
+      "page": 10
+    },
+    {
+      "claim": "Across the whole membership, the largest sectors were Other Corporate Interests and General Business. Fossil fuel production or use sectors made up about one-third of members, and conservative think tanks about 5 percent.",
+      "quote": "tanks only make up ﬁve percent of the organizations involved in these coalitions.",
+      "page": 11
+    },
+    {
+      "claim": "Within single coalitions, Coal/Rail/Steel, Electric Utilities and Oil & Gas predominate. Coal/Rail/Steel is a major component of eight coalitions.",
+      "quote": "there is a clear preponderance of organizations from the Coal/Rail/Steel, Electric Utilities, and Oil & Gas Sectors.",
+      "page": 11
+    },
+    {
+      "claim": "In the core, the General Business and Other Corporate share fell from 48% to 22%. Coal/Rail/Steel rose to 28%, Electric Utilities to 18% and Conservative Movement to 10%. Oil & Gas fell from 10% to 5%.",
+      "quote": "Surprisingly, representation of the Oil & Gas decreases (10 percent to 5 percent).",
+      "page": 14
+    },
+    {
+      "claim": "Core participation peaked around Kyoto (1997), rose sharply in 2001–2004, and dropped in 2010.",
+      "quote": "ramping up to an initial peak in 1997, which corresponds to the battle over the Kyoto Protocol.",
+      "page": 15
+    },
+    {
+      "claim": "Highly influential organizations include the National Mining Association, the Association of American Railroads, Peabody Energy, the Edison Electric Institute, the US Chamber of Commerce and NAM. Only API scores high among Oil & Gas organizations.",
+      "quote": "Oil & Gas sector organizations are more peripheral in this network, with only the American Petroleum Institute achieving a high beta centrality score.",
+      "page": 17
+    },
+    {
+      "claim": "Interpretation (argued, not measured): Oil & Gas is peripheral probably because API coordinates the sector.",
+      "quote": "This is most likely due to the strong role played by the American Petroleum Institute in facilitating a coordinated political response from this sector.",
+      "page": 18
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The author calls this a preliminary analysis. It leaves out foundations, PR firms, lobbying firms and the wider political field.",
+      "stated_by_authors": true,
+      "quote": "However, this is only a preliminary analysis of the overall structure of this countermovement.",
+      "page": 18
+    },
+    {
+      "point": "The cross-sectional approach treats all coalition activity in 1989–2015 as a single entity.",
+      "stated_by_authors": true,
+      "quote": "a cross-sectional approach is taken, in which the sum of coalitional activity is treated as a single entity.",
+      "page": 8
+    },
+    {
+      "point": "Data sources, coalition membership lists and sector coding rules are only in Appendix S1 and Tables S2–S10. These were not in the text read, so the fossil fuel sector criteria cannot be checked here.",
+      "stated_by_authors": false,
+      "quote": "A full description of the methodologies used to identify these coalitions, as well as descriptions and organizational membership of each coalition, coding procedures, and empirical analysis procedures are provided in the methodological Appendix S1.",
+      "page": 9
+    },
+    {
+      "point": "Covers US domestic coalitions only. Nothing on COP/UNFCCC delegations, badges or observers. Reader's note: the 'Coal/Rail/Steel' sector code mixes fossil fuel producers with transport and heavy industry users.",
+      "stated_by_authors": false,
+      "quote": "Through an analysis of twelve prominent CCCM coalitions from 1989 to 2015",
+      "page": 1
+    },
+    {
+      "point": "The two very large coalitions (AEEG, CVC) dominate the aggregate sector shares.",
+      "stated_by_authors": true,
+      "quote": "Thus, the overall composition of the coalitional structure shown in Figure 2 is driven by the two coalitions (AEEG and CVC).",
+      "page": 11
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Methodological Appendix S1 and Supplemental Tables S2, S5–S10, Figures S1–S2",
+      "what_it_is": "Coalition descriptions and membership lists, 26-sector coding procedure, sector and centrality data",
+      "page": 9
+    },
+    {
+      "name": "Table 1 Coalition Composition by Organizational Count",
+      "what_it_is": "Member counts for each of the 12 coalitions (total 2,317)",
+      "page": 10
+    },
+    {
+      "name": "Brown Climate Development Lab narrative of coalitions (climatedevlab.brown.edu covercountermovementcoalitions.2.2019.pdf)",
+      "what_it_is": "Detailed narrative descriptions of each coalition's actions to obstruct climate action",
+      "page": 19
+    },
+    {
+      "name": "Brulle 2018, 'The climate lobby: a sectoral analysis of lobbying spending on climate change in the USA, 2000 to 2016', Climatic Change 149",
+      "what_it_is": "Cited related study on sectoral lobbying spending",
+      "page": 19
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 36 of 81 passages, 3995 of 8214 words, from pages 1-3, 5, 7-21 of 22; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: defin, refers to, we understand, proxy, indicator, limitation, UNFCCC, COP, delegat, observer, lobby, conflict of interest, classif, coded/coding, fossil fuel. Matches for UNFCCC, COP, delegat, observer and conflict of interest: none in the body text ('unfccc' appears only in the library file path). Unread passages read as a result: p.6 (CCCM defining characteristic and membership), p.7–8 (Figure 1, research questions), p.9–10 (aggregate network counts, Table 1), p.15–18 (core over time, influence analysis, conclusion), endnotes p.18–19. Supplementary Appendix S1 and Tables S are not in the text."
+}

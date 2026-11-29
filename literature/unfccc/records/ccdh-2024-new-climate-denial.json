@@ -1,0 +1,173 @@
+{
+  "id": "ccdh-2024-new-climate-denial",
+  "citation": {
+    "authors": [
+      "Center for Countering Digital Hate"
+    ],
+    "year": 2024,
+    "title": "The New Climate Denial",
+    "venue_or_publisher": "Center for Countering Digital Hate",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How the tactics of climate-denial YouTube channels shifted between 2018 and 2023, from 'Old Denial' (warming is not happening or not human-caused) to 'New Denial' (impacts, solutions and the climate movement or science), and how much ad revenue YouTube may earn from these channels.",
+  "data": "Transcripts of 12,058 climate-related YouTube videos posted 1 January 2018 to 30 September 2023 by 96 channels known to have published climate-denial content (4,458 hours). The channels came from a longlist of 122 drawn from an earlier CCDH study and a list of think tanks and blogs compiled by Coan et al. Social Blade view counts (18 Dec 2022 to 18 Dec 2023) and CPM estimates were used for the revenue estimate.",
+  "method": "The YouTube Search API with climate keyword queries selected the videos. Transcripts were split into one-minute snippets (about 167 words) and classified with the CARDS deep-learning model (Coan et al.) into 5 super-claims and 17 sub-claims, or no claim. Accuracy was checked on a stratified random sample of 600 snippets (30 per claim, 90 'no claim'). Two researchers, trained first on Coan et al.'s gold-standard test, independently judged each model label. The analysis reports each claim's share of all claims per year. Revenue was estimated as annual views multiplied by the upper CPM of $4.",
+  "definitions": [
+    {
+      "term": "climate denial",
+      "definition": "Attempts to undermine the scientific consensus about climate change based on rhetorical arguments.",
+      "quote": "This report studies climate denial, defined as attempts to undermine the scientific consensus about climate change based on rhetorical arguments.",
+      "page": 7
+    },
+    {
+      "term": "Old Denial",
+      "definition": "Claims that global warming is not happening or that human-generated greenhouse gases are not causing it (super-claims 1 and 2).",
+      "quote": "they have shifted away from making denialist claims in the first two categories: that global warming is not happening or that human-generated greenhouse gasses are not causing global warming. Accordingly, we call claims in these two categories Old Denial.",
+      "page": 7
+    },
+    {
+      "term": "New Denial",
+      "definition": "Claims that the impacts of global warming are beneficial or harmless, that climate solutions won't work, or that climate science and the movement are unreliable (super-claims 3 to 5).",
+      "quote": "that the impacts of global warming are beneficial or harmless, that climate solutions won’t work or that climate science and the climate movement are unreliable. We therefore call claims in these three categories New Denial.",
+      "page": 7
+    },
+    {
+      "term": "inactivism (attributed to Michael Mann)",
+      "definition": "Attempts to undermine climate action by promoting deflection, delay, division, despair and doomism.",
+      "quote": "what he calls “inactivism”, defined as attempts to undermine climate action by the promotion of five Ds: deflection, delay, division, despair and doomism.",
+      "page": 12
+    },
+    {
+      "term": "claims (counting unit)",
+      "definition": "Individual transcript snippets that the model labelled as containing denialist claims.",
+      "quote": "“Claims” are individual transcript snippets that the model labeled as containing denialist claims.",
+      "page": 38
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "climate-denial channel",
+      "indicator": "Inclusion in an earlier CCDH study's list or in Coan et al.'s list of think tanks and blogs, and the CARDS model finding at least one denialist claim in the channel's transcripts",
+      "quote": "Further channels were eliminated from our analysis if the AI tool was not able to identify any denialist claims within all of that channel’s transcripts.",
+      "page": 36
+    },
+    {
+      "concept": "climate-related video",
+      "indicator": "Climate keywords (including 'COP', 'fossil fuel', 'oil', 'gas') in the title, tags, description or transcript, then in the title or description",
+      "quote": "we used this query to filter out any videos that did not contain climate-related terms in their titles or descriptions",
+      "page": 36
+    },
+    {
+      "concept": "denialist claim",
+      "indicator": "The CARDS model's label on a one-minute transcript snippet",
+      "quote": "By applying the model to these snippets, researchers were able to identify a total of 34,692 climate denialist claims across all text transcripts in our dataset.",
+      "page": 37
+    }
+  ],
+  "findings": [
+    {
+      "claim": "New Denial rose from 35% of denialist claims in 2018 to 70% in 2023.",
+      "quote": "New Denial now constitutes 70% of claims in 2023, up from 35% in 2018.",
+      "page": 12
+    },
+    {
+      "claim": "Old Denial fell from 65% to 30% of claims, mainly because the claim that global warming is not happening dropped.",
+      "quote": "Together, they have dropped from 65% of all claims in 2018 to just 30% of claims in 2023.",
+      "page": 12
+    },
+    {
+      "claim": "On 600 snippets, both researchers agreed with the model label in 78% of cases. In 6% the AI wrongly flagged snippets that contained no denial.",
+      "quote": "the share of snippets for which two separate researchers had both agreed with the model label came to 78%.",
+      "page": 37
+    },
+    {
+      "claim": "YouTube may earn up to $13.4 million a year in ad revenue from the 96 channels, assuming every view earns ad revenue.",
+      "quote": "YouTube is potentially making up to $13.4 million a year in ad revenue from channels studied by this report that have posted climate denial content.",
+      "page": 26
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The model is about 78% accurate, so the results show broad trends rather than exact instances.",
+      "stated_by_authors": true,
+      "quote": "the analysis should be interpreted as a means of understanding broad trends rather than exact instances of any given narrative.",
+      "page": 39
+    },
+    {
+      "point": "Claims were not fact-checked by the model.",
+      "stated_by_authors": true,
+      "quote": "its results should not be interpreted as performing fact-checks of those claims.",
+      "page": 39
+    },
+    {
+      "point": "One-minute snippets without punctuation may split a claim or count it several times.",
+      "stated_by_authors": true,
+      "quote": "It could also mean that a claim would be counted several times if it was expressed across several minutes of transcript.",
+      "page": 39
+    },
+    {
+      "point": "The channel list is not exhaustive.",
+      "stated_by_authors": true,
+      "quote": "it is not an exhaustive list of channels that host climate denialist content.",
+      "page": 39
+    },
+    {
+      "point": "Fossil fuel company channels were excluded, so the role of fossil fuel companies and greenwashing is not covered.",
+      "stated_by_authors": true,
+      "quote": "it is a limitation of this report that it does not chart the role of fossil fuel companies in promoting climate denial on YouTube",
+      "page": 40
+    },
+    {
+      "point": "Transcripts were unavailable for 9% of longlisted videos, and some transcripts contained errors.",
+      "stated_by_authors": true,
+      "quote": "transcripts were unavailable for 9% of videos in our longlist",
+      "page": 40
+    },
+    {
+      "point": "The study covers YouTube only.",
+      "stated_by_authors": true,
+      "quote": "Our analysis is also limited to YouTube content",
+      "page": 39
+    },
+    {
+      "point": "The revenue estimate assumes every view generates ad revenue.",
+      "stated_by_authors": true,
+      "quote": "This analysis assumes that every view on each channel generates ad revenue",
+      "page": 38
+    },
+    {
+      "point": "The source does not address COP delegations, UNFCCC observers, badges, lobbyists or conflicts of interest. 'COP' appears only as a search keyword.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 36
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "CARDS taxonomy and model (Coan, Boussalis, Cook, Nanko 2021, Sci Rep 11, 22320)",
+      "what_it_is": "Taxonomy of 5 super-claims and 17 sub-claims of climate contrarianism, with a deep-learning classifier and a gold-standard training set",
+      "page": 47
+    },
+    {
+      "name": "Coan et al. list of think tanks and blogs (supplementary information)",
+      "what_it_is": "List used to build the channel longlist",
+      "page": 49
+    },
+    {
+      "name": "Appendix 3: List of 96 YouTube channels",
+      "what_it_is": "The channels analysed, with the source of each",
+      "page": 41
+    },
+    {
+      "name": "Social Blade",
+      "what_it_is": "YouTube view counts and CPM estimates used for the revenue estimate",
+      "page": 38
+    }
+  ],
+  "relevant_to": [
+    "method"
+  ],
+  "pages_read": "selected by code: 49 of 180 passages, 4000 of 13755 words, from pages 2, 5, 7-10, 12, 22, 26-27, 35-41, 46-50, 53, 55-56 of 56; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, lobby, delegat, observer, conflict of interest, corporate, industry, defin, we understand, refers to, proxy, indicator, limitation, classif. As a result I also read pages 5-7, 10, 12 and 35-40. 'COP' appears only in the keyword queries on pages 35-36. UNFCCC, lobby, delegat, observer and conflict of interest were not found. The 'indicator' and 'classif' matches I left unread (lines 1409-2503 of the text file) appear in the endnote area."
+}

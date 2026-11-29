@@ -1,0 +1,188 @@
+{
+  "id": "alter-eu-2019-navigating-lobby-labyrinth",
+  "citation": {
+    "authors": [
+      "Myriam Douo",
+      "Nina Katzemich",
+      "Margarida Silva"
+    ],
+    "year": 2019,
+    "title": "Navigating the lobby labyrinth: A guide to transparency and ethics for MEPs",
+    "venue_or_publisher": "Alliance for Lobbying Transparency and Ethics Regulation (ALTER-EU), Brussels",
+    "doi_or_url": "",
+    "type": "NGO guidance report",
+    "peer_reviewed": "no"
+  },
+  "question": "Not a research study. It is a practical guide for Members of the European Parliament on handling contacts with lobbyists, declaring interests and avoiding conflicts of interest, under the EP Rules of Procedure and MEP Code of Conduct.",
+  "data": "No systematic dataset. It cites EU Transparency Register figures, earlier ALTER-EU, Corporate Europe Observatory, Friends of the Earth Europe, LobbyControl and Transparency International EU findings, and case examples (Philip Morris International meetings during the 2014 Tobacco Products Directive, GDPR amendments, Monsanto badge withdrawal in 2017, revolving-door cases from 2014).",
+  "method": "Normative guidance. A 'Do / Don't' checklist across 17 themes (meeting lists, legislative footprint, unregistered lobbyists, tobacco lobby, declarations of interest, conflicts of interest, second jobs, external funding, amendments, cross-party groups, hospitality, events, unethical lobbying, consultation, access to documents, revolving door). No classification or counting method of its own.",
+  "definitions": [
+    {
+      "term": "conflict of interest",
+      "definition": "A situation where a personal interest may influence the independent performance of an MEP's duties; covers benefits to MEPs and their spouses, partners or direct family.",
+      "quote": "you might find yourself in an actual or potential conflict of interest, where a personal interest may influence the independent performance of your duties.",
+      "page": 12
+    },
+    {
+      "term": "front groups",
+      "definition": "Organisations that claim to represent citizens but speak for the corporations that fund or run them.",
+      "quote": "Front groups are organisations that proclaim to represent citizens’ groups, yet actually speak on behalf of the corporations which finance or, in some cases, run them.",
+      "page": 8
+    },
+    {
+      "term": "lobbying (activities that should be registered)",
+      "definition": "Uses the Transparency Register's scope definition. Any organisation engaged in such activities should register. Individual citizens, whistleblowers, small grassroots groups and sometimes local SMEs are exempt.",
+      "quote": "“activities carried out with the objective of influencing the policy formulation and decision-making processes of the European institutions”, it should register.",
+      "page": 9
+    },
+    {
+      "term": "lobbyists (range of actors)",
+      "definition": "Lobbying is done by many kinds of actor, not only companies.",
+      "quote": "Lobbying is done by a wide range of actors, from companies, to public affairs specialists, law firms, trade associations and not-for-profit organisations.",
+      "page": 8
+    },
+    {
+      "term": "unethical or inappropriate lobbying",
+      "definition": "ALTER-EU's own definition: intruding on a policy maker's private sphere, or misleading policy makers by hiding identity or clients. It notes that the Register's Code of Conduct does not define 'inappropriate behaviour'.",
+      "quote": "ALTER-EU considers unethical or inappropriate lobbying to include actions or activities by lobbyists that infringe upon the private sphere or personal life of a policy maker in an attempt to exercise influence",
+      "page": 20
+    },
+    {
+      "term": "legislative footprint",
+      "definition": "A record of who initiated a proposal, which stakeholders were consulted, written input and expertise received, studies used, and wording taken verbatim from other sources.",
+      "quote": "A thorough version would include indicating who initiated a particular proposal, to detail the stakeholders that had been consulted and had an important role during the preparation of the report",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "transparent, legitimate lobbying entity",
+      "indicator": "Registration in the EU Transparency Register, with a declared lobbying budget, funding sources, clients and interests",
+      "quote": "check their entry in the EU Transparency Register. This is a good general source for information on lobbyists",
+      "page": 8
+    },
+    {
+      "concept": "interests a lobby group represents (including hidden corporate backing)",
+      "indicator": "Who finances the actor; Transparency Register and LobbyFacts.eu data; the organisation's website and social media",
+      "quote": "identify who finances the actors your are meeting, which interests they represent, and whether they indulge in deceptive lobbying tactics, such as front groups",
+      "page": 8
+    },
+    {
+      "concept": "industry-led cross-party group",
+      "indicator": "Whether the group's members, funders, sponsors and secretariat providers are disclosed",
+      "quote": "is it clear who the members and funders are, who sponsors meetings and publications made in the name of the group, and who provides secretarial and administrative services?",
+      "page": 18
+    },
+    {
+      "concept": "revolving door",
+      "indicator": "Former MEPs working for organisations registered in the EU lobby register (cited TI EU finding)",
+      "quote": "30 per cent of all MEPs who left office since 2014 had gone on to work for organisations registered in the EU lobby register.",
+      "page": 23
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Estimates put lobbyists targeting the EU institutions at 25,000-30,000, with about seven EP-accredited lobbyists per MEP (Transparency Register).",
+      "quote": "The Transparency Register shows that for each MEP, there are around seven lobbyists with European Parliament accreditation.",
+      "page": 6
+    },
+    {
+      "claim": "During the 2014 Tobacco Products Directive, 233 MEPs met a Philip Morris International lobbyist, despite the WHO FCTC Article 5.3 guidelines.",
+      "quote": "no fewer than 233 MEPs (almost one third) had met a Philip Morris International lobbyist on at least one occasion.",
+      "page": 10
+    },
+    {
+      "claim": "The Transparency Register is voluntary, and many lobbying organisations, especially law firms, stay off it.",
+      "quote": "Unfortunately, the register is not mandatory, and instead relies on a set of incentives.",
+      "page": 9
+    },
+    {
+      "claim": "The European Parliament withdrew Monsanto's access badge after it refused to attend a 2017 hearing. Rule 123 allows badge withdrawal for breaches.",
+      "quote": "The European Parliament took away Monsanto’s access badge",
+      "page": 20
+    },
+    {
+      "claim": "The EP Presidents never agreed to investigate complaints about conflicts of interest from MEPs' side jobs.",
+      "quote": "Neither of them has ever agreed to investigate potential conflicts of interest created by side jobs.",
+      "page": 14
+    },
+    {
+      "claim": "An MEP tabled over 150 amendments copied from business lobby groups during the GDPR process (exposed by LobbyPlag.eu).",
+      "quote": "Belgian MEP Louis Michel was caught submitting over 150 amendments6 that were direct copies of those submitted by business lobby groups.",
+      "page": 17
+    },
+    {
+      "claim": "Recommendations (not findings): meet only registered lobbyists; apply the WHO tobacco rules; divest conflicting shareholdings and second jobs; adopt a two-year cooling-off period; set up an independent ethics body with powers to sanction.",
+      "quote": "An independent ethics body that has the power to investigate and sanction for lack of compliance.",
+      "page": 25
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Covers the European Parliament only. It does not mention the UNFCCC, COPs, climate or the fossil fuel industry. Its relevance to the study is only as an analogy for lobbying standards and conflict-of-interest rules (tobacco FCTC Article 5.3 as a model of excluding an industry).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The Register's Code of Conduct for lobbyists does not define 'inappropriate behaviour'.",
+      "stated_by_authors": true,
+      "quote": "No further information is given about what might constitute inappropriate behaviour.",
+      "page": 20
+    },
+    {
+      "point": "The Transparency Register is voluntary, so registration data are an incomplete picture of lobbying.",
+      "stated_by_authors": true,
+      "quote": "many lobbying organisations, especially law firms engaged in lobby work, avoid public scrutiny of their influencing activities by simply refusing to join the Transparency Register.",
+      "page": 9
+    },
+    {
+      "point": "The MEP Code of Conduct says very little about the revolving door.",
+      "stated_by_authors": true,
+      "quote": "Unfortunately the MEP Code of Conduct has very little to say about this ‘revolving door’ phenomenon.",
+      "page": 23
+    },
+    {
+      "point": "Advocacy guidance from a campaigning coalition. It gives no systematic method, and its figures are cited from other work.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "A voluntary EU register of interest representatives: lobbying budget, funding, clients, interests",
+      "page": 8
+    },
+    {
+      "name": "LobbyFacts.eu",
+      "what_it_is": "A web tool that sorts and compares Transparency Register data",
+      "page": 8
+    },
+    {
+      "name": "Lobby Cloud (lobbycloud.eu)",
+      "what_it_is": "A repository of lobby documents coded by OpenDataCity, supported by the Greens/EFA group",
+      "page": 16
+    },
+    {
+      "name": "LobbyPlag.eu",
+      "what_it_is": "A crowd-sourced project comparing MEP amendments with lobby texts",
+      "page": 17
+    },
+    {
+      "name": "European Parliament MEP meeting lists",
+      "what_it_is": "An EP website tab where MEPs publish meetings with lobbyists; mandatory for rapporteurs, shadows and committee chairs (Rule 11.3)",
+      "page": 6
+    },
+    {
+      "name": "Transparency International EU, 'Access all areas' (2017)",
+      "what_it_is": "A revolving-door study of former MEPs, cited",
+      "page": 23
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 53 of 73 passages, 3984 of 5401 words, from pages 1, 3-18, 20-26 of 28; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: fossil, climate, COP, UNFCCC, defin, refers to, means, we understand, proxy, indicator, limitation, front group, badge, classif, delegat, observer. No hits for fossil, climate, COP, UNFCCC, classif, delegat, proxy, indicator or defin. Hits were read on pp. 8 (front-group box, sources list), 9 (registration scope and exemptions), 17, 18, 19 (event hosting), 20 (unethical lobbying definition), 23-24 (revolving door). Page 2 and the remaining unselected passages were not read."
+}

@@ -1,0 +1,177 @@
+{
+  "id": "lucas-2016-venue-shopping-field-global",
+  "citation": {
+    "authors": [
+      "Kirsten Lucas",
+      "Jan Beyers"
+    ],
+    "year": 2016,
+    "title": "Venue shopping in the field of global climate and trade policymaking: Explaining the advocacy strategies of non-state actors",
+    "venue_or_publisher": "Paper prepared for the ECPR General Conference 2016 (University of Antwerp, Department of Political Science)",
+    "doi_or_url": "",
+    "type": "conference paper (work in progress)",
+    "peer_reviewed": "no"
+  },
+  "question": "To identify and characterise types and forms of venue shopping among transnational advocates, and to explain who engages more or less in venue shopping (resources, source of resources, core business, agreement with and perceived influence on national government), using actors present at UNFCCC COP21 (Paris) and WTO MC10 (Nairobi), December 2015.",
+  "data": "On-the-spot interviews at COP21 Paris (270 completed of 550 attempts) and WTO MC10 Nairobi (131 of 258), December 2015; web survey January-April 2016 sent to 3352 people (470 completed, 14.5%); UNFCCC survey sample drawn from the UNFCCC provisional list of participants plus business cards collected; combined dataset of 730 interviews/surveys with representatives of interest organisations. Website coding of all organisations present at COP21 (N=1745) and MC10 (N=269).",
+  "method": "Interviews and surveys asked about advocacy strategies on a randomly selected salient issue (talk to own government, to IOs, to foreign governments/delegates; never to very often). Organisations' websites were hand-coded for 'resource level of mobilization' (origin of resources) and 'political level of mobilization' (where resources are spent), combined into a five-category 'level of mobilization' variable. Staff size from websites used as resource measure (quartile categories). Mokken scaling to test cumulative structure of venue shopping; logistic regression models for national organisations. Respondents were classed by actor type (NSA, PM/IO) in response tables, but no business/NGO or fossil-fuel classification of organisations is described.",
+  "definitions": [
+    {
+      "term": "venue shopping",
+      "definition": "Strategic selection and multiple/reiterative use of policy venues by policymakers and societal interests to advance policy goals (citing Murphy and Kellow 2013).",
+      "quote": "The strategic selection and (multiple and reiterative) use of policy venues by policymakers and societal interests in order to advance their policy goals is called venue shopping (Murphy and Kellow 2013).",
+      "page": 2
+    },
+    {
+      "term": "horizontal vs vertical venue shopping",
+      "definition": "Horizontal: advocating at multiple venues within one jurisdictional level; vertical: crossing multiple jurisdictional levels.",
+      "quote": "horizontal venue shopping refers to advocating preferences at multiple venues within one jurisdictional level and vertical venue shopping crosses multiple jurisdictional levels.",
+      "page": 22
+    },
+    {
+      "term": "resource level of mobilization / political level of mobilization",
+      "definition": "Resource level is the origin of organisational resources (financial, material or other support from donors, sponsors, patrons or members); political level is the geographical level where most resources are spent.",
+      "quote": "The first refers to the origin of the organizational resources. In this respect, resources are financial, material, or other support from donors, sponsors, patrons, or members. The second concerns the location or geographical level where most resources are spent.",
+      "page": 11
+    },
+    {
+      "term": "level of mobilization categories (national, national multi-level, transnational, reversed multi-level, truly multilevel)",
+      "definition": "Five categories from website coding, e.g. purely national organisations receive and spend resources primarily at national level; national multi-level players receive nationally but spend regionally/globally.",
+      "quote": "the first category are the purely national organizations (those that receive and spend their resources primarily at the national level, N=173), the second category are national multi-level players",
+      "page": 13
+    },
+    {
+      "term": "venue shopping for domestic vs international organisations",
+      "definition": "For domestic organisations, venue shopping is talking to IOs and/or foreign governments; for regionally/internationally mobilised groups, it is talking to national governments.",
+      "quote": "What we consider venue-shopping for them is talking to representatives of intergovernmental organizations and/or approaching foreign governments.",
+      "page": 16
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "organisational resources",
+      "indicator": "Staff size as stated on the organisation's website, in quartile categories",
+      "quote": "In order to measure the amount of organizational resources, we use the staff size according to the information provided on the website.",
+      "page": 18
+    },
+    {
+      "concept": "source of resources (national vs regional/global)",
+      "indicator": "Authors' own website coding, dummy variable (1 = mostly national resources)",
+      "quote": "we created a simple dummy variable in which 1 means that an organization mostly depends on national resources and 0 refers to resources gained from the regional and global level.",
+      "page": 18
+    },
+    {
+      "concept": "core business / organisational focus",
+      "indicator": "Self-reported share of time spent on membership services vs policy influencing",
+      "quote": "If you have to put a percentage on it: how much of your time do you spend om membership services and how much on policy influencing?",
+      "page": 17
+    },
+    {
+      "concept": "venue shopping",
+      "indicator": "Self-reported frequency of talking to IOs or foreign governments/delegates in the year before the conference, recoded to never (0) vs any (1)",
+      "quote": "all organizations that never talked to an IO or foreign government received a 0, the organizations that talked sometimes, regularly, often or very often to these venues received a 1.",
+      "page": 18
+    },
+    {
+      "concept": "COP participants (survey population)",
+      "indicator": "UNFCCC provisional list of participants, plus business cards collected in Paris",
+      "quote": "The respondents were selected on the basis of the provisional list of participants for the UNFCCC, this list includes the non-state stakeholders organizations, international organizations and states that received accreditation",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Fewer than 13% of organisations attended COP21 to try to impact the treaty content; more than 22% saw networking with like-minded organisations as the main reason.",
+      "quote": "less than 13 percent of the organizations attended the last COP in Paris in order to try to impact the content of the treaty. More than 22 percent of the organizations saw networking",
+      "page": 3
+    },
+    {
+      "claim": "COP21 had 1620 accredited organisations, many attending as part of a (national) delegation; citing Böhmelt (2013), about 18% of national delegation members at recent COPs were civil society representatives.",
+      "quote": "For the latest COP in Paris, there were 1620 organizations with accreditation and many attended as part of a (national) delegation.",
+      "page": 7
+    },
+    {
+      "claim": "Of 638 actors surveyed, 48% self-reported global, 16% regional and 36% national mobilisation.",
+      "quote": "of the 638 actors we surveyed, 48 percent claimed to be active at the global level (n=307), 16 percent at the regional level",
+      "page": 11
+    },
+    {
+      "claim": "Multi-level venue shopping tends to go upwards from national to regional/global level.",
+      "quote": "venue-shopping is more likely to go upwards, i.e. from the national level to the regional/global level, than the other way around.",
+      "page": 22,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 21, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "claim": "Domestic organisations with more staff are more likely to approach venues beyond the national government; effect significant only at high staff levels.",
+      "quote": "domestic organizations with substantial resources (here measured as a high number of staff) are more likely to approach other venues besides the national government.",
+      "page": 19
+    },
+    {
+      "claim": "Hypothesis 4 (disagreement with government conditioned by perceived influence) not confirmed; organisations agreeing with their government are more likely to approach foreign governments.",
+      "quote": "Hypothesis 4 is not confirmed.",
+      "page": 20
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Paper is a preliminary work in progress, not for citation.",
+      "stated_by_authors": true,
+      "quote": "Work in progress, please do not cite",
+      "page": 1
+    },
+    {
+      "point": "Response rates could not be specified per actor type because interviewers often did not know what type of actor they approached; some people were invited more than once.",
+      "stated_by_authors": true,
+      "quote": "We were unable to specify the response rates per group of actors, since we simply approached people on the conference sites and did often not know what type of actor we invited",
+      "page": 8
+    },
+    {
+      "point": "Low survey response rate (14.5%); many organisations lack up-to-date websites or working email addresses.",
+      "stated_by_authors": true,
+      "quote": "many organizations active at these conferences lack a website that is up-to-date and an email-address that is working.",
+      "page": 10,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 9, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "point": "Website coding shows general orientation but not how actors operate in concrete lobbying campaigns.",
+      "stated_by_authors": true,
+      "quote": "It does not tell us much about how these actors operate in concrete lobbying campaigns, though.",
+      "page": 12
+    },
+    {
+      "point": "Interview answers were categorical (0,10,...100) while survey allowed any percentage, so the two modes differ in granularity.",
+      "stated_by_authors": true,
+      "quote": "This means that the survey data might be slightly more nuanced",
+      "page": 17
+    },
+    {
+      "point": "The paper does not classify organisations as business vs NGO or identify fossil fuel-linked participants; searching the full text for fossil, industry, corporate, classification and conflict of interest found no such definition or method.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC provisional list of participants (COP21)",
+      "what_it_is": "List of accredited non-state stakeholder organisations, IOs and states and their representatives, used to select survey respondents",
+      "page": 9
+    },
+    {
+      "name": "Authors' website coding of COP21 (N=1745) and MC10 (N=269) organisations",
+      "what_it_is": "Own coding of resource and political level of mobilisation and staff size",
+      "page": 11
+    },
+    {
+      "name": "Böhmelt (2013)",
+      "what_it_is": "Cited source for share of civil society representatives in national delegations at COPs",
+      "page": 7
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 43 of 106 passages, 3994 of 9362 words, from pages 1-3, 5-15, 17-19, 22, 24-25 of 26; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: fossil, business, corporat, industr, lobbyist, classif, categor, defin, limitation, proxy, indicator, conflict of interest, observer, refers to, we understand, coded/coding. As a result read additional passages on pages 2-12, 14-20 and 22 (including p.4, p.10 response-rate/website limitation, p.11-12 coding definitions, p.16, p.20). No passages on fossil fuel, industry or conflict of interest were found. Pages 21, 23 and 26 were not read."
+}

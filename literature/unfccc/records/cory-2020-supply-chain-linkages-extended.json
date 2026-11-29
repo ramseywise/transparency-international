@@ -1,0 +1,223 @@
+{
+  "id": "cory-2020-supply-chain-linkages-extended",
+  "citation": {
+    "authors": [
+      "Jared Cory",
+      "Michael Lerner",
+      "Iain Osgood"
+    ],
+    "year": 2021,
+    "title": "Supply Chain Linkages and the Extended Carbon Coalition",
+    "venue_or_publisher": "American Journal of Political Science 65(1) (Wiley); the volume and issue are taken from the publisher's download stamp",
+    "doi_or_url": "https://doi.org/10.1111/ajps.12525",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Which US firms oppose climate action, and does exposure to carbon pricing (directly, through carbon-intensive inputs, or through sales to carbon-intensive customers) explain why firms join coalitions opposed to climate action and lobby on climate issues?",
+  "data": "Original dataset of memberships in 83 US ad hoc climate and climate-related coalitions, 1990 to the present: 13,783 unique members and 17,776 memberships. Of the members, 10,048 are firms, 763 trade associations and 552 peak associations. Center for Responsive Politics lobbying data on climate issues: 2,173 groups lobbied, 824 of which also joined coalitions. Industry CO2 emissions from Henry, Khan and Cooke-Hull (2010), for 1998, 2002 and 2006. BEA 2002 benchmark input-output table, mapped to 2012 six-digit NAICS codes. Orbis firm data: a stratified random sample of 399,422 politically inactive US goods+ firms plus 2,759 politically active US goods+ firms, 402,181 in total; the main models use N = 398,309. Utilities analysed separately (N = 3,826). Trade associations: 464.",
+  "method": "The authors coded each coalition's orientation toward climate action as strongly in favour, weakly in favour, neutral, weakly opposed or strongly opposed (details in the supporting information, pp. 4-5, which was not available here). They combined these codes with the membership lists to identify firms that joined pro- or anti-climate-action coalitions. Climate lobbying was found by searching the specific-issues field of lobbying reports for keywords and by searching for particular bills. Carbon exposure was measured by industry, with three intensity measures (direct, inputs, downstream) mapped to firms through their Orbis NAICS codes and averaged across all of a firm's codes. Trade associations were hand-coded to NAICS industries. Weighted least squares linear models with sector fixed effects. The outcomes were Opposed (joined at least one opposed coalition) and Lobbied (lobbied on climate issues).",
+  "definitions": [
+    {
+      "term": "Opposed (firm opposing climate action)",
+      "definition": "A firm counts as opposed if it joined at least one coalition coded as strongly or weakly opposed to climate action.",
+      "quote": "Our main outcome variable is Opposed f , which equals 1 if firm f has joined at least one coalition strongly or weakly opposed to climate action.",
+      "page": 11
+    },
+    {
+      "term": "Lobbied (climate lobbying)",
+      "definition": "A firm counts as having lobbied if it lobbied on climate issues, as identified by keyword and bill queries of the lobbying data.",
+      "quote": "we define Lobbied f as equal to 1 if a firm lobbied on climate issues according to our keyword and bill-based queries of the lobby data.",
+      "page": 13,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "term": "Inside lobbying",
+      "definition": "Direct meetings with policy makers, regulated and disclosed under the Lobbying Disclosure Act of 1995.",
+      "quote": "Formal or “inside” lobbying occurs when interest groups seek to meet directly with policy makers to shape legislation or regulation.",
+      "page": 6
+    },
+    {
+      "term": "Outside lobbying",
+      "definition": "Creating interest groups or coalitions to signal how much an issue matters to the group. Among firms it often takes the form of ad hoc or issue-specific coalitions.",
+      "quote": "“Outside” lobbying is the creation of interest groups, coalitions, or other groups in order to signal to policy makers and potential allies the importance of an issue to that group",
+      "page": 6
+    },
+    {
+      "term": "Direct carbon emissions",
+      "definition": "An industry emits CO2 through its own activities, or consumes electricity whose generation emitted CO2. Utility emissions are assigned to end users.",
+      "quote": "‘Direct’ carbon emissions in our data (and theoretical development) therefore means that an industry either emits CO2 through its own activities or consumes electricity whose generation emitted CO2.",
+      "page": 4
+    },
+    {
+      "term": "CO2 intensity",
+      "definition": "Emissions divided by the value of an industry's output, in MmtCO2 per billion constant 2007 dollars, at the six-digit NAICS 2012 level.",
+      "quote": "the intensity of carbon emissions, which is the ratio of emissions generated to the value of the output produced by a givenindustryorsector.",
+      "page": 4
+    },
+    {
+      "term": "Inputs CO2 intensity",
+      "definition": "The average carbon intensity of the industries that supply an industry's inputs, weighted by how much each contributes to a dollar of the industry's output.",
+      "quote": "This measure is akin to a weighted average of the carbon intensities of all input-supplying industries, weighted by the extent to which they contribute to a dollar of industry i’s output.",
+      "page": 5
+    },
+    {
+      "term": "Downstream CO2 intensity",
+      "definition": "The average carbon intensity of the downstream industries that an industry supplies, weighted by their share of its sales.",
+      "quote": "This variable is a weighted average of carbon intensity of all downstream industries supplied by an input pro-ducer, weighted by the extent to which those downstream industries are a share of total sales",
+      "page": 6
+    },
+    {
+      "term": "Goods+ industries",
+      "definition": "Agriculture, mining, construction, manufacturing and transportation: the sectors with industry-level emission estimates.",
+      "quote": "We focus on these sectors, which we call the “goods+ industries,” in our analysis.",
+      "page": 4
+    },
+    {
+      "term": "Coalition inclusion criteria",
+      "definition": "Coalitions with at least some US firm or trade association members that focus on climate change, or on closely tied environmental issues.",
+      "quote": "We consider only coalitions that include at least some membership from American firms or their trade associations.",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Corporate opposition to (or support for) climate action",
+      "indicator": "Membership in ad hoc coalitions with a coded position on climate action",
+      "quote": "Firms and associations reveal their positions on particular issues through their membership in ad hoc coalitions with particular positions.",
+      "page": 7
+    },
+    {
+      "concept": "Exposure to carbon pricing (carbon-linked firms)",
+      "indicator": "Industry CO2 intensity (direct, inputs, downstream) mapped to firms through their NAICS codes",
+      "quote": "We map our industry-based measure of carbon intensity to firms by using the 2012 NAICS codes of firms supplied by Orbis.",
+      "page": 11
+    },
+    {
+      "concept": "Carbon-intensive firms (lobbying-spend analysis)",
+      "indicator": "A firm above the 90th percentile (75th in a relaxed version) on at least one of the three carbon intensity measures",
+      "quote": "firms that lie above the 90th percentile on at least one of our three measures of carbon intensity.",
+      "page": 16
+    },
+    {
+      "concept": "Climate lobbying",
+      "indicator": "Keyword search of the specific-issues field of lobbying reports, and searches for particular bills, in Center for Responsive Politics data",
+      "quote": "Climate lobbying was determined using keyword search of lobby report specific issues field and search for lobbying on particular bills.",
+      "page": 16
+    },
+    {
+      "concept": "Heavy-emitting industry",
+      "indicator": "Top 20% of industries by CO2 intensity",
+      "quote": "What percentage of firms and associations opposing climate action have no business whatsoever in the top 20% of the most CO2-intensive industries?",
+      "page": 10
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Most firms and associations opposing climate action have no business in the most carbon-intensive industries.",
+      "quote": "We find that 73% of firms and 53% of associations that opposed climate action have no business activity in these industries.",
+      "page": 10
+    },
+    {
+      "claim": "Coalition positions: 40 strongly in favour, 24 strongly opposed, 9 weakly in favour, 3 weakly opposed, 7 apparently neutral.",
+      "quote": "40 of our coalitions took a position strongly in favor of action; 24 have strongly opposed action to halt climate change.",
+      "page": 7
+    },
+    {
+      "claim": "About two-thirds of climate lobbying spending came from groups that joined opposing coalitions.",
+      "quote": "66.1% of lobbying expenditures on climate change have been carried out by firms, associations, unions, or other groups that have joined coalitions that oppose climate action",
+      "page": 16
+    },
+    {
+      "claim": "Within goods+ industries, firms above the 90th percentile on any carbon intensity measure account for 53.2% of climate lobbying (79.9% at the 75th percentile).",
+      "quote": "Within goods+ industries, we find that 53.2% of lobbying on climate issues is conducted by these firms.",
+      "page": 16
+    },
+    {
+      "claim": "All three forms of carbon intensity predict joining opposing coalitions, especially among large firms. They also predict lobbying on climate issues.",
+      "quote": "We find that firms that directly emit more carbon are more likely to join coalitions that oppose climate action.",
+      "page": 14
+    },
+    {
+      "claim": "Among trade associations, direct and inputs intensity predict opposition, but downstream intensity does not.",
+      "quote": "Downstream CO2 intensity is not, and is in fact negatively linked with opposition in Model 4.",
+      "page": 14
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Lobbying disclosures do not reveal whether a firm lobbied for or against a measure.",
+      "stated_by_authors": true,
+      "quote": "Lobby disclosure rules do not require a corporation to describe whethertheylobbiedinfavoroforagainstsomeparticular rule or piece of legislation. Positions are unknown absent further information.",
+      "page": 6
+    },
+    {
+      "point": "Data on outside lobbying (coalitions) are thinner than data on inside lobbying. They lack spending, and the universe of coalitions is less clearly defined.",
+      "stated_by_authors": true,
+      "quote": "they lack full disclosure on expenditures. The universe of outside lobbying is also not as clearly defined as with inside lobbying.",
+      "page": 7
+    },
+    {
+      "point": "Carbon intensity is measured only in 1998, 2002 and 2006, so there is no usable change over time.",
+      "stated_by_authors": true,
+      "quote": "Because we do not have usable variation over time in carbon intensity (which is measured in 1998, 2002, and 2006 only), we employ the firm as the unit of analysis.",
+      "page": 10
+    },
+    {
+      "point": "Coalitions differ in membership, duration and how central climate is to them, and the authors pool them anyway.",
+      "stated_by_authors": true,
+      "quote": "those coalitions differ in many other ways, for example, membership composition, duration, and the level of interest in climate change among other environmental issues.",
+      "page": 7,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "point": "459 politically active firms could not be matched to NAICS industries. Non-goods firms (6,673) were excluded from the models.",
+      "stated_by_authors": true,
+      "quote": "459 of these firms could not be matched to NAICS industries, and 6,673 of them fall outside of the goods+ industries",
+      "page": 10
+    },
+    {
+      "point": "Political activity is rare and the absolute effect sizes are small.",
+      "stated_by_authors": true,
+      "quote": "Political activity is rare among all firms and effect sizes are small in absolute terms.",
+      "page": 14
+    },
+    {
+      "point": "US-only data, with no reference to COP, the UNFCCC, delegations or badges, so the study bears on the UNFCCC study only by analogy. The coalition coding rules sit in a supporting information file that was not available.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: Climate and climate-related coalitions (83 coalitions)",
+      "what_it_is": "A list of US ad hoc coalitions with their years and member counts, grouped by position for or against climate action",
+      "page": 8
+    },
+    {
+      "name": "Replication materials, Harvard Dataverse",
+      "what_it_is": "Data and code for the article, at https://doi.org/10.7910/DVN/W08NIR",
+      "page": 1
+    },
+    {
+      "name": "Center for Responsive Politics lobbying data",
+      "what_it_is": "US federal lobbying disclosures, queried for climate issues",
+      "page": 10
+    },
+    {
+      "name": "Orbis database",
+      "what_it_is": "Firm-level data: NAICS codes, size, multinational status, listing and subsidiary status",
+      "page": 10
+    },
+    {
+      "name": "Henry, Khan and Cooke-Hull (2010) industry CO2 estimates; BEA 2002 Direct Requirement input-output table",
+      "what_it_is": "The sources for industry carbon intensity and supply-chain linkages",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 35 of 122 passages, 3992 of 12277 words, from pages 1-8, 10-14, 17-19 of 19; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: limitation, caveat, caution, we cannot, unable, we define, we code, strongly opposed, weakly, classif, fossil fuel, COP, UNFCCC, conflict of interest, Lobbied f, 66%, hedger, future work, measurement, bias; long prose blocks were also scanned. Read as a result: further passages on pp. 4-7 (Inputs CO2 intensity, inside/outside lobbying, outside lobbying data limits, coalition position counts), pp. 10-11 (membership counts, sampling), p. 13 (association models, Lobbied definition), p. 15 (results among active firms and associations), and p. 16 (lobbying-spend results, Table 6 note). No mention of COP, the UNFCCC, delegations, observers or conflict of interest was found; the 'cop' hit was in the reference list. Page 9 is table content only and was not read in full."
+}

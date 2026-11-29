@@ -1,0 +1,332 @@
+{
+  "id": "unep-2018-global-review-eia-legislation",
+  "citation": {
+    "authors": [
+      "UN Environment (United Nations Environment Programme); produced by the UN Environment Law Division and UN Environment World Conservation Monitoring Centre"
+    ],
+    "year": 2018,
+    "title": "Assessing Environmental Impacts - A Global Review of Legislation",
+    "venue_or_publisher": "UN Environment, Nairobi, Kenya (ISBN 978-92-807-3679-3)",
+    "doi_or_url": "",
+    "type": "report (intergovernmental review of legislation)",
+    "peer_reviewed": "no"
+  },
+  "question": "A stocktake of EIA and SEA legislation worldwide. It gives examples from a selection of countries for each step of the process: screening, scoping and impact analysis, review and decision, follow-up, and public participation as a cross-cutting issue. It sets out legal approaches, implementation challenges and emerging trends. It bears on Q1 (discretion, political pressure, sectoral control, consultant independence, and corruption at screening), Q2 (effectiveness, report quality, follow-up), Q3 (public participation, independent review bodies, transparency, Aarhus) and Q4 (climate change and GHG emissions in EIA and SEA).",
+  "data": "National EIA and SEA laws, regulations and guidelines, plus secondary literature, for a selection of case-study countries and illustrative examples. These include Kenya, Peru, China, Egypt, Lebanon, Georgia, Nigeria, Oman, Fiji, Vanuatu, Mongolia, Kazakhstan, India, Indonesia, Tanzania, Panama, Canada, the USA, the EU, Denmark, South Africa and Brazil. Laws are cited as current to about 2016-2017. The report gives no count of countries or documents and no time window for the literature. Its tables of case examples are flagged as 'not exhaustive'.",
+  "method": "A qualitative desk review of legislation and literature, with exchanges with legal experts and practitioners. The steps of the process are illustrated with country examples, followed by 'key points' boxes and lists of emerging trends. Countries were selected for regional balance, balance by size and development within a region, a mix of common and unique approaches, recent reform of the EIA or SEA legal framework, and the availability of in-country reviewers. There is no coding, scoring or quantitative measure of effectiveness or quality.",
+  "definitions": [
+    {
+      "term": "EIA (environmental impact assessment)",
+      "definition": "The process of identifying, predicting, evaluating and mitigating effects of development proposals before decisions are taken (cited from [3]).",
+      "quote": "The process of identifying, predicting, evaluating and mitigating the biophysical, social, and other relevant effects of development proposals prior to major decisions being taken and commitments made [3].",
+      "page": 26
+    },
+    {
+      "term": "EIA system",
+      "definition": "The formal structure for assessing the environmental implications of projects and integrating it with the project cycle (cited from [2]).",
+      "quote": "The formal structure for carrying out the assessment of the environmental implications of projects and its integration with the project cycle [2].",
+      "page": 26
+    },
+    {
+      "term": "EIA/SEA (formal)",
+      "definition": "Structured approaches for obtaining and evaluating environmental information before decisions are made.",
+      "quote": "Formally, EIAs/SEAs are structured approaches for obtaining and evaluating environmental information prior to its use in decision-making in development processes [1].",
+      "page": 26
+    },
+    {
+      "term": "public participation",
+      "definition": "A deliberately broad working definition adopted for the report (from O'Faircheallaigh [85]). The report notes there is no agreed definition or consistent terminology.",
+      "quote": "a broad definition is used according to which ‘public participation’ is “any form of interaction between government and corporate actors and the public that occurs as part of EIA processes” [85].",
+      "page": 75
+    },
+    {
+      "term": "effectiveness (of EIA/SEA)",
+      "definition": "Whether better environmental outcomes are achieved with the tool than without it, as distinct from procedural compliance.",
+      "quote": "questions about the tools’ effectiveness, i.e. whether better environmental outcomes are achieved with them than without them, prevail.",
+      "page": 137
+    },
+    {
+      "term": "screening",
+      "definition": "Deciding whether a proposal needs an EIA, and at what level of detail (cited from [3]).",
+      "quote": "The goal of screening is: “to determine whether or not a proposal should be subject to [an] Environmental Impact Assessment (EIA), and if so, at what level of detail” [3].",
+      "page": 55
+    },
+    {
+      "term": "EIA follow-up",
+      "definition": "A generic term covering monitoring, evaluation, management and communication after the decision (cited from [99]).",
+      "quote": "Monitoring: the collection of data and comparison with standards, predictions or expectations;",
+      "page": 97
+    },
+    {
+      "term": "cumulative effects assessment",
+      "definition": "Assessing a project's effects in combination with the effects of other projects (Craik, cited [4]).",
+      "quote": "“cumulative effects assessment requires the project proponent to consider not only the impacts from their project by itself, but also how the effects of the project, when combined with the effects from other projects, will impact the environment” [4].",
+      "page": 71
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "effectiveness of EIA follow-up",
+      "indicator": "Whether the law ensures that information is available at regular intervals over the project life cycle, and whether arrangements exist to act on it (enforcement).",
+      "quote": "Key elements for the effectiveness of EIA follow-up measures are (1) whether the legal process in place ensures that sufficient information is available at regular intervals throughout the life cycle of the project",
+      "page": 103
+    },
+    {
+      "concept": "effectiveness of EIA (in practice)",
+      "indicator": "The quality of the information and of the related decision-making process.",
+      "quote": "the quality of information sourced and the related decision-making process are of key importance for the effectiveness of the tool [4,5].",
+      "page": 27
+    },
+    {
+      "concept": "SEA effectiveness",
+      "indicator": "Political commitment, trust in the process, and legislative backing.",
+      "quote": "Key elements of an effective SEA process include political commitment, a feeling of trust in the potentials of the SEA process and the backing of the SEA process by legislation;",
+      "page": 108
+    },
+    {
+      "concept": "risk of corruption at screening",
+      "indicator": "Use of project lists rather than case-by-case analysis; the report presents this as reducing ambiguity and corruption, citing [58].",
+      "quote": "It is commonly agreed that lists remove the burden of case-by-case analysis on the screening authority and minimize the chance of ambiguity and corruption in decision making [58].",
+      "page": 60
+    },
+    {
+      "concept": "independence of the assessment or review",
+      "indicator": "Commissioning external assessors; review by an independent body; creation of a specialised agency with technical independence (Peru, SENACE).",
+      "quote": "The SENACE was thus established under the umbrella of the Ministry of Environment but with technical independence, therefore playing a key role in the implementation of the EIA system.",
+      "page": 49
+    },
+    {
+      "concept": "lack of credibility of sector-run EIA (a trigger for reform)",
+      "indicator": "EIA systems managed by sectoral authorities.",
+      "quote": "where EIA systems had been managed by sectoral authorities, there was a lack of credibility in relation to the outcomes of the assessments and the final decisions being made.",
+      "page": 106
+    },
+    {
+      "concept": "influence of public participation",
+      "indicator": "Whether feedback is reflected in the final report or decision.",
+      "quote": "A key factor for the impact of the measures implemented is to what extent it is ensured that the feedback provided is reflected in the final report",
+      "page": 89
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIA processes are being weakened in some countries.",
+      "quote": "in some other countries there has been a worrying trend towards weakening the EIA process.",
+      "page": 8
+    },
+    {
+      "claim": "Implementing agencies have wide discretion, which leads to inconsistent application, especially where reasons need not be published.",
+      "quote": "it can also lead to uncertainty about the process, and inconsistent application, in particular in cases where it is not required to make the reasons for EIA/SEA decisions publicly-available.",
+      "page": 31
+    },
+    {
+      "claim": "Project EIAs are paid for by the proponent and so tend to favour the project (Q1).",
+      "quote": "Are financed by the project proponent, and thus are often steered in favour of the project and not the environment;",
+      "page": 28
+    },
+    {
+      "claim": "Common criticisms: low-quality EIAs, inadequate consultation, and final decisions that ignore EIA results; some see EIA as greenwashing.",
+      "quote": "others are concerned that EIAs only do white- (or better green-) washing of a project.",
+      "page": 31
+    },
+    {
+      "claim": "Political pressure: in Nigeria the EIA requirement for public-sector projects is sometimes ignored (Q1, decision and triggering stage).",
+      "quote": "Being an in-house department for government projects, the requirement of EIAs is at times ignored due to political pressure [43].",
+      "page": 53
+    },
+    {
+      "claim": "Nigeria runs three overlapping EIA systems, including an in-house petroleum-sector system run by the Directorate of Petroleum Resources. Accountability is a major setback.",
+      "quote": "accountability is a major setback in ensuring adherence to laws, norms, rules and procedures of EIAs” [54].",
+      "page": 53
+    },
+    {
+      "claim": "Some authorities tolerate project implementation without EIA approval (Nigeria, Indonesia). Once permits are granted, denying EIA approval becomes harder, at least for political reasons.",
+      "quote": "it will certainly make it even more difficult to deny EIA approval, at least for political reasons [41].",
+      "page": 46
+    },
+    {
+      "claim": "Under the sectoral model the environmental agency's review is advisory only (Egypt).",
+      "quote": "It should be noted that the Competent Administrative Authorities are not bound by the suggestions of the Egyptian Environmental Affairs Agency [50].",
+      "page": 51
+    },
+    {
+      "claim": "In Lebanon, the environment ministry's decision can be overturned by other sectors for political reasons (Q1, decision stage).",
+      "quote": "This means that the decision of the Ministry of Environment can be overturned by other sectors for political reasons.",
+      "page": 91
+    },
+    {
+      "claim": "Most EIA systems are self-regulatory: the authority can go ahead whatever the EIA and participation found.",
+      "quote": "EIA systems in most countries are self-regulatory in that the responsible authority retains the discretion to move ahead with projects notwithstanding the results of the EIA and public participation",
+      "page": 93
+    },
+    {
+      "claim": "Screening thresholds encourage downsizing and splitting projects to avoid EIA (Q1, screening stage).",
+      "quote": "incentivize project downsizing just beneath the capacity threshold level and project splitting.",
+      "page": 60
+    },
+    {
+      "claim": "Commissioning external assessors aims at independence, but depends on an independent consulting sector. Many laws require licensed or registered consultants.",
+      "quote": "the commissioning of external assessors seeks to ensure the independence of the experts hired.",
+      "page": 68
+    },
+    {
+      "claim": "Review is often procedural only; the key question is whether a substantive review takes place (Q2).",
+      "quote": "A key issue is the extent to which EIAs are reviewed for procedural adherence only or whether there is a substantive review.",
+      "page": 90
+    },
+    {
+      "claim": "Participation is usually limited to the scoping and review stages, and influence is limited because decision makers are already committed (Q3).",
+      "quote": "by the time the opportunities for public participation occur in practice, agencies and decision makers have often become attached to a particular course of action, thus actual influence on the EIA decision is very limited [54].",
+      "page": 77
+    },
+    {
+      "claim": "Criticism of participation is linked to the wider political environment and distribution of power (Q3).",
+      "quote": "Much of the criticism voiced with respect to public participation in EIA processes is linked to wider criticism about the political environment and distribution of powers in a country or region;",
+      "page": 76
+    },
+    {
+      "claim": "Disclosure is limited: in Egypt only summaries are shared, and follow-up documents are rarely public (Q3).",
+      "quote": "environmental impact statements are often considered confidential and not fully disclosed to the public, instead only a summary of the study is shared [14].",
+      "page": 89
+    },
+    {
+      "claim": "Systems focus on the pre-decision stage because of political imperatives to approve new projects; follow-up is under-resourced.",
+      "quote": "The focus on the pre-decision phase reflects these powerful political imperatives that are generally intrinsic to regulatory regimes.",
+      "page": 98
+    },
+    {
+      "claim": "Most systems treat the EIA report as an end product rather than a binding commitment, which leaves an implementation gap (Q2).",
+      "quote": "the pre-decision stage is still generally the focus, including overemphasis of the EIA report itself, with the perception that it is an end product, instead of a legally binding commitment.",
+      "page": 9
+    },
+    {
+      "claim": "Treatment of GHG emissions in EIA differs widely between regimes (Q4).",
+      "quote": "an emerging issue where there is much differentiation, is in relation to GHG emissions, with different EIA regimes requiring assessments on very different levels.",
+      "page": 62
+    },
+    {
+      "claim": "Climate change is increasingly listed as a factor to assess (EU Directive; Kenya Climate Change Act 2016 makes climate risk assessment mandatory in all assessments), often through non-binding guidelines (Q4).",
+      "quote": "In the EU, the EIA Directive lists biodiversity, human health and climate change (adaptation and mitigation), amongst others, as factors to be considered in the assessment.",
+      "page": 70
+    },
+    {
+      "claim": "Climate change mitigation has generally been handled poorly in SEA practice (Q4).",
+      "quote": "climate change mitigation, which is essential to reducing greenhouse gas emissions, has generally been dealt with poorly in SEA practice, even though considered feasible from a technical perspective.",
+      "page": 123
+    },
+    {
+      "claim": "Equator Principles III (2013) require analysis of alternatives for GHG-intensive projects; there is no consensus that the Principles make a tangible difference (Q4).",
+      "quote": "the Principles now include a requirement to conduct alternative analyses on projects that are intensive in terms of",
+      "page": 40
+    },
+    {
+      "claim": "The lack of public access to SEA monitoring results blocks accountability (Q3).",
+      "quote": "this lack of transparency is a severe obstacle to holding government institutions accountable for their policies and actions.",
+      "page": 133
+    },
+    {
+      "claim": "Data gaps, including on climate mitigation and adaptation, limit the effectiveness of EIA and SEA.",
+      "quote": "both EIAs and SEAs may be less effective than they might otherwise be, as a result of lack of available, accessible and suitable/fit-for purpose data.",
+      "page": 29
+    },
+    {
+      "claim": "Recommendation or suggestion (not a finding): independent climate experts could peer-review EIA reports, and watchdog groups or independent agencies could monitor climate conditions (Q3/Q4).",
+      "quote": "suggestions have been made to make the inclusion of independent climate change experts to peer-review the EIA report a mandatory requirement [63].",
+      "page": 93
+    },
+    {
+      "claim": "Argument (not a finding): public participation is most effective at the earliest stage, ideally screening.",
+      "quote": "it is argued that public participation is most effective if it takes place at the earliest stage possible, thus ideally at the screening stage [13,82].",
+      "page": 76
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Cross-country comparison is of limited use; informal rules and governance shape implementation.",
+      "stated_by_authors": true,
+      "quote": "the legal and institutional adequacy of EIA systems cannot be divorced from wider issues of governance and the influence of cultural traditions",
+      "page": 32
+    },
+    {
+      "point": "Not comprehensive: lists of country examples are not exhaustive, and a full review of assessment criteria is out of scope.",
+      "stated_by_authors": true,
+      "quote": "A comprehensive review of legal assessment criteria or environmental aspects in national legislation is beyond the scope of this paper.",
+      "page": 69
+    },
+    {
+      "point": "Comparing screening thresholds and categories across countries, including GHG thresholds, is out of scope.",
+      "stated_by_authors": true,
+      "quote": "A comparison of criteria to determine the level of impact or listed activities, including project categories and capacity thresholds adopted in different countries, is beyond the scope of this report.",
+      "page": 62
+    },
+    {
+      "point": "Country selection depended partly on whether in-country reviewers were available and on recent reform, so the sample is purposive, not representative.",
+      "stated_by_authors": false,
+      "quote": "Availability of in-country reviewers.",
+      "page": 26
+    },
+    {
+      "point": "Mainly a review of formal law; informal participation and practice are noted but not studied systematically. Practice claims rely on secondary literature, with no original measurement of effectiveness or report quality.",
+      "stated_by_authors": false,
+      "quote": "while this section focuses on formal public participation due to the focus of the report on the legislative framework, the impact that informal public participation can have on EIA outcomes should also be highlighted.",
+      "page": 75
+    },
+    {
+      "point": "Corruption is mentioned once, as a claim cited from another source ([58], Rajaram and Das 2011), not examined. There is no treatment of bribery, conflict of interest, capture or lobbying.",
+      "stated_by_authors": false,
+      "quote": "minimize the chance of ambiguity and corruption in decision making [58].",
+      "page": 60
+    },
+    {
+      "point": "No treatment of fossil-fuel downstream or scope 3 emissions. GHG is discussed only in general terms.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "No instructions addressed to a reader or an AI were found in the passages read.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "ECOLEX",
+      "what_it_is": "Environmental law information service run by FAO, IUCN and UN Environment (Annex: Useful resources)",
+      "page": 149
+    },
+    {
+      "name": "ELAW EIA law database (eialaws.elaw.org)",
+      "what_it_is": "Global database of EIA law",
+      "page": 149
+    },
+    {
+      "name": "EIA Open Educational Resource (eia.unu.edu)",
+      "what_it_is": "Teaching resource based on the UNEP EIA Training Resources Manual",
+      "page": 149
+    },
+    {
+      "name": "Environmental rights database (environmentalrightsdatabase.org)",
+      "what_it_is": "More than 100 good practices on human rights obligations relating to the environment, including participation in EIA (footnote 154)",
+      "page": 105
+    },
+    {
+      "name": "Biodiversity Consultancy database of offset policies",
+      "what_it_is": "Global database of biodiversity offset policies",
+      "page": 74
+    },
+    {
+      "name": "List of references",
+      "what_it_is": "Bibliography; relevant entries include [43]/[54] on Nigeria, [58] Rajaram and Das 2011 (source of the corruption claim), [63] Sok, Boruff and Morrison-Saunders 2011 (climate change in EIA), [85] O'Faircheallaigh 2010 (participation), [93] Cao 2016, [14] Campion and Essel 2013",
+      "page": 140
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "Coverage note: selected by code: 123 of 626 passages, 14994 of 60794 words, from pages 1-3, 5-8, 27, 31, 36-37, 39, 41-43, 45, 50-51, 53-55, 57-60, 62-63, 65-69, 71, 74-91, 93-94, 97, 100, 102, 104-105, 111, 113, 115, 118-119, 123-127, 130-131, 133, 135, 140, 142-146, 149 of 150; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Page numbers in this record are PDF pages; printed page = PDF page minus 24. Full-text searches: corrupt, brib, conflict of interest, capture, lobby, undue, vested (one hit only, p.60); climate, greenhouse, GHG, emission, carbon, oil, fossil, scope 3, downstream (fossil, scope 3 and downstream: no hits); independen, politic, transparen, accountab, effectiveness, quality, consultant, limitation, beyond the scope, not exhaustive. Read in full in the text file: PDF 1-55 (front matter, all executive summaries, Ch1, Ch2, Ch3.1 and the start of 3.2.1), 62, 69-76, 97-109, 120-122, 129, 132-135, 137-138, plus the picks. Chapters read: Executive Summary; Ch1 Introduction and Objectives (full); Ch2 Global and regional policy context (full); Ch3.1 EIA arrangements (full); 3.2.1 Screening (pp.55, 57-60, 62-63; p.56 is a figure); 3.2.2 Scoping and impact analysis (pp.65-74); 3.2.3 Public participation (pp.74-91); 3.2.4 Review and decision-making (pp.89-91, 93-94); 3.2.5 Follow-up (pp.97-103); 3.3 Emerging trends (pp.104-106); Ch4 SEA (pp.108-109, 111, 113, 115, 118-127, 129-135); Ch5 Key findings and concluding remarks (pp.137-138, full); References (pp.140, 142-146); Annex (p.149). Not read: PDF pp.61, 64, 92, 95, 96 (parts of Ch3.2.1, 3.2.2, 3.2.4); pp.110, 112, 114, 116, 117, 128 (parts of Ch4.1.3, 4.2.1-4.2.4); pp.141, 147 (references); p.148 (Annex). None of these unread pages had a hit for a key term except a 'not exhaustive' table note on p.110. Pages 44, 136 and 150 are images with no text."
+}

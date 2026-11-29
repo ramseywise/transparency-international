@@ -1,0 +1,229 @@
+{
+  "id": "roos-2020-regulators-eia-benefits",
+  "citation": {
+    "authors": [
+      "C. Roos",
+      "D.P. Cilliers",
+      "F.P. Retief",
+      "R.C. Alberts",
+      "A.J. Bond"
+    ],
+    "year": 2020,
+    "title": "Regulators' perceptions of environmental impact assessment (EIA) benefits in a sustainable development context",
+    "venue_or_publisher": "Environmental Impact Assessment Review 81, 106360 (Elsevier)",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2019.106360",
+    "type": "journal article (empirical survey)",
+    "peer_reviewed": "yes"
+  },
+  "question": "What South African EIA regulators think the potential and realised benefits of EIA for society are, and how they would close the gap between the two, framed by sustainable development. It bears on Q2 (effectiveness and report quality), Q3 (public participation, regulator objectivity) and Q1 (political interference, conflicting mandates). It does not deal with Q4.",
+  "data": "Paper-based semi-structured questionnaires, answered anonymously by 197 of 200 government officials responsible for EIA review and decision-making (provincial and national). The officials attended compulsory training sessions in Durban (July 2017), Cape Town (September 2017) and Johannesburg (October 2017). The full training cohort for 2016-2018 was 561 officials.",
+  "method": "Three open questions (potential benefits, realised benefits, what must happen to bridge the gap) were given before any training took place. Responses were digitised and coded in Atlas.ti into 18 codes, which were mapped to an analytical framework (Table 1) built from the literature on the quadruple-bottom-line 'nested-egg' model of sustainable development (ecosystem services, socio-political, economic, governance, plus sustainable development across all four). Frequencies and percentages of respondents per code were then counted.",
+  "definitions": [
+    {
+      "term": "benefit",
+      "definition": "Dictionary definition taken from Oxford: an advantage or profit gained from something.",
+      "quote": "The term beneﬁt is deﬁned as “an advantage or proﬁt gained from something” (Oxford dictionary).",
+      "page": 2
+    },
+    {
+      "term": "regulators",
+      "definition": "Provincial and national government officials responsible for reviewing and deciding on EIA applications.",
+      "quote": "By ‘regulators’, we mean ofﬁcials (from provincial and national spheres of government) responsible for the review and decision-making on EIA applications.",
+      "page": 2
+    },
+    {
+      "term": "EIA",
+      "definition": "A process to support the management of actual and potential environmental impacts of project-specific developments (cited from Retief 2010 and others).",
+      "quote": "Environmental Impact Assessment (EIA) is a process designed to support the management of actual and potential environmental impacts related to project-speciﬁc developments",
+      "page": 1
+    },
+    {
+      "term": "Environmental Assessment Practitioner (EAP)",
+      "definition": "Statutory definition from NEMA Section 1: the individual who plans, manages and coordinates EIAs and similar instruments (in effect the consultant).",
+      "quote": "“the individual responsible for the planning, management and coordination of environmental impact assessments, strategic environmental assessments, environmental management plans",
+      "page": 7
+    },
+    {
+      "term": "proponent",
+      "definition": "A person intending to apply for environmental authorisation; once the application is submitted, called the applicant.",
+      "quote": "Proponents, in the context of EIA, mean a person(s) intending to submit an application for environmental authorisation and is referred to as an applicant once such application",
+      "page": 1
+    },
+    {
+      "term": "governance dimension (quadruple bottom line)",
+      "definition": "The values, policies and institutions through which environmental, economic and socio-political affairs are managed among government, civil society and the private sector.",
+      "quote": "The governance dimension focuses on the system of values, policies and institutions by which environmental, economic, and socio-political aﬀairs are managed",
+      "page": 2
+    },
+    {
+      "term": "good governance (as cited from Kakonge 1998)",
+      "definition": "Its elements are information provision and transparency, accountability, responsibility and public participation.",
+      "quote": "“good governance”, which includes the provision of information and transparency, accountability, responsibility, and public participation.",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "perceived benefits of EIA",
+      "indicator": "Number and percentage of the 197 respondents whose free-text answers were coded to each of 18 benefit codes, mapped to the Table 1 categories (ES, SP, EC, G, SD)",
+      "quote": "The number (and percentage out of a total of 197 participants) of responses per code for each research question as it relates to the beneﬁt categories identiﬁed in Table 1.",
+      "page": 5
+    },
+    {
+      "concept": "gap between potential and realised benefits",
+      "indicator": "Answers to research question 3 on what must happen to bridge the gap, coded and counted",
+      "quote": "Research question 3: In your opinion what must happen in order to successfully bridge the gap between potential and realised beneﬁts (if gap exists)?",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Protection and conservation of biodiversity and sensitive areas was the most cited potential benefit (48%) and realised benefit (32%).",
+      "quote": "The respondents perceived the protection and conservation of biodiversity and sensitive areas [code (1)] as the main potential (48%) and realised beneﬁt (32%) of EIA for society.",
+      "page": 4
+    },
+    {
+      "claim": "Regulators saw public participation as a benefit (31% potential, 25% realised) but generally judged the process ineffective, with low involvement and poor stakeholder contributions. 27% said it needs to improve.",
+      "quote": "they generally perceived the public participation process as “in-eﬀective”, the “contributions from stakeholders as being poor” and “active involvement in the process being low”.",
+      "page": 7
+    },
+    {
+      "claim": "Regulators put weak participation down mainly to the public not being aware of participation processes or meetings.",
+      "quote": "Regulators perceived this to be a problem mainly because of stakeholders (mostly society/members of the public) “not being aware of public participation processes/meetings”.",
+      "page": 7
+    },
+    {
+      "claim": "Political interference was named as a barrier to transparent, informed decision-making: 16 respondents said it must be eliminated, with specific mention of conflicting mandates.",
+      "quote": "Sixteen respondents mentioned that “political interference need to be eliminated” to improve transparency",
+      "page": 8
+    },
+    {
+      "claim": "Conflicting mandate example (from Humby 2015): the Department of Mineral Resources decides mining EIAs while also promoting mineral development.",
+      "quote": "the concern being the dual role of the DMR as both facilitator and promoter of mineral development and protector of the environment (Humby, 2015).",
+      "page": 8
+    },
+    {
+      "claim": "Political interference recurs in African and developing-country EIA literature. This is the authors' reading of other studies, not survey data.",
+      "quote": "it seems that political interference is a recurring factor inﬂuencing EIA practice (e.g., Kahangirwe, 2011; Bojorquez-Tapia and Garcia, 1998).",
+      "page": 8
+    },
+    {
+      "claim": "Concerns about consultants (EAPs): 9% of respondents named lack of independence and objectivity from the applicant, inadequate report quality, inconsistent information and unprofessionalism.",
+      "quote": "Respondents mentioned a “lack of independence and objectivity” (from the process or applicant), “inadequate report quality”, “inconsistency in information provided” and “un-professionalism” of EAPs",
+      "page": 7
+    },
+    {
+      "claim": "Literature cited by the authors links EAP competence, professionalism and objectivity to EIA report quality. South Africa responded by requiring EAPs to register with EAPASA.",
+      "quote": "Many studies on EIA quality review have concluded that the competence, professionalism and objectivity of EAPs may have an impact on EIA report quality",
+      "page": 7
+    },
+    {
+      "claim": "Regulators' own objectivity and capacity were also questioned: 10% said regulator competency and capacity must be addressed, and political interference was mentioned again. 24% said compliance monitoring and enforcement need improving.",
+      "quote": "also indicated that “objectivity of regulators” is currently perceived as being an issue (with political interference, once again being mentioned in this context).",
+      "page": 8
+    },
+    {
+      "claim": "Seven respondents said the quality of EIA reports and the information in them must improve for decisions to be truly informed.",
+      "quote": "seven mentioned that the “quality and information provided in EIA reports need to be improved” to realise the beneﬁt of making “truly informed decisions”.",
+      "page": 8
+    },
+    {
+      "claim": "Repeated procedural amendments to South Africa's EIA regulations (2014, 2017) have not necessarily improved quality or effectiveness. This is cited from Kidd and Retief (2009) and the authors' assessment.",
+      "quote": "there is little evidence from the literature that this delivers the expected improvements.",
+      "page": 7
+    },
+    {
+      "claim": "No benefit category was cited by 50% of respondents, which the authors read as a lack of consensus among regulators. Suggestions for bridging the gap were vague.",
+      "quote": "Also important is the result that shows no single category of beneﬁts cited by 50% of respondents. This range of responses suggests a lack of consensus across regulators about the beneﬁts of EIA",
+      "page": 9
+    },
+    {
+      "claim": "Respondents did not mention benefits from the literature on political acceptability (SP4) or on strengthening environmental departments politically (SP5).",
+      "quote": "– – – Not mentioned by participants of this study SP5: Politically enhances the inﬂuence of government departments responsible for environmental protection",
+      "page": 5
+    },
+    {
+      "claim": "Authors' argument (not a finding): expecting EIA alone to deliver the constitutional environmental right and sustainable development may be overambitious.",
+      "quote": "We argue that the expectation of regulators for EIA to (as a single instrument) give eﬀect to the Constitutional environmental right and promote sustainable development may be overambitious.",
+      "page": 8
+    },
+    {
+      "claim": "Authors' recommendation: add new benefit categories (ES4 resource preservation, ES5 pollution prevention, EC5 EIA-related jobs, SD2 constitutional environmental right) to future research.",
+      "quote": "it is proposed the following beneﬁt categories, not explicitly mentioned as beneﬁts of EIA in literature (outlined in Table 1), are considered as additional categories for future research",
+      "page": 9
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The study measures perceptions only. Gaps between potential and realised benefits are as perceived and may not be real. No claim is made about benefits actually achieved.",
+      "stated_by_authors": true,
+      "quote": "It is also important to be clear that the research identiﬁes perceptions only. Any diﬀerences between potential and realised beneﬁts are purely as perceived, and may not be real.",
+      "page": 2
+    },
+    {
+      "point": "Metrics to measure actual benefits often do not exist.",
+      "stated_by_authors": true,
+      "quote": "In many cases, however, metrics do not yet exist to accurately measure those actual beneﬁts.",
+      "page": 9
+    },
+    {
+      "point": "Only one stakeholder group (regulators) is covered. Proponents, interested parties and consultants may see the benefits differently.",
+      "stated_by_authors": true,
+      "quote": "Research already shows that diﬀerent stakeholders view the beneﬁts of EIA diﬀerently (e.g., Bond et al., 2013), and this paper only covers one such stakeholder group.",
+      "page": 9
+    },
+    {
+      "point": "Only the 2017 training attendees were surveyed. The population size (about 561) is assumed, because exact non-attendance figures were unknown.",
+      "stated_by_authors": true,
+      "quote": "although the exact non-attendance ﬁgures were not known (e.g. people who were oﬀwork sick), it has been assumed that the total population",
+      "page": 4
+    },
+    {
+      "point": "Correlations between potential and realised responses were weak and were not pursued after categorisation.",
+      "stated_by_authors": true,
+      "quote": "No further correlations were attempted after the grouping and categorisation of data.",
+      "page": 4
+    },
+    {
+      "point": "Poor handwriting affected transcription of five responses.",
+      "stated_by_authors": true,
+      "quote": "Poor hand-writing posed a challenge during the transcription of the hand-written responses, although this was limited to only ﬁve of the 197 responses",
+      "page": 4
+    },
+    {
+      "point": "Results are specific to the South African context, and generalisability has not been established.",
+      "stated_by_authors": true,
+      "quote": "the participant responses in this publication were mainly applicable to the perceived beneﬁts of EIA in the South African context.",
+      "page": 9
+    },
+    {
+      "point": "Reader's note: evidence on political interference, conflicting mandates and consultant independence comes from small counts of open-ended remarks (for example 16 respondents) and from cited literature. It was not designed to measure them. Climate, greenhouse gases and fossil-fuel emissions are not discussed anywhere in the text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: Benefits of EIA from literature",
+      "what_it_is": "Analytical framework of literature-derived EIA benefit categories (ES1-3, SP1-5, EC1-4, G1-7, SD1), each with its supporting references",
+      "page": 3
+    },
+    {
+      "name": "Table 2: Response codes and frequencies",
+      "what_it_is": "18 response codes, with counts and percentages of the 197 respondents for potential benefits, realised benefits and bridging the gap, mapped to Table 1",
+      "page": 5
+    },
+    {
+      "name": "National Framework for Sustainable Development (NFSD), DEAT 2008",
+      "what_it_is": "South African policy source of the nested-egg (quadruple bottom line) model used for categorisation",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 35 of 105 passages, 3999 of 10907 words, from pages 1-10 of 10; chosen for definitions, indicators, method, findings and limitations; the rest was not read. The full text was then searched for: limitation, defin, refers to, we understand, climate, greenhouse, emission, fossil, corrupt, independen, capture, lobby, conflict of interest, bribe, consultant, quality, effectiveness, Aarhus, accountab. As a result, the remaining body text of pages 1-9 (introduction, definition section 2.1-2.2, Table 1, methodology on p.4, Table 2, sections 4.1-5 and the conclusions) was read in full. Only the reference list on pp.9-10 was not read beyond the chunks. Climate, greenhouse, emission, fossil, capture, lobby, bribe and conflict of interest were not found in the text. 'corrupt' appears once, in a citation of Kakonge 1998 on p.6. 'Aarhus' appears only in a reference title."
+}

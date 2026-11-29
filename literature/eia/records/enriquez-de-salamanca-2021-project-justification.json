@@ -1,0 +1,186 @@
+{
+  "id": "enriquez-de-salamanca-2021-project-justification",
+  "citation": {
+    "authors": [
+      "Álvaro Enríquez-de-Salamanca"
+    ],
+    "year": 2021,
+    "title": "Project justification and EIA: Anything goes?",
+    "venue_or_publisher": "Environmental Impact Assessment Review (Elsevier), article 106540",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2020.106540",
+    "type": "journal article (short discussion/viewpoint paper)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Why EIA sometimes fails to reject projects with dubious justification, significant impacts and little social utility, especially under political support, and what measures could limit this. Bears on Q1 (political and developer pressure on EIA agencies), Q2 (EIA effectiveness), Q3 (agency independence, transparency, scoping and participation); touches Q4 only in passing.",
+  "data": "No systematic dataset. Mainly Spanish case examples (Ciudad Real airport, government-promoted toll roads, abandoned gambling and leisure mega-projects) plus lists of negative EIA decisions in Spain and other countries, and a Scopus search ('environmental impact assessment' or 'EIA' with 'justification' (22 results) or 'objective' (503 results)). No period or sample size for the cases is given.",
+  "method": "Discussion paper: a Scopus literature search, an author's review of cited studies, and illustrative case narratives, mostly from Spain. No coding, counting or classification scheme.",
+  "definitions": [
+    {
+      "term": "EIA (aim)",
+      "definition": "A decision-support instrument that brings environmental aspects into decision-making ('think-before-act').",
+      "quote": "Environmental impact assessment (EIA) aims to incorporate envi­ ronmental aspects into decision-making (as a ‘decision support’ rather than ‘decision making’ instrument, as Retief et al., 2020 point out)",
+      "page": 1
+    },
+    {
+      "term": "Politicised EIA / 'environmental veneer'",
+      "definition": "EIA used as a cosmetic tool: the decision to develop is fixed in advance, and EIA adds environmental considerations without questioning whether the development is needed.",
+      "quote": "When EIA is highly politicised it can become a cosmetic tool to embellish development: a development decision is firm from the outset, and EIA only serves to incorporate environmental considerations",
+      "page": 2
+    },
+    {
+      "term": "Pre-feasibility study",
+      "definition": "A broad, ambiguous concept. When it includes environmental aspects it works as an unregulated EIA before the regulated one.",
+      "quote": "“Pre-feasibility study” is a broad and ambiguous concept; sometimes they are just technical-financial studies to determine the viability of a project.",
+      "page": 3
+    },
+    {
+      "term": "Project justification (vs objective)",
+      "definition": "Justification gives fuller information on a project's need and suitability. It is different from the objective ('what is it for?').",
+      "quote": "The project objective (what is it for?) is not the same as the justification, where it is necessary to provide more comprehensive information on its need and suitability",
+      "page": 4
+    },
+    {
+      "term": "Administrative justice approach",
+      "definition": "Treating EIA as a fair, objective administrative procedure, judged on lawfulness, procedural fairness and reasonableness.",
+      "quote": "Approach EIA from the point of view of administrative justice, focusing on three aspects: lawfulness, procedural fairness and reasonableness",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Political pressure on EIA agencies",
+      "indicator": "Public projects get EIA decisions faster than private ones; agencies are complicit with large developers and hostile to small ones (cited examples, not measured)",
+      "quote": "The resolution of EIA processes is often faster for public projects than for private ones (e.g. Khan et al., 2020).",
+      "page": 2
+    },
+    {
+      "concept": "EIA failure on unjustified projects",
+      "indicator": "A favourable EIA for a project that later fails economically (bankruptcy, closure, public bailout) and has significant environmental impact",
+      "quote": "some projects, such as those dis­ cussed above, are inherently unsustainable, with a strong environmental impact, poor economic returns, and a very questionable social function, and despite this they obtained favourable EIAs.",
+      "page": 2
+    },
+    {
+      "concept": "EIA influence on decisions (cited literature)",
+      "indicator": "Share of cases where EIA changed the proposal or the authorities' decision",
+      "quote": "Baker and Wood (1999) noted that changes had occurred in 94% of the cases studied in eight EU countries; Heinma and P˜oder (2010) indicated that half of the EIAs in Estonia did not alter the decision",
+      "page": 2
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Decision-making in every EIA system is inherently political. Systems differ mostly in how transparent the process is.",
+      "quote": "There are different institutional arrangements for EIA systems, but in all of them decision-making is inherently political, depending on a politician or a politically controlled agency, varying mostly in the transparency of the process.",
+      "page": 1
+    },
+    {
+      "claim": "Pressure on EIA agencies multiplies when the developer is a government authority, and rises further when the political establishment backs the project. Private developers exert less pressure, though lobbying and political connections exist.",
+      "quote": "When developers are private, there is usually less pressure on EIA agencies (although there are lobbying groups and political connections with large companies).",
+      "page": 2
+    },
+    {
+      "claim": "Problems attributed to EIA agencies in some countries include corruption, bias and political manipulation (from cited literature).",
+      "quote": "Problems attributed to EIA agencies in some countries include weak institutional capacity, low objectivity, excessive discretion, corruption or bias, political manipulation, or lack of trans­ parency",
+      "page": 2
+    },
+    {
+      "claim": "Projects submitted to EIA are rarely rejected. They are usually approved with conditions.",
+      "quote": "projects submitted to EIA are rarely rejected: they are usually approved with conditions (Morrison-Saunders, 2018).",
+      "page": 2
+    },
+    {
+      "claim": "The EIA agency often cannot challenge a project's justification when the developer and the approving agency call it essential, because it lacks data and criteria.",
+      "quote": "the EIA agency often cannot discuss that justification; it lacks data and criteria to do so.",
+      "page": 3
+    },
+    {
+      "claim": "Mainly because of political pressure, the question of whether development is needed is left out, and EIA is limited to choosing alternatives and mitigation.",
+      "quote": "this question is often left out of the debate, mainly due to political pressure, and EIA is limited to the choice of alternatives and mitigation measures (often overestimated in terms of their effectiveness).",
+      "page": 3
+    },
+    {
+      "claim": "Spanish cases: the Ciudad Real airport and nine government-promoted toll roads all obtained favourable EIAs despite significant impacts and later economic failure.",
+      "quote": "However, the political will for their construc­ tion was strong, and all obtained a favourable EIA.",
+      "page": 2
+    },
+    {
+      "claim": "Economic crises bring pressure to streamline EIA. The EU scoping phase is now voluntary, Spain's 'simplified EIA' is only screening, and Brazil proposed eliminating public participation meetings.",
+      "quote": "This has led, for example, to the elimination of public participation meetings; proponents would only have to inform stakeholders and interested parties",
+      "page": 3
+    },
+    {
+      "claim": "The scoping phase can filter out critical projects through early consultation, despite limited public participation.",
+      "quote": "The scoping phase of the EIA can also act as a filter for critical pro­ jects, despite limited public participation, although there are also the above-mentioned pressures on the EIA agency.",
+      "page": 3
+    },
+    {
+      "claim": "EIA documents almost always state the project's objective but rarely its justification.",
+      "quote": "the documents almost always include the objective, but rarely the justification.",
+      "page": 4
+    },
+    {
+      "claim": "Climate is mentioned only in passing, as an example of an unpopular measure that needs principled governments. Fossil projects (refinery, coal mines, hydrocarbon prospecting, pipelines) appear only in a list of negative EIA decisions. Greenhouse gas emissions in EIA are not discussed.",
+      "quote": "capable of adopting the necessary solutions, even if they are sometimes not very popular; climate change mitigation is a clear example.",
+      "page": 3
+    },
+    {
+      "claim": "Recommendation (author's argument, not a finding): make EIA agencies independent, reporting to the presidency, with an independent body of officials rather than positions of trust.",
+      "quote": "It would be useful if they were independent agencies, reporting directly to the presidency of the government (national or regional), to avoid having to pronounce on projects promoted by the same department or ministry.",
+      "page": 4
+    },
+    {
+      "claim": "Recommendations (author's argument): improve transparency in decision-making and in communicating decisions, apply proportionality, carry out pre-feasibility studies, widen SEA, strengthen the justification chapters, and make scoping mandatory for major projects.",
+      "quote": "Scoping should be mandatory at least in the most important projects.",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Based mainly on Spanish examples. It does not assess the quality of national EIA systems.",
+      "stated_by_authors": true,
+      "quote": "This paper is mainly based on local –in this case Spanish– examples and evidence; its aim is not to assess the quality of national EIA systems,",
+      "page": 1
+    },
+    {
+      "point": "The problem may not exist in some mature EIA systems.",
+      "stated_by_authors": true,
+      "quote": "There are certainly some mature EIA systems where this problem may not exist",
+      "page": 2
+    },
+    {
+      "point": "Independent agencies are not a definitive solution, given political attempts to control the judiciary.",
+      "stated_by_authors": true,
+      "quote": "so this does not seem to be a definitive solution.",
+      "page": 4
+    },
+    {
+      "point": "Not stated by the author: there is no systematic sample or measurement. The cases are illustrative and anecdotal, and no criteria for selecting them are given.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Not stated by the author: the author is affiliated with an environmental consultancy (Draba Ingeniería y Consultoría Medioambiental) as well as universities. The paper declares no competing interests.",
+      "stated_by_authors": false,
+      "quote": "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "List of negative EIA resolutions",
+      "what_it_is": "Named projects refused at EIA in Spain (e.g. Balboa refinery and pipeline, hydrocarbon prospecting in the Gulf of Valencia) and abroad (e.g. Bylong and Rocky Hill coal mines, Druridge Bay coal mine, Usibelli coal mine)",
+      "page": 2
+    },
+    {
+      "name": "Scopus search",
+      "what_it_is": "'environmental impact assessment' or 'EIA' with 'justification' (22 results) or 'objective' (503 results)",
+      "page": 1
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 37 of 47 passages, 3949 of 4867 words, from pages 1-4 of 4; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: climate, emission, greenhouse, fossil, corrupt, consultant, participation, limitation, defin, administrative justice, politiciz, scoping, justification of the project, COVID, pandemic. Read the full-text blocks for pages 1-4 (text file lines 1-95, which cover all body text up to the competing-interest declaration). That includes the unselected passages: p.1 paper focus; p.2 the 'cosmetic tool' passage and EIA-influence statistics; p.3 the 'environmental veneer' and SEA passages; p.3-4 COVID-19; p.4 recommendations on administrative justice, independent agencies, justification chapters and mandatory scoping. The reference list was read only as far as the chunk file gives it. Searches for greenhouse, emission and fossil found nothing beyond the passing climate mention and the fossil project names."
+}

@@ -1,0 +1,163 @@
+{
+  "id": "solomun-2025-climate-obstruction",
+  "citation": {
+    "authors": [
+      "Sonja Solomun",
+      "Isadora Borges Monroy",
+      "Julia Bugiel",
+      "Esli Chan",
+      "Nikhil Gowd",
+      "Helen A. Hayes",
+      "Nina Hernández Jayme",
+      "Sequoia Kim",
+      "Christopher Ross",
+      "Hannah Tollefson"
+    ],
+    "year": 2025,
+    "title": "Climate Obstruction: The State and Spread of Climate Disinformation in Canada",
+    "venue_or_publisher": "The Centre for Media, Technology and Democracy (Max Bell School of Public Policy, McGill University)",
+    "doi_or_url": "mediatechdemocracy.com/climate-obstruction-report",
+    "type": "research report (grey literature)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How Canadians understand and respond to climate delay narratives; how public preferences for climate solutions are shaped by perceptions of government and corporate action; and which actors (fossil fuel industry, alternative media, politicians) drive climate delay narratives in Canada.",
+  "data": "An online survey of 2,119 Canadian citizens aged over 18, run 4-12 January 2024 on Qualtrics and fielded by Abacus in English or French, with quotas by gender, age and province. Also a qualitative review of secondary literature and media about Canadian petroculture and the actors in its information ecosystem.",
+  "method": "Mixed methods. The survey tested agreement with five climate delay narratives. Four come from the CAAD/Institute for Strategic Dialogue 'Deny, Deceive, Delay' monitoring of social media (18 months, centred on COP26). The authors added a fifth, 'Indigenous involvement'. Incomplete responses, responses under 4.5 minutes and straight-lined matrix answers were excluded. Some results compare respondents shown a narrative with a control group. The report gives a qualitative typology of actors but does not classify COP participants or delegations.",
+  "definitions": [
+    {
+      "term": "climate delayism",
+      "definition": "Discourse that accepts climate change exists but dulls its urgency and builds skepticism into climate solutions, which justifies inaction and supports the continuation of the fossil fuel industry.",
+      "quote": "This tactic leverages discourse that at once accepts the existence of climate change, but dulls the urgency of the climate crisis, and builds skepticism into climate solutions.",
+      "page": 7
+    },
+    {
+      "term": "climate obstruction",
+      "definition": "Intentional slowing or blocking of climate policy or action that the scientific consensus says is necessary (definition taken from Ekberg et al. 2023).",
+      "quote": "climate obstruction: the intentional slowing or blocking of policy or action on climate change that is commensurate with the current scientific consensus",
+      "page": 7
+    },
+    {
+      "term": "misinformation / disinformation",
+      "definition": "Misinformation is spread accidentally or without knowledge that it is false. Disinformation is spread with intent to deceive or mislead.",
+      "quote": "Where misinformation refers to information disseminated accidentally or without knowledge of its falsity, disinformation is spread with the intention to deceive or mislead.",
+      "page": 9
+    },
+    {
+      "term": "petroculture",
+      "definition": "How oil dependence shapes economies and also citizens' political and cultural lives.",
+      "quote": "P etroculture refers to the ways that oil dependence has influenced not just modern economies—which have long been shaped by a reliance on “fossil capital”—but also citizens’ political and cultural lives.",
+      "page": 11
+    },
+    {
+      "term": "petroturfing",
+      "definition": "Corporations create artificial grassroots campaigns online so that support for fossil fuels appears to arise organically.",
+      "quote": "C orporations frequently adopt online “petroturfing” strategies, creating artificial grassroots social movement campaigns online to give the appearance that support for fossil fuels arises organically in the public interest.",
+      "page": 15
+    },
+    {
+      "term": "hypocrisy and elitism narrative",
+      "definition": "A delay narrative that casts those promoting climate action as elitist, hypocritical and therefore illegitimate, including negotiations such as COP26.",
+      "quote": "elitist (rich and powerful), hypocritical (show contradictions in personal consumption and values) and thus illegitimate (negotiations such as COP26 should be discounted).",
+      "page": 20
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "dominant fossil fuel industry actors in Canada",
+      "indicator": "A named set of six large oil and gas companies and one trade association, CAPP. The endnote lists Cenovus, TC Energy, Suncor Energy, Enbridge, Imperial Oil and Canadian Natural. The basis for the selection is cited to InfluenceMap; no criteria are given.",
+      "quote": "S ix large oil and gas companies and one industry group, CAPP, dominate the fossil fuel industry in Canada and are equally powerful in guiding public discourse.49",
+      "page": 16
+    },
+    {
+      "concept": "public susceptibility to climate delay narratives",
+      "indicator": "Survey respondents' level of agreement with statements that express each of the five narratives",
+      "quote": "We identified significant levels of agreement with the five established climate change delay narratives, demonstrating both supply and demand.",
+      "page": 21
+    }
+  ],
+  "findings": [
+    {
+      "claim": "74% of respondents agreed climate change is real, but fewer than half believed they are currently affected by it (the 'impact gap').",
+      "quote": "while most respondents (74%) agreed that climate change is real, less than half believed they are currently being impacted by climate change.",
+      "page": 21
+    },
+    {
+      "claim": "67% agreed with a hypocrisy and elitism statement about climate delegates, for example taking private jets to COP27.",
+      "quote": "67% of respondents agreeing with a statement that climate delegates often use their wealth to partake in individual actions that contribute to the continuation of the climate crisis",
+      "page": 22
+    },
+    {
+      "claim": "About 54% of responses supported the 'ethical oil' narrative.",
+      "quote": "the “ethical oil” narrative was effective in influencing the Canadian public opinion, carrying around 54% of support among responses.",
+      "page": 23
+    },
+    {
+      "claim": "Respondents preferred corporate and government climate action to individual action. Carbon taxation had only 45% agreement.",
+      "quote": "A majority somewhat or strongly agreed that governments should take climate changes actions, except for taxing carbon, which had 45% agreement with the policy.",
+      "page": 23,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 22 (similarity 0.93): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "claim": "Background (cited, not the authors' own data): Avaaz found that Facebook failed to label 88% of climate-denying posts during COP26.",
+      "quote": "Avaaz found that during COP26 in 2021, Facebook failed to label 88 per cent of climate-denying posts as misinformation",
+      "page": 10
+    },
+    {
+      "claim": "Canadian oil and gas actors have moved from denial to delay. They accept decarbonisation but present oil and gas as central to energy security and the transition.",
+      "quote": "C onsistent with the industry at large, Canadian oil and gas actors have shifted from climate denial to tactics of deceit and delay.",
+      "page": 16
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The source is about Canadian public opinion and climate disinformation. It does not count, define or classify business or fossil fuel participants in COP delegations, and its mentions of COP are incidental. Searches for UNFCCC, observer, badge, conflict of interest and classification found nothing.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The list of dominant industry actors is asserted with an endnote citation. No selection criteria are given.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 16
+    },
+    {
+      "point": "The authors state no limitations of their own. The full-text search for limitation-related terms found only a substantive use of 'limited personal experience'.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Peer-review status is unknown. This is an institute report.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "CAAD / Institute for Strategic Dialogue 'Deny, Deceive, Delay' reports",
+      "what_it_is": "Social media monitoring of climate disinformation around COP26 (18 months), the source of four of the survey's narratives",
+      "page": 20
+    },
+    {
+      "name": "Lamb et al. (2020) 'Discourses of climate delay' taxonomy",
+      "what_it_is": "A taxonomy of delay discourses, reproduced as Figure 1",
+      "page": 8
+    },
+    {
+      "name": "InfluenceMap, 'The Canadian Oil and Gas Industry and Climate Policy'",
+      "what_it_is": "Cited source on the climate-policy positions of Canadian oil and gas companies",
+      "page": 35
+    },
+    {
+      "name": "CMTD survey dataset (2,119 Canadians, January 2024)",
+      "what_it_is": "The authors' own survey data, described as a novel dataset; no public release is mentioned",
+      "page": 36
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 38 of 150 passages, 3990 of 12726 words, from pages 1-3, 6-7, 9-12, 14-16, 19-21, 23, 27, 29-31, 33, 35-36 of 37; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, lobb, conflict of interest, classif, observer, badge, defin, we understand, refers to, limitation, proxy, indicator, caveat, cannot, petroturf, astroturf, limit, bias, self-report, generaliz, representative. Additional pages read as a result: 7-11, 14-20, 22, 30-32, and endnotes 31-35 and 49-51 (about p.34-35). No match for UNFCCC, observer, badge, conflict of interest or classification."
+}

@@ -1,0 +1,236 @@
+{
+  "id": "barandiaran-2021-neoliberal-environmental-management-chile",
+  "citation": {
+    "authors": [
+      "Javiera Barandiarán"
+    ],
+    "year": 2021,
+    "title": "Assessing 30 Years of Neoliberal Environmental Management in Chile: Effective, Democratic or Neither?",
+    "venue_or_publisher": "The Oxford Handbook of Comparative Environmental Politics, Jeannie Sowers (ed.) et al., Oxford University Press, chapter 3, pp. 57-80",
+    "doi_or_url": "https://doi.org/10.1093/oxfordhb/9780197515037.013.21",
+    "type": "book chapter (edited handbook)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How Chile's 1980 Constitution created a neoliberal 'umpire state' that turned environmental scientific knowledge (including EIA studies and monitoring) into a market commodity, and how this affects trust in science, the state's regulatory capacity and environmental outcomes; and what constitutional reform (drawing on Ecuador's 2008 Constitution and rights of nature) could change. Bears on Q1 (industry influence through consultants and conflicts of interest in EIA studies; officials' legal formalism at the decision stage), Q2 (why the Chilean EIA system has been ineffective), Q3 (weak, 'vacuous' public participation; a reviewing agency without in-house expertise or political power), and marginally Q4 (rising GHG emissions noted; no treatment of emissions in EIA).",
+  "data": "No original dataset described in this chapter. It synthesises the author's earlier book (Science and Environment in Chile, Barandiarán 2018), which examined scientific advice in EIAs across four industry sectors, with case examples (HidroAysén hydroelectric project 2011, Pascua Lama mine, a paper and pulp mill, CENMA air-quality monitoring), and secondary sources, notably the University of Chile 2016 national assessment of environmental change 1999-2015, OECD R&D spending data, and a May 2019 trust poll.",
+  "method": "Qualitative, conceptual analysis from science and technology studies (STS): concepts of the 'umpire state', 'political technology', 'boundary work', 'market devices' and 'civic epistemology', applied to Chilean case examples drawn from the author's prior research; plus constitutional comparison with Ecuador. No sampling, coding or counting procedure is described in the chapter.",
+  "definitions": [
+    {
+      "term": "EIA (environmental impact assessment)",
+      "definition": "Developers submit a scientific assessment of a project's anticipated environmental impacts before permits; state agencies weigh it against the project's benefits when deciding approval.",
+      "quote": "EIAs require developers to submit a scientiùc assessment of the anticipated environmental impacts of a project before receiving building and operating permits (Glasson et al. 2012).",
+      "page": 3
+    },
+    {
+      "term": "EIA (normative role of the regulator)",
+      "definition": "EIA requires regulators to play an active, reflexive role adjudicating between competing interests.",
+      "quote": "Simply, EIAs require state regulators to play a reûexive role, actively considering the information provided to them to reach a meditated decision that adjudicates between the competing interests of local communities, developers, and broader society",
+      "page": 3
+    },
+    {
+      "term": "umpire state",
+      "definition": "A neoliberal state that facilitates a competitive game between private players, with limited agency scope and analytic capacity and science turned into a market commodity.",
+      "quote": "in an umpire state, “state actions seek to facilitate a competitive ‘game’ designed to enable players to pursue their own private agendas” (Barandiarán 2018, p. 198).",
+      "page": 3
+    },
+    {
+      "term": "neoliberalism",
+      "definition": "A political rationality that puts markets at the centre of human activity.",
+      "quote": "Neoliberalism is a political rationality that puts markets at the center of human activity, championing markets as the most efùcient and fair way of organizing social life",
+      "page": 2
+    },
+    {
+      "term": "commercialization of science",
+      "definition": "Processes by which scientific knowledge is turned into a commodity bought and sold through markets.",
+      "quote": "STS scholars study the commercialization of science as the processes by which scientiùc knowledge is turned into a commodity to be bought and sold through markets (Fernández 2015).",
+      "page": 5
+    },
+    {
+      "term": "neoliberalism as 'political technology'",
+      "definition": "Embodied, applied expertise used to transform state and society.",
+      "quote": "neoliberalism as a “political technology”; that is, as embodied, applied expertise used to pragmatically and purposefully transform the state and society",
+      "page": 7
+    },
+    {
+      "term": "boundary work",
+      "definition": "How scientists and interlocutors assert credibility by delineating science from pseudo-science or 'bad' science.",
+      "quote": "STS scholars use the concept of “boundary work” to analyze how scientists and their interlocutors assert the credibility of a knowledge claim by delineating science from different versions of pseudo-science",
+      "page": 7
+    },
+    {
+      "term": "subsidiary principle",
+      "definition": "Constitutional principle (1980 Constitution) that the state is subordinate to private initiative.",
+      "quote": "the “subsidiary principle,” which stipulates that the state is subordinate to private initiative",
+      "page": 4
+    },
+    {
+      "term": "civic epistemology",
+      "definition": "Institutionalised ways a society and its governing entities know things collectively.",
+      "quote": "Civic epistemology refers to the institutionalized ways in which a society and its governing entities know things collectively",
+      "page": 13
+    },
+    {
+      "term": "market devices",
+      "definition": "Material and discursive assemblages that intervene in the construction of markets.",
+      "quote": "Market devices are “the material and discursive assemblages that intervene in the construction of markets,”",
+      "page": 10
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "credibility of scientists (as judged by different actors in the Pascua Lama EIA dispute)",
+      "indicator": "Prior employment by the mining industry (activists excluded such scientists; state officials sought them out); academic credentials (used only by corporations)",
+      "quote": "While activists refused to hire any scientist who had ever worked for the mining",
+      "page": 8
+    },
+    {
+      "concept": "failure of environmental regulation under the umpire state",
+      "indicator": "Environmental quality trends 1990/1999-2015 from the University of Chile 2016 assessment (species under threat, fishery declines, GHG emissions, waste) and documented knowledge gaps",
+      "quote": "The University of Chile’s scientists found that, between 1990 and 2015, environmental quality had worsened.",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIAs became the main environmental management tool of Chile's agency CONAMA because its other powers were weak and it had no political power against ministries.",
+      "quote": "EIAs became, over time, CONAMA’s primary tool for managing the environment; its legal faculties for drafting and enforcing quality and emission standards were weak, its political power when confronted by ministries was nonexistent",
+      "page": 6
+    },
+    {
+      "claim": "The state buys scientific advice, including for EIAs, through markets; consultants do most EIA data collection and analysis.",
+      "quote": "In EIAs, consultants do the bulk of the data collection and analysis.",
+      "page": 6
+    },
+    {
+      "claim": "CONAMA's Advisory Council became a representative body giving consultants equal footing with academic scientists, expanding consulting firms' political influence; it had little practical importance for EIAs.",
+      "quote": "This gave scientists an equal footing with consultants, drowning out the voice of academic scientists and augmenting that of consulting ùrms, which soon expanded their political inûuence.",
+      "page": 6
+    },
+    {
+      "claim": "At the decision stage (HidroAysén, 2011), the official brushed aside scientific information and public input and relied on legal formalism.",
+      "quote": "the ofùcial responsible for HidroAysén’s EIA brushed aside the scientiùc information and public input provided through the EIA and instead justiùed the decision by appealing to the “letter of the law.”",
+      "page": 4
+    },
+    {
+      "claim": "HidroAysén was first approved but its EIA permits were later revoked; some officials rejected the umpire ideal and demanded better studies.",
+      "quote": "Regarding HidroAysén, although it was ùrst approved, its EIA permits were later revoked.",
+      "page": 4
+    },
+    {
+      "claim": "Industry contracts for EIA work limited scientists' time, methods and scope and failed to distinguish scientists from consultants, generating distrust and accusations of 'selling out'.",
+      "quote": "In short, contracts failed to legally distinguish scientists from consultants and contributed to deep distrust in science.",
+      "page": 8
+    },
+    {
+      "claim": "Regulators and activists suspected conflicts of interest led consultants and scientists to manipulate data or be beholden to industry.",
+      "quote": "regulators at Chile’s ùsheries agency distrusted ocean monitoring data because they were convinced scientists and consultants held conûicts of interest that led them to manipulate the data.",
+      "page": 8
+    },
+    {
+      "claim": "Lacking trusted advisors and good data, officials lose confidence to protect the environment through EIAs.",
+      "quote": "This undermines their conùdence to protect the environment through standard policies, like EIAs.",
+      "page": 8
+    },
+    {
+      "claim": "Low research funding leads academic scientists to seek EIA consulting work.",
+      "quote": "Research funding is so low that even those with stable university jobs sometimes covet large",
+      "page": 6
+    },
+    {
+      "claim": "Cited from University of Chile (2016): deficiencies and legal manipulations in EIAs and low priority to biodiversity led to species loss.",
+      "quote": "“recurrent deùciencies in how EIAs are applied, legal manipulations that occur with EIAs, and the low priority given to biodiversity in EIAs, have led to species loss and ecosystem deterioration.",
+      "page": 9
+    },
+    {
+      "claim": "Policies that seem democratic, like EIAs, promote vacuous forms of public participation (citing literature, including on Chile).",
+      "quote": "policies that seem democratic, like EIAs or Open Science platforms, promote vacuous forms of public participation",
+      "page": 7
+    },
+    {
+      "claim": "Greenhouse gas emissions rose in Chile over the period (cited from University of Chile 2016); the chapter does not discuss how emissions are treated within EIA.",
+      "quote": "Greenhouse gas emissions, diesel use, waste, and agricultural run-off were all up.",
+      "page": 9
+    },
+    {
+      "claim": "Glaciers were not included in the Pascua Lama EIA; authorities later built a glacier inventory to ensure inclusion in EIAs, but its data remain contested.",
+      "quote": "state authorities began compiling a national inventory of glaciers to ensure their inclusion in EIAs—which did not occur with Pascua Lama",
+      "page": 10
+    },
+    {
+      "claim": "A rare regulatory success (arsenic emissions from copper smelters) is explained partly by close science-regulator collaboration and international and domestic pressures.",
+      "quote": "one of Chile’s most successful environmental regulations—to reduce arsenic emissions from copper smelters—can be explained in part by an exceptional collaboration between science and regulators",
+      "page": 9
+    },
+    {
+      "claim": "Recommendation (argument, not finding): constitutional reform should democratize democracy and science, recognise rights of nature, and build accountable scientific communities.",
+      "quote": "Democracy needs to be reintroduced into Chile’s constitution by making voting rights bulletproof, strengthening the legislature’s legitimacy, increasing the modes and diversity of political participation",
+      "page": 14
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The umpire state is an ideal type; neoliberalism on the ground is uneven and contested.",
+      "stated_by_authors": true,
+      "quote": "The concept of the umpire state is an ideal, not a prescribed set of policies nor an end goal.",
+      "page": 4
+    },
+    {
+      "point": "Too early to assess Ecuador's constitutional model, on which the recommendations draw.",
+      "stated_by_authors": true,
+      "quote": "Only 13 years into this new constitutional regime, it is too early to assess how far science–society relations in",
+      "page": 13
+    },
+    {
+      "point": "Proposed rights-of-nature transformations are hard to put into practice.",
+      "stated_by_authors": true,
+      "quote": "These transformations are admittedly difùcult to put into practice",
+      "page": 12
+    },
+    {
+      "point": "Reader's note: the chapter presents no original data or stated method; EIA evidence is illustrative cases drawn from the author's 2018 book, so claims about consultant conflicts of interest rest on actors' perceptions and suspicions rather than documented corruption. 'Bribery' appears only for university accreditation, not EIA.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Reader's note: page numbers are PDF pages (1-23) of the downloaded chapter, not the printed pages 57-80; the extracted text replaces 'fi'/'fl' ligatures with 'ù'/'û', kept as-is in quotes.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Universidad de Chile (2016) national environmental assessment",
+      "what_it_is": "Comprehensive assessment of environmental change in Chile 1999-2015, cited for trends and knowledge gaps, including EIA deficiencies",
+      "page": 9
+    },
+    {
+      "name": "Barandiarán 2018, Science and Environment in Chile",
+      "what_it_is": "The author's book examining scientific advice in EIAs across four industry sectors; pp. 36-38 describe Chilean EIA procedures",
+      "page": 7
+    },
+    {
+      "name": "Chile national glacier inventory",
+      "what_it_is": "State inventory begun late 2000s to ensure glaciers are included in EIAs",
+      "page": 10
+    },
+    {
+      "name": "OECD gross domestic spending on R&D",
+      "what_it_is": "Data source for Chile's R&D spending comparison (note 4)",
+      "page": 14
+    },
+    {
+      "name": "Reference list",
+      "what_it_is": "Chapter bibliography incl. Glasson et al. 2012, Pope et al. 2013, Sepúlveda and Villarroel 2012, Tecklin et al. 2011 on EIA",
+      "page": 15
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 40 of 140 passages, 3995 of 11968 words, from pages 1-12, 14, 16-17, 19, 21-22 of 23; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: defin, refers to, we understand, proxy, indicator, limitation, corrupt, brib, captur, lobby, participation, climate, greenhouse, emission, transparen, independen, effective, interview, conflict. Matches were spread through the body, so the body text of pages 1-8 and 9 (second half)-14 (incl. notes 1-2) was read in full as a result; start of page 9 and reference pages 15-23 beyond the chunk file were not read (search matches there were bibliography entries only)."
+}

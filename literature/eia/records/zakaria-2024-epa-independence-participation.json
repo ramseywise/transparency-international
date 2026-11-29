@@ -1,0 +1,243 @@
+{
+  "id": "zakaria-2024-epa-independence-participation",
+  "citation": {
+    "authors": [
+      "Patty Zakaria"
+    ],
+    "year": 2024,
+    "title": "Strengthening the independence of environmental protection agencies and participation in environmental impact assessments (Anti-Corruption Helpdesk Answer)",
+    "venue_or_publisher": "Transparency International, Anti-Corruption Helpdesk (funded by the European Union)",
+    "doi_or_url": "",
+    "type": "grey literature: helpdesk briefing / literature review",
+    "peer_reviewed": "no"
+  },
+  "question": "Answers a query asking for case studies and best practices from other countries where political influence in environmental governance has been mitigated, especially laws or policies that keep environmental agencies independent, and for successful models and tools to increase public participation in EIA. Bears on Q1, Q2 and Q3. It does not address Q4.",
+  "data": "A desk review of publicly available secondary sources: academic literature (e.g. Enríquez-de-Salamanca 2018, Williams and Dupuy 2017, McCullough 2017), NGO and watchdog reports (Union of Concerned Scientists 2008, Environmental Integrity Project 2021, Environmental Defenders Office 2022, OCCRP 2023, Human Rights Watch 2023), TI reports (2015, 2017, 2021) and press articles. Country examples include the US, UK, Australia, Netherlands, Peru, Chile, Cambodia, Kenya, Indonesia, Albania, Mongolia, Guatemala, India, Malaysia, Maldives, South Africa and Zambia. No original data were collected.",
+  "method": "Narrative literature review. Governance challenges are grouped at two levels: the organisation conducting the EIA (the EPA) and the EIA process itself. The review then lists measures to strengthen EPA independence (six numbered measures) and measures to strengthen public participation (legal frameworks, access to information, inclusive engagement), illustrated with country case studies.",
+  "definitions": [
+    {
+      "term": "environmental protection agency (EPA)",
+      "definition": "Used as a catch-all term for government agencies that protect the environment and human health by enforcing regulations and legal standards, whatever they are called nationally.",
+      "quote": "For the purposes of this paper, environmental protection agency is used as a catch-all term for equivalent bodies existing across jurisdictions.",
+      "page": 6
+    },
+    {
+      "term": "EPA",
+      "definition": "A government agency that protects the environment and human health by enforcing regulations.",
+      "quote": "EPAs are government agencies tasked with protecting the environment and human health by enforcing regulations and legal standards.",
+      "page": 6
+    },
+    {
+      "term": "EIA (purpose)",
+      "definition": "An ex-ante tool that identifies a proposed project's potentially harmful environmental effects before the project starts.",
+      "quote": "Environmental Impact Assessments (EIAs) are intended to identify any potentially harmful environmental effects of proposed development or infrastructure projects before their initiation.",
+      "page": 1
+    },
+    {
+      "term": "EIA (stated purpose)",
+      "definition": "To produce objective scientific evidence on a project's potential impacts.",
+      "quote": "The stated purpose of EIAs is to generate objective scientific evidence on the potential environmental impacts of proposed projects.",
+      "page": 4
+    },
+    {
+      "term": "EIA phases",
+      "definition": "Screening, scoping, conducting the assessment, mitigation, and monitoring and evaluation (citing Mugabo et al. 2017).",
+      "quote": "The main phases include screening to determine if a project requires an EIA, scoping to identify which potential impacts need to be assessed, conducting the impact assessment",
+      "page": 6
+    },
+    {
+      "term": "corruption in the EIA process",
+      "definition": "Shows up mainly as bribery: project proponents offer financial incentives to assessors in return for favourable outcomes or for necessary checks being left out.",
+      "quote": "Corruption in the EIA process often manifests through practices such as bribery, where project proponents may offer financial incentives to those conducting the assessment in exchange for favourable assessment outcomes",
+      "page": 2
+    },
+    {
+      "term": "revolving door / regulatory capture",
+      "definition": "Staff moving between regulators and the firms they regulate (revolving door) can lead to regulatory capture, meaning regulators come to be dominated by the industries they regulate.",
+      "quote": "This phenomenon, known as the revolving door, can result in regulatory capture, where regulatory agencies come to be dominated by the industries they are supposed to regulate.",
+      "page": 16
+    },
+    {
+      "term": "political settlements",
+      "definition": "Defined following McCullough 2017.",
+      "quote": "Political settlements refer to the balance of power among different groups in society and the informal agreements between them on allocating resources and authority.",
+      "page": 11
+    },
+    {
+      "term": "Aarhus Convention",
+      "definition": "Short name for the UNECE Convention on Access to Information, Public Participation in Decision Making and Access to Justice in Environmental Matters.",
+      "quote": "The “Aarhus Convention” is the widely used shorthand for the UNECE Convention on Access to Information, Public Participation in Decision Making and Access to Justice in Environmental Matters.",
+      "page": 18
+    },
+    {
+      "term": "Free, Prior and Informed Consent (FPIC)",
+      "definition": "Consent given freely, obtained well before activities start, based on full information, with the right to say no (citing FAO).",
+      "quote": "Consent - Indigenous peoples can say yes or no to the project, and their decisions must be respected and adhered to",
+      "page": 20
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "political interference in EPA scientific work",
+      "indicator": "Survey of EPA scientists reporting incidents of interference (Union of Concerned Scientists 2008, as cited)",
+      "quote": "60 percent of EPA scientists had personally experienced at least one incident of political interference – including the suppression or distortion of scientific findings and EIA reports",
+      "page": 10
+    },
+    {
+      "concept": "industry capture of the EPA through appointments",
+      "indicator": "Share of political appointees with close ties to regulated industries (Environmental Integrity Project 2021, as cited)",
+      "quote": "almost half of all political appointees to the EPA during the Trump administration had close ties to industries regulated by the EPA",
+      "page": 9
+    },
+    {
+      "concept": "EPA under-resourcing",
+      "indicator": "Scientists' own view of whether resources were sufficient (UCS 2008 survey); budget cuts and number of scientists lost",
+      "quote": "62% of respondents did not think their unit had sufficient resources to fulfil its mandate of protecting the environment",
+      "page": 8
+    },
+    {
+      "concept": "undue influence on enforcement",
+      "indicator": "Smaller fines for politically connected firms (Florackis et al 2023; Heitz et al 2021, as cited)",
+      "quote": "politically-connected firms generally receive smaller fines for violations of environmental protection regulations than those companies without political connections",
+      "page": 12
+    },
+    {
+      "concept": "low-quality EIA reports",
+      "indicator": "Copy-pasting from earlier EIAs and ignoring recent scientific literature",
+      "quote": "in some instances even copy and pasting information verbatim from older EIA reports (Wessels 2013)",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Manipulation can enter at each stage: at screening and scoping (choosing who is consulted, how consultations are announced, splitting a project to stay under EIA thresholds) and during the assessment (false data, false alternatives, withholding or exaggerating information, bribes and kickbacks). Bears on Q1.",
+      "quote": "a project may be divided up into smaller sub-projects to avoid reaching a threshold value where an EIA would become compulsory",
+      "page": 10
+    },
+    {
+      "claim": "The most extreme form of political interference is exempting projects from EIA altogether. Bears on Q1.",
+      "quote": "The most extreme example of political interference is where politicians exempt proposed projects from the need to conduct an EIA",
+      "page": 10
+    },
+    {
+      "claim": "Consultants hired directly by project proponents face a conflict of interest that can bias findings. Bears on Q1 and Q3.",
+      "quote": "the involvement of commercial actors in the EIA process can lead to conflicts of interest, particularly when consultants are hired directly by the project proponents",
+      "page": 11
+    },
+    {
+      "claim": "Industry lobbying in India led to oil and gas exploration being exempted from public consultation during EIA (OCCRP 2023, as cited). Bears on Q1 and Q3.",
+      "quote": "lobbying by a mining and gas company had led to the environment ministry amending the EIA law that exempted oil and gas exploration projects from the obligation to hold public consultations",
+      "page": 12
+    },
+    {
+      "claim": "Bribery has been documented as a way of securing approval or favourable EIA findings in Indonesia, Albania, Mongolia and Guatemala. Bears on Q1.",
+      "quote": "bribe-paying to local officials and regulators in Albania, Mongolia, and Guatemala have been documented as a means of securing positive EIA findings, bypassing EPA checks",
+      "page": 12
+    },
+    {
+      "claim": "Under-resourcing makes EPAs dependent on data from experts paid by proponents, and leaves them more vulnerable to interference. Bears on Q1 and Q3.",
+      "quote": "limited human and financial resources within EPAs can render them “overly reliant on data provided by private EIA experts” who are paid by project proponents",
+      "page": 8
+    },
+    {
+      "claim": "In Queensland, the mining licensing authority ignored advice that an EIA report was not detailed enough to proceed with a coal mine. Bears on Q1.",
+      "quote": "the authority tasked with granting mining licences had ignored advice from the Department of Environment and Science that an EIA report was insufficiently detailed to proceed with a proposed coal mine",
+      "page": 11
+    },
+    {
+      "claim": "Political settlement type affects how EIA is implemented; in clientelist settings such as Kenya, powerful interests dominate consultations (McCullough 2017, as cited). Bears on Q1 and Q3.",
+      "quote": "the clientelist nature of Kenyan politics means that EIA consultations tend to be dominated by powerful interest groups and political leaders",
+      "page": 13
+    },
+    {
+      "claim": "Effectiveness requires robust legal frameworks, transparent processes and active public participation; the author presents this as the conclusion of the evidence reviewed. Bears on Q2 and Q3.",
+      "quote": "Evidence reviewed for this Helpdesk Answer indicates that for EIAs to be effective, they require robust legal frameworks, transparent processes, and active public participation.",
+      "page": 1
+    },
+    {
+      "claim": "Reported technical barriers to EIA value: lack of in-house expertise, poor data, no monitoring, short timeframes and contracting to the lowest bidder. Bears on Q2.",
+      "quote": "EIAs are often produced in a short timeframe and contracted out to the lowest bidder without consideration of a bidder’s technical expertise",
+      "page": 5
+    },
+    {
+      "claim": "Netherlands: EIA reviewers have formal, financial and organisational independence, follow a code of ethics, declare no conflict of interest and stay financially independent of proponents (Verheem 2021, as cited). Bears on Q3.",
+      "quote": "EIA reviewers must adhere to a code of ethics, sign declarations of the absence of conflict of interest, and maintain financial independence from project proponents.",
+      "page": 15
+    },
+    {
+      "claim": "Independent scientific peer review of EIAs is not required in most countries, which creates room for manipulation (Hughes et al 2024, as cited). Bears on Q2 and Q3.",
+      "quote": "in most countries, independent scientific peer review is not required of EIAs",
+      "page": 15
+    },
+    {
+      "claim": "Public participation is minimal or absent in many places. Without it, EIAs may be seen as formalities. Bears on Q3.",
+      "quote": "in many places, public participation in EIA processes is minimal or non-existent.",
+      "page": 13
+    },
+    {
+      "claim": "Making EIA documents public lets stakeholders challenge decisions that favour partisan or corporate interests. The EU and Peru require public access to EIA documents and consultation. Bears on Q3.",
+      "quote": "By making all EIA documents and decisions publicly available, EPAs can ensure that stakeholders, including the public and NGOs, can scrutinise and challenge decisions",
+      "page": 19
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Covers only two of many possible measures: EPA independence and public participation.",
+      "stated_by_authors": true,
+      "quote": "This Helpdesk Answer focuses on two in particular: strengthening the independence of EPAs and enhancing public participation in EIAs.",
+      "page": 2
+    },
+    {
+      "point": "A rapid briefing based on publicly available information. It does not necessarily reflect TI's official position.",
+      "stated_by_authors": true,
+      "quote": "Drawing on publicly available information, the briefings present an overview of a particular issue and do not necessarily reflect Transparency International’s official position",
+      "page": 26
+    },
+    {
+      "point": "Deliberately sets aside wider debates on whether EIA has merit and focuses on corruption and undue influence.",
+      "stated_by_authors": true,
+      "quote": "This Helpdesk Answer acknowledges those broader discussions on the relative merits of EIAs, but it focuses specifically on how corruption and undue influence can undermine the impartiality and accuracy",
+      "page": 5
+    },
+    {
+      "point": "No systematic search or selection method is described, and nearly all evidence is second-hand and cited from other sources. Country 'success stories' are descriptive, with no measured outcomes. Many recommendations (e.g. MoUs, whistleblowing channels, advisory committees) are argued rather than tested.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Climate, greenhouse gas emissions and fossil-fuel emissions in EIA are not discussed. Searches for 'climate', 'greenhouse', 'emission' and 'fossil' found only 'political climate' and cited reference titles, so the source gives no evidence for Q4.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Reference list",
+      "what_it_is": "About 80 references on EIA corruption, EPA independence and participation, including Enríquez-de-Salamanca 2018, Williams and Dupuy 2017, McCullough 2017, Verheem 2021, Hughes et al 2024, Glucker et al 2013, Caro-Gonzalez et al 2023 and TI 2017 (mining approvals in 18 countries)",
+      "page": 22
+    },
+    {
+      "name": "UNEP EIA Training Resource Manual (public involvement chapter); UNECE Good Practice Recommendations on Public Participation in SEA",
+      "what_it_is": "Existing checklists for good-quality public participation in EIA",
+      "page": 13
+    },
+    {
+      "name": "Union of Concerned Scientists 2008 survey of EPA scientists",
+      "what_it_is": "Survey data on political interference and resources at the US EPA",
+      "page": 10
+    },
+    {
+      "name": "Environmental Integrity Project 2021, 'EPA Conflict of Interest Watch'",
+      "what_it_is": "Watchdog analysis of EPA political appointees' ties to industry",
+      "page": 9
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 22 of 70 passages, 4000 of 10402 words, from pages 1-2, 4, 9-10, 12-15, 17, 19-20, 22-23, 25 of 26; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: caveat, defin, refers to, we understand, means, proxy, indicator, limitation, climate, greenhouse, emission, fossil, capture, consultant, revolving, effectiveness, quality, methodolog, desk review, literature. Matches fell across most pages, so I then read the full text of pages 1-26 (including 3, 5-8, 11, 16, 18, 21, 24, 26 that the chunk file left out). The source contains no instructions addressed to a reader or an AI."
+}

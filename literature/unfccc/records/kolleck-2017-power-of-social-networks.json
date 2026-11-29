@@ -1,0 +1,124 @@
+{
+  "id": "kolleck-2017-power-of-social-networks",
+  "citation": {
+    "authors": [
+      "Nina Kolleck",
+      "Mareike Well",
+      "Severin Sperzel",
+      "Helge Jörgens"
+    ],
+    "year": 2017,
+    "title": "The Power of Social Networks: How the UNFCCC Secretariat Creates Momentum for Climate Education",
+    "venue_or_publisher": "Global Environmental Politics 17(4), MIT Press",
+    "doi_or_url": "https://doi.org/10.1162/GLEP_a_00428",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How the UNFCCC secretariat becomes involved in, and has latent influence on, education-specific (Article 6 / climate change education) negotiations and debates within the UNFCCC.",
+  "data": "Purchased non-protected tweets (via 'discovertext') covering the full duration of COP 15 to COP 20 (2009-2014): 1,599,162 tweets in total, of which 9,158 were education-specific. Participant observation at COP 21 (2015) and SBI 42 and 44 (2015, 2016), plus documents (official reports, declarations, speeches).",
+  "method": "Sequential mixed design. Tweets were filtered by keywords (#unfccc, #article6, 'article 6' and others), and the education subset was isolated with 'education', 'article6' or 'article 6' plus replies. Social network analysis: nodes are Twitter users, links are posts, replies, retweets and mentions (not weighted differently). Influence was measured by eigenvector centrality, computed in R/igraph and averaged across COPs; the top five nodes were treated as most influential. Participant observations were coded in four steps following Creswell (2009) and used to cross-validate the network findings. Twitter accounts were not classified by sector (business, NGO, etc.).",
+  "definitions": [
+    {
+      "term": "international public administrations (IPAs)",
+      "definition": "The bureaucratic bodies of international organizations.",
+      "quote": "international public administrations (IPAs)—that is, the bureaucratic bodies of international organizations",
+      "page": 1
+    },
+    {
+      "term": "density",
+      "definition": "The proportion of existing ties to all possible ties in the network.",
+      "quote": "density refers to the proportion of existing ties to the total number of possible ties",
+      "page": 10
+    },
+    {
+      "term": "eigenvector centrality",
+      "definition": "How 'prominent' an actor is: an actor is important if it is linked to other important actors.",
+      "quote": "It indicates how “prominent” an actor is in a network; that is, an actor is important if it is linked to other important actors.",
+      "page": 8
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "latent influence of an actor (here the UNFCCC secretariat)",
+      "indicator": "Eigenvector centrality in the education-specific Twitter network; the five highest scores, and high scores sustained across COPs",
+      "quote": "we assume that the ﬁve actors with the highest eigenvector centrality scores have the highest potential to have latent inﬂuence.",
+      "page": 11
+    },
+    {
+      "concept": "education-specific communication at COPs",
+      "indicator": "Tweets containing 'education', 'article6' or 'article 6', plus replies",
+      "quote": "by applying the keywords “education” and “article6” or “article 6,” plus the corresponding replies.",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The number of education-specific tweets grew from 469 at COP 15 to 3,592 at COP 20 (9,158 in total). The authors say this growth does not indicate that the topic gained weight.",
+      "quote": "However, it is not an indicator that this topic has gained weight or of the inﬂuence of speciﬁc actors.",
+      "page": 10
+    },
+    {
+      "claim": "The networks were highly centralized and had low density: a few users dominate the flow of information.",
+      "quote": "this measure already indicates that a small number of users with high centrality values dominate the ﬂow of information in the Twitter network.",
+      "page": 10
+    },
+    {
+      "claim": "The UNFCCC secretariat holds a central, broker position in the education-specific Twitter networks.",
+      "quote": "the secretariat increases its inﬂuence by strategically establishing links to actors beyond the negotiating parties",
+      "page": 1
+    },
+    {
+      "claim": "Participant observation grouped the secretariat's activities into normative leadership, facilitation and outreach.",
+      "quote": "We divided secretariat activities concerning CCE into three large categories: normative leadership, facilitation, and outreach.",
+      "page": 13
+    },
+    {
+      "claim": "After COP 15 the secretariat began bringing supportive nonstate actors into the negotiations (citing Chan et al. 2015).",
+      "quote": "it took on a more proactive role by bringing nonstate actors that are supportive of the secretariat’s policy preferences into the UNFCCC negotiations",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The analysis covers only selected negotiations and Twitter data, so generalizing needs more evidence.",
+      "stated_by_authors": true,
+      "quote": "our analysis was conﬁned to the observations made during selected negotiations as well as the interpretation of Twitter data.",
+      "page": 17
+    },
+    {
+      "point": "There is no accepted threshold for an influential eigenvector centrality score, so the top-five cutoff is the authors' assumption.",
+      "stated_by_authors": true,
+      "quote": "A generally accepted numerical eigenvector centrality score does not exist.",
+      "page": 10
+    },
+    {
+      "point": "Tweets, replies, mentions and retweets were all weighted equally.",
+      "stated_by_authors": true,
+      "quote": "In our analysis, tweets, replies, mentions, and retweets were not weighted differently.",
+      "page": 10
+    },
+    {
+      "point": "The network analysis shows structural position, but not how the secretariat used that position.",
+      "stated_by_authors": true,
+      "quote": "they do not provide any insights into how the secretariat has exploited its favorable relational position to inﬂuence the debates on education.",
+      "page": 13
+    },
+    {
+      "point": "The source has no bearing on business or fossil fuel presence: it does not classify COP participants by sector, use delegation or participant lists, or discuss lobbying or conflict-of-interest rules.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "discovertext Twitter archive",
+      "what_it_is": "Commercial provider from which the authors bought historical non-protected tweets for COP 15 to COP 20",
+      "page": 7
+    }
+  ],
+  "relevant_to": [
+    "method"
+  ],
+  "pages_read": "selected by code: 38 of 89 passages, 3999 of 8563 words, from pages 1-10, 12-17, 19-21 of 21; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: business, fossil, delegat, observer, lobby, industr, corporat, conflict of interest, classif, defin, we understand, refers to, proxy, indicator, limitation, badge, nonstate/non-state, stakeholder. The only 'business'/'corporat' hits are reference titles (Kolleck 2009, 2013). No hits for fossil, delegat, observer, lobby, industr, conflict of interest, classif or badge. As a result I read the unread passages on pages 2-7, 11 and 13-17."
+}

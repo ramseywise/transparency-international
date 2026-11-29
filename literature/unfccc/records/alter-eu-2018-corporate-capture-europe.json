@@ -1,0 +1,212 @@
+{
+  "id": "alter-eu-2018-corporate-capture-europe",
+  "citation": {
+    "authors": [
+      "Alliance for Lobbying Transparency and Ethics Regulation in the EU (ALTER-EU)",
+      "Rachel Tansey (editor)"
+    ],
+    "year": 2018,
+    "title": "Corporate capture in Europe: When big business dominates policy-making and threatens our rights (title in the extracted text is garbled; ALTER-EU URL slug 'corporate-capture-in-europe')",
+    "venue_or_publisher": "ALTER-EU, Brussels",
+    "doi_or_url": "https://www.alter-eu.org/corporate-capture-in-europe",
+    "type": "NGO report (eight case studies)",
+    "peer_reviewed": "no"
+  },
+  "question": "How big business has become structurally embedded in EU and member-state policy-making ('corporate capture'), shown through eight sectoral case studies (finance, trade/TTIP, gas, pharma, data protection, tax, arms, cars/Dieselgate).",
+  "data": "Qualitative case-study evidence compiled from secondary sources: EU Transparency Register data (via LobbyFacts), Commission meeting records of Commissioners, Commission register of expert groups, Transparency International EU Integrity Watch, CEO reports (e.g. The Great Gas Lock-in, 2017; Revolving Door Watch), Politico estimates, LinkedIn profiles. Mostly 2014-2018. No single dataset or stated sample size.",
+  "method": "ALTER-EU judges a policy area as showing corporate capture when it exhibits a set of ten 'key tendencies' (criteria) listed in the introduction; each case study sets out evidence against these. Counts are descriptive (lobby budgets, number of lobbyists, number of meetings with Commissioners, composition of advisory groups). No formal coding procedure or check of classification is described.",
+  "definitions": [
+    {
+      "term": "corporate capture (ALTER-EU's use)",
+      "definition": "Used to describe how deeply entrenched relations are between EU policy-makers and business interests.",
+      "quote": "The term ‘corporate capture’ is used deliberately to illustrate how deeply entrenched and embedded the relations between EU policy-makers and business interests are.",
+      "page": 8
+    },
+    {
+      "term": "corporate capture (ESCR-Net, quoted)",
+      "definition": "Means by which an economic elite undermines human rights and the environment through undue influence over decision-makers.",
+      "quote": "the means by which an economic elite undermines the realization of human rights and the environment by exerting undue influence over domestic and international decision-makers and public institutions.",
+      "page": 11
+    },
+    {
+      "term": "corporate capture (Friends of the Earth Europe, quoted)",
+      "definition": "Special interest groups, often business and industry, gaining privileged access to policy-making that gives disproportionate influence behind closed doors.",
+      "quote": "the process whereby special interest groups, often business and industry groups, gain privileged access to policy-making processes, which gives them disproportionate influence, behind closed doors.",
+      "page": 11
+    },
+    {
+      "term": "capture of public decision making (OECD, quoted)",
+      "definition": "Capture can be achieved through illegal means and also through legal channels.",
+      "quote": "through legal channels, such as lobbying and financial support to political parties and election campaigns",
+      "page": 11
+    },
+    {
+      "term": "corporate capture (Mitnick, quoted)",
+      "definition": "A regulated industry controlling decisions about it; must be a stable, systemic relationship beyond political influence.",
+      "quote": "a regulated industry is able to control the decisions made about that industry by regulators",
+      "page": 12
+    },
+    {
+      "term": "corporate capture (ALTER-EU identification rule)",
+      "definition": "Evident when a policy area exhibits certain key tendencies (ten listed conditions, not all required).",
+      "quote": "ALTER-EU considers corporate capture to be evident when a particular policy area exhibits certain key tendencies, which suggest that decision-making in that area has often been captured by corporate interests.",
+      "page": 13,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 12 (similarity 0.89): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "corporate capture",
+      "indicator": "Revolving door cases and/or other conflicts of interest (criterion 4 of 10)",
+      "quote": "Revolving door cases and/or other conflicts of interest occur",
+      "page": 13
+    },
+    {
+      "concept": "corporate capture",
+      "indicator": "Long-term privileged access to decision-making (criterion)",
+      "quote": "Industry/corporations have privileged access to decision-making and regulation over a long period (they are often long-term trusted partners)",
+      "page": 13
+    },
+    {
+      "concept": "corporate capture",
+      "indicator": "Lobby strength: expenditure and staff numbers",
+      "quote": "There is heavy industry lobby strength, with practical evidence of big expenditures, many staff, etc",
+      "page": 14
+    },
+    {
+      "concept": "corporate capture",
+      "indicator": "Non-transparent contacts; formal/informal channels (social events, club memberships, receptions)",
+      "quote": "There are formal and informal channels of communication between industry and policy-makers (social events, club memberships, receptions)",
+      "page": 13
+    },
+    {
+      "concept": "industry dominance of an advisory body",
+      "indicator": "Share of stakeholder seats held by industry representatives (Gas Coordination Group: 8 of 9)",
+      "quote": "the overwhelming majority of stakeholders are industry representatives: eight of nine represent industry interests, including gas lobby groups Gas Infrastructure Europe (GIE), Eurogas and the International Association of Oil and Gas Producers (IOGP).",
+      "page": 42
+    },
+    {
+      "concept": "privileged access of the gas industry",
+      "indicator": "Number of meetings with Commissioners from Commission meeting records, compared with civil society",
+      "quote": "490 meetings between the gas industry and the Commissioner for Climate Action and Energy, Miguel Arias Cañete, and Vice-President for the Energy Union, Maroš Šefčovič, between November 2014 and June 2018.",
+      "page": 40
+    },
+    {
+      "concept": "fossil fuel (oil and gas) links of a network body",
+      "indicator": "Ownership of member companies by oil and gas companies",
+      "quote": "some of which belong to oil and gas companies (e.g. French member GRT Gaz is 75% owned by Engie, Hungarian FGSV owned by MOL, and Gas Connect Austria owned by OMV).",
+      "page": 41
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Most criteria (not necessarily all) are evident in each of the eight case studies; removal of issues from the public applies to almost all EU policy-making.",
+      "quote": "Most of these criteria (though not necessarily all) are evident in each of our eight case studies",
+      "page": 14
+    },
+    {
+      "claim": "Gas industry estimated lobby budget of EUR 104 million in 2016 with more than 1000 lobbyists; civil society had 49 meetings with the two Commissioners versus 490 for the gas industry.",
+      "quote": "an estimated lobby budget of €104 million in 2016, with more than 1000 lobbyists employed.67",
+      "page": 40
+    },
+    {
+      "claim": "ENTSOG, created by the Commission, represents the gas industry and has a privileged role in setting the PCI list.",
+      "quote": "although ENTSOG was created by the Commission, it represents the gas industry",
+      "page": 41
+    },
+    {
+      "claim": "Business lobbyists account for 75% of proactively disclosed high-level lobby meetings in Brussels.",
+      "quote": "Business lobbyists account for 75% of the high-level lobby meetings in Brussels that are pro-actively disclosed.",
+      "page": 111
+    },
+    {
+      "claim": "Oil and gas companies invested in renewables lobby groups, which then became less critical of gas.",
+      "quote": "oil and gas companies have attempted to co-opt the renewable energy policy debate, by heavily investing in renewables’ industry lobby groups, such as Solar Power Europe and WindEurope.",
+      "page": 45
+    },
+    {
+      "claim": "The only direct UNFCCC references: a gas-lobby-sponsored Politico event featured the UNFCCC Executive Secretary; and a conflict of interest policy for UN climate talks has been called for and is an agenda item at UNFCCC inter-sessionals (stated as context, not studied).",
+      "quote": "is an official agenda item at the inter-sessional meetings of the UN Framework Convention on Climate Change, with growing support from numerous governments.",
+      "page": 114
+    },
+    {
+      "claim": "Recommendation (not a finding): consider a firewall between regulator and regulated, as in the WHO FCTC; cites calls for a conflict of interest policy at the UN climate talks.",
+      "quote": "There have, for example, been calls for a conflict of interest policy in the UN climate talks, to reduce the risk of",
+      "page": 113
+    },
+    {
+      "claim": "Recommendation (not a finding): robust ethics and conflict of interest rules with independent enforcement.",
+      "quote": "We continue to ask for robust ethics and conflicts of interest rules for politicians and officials, to prevent them from having professional or financial interests in the industries they are tasked with regulating.",
+      "page": 112
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors do not claim complete corporate control; they leave judgement of the evidence to the reader.",
+      "stated_by_authors": true,
+      "quote": "We do not allege that in all these policy fields there is complete corporate control over policy or the performance of public agencies.",
+      "page": 15
+    },
+    {
+      "point": "The EU Transparency Register is voluntary and its data unreliable.",
+      "stated_by_authors": true,
+      "quote": "16 of its 45 members are signed up to the lobby register, which although voluntary (and therefore containing unreliable data),74 gives us some idea of their lobbying and spending power.",
+      "page": 41
+    },
+    {
+      "point": "Lobby spending figures from the Transparency Register are likely underestimates because of under-reporting.",
+      "stated_by_authors": true,
+      "quote": "these numbers are likely to be an underestimate, due to under-reporting of lobby budgets",
+      "page": 83
+    },
+    {
+      "point": "Financial sector lobbying estimate not fully updated since 2014.",
+      "stated_by_authors": true,
+      "quote": "A fully updated estimate has not been made since then",
+      "page": 19
+    },
+    {
+      "point": "Advocacy report by a campaigning coalition; no systematic coding, sampling or validation; criteria applied qualitatively. Focus is EU/Brussels, not UNFCCC/COP delegations; nothing on badges, delegate registration or counting COP participants.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "EU Transparency Register (via LobbyFacts.eu)",
+      "what_it_is": "Voluntary EU lobby register used for lobby budgets and staff counts",
+      "page": 19
+    },
+    {
+      "name": "European Commission meeting records of Commissioners",
+      "what_it_is": "Disclosed high-level meetings, used to count industry vs civil society meetings",
+      "page": 40
+    },
+    {
+      "name": "Transparency International EU Integrity Watch",
+      "what_it_is": "Cited for top lobbying organisations (arms chapter)",
+      "page": 126
+    },
+    {
+      "name": "Commission Register of Expert Groups",
+      "what_it_is": "Used to determine composition of advisory groups (e.g. Gas Coordination Group)",
+      "page": 120
+    },
+    {
+      "name": "CEO, The Great Gas Lock-in (2017)",
+      "what_it_is": "Source for gas industry lobby budget and meeting counts",
+      "page": 120
+    },
+    {
+      "name": "CEO Revolving Door Watch",
+      "what_it_is": "Database of revolving door cases",
+      "page": 121
+    }
+  ],
+  "relevant_to": [
+    "context",
+    "Q2"
+  ],
+  "pages_read": "selected by code: 33 of 284 passages, 3999 of 32829 words, from pages 1, 3, 8, 11, 13, 18-19, 32-36, 39, 42, 44-47, 58-59, 68, 80, 83, 91, 103, 106-107, 112, 121 of 132; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: UNFCCC, COP, delegat, observer, climate talks, Paris Agreement, conflict(s) of interest, methodolog, limitation, proxy, indicator, refers to, we define, underestimat, unreliable, under-report, LobbyFacts, Integrity Watch, Transparency Register data, Fossil Free, Gas Lock-in. Pages additionally read as a result: 7-15 (introduction and ALTER-EU's criteria), 32-34, 37-42 (gas chapter), 107-114 (conclusion and recommendations), and reference snippets on pp. ~120-121, 126-127. Matches for 'observer' were EU Observer citations or generic use; 'delegat' and other hits in tax/pharma/car chapters were not relevant. No passage on COP delegations, badges or UNFCCC participant counting was found. Page numbers for references (pp.120-121) are approximate."
+}

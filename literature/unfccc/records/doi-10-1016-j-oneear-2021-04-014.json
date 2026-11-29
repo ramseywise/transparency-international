@@ -1,0 +1,133 @@
+{
+  "id": "doi-10-1016-j-oneear-2021-04-014",
+  "citation": {
+    "authors": [
+      "Geoffrey Supran",
+      "Naomi Oreskes"
+    ],
+    "year": 2021,
+    "title": "Rhetoric and frame analysis of ExxonMobil's climate change communications",
+    "venue_or_publisher": "One Earth 4, 1-24 (Elsevier, Cell Press)",
+    "doi_or_url": "https://doi.org/10.1016/j.oneear.2021.04.014",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How ExxonMobil used language (terms, topics, rhetorical frames) to frame public discourse about anthropogenic global warming (AGW), comparing its internal, peer-reviewed and public advertorial communications, and how this compares with tobacco industry rhetoric.",
+  "data": "180 ExxonMobil documents previously compiled by the authors: 32 internal company documents (1977-2002; from ExxonMobil Corp, InsideClimate News, Climate Investigations Center), 72 peer-reviewed publications (1982-2014; each co-authored by at least one ExxonMobil employee), and 76 New York Times op-ed advertorials taking a position on AGW (1972-2009), selected from 1,448 ExxonMobil advertorials (1924-2013) from PolluterWatch and ProQuest. Corpora of 69,802, 716,477 and 34,141 words. No data on COP, UNFCCC delegations or participants.",
+  "method": "Mixed-method computational frame analysis: OCR and text pre-processing into document-term matrices; frequency score (FS) and Dunning log-likelihood (G2) corpus comparison to find divergent terms; LDA topic modelling to find divergent topics; then inductive qualitative frame-package analysis (Van Gorp; open, axial and selective coding) of advertorials, with collocation searches (logDice). Axial coding drew on an inventory of discourses from a literature review of fossil fuel interests' AGW communications. Does not classify organisations or delegates.",
+  "definitions": [
+    {
+      "term": "framing",
+      "definition": "How an issue is portrayed and understood; frames select aspects of reality and make them more salient to promote a problem definition, causal interpretation, moral evaluation or treatment recommendation.",
+      "quote": "''Framing'' is a term of art in communications science that refers to how an issue is portrayed and understood.",
+      "page": 2
+    },
+    {
+      "term": "advertorials",
+      "definition": "Paid, editorial-style advertisements published on the NYT Op-Ed page.",
+      "quote": "paid, editorial-style advertisements—known as advertorials—published on the Op-Ed page of The New York Times (NYT)",
+      "page": 3
+    },
+    {
+      "term": "frame packages",
+      "definition": "Following Van Gorp: an integrated structure of framing devices (manifest textual elements that indicate a frame) and reasoning devices (logical chains of causal reasoning).",
+      "quote": "Van Gorp117 deﬁnes frame packages as an integrated structure of framing devices (manifest textual elements that function as indicators of a frame) and reasoning devices (logical chains of causal reasoning)",
+      "page": 20
+    },
+    {
+      "term": "Fossil Fuel Savior (FFS) frame",
+      "definition": "Frame describing AGW as the inevitable, implicitly acceptable risk of meeting consumer energy demand with fossil fuels, with technological innovation as the long-term solution.",
+      "quote": "The FFS frame describes AGW as the inevitable (and implicitly acceptable) risk of meeting consumer energy demand with fossil fuels for the foreseeable future",
+      "page": 8
+    },
+    {
+      "term": "AGW advertorial (inclusion criterion)",
+      "definition": "Advertorials expressing any position on AGW: real and human caused, serious, or solvable.",
+      "quote": "76 advertorials in the NYT expressing any positions on AGW (real and human caused, serious, or solvable)",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "rhetorical frame",
+      "indicator": "Statistically divergent terms (FS, G2) and divergent LDA topics between corpora, used as framing devices",
+      "quote": "we ﬁrst use frequency score (FS) and Dunning Log likelihood (LL) ratio corpus comparison algorithms to identify statistically distinctive keywords (''divergent terms'') that help locate rhetorical frames.",
+      "page": 3
+    },
+    {
+      "concept": "ExxonMobil peer-reviewed science",
+      "indicator": "Peer-reviewed items in ExxonMobil Corp's lists of Contributed Publications, co-authored by at least one ExxonMobil employee",
+      "quote": "All 72 publications were (co-)authored by at least one ExxonMobil employee.",
+      "page": 19
+    }
+  ],
+  "findings": [
+    {
+      "claim": "ExxonMobil's public advertorials used 'risk' rhetoric and consumer 'demand' framing that downplays AGW and individualises responsibility, unlike its internal and academic documents.",
+      "quote": "Rhetoric of consumer ''demand'' (versus fossil fuel supply) individualizes responsibility",
+      "page": 1
+    },
+    {
+      "claim": "Three dominant frames in advertorials: Scientific Uncertainty, Socioeconomic Threat, Fossil Fuel Savior.",
+      "quote": "we name (1) Scientiﬁc Uncertainty, (2) Socioeconomic Threat, and (3) Fossil Fuel Savior (FFS)",
+      "page": 8
+    },
+    {
+      "claim": "Internal and peer-reviewed documents attribute emissions/AGW to fossil fuels significantly more often than advertorials.",
+      "quote": "peer-reviewed publications attribute GHG emissions and/or AGW to fossil fuels signiﬁcantly more often than advertorials (p < 0.01–0.03).",
+      "page": 8
+    },
+    {
+      "claim": "The rhetoric resembles tobacco industry tactics (shift from uncertainty to risk).",
+      "quote": "The patterns observed in ''results'' are similar to those documented in the tobacco industry.",
+      "page": 15
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Raw documents cannot be reproduced for copyright reasons; text versions and code available on request only.",
+      "stated_by_authors": true,
+      "quote": "Raw data (original PDF internal documents, peer-reviewed publications, and advertorials) for this study cannot be reproduced due to copyright restrictions.",
+      "page": 19
+    },
+    {
+      "point": "Near-synonym token merging relied on the authors' judgement.",
+      "stated_by_authors": true,
+      "quote": "terms judged by the authors to be near-synonyms (e.g., ''co2'' and ''carbon dioxide'' became ''co2/carbon dioxide''",
+      "page": 19
+    },
+    {
+      "point": "Corpus coverage is bounded by what is publicly available and discovered; advertorials limited to the NYT.",
+      "stated_by_authors": true,
+      "quote": "To our knowledge, these constitute all publicly available internal and peer-reviewed ExxonMobil documents concerning AGW",
+      "page": 3
+    },
+    {
+      "point": "Single-company communications study; says nothing about COP/UNFCCC participation, delegations or classification of fossil fuel-linked organisations (reader's note).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Harvard Dataverse deposit (doi:10.7910/DVN/XXQUKJ)",
+      "what_it_is": "Searchable text of all 180 documents, document-term matrices, datasets and code; access on request",
+      "page": 19
+    },
+    {
+      "name": "Supplemental information S7",
+      "what_it_is": "Catalogue of all 180 analysed documents with links to public archives",
+      "page": 19
+    },
+    {
+      "name": "PolluterWatch and ProQuest advertorial archives",
+      "what_it_is": "Sources of 1,448 ExxonMobil advertorials (1924-2013)",
+      "page": 19
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 38 of 206 passages, 3999 of 19380 words, from pages 1-4, 8-12, 14-16, 18-22, 24 of 25; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: delegat, COP, UNFCCC, observer, lobby, conflict of interest, limitation, caveat, we defin, defined as, refers to, proxy, indicator, classif. Read the matching passages on pages 3 (introduction and method summary), 19 (lobbying sentence, experimental procedures: pre-processing, divergent term and topic analysis) and 20 (frame package coding). Other matches for UNFCCC, lobby and 'defined as' were only in reference-list titles (pp. 21-24). No mention of COP, delegations, observers, badges or conflict of interest was found. No limitations section was found."
+}
