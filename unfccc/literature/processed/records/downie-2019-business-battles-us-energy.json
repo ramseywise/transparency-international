@@ -1,0 +1,190 @@
+{
+  "id": "downie-2019-business-battles-us-energy",
+  "citation": {
+    "authors": [
+      "Christian Downie"
+    ],
+    "year": 2019,
+    "title": "Business Battles in the US Energy Sector: Lessons for a Clean Energy Transition",
+    "venue_or_publisher": "Routledge (Routledge Studies in Energy Policy)",
+    "doi_or_url": "https://doi.org/10.4324/9780429402074",
+    "type": "book (extracted text: front matter, Chapter 1 Introduction and references only)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How and why are business actors shaping energy policy contests in the US, and what are the implications or lessons for policymakers? It examines oil, gas, coal, utility, wind and solar industries.",
+  "data": "Six federal policy contests during the Obama administration (2009-2016). Three rounds of semi-structured interviews with senior executives and lobbyists from energy corporations and industry associations, plus some policymakers and academic experts: 76 respondents. First round in 2014, the author was based at MIT in 2015. Documentation: congressional testimony, press releases, speeches, newspaper reports, industry association documents. Firm selection used Global Fortune 500 lists, company annual reports, EIA production data, Edison Electric Institute data, and market-share reports for wind and solar.",
+  "method": "Small-n case study with process tracing, which reconstructs business strategies in each contest in time order. The unit of analysis is the industry. The largest firms in each industry were picked from public data (revenue for oil and gas, production for coal, EEI data for utilities, market share for wind and solar). A firm had to be present in the US market but did not have to be headquartered there. First-round interviews were used to add smaller firms that respondents named as important players. Interview data were checked for consistency against colleagues in the same industry and against documents from the earlier literature review.",
+  "definitions": [
+    {
+      "term": "business actors",
+      "definition": "For-profit actors, motivated mainly by instrumental goals (profit for owners or shareholders). They are set apart from non-profit actors such as environmental NGOs, which claim a common good.",
+      "quote": "Business actors are for-profit actors and are primarily motivated by instrumental goals, normally the pursuit of profit for their owners or shareholders.",
+      "page": 31,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 30, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "term": "business actors / corporate actors",
+      "definition": "Used as the same thing throughout the book.",
+      "quote": "I will use the terms business actors and corporate actors interchangeably throughout the book.",
+      "page": 39
+    },
+    {
+      "term": "scope of business actors studied",
+      "definition": "For-profit actors in the oil, gas, coal, utility, solar and wind industries. Non-profit and state actors are included only where they interact with business actors.",
+      "quote": "In this book the focus is on for-profit business actors, rather than on the role played by non-profit actors or by state actors",
+      "page": 32
+    },
+    {
+      "term": "policy contests",
+      "definition": "Federal policy debates in which, according to respondents, business actors in the energy sector were actively engaged.",
+      "quote": "each of these cases were ‘policy contests’. In other words, as respondents indicated, business actors in the energy sector were actively engaged in these contests during the Obama administration.",
+      "page": 34
+    },
+    {
+      "term": "shale revolution",
+      "definition": "The technology breakthroughs that gave US producers access to large onshore oil and gas reserves.",
+      "quote": "the so-called shale revolution, which refers to the technology breakthroughs that have enabled producers in the US to access enormous onshore oil and gas reserves",
+      "page": 30
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "largest firms in the oil and gas industries",
+      "indicator": "Annual revenue from the Global Fortune 500 lists. Where that was missing, company annual reports or industry reports.",
+      "quote": "In the oil and gas industries producers were identified based on annual revenues sourced from the Global Fortune 500 lists, where this was not available data was sourced from company annual reports or associated industry reports.",
+      "page": 33
+    },
+    {
+      "concept": "largest coal producers; utility firms",
+      "indicator": "EIA production data for coal; Edison Electric Institute data for investor-owned utilities",
+      "quote": "In the coal industry the largest coal producers were identified based on production data sourced from the EIA and in the utility industry data were sourced from the Edison Electric Institute (EEI)",
+      "page": 33
+    },
+    {
+      "concept": "wind and solar firms",
+      "indicator": "Share of the US wind power market; share of the manufacturing and installation segment of the US solar market",
+      "quote": "in the wind industry manufacturing firms were identified based on their share of the US wind power market",
+      "page": 33
+    },
+    {
+      "concept": "inclusion of foreign-headquartered firms",
+      "indicator": "Presence in the US market, not where the headquarters is",
+      "quote": "To be selected a firm did not need to be headquartered in the US, but it did need to have a presence in the US market.",
+      "page": 33
+    },
+    {
+      "concept": "smaller but important participants",
+      "indicator": "Firms that first-round interview respondents named as important players",
+      "quote": "to identify business actors that were not captured in the original sample, but that respondents claimed were important players in the policy contests despite, in some cases, their smaller size.",
+      "page": 35
+    },
+    {
+      "concept": "a firm's position or strategy in a contest",
+      "indicator": "Congressional testimony, press releases, speeches, newspaper reports, industry association documents",
+      "quote": "Such documentation included congressional testimony, press releases, speeches, or newspaper reports covering the firm’s behaviour, or similar documentation from industry associations",
+      "page": 35
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Business actors across the US energy sector are actively engaged in policy contests, and their activities shape governance outcomes.",
+      "quote": "business actors across the US energy sector are actively engaged in policy contests and there is little doubt that their activities are shaping governance outcomes.",
+      "page": 10
+    },
+    {
+      "claim": "Fossil fuel firms formed coalitions to oppose the Clean Power Plan, coordinated through lobbyists.",
+      "quote": "she explains the types of coalitions that fossil fuel firms are establishing to oppose the Clean Power Plan.",
+      "page": 10
+    },
+    {
+      "claim": "Traditional industry associations often act as the command centre of business campaigns. Ad hoc coalitions are common across the sector.",
+      "quote": "traditional industry associations often act as the command centre of business campaigns to pool resources and build",
+      "page": 36
+    },
+    {
+      "claim": "Oil producers succeeded in having the crude oil export ban overturned, against resistance from refiners.",
+      "quote": "However, they were resisted by oil refiners that benefited from the price spread. Ultimately, the oil corporations were successful.",
+      "page": 30
+    },
+    {
+      "claim": "Coal business actors mobilised against the cap-and-trade legislation. The utility industry split, partly along the share of coal in each firm's generation.",
+      "quote": "business actors in the coal industry, in particular, mobilised to oppose the legislation, while the utility industry split in part reflecting the varying use of coal in their generation portfolios.",
+      "page": 30
+    },
+    {
+      "claim": "Business actors hedge their positions, and this appears especially common in some industries.",
+      "quote": "especially about how business actors hedge their positions, which appears to be especially prevalent in some industries.",
+      "page": 36
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The book does not give a full explanation of policy outcomes. It looks only at business actors.",
+      "stated_by_authors": true,
+      "quote": "I do not claim to provide a definitive explanation for the outcome in each of the policy contests. Instead the focus is exclusively on business actors in key energy industries.",
+      "page": 36
+    },
+    {
+      "point": "Elite interviewees may exaggerate their own role. This was addressed by checking accounts across interviewees and against documents.",
+      "stated_by_authors": true,
+      "quote": "This is especially important in elite interviewing because of the risk that respondents may exaggerate the importance of their role in events",
+      "page": 35
+    },
+    {
+      "point": "Scope is limited to US federal policy contests in the Obama administration. State and local contests are excluded.",
+      "stated_by_authors": true,
+      "quote": "policy contests at the state level or local level, such as those over renewable portfolio standards were excluded.",
+      "page": 34
+    },
+    {
+      "point": "Interviews were confidential. Respondents are cited as industry representatives, not by firm, so claims cannot be traced to individual firms.",
+      "stated_by_authors": true,
+      "quote": "most respondents agreed to be cited as representatives of their industry rather than of a specific firm or association.",
+      "page": 35
+    },
+    {
+      "point": "The source is about domestic US policy, not UNFCCC or COP participation. It has nothing on delegations, badges, observers or conflict-of-interest rules. Its relevance to this study is limited to its method for identifying fossil fuel firms.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The extracted text covers only the front matter, Chapter 1 and part of the references (56 pages). The empirical chapters 2-7 are not in the library text. The first page also has ResearchGate download boilerplate ('The user has requested enhancement of the downloaded file'). This is not an instruction and was ignored.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Global Fortune 500",
+      "what_it_is": "Revenue ranking used to pick the largest oil and gas producers",
+      "page": 33
+    },
+    {
+      "name": "EIA coal production data (EIA, 2014)",
+      "what_it_is": "Used to pick the largest coal producers",
+      "page": 33
+    },
+    {
+      "name": "Edison Electric Institute data (EEI, 2014)",
+      "what_it_is": "Industry association data used to pick investor-owned utilities",
+      "page": 33
+    },
+    {
+      "name": "Heede (2014) carbon majors",
+      "what_it_is": "Cited evidence that 90 companies account for two-thirds of global GHG emissions",
+      "page": 21
+    },
+    {
+      "name": "Center for Responsive Politics (OpenSecrets) lobbying profiles",
+      "what_it_is": "Lobbying totals by industry and client, cited many times in the reference list. How they are used in the analysis is not shown in the text read.",
+      "page": 42
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 28 of 137 passages, 3994 of 22122 words, from pages 1, 3-7, 10, 23-25, 31-33, 35, 37, 39, 41, 46, 54, 56 of 56; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: defin, we understand, refers to, limitation, proxy, indicator, COP, UNFCCC, delegat, observer, conflict of interest, classif, 'business actors are', lobbyist. Pages also read as a result: 11, 21-22, 30-31, 32-38, 39 (notes), 40-43 (references). No matches for COP, delegate/delegation, observer, conflict of interest, classification, proxy or indicator. UNFCCC appears only as a citation for the Paris Agreement (p.22)."
+}

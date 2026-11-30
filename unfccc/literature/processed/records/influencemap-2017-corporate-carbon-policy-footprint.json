@@ -1,0 +1,177 @@
+{
+  "id": "influencemap-2017-corporate-carbon-policy-footprint",
+  "citation": {
+    "authors": [
+      "InfluenceMap"
+    ],
+    "year": 2017,
+    "title": "Corporate Carbon Policy Footprint: Physical carbon emissions may be only part of the picture - introducing the 50 Most Influential",
+    "venue_or_publisher": "InfluenceMap",
+    "doi_or_url": "",
+    "type": "think tank report",
+    "peer_reviewed": "no"
+  },
+  "question": "Which of the 250 largest listed, non-state-owned industrial corporations are most influential in shaping climate policy, and how can corporate climate policy influence be measured alongside physical emissions?",
+  "data": "Over 30,000 pieces of evidence on 250 global companies and 50 leading trade associations, mostly direct disclosures from companies or their trade associations: inputs to regulatory consultations, comments on policy in financial filings, transcripts of CEO and senior management speeches, and news reporting. Company universe from the Forbes 2000 list, excluding financial and majority state-owned entities. Current activity, with lower weighting for older years. Financial metrics (revenue, profits, market capitalisation, assets) for the influence ranking. Exact evidence period not stated.",
+  "method": "Evidence is scored against benchmarks of climate policy and science positions from bodies such as the European Commission's DG Clima and the California Air Resources Board. The scope of influence follows the 2013 UN-backed Guide to Responsible Corporate Engagement with Climate Policy. Two metrics result: Total Score (how supportive or obstructive of Paris-aligned policy, including trade association links) and Engagement Intensity. Trade association scores feed into company scores, depending on how strong the company's relationship with each group is. A Political Influence Ranking (economic size from four financial metrics) is then combined with the two metrics into the Carbon Policy Footprint, which runs from -100 to +100. The 50 companies with the largest absolute footprint are reported. The report does not cover COP delegations, badges or UNFCCC participation.",
+  "definitions": [
+    {
+      "term": "Carbon Policy Footprint",
+      "definition": "Metric combining Total Score, Engagement Intensity and Political Influence Ranking; measures a listed company's relative impact on climate policy compared with its peers.",
+      "quote": "the Carbon Policy Footprint defined as a measure of the relative impact a publicly listed company is having on climate policy next to its peers.",
+      "page": 10
+    },
+    {
+      "term": "Total Score",
+      "definition": "How supportive or obstructive the company is towards Paris-aligned climate policy, including trade association links.",
+      "quote": "The Total Score expresses how supportive or obstructive the company is towards climate policy aligned with the Paris Agreement, including the analysis of its trade association links.",
+      "page": 9
+    },
+    {
+      "term": "Engagement Intensity",
+      "definition": "The intensity of a company's climate policy engagement, positive or negative.",
+      "quote": "The Engagement Intensity expresses the intensity of this activity, whether positive or negative.",
+      "page": 9
+    },
+    {
+      "term": "Political Influence Ranking",
+      "definition": "A company's power over policy and public discourse relative to other companies, on all policy matters.",
+      "quote": "a measure of its power over policy and public discourse relative to other companies (on all policy matters, not just climate and energy).",
+      "page": 10
+    },
+    {
+      "term": "lobbying / corporate influence over policy",
+      "definition": "Following the 2013 Guide, corporate influence goes beyond direct lobbying to include shaping public discourse (advertising, PR, research sponsorship) and funding or membership of trade associations, think tanks and advocacy groups.",
+      "quote": "corporate influence over policy goes beyond activities associated with the word \"lobbying\" such as interacting with government officials, contributions to electoral campaigns, hiring of former government officials and sponsoring of government activities.",
+      "page": 8
+    },
+    {
+      "term": "actively opposing climate policy",
+      "definition": "A company with a low Total Score and a high Engagement Intensity.",
+      "quote": "A company with a low Total Score and a high Engagement Intensity is actively opposing climate policy",
+      "page": 9
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "policy-influencing power of a company",
+      "indicator": "Economic size: total revenue, profits, market capitalisation and assets, merged into a Forbes 2000-style ranking",
+      "quote": "it is assumed that the policy-­‐influencing power a publicly listed company has is closely related to its economic size relative to other companies.",
+      "page": 10
+    },
+    {
+      "concept": "company stance and lobbying on climate policy",
+      "indicator": "Company and trade association disclosures: consultation responses, financial filings, executive speeches, news reports, scored against policy benchmarks",
+      "quote": "It includes inputs into regulatory consultations, comments on policy in financial filings, transcripts of CEO and senior management speeches/comments in various contexts",
+      "page": 7
+    },
+    {
+      "concept": "indirect influence through trade associations",
+      "indicator": "Strength of the company's membership in or support for scored trade associations",
+      "quote": "This indirect influencing analysis feeds through to the individual company scores depending on the strength of their relationship with all groups they are members of or support.",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "50 of the 250 largest listed industrial corporations are the most influential on climate policy; the remaining 200 largely sit on the fence.",
+      "quote": "identifies 50 of the 250 largest listed, non state-­‐owned, industrial corporations that are most influential in shaping climate policy today, with the remaining 200 largely sitting on the fence.",
+      "page": 3
+    },
+    {
+      "claim": "35 of the 50 actively lobby against climate policy, including fossil fuel value chain companies, energy-intensive companies and coal-heavy utilities.",
+      "quote": "35 of the 50 most influential are actively lobbying against climate policy. They include companies in the fossil fuel value chain (ExxonMobil, Valero Energy, Chevron)",
+      "page": 3
+    },
+    {
+      "claim": "15 of the 50 push for ambitious climate policy, including RE100 signatories and power companies moving to low-carbon generation.",
+      "quote": "15 of the 50 most influential are pushing for an ambitious climate policy agenda, favouring renewable power and electric vehicles.",
+      "page": 4
+    },
+    {
+      "claim": "Utilities diverge: some strongly oppose and others strongly support.",
+      "quote": "The utility sector is notable for showing a divergence -­‐ that is, companies on both extremes",
+      "page": 4
+    },
+    {
+      "claim": "The group of active pro-climate companies has grown since the Paris Agreement and the 2016 US election.",
+      "quote": "the group of active and pro-­‐climate companies has expanded noticeably in the last two years since the Paris Agreement and the 2016 US election.",
+      "page": 4
+    },
+    {
+      "claim": "Most negative footprints in the ranking: Koch Industries (-65), Southern Company (-60), Exxon Mobil (-52), Chevron (-49), Valero Energy (-48).",
+      "quote": "-48 Valero Energy -­‐49 Chevron -­‐52 Exxon Mobil -­‐60 Southern Company -­‐65 Koch Industries",
+      "page": 13
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The metric covers only influence over climate-related policy, not other policy areas or policy influence in general.",
+      "stated_by_authors": true,
+      "quote": "It does not assess a corporation's influence over other policy areas or the extent of its policy influencing in general.",
+      "page": 10
+    },
+    {
+      "point": "State-owned companies are excluded, and the metrics are designed for investors.",
+      "stated_by_authors": true,
+      "quote": "InfluenceMap's metrics are investor-­‐focused and do not cover state owned companies.",
+      "page": 10
+    },
+    {
+      "point": "The analysis covers current activity, not historical activity.",
+      "stated_by_authors": true,
+      "quote": "this analysis is based on current, rather than historical, corporate policy influencing activity.",
+      "page": 11
+    },
+    {
+      "point": "Financial companies are excluded from the 250-company universe.",
+      "stated_by_authors": true,
+      "quote": "As determined by the Forbes 2000 list, excluding financial and majority state owned enterprises.",
+      "page": 11
+    },
+    {
+      "point": "Using economic size as the proxy for political influence is an assumption, not a measured relationship.",
+      "stated_by_authors": false,
+      "quote": "it is assumed that the policy-­‐influencing power a publicly listed company has is closely related to its economic size",
+      "page": 10
+    },
+    {
+      "point": "The report does not describe the scoring weights, the full benchmarks or any validation of the scores; the detail sits on the InfluenceMap website.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "InfluenceMap company and trade association profiles",
+      "what_it_is": "An online archive of scored evidence on 250 companies and 50 trade associations",
+      "page": 7
+    },
+    {
+      "name": "The 50 Most Influential ranking table",
+      "what_it_is": "Carbon Policy Footprint scores (-100 to +100) for 50 companies, plus Ikea and Koch Industries as the two most influential non-public companies",
+      "page": 12
+    },
+    {
+      "name": "Forbes 2000",
+      "what_it_is": "The list used to define the 250 largest listed industrial companies",
+      "page": 7
+    },
+    {
+      "name": "Guide to Responsible Corporate Engagement with Climate Policy (2013)",
+      "what_it_is": "The UN-backed guide that sets the scope of policy-influencing activities scored",
+      "page": 8
+    },
+    {
+      "name": "CDP Carbon Majors Database (2017)",
+      "what_it_is": "Cumulative emissions of fossil fuel producers, cited for comparison",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "whole source (2893 words). Chunk file covered all 39 passages, pp. 1-13. Searched the full text for COP, UNFCCC, delegat, observer, conflict of interest, limitation, defin, proxy and indicator. The only matches were inside words already read (for example 'scope', 'definition'); no new passages."
+}

@@ -1,0 +1,137 @@
+{
+  "id": "theguardian-record-number-of-fossil-fuel-lobbyists-get-access-to-cop28",
+  "citation": {
+    "authors": [
+      "Nina Lakhani"
+    ],
+    "year": 2023,
+    "title": "Record number of fossil fuel lobbyists get access to Cop28 climate talks",
+    "venue_or_publisher": "The Guardian",
+    "doi_or_url": "https://www.theguardian.com/environment/2023/dec/05/record-number-of-fossil-fuel-lobbyists-get-access-to-cop28-climate-talks",
+    "type": "news article",
+    "peer_reviewed": "no"
+  },
+  "question": "A news report on the Kick Big Polluters Out (KBPO) coalition's count of fossil fuel lobbyists given access to COP28 (Dubai, 2023), compared with country delegations, Indigenous representatives and earlier COPs.",
+  "data": "The article reports on KBPO's analysis, compiled by Corporate Accountability, Global Witness and Corporate Europe Observatory from the UNFCCC provisional list of participants for COP28 (about 84,000 participants). It also cites earlier KBPO counts for COP26 (503) and COP27 (636). The article itself analyses no data.",
+  "method": "As the article describes it, KBPO identified fossil fuel lobbyists in the provisional participant list from the affiliations participants declared. For COP28 the UN required applicants to declare whom they represent. A fossil fuel company is defined as a business with significant interests in fossil fuel exploration, extraction, refining, trading or specialised transport, or in selling electricity made from fossil fuels. Lobbyists were counted whether they came through trade associations (for example IETA) or national delegations (for example France, Italy and the EU). The article gives no further detail on how the counting was done.",
+  "definitions": [
+    {
+      "term": "fossil fuel company",
+      "definition": "Defined by KBPO as any business with significant interests in the exploration, extraction, refining, trading or specialised transportation of oil, gas or coal, or in the sale of electricity derived from them.",
+      "quote": "A fossil fuel company is defined by KBPO as any business with significant interests in the exploration, extraction, refining, trading, or specialised transportation of oil, gas or coal",
+      "page": "main text, para 28"
+    },
+    {
+      "term": "fossil fuel lobbyists",
+      "definition": "People affiliated with oil and gas industries who were granted access to COP28. The article gives no fuller definition.",
+      "quote": "UAE-hosted summit admitted at least 2,456 people affiliated with oil and gas industries, analysis finds",
+      "page": "standfirst, para 3"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel lobbyist",
+      "indicator": "The participant's affiliation with fossil fuel interests as declared to the organisers and recorded in the UN provisional list of participants",
+      "quote": "the KBPO methodology relies on delegates openly disclosing their connections to fossil fuel interests to organisers",
+      "page": "main text, para 30"
+    },
+    {
+      "concept": "fossil fuel lobbyist (registration disclosure)",
+      "indicator": "The UN requirement, new at COP28, for applicants to declare whom they represent",
+      "quote": "the UN caved and this year required applicants to declare who they represent, which may partly explain the rise in oil and gas lobbyists",
+      "page": "main text, para 16"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "At least 2,456 fossil fuel lobbyists were granted access to COP28. KBPO calls this a record.",
+      "quote": "At least 2,456 fossil fuel lobbyists have been granted access to the Cop28 climate negotiations, according to an analysis.",
+      "page": "main text, para 5"
+    },
+    {
+      "claim": "This is almost four times the number registered for COP27. Fossil fuel lobbyists outnumbered every country delegation except Brazil (3,081) and the UAE (4,409).",
+      "quote": "almost four times as many industry-affiliated lobbyists than the number registered for Cop27 in Sharm el-Sheikh",
+      "page": "main text, para 7"
+    },
+    {
+      "claim": "Fossil fuel lobbyists outnumbered official Indigenous representatives (316) by seven to one.",
+      "quote": "Fossil fuel lobbyists also outnumber official Indigenous representatives (316) by seven to one",
+      "page": "main text, para 9"
+    },
+    {
+      "claim": "Fossil fuel lobbyists received more passes than the delegates of the 10 most climate-vulnerable countries combined (1,609).",
+      "quote": "Fossil fuel lobbyists received more passes than the combined total of delegates (1,609) from the 10 most climate vulnerable countries combined",
+      "page": "main text, para 18"
+    },
+    {
+      "claim": "Many fossil fuel lobbyists came in through trade associations, and nine of the ten largest of these were from the global north. IETA brought 116 people, including representatives of Shell, TotalEnergies and Equinor.",
+      "quote": "Many fossil fuel lobbyists were granted access as part of a trade association, of which nine of the 10 largest came from the global north.",
+      "page": "main text, para 19"
+    },
+    {
+      "claim": "Some national delegations included fossil fuel company staff: France (TotalEnergies, EDF), Italy (ENI) and the EU (BP, ENI, ExxonMobil).",
+      "quote": "France brought representatives from TotalEnergies and EDF as part of its delegation, Italy brought a team of ENI representatives, and the EU brought employees of BP, ENI and ExxonMobil",
+      "page": "main text, para 25"
+    },
+    {
+      "claim": "Earlier KBPO counts were at least 636 at COP27, up 25% from 503 at COP26 in Glasgow.",
+      "quote": "at least 636 fossil fuel lobbyists were granted access to the Cop27 talks in Egypt, up 25% from 503 the previous year in Glasgow",
+      "page": "main text, para 29"
+    },
+    {
+      "claim": "Other sectors, including finance, agribusiness and transport, are also present at COPs in significant numbers.",
+      "quote": "other sectors deeply implicated in the crisis such as finance, agribusiness, and transportation also present in significant numbers",
+      "page": "main text, para 31"
+    },
+    {
+      "claim": "Advocacy, not a finding: campaigners call for a UNFCCC conflict of interest policy.",
+      "quote": "We need a conflict of interest policy at [conference organisers] the United Nations framework convention on climate change.",
+      "page": "main text, para 36"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The count is a lower bound, because the method depends on delegates disclosing their fossil fuel connections.",
+      "stated_by_authors": true,
+      "quote": "the true number of lobbyists could be even higher, as the KBPO methodology relies on delegates openly disclosing their connections to fossil fuel interests to organisers",
+      "page": "main text, para 30"
+    },
+    {
+      "point": "Comparisons across years are affected by the new disclosure requirement at COP28: some of the rise may come from lobbyists who previously attended without declaring their affiliation.",
+      "stated_by_authors": true,
+      "quote": "which may partly explain the rise in oil and gas lobbyists, as they may previously have attended previous Cops incognito",
+      "page": "main text, para 16"
+    },
+    {
+      "point": "Industry influence is hard to measure, so the number of people present does not show how much influence they had.",
+      "stated_by_authors": true,
+      "quote": "Direct industry influence – good and bad – is difficult to measure.",
+      "page": "main text, para 33"
+    },
+    {
+      "point": "This is a secondary news report of an advocacy coalition's analysis. The counting procedure, its coding rules and any checks on the classification are not described, and the figures come from a provisional participant list.",
+      "stated_by_authors": false,
+      "quote": "compiled by the organisations Corporate Accountability, Global Witness and Corporate Europe Observatory from the UN’s provisional list of about 84,000 participants at Cop28",
+      "page": "main text, para 17"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC COP28 provisional list of participants",
+      "what_it_is": "The UN's provisional list of about 84,000 COP28 participants, from which KBPO compiled its count",
+      "page": "main text, para 17"
+    },
+    {
+      "name": "KBPO fossil fuel lobbyist analysis (COP26, COP27, COP28)",
+      "what_it_is": "The coalition's counts of fossil fuel lobbyists at each COP, compiled by Corporate Accountability, Global Witness and Corporate Europe Observatory",
+      "page": "main text, paras 17, 29"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "whole source (1334 words). The chunk file covered all 26 passages. Searched the full text for article metadata (author, date) and for the cue words defin, proxy, indicator, limitation, methodolog, refers to, means and conflict of interest. All 9 matches fall in passages already read. The author and publication date (2023-12-05) came from the full-text metadata. Locations are given as paragraph numbers because the web page has no section headings for the main text."
+}

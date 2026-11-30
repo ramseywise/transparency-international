@@ -91,17 +91,22 @@ def country_test_rows() -> list[dict]:
 
 
 def waves() -> list[int]:
+    # waves 90 and up are pilots (analysis.hybrid_pilot): re-runs of wave-5 cases, never a
+    # result of their own
     found = [int(m.group(1)) for p in BASE.glob("wave*/inputs.json")
-             if (m := re.fullmatch(r"wave(\d+)", p.parent.name))]
+             if (m := re.fullmatch(r"wave(\d+)", p.parent.name)) and int(m.group(1)) < 90]
     return sorted(found)
 
 
 def all_rows() -> list[dict]:
+    """Every classified organisation. Organisations of a wave still being run ("not_run") are left
+    out: the wave charts show progress, this view only results, so they are never a denominator."""
     data = country_test_rows()
     for n in waves():
-        wave = W.rows(n)
-        label = W.run_label(n, wave)
-        data += [r | {"run": label} for r in wave]
+        wave = [r for r in W.rows(n) if r["kind"] != "not_run"]
+        if wave:
+            label = W.run_label(n, wave)
+            data += [r | {"run": label} for r in wave]
     return data
 
 

@@ -1,9 +1,15 @@
-"""Clean the EU scope of the UNFCCC participant list (requirements D4-D8).
+"""Clean the Party and Party overflow sheets of the UNFCCC participant list (requirements D4-D8).
 
 Run from the workspace root:
 
-    uv run python -m cleaning.clean        clean the list and build the organisation table
-    uv run python -m cleaning.clean csv    copy the raw workbook into one viewable CSV
+    uv run python -m cleaning.clean         all 194 Party delegations (the default scope)
+    uv run python -m cleaning.clean eu      the 28 EU nominators only (the original scope)
+    uv run python -m cleaning.clean csv     copy the raw workbook into one viewable CSV
+
+Scope is a parameter of `run_cleaning(scope)`: "all" writes delegates.parquet,
+organisations.parquet, proposed_merges.csv and cleaning_stats.json; "eu" writes the same tables
+with the suffix `_eu` (delegates_eu.parquet ...), as before. The EU run is kept because the EU
+wave records (waves 1-5) and their consumers refer to its organisation ids.
 
 The first part of this file holds the helpers: text normalisation, placeholders, sheet
 loading, stable row ids. The second part is the cleaning run itself and its log.
@@ -169,8 +175,10 @@ def add_row_ids(df: pd.DataFrame, columns: list[str], badge_col: str = "badge_ty
 ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "unfccc" / "data" / "raw" / "Physical%20LOP%20%28all%20registered%29.xlsx"
 OUT = ROOT / "unfccc" / "data" / "processed"
-CSV_OUT = ROOT / "unfccc" / "data" / "raw" / "unfcc-2026.csv"
-LOG = ROOT / "unfccc" / "docs" / "working" / "cleaning-log.md"
+CSV_OUT = ROOT / "unfccc" / "data" / "raw" / "unfcc-full-2026.csv"
+# The generated run report (organisation names, no people). The human cleaning log is
+# docs/archived/cleaning-log.md and is edited by hand, never overwritten by this script.
+LOG_DIR = OUT
 
 # D7: the fixed list of 28 nominators, as spelled in the file.
 EU27 = ["Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland",
@@ -203,8 +211,33 @@ def md_table(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def run_cleaning() -> None:
-    """Clean the EU scope, build the organisation table, write the tables and the log."""
+SCOPES = ("all", "eu")
+
+
+def scope_files(scope: str) -> dict[str, str]:
+    """File names written for a scope. "eu" keeps the original `_eu` names."""
+    if scope not in SCOPES:
+        raise ValueError(f"scope must be one of {SCOPES}, not {scope!r}")
+    sfx = "_eu" if scope == "eu" else ""
+    return {
+        "delegates": f"delegates{sfx}.parquet",
+        "organisations": f"organisations{sfx}.parquet",
+        "merges": f"proposed_merges{sfx}.csv",
+        "stats": "cleaning_stats_eu.json" if scope == "eu" else "cleaning_stats.json",
+        "log": f"cleaning-run{sfx}.md",
+    }
+
+
+def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None = None) -> dict:
+    """Clean one scope, build the organisation table, write the tables and the run report.
+
+    scope "all": every delegation on the Parties and Party overflow sheets (194 nominators).
+    scope "eu": the 27 member states and the European Union (EU_SCOPE).
+    `out` and `raw` default to the study's folders; tests pass others. Returns the stats.
+    """
+    names = scope_files(scope)
+    out = OUT if out is None else Path(out)
+    raw_path = RAW if raw is None else Path(raw)
     # Imported here, not at the top: cleaning.orgs itself imports from this module.
     from cleaning.orgs import (
         AUTO_THRESHOLD,
@@ -219,11 +252,11 @@ def run_cleaning() -> None:
         resolve_auto_merges,
     )
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    stats: dict = {}
+    out.mkdir(parents=True, exist_ok=True)
+    stats: dict = {"scope": scope}
 
     # ---- Load -------------------------------------------------------------------------------
-    full = load_party_sheets(RAW)
+    full = load_party_sheets(raw_path)
     stats["rows_in_by_sheet"] = full["badge_type"].value_counts().to_dict()
     stats["rows_in"] = len(full)
 
@@ -233,11 +266,19 @@ def run_cleaning() -> None:
     if missing:
         raise SystemExit(f"D7 failed: nominators missing from the file: {missing}")
     full["nominated_by_clean"] = clean_series_steps(full["Nominated by"])["final"]
-    in_scope = full["nominated_by_clean"].isin(EU_SCOPE)
+    if scope == "eu":
+        delegations = list(EU_SCOPE)
+        in_scope = full["nominated_by_clean"].isin(EU_SCOPE)
+    else:
+        # All delegations. A row with no nominator cannot be placed in one: none exist today, stop if one appears.
+        if full["nominated_by_clean"].isna().any():
+            raise SystemExit("rows without a nominator on the Parties sheets; decide how to treat them")
+        delegations = sorted(full["nominated_by_clean"].unique())
+        in_scope = pd.Series(True, index=full.index)
     df = full[in_scope].reset_index(drop=True)
     stats["rows_out_of_scope"] = int((~in_scope).sum())
     stats["rows_scoped"] = len(df)
-    raw_counts = full[full["Nominated by"].isin(EU_SCOPE)].groupby(["Nominated by", "badge_type"]).size().unstack(fill_value=0)
+    raw_counts = full[full["Nominated by"].isin(delegations)].groupby(["Nominated by", "badge_type"]).size().unstack(fill_value=0)
 
     # ---- Row ids (from raw values, before cleaning) ----------------------------------------
     df = add_row_ids(df, RAW_COLUMNS)
@@ -318,7 +359,22 @@ def run_cleaning() -> None:
     # ---- Pass 2 ------------------------------------------------------------------------------------
     pairs = propose_merges(orgs, PROPOSE_CUTOFF, AUTO_THRESHOLD)
     sizes = dict(zip(orgs["org_id"], orgs["n_delegates"]))
-    mapping = resolve_auto_merges(pairs, sizes)
+    # Stable ids: when more than the EU is cleaned, an organisation with EU delegates survives a merge
+    # in preference to one without, so the ids in the EU outputs (used by waves 1-5) do not change.
+    priority = None
+    if scope == "all":
+        eu_n = org_rows[org_rows["nominated_by_clean"].isin(EU_SCOPE)].groupby("org_id").size()
+        priority = eu_n.to_dict()
+        # An auto pair that would join two organisations which both have EU delegates, and that no EU
+        # delegation shares, is a merge the EU run never saw. Waves 1-5 refer to both ids: hold it for review.
+        ctry = dict(zip(orgs["org_id"], orgs["countries"]))
+        held = (pairs["decision"] == "auto") & pd.Series([
+            priority.get(a, 0) > 0 and priority.get(b, 0) > 0 and not (set(ctry[a]) & set(ctry[b]) & set(EU_SCOPE))
+            for a, b in zip(pairs["org_id_a"], pairs["org_id_b"])
+        ], index=pairs.index, dtype=bool)
+        pairs.loc[held, ["decision", "note"]] = ["propose", "would join two EU organisations on non-EU evidence"]
+        stats["auto_held_two_eu_orgs"] = int(held.sum())
+    mapping = resolve_auto_merges(pairs, sizes, priority)
     stats["pairs_scored"] = len(pairs)
     stats["auto_merges"] = len(mapping)
     stats["proposed_left"] = int((pairs["decision"] == "propose").sum())
@@ -362,15 +418,29 @@ def run_cleaning() -> None:
     delegates = df.drop(columns=["org_scope", "org_id_pass1"]).rename(columns={"org_key": "org_key"})
     delegates.insert(delegates.columns.get_loc("org_id") + 1, "org_canonical_name",
                      delegates["org_id"].map(dict(zip(out_orgs["org_id"], out_orgs["canonical_name"]))))
-    delegates.to_parquet(OUT / "delegates_eu.parquet", index=False)
-    out_orgs.to_parquet(OUT / "organisations_eu.parquet", index=False)
-    pairs.to_csv(OUT / "proposed_merges_eu.csv", index=False)
+    delegates.to_parquet(out / names["delegates"], index=False)
+    out_orgs.to_parquet(out / names["organisations"], index=False)
+    pairs.to_csv(out / names["merges"], index=False)
+    if scope == "all":
+        # Pairs outside the EU delegations have had no review. Proposed pairs are not merged; auto pairs
+        # (the same rule as the EU run) are merged and listed here so that a reviewer can undo any of them.
+        # The EU pairs keep their reviewed sheet (cleaning.merge_review, merge_review_eu.csv).
+        eu_pair = pairs["country"].isin(EU_SCOPE)
+        stats["pairs_eu_countries"] = int(eu_pair.sum())
+        stats["proposed_left_eu_countries"] = int((eu_pair & (pairs["decision"] == "propose")).sum())
+        stats["proposed_left_other"] = int((~eu_pair & (pairs["decision"] == "propose")).sum())
+        stats["auto_merges_other"] = int((~eu_pair & (pairs["decision"] == "auto")).sum())
+        pend = pairs[~eu_pair].copy()
+        pend["decision"] = pend["decision"].map({"propose": "proposed_not_merged", "auto": "auto_merged_unreviewed"})
+        pend["expert_decision"] = ""
+        pend["expert_note"] = ""
+        pend.to_csv(out / "merge_review_pending.csv", index=False)
 
     # ---- Reconciliation --------------------------------------------------------------------------------
     rec = raw_counts.copy()
     out_counts = delegates.groupby(["nominated_by_clean", "badge_type"]).size().unstack(fill_value=0)
-    rec = rec.reindex(EU_SCOPE).fillna(0).astype(int)
-    out_counts = out_counts.reindex(EU_SCOPE).fillna(0).astype(int)
+    rec = rec.reindex(delegations).fillna(0).astype(int)
+    out_counts = out_counts.reindex(delegations).fillna(0).astype(int)
     for b in ("Party", "Party overflow"):
         for c in (rec, out_counts):
             if b not in c:
@@ -380,20 +450,23 @@ def run_cleaning() -> None:
     if mismatch:
         raise SystemExit("per-delegation counts differ from the raw file")
     recon = pd.DataFrame({
-        "Delegation": EU_SCOPE,
+        "Delegation": delegations,
         "Raw Party": rec["Party"].values, "Out Party": out_counts["Party"].values,
         "Raw overflow": rec["Party overflow"].values, "Out overflow": out_counts["Party overflow"].values,
-        "Counted once (D6)": delegates.groupby("nominated_by_clean")["counted_once"].sum().reindex(EU_SCOPE).fillna(0).astype(int).values,
+        "Counted once (D6)": delegates.groupby("nominated_by_clean")["counted_once"].sum().reindex(delegations).fillna(0).astype(int).values,
     })
     recon.loc[len(recon)] = ["Total", recon["Raw Party"].sum(), recon["Out Party"].sum(), recon["Raw overflow"].sum(),
                              recon["Out overflow"].sum(), recon["Counted once (D6)"].sum()]
-    stats["eu_total"] = int(len(delegates))
-    stats["eu_by_badge"] = delegates["badge_type"].value_counts().to_dict()
+    stats["total"] = int(len(delegates))
+    stats["by_badge"] = delegates["badge_type"].value_counts().to_dict()
+    stats["delegations"] = len(delegations)
+    if scope == "eu":  # the keys the EU outputs always had
+        stats["eu_total"], stats["eu_by_badge"] = stats["total"], stats["by_badge"]
 
     reasons = delegates["no_org_reason"].value_counts().reindex(list(NO_ORG_REASONS)).fillna(0).astype(int)
     stats["no_org_by_reason"] = reasons.to_dict()
     by_deleg = (delegates[delegates["no_org_reason"].notna()].groupby(["nominated_by_clean", "no_org_reason"]).size()
-                .unstack(fill_value=0).reindex(EU_SCOPE).fillna(0).astype(int))
+                .unstack(fill_value=0).reindex(delegations).fillna(0).astype(int))
     for r in NO_ORG_REASONS:
         if r not in by_deleg:
             by_deleg[r] = 0
@@ -407,9 +480,10 @@ def run_cleaning() -> None:
     titled = delegates.loc[delegates["no_org_reason"].isin(["person_or_title", "generic", "country_name"]), ["home_org_clean", "no_org_reason"]]
     ex["no_org_values"] = sorted(set(zip(titled["no_org_reason"], titled["home_org_clean"])))
 
-    write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs)
-    (OUT / "cleaning_stats.json").write_text(json.dumps(stats, indent=2, default=str))
+    write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, out / names["log"], scope)
+    (out / names["stats"]).write_text(json.dumps(stats, indent=2, default=str))
     print(json.dumps({k: v for k, v in stats.items() if k != "text_rules"}, indent=1, default=str))
+    return stats
 
 
 def fmt_ex(items: list, empty: str = "none in this data") -> str:
@@ -418,7 +492,7 @@ def fmt_ex(items: list, empty: str = "none in this data") -> str:
     return "".join(f"- `{b}` -> `{a}`\n" for b, a in items)
 
 
-def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
+def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, scope: str = "eu") -> None:
     from cleaning.orgs import AUTO_THRESHOLD, PROPOSE_CUTOFF
 
     tr = stats["text_rules"]
@@ -426,7 +500,7 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
     auto = pairs[pairs["decision"] == "auto"]
     prop = pairs[pairs["decision"] == "propose"]
     lines = [
-        "# Cleaning log: EU scope, Parties and Party overflow",
+        f"# Cleaning run report: {'EU scope' if scope == 'eu' else 'all delegations'}, Parties and Party overflow",
         "",
         "Generated by `unfccc/src/cleaning/clean.py`; re-running the script regenerates this file and the tables in `unfccc/data/processed/`. "
         "Requirement group D4 to D8. Raw file: `unfccc/data/raw/Physical%20LOP%20%28all%20registered%29.xlsx`, opened read-only. "
@@ -435,7 +509,9 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
         "## Scope",
         "",
         f"- Sheets read: Parties and Party overflow, {stats['rows_in']:,} rows ({stats['rows_in_by_sheet'].get('Party', 0):,} and {stats['rows_in_by_sheet'].get('Party overflow', 0):,}).",
-        f"- Scope rule (D7): `Nominated by` is one of the 27 EU member states or `European Union` (28 nominators). All 28 are present in the file (checked by the script, which stops if one is missing). Slovenia has no row on the overflow sheet; Romania has one.",
+        ("- Scope rule (D7): `Nominated by` is one of the 27 EU member states or `European Union` (28 nominators). All 28 are present in the file (checked by the script, which stops if one is missing)."
+         if scope == "eu" else
+         f"- Scope rule: every delegation on the two sheets ({stats['delegations']} nominators). The EU run (`eu` scope) is kept beside it; the 28 EU nominators are checked present in both."),
         f"- Rows outside the scope: {stats['rows_out_of_scope']:,}. Rows kept: {stats['rows_scoped']:,}.",
         "",
         "## Rules and what they changed",
@@ -477,11 +553,11 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
         "",
         "## Reconciliation",
         "",
-        f"Rows in (both sheets, all delegations): {stats['rows_in']:,}. Rows dropped as out of scope: {stats['rows_out_of_scope']:,} (nominator not among the 28). Rows out: {stats['eu_total']:,}. "
+        f"Rows in (both sheets, all delegations): {stats['rows_in']:,}. Rows dropped as out of scope: {stats['rows_out_of_scope']:,} (nominator outside the scope). Rows out: {stats['total']:,}. "
         f"No in-scope row was dropped by any rule; D6 duplicates are flagged in `dup_on_party_badge` and kept, so `counted_once` is False for {stats['dup_on_party_badge']:,} rows.",
         "",
-        f"Comparison with the profile notebook: total {stats['eu_total']:,} (notebook 3,821), Party {stats['eu_by_badge'].get('Party')} (1,381), Party overflow {stats['eu_by_badge'].get('Party overflow')} (2,440).",
-        f"The notebook's \"about 1,559 distinct organisation strings\" is its own normalised count; this script counts {stats['distinct_org_strings_raw']:,} distinct strings as typed and {stats['distinct_org_strings_clean']:,} after R1 to R3 (among rows with an organisation), and {stats['keys_pass1']:,} distinct matching keys after R4.",
+        (f"Comparison with the profile notebook (EU scope only): total {stats['total']:,} (notebook 3,821), Party {stats['by_badge'].get('Party')} (1,381), Party overflow {stats['by_badge'].get('Party overflow')} (2,440)." if scope == "eu" else ""),
+        (f"The notebook's \"about 1,559 distinct organisation strings\" is its own normalised count; this script counts {stats['distinct_org_strings_raw']:,} distinct strings as typed and {stats['distinct_org_strings_clean']:,} after R1 to R3 (among rows with an organisation), and {stats['keys_pass1']:,} distinct matching keys after R4." if scope == "eu" else f"This script counts {stats['distinct_org_strings_raw']:,} distinct organisation strings as typed and {stats['distinct_org_strings_clean']:,} after R1 to R3 (among rows with an organisation), and {stats['keys_pass1']:,} distinct matching keys after R4."),
         "",
         "Per delegation, raw file versus output (the script stops if any cell differs):",
         "",
@@ -489,7 +565,7 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
         "",
         "## Organisations",
         "",
-        f"- Delegates with a usable organisation: {stats['delegates_with_org']:,} of {stats['eu_total']:,}.",
+        f"- Delegates with a usable organisation: {stats['delegates_with_org']:,} of {stats['total']:,}.",
         f"- Organisations after pass 1: {stats['orgs_pass1']:,}. After pass 2 auto-merges: {stats['orgs_final']:,}. Organisations with a single delegate: {stats['orgs_single_delegate']:,}.",
         f"- Pass 1 collapsed {stats['pass1_spellings_collapsed']:,} spellings into {stats['pass1_orgs_with_several_spellings']:,} organisations that had several.",
         "- Matching across countries: keys are merged across nominating countries unless they name a government body (ministry, embassy, agency, parliament, office, region, council ...) or are a short single-word acronym such as BMF, which means different bodies in different countries. Those are matched only within one nominating country. Names starting European / EU / United Nations / International / World / Global are treated as one body whoever nominated the delegate.",
@@ -500,7 +576,7 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
         f"Auto-merge only when the plain `ratio` is at least {AUTO_THRESHOLD:.0f} and all guards pass: same numbers, same word count, exactly one word differs, that word has at least 6 letters and is a close spelling of the other. "
         "Word-order swaps are never automatic. A group is merged only if every pair in it passes (no chains). The threshold was set by reading the scored pairs: at and above it the pairs were typos, singular/plural and accent variants of the same body; below it, pairs began to include different entities (different ministries or institutes with similar names).",
         "",
-        f"Auto-merged: {len(auto)} pairs. Left for review: {len(prop)} pairs, in `unfccc/data/processed/proposed_merges_eu.csv` with the score and a note on why each was not automatic.",
+        f"Auto-merged: {len(auto)} pairs. Left for review: {len(prop)} pairs, in `unfccc/data/processed/{scope_files(scope)['merges']}` with the score and a note on why each was not automatic.",
         "",
         "Auto-merges applied (score, name kept first; the second is merged into the organisation with more delegates):",
         "",
@@ -526,7 +602,7 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs) -> None:
         "- Delegates with a usable organisation string may still name a person's employer loosely (for example a contractor working for a ministry). Not inferred here.",
         "",
     ]
-    LOG.write_text("\n".join(lines))
+    path.write_text("\n".join(lines))
 
 
 def workbook_to_csv() -> None:
@@ -553,9 +629,11 @@ def main(argv: list[str] | None = None) -> None:
     if args == ["csv"]:
         workbook_to_csv()
     elif not args:
-        run_cleaning()
+        run_cleaning("all")
+    elif args in (["all"], ["eu"]):
+        run_cleaning(args[0])
     else:
-        raise SystemExit("usage: python -m cleaning.clean [csv]")
+        raise SystemExit("usage: python -m cleaning.clean [all|eu|csv]")
 
 
 if __name__ == "__main__":

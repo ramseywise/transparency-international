@@ -1,6 +1,6 @@
 """Read the Banking on Climate Chaos 2026 expansion sector league tables into one CSV.
 
-Source: literature/unfccc/data/raw/pdfs/method/bankingonclimatechaos-sector-tables-2026.pdf
+Source: unfccc/literature/raw/pdfs/method/bankingonclimatechaos-sector-tables-2026.pdf
 (library id bankingonclimatechaos-sector-tables-2026). The raw file is never changed.
 
 The PDF holds three league tables of the 65 largest banks, by financing (lending and
@@ -23,8 +23,8 @@ import sys
 from pathlib import Path
 
 SOURCE_ID = "bankingonclimatechaos-sector-tables-2026"
-PDF = Path("literature/unfccc/data/raw/pdfs/method") / f"{SOURCE_ID}.pdf"
-OUT = Path("literature/unfccc/data/processed/tables") / f"{SOURCE_ID}.csv"
+PDF = Path("unfccc/literature/raw/pdfs/method") / f"{SOURCE_ID}.pdf"
+OUT = Path("unfccc/literature/processed/tables") / f"{SOURCE_ID}.csv"
 
 # In the order the tables appear in the document.
 SECTORS = ["upstream_oil_gas_expansion", "midstream_oil_gas_expansion", "gas_power_expansion"]

@@ -1,0 +1,186 @@
+{
+  "id": "springer-s10584-019-02582-8",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle",
+      "Melissa Aronczyk",
+      "Jason Carmichael"
+    ],
+    "year": 2019,
+    "title": "Corporate promotion and climate change: an analysis of key variables affecting advertising spending by major oil corporations, 1986–2015",
+    "venue_or_publisher": "Climatic Change (Springer Nature)",
+    "doi_or_url": "https://doi.org/10.1007/s10584-019-02582-8",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "What drives corporate promotional (image) advertising spending by five major oil companies in the USA, 1986-2015: the reputation of the oil and gas sector, congressional attention to climate change, media attention to climate change, and controls (oil spills, major climate reports, public concern, GDP, oil prices).",
+  "data": "Kantar Media Ad$pender database (1995-2015) and its predecessor, The Advertising Red Books (1986-1994). Only corporate promotion advertising spending was counted, for ExxonMobil, Shell, ChevronTexaco, BP and ConocoPhillips, in constant 2015 dollars. That gives 30 annual observations. Explanatory data: counts of congressional hearings, bills, treaties or legislation on climate change; Fortune's reputation index for the petroleum sector and a public-confidence survey on the oil and gas industry; counts of climate news articles in the New York Times and on broadcast news; the Climate Change Threat Index; oil spills, IPCC/NRC report years, GDP and oil prices.",
+  "method": "Least-squares time-series regression on 30 annual cases. Congressional and media attention are highly correlated, so they are tested as an additive 'Elite Cues' index (Model 1) and then separately (Models 2-3). Alternative specifications (oil prices, public confidence for the available years) were tested but not shown. The paper does not classify organisations or delegates. The five firms were chosen as 'the five major fossil fuel companies in the USA'.",
+  "definitions": [
+    {
+      "term": "information and influence campaigns (IICs)",
+      "definition": "Systemic, sequential, multifaceted efforts to promote viewpoints that orient political decision-making toward desired outcomes (citing Manheim 2011). They include issue advertising, lobbying, participation in legislative debates, media coverage, third-party spokespersons and astroturf mobilisation.",
+      "quote": "defined as “systemic, sequential and multifaceted effort[s]” to promote viewpoints that orient the political decision-making process toward their desired outcomes (Manheim 2011:18)",
+      "page": 3
+    },
+    {
+      "term": "issue advertising",
+      "definition": "Media messages by an organisation that advocate its position on political or social issues. They are time-limited and focus on one issue (citing Sethi 1977).",
+      "quote": "Issue advertising (also called advocacy advertising, single-issue advertising, controversy advertising, and legislative issue advertising) is the creation of media messages by an organization to advocate its position on political or social issues",
+      "page": 4
+    },
+    {
+      "term": "marketplace advocacy (issue advertising)",
+      "definition": "Footnote 5: issue advertising seen as an effort to protect the company's market by influencing a legislative outcome or policy debate.",
+      "quote": "issue advertising represents an effort to “protect the company’s market by influencing a legislative outcome or a policy debate” (Gaither and Gaither 2016; Miller and Lellis 2016)",
+      "page": 4
+    },
+    {
+      "term": "image advertising",
+      "definition": "Advertising aimed at increasing the legitimacy and reputation of its sponsor. It is longer-term and not tied to a specific political issue.",
+      "quote": "It is aimed at increasing the legitimacy and reputation of the organization sponsoring the advertising (Tedlow 1979). They are longer term efforts and are not tied to a specific political issue.",
+      "page": 5
+    },
+    {
+      "term": "propaganda",
+      "definition": "Quoted from Carey (1995).",
+      "quote": "communications where the form and content is selected with the single-minded purpose of bringing some target audience to adopt attitudes and beliefs chosen in advance by the sponsors of the communications.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "overall level of corporate promotional effort by major oil companies",
+      "indicator": "Kantar Media corporate-promotion advertising expenditure category, which is separate from issue and product advertising",
+      "quote": "In this analysis, we utilize this data as a proxy measure of the overall level of corporate promotional efforts.",
+      "page": 7
+    },
+    {
+      "concept": "congressional attention to climate change",
+      "indicator": "number of hearings, bills, treaties or legislation related to climate change considered by Congress each year",
+      "quote": "based on the number of hearings, bills, treaties, or legislation related to climate change considered by the congress in each of the years in our series",
+      "page": 8
+    },
+    {
+      "concept": "reputation of the oil and gas industry",
+      "indicator": "Fortune Magazine's annual corporate reputation index for the petroleum sector, plus the Public Confidence in Oil and Gas Industry survey",
+      "quote": "compiling data from Fortune Magazine’s annual corporate reputation index for the petroleum sector and from public opinion metrics derived from the survey Public confidence in oil and gas industry (PCO&G)",
+      "page": 8
+    },
+    {
+      "concept": "media attention to climate change",
+      "indicator": "counts of climate change news articles in the New York Times and on broadcast news",
+      "quote": "Media attention to the issue of climate change was measured utilizing counts of news articles on climate change in the New York Times and on broadcast news.",
+      "page": 9
+    },
+    {
+      "concept": "public concern over climate change",
+      "indicator": "annual Climate Change Threat Index (CCTI)",
+      "quote": "we use the annual climate change threat index (CCTI) developed by Robert Brulle and his colleagues (Brulle et al. 2012)",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Corporate promotional spending by the five companies averaged $120 million a year over 1986-2015, rising across three periods.",
+      "quote": "Throughout the time period of 1986 to 2015, corporate promotional spending for the five major oil companies in the USA averaged $120 million per year.",
+      "page": 7
+    },
+    {
+      "claim": "Congressional activity and media coverage on climate change are the strongest, most consistent predictors of spending.",
+      "quote": "the most powerful and consistent determinants of corporate promotional spending by major oil corporations are a congressional activity on climate change and media coverage of the issue",
+      "page": 11
+    },
+    {
+      "claim": "Major climate reports (IPCC) and public concern had no significant effect. GDP was significant in two of three models, and oil spills in one.",
+      "quote": "neither the release of major climate change reports like the IPCC nor shifts in public concern about climate change appear to have a significant influence on major oil corporation promotional spending",
+      "page": 11
+    },
+    {
+      "claim": "Total spending since 1986 was nearly $3.6 billion. Spending peaked at $315 million in 2010, during the Waxman-Markey and Kerry-Lieberman legislative period.",
+      "quote": "Since 1986, these five oil corporations have spent nearly $3.6 billion in advertising purchases for corporate promotion.",
+      "page": 13
+    },
+    {
+      "claim": "Argument, not finding: the authors argue that oil-company promotional propaganda is a significant barrier to climate action, and they recommend that climate action proponents address it.",
+      "quote": "Sophisticated propaganda campaigns designed to manipulate public and elite perceptions of the major oil companies are a significant barrier to meaningful climate action.",
+      "page": 13
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Small sample of 30 annual cases, which limits model complexity and the number of explanatory variables.",
+      "stated_by_authors": true,
+      "quote": "our analytical options are constrained by the fact that our analysis will be limited to just 30 cases (i.e., 30 years of annual data)",
+      "page": 9
+    },
+    {
+      "point": "Researchers have no access to private company spending data in the USA.",
+      "stated_by_authors": true,
+      "quote": "First, any measure of corporate advertising spending is necessarily limited. In the USA, scholars lack access to private company data.",
+      "page": 12
+    },
+    {
+      "point": "Advertising spending is assumed to proxy total promotion spending, so the figure is a lower bound.",
+      "stated_by_authors": true,
+      "quote": "This analysis is based on the assumption that corporate promotion spending is a reliable proxy for the total corporate promotion spending. This is certainly the lower bound of spending on this activity.",
+      "page": 12
+    },
+    {
+      "point": "Digital fragmentation means media spending accounts may not represent total spending.",
+      "stated_by_authors": true,
+      "quote": "Accounts of media spending by corporations are therefore not always representative of total spending levels.",
+      "page": 12
+    },
+    {
+      "point": "The measure of oil and gas sector reputation is limited and incomplete.",
+      "stated_by_authors": true,
+      "quote": "Fourth, the measure of the corporate reputation of the oil and gas industry is limited and incomplete.",
+      "page": 12
+    },
+    {
+      "point": "The content of the campaigns was not examined.",
+      "stated_by_authors": true,
+      "quote": "Fifth, the content of these campaigns remains unexamined.",
+      "page": 12
+    },
+    {
+      "point": "Not authors' point: the study is US-only, covers five firms and advertising only. It says nothing about COP or UNFCCC participation, delegations, observers or badge rules, so it bears only indirectly on this study's questions.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Kantar Media Ad$pender database",
+      "what_it_is": "Commercial database of advertising expenditure by category, including corporate promotion (1995-2015 used)",
+      "page": 7
+    },
+    {
+      "name": "The Advertising Red Books",
+      "what_it_is": "Predecessor publication used for 1986-1994 advertising spending",
+      "page": 7
+    },
+    {
+      "name": "Table S-1, Supplemental Material",
+      "what_it_is": "The authors' compilation of the spending data",
+      "page": 7
+    },
+    {
+      "name": "Fortune Magazine corporate reputation index (petroleum sector)",
+      "what_it_is": "Sector reputation indicator",
+      "page": 8
+    },
+    {
+      "name": "Climate Change Threat Index (Brulle et al. 2012)",
+      "what_it_is": "Annual index of US public concern about climate change",
+      "page": 9
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 29 of 65 passages, 3989 of 7908 words, from pages 1-15 of 15; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for COP, UNFCCC, delegat, observer, lobbyi, conflict of interest, classif, defin, we understand, refers to, proxy, indicator, limitation, Fifth, measured and operationaliz. As a result I also read pages 4 (propaganda definition, footnote 5), 6 (lobbying mention), 7-9 (proxy and variable measurement), 12 (full limitations paragraph) and 13 (conclusion). The search found no mention of COP, UNFCCC, delegations, observers, conflict of interest or classification of organisations; the only 'unfccc' match was the library file path."
+}

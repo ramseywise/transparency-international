@@ -164,7 +164,7 @@ def test_a_real_problem_beside_an_unread_page_is_still_failed():
 
 
 def test_a_cookie_screen_or_empty_shell_is_could_not_check_not_failed():
-    from lookup import pages
+    from web import pages
     assert pages.needs_browser({"kind": "html", "title": "RIS - Bundesrecht",
                                 "text": "RIS - Bundesrecht"})
     assert pages.needs_browser({"kind": "html", "text": "Short register entry: value"}) is None
@@ -176,7 +176,7 @@ def test_a_cookie_screen_or_empty_shell_is_could_not_check_not_failed():
 
 
 def test_quote_matches_across_encyclopaedia_footnote_markers():
-    from lookup import pages
+    from web import pages
     page = "The Example Party ( EP ) is a social democratic [ 5 ] [ 6 ] European political party . [ 7 ]"
     assert pages.quote_on_page("The Example Party (EP) is a social democratic European political party.", page)
     assert not pages.quote_on_page("The Example Party (EP) is a liberal European political party.", page)

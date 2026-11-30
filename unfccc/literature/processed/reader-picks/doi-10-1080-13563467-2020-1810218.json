@@ -1,0 +1,513 @@
+{
+ "id": "doi-10-1080-13563467-2020-1810218",
+ "title": "SPQ_2200017 140..165",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1080/13563467.2020.1810218",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 35,
+  "passages_total": 115,
+  "words_given": 3995,
+  "words_total": 11260,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   16,
+   17,
+   18,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "pages_total": 26,
+  "note": "selected by code: 35 of 115 passages, 3995 of 11260 words, from pages 1-8, 10-12, 16-18, 20-25 of 26; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "State Politics & Policy Quarterly (2023), 23: 2, 140–165 doi:10.1017/spq.2022.17 ORIGINAL ARTICLE The US Political Economy of Climate Change: Impacts of the “Fracking” Boom on State-Level Climate Policies Sam Zacher Department of Political Science, Yale University, New Haven, CT, USA Email: sam.zacher@yale.edu (Received 12 January 2022; revised 13 May 2022; accepted 05 July 2022) Abstract In the face of the intensifying global climate crisis, the US has failed to implement comprehensive policies to mitigate greenhouse gas emissions. During the 2000s, the shale oil and gas extraction (i.e., “fracking”) revolution highlighted the American energy economy. Is the fracking boom partially to blame for US lagging on climate policy? Political economy theory suggests that economic resources are primary drivers of policy outcomes. In this paper, I originally evaluate that claim in the context of the American states, the governments most powerful to mitigate emissions while the federal government faces gridlock. I first introduce an original measure of one state-level climate policy: adoption of the low-emission vehicle (LEV) policy from 1991 to 2015. I then frame the US fracking boom of the mid-to-late 2000s as a natural experiment, employing a difference-in-difference design to compare the effects of fracking on two climate policies across the American states – LEV and renewable electricity policy. Results yield evidence of a causal impact of the fracking boom on state LEV adoption and more suggestive evidence of an impact on renewable electricity mandates. I conclude by arguing that efforts to evaluate the influence of business on policy should account for “structural power” mechanisms."
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Keywords: Environmental Policy; Federal/State; Interest Groups Introduction Hydraulic fracturing technologically shocked the US energy economy in the 2000s, resulting in rapid oil and natural gas production increases – also known as the “fracking boom.” US domestic natural gas production levels had been relatively stagnant from the 1980s through the 2000s, until 2005, when gas production began growing, nearly doubling from 2005 through 2020.1 Because of this increase, natural"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "1“Natural gas explained.” US Energy Information Administration. 2021. https://www.eia.gov/energyex plained/natural-gas/where-our-natural-gas-comes-from.php. © The Author(s), 2023. Published by Cambridge University Press and State Politics & Policy Quarterly. This is an Open Access article, distributed under the terms of the Creative Commons Attribution licence (http://creativecommons.org/ licenses/by/4.0), which permits unrestricted re-use, distribution and reproduction, provided the original article is properly cited. https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The literature on the political economy of climate and environment emphasizes that the entrenchment of fossil fuel extraction and consumption interests is the main driver behind why governments across the world have not enacted more emissions-mitigating policies (e.g., Colgan, Green, and Hale 2021; Mildenberger 2020; Stokes 2020). However, quantitative, causally identified evidence falsifying these propositions is relatively thin (for one exception, see Cooper, Kim, and Urpelainen 2018). In this paper, I aim to fill that gap, leveraging the exogenous nature of the distribution of shale underneath US states as a treatment variable, to examine the possible impacts of fossil fuel endowments on climate policies at the state government level in the US. The fracking boom is a potentially fruitful setting to study causal effects, given the relatively short period of time when fracking technology rapidly spread across certain subsections of the country, opening up new fossil fuel reserves that had previously been untapped (Deutch 2011)."
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2Murphy, Tom. “Natural gas surpasses coal as biggest US electricity source.” July 13, 2015. Associated Press. https://apnews.com/article/59a30fadd58e42f08280e4cdd198653c. 3Richardson, Valerie. “Obama takes credit for U.S. oil-and-gas boom: ‘That was me, people’.” November 28, 2018. Washington Times via Associated Press. https://apnews.com/article/business-5dfbc1aa17701ae219239 caad0bfefb2. 4To be sure, “partisan polarization” is a relevant factor in explaining why US governments have not enacted more emissions-mitigating policy, but polarization is likely only a “mediating” variable in climate politics, exacerbated by fossil fuel politics and other forces."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "My findings in this paper contribute to the climate political economy literature that shows that fossil fuel interests are one major factor that prohibits governments from mitigating societal emissions (Colgan, Green, and Hale 2021; Cooper, Kim, and Urpelainen 2018; Hughes and Urpelainen 2015; Mildenberger 2020; Stokes 2020). In this particular case, fracking for shale oil and gas has prohibited American state governments from passing more stringent climate policies. Very few existing studies have produced quantitative (causal inference) evidence that fossil fuel resources have exerted effects on policymaking institutions (Cooper, Kim, and Urpelainen 2018 is an exception), so this paper adds novel evidence on this front. Further, the findings in this paper join a small body of American politics research that has demonstrated political impacts of the fracking boom (Bishop and Dudley 2017; Cooper, Kim, and Urpelainen 2018; DiSalvo and Li 2020; Fedaseyeu, Gilje, and Strahan 2015; Mallinson 2014; Sances and You 2022). However, nearly all of those other studies focus on campaign contributions, election winners, or voter turnout; only one studies something close to policy outcomes – environmental ratings of federal legislators (Cooper, Kim, and Urpelainen 2018). This paper is the first to show that the fracking boom impacted overall policy outcomes (at the state government level) in particular. In addition, I offer the unique contribution of an original measurement"
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "of LEV policy adoption per state–year – a newly measured variable that may prove useful for other scholars of climate politics and policy. In the following sections, I first review relevant literature, laying out the theoretical cases for economic interests influencing climate politics and the empirical gaps that I 6As explained further in the Research Design section, states have not had the legal freedom to create their own unique LEV policy. They have all faced a choice between just two options when deciding rules governing air pollution from vehicles: default to federal regulations (e.g., Corporate Average Fuel Economy, “CAFE”) or adopt California’s specific LEV policy."
+  },
+  {
+   "chunk": 12,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "fill. Then, I clarify this paper’s theory and describe my original empirical design, including the inferential steps necessary to interpret this observational data analysis as evidence of causal effects. Finally, I argue that research which aims to test the influence of “business” on policy should account for “structural power” mechanisms, as this paper’s treatment (fossil fuel extraction) can be plausibly conceived to encompass the structural power of (fossil fuel) business activity."
+  },
+  {
+   "chunk": 13,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Climate political economy and the American states There is general agreement in the literature on the political economy of climate and environmental issues that economic interests drive policy outcomes. Specifically, these economic interests are energy endowments and the corporate, labor, and consumer interests that follow from the endowments. Much of this climate PE work is theoretical and qualitative; only a small handful of publications use quantitative causal inference research designs to show effects on politics of fossil fuel endowments and/or extraction. Some have specifically studied the American fracking boom, but none have examined state-level political outcomes nor actual policy enactment by governments."
+  },
+  {
+   "chunk": 14,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Some recent prominent publications exhibit the importance of fossil fuel interests as a primary driver of climate politics across the world. Colgan, Green, and Hale (2021) argue that domestic climate policy outcomes can be best characterized by battles between those who own assets that drive climate change (e.g., fossil fuels) and assets vulnerable to climate impacts. Mildenberger (2020) argues that carbon-intensive businesses and even fossil fuel labor unions drive policy outcomes in many countries, including the USA, Australia, and some European countries. Stokes (2020) traces how organized fossil fuel interests used various tactics to roll back renewable energy policies at the state level in the US (an effect that this analysis will show using diff-in-diff analysis) – in crucial states where those industries perceive future profits to be made from more fossil fuel extraction. Hughes and Urpelainen (2015) argue that domestic climate politics is generally shaped by energy-intensive sectors (and constrained to some degree by public sentiment). Cory, Lerner, and Osgood (2021) analyze lobbying data to show that companies in all sectors of the US economy lobbied against federal climate legislation in the US because of their interdependence on carbon-intensive supply chains. All of these books and papers theoretically argue and show some qualitative or descriptive evidence that fossil fuel interests play some role in preventing more aggressive climate policy"
+  },
+  {
+   "chunk": 20,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "8In another political-economic analysis of policymaking, Trachtman (2021) employed a causal inference method to show that marijuana sector growth at the state level affected federal lawmaker voting on marijuana policy. https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  },
+  {
+   "chunk": 22,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "One economic aspect inherent to the commodity of shale fossil fuels is worth mentioning. Oil or natural gas produced by fracking can be transported across state lines. Therefore, if a fracking company extracts natural gas from a given state, it can transport and sell it elsewhere. This means there is less of an incentive to exert political pressure over climate policy in the same state where a fuel is extracted – so there may be an attenuated (i.e., less substantively large) effect of fracking in policy on the states where extracted, if companies are able to sell their product across all states. To be sure, it is still less expensive for a company to produce and sell gas or oil in the same state – all else equal – so there is still some incentive for the entire industry or an individual company to influence policy in that state where the fuel is extracted. This theoretical understanding does not bias the research design. It should only make us expect that fracking’s effects on policy may not be as large as they might be, if the commodity could only be sold in the state where it was extracted."
+  },
+  {
+   "chunk": 23,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "My analysis in this paper does not directly test any potential causal mechanisms. I simply test whether fracking potential seemed to cause policy outcomes to change, not how it might do so. However, to improve the intuitive plausibility of the paper, it can help to imagine mechanisms through which this causal effect may be operating. Overall, the fracking boom increased the current profits of fossil fuel companies and their incentive to benefit from more future extraction. One large category of mechanisms includes classic theories of direct, organized business influence on policy. With increased current and future profits, it is possible that these companies explicitly intended to influence policy by spending more money on lobbying (e.g., Hacker and Pierson 2010), direct campaign contributions (e.g., Hall and Wayman 1990), or outside “dark” money (e.g., Gilens, Patterson, and Haines 2021). These ways of using “instrumental power” may alter the political calculations of elected legislators, replace existing legislators with those friendlier to business interests, persuade the public on an issue relevant to business, provide more policy expertise that affects the eventual makeup of implemented policy, or have other effects that increase the chances that policy aligns with the interests or preferences of organized business."
+  },
+  {
+   "chunk": 24,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Another category of mechanisms captures more indirect effects of such an economic interest. It is possible that fossil fuel companies influenced public opinion on climate policy in various states (as they seemed to have done nationally; e.g., Oreskes and Conway 2011). It may be that fossil fuel companies used their power to more subtly change what issues matter to their workers and voters in any state (e.g., Gaventa 1982). It is possible that unorganized “structural power” may be at work:"
+  },
+  {
+   "chunk": 25,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  },
+  {
+   "chunk": 26,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "policymakers’ own political interests have become dependent on fossil fuel companies’ provision of jobs and tax-generating economic production, and that is why politicians may do what fracking companies want (e.g., Culpepper 2015; Lindblom 1977; Przeworski and Wallerstein 1988). Citizen interests are in part driven by their source of jobs and income, which, in this case, become somewhat in tension with more stringent climate policy. Overall, there are many possible mechanisms through which an increase in fossil fuel extraction may cause a decrease in the stringency of climate policy. My analysis in this paper does not distinguish between possible influence mechanisms."
+  },
+  {
+   "chunk": 28,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Treatment: Distribution of shale deposits The concept underlying the treatment variable is the fracking of shale oil or gas. However, the empirical analogue (i.e., the measured quantity) I employ in this paper is simply the distribution of a shale deposit, which is more accurately understood as the potential to frack. This measurement is more advantageous than actual gas or oil extraction data, since the shale distribution is plausibly exogenous to state political variables that are likely independent drivers of the relevant policy outcomes (to be discussed further in the Additional Assumption subsection). More specifically, the measurement of the treatment here is the share of any given state’s geography covered (underneath) by shale.9 It may be more accurate to measure the treatment variable as the actual volume of shale oil or gas reserves (by geographic area), but these data do not appear to exist for shale reserves, specifically; fortunately, the same measurement I employ (i.e., two-dimensional area) was used by Cooper, Kim, and Urpelainen 2018) in their study of causal impacts of fracking on congressional voting.10 Here, I code treatment as shale distribution in multiple ways: greater than zero proportion of"
+  },
+  {
+   "chunk": 30,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  },
+  {
+   "chunk": 36,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  },
+  {
+   "chunk": 43,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 2. Over-time increase in shale gas production in the USA. Source: US Energy Information Administration, Annual Energy Outlook 2013 Early Release. https:// www.eia.gov/outlooks/aeo/er/pdf/0383er(2013).pdf. extraction of shale oil from shale gas in the data, as they are energy sources used in distinct sectors of the economy and are therefore of difference relevance to unique policies. In this paper’s case, LEV policy governs cars, which use mostly gasoline (from oil), and RPS policies govern electricity, which is powered by an array of sources (today by a far higher share of natural gas than oil; but in the early- and mid-2000s, a non-negligible share of US electricity came from petroleum/oil).15 However, data limitations appear to make this impossible. I am forced to keep shale oil and gas bundled together as one treatment. Although some nuance is lost by keeping them bundled, it is nonetheless theoretically possible that any fossil fuel company (whether fracking for oil or gas) will oppose and fight any climate policy, whether it aims to mitigate emissions from automobiles (LEV) or electricity generation (RPS). Further, companies that extract oil also extract gas, so the political goals of oil and gas are often intertwined.16 We therefore may not gain much unique treatment measurement by quantitatively separating oil from gas. Unfortunately, the data at hand cannot distinguish between these various theoretical possibilities."
+  },
+  {
+   "chunk": 44,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Outcome 1: Original data on LEV policy adoption The first contribution I make in this paper is to introduce an originally collected dataset that reports which states adopted the LEV policy in which year – which is the 15“Electricity explained.” April 19, 2022. US Energy Information Administration. https://www.eia.gov/ energyexplained/electricity/electricity-in-the-us.php. 16A 2009 EIA report shows that some of the biggest oil producers were also the biggest gas producers in the USA. “Performance Profiles of Major Energy Producers 2009.” February 2011. US Energy Information Administration. https://www.eia.gov/finance/performanceprofiles/pdf/020609.pdf."
+  },
+  {
+   "chunk": 50,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "20Sources include: (1) “Federal Vehicle Standards.” 2021. Center for Climate and Energy Solutions. https:// www.c2es.org/content/regulating-transportation-sector-carbon-emissions/. (2) “A Brief History of US Fuel Efficiency Standards.” 2017. Union of Concerned Scientists.” https://www.ucsusa.org/resources/brief-his tory-us-fuel-efficiency#.WxWy2dPwbq0. 21The Zero-Emission Vehicle (ZEV) policy is a portion that California added onto LEV to encourage electric car sales. Other states have also adopted ZEV over time, but ZEV is not a focus of this dataset or analysis. Sources include: (1) “The California Low-Emission Vehicle Regulations. (With Amendments"
+  },
+  {
+   "chunk": 53,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Outcome 2: Mandated renewable share of state electricity generation The second outcome variable employed in this analysis is the share of a state’s electricity generation mix mandated to come from renewable sources. A higher share mandated to come from renewables is a more stringent climate policy, thus mitigating more greenhouse gas emissions. This is measured using data from the Lawrence Berkeley National Lab.25 More precisely, it is total megawatt-hours (MWh) of electricity mandated to come from renewable sources, per state (and year), divided by total MWh generation per state (of all electricity sources),26 to produce the percentage of renewable electricity mandated, per state and year. These renewable energy data include various definitions – decided by each individual state – of what counts as a “renewable” source (e.g., some states classify biomass as renewable). This variation in energy creates a bit of measurement error for this outcome variable. However, this should not create inferential problems: Even though the definition of “renewable” can vary, it does not appear to ever include natural gas, however classified, mitigating concerns that this outcome variable could also measure some of the treatment variable (i.e., fracking). Some combination of state legislatures and executive agencies has primary decision-making power over the level of renewable energy mandated. These outcome variable data are"
+  },
+  {
+   "chunk": 66,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 6. For >10% shale coverage treatment status: Vertical lines (2003, 2013) indicate breaks between pretreatment (1999–2003), treatment (2004–2006, 2004–2008, or 2004–2010), and posttreatment (2007– 2010, 2009–2012, or 2011–2014) periods. research on the brief history of the fracking boom from Cooper, Kim, and Urpelainen (2018) supports this assertion. Cooper and coauthors read journalistic accounts and searched media headlines, finding little evidence of attention to potential shale gas drilling prior to the late 2000s outside of Texas: “[we] found no evidence of widespread interest in shale gas outside Texas by the end of 2004” (Cooper, Kim, and Urpelainen (2018, 638). Even though some states clearly knew they had shale basins underneath their geographic boundaries, estimates of how much gas could be extracted were quite low. Texas is dropped from this analysis."
+  },
+  {
+   "chunk": 70,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "A final key pretreatment covariate is a state population’s environmental policy opinion,31 since the public’s opinion may certainly affect this policy outcome. The exact question wording is, “I support pollution standards even if it means shutting down some factories,” and answers range from 1 to 6 in levels of support. This is not a survey precisely about clean car or renewable electricity policy, but it may be a good enough proxy.32 These rare state-level data are only available until 1998, so this variable is measured as the average of a state’s opinion from 1990 to 1998. Crucially, this control variable allows more weight to the claim that the evidence in this paper of the influence of fracking on policy change is contrary to this particular sense of the public interest – stated environmental policy preferences measured before the possibility of fracking.33"
+  },
+  {
+   "chunk": 72,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "33See the Supplementary Material for a discussion on the possibility of an instrumented difference-in-difference method. https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  },
+  {
+   "chunk": 73,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Results The following equation is the general form that all regressions employed for this research design use. Policy ¼ β0 þ β1Treated Þþ β2Time Þþ β3\u0002iPre Treatment Controls ðððÞ þ βkTreated\u0003Time ð Þþe Therefore, βk estimates the causal effect of interest. The following table shows main diff-in-diff regression results for LEV policy, outcome 1, showing different treatment statuses (>0%, >5%, >10%, and > 20% shale coverage). Only the 2004– 2006 treatment timing period is shown; the Supplementary Material shows similar tables for 2004–2008 and 2004–2010 treatment periods (results are very similar). In the Supplementary Material, I also display multiple two-way fixed effects models – that yield similarly significant results – to corroborate the main diffin-diff results."
+  },
+  {
+   "chunk": 83,
+   "loc": "p.20",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings"
+   ],
+   "text": "Unlike the LEV adoption (outcome 1) regression results, the analyses for fracking’s potential impact on mandated renewables (outcome 2) seem to increase as the treatment period lengthens. Therefore, Table 4 shows analyses for the 2004–2010 treatment period. Results for 2004–2008 treatment timing are shown in the Supplementary Material. The following coefficient plot in Figure 8 shows the regression results (including all the treatment timing periods) in more visual terms."
+  },
+  {
+   "chunk": 87,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "∗∗p < 0.01; ∗p < 0.05. level of entrenched influence in the policy prior the initial time period. Further, this influence under study is the potential effect of an economic interest in just one sector, and the independent variable is not often (for most states) the growth from zero fossil fuel corporation presence; instead, it is usually from some nonzero level of economic activity to a higher level. In these ways, these results estimate a “local” treatment effect in this paper – local in time, and local in the stage of fossil fuel development."
+  },
+  {
+   "chunk": 88,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Is this evidence of business influence? In this paper, I show some evidence that the fracking boom seemed to diminish climate policy stringency at the state level. Traditionally, “business influence” is usually thought to include lobbying, campaign spending, and occasionally attempts to sway public opinion. However, if we take seriously Lindblom’s (1977) argument that corporations may bias government policy in their favored direction via “structural power,” then we can conceive of this evidence of fracking’s influence on policy as the influence of business."
+  },
+  {
+   "chunk": 90,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 8. Error bars show 95% confidence intervals. State control variables are included in the regressions that produced these estimates. with the interests of fossil fuels and therefore opposed climate policy; it could be that fracking companies directly persuaded the public against climate policy through advertising campaigns; it may be that Lindblom’s (1977) “structural power” was at work, causing state legislators to see their political fortunes as interdependent with the jobs and tax revenue that the state fossil fuel industry was providing."
+  },
+  {
+   "chunk": 91,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The point is that the production of a commodity seemed to bias government policy in a direction that favored that commodity’s future production. Under a more expansive definition of “business influence” – that Lindblom would argue for – I have uncovered evidence of the influence of business on policy. Therefore, future empirical attempts that aim to test hypotheses about business’ impact on politics and policy should ensure to account for multiple possible influence mechanisms (Hacker and Pierson 2002). A subliterature in American politics sometimes argues that business may not actually influence policy all that much (e.g., Ansolabehere, De Figueiredo, and Snyder 2003; Fowler, Garro, and Spenkuch 2020; Smith 2000), but those studies do not often account for some mechanisms that may, in fact, be at work."
+  },
+  {
+   "chunk": 95,
+   "loc": "p.23",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "More broadly, my findings in this paper highlight the core assertion from political economy research: that economic resources are prominent drivers of policy outcomes. Other scholars have argued that fossil fuel interests – and their organized political strategies – have been primary drivers of climate politics (Colgan, Green, and Hale 2021; Cooper, Kim, and Urpelainen 2018; Hughes and Urpelainen 2015; Mildenberger 2020; Stokes 2020). Together, my paper and this body of work imply that incumbent economic industries will be resistant to change, will likely fight in the organized political realm (as Oreskes and Conway 2011; Stokes 2020 and others have shown in the organized battle of American climate politics), and may win policy battles more often than normative democratic theory portends. It is not public opinion or protest activity that primarily drives climate politics – concentrated economic interests dominate. This phenomenon may generalize from climate politics – not just federally, but also at the American state level – to other policy arenas for which large, profitable industries have a stake in the status quo economic regime: the regulation of finance, technology, healthcare, and many more. Policymakers and other powerful decision-makers should take note when an industry begins to carve out its share of the American economy – that industry may have also begin carving out its influence over public policy."
+  },
+  {
+   "chunk": 99,
+   "loc": "p.24",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Funding statement. The author received general financial support for the research publication of this article from Yale University’s graduate program. Conflict of interest. The authors declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article. References Ansolabehere, Stephen, John M. De Figueiredo, and James M. Snyder Jr. 2003. “Why is There So Little Money in US Politics?” Journal of Economic Perspectives 17 (1): 105–30. Bang, Guri. 2015. “The United States: Obama’s Push for Climate Policy Change”. In The Domestic Politics of"
+  },
+  {
+   "chunk": 112,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "of Fracking.” The Journal of Politics 84 (3). doi: 10.1086/717084. Smith, Mark. 2000. American Business and Political Power: Public Opinion, Elections, and Democracy. Chicago, IL: University of Chicago Press. Stokes, Leah Cardamore. 2020. Short Circuiting Policy: Interest Groups and the Battle over Clean Energy and Climate Policy in the American States. New York, NY: Oxford University Press. https://doi.org/10.1017/spq.2022.17 Published online by Cambridge University Press"
+  }
+ ]
+}

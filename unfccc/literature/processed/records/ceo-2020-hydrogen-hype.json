@@ -1,0 +1,169 @@
+{
+  "id": "ceo-2020-hydrogen-hype",
+  "citation": {
+    "authors": [
+      "Corporate Europe Observatory",
+      "Food and Water Action Europe",
+      "Re:Common"
+    ],
+    "year": 2020,
+    "title": "The Hydrogen Hype: Gas Industry Fairy Tale or Climate Horror Story? The European Commission and its quest to let the gas industry write the book on hydrogen in Europe",
+    "venue_or_publisher": "Corporate Europe Observatory, Food and Water Action Europe, Re:Common",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How the gas industry lobbied the EU to adopt hydrogen, including fossil-based hydrogen, and how much access and spending the 'hydrogen lobby' had relative to NGOs.",
+  "data": "Over 200 documents obtained through freedom of information requests; EU Transparency Register lobbying declarations via lobbyfacts.eu (last available year, not older than 2015) for 90 Transparency Register-listed industry members of Hydrogen Europe plus nine groups; online meeting calendars of Commissioners Simson, Breton, Vice-President Timmermans, their cabinets and directors general, 9 December 2019 to 30 September 2020.",
+  "method": "Spending: the lobby spending declared by Hydrogen Europe's registered industry members and nine named groups was summed, taking the highest bracket of each declared range. Where a company was not registered, the spending of its registered parent or subsidiary was counted. Meetings: meetings and video conferences with corporate members of the European Clean Hydrogen Alliance (as of 30 Sept 2020), the Hydrogen Council and Hydrogen Europe, plus the trade associations Eurogas, ZEP, ENTSO-G, IOGP and GIE, were counted, including meetings with parent and subsidiary companies. Meetings whose topic ruled out hydrogen were excluded. These were compared with meetings with NGOs on energy topics, excluding think-tanks, foundations and industry-NGO bodies. A meeting attended by several organisations was counted once. Qualitative case studies (Snam and Italy; the German Presidency).",
+  "definitions": [
+    {
+      "term": "hydrogen lobby",
+      "definition": "Mostly the gas industry; its main players are fossil gas companies, supported by lobbyists, PR firms, law firms and trade associations.",
+      "quote": "Meet the hydrogen lobby, which is by and large the gas industry, and it has one main goal: to keep Europe hooked on fossil fuels",
+      "page": 9
+    },
+    {
+      "term": "hydrogen lobby (operational, for spending)",
+      "definition": "Hydrogen Europe and its 90 Transparency Register-listed industry members, plus the Hydrogen Council, Eurogas, Gas Naturally, ZEP, ENTSO-G, IOGP, Gas for Climate and GIE.",
+      "quote": "we included the lobby spending of the 90 industry members of Hydrogen Europe that are inscribed in the EU’s Transparency Register.201 It also includes the lobby spending of the nine groups covered in the report",
+      "page": 41
+    },
+    {
+      "term": "hydrogen lobby (operational, for meetings)",
+      "definition": "Corporate members of the European Clean Hydrogen Alliance, the Hydrogen Council and Hydrogen Europe, with their parent and subsidiary companies, plus the trade associations Eurogas, ZEP, ENTSO-G, IOGP and GIE.",
+      "quote": "we looked at the meetings/video conferences with corporate members of the European Clean Hydrogen Alliance, the Hydrogen Council, and Hydrogen Europe,204 as well as the trade associations Eurogas, ZEP, ENTSO-G, IOGP, and GIE.",
+      "page": 41
+    },
+    {
+      "term": "NGO (for the meeting comparison)",
+      "definition": "NGOs meeting the named commissioners, excluding NGOs that are also think-tanks or foundations, and industry-NGO bodies.",
+      "quote": "We excluded NGOs that are also think-tanks or foundations (such as the European Climate Foundation) or industry-NGO bodies (such as the Renewable Grid Initiative).",
+      "page": 41
+    },
+    {
+      "term": "green / blue / grey hydrogen",
+      "definition": "Green: made from renewable electricity. Grey: made from fossil gas. Blue: made from fossil gas with CCS/U.",
+      "quote": "‘Green’ hydrogen is made from renewable electricity ... predominantly ‘grey’ hydrogen from fossil gas",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "membership of the hydrogen/fossil gas lobby",
+      "indicator": "Corporate membership of hydrogen industry associations (Hydrogen Europe, Hydrogen Council, Clean Hydrogen Alliance) or of named gas trade associations, including parent and subsidiary companies",
+      "quote": "Meetings with parent companies or subsidiary companies of the corporate members were also counted.",
+      "page": 41
+    },
+    {
+      "concept": "lobbying expenditure",
+      "indicator": "Declared spending in the EU Transparency Register via lobbyfacts.eu, taking the upper bound of the bracket; the parent's or subsidiary's entry where the company is not registered",
+      "quote": "The report uses the highest bracket for declared spending (eg €200,000 when a range of €100,000- €200,000 is given).",
+      "page": 41
+    },
+    {
+      "concept": "privileged access",
+      "indicator": "Number of meetings logged in the online calendars of commissioners, cabinets and directors general",
+      "quote": "we used the online calendars of commissioners Kadri Simson and Thierry Breton, as well as Vice-President Frans Timmermans, and those of their cabinets and directors general",
+      "page": 41
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The hydrogen lobby declared a combined annual EU lobbying expenditure of €58.6 million, probably an underestimate.",
+      "quote": "declared a combined annual expenditure of €58.6 million trying to influence Brussels policy-making, although this is suspected to be a gross underestimate.",
+      "page": 4
+    },
+    {
+      "claim": "Between December 2019 and September 2020 the hydrogen industry had 163 energy meetings with top Commission officials, against 37 for NGOs.",
+      "quote": "met with European Commissioners Timmermans, Simson, Breton, their cabinets and directors general 163 times on energy topics between December 2019 and September 2020, compared with 37 meetings",
+      "page": 4
+    },
+    {
+      "claim": "The gas industry was placed in leading roles in new hydrogen bodies such as the Clean Hydrogen Alliance, which the authors call a conflict of interest.",
+      "quote": "The European Commission has put the gas industry in the driving seat of many new hydrogen-focused bodies, such as the ‘Clean Hydrogen Alliance’ ... This is a glaring conflict of interest.",
+      "page": 4
+    },
+    {
+      "claim": "The Hydrogen Council declared under €9,999 in lobby spending while paying FTI Consulting €700,000-799,999, so it appears to understate its spending.",
+      "quote": "This means the Hydrogen Council appears to be considerably understating its lobby spend in the lobby register.",
+      "page": 10
+    },
+    {
+      "claim": "ENTSO-G has a structural conflict of interest: it forecasts gas demand and lists projects that its members then build.",
+      "quote": "But ENTSO-G has always had a problem with conflicts of interest: it is tasked by the EU to predict future gas needs and to help provide a list of infrastructure projects",
+      "page": 10
+    },
+    {
+      "claim": "The report documents revolving-door moves between the Commission, the European Parliament and gas or hydrogen lobby organisations.",
+      "quote": "Gas players and their advisers favour hiring ex-officials from the EU institutions and national governments",
+      "page": 26
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Hydrogen lobbying cannot be separated from other lobbying in the spending figures.",
+      "stated_by_authors": true,
+      "quote": "with the data available it is impossible to disaggregate spending on lobbying related to hydrogen compared to other topics.",
+      "page": 41
+    },
+    {
+      "point": "Spending on consultancies, PR and law firms was not counted, and declarations can be understated, so totals are likely too low.",
+      "stated_by_authors": true,
+      "quote": "We have not counted the additional money the hydrogen lobby pays to consultancies and PR or law firms",
+      "page": 41
+    },
+    {
+      "point": "Some companies are absent from the Transparency Register.",
+      "stated_by_authors": true,
+      "quote": "some are absent from the EU’s Transparency Register, others fail to declare their true lobby budget.",
+      "page": 24
+    },
+    {
+      "point": "The numbers carry an unquantified margin of error.",
+      "stated_by_authors": true,
+      "quote": "All numbers in the report are subject to a reasonable margin of error.",
+      "page": 41
+    },
+    {
+      "point": "Using the highest spending bracket biases totals upward. Membership of the Clean Hydrogen Alliance was fixed at one date although it kept growing.",
+      "stated_by_authors": false,
+      "quote": "We counted the corporate members as of 30 September 2020, corresponding to the period for which we are assessing the meetings.",
+      "page": 47
+    },
+    {
+      "point": "Advocacy report by campaign groups (Fossil Free Politics), not peer reviewed. It concerns EU policy-making, not COP/UNFCCC delegations.",
+      "stated_by_authors": false,
+      "quote": "should not be regarded as reflecting the position of any of the more than 200 organisations supporting the call for fossil-free politics",
+      "page": 41
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "EU Transparency Register / lobbyfacts.eu",
+      "what_it_is": "Register of declared EU lobbying spending, used for spending totals",
+      "page": 41
+    },
+    {
+      "name": "Commission meeting calendars (commissioners, cabinets, directors general)",
+      "what_it_is": "Logged meetings used to count access",
+      "page": 41
+    },
+    {
+      "name": "Member lists of Hydrogen Europe, Hydrogen Council, European Clean Hydrogen Alliance",
+      "what_it_is": "Used to define which companies belong to the hydrogen lobby",
+      "page": 41
+    },
+    {
+      "name": "FOI documents via AskTheEU",
+      "what_it_is": "Over 200 documents obtained by Corporate Europe Observatory through freedom of information requests",
+      "page": 43
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 44 of 237 passages, 3997 of 20740 words, from pages 1-6, 8, 10-11, 13, 18-20, 23-27, 31-33, 36-37, 40-41, 43-44, 47 of 48; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, observer, defin, we understand, refers to, proxy, indicator, limitation, conflict of interest, classif, Transparency Register, disclaimer, 'The hydrogen lobby'/'main players'. COP, UNFCCC, delegate, observer, proxy, indicator and limitation returned no matches. As a result, the following additional passages were read: p.9 (section 2 'The hydrogen lobby', Hydrogen Europe, Hydrogen Council), p.10 (Transparency Register, ENTSO-G conflict of interest), p.24 (spending infographic), pp.25-26 (PR firms, revolving doors, full text), p.27-28 ('classified' as IPCEI), p.41 (full methodology annex)."
+}

@@ -1,0 +1,172 @@
+{
+  "id": "influencemap-2024-oil-industry-market-dominance",
+  "citation": {
+    "authors": [
+      "InfluenceMap"
+    ],
+    "year": 2024,
+    "title": "How the Oil Industry Has Sustained Market Dominance Through Policy Influence: A Historical Analysis of the Oil and Gas Playbook Against Renewables and Electric Vehicles",
+    "venue_or_publisher": "InfluenceMap",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How three oil and gas industry associations (American Petroleum Institute, FuelsEurope, Fuels Industry UK) advocated against renewable energy and electric vehicles from 1967 to 2023, whether their arguments conflict with science-aligned climate policy, how their member companies' positions compare, and the emissions of their members.",
+  "data": "A dataset of over 50 (51) instances of API, FuelsEurope and Fuels Industry UK advocacy against fossil fuel alternatives, 1967-2021, compiled by Dario Kenner (University of Sussex), extended by InfluenceMap for 2021-2023. Sources were mainly hearings, inquiries and consultation responses, otherwise newsletters, reports and peer-reviewed research. Also LobbyMap scores (downloaded February 2024), association membership as of January 2024, the Carbon Majors database (122 producers) for emissions, 1950-2022, and Eurostat and US energy and vehicle data.",
+  "method": "Narrative analysis: each piece of evidence was coded for themes and arguments, which were grouped into 3 core narratives and 13 sub-narratives and compared with IPCC AR6 statements. Member analysis: the associations' key member companies were identified, and their LobbyMap scores were compared with the associations' scores. LobbyMap scores companies and associations against government and IPCC-based policy benchmarks, using public sources. Emissions: Carbon Majors data (self-reported production multiplied by emissions factors) were summed across member companies. The report does not use COP or UNFCCC participant data, and it does not classify delegates.",
+  "definitions": [
+    {
+      "term": "policy engagement",
+      "definition": "Taken from the UN Guide for Responsible Corporate Engagement in Climate Policy (2013): advertising, social media, public relations, sponsoring research, and direct contact with regulators and elected officials.",
+      "quote": "“Policy engagement” is defined according to the UN Guide for Responsible Corporate Engagement in Climate Policy (2013), which defines a range of corporate activities as engagement, such as advertising, social media, public relations",
+      "page": 7
+    },
+    {
+      "term": "opposition to fossil fuel alternatives (scope of dataset)",
+      "definition": "Instances where the associations opposed government interventions such as R&D support, tax credits, or other policies that directly or indirectly support renewables, EVs and fossil fuel alternatives.",
+      "quote": "it looked for instances where these groups had opposed government policy interventions such as research and development support for renewables and EVs, tax credits for renewable energy and EVs",
+      "page": 5
+    },
+    {
+      "term": "gross available energy",
+      "definition": "Eurostat term: overall supply of energy for all activities, including non-energy use of fossil fuel products.",
+      "quote": "Gross available energy: the overall supply of energy for all activities, including electricity generation, energy consumption, and the use of fossil fuel products for non-energy purposes.",
+      "page": 25
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel industry associations / players",
+      "indicator": "Associations that represent oil and gas or petroleum supply-chain interests (API, Fuels Industry UK, FuelsEurope)",
+      "quote": "The dataset covers organized advocacy efforts by three key players in the fossil fuel supply chain in the US, UK and Europe.",
+      "page": 5
+    },
+    {
+      "term_note": "",
+      "concept": "fossil fuel company linkage to associations",
+      "indicator": "Membership in the associations as of January 2024; member companies matched to the Carbon Majors database",
+      "quote": "the cumulative greenhouse gas emissions between 1950 – 2022 from all the companies that hold a membership with at least one of the industry groups is to be 350 billion tonnes",
+      "page": 22
+    },
+    {
+      "concept": "climate policy alignment / obstruction",
+      "indicator": "LobbyMap grade (A-F) and engagement intensity",
+      "quote": "The API scores the lowest possible score on InfluenceMap’s database (F), with an engagement intensity of 51%, indicating negative and highly active advocacy on climate-related policy.",
+      "page": 28
+    },
+    {
+      "concept": "corporate policy engagement evidence",
+      "indicator": "Public sources: organisational websites, senior management statements, consultation comments, financial disclosures, reliable media",
+      "quote": "These include organizational websites, senior management statements, regulatory consultation comments, financial disclosures, and reliable media reporting.",
+      "page": 7
+    },
+    {
+      "concept": "company emissions",
+      "indicator": "Carbon Majors database: self-reported production with emissions factors applied",
+      "quote": "The database uses companies’ self-reported production data and applies emissions factors to this data.",
+      "page": 7
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Three core narratives (Solution Skepticism, Policy Neutrality, Affordability and Energy Security) recur across 51 advocacy instances, 1967-2023.",
+      "quote": "Three distinct narratives can be traced across 51 separate instances of the associations’ advocacy against fossil fuel alternatives between 1967 and 2023.",
+      "page": 3
+    },
+    {
+      "claim": "Policy Neutrality is the most common narrative, appearing in 67% of evidence pieces and in 85% of FuelsEurope's.",
+      "quote": "The “Policy Neutrality” narrative is the most common narrative used by the associations, appearing in 67% of evidence pieces.",
+      "page": 13
+    },
+    {
+      "claim": "Companies that are members of at least one of the three associations emitted 350 billion tonnes of GHG, 1950-2022.",
+      "quote": "the cumulative greenhouse gas emissions between 1950 – 2022 from all the companies that hold a membership with at least one of the industry groups is to be 350 billion tonnes",
+      "page": 22
+    },
+    {
+      "claim": "Exxon, BP, Shell and Phillips 66 are members of all three associations.",
+      "quote": "Exxon, BP, Shell, and Philips 66 are members of all three associations.",
+      "page": 27
+    },
+    {
+      "claim": "The API is misaligned with many of its corporate members, yet members' own reviews call themselves mostly aligned. Only TotalEnergies has left (2021).",
+      "quote": "So far, only TotalEnergies has left the API over its stance on climate policy, doing so in 2021.",
+      "page": 28
+    },
+    {
+      "claim": "Shell and Exxon each paid $10-12.5 million a year in API membership fees.",
+      "quote": "Shell and Exxon’s most recent disclosures showed that they both paid between $10,000,000 and $12,500,000 in annual membership fees",
+      "page": 28
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The dataset is only a sample of the associations' advocacy, because historical records are hard to find and disclosure is poor.",
+      "stated_by_authors": true,
+      "quote": "this dataset provides only a sample of the associations’ full advocacy efforts on climate-related policy over this period.",
+      "page": 4
+    },
+    {
+      "point": "Covers only the US and Europe, chosen for their transparent lobbying disclosure. The authors say the findings should not be assumed limited to those regions.",
+      "stated_by_authors": true,
+      "quote": "Its focus was limited to policy engagement in Europe and the US, as these regions have the most transparent lobbying disclosures with accessible historical records.",
+      "page": 5
+    },
+    {
+      "point": "It is unclear how far members endorse the associations' positions.",
+      "stated_by_authors": true,
+      "quote": "it remains unclear to what extent these companies endorse the API’s positions and advocacy on electric vehicles and renewable energy policy.",
+      "page": 3
+    },
+    {
+      "point": "The LobbyMap scores are a snapshot (February 2024) of assessments that are updated continuously.",
+      "stated_by_authors": true,
+      "quote": "The scores used for this report were downloaded in February 2024. These assessments are constantly updated",
+      "page": 6
+    },
+    {
+      "point": "Not about COP or UNFCCC participation: the report has no delegate counts, badge data or delegation classification. Only of indirect relevance to the study.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Advocacy report by an organisation that also maintains the databases it uses (LobbyMap, Carbon Majors). Not peer reviewed.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "LobbyMap (InfluenceMap)",
+      "what_it_is": "Database scoring companies and industry associations on climate policy engagement, with company-association links",
+      "page": 6
+    },
+    {
+      "name": "Carbon Majors database",
+      "what_it_is": "Historical production and emissions data for 122 of the largest fossil fuel and cement producers. Created by the Climate Accountability Institute, maintained by InfluenceMap since 2022",
+      "page": 5
+    },
+    {
+      "name": "Dario Kenner historical lobbying dataset",
+      "what_it_is": "Over 50 instances of API, FuelsEurope and Fuels Industry UK advocacy against fossil fuel alternatives, 1967-2021",
+      "page": 4
+    },
+    {
+      "name": "Association membership lists (Figure 7)",
+      "what_it_is": "Members of API, FuelsEurope and Fuels Industry UK as of January 2024",
+      "page": 27
+    },
+    {
+      "name": "UN Guide for Responsible Corporate Engagement in Climate Policy (2013)",
+      "what_it_is": "Source of the definition of policy engagement",
+      "page": 7
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 50 of 115 passages, 3999 of 8178 words, from pages 1-8, 13, 15-17, 19-28, 30 of 31; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, observer, conflict of interest, lobbyist, classif (no matches in the report text; 'unfccc' appeared only in the file path); defin, we understand, refers to, means, proxy, indicator, limitation, limited, caveat, sample (all matches already in the chunk file); member/membership (read additional text on p.3 (membership fees and unclear endorsement) and p.22 (emissions figures and footnotes 2-3))."
+}

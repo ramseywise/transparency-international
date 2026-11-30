@@ -1,0 +1,122 @@
+{
+  "id": "transparency-by-invitation-only-policy-capture-and-the-eu-omnibus-i",
+  "citation": {
+    "authors": [
+      "Transparency International EU"
+    ],
+    "year": 2026,
+    "title": "By invitation only: new TI EU report reveals EU courted US and select business interests in sustainability law deregulation",
+    "venue_or_publisher": "Transparency International EU (transparency.eu), press release",
+    "doi_or_url": "https://transparency.eu/by-invitation-only-policy-capture-and-the-eu-omnibus-i/",
+    "type": "press release / web page summarising a report",
+    "peer_reviewed": "no"
+  },
+  "question": "Whether the European Commission's preparation of the Omnibus I package (amending the CSRD and CSDDD) gave privileged access to US and select business interests, and bypassed its own good-policymaking guidelines.",
+  "data": "The Commission's list of 110 participating organisations at a closed-door roundtable, obtained by a confirmatory access-to-documents request 17 months after the event; the EU Transparency Register (over 17,000 registered organisations); published Commission lobby meetings since December 2024; meetings disclosed by Commissioner Dombrovskis (1 Dec 2024 - 26 Feb 2025: 12 meetings) and his cabinet, and by MEP rapporteur Jörgen Warborn, across the mandate.",
+  "method": "Counting roundtable participants by type (business interests, self-declared NGOs), by Member State and US links, and by whether they were on the EU Transparency Register. Comparing their share of the Register with their share of published Commission lobby meetings. Counting disclosed meetings of the Commissioner and the rapporteur by type of interest represented (NGOs, SMEs, non-EU or US business). The press release does not describe the classification rules in detail.",
+  "definitions": [],
+  "proxies": [
+    {
+      "concept": "NGO participants",
+      "indicator": "Self-declared NGO status (apparently as declared by the organisation, likely in the Transparency Register)",
+      "quote": "Only 13 were self-declared non-governmental organisations (NGOs).",
+      "page": "paras 5-7"
+    },
+    {
+      "concept": "Disclosure of identity, resources and interests",
+      "indicator": "Registration on the EU Transparency Register at the time of the roundtable",
+      "quote": "12 participating organisations were not on the EU Transparency Register at the time the roundtable took place, meaning they did not disclose key information about their identity, resources and interests represented.",
+      "page": "paras 5-7"
+    },
+    {
+      "concept": "Well-connected organisations / privileged access",
+      "indicator": "Share of all published Commission lobby meetings compared with share of registered organisations",
+      "quote": "Its participants make up just 0.5% of the over 17,000 registered organisations, yet accounted for more than one in ten of all Commission lobby meetings published",
+      "page": "paras 8-9"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Business interests made up at least two-thirds of the 110 roundtable participants; only 13 were self-declared NGOs.",
+      "quote": "Business interests represented at least two-thirds of the 110 organisations on the Commission’s list of participants.",
+      "page": "paras 5-7"
+    },
+    {
+      "claim": "Participants came from only 12 of 27 Member States, and US-linked organisations outnumbered those from more than 22 Member States (excluding EU-level associations).",
+      "quote": "Not counting EU-level associations, organisations linked to the US outnumbered those from more than 22 EU Member States",
+      "page": "paras 5-7"
+    },
+    {
+      "claim": "12 participants were not on the EU Transparency Register at the time.",
+      "quote": "12 participating organisations were not on the EU Transparency Register at the time the roundtable took place",
+      "page": "paras 5-7"
+    },
+    {
+      "claim": "The Commission did not proactively publish agenda, participants or minutes, using a loophole in the rules on disclosing lobby meetings; the list was obtained only through an access-to-documents request.",
+      "quote": "The Commission did not proactively publish the roundtable’s agenda, participants or minutes, using a loophole in the transparency rules on disclosing meetings with lobbyists.",
+      "page": "paras 8-9"
+    },
+    {
+      "claim": "A third of Commissioner Dombrovskis's 12 disclosed meetings before Omnibus I were with non-EU-based or US-business organisations.",
+      "quote": "A third were with organisations based outside the EU or representing US business.",
+      "page": "paras 10-11"
+    },
+    {
+      "claim": "NGOs had fewer than one in ten, and SMEs fewer than 4%, of meetings held by the Commissioner, his cabinet and the rapporteur.",
+      "quote": "Small and medium-sized enterprises (SMEs) and their representatives accounted for fewer than 4% of all their combined meetings over this mandate",
+      "page": "paras 10-11"
+    },
+    {
+      "claim": "The final Omnibus I Directive (February 2026) cut the scope of both directives and deleted the climate transition plan obligation, closely reflecting a narrow set of industry voices.",
+      "quote": "closely reflects the demands of a narrow set of industry voices, cutting the scope of both directives and deleting the obligation to adopt a climate transition plan.",
+      "page": "paras 3-4"
+    },
+    {
+      "claim": "(Recommendation/argument, not a finding) TI EU argues the Commission must correct course and consult more voices rather than entrench fast-track practice in new guidelines.",
+      "quote": "It is precisely now that the EU should be consulting more voices, not fewer.",
+      "page": "paras 12-14"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "This is a press release summarising a longer TI EU report; definitions and classification rules for 'business interests', 'US-linked' and the meeting categories are not given here.",
+      "stated_by_authors": false,
+      "quote": "A new report by Transparency International EU (TI EU) released today",
+      "page": "paras 1-2"
+    },
+    {
+      "point": "The business share is a lower bound ('at least two-thirds'), so the classification seems to leave some organisations uncertain.",
+      "stated_by_authors": false,
+      "quote": "Business interests represented at least two-thirds of the 110 organisations",
+      "page": "paras 5-7"
+    },
+    {
+      "point": "Concerns EU policymaking (Commission roundtable, Transparency Register), not COP/UNFCCC delegations or fossil fuel identification; relevant only by analogy.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Commission's list of roundtable participants (110 organisations)",
+      "what_it_is": "Participant list obtained by TI EU through a confirmatory access-to-documents application",
+      "page": "paras 8-9"
+    },
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "EU register of interest representatives (over 17,000 organisations), used to check registration and self-declared category",
+      "page": "paras 5-9"
+    },
+    {
+      "name": "Published Commission lobby meetings (since December 2024)",
+      "what_it_is": "Commission disclosures of meetings with interest representatives",
+      "page": "paras 8-11"
+    }
+  ],
+  "relevant_to": [
+    "method",
+    "context"
+  ],
+  "pages_read": "whole source (534 words). All 6 passages read. Full text searched with Grep for: defin, proxy, indicator, limitation, fossil, COP, UNFCCC, delegat, conflict of interest, classif; the text file is a single line already covered in full by the chunk file, so no further passages to read. No definitions, and no mention of COP, UNFCCC, fossil fuels or conflicts of interest, were found."
+}

@@ -1,0 +1,91 @@
+{
+  "id": "garg-2025-delivery-imperative",
+  "citation": {
+    "authors": [
+      "Anjali Garg",
+      "Warren Krafchik"
+    ],
+    "year": 2025,
+    "title": "The Delivery Imperative: Making every climate dollar count",
+    "venue_or_publisher": "Transparency and Accountability Initiative (TAI), Fund Fiscal project (fiscalspace.org)",
+    "doi_or_url": "",
+    "type": "policy paper (grey literature)",
+    "peer_reviewed": "no"
+  },
+  "question": "Whether climate finance pledged at COP29 will turn into climate impact, given how weakly governments execute their budgets, and what donors, governments and oversight actors can do about it.",
+  "data": "No primary data. It draws together secondary sources: IBP budget credibility studies (de Renzio et al 2019; Torbert 2022, 13 countries), the IBP Open Budget Survey 2023 (125 countries), World Bank, IMF, CGD and IHLEG reports.",
+  "method": "A narrative synthesis of the literature on budget credibility and public financial management, ending in policy recommendations. It does not identify, classify or count organisations or COP participants.",
+  "definitions": [
+    {
+      "term": "budget credibility",
+      "definition": "Whether governments carry out their parliament-approved budgets, and meet revenue and spending targets overall and by sector.",
+      "quote": "Budget credibility measures whether governments fulfill the promises in their parliament-approved budgets. It assesses if revenue and expenditure targets are met, both overall and within specific sectors or ministries",
+      "page": 7
+    },
+    {
+      "term": "delivery imperative",
+      "definition": "The need to turn financial pledges into measurable climate action through public financial management and budget execution.",
+      "quote": "the urgent need to transform financial pledges into measurable climate action through robust public financial management systems (PFM) and effective budget execution",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "budget credibility (aggregate)",
+      "indicator": "SDG indicator 16.6.1, drawn from the PEFA database",
+      "quote": "Public Expenditure and Financial Accountability database for SDG indicator 16.6.1, which measures aggregate budget credibility",
+      "page": 29
+    },
+    {
+      "concept": "climate commitment",
+      "indicator": "actual spending (budget execution) instead of budget allocations",
+      "quote": "Budget allocations alone cannot serve as reliable indicators of climate commitment; execution is the true measure.",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Roughly 10-14% of budgeted funds go unspent each year (cited from de Renzio et al 2019).",
+      "quote": "Approximately 10 - 14 percent of budgeted funds go unspent annually (de Renzio et al 2019:11)",
+      "page": 4
+    },
+    {
+      "claim": "Capital spending is underspent by 18%, against 4% for recurrent spending (cited).",
+      "quote": "Capital spending—critical for climate infrastructure— faces underspending of 18 percent compared to just 4 percent for recurrent expenses.",
+      "page": 12
+    },
+    {
+      "claim": "About 80% of concessional climate finance is project-based, and 7% is budget support (cited from CGD 2022).",
+      "quote": "account for about 80 percent of concessional finance for adaptation and mitigation, compared to only 7 percent provided as budget support (CGD 2022:19)",
+      "page": 20
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Direct research on how budget credibility affects climate goals is limited, so the paper reasons from the SDG evidence instead.",
+      "stated_by_authors": true,
+      "quote": "While direct research on budget credibility's impact on climate goals remains limited, valuable insights can be drawn from studies examining similar global initiatives.",
+      "page": 16
+    },
+    {
+      "point": "The paper is off-topic for this study. It covers climate finance and budget execution, not business or fossil fuel presence at COPs, delegations, observers, lobbying or conflict-of-interest rules. COP29 appears only as the setting for the finance pledge.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "IBP Open Budget Survey 2023",
+      "what_it_is": "Cross-country survey of budget transparency, public participation and oversight (125 countries)",
+      "page": 19
+    },
+    {
+      "name": "PEFA database / SDG indicator 16.6.1",
+      "what_it_is": "Data on aggregate budget credibility",
+      "page": 29
+    }
+  ],
+  "relevant_to": [],
+  "pages_read": "selected by code: 48 of 101 passages, 3978 of 6546 words, from pages 1-17, 19-29, 31-35 of 35; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I searched the full text for: business, fossil, delegat, observer, lobby, industr, corporat, conflict of interest, UNFCCC, COP, classif, badge, proxy, indicator, limitation/limited, defin, we understand, refers to, means. The matches were COP29 (pp. 4, 7, refs); 'classification codes'/'public corporations' (p. 25); 'Observer' and 'industries' (reference titles only, pp. 31-32); 'limited' (pp. 16, 19, 20); and 'defines' (p. 4, the delivery imperative definition, read and recorded). I found nothing on business, fossil fuel, delegates, observers, lobbying or conflicts of interest. Pages 18 and 30 were read only through these search matches."
+}

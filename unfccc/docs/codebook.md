@@ -1,6 +1,6 @@
 # Codebook: organisations on the EU and Member State delegations to COP31
 
-**Version:** 0.17 (after the review of wave 1), 2026-11-25. 0.17 answers the three questions of the wave 1 review: a founding law alone is some evidence only (S1, 5.5); every label shows where it comes from (5.5); tier 3 covers every body whose main business is banking, insurance or investing others' money (B19, section 9). On Ramsey's instruction, for the lead researcher to confirm (`decisions.md`). **Version 0.16** (run version for wave 1, after its first batch). Version 0.12 was the candidate for 1.0; 0.13 and 0.14 added test rules; 0.15 puts tier 3 in use (section 9); 0.16 corrects the labels block, makes tier 3 "not applicable" for bodies that are not financial institutions (brief, line 39), and puts the rules beside the strict line (5.5) in use for wave 1, on a simpler scale. All on Ramsey's instruction, for the lead researcher to confirm (`decisions.md`).
+**Version:** 0.22 (name rules, third batch), 2026-11-30. 0.22 adds name rules for intergovernmental, academic, civil society and media bodies in more languages, a commercial bank rule (K2, always searched for tier 3), and a research-body rule that leaves the kind open but keeps the body out of the fossil search (3.1). Kind from the name only; no definition, tier or label changed. On the researcher's instruction of 2026-11-30 (`decisions.md`), made after the names were seen (rule 9), PROVISIONAL. **Version 0.21** (development banks and state-founded bodies), 2026-11-29. 0.21 puts multilateral development banks, and bodies founded jointly by several states or by an intergovernmental body, whatever their legal form, under K5 "intergovernmental body"; EU institutions and national public development banks stay K1 (3.1). On the lead researcher's answer of 2026-11-29 (`decisions.md`). **Version 0.20** (intergovernmental bodies and founding laws), 2026-11-29. 0.20 puts intergovernmental and UN bodies under K5 "Other", with the reason "intergovernmental body" (3.1), and accepts a body's founding law or non-profit statute as a source for commercial activity "no" (C1). On the lead researcher's answer of 2026-11-29 (`decisions.md`). **Version 0.19 (name rules after the screen of the single-delegate rest), 2026-11-29. 0.19 adds rules that infer kind from the name: misspelt public-sector words, Portuguese state and municipal bodies, intergovernmental acronyms, and company legal forms counted as business even when state-owned (3.1). On Ramsey's instruction, for the lead researcher to confirm (`decisions.md`). **Version 0.18** (after wave B of the non-EU run), 2026-11-29. 0.18 settles three questions raised by wave B: a town, an event and "the state" (I7); when an identity counts as settled (6.2); and a separate field for the fossil fuel role of a public body, outside the tiers (F11, 5.7). On Ramsey's instruction, for the lead researcher to confirm (`decisions.md`). **Version 0.17** (after the review of wave 1), 2026-11-25. 0.17 answers the three questions of the wave 1 review: a founding law alone is some evidence only (S1, 5.5); every label shows where it comes from (5.5); tier 3 covers every body whose main business is banking, insurance or investing others' money (B19, section 9). On Ramsey's instruction, for the lead researcher to confirm (`decisions.md`). **Version 0.16** (run version for wave 1, after its first batch). Version 0.12 was the candidate for 1.0; 0.13 and 0.14 added test rules; 0.15 puts tier 3 in use (section 9); 0.16 corrects the labels block, makes tier 3 "not applicable" for bodies that are not financial institutions (brief, line 39), and puts the rules beside the strict line (5.5) in use for wave 1, on a simpler scale. All on Ramsey's instruction, for the lead researcher to confirm (`decisions.md`).
 **Status (0.15):** Ramsey reported on 2026-11-25 that the codebook is approved for the batch run and gave the tier 3 rule in section 9 (`decisions.md`). The lead researcher's own approval of this exact version, with her name and the date, is not yet on record, so the number stays below 1.0 and every result of the batches is provisional: the batches are run so that she can review the data and confirm or redefine the rules. **Earlier status:** a draft that waits for the lead researcher's answers to the choices in section 9; the version that follows them goes to her for approval. It binds nothing until she approves it; the number becomes 1.0 on approval, and the classification script refuses any version below 1.0.
 **Source:** research proposal v7, sections 4, 6 and 8 (`docs/research-proposal.md`), approved 2026-11-25 with questions 1 to 4 answered as recommended (`decisions.md`, "Research proposal approved"). It does not draw on the feasibility test's results. Decision numbers are the tags in the proposal's text; the study has no separate numbered register yet.
 **Tested:** on 20 awkward organisations from the data (2026-11-25), drawn apart from the 20 of the feasibility test and kept out of the pilot and the fixed test set; the rules that gave no single answer were rewritten (change log). The test's labels are provisional and are not findings.
@@ -30,6 +30,7 @@ For each organisation, in this order:
    - **The list's own context (I4).** *Test rule, 0.14 draft; Ramsey's instruction of 2026-11-25, not approved.* Where the organisation search leaves an entry "could be several entities" or "generic text", the job titles, departments, places and stated relation to the delegation of all delegates under that entry, counted together and never one person's alone, may point to one body. This is allowed in two cases: the context chooses one among candidate bodies that a source has already named; or it shows that every body the entry could mean is of one type under one parent (for example the embassies of the nominating country), so that their attributes are the same. The strict line does not change: identity stays unresolved and every strict label stays "unknown" with its reason. The attributes of the body pointed to are recorded beside it as inferred values, basis proxy, rule I4, low confidence, each citing a stored source about that body or its parent (5.5). The counts used are kept in the evidence record under `list_context`, without names.
    - **Order of search (I5).** *Test rule, 0.14 draft.* The same four steps for every entry, in this order, stopping at the first that settles identity: (1) the organisation's name as written, in Roman letters and, where a source gives it, in the script of the nominating country; (2) the list's own context (I4); (3) a lookup of the delegates under the entry (rule 8 of the workspace: public pages only, employer and source only), started by the main session for every delegate under the entry and never for a chosen few; (4) a question to the delegation, which is the researcher's step. The evidence record keeps the step at which the search stopped (`stopped_at`) and why.
    - **Name in the original script (I6).** *Test rule, 0.14 draft.* Where a source gives the body's name in the script of the nominating country, it is stored beside the Roman-letter name (`name_native`) and both are used in searches. It is a search aid and decides no attribute (G3).
+   - **Towns, events and "the state" (I7).** *0.18, Ramsey's instruction of 2026-11-29, not approved.* "The state" or "the government" is the national government of the nominating country. A town or city is its local government only where the entry names the council, municipality or administration; a place name alone is identity unresolved, reason "not an organisation". An event (a conference, a forum, an expo) is identity unresolved, reason "not an organisation", with the event recorded in the notes.
 2. **Kind** (3.1).
 3. **Legal form**, **commercial activity** and **represents commercial interests** (3.2).
 4. **Hard case.** If the organisation matches a row of the table in section 4, that row decides business status. "None" where the kind is settled and no row fits; "unknown" where the evidence cannot show whether a row fits.
@@ -47,13 +48,28 @@ One kind per organisation. The body's own description may set the kind, at low c
 
 | Value | Rule | Covers | Looks similar, but is not |
 |---|---|---|---|
-| Public sector | K1 | ministries, agencies, parliaments, regional and local government, public development banks, chambers under public law | a company owned by the state (K2, with ownership recorded) |
+| Public sector | K1 | ministries, agencies, parliaments, regional and local government, national public development banks (owned by one state), chambers under public law; from 0.21, EU institutions (the EU is a Party, and its institutions act as its government) | a company owned by the state (K2, with ownership recorded); an intergovernmental or UN body (K5, from 0.20); a multilateral development bank (K5, from 0.21) |
 | Business and commercial | K2 | companies, trade and industry associations, consultancies, law firms, financial institutions, cooperatives, municipal utilities | a foundation set up by a company (K3 unless it trades) |
 | Civil society and other non-state | K3 | non-profit organisations, trade unions, universities and research bodies, think tanks, foundations that do not trade | an association whose members are mostly companies (K2) |
 | Media | K4 | media organisations, for-profit or not | a company's communications department (its company's kind) |
-| Other | K5 | bodies that fit none of the above, with the reason recorded | an entry that is not an organisation ("unknown", section 7) |
+| Other | K5 | bodies that fit none of the above, with the reason recorded; from 0.20, intergovernmental and UN bodies, with the reason "intergovernmental body"; from 0.21, also multilateral development banks (owned by several states) and bodies founded jointly by two or more states, or by an intergovernmental body, even where their legal form is non-profit (founders recorded in the notes; a body founded by one state is not covered) | an entry that is not an organisation ("unknown", section 7) |
 
 Basis: proposal 4.1 (decision 1).
+
+**Kind from the name (0.19).** Before any search, code may infer the kind from the name alone (`analysis.name_rules`). This is an inferred value beside the empty strict label (rule 5), basis "name rule", confidence low (medium only for a ministry, embassy, parliament or presidency named outright). It never sets sector or fossil link, and a name with an energy or commercial word is still searched. Added in 0.19:
+- misspelt or shortened ministry and government words (minstry, goverment, govt, gov and similar): K1;
+- Portuguese state and municipal bodies (assembleia legislativa, câmara municipal, tribunal de contas, prefeitura, secretaria de estado, governo do estado): K1;
+- more intergovernmental acronyms (PNUD, CEDEAO/ECOWAS, SPREP, AfDB, CARICOM, IGAD): K5, reason "intergovernmental body", as for the existing intergovernmental rule (from 0.20; under 0.19 these gave K1);
+- a company legal form (SARL, SAS, GmbH, Pty, LLC, plc and similar) or "company" at the end of the name: K2, even when the company is owned by the state; ownership is recorded under the O rules, and the fossil search still runs. A national public development bank stays K1; a multilateral one is K5 (from 0.21).
+
+Added in 0.22 (each rule keeps the common acronyms and the translations of its key words, so that a body is found whatever language its delegate wrote it in):
+- **intergovernmental (K5):** the UN, its agencies and the multilateral banks in French, Spanish and Portuguese forms (Naciones Unidas, Nations Unies, PNUMA, OPEP, GCF, AIIB, BOAD, ICIMOD and similar). Short acronyms that are also ordinary words or places are spelt out in full (IMO only as "International Maritime Organization"; bare UNCCD dropped, since national UNCCD committees are public);
+- **academic and civil society (K3):** university, faculty, school of, NGO and civil-society forms in the main languages. Words for women, children and indigenous peoples count only when no other rule hits, so UN Women and UNICEF stay K5 and a national women's commission stays K1;
+- **research bodies (N-RES):** an institute, centre or academy with no other word that sets its kind. The kind stays open (the classified records split 54 civil society, 44 public, 5 business), but the body is left out of the fossil search unless its name has an energy or commercial word. Not a negative: its fossil cell reads "not searched";
+- **media (K4, whoever owns it):** newspaper, broadcaster, radio, television, agency and press words in the main languages, including media companies with a company form. A government press or information office is its government's kind (K1), not media;
+- **commercial banks (K2):** "bank", "banco", "banque" and similar, always searched for tier 3 (B19). Not counted as commercial: central banks and the NGFS (K1), development or fomento banks (K1 national, K5 multilateral), and institutes or foundations that carry a bank's name (for example Instituto Unibanco, K3).
+
+Back-tested on the classified records with a known kind: 50 of 52 agree. The two that differ are multilateral development banks recorded as public under a codebook older than 0.21; the rule follows 0.21.
 
 ### 3.2 Business
 
@@ -65,7 +81,7 @@ Basis: proposal 4.1 (decision 1).
 2. its statutes or membership page show an association whose members are companies;
 3. an official register, or the body itself, describes it as a company, firm or bank. Self-description alone gives low confidence.
 
-"No" needs a source that states the legal form or purpose (for example a register entry as a public body or a charity). The EU definition of an enterprise is the starting point for "company" (decision 26).
+"No" needs a source that states the legal form or purpose (for example a register entry as a public body or a charity). From 0.20, the body's founding law or non-profit statute is enough for "no". The EU definition of an enterprise is the starting point for "company" (decision 26).
 
 **Represents commercial interests** (rule C2; yes, no, not applicable, unknown), for every body that is not a company. Yes where it exists to speak for companies or an industry (decision 25). "No" needs a source that states its purpose, mandate or membership; its own description alone gives low confidence. Not applicable to a company acting for itself.
 
@@ -119,7 +135,7 @@ The lead researcher accepted these sides (question 1). Each case marked "own lin
 | B4 | chamber of commerce under private law | business | |
 | B5 | chamber under public law, compulsory membership | not business | own line |
 | B6 | cooperative | business | |
-| B7 | public development bank | not business | own line; the owning state, in the notes |
+| B7 | public development bank, national (K1) or multilateral (K5, from 0.21) | not business | own line, whatever the kind; the owning state or states, in the notes; tier 3 still applies (section 9) |
 | B8 | development agency that does not lend commercially | not business | one that a source shows lending commercially has no rule yet: "unknown", reason "not covered by the codebook" (section 9) |
 | B9 | foundation set up by a company | not business, unless commercial activity (C1) is "yes" | the founder |
 | B10 | municipal utility | business | public ownership |
@@ -135,7 +151,7 @@ The lead researcher accepted these sides (question 1). Each case marked "own lin
 
 Where an organisation has several roles, the role under which a register lists it decides, and the others are recorded in the notes. A mixed association with no published membership stays "unknown" under B3. Subsidiaries and holding companies: section 5.3.
 
-## 5. Fossil fuel link (rules F1–F10, N1)
+## 5. Fossil fuel link (rules F1–F11, N1)
 
 ### 5.1 Kind of link
 
@@ -219,6 +235,23 @@ The same lines in the earlier wording are **definitive evidence**, **some eviden
 
 "Not found" in all five is still "unknown", never a negative (5.4). The record of the five shows whether an "unknown" means "looked everywhere" or "could not look".
 
+### 5.7 Fossil fuel role of a public body (F11)
+
+*0.18, Ramsey's instruction of 2026-11-29, not approved.* For a public body (kind `public_sector`), the field `public_body_fossil_role` records a documented relation to fossil fuels that is not one of the kinds of link in 5.1. It is outside the tiers: it sets no flag, is never counted in a fossil fuel-linked share, and is reported on its own line. One value; where several apply, "several", with each in the notes:
+
+| Value | Belongs |
+|---|---|
+| State shareholder | the body holds or manages the state's shares in an oil, gas or coal company |
+| Regulator | it licenses, regulates or oversees oil, gas or coal activity |
+| Revenue dependence | a source states that a large part of its budget comes from fossil fuel revenue |
+| Donations received | it received funding or sponsorship from a fossil fuel company |
+| Clients or research | fossil fuel companies are among its clients, or fossil fuels are a stated research topic |
+| Several | more than one of the above |
+| Not applicable | the body is not a public body |
+| Unknown | no source documents a role; reason as in section 7 ("nothing found" where the search ran) |
+
+A role needs a cited item, and its confidence follows 6.3. A search that found nothing is "unknown", never a negative (5.4). A public body whose own activity meets a kind of link in 5.1 (for example a ministry that runs a gas field) is classified there as well.
+
 ## 6. Evidence and confidence
 
 ### 6.1 Levels of evidence
@@ -241,7 +274,7 @@ The finding step gives each organisation's evidence one status:
 
 | Status | Meaning |
 |---|---|
-| Confident | the organisation is identified beyond doubt, and at least one item states what it is |
+| Confident | the organisation is identified beyond doubt, and at least one item states what it is. From 0.18: identity is beyond doubt where the body's own site, an encyclopaedia or a register gives its full name in the context of the nominating country and no source contradicts it. A copy site (a directory that reproduces other pages) or a news item alone leaves the match in doubt: "uncertain" |
 | Uncertain | evidence was found, but the match to the name is in doubt or sources disagree |
 | Abstained | the search ran and could not settle it |
 | Confirmed negative | a source meeting 5.4 was found |
@@ -338,7 +371,7 @@ If tier 3 has no approved definition when the pilot is due, the pilot waits, unl
 | Non-profits (3.2) | not business unless they trade; a non-profit legal form decides nothing by itself | business where registered as a company | business total |
 | Think tank; kind from own description (3.1) | defined in 3.1; allowed at low confidence | needs an outside source | business total |
 | Development agency that lends commercially (B8) | "unknown": no rule | business, or not business | business total |
-| Chambers under public law, public development banks (3.1) | kind "public sector" | business and commercial | business total |
+| Chambers under public law, national public development banks (3.1) | kind "public sector"; multilateral development banks K5 (0.21) | business and commercial | business total |
 | Universities, think tanks (3.1) | civil society, whoever funds them | public sector where state-funded | kinds |
 | "State" (3.4) | includes regional and local government | national only | state-owned line |
 | Group or national delegation in a parliament (B14) | treated as the parliament | a body of its own | kinds |
@@ -353,7 +386,7 @@ Not a codebook rule, and still open before the report: whether the EU's own dele
 
 ```json
 {
-  "version": "0.17",
+  "version": "0.22",
   "label_field": "fossil_link_kind",
   "fields": {
     "kind": ["public_sector", "business_and_commercial", "civil_society_and_other_non_state", "media", "other", "unknown"],
@@ -373,12 +406,13 @@ Not a codebook rule, and still open before the report: whether the EU's own dele
     "tier_2B_O": ["met", "not_met", "unknown"],
     "tier_2B_S": ["met", "not_met", "unknown"],
     "tier_3": ["met", "not_applicable", "unknown"],
+    "public_body_fossil_role": ["state_shareholder", "regulator", "revenue_dependence", "donations_received", "clients_or_research", "several", "not_applicable", "unknown"],
     "unknown_class": ["identity_unresolved", "evidence_insufficient", "not_assessed", "technical", "none"],
     "identity_confidence": ["high", "medium", "low", "not_applicable"],
     "activity_confidence": ["high", "medium", "low", "not_applicable"],
     "rule_confidence": ["high", "medium", "low", "not_applicable"]
   },
-  "rules": ["G1", "G2", "G3", "I1", "I2", "I3", "I4", "I5", "I6", "K1", "K2", "K3", "K4", "K5", "C1", "C2", "C3", "C4", "S1", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "O1", "O2", "O3", "O4", "O5", "R1", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "N1", "P1", "P2", "P3", "Q1", "E1", "E2", "U1"],
+  "rules": ["G1", "G2", "G3", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "K1", "K2", "K3", "K4", "K5", "C1", "C2", "C3", "C4", "S1", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18", "B19", "O1", "O2", "O3", "O4", "O5", "R1", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "N1", "P1", "P2", "P3", "Q1", "E1", "E2", "U1"],
   "negative_labels": ["none_established"],
   "confidence_by_level": {
     "1": {"confident": "high", "uncertain": "medium", "abstained": "medium", "confirmed negative": "high"},
@@ -412,3 +446,8 @@ Not a codebook rule, and still open before the report: whether the EU's own dele
 | 0.15 | 2026-11-25 | Tier 3 put in use as a run rule for the first batches (wave 1 and France), on Ramsey's instruction (`decisions.md`): met for the twelve largest fossil fuel financiers of the published table; the scale shown for every bank on the table of 65; all other financial institutions stay unknown. No other rule changed. Not checked by `/check-work`; the lead researcher's approval of this version is not on record. |
 | 0.16 | 2026-11-25 | After batch 1 of wave 1 (10 organisations; 7 records flagged by the code check), on Ramsey's instruction (`decisions.md`, "Wave 1 setup fixed after batch 1"), for the lead researcher to confirm. Labels block corrected to match the text of 0.15: link kind F4 (`financing_insuring_owning`) and rule F4 added; tier 3 takes "met", "not applicable" and "unknown"; the two tier 3 reasons added. Tier 3 "not applicable" for bodies that are not financial institutions (brief, line 39; section 9, step 0). Rules P1 to P3 put in use for wave 1, with the four reporting lines in plain words (5.5). Written after batch 1's results were seen (rule 9); batch 1 is run again under 0.16 and its first run kept apart. Client Claude Code, model Claude Opus 5.5. |
 | 0.17 | 2026-11-25 | After the wave 1 review, on Ramsey's instruction (`decisions.md`, "Wave 1 review answered"), for the lead researcher to confirm. A founding law or register code alone no longer settles utility "no": the strict label stays unknown with "no" beside it under P1 (S1). Every label is reported with the source it rests on (5.5). Tier 3 covers public development banks, public pension funds and sovereign wealth funds (B19; section 9, step 0). Written after wave 1's results were seen (rule 9); wave 1 is classified again under 0.17 from its stored evidence and the 0.16 run kept apart. Client Claude Code, model Claude Opus 5.5. |
+| 0.18 | 2026-11-29 | After wave B of the non-EU run (wave 7), on Ramsey's instruction (`decisions.md`, "Wave B questions answered"), for the lead researcher to confirm. Made after wave B evidence was seen (rule 9). I7 added (the state, towns, events). 6.2 "Confident" states when identity is settled; a copy site or news item alone gives "uncertain". 5.7 and F11 add the field `public_body_fossil_role`, outside the tiers. Labels block updated. No tier, threshold or existing label changed. |
+| 0.19 | 2026-11-29 | After the screen of the 1,443 single-delegate organisations with no kind, on Ramsey's instruction (`decisions.md`, "Name rules added (codebook 0.19)"), for the lead researcher to confirm. Made after the names were seen (rule 9). Section 3.1: kind from the name, with four new groups of name rules (misspelt public-sector words, Portuguese state and municipal bodies, intergovernmental acronyms, company legal forms as K2 even when state-owned). No change to definitions, tiers or labels. Back-tested on the classified records (`decisions.md`). Client Claude Code, model Claude Sonnet 5.5. |
+| 0.20 | 2026-11-29 | On the lead researcher's answer of 2026-11-29 (`decisions.md`, "Intergovernmental bodies and founding laws (codebook 0.20)"). Made after wave 8 evidence was seen (rule 9). K table and 3.1: intergovernmental and UN bodies are K5 "Other", reason "intergovernmental body", not K1. C1: a founding law or non-profit statute is enough for "no". |
+| 0.21 | 2026-11-29 | On the lead researcher's answer of 2026-11-29 (`decisions.md`, "Development banks and state-founded bodies (codebook 0.21)"). Made after wave 8 evidence was seen (rule 9). K table, 3.1 name rules, B7 and the hard-case table: multilateral development banks and bodies founded jointly by several states or by an intergovernmental body (whatever their legal form) are K5 "intergovernmental body"; EU institutions and national public development banks stay K1. Development banks keep their own line and tier 3. Client Claude Code, model Claude Opus 5.5. |
+| 0.22 | 2026-11-30 | On the researcher's instruction of 2026-11-30 (`decisions.md`, "Name rules, third batch (codebook 0.22)"), PROVISIONAL. Made after the names were seen (rule 9). Section 3.1 only: name rules for intergovernmental, academic, civil society and media bodies in more languages; a commercial bank rule (K2, searched for tier 3) with its exclusions; research bodies (N-RES) left out of the fossil search with kind open. Kind from the name only, never sector or fossil link. 345 organisations (695 delegates) newly given a kind; 50 of 52 agree with classified records. Open for the lead researcher: are research bodies K1 or K3 (the codebook says K3 whoever funds them; the classified records split). Client Claude Code, model Claude Sonnet 5.5. |

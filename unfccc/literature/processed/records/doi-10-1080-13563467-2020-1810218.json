@@ -1,0 +1,146 @@
+{
+  "id": "doi-10-1080-13563467-2020-1810218",
+  "citation": {
+    "authors": [
+      "Sam Zacher"
+    ],
+    "year": 2023,
+    "title": "The US Political Economy of Climate Change: Impacts of the \"Fracking\" Boom on State-Level Climate Policies",
+    "venue_or_publisher": "State Politics & Policy Quarterly 23(2): 140-165, Cambridge University Press",
+    "doi_or_url": "https://doi.org/10.1017/spq.2022.17",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether the US shale 'fracking' boom of the mid-to-late 2000s caused US states to adopt less stringent climate policies: adoption of the low-emission vehicle (LEV) policy, and the share of renewable electricity mandated.",
+  "data": "State-year panel. Original dataset of LEV adoption by state, 1991-2015 (15 adopting states including California). Renewable electricity mandates from Lawrence Berkeley National Lab (2018 report) divided by EIA total generation, 1999-2017. Shale coverage from EIA shapefiles. Controls: Caughey and Warshaw partisanship, EIA crude oil output, BEA gross state product, Berry et al. state government ideology, DDB Life Style survey opinion 1990-1998. 49 states (Texas dropped; Hawaii and Alaska also dropped from regressions).",
+  "method": "Difference-in-differences with pretreatment controls. Treatment is the share of a state's land area over shale, coded as binary at four thresholds (>0%: 29 states, >5%: 21, >10%: 16, >20%: 10). Treatment periods 2004-2006, 2004-2008 and 2004-2010. Two-way fixed effects and placebo tests are in the supplementary material. No classification of organisations or delegates.",
+  "definitions": [
+    {
+      "term": "fracking boom",
+      "definition": "Rapid increase in shale oil and/or gas extraction in a subset of US states",
+      "quote": "the fracking boom – the rapid increase in shale oil and/or gas extraction from a subset of US states",
+      "page": 5
+    },
+    {
+      "term": "LEV adoption",
+      "definition": "Binary per state-year. A state counts as adopting only if it adopted the passenger car and light-duty vehicle portions of California's LEV.",
+      "quote": "This original dataset only counts a state as adopting LEV if the passenger car and light-duty vehicle portions of LEV were adopted.",
+      "page": 12
+    },
+    {
+      "term": "business influence (expansive, after Lindblom)",
+      "definition": "Influence that includes 'structural power', not only lobbying, campaign spending and attempts to sway public opinion",
+      "quote": "Traditionally, “business influence” is usually thought to include lobbying, campaign spending, and occasionally attempts to sway public opinion.",
+      "page": 21
+    },
+    {
+      "term": "renewable (outcome 2)",
+      "definition": "Left to each state's own definition. The author notes it does not appear ever to include natural gas.",
+      "quote": "These renewable energy data include various definitions – decided by each individual state – of what counts as a “renewable” source",
+      "page": 12
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fracking / fossil fuel economic interest in a state",
+      "indicator": "Share of the state's land area over shale deposits (the potential to frack), thresholded at >0, >5, >10 and >20%",
+      "quote": "the measurement of the treatment here is the share of any given state’s geography covered (underneath) by shale.",
+      "page": 7
+    },
+    {
+      "concept": "preexisting economic reliance on oil",
+      "indicator": "Crude oil extracted per state divided by gross state product",
+      "quote": "Crude oil extracted per state – divided by state GSP – is also included as a covariate, as a measure of a state’s preexisting economic reliance on oil.",
+      "page": 17,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 16 (similarity 0.91): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "concept": "public environmental opinion",
+      "indicator": "Mean state response, 1990-1998, to the DDB survey item on supporting pollution standards even if factories close",
+      "quote": "This is not a survey precisely about clean car or renewable electricity policy, but it may be a good enough proxy.",
+      "page": 17
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Being treated with fracking (>10% and >20% shale) reduced the chance of adopting LEV by about 26 and 22 percentage points",
+      "quote": "being treated with fracking caused a 26 percentage point and 22 percentage point decrease, respectively, in the chances of adopting a LEV policy",
+      "page": 19
+    },
+    {
+      "claim": "Fracking treatment (>5%, >10%, >20%) reduced the mandated renewable share by about 2 percentage points; the author calls this evidence more suggestive",
+      "quote": "this evidence of fracking’s impact on state renewable electricity proportions is more suggestive than the LEV adoption evidence.",
+      "page": 20
+    },
+    {
+      "claim": "Placebo tests for effects before 2004 were null",
+      "quote": "Placebo test results shown in the Supplementary Material – to test whether treatment may have affected the outcomes before 2004 – show null results.",
+      "page": 20
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Mechanisms (lobbying, campaign money, structural power) are not tested or distinguished",
+      "stated_by_authors": true,
+      "quote": "My analysis in this paper does not distinguish between possible influence mechanisms.",
+      "page": 7
+    },
+    {
+      "point": "Shale oil and gas cannot be separated in the data",
+      "stated_by_authors": true,
+      "quote": "However, data limitations appear to make this impossible. I am forced to keep shale oil and gas bundled together as one treatment.",
+      "page": 10
+    },
+    {
+      "point": "Land area is used instead of reserve volume, which is unavailable",
+      "stated_by_authors": true,
+      "quote": "It may be more accurate to measure the treatment variable as the actual volume of shale oil or gas reserves (by geographic area), but these data do not appear to exist",
+      "page": 7
+    },
+    {
+      "point": "Too few pretreatment years to check common trends for renewable mandates; states' definitions of 'renewable' differ, so there is measurement error",
+      "stated_by_authors": true,
+      "quote": "the lack of pretreatment data for this policy outcome variable (due to its recent development) leaves us with little ability to visually study these pretreatment common trends.",
+      "page": 14
+    },
+    {
+      "point": "The estimate is a local treatment effect, local in time and in the stage of fossil fuel development",
+      "stated_by_authors": true,
+      "quote": "these results estimate a “local” treatment effect in this paper – local in time, and local in the stage of fossil fuel development.",
+      "page": 21
+    },
+    {
+      "point": "Source mismatch: the library id and URL are DOI 10.1080/13563467.2020.1810218 (a Taylor & Francis DOI), but the stored PDF and text are Zacher 2023, SPQ, doi 10.1017/spq.2022.17. The file under this id is probably the wrong paper and should be checked. The library also holds a separate entry, cory-2020-supply-chain-linkages-extended. This record describes the text actually stored.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Not relevant to COPs/UNFCCC. Full-text search found no mention of COP, UNFCCC, delegations, observers, badges or the classification of organisations. Fossil fuel interest is measured geographically, at state level, not by organisation.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Original LEV adoption dataset",
+      "what_it_is": "State-year LEV adoption 1991-2015, collected by the author in 2018",
+      "page": 10
+    },
+    {
+      "name": "EIA shale shapefiles",
+      "what_it_is": "Geographic distribution of shale plays, used for the treatment variable",
+      "page": 7
+    },
+    {
+      "name": "Lawrence Berkeley National Lab US Renewables Portfolio Standards (2018)",
+      "what_it_is": "Data on renewable electricity mandates by state",
+      "page": 12
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 35 of 115 passages, 3995 of 11260 words, from pages 1-8, 10-12, 16-18, 20-25 of 26; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: 13563467, New Political Economy, supply chain, COP, UNFCCC, delegat, observer, lobbyist, conflict of interest, classif, defin, proxy, indicator, limitation, refers to, we understand, means, statistically significant, percentage point, suggestive. Found no COP/UNFCCC/delegate/observer/lobbyist terms. As a result I read pages 5-8, 10-17 and 19-20 in the full text (including footnotes 9-10 and 23 and the results tables)."
+}

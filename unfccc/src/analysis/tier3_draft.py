@@ -88,7 +88,7 @@ def compare(orgs: list[dict], records: dict[str, dict], table: list[dict],
 # Applied by code to every classified record, so the line is the same for every organisation.
 # The result is kept beside the classifier's record (rule 5), never written over it.
 
-TOP12 = C.STUDY.parent / "literature/unfccc/data/processed/tables/bankingonclimatechaos-top12-2026.csv"
+TOP12 = C.STUDY / "literature/processed/tables/bankingonclimatechaos-top12-2026.csv"
 TOP12_SOURCE = "bankingonclimatechaos-executive-summary-2026"
 NOT_FINANCIAL = frozenset({"company", "trade_or_industry_association", "consultancy", "law_firm",
                            "not_business"})

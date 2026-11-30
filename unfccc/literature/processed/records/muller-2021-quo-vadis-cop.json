@@ -1,0 +1,213 @@
+{
+  "id": "muller-2021-quo-vadis-cop",
+  "citation": {
+    "authors": [
+      "Benito Müller",
+      "Jen Allan",
+      "Matthias Roesti",
+      "Luis Gomez-Echeverri"
+    ],
+    "year": 2021,
+    "title": "Quo Vadis COP? Future Arrangements for Intergovernmental Meetings under the UNFCCC – Settled and Fit for Purpose",
+    "venue_or_publisher": "European Capacity Building Initiative (ecbi) Policy Report, Oxford Climate Policy",
+    "doi_or_url": "",
+    "type": "policy report",
+    "peer_reviewed": "no"
+  },
+  "question": "Whether post-2020 COPs could go back to 'small' sessions of about 5,000 participants held permanently in Bonn. It looks at what drives participant numbers (Party delegation size and composition at COP23 vs SB46) and which COP functions need to sit alongside the negotiations.",
+  "data": "1) UNFCCC registration figures for COP1-COP25 (1995-2019) and the mid-year SB sessions, used as a stand-in for attendance; these figures leave out the host-managed Green Zone. 2) The official lists of named participants for all Party delegations at COP23 and SB46 (2017): 6,717 listed and 2,485 overflow at COP23; 1,821 listed and 120 overflow at SB46. 3) Agenda-item counts. 4) GDP and population from World Bank Open Data and the CIA World Factbook. 5) The German government's COP23 environmental report (BMU 2017), used for costs. 6) The events catalogue of COP23.",
+  "method": "Time-series description of registration numbers and their correlation with agenda items and parallel bodies (elasticity estimates). Every named individual on the COP23 and SB46 Party delegation lists was classified by hierarchical status (High-Level, Senior official, Official, Embassy, other such as NGO or academia) and by the type of agency or ministry they represent. Linear regressions of delegation size on high-level presence, log GDP, LDC, AOSIS, Europe, number of agencies and COP-SB overlap. A scenario model of how participant numbers could be reduced. A taxonomy of COP functions built inductively from the COP23 events.",
+  "definitions": [
+    {
+      "term": "high-level participant",
+      "definition": "A participant whose title in the official participant list is 'H.E.'; covers ministers, similar roles and Heads of State.",
+      "quote": "High-level participants are defined as participants with ‘H.E.’ (His/Her Excellency) as a listed title, in the official participant list.",
+      "page": 28
+    },
+    {
+      "term": "delegation overflow badge",
+      "definition": "A badge that lets Parties nominate individuals whose names do not appear on the official list of participants; introduced at COP3.",
+      "quote": "These badges were first introduced at COP3 and allow Parties to nominate individuals without their name appearing on the official list of participants.",
+      "page": 27
+    },
+    {
+      "term": "participant",
+      "definition": "UNFCCC registration figures, not physical attendance.",
+      "quote": "Note that our ‘participant’ numbers are UNFCCC registration figures which do not necessarily reflect exactly the number of people physically in attendance.",
+      "page": 7
+    },
+    {
+      "term": "Blue Zone badge holders",
+      "definition": "The participants registered by the UNFCCC, as distinct from the Green Zone managed by the host.",
+      "quote": "the number of participants as registered by the UNFCCC – that is the ‘Blue Zone’13 badge holders",
+      "page": 19
+    },
+    {
+      "term": "other (Party delegation category)",
+      "definition": "A category for non-governmental members of Party delegations, given only by example.",
+      "quote": "there are more participants from the ‘high-level’ and ‘other’ (such as NGO and academia) categories at the COP",
+      "page": 27
+    },
+    {
+      "term": "Widening participation by non-Party stakeholders",
+      "definition": "A COP function: bringing cities, businesses, investors and others to act on mitigation and adaptation.",
+      "quote": "Efforts to bring cities, communities, businesses, investors, and others to undertake mitigation and adaptation efforts.",
+      "page": 33
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "attendance",
+      "indicator": "UNFCCC registration numbers",
+      "quote": "The following participation analysis is based on UNFCCC registration numbers used as proxy attendance figures.",
+      "page": 16
+    },
+    {
+      "concept": "high-level participation",
+      "indicator": "The title 'H.E.' on the official participant list",
+      "quote": "High-level participants are defined as participants with ‘H.E.’ (His/Her Excellency) as a listed title, in the official participant list.",
+      "page": 28
+    },
+    {
+      "concept": "delegate type within Party delegations",
+      "indicator": "Hierarchical status and the type of agency represented, taken from the named participant lists",
+      "quote": "we classified every named individual according to hierarchical status and the type of agency the delegate represents.",
+      "page": 26
+    },
+    {
+      "concept": "government delegates",
+      "indicator": "Pink badges",
+      "quote": "Figure 2 depicts the participation numbers of government delegates (pink badges)",
+      "page": 18
+    },
+    {
+      "concept": "workload",
+      "indicator": "Number of agenda items",
+      "quote": "the number of agenda items is a better indicator of the expected delegate turnout.",
+      "page": 22
+    },
+    {
+      "concept": "newsworthiness",
+      "indicator": "Number of media participants; more than 1,500 counts as 'extraordinary'",
+      "quote": "a distinction between ‘normal’ (500 to 1500) and ‘extraordinary’ newsworthiness (more than 1500 media participants).",
+      "page": 19
+    }
+  ],
+  "findings": [
+    {
+      "claim": "COP registrations roughly doubled to a new normal after each treaty COP, reaching about 20,000 on average for COP22-COP25.",
+      "quote": "After Paris, the figure settled to another ‘new normal’ of 20,000 (average of COP22 to COP25), again twice as many as at the previous level.",
+      "page": 17
+    },
+    {
+      "claim": "After Copenhagen the Secretariat capped NGO and media numbers, so NGO registration does not reflect demand.",
+      "quote": "This new process means that participation does not reflect NGO demand for participation spaces",
+      "page": 19
+    },
+    {
+      "claim": "Delegation overflow badges made up 27% of Party participants at COP23, against 6% at SB46.",
+      "quote": "The ‘delegation overflow’ participants represented 27 per cent of Party participants at COP23, compared to only 6 per cent at SB46.",
+      "page": 27
+    },
+    {
+      "claim": "Table 3 counts 954 'other (NGO, academia etc.)' members of Party delegations at COP23 and 168 at SB46.",
+      "quote": "other (NGO, academia etc.) 168 954 n/a 73",
+      "page": 26
+    },
+    {
+      "claim": "Having a high-level participant raises delegation size by 57% at COP23 and 83% at SB46, relative to the average delegation.",
+      "quote": "the presence of one or more high-level participants increases delegation size by 57 per cent relative to the average at COP23.",
+      "page": 28
+    },
+    {
+      "claim": "The number of ministries or agencies represented is the best predictor of delegation size.",
+      "quote": "The single best predictor of delegation size is the number of ministries/agencies represented in a delegation.",
+      "page": 28
+    },
+    {
+      "claim": "A 1% increase in agenda items goes with about a 1% increase in Party participants.",
+      "quote": "a 1 per cent increase of agenda items increased the participant size of a non-treaty COP by about 1 per cent up until Paris",
+      "page": 23
+    },
+    {
+      "claim": "Separate Green Zone badges at COP23 let a delegation list side-event participants apart from negotiators (reported from one head of delegation).",
+      "quote": "by having those participating at sides events on a different list with different badge, the negotiation delegation became much smaller",
+      "page": 47
+    },
+    {
+      "claim": "Private-sector and other non-state participants tend to come to the large COPs where major outcomes are expected.",
+      "quote": "Participants representing the private sector, NGOs, cities, and others tend to arrive at the ‘enormous COPs’ when major outcomes are expected",
+      "page": 45
+    },
+    {
+      "claim": "Recommendation (argument, not finding): move Global Climate Action events and High-Level Segments to annual Global Climate Action Weeks in Geneva, and keep small technical COPs in Bonn. Observers who come to lobby national governments could meet them at the GCAWs.",
+      "quote": "What about those observers whose primary motivation for participation is neither to influence the negotiations nor to participate in climate action events, but to lobby national governments?",
+      "page": 48
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Registration figures are not physical attendance, and the Green Zone is excluded.",
+      "stated_by_authors": true,
+      "quote": "As such, it also excludes registration figures regarding what has become known as the ‘Green Zone’, which is managed by the host governments.",
+      "page": 16
+    },
+    {
+      "point": "Overflow badge holders are not named, so they cannot be analysed; the scenario covers listed participants only.",
+      "stated_by_authors": true,
+      "quote": "Delegation overflow (see II.2.1) is an issue for which we lack proper data to analyse.",
+      "page": 29
+    },
+    {
+      "point": "UNFCCC statistics do not record high-level participants, so the authors built their own H.E.-based measure.",
+      "stated_by_authors": true,
+      "quote": "Although the UNFCCC participation statistics do not include the number of high-level participants",
+      "page": 21
+    },
+    {
+      "point": "The study does not separate business or fossil fuel participants. 'Other (NGO, academia etc.)' is a single residual category; Senior official and Official are not defined; no lists of industry or fossil fuel organisations are used. Searching the full text for business, fossil, lobby, industry, corporate, conflict of interest, BINGO and private sector found only passing mentions.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The analysis covers one year only (COP23/SB46, 2017), held in Bonn.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC official lists of participants, COP23 and SB46",
+      "what_it_is": "Named Party delegate lists, coded by the authors",
+      "page": 26
+    },
+    {
+      "name": "UNFCCC statistics on non-Party stakeholder participation",
+      "what_it_is": "IGO and NGO registration data for COP20-COP22 (Figure 4)",
+      "page": 18
+    },
+    {
+      "name": "BMU 2017 COP23 environmental report",
+      "what_it_is": "German government report on COP23 organisation and costs",
+      "page": 24
+    },
+    {
+      "name": "World Bank Open Data; CIA World Factbook",
+      "what_it_is": "GDP and population controls",
+      "page": 28
+    },
+    {
+      "name": "UNFCCC AIM (Arrangements for Intergovernmental Meetings) documents 2014/2015",
+      "what_it_is": "Secretariat notes on COP scale and the drivers of participation",
+      "page": 19
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 46 of 219 passages, 3996 of 18060 words, from pages 1-2, 5, 7-8, 11, 13, 16, 18, 22-24, 26-31, 33-35, 38, 40, 45-50, 52 of 55; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for business, fossil, lobby, industry, corporate, conflict of interest, BINGO, private sector, classif, categor, observer, NGO, IGO, proxy, limitation, caveat, 'we lack', data. Read the passages that matched on pages 7 (footnotes 2-3), 16-19, 21, 23-26 (incl. Table 3), 28-30, 31-36, 45-50, and the link list for pages 18, 25 and 28. No fossil fuel content was found anywhere."
+}

@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import httpx
 
-from .pages import USER_AGENT, today
+from web.pages import USER_AGENT, today
 
 WIKIDATA = "https://www.wikidata.org/w/api.php"
 GLEIF = "https://api.gleif.org/api/v1"
@@ -41,6 +42,24 @@ def _cached(cache: Path | None, key: str, make):
     return value
 
 
+RETRIES, MAX_WAIT = 3, 30
+
+
+def _get(http: httpx.Client, url: str, **kw) -> httpx.Response:
+    """GET, waiting and retrying when the register says too many requests (429), as long as it
+    asks (Retry-After) up to MAX_WAIT seconds. Wikidata limits unauthenticated clients."""
+    for attempt in range(RETRIES + 1):
+        r = http.get(url, **kw)
+        if r.status_code != 429 or attempt == RETRIES:
+            return r
+        try:
+            wait = float(r.headers.get("retry-after", ""))
+        except ValueError:
+            wait = 5.0 * (attempt + 1)
+        time.sleep(min(max(wait, 1.0), MAX_WAIT))
+    return r
+
+
 def _claim_values(entity: dict, prop: str) -> list:
     out = []
     for c in entity.get("claims", {}).get(prop, []):
@@ -53,14 +72,14 @@ def _claim_values(entity: dict, prop: str) -> list:
 
 
 def wikidata(name: str, http: httpx.Client, language: str = "en") -> list[dict]:
-    r = http.get(WIKIDATA, params={"action": "wbsearchentities", "search": name,
+    r = _get(http, WIKIDATA, params={"action": "wbsearchentities", "search": name,
                                    "language": language, "uselang": "en", "type": "item",
                                    "limit": MAX_HITS, "format": "json"})
     r.raise_for_status()
     ids = [h["id"] for h in r.json().get("search", [])]
     if not ids:
         return []
-    r = http.get(WIKIDATA, params={"action": "wbgetentities", "ids": "|".join(ids),
+    r = _get(http, WIKIDATA, params={"action": "wbgetentities", "ids": "|".join(ids),
                                    "props": "labels|descriptions|claims", "languages": "en",
                                    "format": "json"})
     r.raise_for_status()
@@ -69,7 +88,7 @@ def wikidata(name: str, http: httpx.Client, language: str = "en") -> list[dict]:
                      for v in _claim_values(e, p)})
     names: dict[str, str] = {}
     for i in range(0, len(linked), 50):
-        r = http.get(WIKIDATA, params={"action": "wbgetentities", "ids": "|".join(linked[i:i + 50]),
+        r = _get(http, WIKIDATA, params={"action": "wbgetentities", "ids": "|".join(linked[i:i + 50]),
                                        "props": "labels", "languages": "en", "format": "json"})
         r.raise_for_status()
         for k, e in r.json().get("entities", {}).items():
@@ -93,7 +112,7 @@ def wikidata(name: str, http: httpx.Client, language: str = "en") -> list[dict]:
 
 
 def gleif(name: str, http: httpx.Client) -> list[dict]:
-    r = http.get(f"{GLEIF}/fuzzycompletions", params={"field": "entity.legalName", "q": name})
+    r = _get(http, f"{GLEIF}/fuzzycompletions", params={"field": "entity.legalName", "q": name})
     r.raise_for_status()
     leis = []
     for d in r.json().get("data", []):
@@ -102,7 +121,7 @@ def gleif(name: str, http: httpx.Client) -> list[dict]:
             leis.append(rel["id"])
     pages = []
     for lei in leis[:MAX_HITS]:
-        r = http.get(f"{GLEIF}/lei-records/{lei}")
+        r = _get(http, f"{GLEIF}/lei-records/{lei}")
         r.raise_for_status()
         a = r.json().get("data", {}).get("attributes", {})
         ent = a.get("entity", {})

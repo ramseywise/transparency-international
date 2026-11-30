@@ -20,8 +20,10 @@ from pathlib import Path
 
 import httpx
 
-from . import checks, codebook, pages, registries
-from .pages import normalise
+from web import pages
+from web.pages import normalise
+
+from . import checks, codebook, registries
 
 # Labels that state no fact about the organisation, so need no source of their own.
 NO_SOURCE_NEEDED = {"unknown", "not_applicable", "none"}

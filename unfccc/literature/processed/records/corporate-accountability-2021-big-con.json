@@ -1,0 +1,189 @@
+{
+  "id": "corporate-accountability-2021-big-con",
+  "citation": {
+    "authors": [
+      "Jesse Bragg",
+      "Rachel Rose Jackson",
+      "Souparna Lahiri"
+    ],
+    "year": 2021,
+    "title": "The Big Con: How Big Polluters are advancing a \"net zero\" climate agenda to delay, deceive, and deny",
+    "venue_or_publisher": "Corporate Accountability (with collaborating organisations; the publisher is inferred from the id and the self-citations, and the collaborator logos are not in the extracted text)",
+    "doi_or_url": "",
+    "type": "NGO advocacy report",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How corporate 'net zero' plans by 'Big Polluters' hide continued pollution, and how these companies shaped climate policy towards 'net zero' through lobbying, political contributions, influence on academic research and presence at the UNFCCC.",
+  "data": "Corporate net zero plans and business documents of named companies (e.g. Total, Shell, BP, Eni, Chevron, Microsoft, BlackRock, JBS, Nestle); US lobbying disclosure reports (2020 Q4) and OpenSecrets.org contribution data (2015-2020 cycles); press and NGO reports; for the UNFCCC section, IETA delegation sizes taken from the UNFCCC's official participant lists across COPs from around COP6 to COP25, compared with average government delegation size. The report does not state how many participant lists or records were analysed.",
+  "method": "Qualitative case studies with illustrative examples (Table 1 of corporate net zero plan flaws; three 'strategies' sections). For COP presence: counts of individuals registered under IETA in the UNFCCC official participant lists at selected 'key moments' for carbon markets, set against average government delegation size (Figure 1 timeline). It does not set out any classification procedure for organisations or delegates beyond naming IETA and listing industry groups.",
+  "definitions": [
+    {
+      "term": "Big Polluters",
+      "definition": "Industries, made up of corporations and the trade associations representing them, whose operations are mainly responsible for the emissions driving the climate crisis. The fossil fuel industry leads the group, which also takes in other high-emission sectors, the groups that advance their agenda, and the financial institutions and insurers that invest in them.",
+      "quote": "Big Polluters are the industries, made up of corporations and business or trade associations that represent them, whose operations are predominately responsible for the emissions that have caused and continue to drive the climate crisis.",
+      "page": 6
+    },
+    {
+      "term": "Big Polluters (scope)",
+      "definition": "The scope extends beyond fossil fuels to agribusiness, aviation, logging, retail, technology and finance.",
+      "quote": "While the fossil fuel industry is a lead actor in this group, the term also includes other high-emissions and polluting industries, such as industrial food and agribusiness",
+      "page": 6
+    },
+    {
+      "term": "corporate capture",
+      "definition": "The influence Big Polluters gain over climate policy through sponsoring negotiations, lobbying through trade groups, negotiating on behalf of government delegations, and lobbying at national level.",
+      "quote": "lobbying in corridors via their industry trade groups, or even negotiating on behalf of government delegations. They also aggressively lobby at the national level to advance their interests. This phenomenon—called corporate capture",
+      "page": 14,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 13 (similarity 0.92): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "term": "official delegation (of IETA)",
+      "definition": "The number of people IETA brings to the negotiations.",
+      "quote": "the sheer dominance of its official delegations- i.e., the number of people it takes to negotiations.",
+      "page": 15
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Big Polluter / fossil fuel interest influence at the UNFCCC",
+      "indicator": "Number of individuals registered under IETA in the UNFCCC official participant lists, compared with average government delegation size",
+      "quote": "Figure 1 shows the number of individuals IETA brought to the UNFCCC during key moments where carbon markets could be advanced. It also compares this to the average size of government delegations",
+      "page": 14
+    },
+    {
+      "concept": "Fossil fuel-linked organisation (IETA)",
+      "indicator": "Founding and governance by fossil fuel companies, plus corporate funding",
+      "quote": "IETA was founded and is still run by fossil fuel giants like BP, Shell, and Chevron. It's funded by more than 170 corporations, banks, and firms.",
+      "page": 14,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 13 (similarity 0.94): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    },
+    {
+      "concept": "Industry influence on legislators",
+      "indicator": "Campaign contributions from the oil and gas industry and named companies, according to OpenSecrets.org",
+      "quote": "* According to data registered on OpenSecrets.org",
+      "page": 13
+    }
+  ],
+  "findings": [
+    {
+      "claim": "At COP11 in Montreal, IETA brought 402 people, while the average government delegation had 15.",
+      "quote": "IETA brought 402 people to the talks, while the average government delegation size was only 15.",
+      "page": 14
+    },
+    {
+      "claim": "IETA often has among the largest delegations of any NGO, larger than those of some highly affected countries.",
+      "quote": "Often it has among the largest delegations of any non-governmental organization, and its delegations often significantly overshadow delegations from some of the countries hardest hit by climate change.",
+      "page": 15
+    },
+    {
+      "claim": "The participant figures come from the UNFCCC's official participant lists.",
+      "quote": "**Note: This participant data has been analysed from the UNFCCC's official participant lists.",
+      "page": 15
+    },
+    {
+      "claim": "Other industry groups named as representing Big Polluter interests in policymaking: the ICC, BusinessEurope, the US Chamber of Commerce and the WBCSD.",
+      "quote": "include the likes of the International Chamber of Commerce, BusinessEurope, the United States Chamber of Commerce, and the World Business Council for Sustainable Development.",
+      "page": 14
+    },
+    {
+      "claim": "A former IETA president and honorary board member has negotiated on behalf of a country.",
+      "quote": "an IETA honorary board member and former president Andrei Marcu has actually negotiated on behalf of a country.",
+      "page": 14
+    },
+    {
+      "claim": "A UNFCCC Secretariat legal officer presented at an IETA side event at COP25.",
+      "quote": "A legal officer from the UNFCCC Secretariat staff presented alongside IETA, a public illustration of their partnership.",
+      "page": 14
+    },
+    {
+      "claim": "BP is the largest shareholder in the largest US forest carbon offset developer; the authors call this a financial conflict of interest.",
+      "quote": "BP is the largest shareholder in the U.S.' largest forest carbon offsets developer, a major financial conflict of interest.",
+      "page": 9
+    },
+    {
+      "claim": "Between 2010 and 2019, ten corporations claimed 99.9% of the US$1 billion in 45Q carbon capture tax credits.",
+      "quote": "Between 2010 and 2019, just ten corporations claimed 99.9 percent of the US$1 billion that was credited for claiming to capture carbon.",
+      "page": 13
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The report presents examples as illustrative. It is not a systematic sample or census of corporations or COP participants.",
+      "stated_by_authors": true,
+      "quote": "through a series of illustrative examples, the report sheds light on why the focus on \"net zero\" by polluters is by design",
+      "page": 5
+    },
+    {
+      "point": "The COP analysis covers one organisation (IETA) at selected 'key moments' chosen by the authors. It gives no method for counting delegates, matching names or handling affiliations, and no total business or fossil fuel count.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 15
+    },
+    {
+      "point": "In the extracted text, Figure 1's per-COP IETA delegate counts (fragments such as '28 98 57 58', '22 19 55') cannot be reliably matched to particular COPs. Only the COP11 figure (402 vs 15) is stated in running text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 15
+    },
+    {
+      "point": "The 'Big Polluters' category is broad: it includes retail, technology and finance alongside fossil fuels. It is defined by emissions responsibility, not by a reproducible list or threshold.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 6
+    },
+    {
+      "point": "This is an advocacy report from campaigning organisations, with an explicit argumentative framing. Some attributions are inferred, not shown: for example, that Big Polluters were among the 45Q claimants.",
+      "stated_by_authors": false,
+      "quote": "it is reasonable to assume that many of the polluting corporations discussed elsewhere in the report make up part of these ten",
+      "page": 13
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC official participant lists",
+      "what_it_is": "Source of the IETA delegation counts per COP",
+      "page": 15
+    },
+    {
+      "name": "OpenSecrets.org",
+      "what_it_is": "US campaign contribution data by industry and company",
+      "page": 13
+    },
+    {
+      "name": "US Lobbying Disclosure reports (House/Senate LDA filings, 2020 Q4)",
+      "what_it_is": "Evidence of company lobbying on the 45Q bill",
+      "page": 21
+    },
+    {
+      "name": "Climate Accountability Institute, Carbon Majors",
+      "what_it_is": "Cited as basis for 100 corporations responsible for 70% of historical emissions",
+      "page": 20
+    },
+    {
+      "name": "Corporate Accountability, 'Inside job: Big Polluters' lobbyists on the inside at the UNFCCC' (2017)",
+      "what_it_is": "Earlier report on industry lobbyists at the UNFCCC",
+      "page": 21
+    },
+    {
+      "name": "Corporate Accountability, 'IETA, Big Polluters, and the UNFCCC' (2018)",
+      "what_it_is": "Primer on IETA at the UNFCCC; source for IETA founding/governance claims",
+      "page": 21
+    },
+    {
+      "name": "Corporate Accountability, 'FACTFILE: COP24 Corporate Sponsors' (2018) and 'COP25 Bankrolled by Big Polluters' (2019)",
+      "what_it_is": "Factfiles on corporate sponsorship of COPs",
+      "page": 21
+    },
+    {
+      "name": "Corporate Europe Observatory COP reports (2013, 2015, 2017)",
+      "what_it_is": "Reports on corporate presence at COP19, COP21 and the 2017 talks",
+      "page": 21
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 41 of 165 passages, 3999 of 18197 words, from pages 1, 3-15, 18-21, 23 of 24; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search (Grep) for: defin, we understand, refers to, methodolog, participant list, delegation, observer, badge, conflict of interest, limitation, proxy, indicator, we analys, selected, criteria, lobbyist. Read the matching passages in full: pages 13-15 (all blocks, including the Figure 1 timeline text) and the endnotes on pages 21-22. No matches for observer, badge, proxy, indicator, defin or limitation beyond what is recorded."
+}

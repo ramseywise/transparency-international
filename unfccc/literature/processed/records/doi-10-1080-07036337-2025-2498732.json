@@ -1,0 +1,128 @@
+{
+  "id": "doi-10-1080-07036337-2025-2498732",
+  "citation": {
+    "authors": [
+      "Joseph Earsom",
+      "Franziska Petri"
+    ],
+    "year": 2025,
+    "title": "Winds of change? The impact of the European Green Deal on the practice of EU climate diplomacy",
+    "venue_or_publisher": "Journal of European Integration (Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/07036337.2025.2498732",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How has the practice of EU climate diplomacy changed since the 2019 European Green Deal? It looks at who takes part in EU climate diplomacy, how they relate to each other, and on what basis they claim authority. The paper does not study business or fossil fuel presence at COPs.",
+  "data": "46 interviews (30 to 60 minutes) with EU and EU member state officials. 16 were on multilateral climate diplomacy, with EU and member state officials, conducted in 2022 and 2023. 30 were semi-structured interviews with EU Delegation staff (bilateral diplomacy), conducted in late 2021. 27 of the 30 Delegation interviewees worked in cooperation sections. The interviews were complemented by official documents. The interview list (annex 1) and codebook (annex 2) are in online supplementary material that is not in the text read.",
+  "method": "Qualitative content analysis of the interviews in NVivo14, coded for (1) actor configurations, (2) authority claims and (3) observations of change. Each author analysed one wave separately (multilateral and bilateral). Interviewees are pseudonymised (M1..., B1...). The analytical framework is relational and practice-based (Sending, Pouliot and Neumann 2015). It has two tools: configurations (which actors are involved and how they interact) and authority (sources of authority such as expertise, jurisdiction, values and networks). The paper does not classify organisations or delegates by sector.",
+  "definitions": [
+    {
+      "term": "practice of EU climate diplomacy",
+      "definition": "Durable practices by which EU institutions and member states claim to represent the EU on climate policy, towards other EU actors and third parties.",
+      "quote": "we define the practice of EU climate diplomacy as the set of durable practices by EU institutions and EU member states (EUMS) of claiming to represent the EU in the domain of climate policy",
+      "page": 6
+    },
+    {
+      "term": "diplomacy",
+      "definition": "Adopted from Sending, Pouliot and Neumann (2015): a claim to represent a polity to the outside world, observable in durable practices.",
+      "quote": "suggest defining diplo­ macy as ‘a claim to represent a given polity to the outside world’ that is observable empirically in a ‘set of durable practices’",
+      "page": 6
+    },
+    {
+      "term": "configurations",
+      "definition": "The landscape of actors involved and how they interact, from state diplomats to non-state actors such as NGOs.",
+      "quote": "A first analytical tool is configurations, which entail examining the landscape of actors involved and how they interact with each other.",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "change in configurations",
+      "indicator": "Diplomatic interactions between state and non-state actors, and within particular state actors (for example across ministries). Listed as non-exhaustive indicators in Table 1.",
+      "quote": "Diplomatic interactions between state, non-state, etc. actors Diplomatic interactions within particular state actors (e.g. across ministries)",
+      "page": 7,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "concept": "change in authority",
+      "indicator": "Sources of authority claimed by individual actors (expertise, jurisdiction, values, networks) and how other actors perceive those claims (Table 1).",
+      "quote": "Various sources of authority claimed by individual actors (e.g. expertise, jurisdiction, values, networks) Various perceptions of authority claims among actors",
+      "page": 7,
+      "quote_check": "check-quotes 2026-11-29: wording found on p. 6, but the extracted text breaks it with spacing, hyphens or punctuation; check against the PDF before citing"
+    },
+    {
+      "concept": "change in practice",
+      "indicator": "How officials perceive change, complemented by official documents.",
+      "quote": "our analysis rests on the perception of change by those EU and EUMS officials most intimately involved in the practice of EU climate diplomacy, complemented by other indicators such as official documents",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Traditional climate diplomacy, both bilateral and multilateral, has stayed relatively stable despite the EGD. The EGD brought new actors in and empowered some on climate-adjacent issues.",
+      "quote": "the practice of ‘traditional’ climate diplomacy in both bilateral and multilateral settings has remained relatively stable despite the EGD",
+      "page": 2
+    },
+    {
+      "claim": "EU multilateral climate diplomacy centres on the UNFCCC. The WPIEI-CC (member state environment and climate ministry experts plus DG CLIMA) develops positions and coordinates, and the annual COP is the focal point.",
+      "quote": "Typically, the annual UNFCCC COP serves as the focal point for which the EU’s negotiating team tries to build momentum, using a variety of multilateral fora.",
+      "page": 9
+    },
+    {
+      "claim": "Multilateral change was modest: new actors from finance and transport became involved, coordination changed slightly, and there was no radical reorganisation.",
+      "quote": "the EGD appears to have only brought a slight change in coordi­ nation, some newfound interest in the topic, and the introduction of a few new actors",
+      "page": 12
+    },
+    {
+      "claim": "In EU Delegations the evidence of change is mixed. The EGD came up in 27 of 30 interviews, but only 14 linked it to changes in how Delegations work internally.",
+      "quote": "While the EGD was referred to in a clear majority of interviews (27 out of 30), only 14 interviews contained statements linking the EGD to changes",
+      "page": 14
+    },
+    {
+      "claim": "The largest shifts happened on the periphery (transport, finance, development), not in core climate diplomacy.",
+      "quote": "the largest shifts in actor configurations and authority took place on the periphery",
+      "page": 17
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors cannot exclude factors other than the EGD, such as COVID-19 and the Russian invasion of Ukraine.",
+      "stated_by_authors": true,
+      "quote": "we cannot exclude the influence of other factors adjacent to the EGD in influencing the practice of EU climate diplomacy",
+      "page": 19
+    },
+    {
+      "point": "Interviewees' perceptions may not reflect overall change.",
+      "stated_by_authors": true,
+      "quote": "it is possible that their perceptions are not necessarily indicative of overall changes",
+      "page": 19
+    },
+    {
+      "point": "The focus on the structural side of practice may give only a partial picture and miss diplomatic output.",
+      "stated_by_authors": true,
+      "quote": "our emphasis on the structural dimension of practice potentially provides only a partial snapshot, potentially missing insights related to diplomatic output",
+      "page": 19
+    },
+    {
+      "point": "The paper is off-topic for this study. 'Delegation' here means EU Delegations (EU diplomatic missions abroad), not COP party delegations. The paper does not count, define or classify business, industry or fossil fuel participants, observers or lobbyists. 'Conflict of interest' appears only in the authors' disclosure statement.",
+      "stated_by_authors": false,
+      "quote": "No potential conflict of interest was reported by the author(s).",
+      "page": 19
+    },
+    {
+      "point": "Annexes 1 (interview list) and 2 (codebook) are online supplementary material and are not in the text read.",
+      "stated_by_authors": false,
+      "quote": "for detailed codebook, see annex 2",
+      "page": 8
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Annex 1 (interview list) and Annex 2 (codebook), supplementary material",
+      "what_it_is": "List of the 46 interviews and the qualitative coding scheme. Online at the DOI and not included in the text read.",
+      "page": 8
+    }
+  ],
+  "relevant_to": [],
+  "pages_read": "selected by code: 27 of 86 passages, 3998 of 10352 words, from pages 1-2, 4-6, 8-12, 14-17, 19 of 21; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: business, fossil, lobb, observer, industr, corporat, conflict of interest, private sector, stakeholder, badge, participant list, defin, we understand, refers to, proxy, indicator, limitation, classif, annex, sampl, recruit, interview counts, 'conducted in', semi-structured. Hits outside the chunks were read on p.2 (introduction definition), p.5 (end of the literature limitations), p.6-7 (framework and Table 1 indicators), p.8 (methods), p.9 (multilateral sample), p.12 (the only 'lobby' hit: officials lobbying for EU objectives, not business lobbying), p.13 (bilateral sample), p.14-16 (bilateral findings) and p.19 ('conflict of interest' only in the disclosure statement). No business, fossil fuel, industry, corporate, observer or classification content was found. relevant_to is left empty because the paper does not address Q1, Q2, method or context (COP badges, registration, conflict-of-interest rules) as the study defines them."
+}

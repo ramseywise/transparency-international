@@ -1,0 +1,724 @@
+{
+ "id": "delmas-2016-corporate-environmental-performance-lobbying",
+ "title": "Microsoft Word - AMD-2014-0065-SSRN-FINAL.docx",
+ "kind": "pdf",
+ "url": null,
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 49,
+  "passages_total": 159,
+  "words_given": 3999,
+  "words_total": 11866,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   19,
+   22,
+   23,
+   24,
+   26,
+   27,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "pages_total": 38,
+  "note": "selected by code: 49 of 159 passages, 3999 of 11866 words, from pages 1-6, 8-13, 19, 22-24, 26-29, 31-35 of 38; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Corporate Environmental Performance and Lobbying Magali A. Delmas, Jinghui Lim and Nicholas Nairn-Birch1 Forthcoming Academy of Management Discoveries ABSTRACT In 2013, the energy and natural resources sector spent $359 million lobbying. Such spending is largely perceived as a strategy by industry to oppose regulation. Research has barely begun to investigate how firm-level performance on salient political issues affects corporate political strategy. In this paper, we address this issue in the context of the recent climate change policy debate in the United States. We hypothesize a U-shaped relationship between greenhouse gas (GHG) emissions and lobbying expenditures. To test our hypothesis, our study leverages novel data on firm-level GHG emissions and lobbying expenses aimed specifically at climate change legislation. Our results based on 3,194 firm-observations during a 4 year-period, suggest that both dirty and clean firms are active in lobbying, which challenges the view of adversarial corporate strategy."
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Keywords: Corporate Political Activity, Lobbying, Environmental Performance, Climate Change 1 Magali A. Delmas, Professor, UCLA Institute of the Environment and Sustainability and Anderson School of Management, La Kretz Hall, Suite 300, Los Angeles CA 90095-1496, Email: delmas@ucla.edu; Jinghui Lim, UCLA Institute of the Environment and Sustainability and Anderson School of Management, La Kretz Hall, Suite 300, Los Angeles CA 90095-1496, Email: jinghuilim@ucla.edu; Nicholas Nairn-Birch, UCLA Institute of the Environment and Sustainability, La Kretz Hall, Suite 300, Los Angeles CA 90095-1496, Email: nicksbirch@ioes.ucla.edu"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "opening"
+   ],
+   "text": "Electronic copy available at: https://ssrn.com/abstract=2603359"
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Roberts, 2006; Fremeth & Richter, 2011). Such research is consistent with the perception among the general public that the wrong incentives are driving policy decisions at the expense of the public interest (OECD, 2014). But are industries always united in their opposition to environmentally favorable policies? What about environmentally proactive firms that stand to benefit from policies that penalize their dirtier competitors? While the existing empirical literature indeed shows dirtier firms are more likely to contribute to political campaigns, there is little if any empirical evidence that cleaner firms are actively pursuing political influence. In this paper we find evidence of a more complex relationship between a firm’s performance on a political issue and its motivation to influence public policy. In particular, we establish a U-shaped relationship wherein both cleaner and dirtier firms vie for favorable political outcomes."
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The prevailing view of issue salience as a threat to business at the industry level implies that firms performing well on an issue have little interest in the policy outcome. Indeed, the U.S. Chamber of Commerce spent more than $60 million (the most of any single organization) in 2008 lobbying against climate change legislation.2 In the same year, one of the highest-polluting power generators,"
+  },
+  {
+   "chunk": 7,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "2 Lobbying expenditures in this and the following paragraph were calculated using data and methods described in the data section. Electronic copy available at: https://ssrn.com/abstract=2603359"
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This suggests a strategic incentive for firms on the opposite ends of the environmental performance spectrum to be politically active on environmental issues. Nonetheless, with little exception, the empirical literature has paid scant attention to the relationship between environmental performance and political activity (Cho et al., 2006; Clark & Crawford, 2012; Kamieniecki, 2006). Until recently, empirical studies of corporate political activity have focused mostly on election campaign contributions via political action committees (PACs) to proxy political strategies and activity"
+  },
+  {
+   "chunk": 12,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In this study, we use novel, issue-specific lobbying expenditures data, which have only recently become electronically available to scholars and the public, to analyze the relationship between environmental performance and political activity. We use data on lobbying produced by the Center for Responsive Politics (CRP), which we coded to obtain climate change lobbying expenditures between 2006 and 2009. Our results reveal that both dirty and clean firms are active in lobbying, suggesting that while dirty firms lobby to maintain the status quo clean firms view environmental regulation as an opportunity to gain firm-level advantages. Our analysis makes important empirical contributions to the corporate political strategy literature. We look beyond the linear relationship"
+  },
+  {
+   "chunk": 14,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "found in existing studies to explain how a firm’s environmental performance motivates political activity and find evidence that, in addition to the usual suspects, greener firms are also attempting, and perhaps competing, to influence legislative outcomes. In the ensuing two sections we review the relevant literature and develop our testable proposition. We then describe our data and analysis methods before presenting the results. Finally, we discuss the implications and limitations of our findings, and conclude by suggesting areas for future research."
+  },
+  {
+   "chunk": 16,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Kimball, Baumgartner, Berry, & Leech, 2012; Kamieniecki, 2006; Mahoney, 2008; Vogel, 1996). Schuler and Rehbein (1997: 121) define issue salience as “a policy’s net impact on the firm’s competitive strategies and performance.” Getz (1997) suggests issue salience affects the intensity of corporate political activity, while Hillman and Hitt (1999) posit issue salience affects the likelihood that a firm engages in collective action."
+  },
+  {
+   "chunk": 17,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Overall, models of corporate political activity have yet to discover how characteristics of the firm relevant to a contested political issue impact issue salience (Kamieniecki, 2006). Conceptualized as exogenous to the individual firm, salience addresses whether a policy will affect an industry or set of industries and the magnitude of this impact relative to the impact of other issues. Explaining firm-"
+  },
+  {
+   "chunk": 20,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "environmental policy is a promising context in which to investigate the determinants of political activity (Kamieniecki, 2006). Nonetheless, only a small number of studies have empirically examined the relationship between environmental performance and political activity (Hillman et al., 2004; Lyon & Maxwell, 2008; Prakash, 2000; Richter, 2011) and these have produced mixed results. Cho et al. (2006) found that corporate political campaign spending increases as firm-level environmental performance declines and concluded that dirtier firms use political strategies to mitigate policy pressure. Clark and Crawford (2012) found evidence of a statistically significant relationship between environmental performance and one political activity tactic (financial incentive)"
+  },
+  {
+   "chunk": 21,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "but not another (constituency building). Interestingly, the study found that firms with neither good nor bad performance ratings (i.e., ‘mixed bag’ and ‘non-starters’) are likely to be more engaged in the financial incentive tactic but found the opposite result for constituency building. To date, there has been no empirical analysis of how lobbying relates to environmental performance. This might be explained by the fact that lobbying disclosures were not electronically available (or searchable by the public) until after the Lobbying Disclosure Act was amended in 2007. Existing empirical studies of corporate political activity have instead relied primarily on election campaign contributions through PACs (Brasher & Lowery, 2006; de Figueiredo & Tiller 2001; Hansen &"
+  },
+  {
+   "chunk": 25,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "studies that have examined this relationship, to our knowledge none has used lobbying expenditures to measure political activity. ISSUE SALIENCE, PERFORMANCE, AND CORPORATE POLITICAL ACTIVITY In this section we develop a framework to explain political activity as a function of each firm’s performance on a political issue (henceforth “issue performance”). Issue performance is the outcome of each firm’s management philosophy and strategic choices, and thus an indication of its interest in maintaining the current regulatory order. A firm with poor performance on an issue will likely view regulation as a threat to profitability and wish to preserve the status quo. A firm with exemplary performance, on the other hand, may perceive regulation as an opportunity to engender market conditions that favor good performance."
+  },
+  {
+   "chunk": 26,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "As such, we posit that the salience of an issue is highest for firms approaching either end of the performance spectrum. Firms with the least interest in the political outcome are those with average performance records, that is, middle-of-the-road performers. Taking this perspective of salience and its relationship to issue performance allows evaluation of how a contested policy’s impact—and thus political activity—varies within an industry. While there are many political issues, we focus on environmental policy as it is of considerable strategic importance to businesses."
+  },
+  {
+   "chunk": 28,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "(Richter, 2011). The burden of environmental regulation depends on the firm’s environmental management strategies, capabilities, and resulting level of performance (Leone, 1986; Reinhardt, 1999). Dirtier firms following a compliance-oriented strategy have an interest in keeping environmental standards as low as possible (Russo & Fouts, 1997). Complying with newly imposed regulations will be costlier for dirty firms than for clean firms (Reinhardt, 1999; Richter, 2011;"
+  },
+  {
+   "chunk": 35,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Where not disclosed publicly, data are calculated from global fuel use or imputed by conducting a detailed sector breakdown of each firm and applying a proprietary input-output economic model based on government census and survey data, industry data and statistics, and national economic accounts. The data cover 2004 through 2008. We obtained lobbying data from the CRP. Under the Lobbying Disclosure Act, in-house and outside lobbyists must file quarterly reports describing lobbying activity. These reports disclose the amount spent on lobbying and describe the issues lobbied.3 These data are available from the Senate Office of Public Records and the CRP standardizes the data and makes them available to the public. We used four years of lobbying data, 2006 to 2009. This time period allowed our analysis to cover lobbying behavior before the financial crisis and during the height of climate lobbying; the Waxman-"
+  },
+  {
+   "chunk": 40,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "4 The overall sample is limited to 3,194 firm-year observations for which we had Trucost GHG data. The lobbying sample is limited to the 460 observations (out of the 3,194 observations) that had positive climate lobbying expenditures. Electronic copy available at: https://ssrn.com/abstract=2603359"
+  },
+  {
+   "chunk": 41,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "We use the two-step Heckman selection model, which is commonly used with lobbying data in the corporate political strategy and related literature (Brasher & Lowery, 2006; Hansen & Mitchell, 2000; Kim, 2008). As our sample includes only those firms that chose to lobby issues related to climate change, there is a high risk of selectivity. Selectivity is a concern if similar variables are likely to influence participation in the treatment groups (i.e., the decision to lobby) and treatment outcome (i.e., lobbying expenditures). The Heckman methodology controls for this with a two-step process. The first step uses a probit model to estimate, for all firms, the propensity to lobby. The estimate of propensity (i.e., the “hazard rate” or lambda) is then included an OLS model in second step, in effect controlling for self-selectivity bias."
+  },
+  {
+   "chunk": 44,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Dependent Variables We construct two dependent variables for the two-step Heckman method. The dependent variable for the first step is a dichotomous variable Selection (coded ‘1’ if a firm spent any money on lobbying the issue of climate change and ‘0’ otherwise). The dependent variable for the second stage, Expenditure, is the annual amount spent on lobbying the issue of climate change at the federal level in million dollars. As complementary measures of lobbying behavior, we construct three additional"
+  },
+  {
+   "chunk": 47,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Independent Variables Each firm’s GHG emissions include all GHG Protocol gases weighted by global warming potential factors and measured as tons of CO2-equivalent (CO2-e). We include Scope 1, Scope 2, and Scope 3 emissions as defined by the GHG Protocol—the most commonly used international GHG accounting protocol (Ranganathan, Corbier, Bhatia, Schmitz, Gage, & Oren, 2004). Scope 1 emissions are all"
+  },
+  {
+   "chunk": 48,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "GHGs emitted from sources directly owned or operated by the responsible firm; Scope 2 are all indirect emissions resulting from purchased electricity, heat or steam; and Scope 3 emissions are emissions from all other sources. The latter two categories of emissions belong to a firm’s supply chain. Adding all three categories of emissions together we create the variable GHG Emissions, which is log transformed to adjust for skewedness and mitigate the influence of outliers. To avoid collinearity with the square-transformed variable, it is also centered. To test the U-shaped relationship a second variable was generated by squaring the log-transformed, centered GHG"
+  },
+  {
+   "chunk": 50,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Control Variables We control for other factors that affect lobby expenditures. Firms are more likely to participate in corporate political activity when the private benefits are concentrated within a smaller group of firms (Olson, 1965). Thus, we include Concentration Ratio, calculated from Compustat as the market share of 4 largest firms at the 3-digit NAICS code level. Additionally, shareholders can exert pressure on firms to influence their stance on social and environmental issues (Delmas & Montes-Sancho, 2010;"
+  },
+  {
+   "chunk": 54,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "(i.e., California); (2) is a member of the Regional Greenhouse Gas Initiative (RGGI); and (3) has enacted Renewable Portfolio Standards (RPS). We include several financial variables shown in prior research to affect CPA, all of which are constructed using data from Compustat. We construct the variable Firm Size as total assets (King & Lenox, 2002). Hillman et al. (2004) note that firms with less debt have greater organizational slack and can afford to lobby more intensely. As such we include the variable Leverage, calculated as the ratio of total debt to total assets. Similarly, slack resources are also affected by firm performance. We proxy Firm Performance as return on assets (ROA), which we calculate as earning performance interest divided by total assets (King & Lenox, 2002). We also include Capital Intensity, capital expenditures divided by total sales, to account for variation in available capital. All financial control variables, other than Firm Performance, are log transformed. Additionally, we include sector dummy variables, based on Industrial Classification Benchmark (ICB) super sectors, and year dummy variables. We also included a variable that satisfies the exclusion restriction, whether the firm had engaged in Previous-Year Lobbying (on any issue)."
+  },
+  {
+   "chunk": 55,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "RESULTS Table 1 displays summary statistics of lobbying expenditures and mean GHG emissions by sector for firms that spent money on climate lobbying, the sample pertinent to our expenditures analysis. We see that firms from almost all sectors of the economy lobbied the issue of climate change at the Electronic copy available at: https://ssrn.com/abstract=2603359"
+  },
+  {
+   "chunk": 58,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "emissions. For example Exxon’s and PG&E’s lobbying expenses are relatively similar in 2008 ($29 million and $27.25 million respectively) but differ greatly in their GHG emissions (306 million tons and 4.26 million tons respectively). 5 We excluded from two sectors (investment instruments and telecommunications) from our analysis as no firms in those sectors performed any climate lobbying at over the time period and dropped out of our analysis in both stages of the Heckman model."
+  },
+  {
+   "chunk": 71,
+   "loc": "p.19",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "29.00 0.00 (1.66) 0.33 Total climate change lobbying expenditure (million $); source: CRP Outside lobbyist Expenditure 2.67 0.00 (0.16) 0.03 Total amount spent on outside climate lobbyists; source: CRP expenditure 15.00 0.00 (0.83) 0.20 Number of outside climate lobbyist firms hired; source: CRP Outside lobbyist firms Percent outside 100.00 0.00 (16.01) 3.46 lobbying expenditure (set at 0 if no climate lobbying); source: CRP"
+  },
+  {
+   "chunk": 73,
+   "loc": "p.19",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Max. Min. (S. d.) Mean Variable description Variable 1 0 (0.35) 0.14 Market share of four largest firms in industry based on three-digit Firm lobbied on climate change (dummy); source: CRP Concentration ratio Selection Outside climate lobbyist expenditure as a percentage of total climate expenditure Summary Statistics TABLE 3 4.61 0.09 (0.66) 4.23 Trucost 6.02 -8.91 (2.07) 0.00 centered); source: Trucost"
+  },
+  {
+   "chunk": 87,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "significant result for Percent Supply-chain GHG indicates that the source of emissions (i.e., direct versus supply-chain) does not affect lobbying expenditures. Supporting our proposition, the quadratic GHG emissions term is positive and highly significant (p = 0.02). The results also show that the complete effect of GHG emissions on lobby expenditures includes a negative linear term (p = 0.01). Holding all other variables constant, the estimated relationship between lobby expenditures and direct greenhouse emissions is represented by the following model:"
+  },
+  {
+   "chunk": 89,
+   "loc": "p.23",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 3. The graph shows a concave-up parabola with the minimum expenditure corresponding to 0.80 million tons of emissions (logged emission of 13.59). This tells us that expenditures increase as GHG emissions either increase or decrease from this value, evidence of a curvilinear relationship between GHG emissions and lobby expenditures. FIGURE 3 Graph of Relationship Between GHG Emissions and Lobbying Expenditure"
+  },
+  {
+   "chunk": 94,
+   "loc": "p.24",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Table 6 shows the results for the same Heckman analysis and robustness tests using the three complementary measures of climate lobbying behavior: Outside Expenditures, Outside Lobbyists, and Percent Outside Expenditures. The first stage results for all three measures are in Model 4(a). Looking at Models 4(b), 5 and 6, the coefficient of the quadratic term in each is highly significant"
+  },
+  {
+   "chunk": 95,
+   "loc": "p.24",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "(p < 0.05), confirming the proposed U-shaped relationship. The robustness tests for various subsamples, presented in the appendix, corroborate these results. Of the three complementary measures of lobbying behavior, the results in Model 6 provide particularly interesting insights into the relationship between environmental performance and lobbying behavior. First, the high significance and magnitude of the negative coefficient for Firm Size indicates that smaller firms devote less of their lobbying expenditures to outside lobbyists than do their larger counterparts. This can be explained by the fact that outside lobbyists have higher expertise than in-house lobbyist and are therefore more expensive (Bertrand et al., 2014). Second, the significant quadratic terms suggests that as the issue of climate change becomes more salient"
+  },
+  {
+   "chunk": 96,
+   "loc": "p.24",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "(whether via exemplary or poor environmental performance) the percentage of lobbying expenditures going to outside firms increases. Not only do firms on either end of the performance spectrum spend the most on lobbying, but they also seem to have a preference for hiring outside lobbying firms rather than keeping things in-house. One possible explanation for this relationship could be that, similar to hiring consultants for their expertise, outside firms are hired as specialists when an issue such as climate change is of paramount importance to a firm."
+  },
+  {
+   "chunk": 101,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In summary, the results corroborate our proposed relationship. All else equal, the likelihood of lobbying increases as a firm’s GHG emissions increase. This is consistent with prior research that suggests higher polluting firms become politically active to avoid costly regulation (Cho et al., 2006). However, a firm’s GHG emissions exhibit a curvilinear relationship with lobbying intensity, implying that firms devote increasing resources to influence environmental policy as they approach either end of the environmental performance spectrum. The curvilinear relationship is found not only with lobbying expenditures, but also with three additional, complementary measures of lobbying behavior. Not only are the dirtiest and cleanest firms spending the most, they are also more reliant on outside lobbyist firms to influence policy makers."
+  },
+  {
+   "chunk": 102,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "DISCUSSION AND CONCLUSION Our results strongly support our proposed U-shaped relationship between issue performance and political activity. In the context of climate regulation policy, we find that firms on opposite ends of the environmental performance spectrum spend the most lobbying policy-makers, while middle-of- the-road performers—firms with neither exemplary nor particularly poor performance records— spend the least. Below we discuss the theoretical and empirical implications of these findings to the corporate political strategy literature."
+  },
+  {
+   "chunk": 108,
+   "loc": "p.27",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This result might seem surprising since one might anticipate that firms faced with increased issue salience firms might want to decrease the potential transactional hazards related to outside lobbying. In a different context, de Figueiredo and Tiller (2001) show that transactional hazards affect the quantity and organization of lobbying. However, some anecdotal evidence indicates that firms might not want to expose their lobbying position and might use outside lobbyists to promote their agenda without having their name associated with the issue. This might be the case for dirtier firms fighting climate change regulation but also for greener firms operating in industries that are otherwise united against climate change regulation. Furthermore, with increased issue salience, lobbyist expertise might become even more valuable to firms. Lobbyists’ legislative and technical expertise, as well as personal connections to politicians, are relevant assets in defining their job and outside lobbyists are more likely to have the relevant connections and expertise than in-house lobbyists (Bertrand et al.,"
+  },
+  {
+   "chunk": 109,
+   "loc": "p.27",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2014). In-house lobbyists have been portrayed as watching the day-to-day activity of Congress in order to identify potential issues of interest and call in specialist outside lobbyists as needed. Such day-to-day monitoring might not require as much expertise or as many connections and in-house lobbyists might not be equipped to handle some issues that are very salient to their employers. This"
+  },
+  {
+   "chunk": 113,
+   "loc": "p.28",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Before highlighting avenues for future research, it is prudent to note several limitations of our study. Although our results suggest that lobbying firms desire competing policy outcomes, this is inferred indirectly from environmental performance. Greater confidence in this inference could be gained from a more direct measure of each firm’s stance on climate change legislation; however, firms are currently not legally obligated to report this information in their lobbying disclosures (OECD, 2014)."
+  },
+  {
+   "chunk": 114,
+   "loc": "p.28",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fortunately, voluntary efforts to improve transparency are beginning to address this data gap. The Carbon Disclosure Project, an organization that works to disclose GHG emissions of major corporations and is backed by more than 750 institutional investors representing more than $90 trillion in assets, recently added a section to their annual questionnaire asking companies to disclose their lobbying positions on climate change. Pairing this information with the publicly available climate-change-specific lobbying data provided by this study could open up promising avenues of empirical research. Following a recent call for environmental ratings to reflect corporate political activity (Schendler & Toffel, 2011), for example, these data could be used to supplement or"
+  },
+  {
+   "chunk": 117,
+   "loc": "p.29",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "We also note that a considerable amount of political spending occurs through industry trade associations, such as the U.S. Chamber of Commerce or the American Petroleum Institute (Bebchuk & Jackson, 2013). Although such trade associations are required to report their lobbying spending, they are not required to disclose each member-firm’s contribution to the trade association’s lobbying budget and strategy. Thus, we could not account for it in our study. Future research could examine firms’ choices to contribute to such associations and coordination of political strategy between trade associations and their members."
+  },
+  {
+   "chunk": 126,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Implications for firm strategy. Academy of Management Review, 30: 397–413. Bonardi, J. P., & Keim, G. D. 2005. Corporate political strategies for widely salient issues. Academy of Management Review, 30: 555–576. Brasher, H., & Lowery, D. 2006. The corporate context of lobbying activity. Business and Politics, 8: 1–23. Center for Responsive Politics. 2014. Lobbying data. http://www.opensecrets.org/resources/create/data.php [Accessed August 12, 2014]."
+  },
+  {
+   "chunk": 127,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Cho, C. H., Patten, D. M., & Roberts, R. W. 2006. Corporate political strategy: An examination of the relation between political expenditures, environmental performance, and environmental disclosure. Journal of Business Ethics, 67: 139–154. Clark, C. E., & Crawford, E. P. 2012. Influencing climate change policy: The effect of shareholder pressure and firm environmental performance. Business and Society, 51: 148– 175."
+  },
+  {
+   "chunk": 133,
+   "loc": "p.32",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fremeth, A. R., & Richter, B. K. 2011. Profiting from environmental regulatory uncertainty: Integrated strategies for competitive advantage. California Management Review, 54(1): 145–165. Getz, K. A. 1997. Research in corporate political action: Integration and assessment. Business & Society, 36: 32–72. Gilbert, D. U., & Rasche, A. 2007. Discourse ethics and social accountability: The ethics of SA 8000. Business Ethics Quarterly, 17: 187–216."
+  },
+  {
+   "chunk": 135,
+   "loc": "p.32",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "American Journal of Political Science, 49: 150–167. Electronic copy available at: https://ssrn.com/abstract=2603359"
+  },
+  {
+   "chunk": 136,
+   "loc": "p.33",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Hansen, W. L., & Mitchell, N. J. 2000. Disaggregating and explaining corporate political activity: Domestic and foreign corporations in national politics. American Political Science Review, 94: 891–903. Hojnacki, M., Kimball, D. C., Baumgartner, F. R., Berry, J. M., & Leech, B. L. 2012. Studying organizational advocacy and influence: Reexamining interest group research. Annual Review of Political Science, 15: 379–399. Hillman, A. J., & Hitt, M. A. 1999. Corporate political strategy formulation: A model of approach, participation, and strategy decisions. Academy of Management Review, 24: 825– 842."
+  },
+  {
+   "chunk": 138,
+   "loc": "p.33",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Kamieniecki, S. 2006. Corporate America and environmental policy: How often does business get its way? Stanford, CA: Stanford University Press. Kassinis, G., & Vafeas, N. 2002. Corporate boards and outside stakeholders as determinants of environmental litigation. Strategic Management Journal, 23: 399–415. Keim, G., & Baysinger, B. 1988. The efficacy of business political activity: Competitive considerations in a principal-agent context. Journal of Management, 14: 163–180."
+  },
+  {
+   "chunk": 139,
+   "loc": "p.33",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Keim, G. D., & Zeithaml, C. P. 1986. Corporate political strategy and legislative decision making: A review and contingency approach. Academy of Management Review, 11: 828– 843. Kerr, W. R., Lincoln, W. F., & Prachi, M. 2014. The dynamics of firm lobbying. American Economic Journal: Economic Policy, 6(4): 343–379. Kim, J. H. 2008. Corporate lobbying revisited. Business and Politics, 10(2): Article 3."
+  },
+  {
+   "chunk": 147,
+   "loc": "p.34",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "MNEs should take responsibility for the improvement of world-wide social and environmental conditions. Management International Review, 40: 351–371. Schuler, D. A., & Rehbein, K. 1997. The filtering role of the firm in corporate political involvement. Business & Society, 36: 116–139. Electronic copy available at: https://ssrn.com/abstract=2603359"
+  },
+  {
+   "chunk": 150,
+   "loc": "p.35",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "M. Kaufman, & D. R. Beam (Eds.), Business strategy and public policy: Perspectives from industry and academia: 92–111. New York, NY: Quorum Books. Electronic copy available at: https://ssrn.com/abstract=2603359"
+  }
+ ]
+}

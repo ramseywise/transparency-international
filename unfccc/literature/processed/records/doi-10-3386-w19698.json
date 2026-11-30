@@ -1,0 +1,174 @@
+{
+  "id": "doi-10-3386-w19698",
+  "citation": {
+    "authors": [
+      "John M. de Figueiredo",
+      "Brian Kelleher Richter"
+    ],
+    "year": 2013,
+    "title": "Advancing the Empirical Research on Lobbying",
+    "venue_or_publisher": "NBER Working Paper No. 19698, National Bureau of Economic Research",
+    "doi_or_url": "https://doi.org/10.3386/w19698",
+    "type": "working paper (literature review essay)",
+    "peer_reviewed": "no"
+  },
+  "question": "Which empirical facts about lobbying are generally agreed in the literature, what challenges empirical lobbying research faces, which statistical methods can overcome them, and what the strengths and weaknesses of the main types of lobbying data are.",
+  "data": "No original data. A review of published empirical studies, mostly US federal and state lobbying data (Lobbying Disclosure Act 1995 reports, state registries, surveys), with some studies of other countries. It cites figures such as US federal lobbying of $3.5 billion in 2012.",
+  "method": "A narrative review of the empirical literature. It summarises regularities on which studies agree, sets out worked examples of identification methods (differences-in-differences, event study, selection models, matching), and compares three classes of lobbying data: surveys, registries and transaction reports. The source does not classify organisations itself. It reports others' groupings (business versus non-business, corporations and trade associations versus issue-ideology groups).",
+  "definitions": [
+    {
+      "term": "lobbying",
+      "definition": "The transfer of information in private meetings and venues between interest groups and politicians, their staffs and agents. The money is spent on these activities and is not transferred to politicians, unlike campaign contributions.",
+      "quote": "In this paper, lobbying is defined as the transfer of information in private meetings and venues between interest groups and politicians, their staffs, and agents.",
+      "page": 4
+    },
+    {
+      "term": "lobbying (scope exclusion)",
+      "definition": "Illegal lobbying expenditures that become money transfers are treated as bribes and left out of scope, as a matter for the corruption literature.",
+      "quote": "In those situations, lobbying expenditures are bribes and most appropriately discussed with respect to the literature on corruption.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "business share of lobbying",
+      "indicator": "Lobbying expenditures by corporations and trade associations as a share of total interest-group lobbying expenditures (de Figueiredo 2004)",
+      "quote": "Lobbying expenditures by corporations and trade associations represent over 84% of total interest group lobbying expenditures at the U.S. federal and 86% of total lobbying expenditures at the state level",
+      "page": 6
+    },
+    {
+      "concept": "business presence among lobbying groups (count)",
+      "indicator": "The share of lobbying groups that are trade and business associations, business corporations, professional associations and issue-specific coalitions (Baumgartner et al. 2009 survey of 98 issues)",
+      "quote": "trade and business associations, business corporations, professional associations, and coalitions specific to the issue represented 54% of all lobbying groups.",
+      "page": 6
+    },
+    {
+      "concept": "interest group participation in lobbying",
+      "indicator": "Registration in lobbying registries (names and counts of registered groups)",
+      "quote": "Researchers have heavily relied on this registry information to make broad inferences about interest group participation in lobbying activity",
+      "page": 32
+    },
+    {
+      "concept": "lobbying intensity / effort",
+      "indicator": "Transaction reports: spending per interest group and lobbyist revenue per period",
+      "quote": "researchers can now identify the timing, intensity, and focus on an interest groups' lobbying effort.",
+      "page": 34
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Corporations and trade associations account for the vast majority of US interest-group lobbying expenditures. Issue-ideology membership groups account for 2% (federal) and 7% (state).",
+      "quote": "corporations and trade associations comprise the vast majority of the lobbying expenditures by interest groups.",
+      "page": 6
+    },
+    {
+      "claim": "Business is a majority of the groups lobbying, but a smaller share by number than by spending.",
+      "quote": "While businesses represent a substantially large proportion of total lobbying expenditures, they represent a smaller proportion (but a still a majority) of the number of interest groups lobbying.",
+      "page": 6
+    },
+    {
+      "claim": "Only about 10% of publicly traded firms lobby on their own behalf. Smaller firms tend to lobby through trade associations.",
+      "quote": "Richter et al. (2009) and Kerr et al. (2013) found that only 10% of publicly-traded firms actually lobbied on their own behalf.",
+      "page": 7
+    },
+    {
+      "claim": "Lobbying through trade associations can hide the participation of smaller firms, because members' fees are not reported as their own lobbying.",
+      "quote": "The use of trade associations by smaller organizations and companies may mask these smaller organizations' participation in lobbying",
+      "page": 7
+    },
+    {
+      "claim": "US lobbying expenditures are about five times interest-group campaign contributions.",
+      "quote": "lobbying expenditures remained approximately five times interest group campaign finance contributions.",
+      "page": 6
+    },
+    {
+      "claim": "Lobbying increases with issue salience, stakes and budgeting periods.",
+      "quote": "lobbying increases when the issues are more relevant or salient, or there are big stakes for the organized interest",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Registration grants a right to lobby but does not show that lobbying took place. Many registered groups report zero lobbying spending.",
+      "stated_by_authors": true,
+      "quote": "registration by an interest group or lobbyist provides a right to lobby, but does not necessarily mean that the group has lobbied in the jurisdiction.",
+      "page": 33
+    },
+    {
+      "point": "Registries give counts of groups, not lobbying effort, so they cannot show how active or effective groups are.",
+      "stated_by_authors": true,
+      "quote": "registries are composed of counts of interest groups, but do not provide information on lobbying effort by groups.",
+      "page": 33
+    },
+    {
+      "point": "Registration rules differ between jurisdictions and leave grey areas about who must register, which makes comparisons hard.",
+      "stated_by_authors": true,
+      "quote": "In some geographies registration is voluntary; in others, registration rules differ; and in yet others, there is substantial gray area as to who must register",
+      "page": 33
+    },
+    {
+      "point": "Who registers is not random: groups select themselves into registration and into lobbying, which biases estimates.",
+      "stated_by_authors": true,
+      "quote": "there is likely to be endogenous selection into registration, accompanied with all the aforementioned issues that arise with that.",
+      "page": 33
+    },
+    {
+      "point": "Survey data suffers from non-random non-response, non-random samples, reliance on recollection, small samples and answers that cannot be checked.",
+      "stated_by_authors": true,
+      "quote": "Survey data in lobbying frequently suffers from significant non-random non-response rates, lack of random samples, ex-post recollection, small numbers of observation units",
+      "page": 32
+    },
+    {
+      "point": "Transaction data leaves grey areas about what counts as a lobbying expenditure, and does not show the content of the message.",
+      "stated_by_authors": true,
+      "quote": "Like registry data, there is some gray area as to what is to be included in lobbying expenditures.",
+      "page": 34
+    },
+    {
+      "point": "Disclosure laws usually do not require associations to disclose their members or say whether they lobby as a coalition.",
+      "stated_by_authors": true,
+      "quote": "nor do they typically require associations to disclose their members.",
+      "page": 31
+    },
+    {
+      "point": "The evidence is mainly from the US and covers legislative lobbying, not lobbying of agencies or international negotiations. It says nothing about the UNFCCC, COPs, fossil fuel interests or delegations.",
+      "stated_by_authors": false,
+      "quote": "Within the lobbying literature, the essay does investigate legislative lobbying but does not explicitly pursue the large literature on lobbying of bureaucratic agencies",
+      "page": 4
+    },
+    {
+      "point": "A working paper that has not been peer reviewed.",
+      "stated_by_authors": true,
+      "quote": "They have not been peerreviewed or been subject to the review by the NBER Board of Directors",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Lobbying Disclosure Act of 1995 reports",
+      "what_it_is": "US federal transaction data that lobbyists report to Congress: expenditures, revenue and issue areas",
+      "page": 34
+    },
+    {
+      "name": "US state lobbying registries (Gray & Lowery)",
+      "what_it_is": "Names and counts of all registered lobbying groups per state in 1975, 1980, 1990 and 1997",
+      "page": 9
+    },
+    {
+      "name": "Baumgartner et al. (2009)",
+      "what_it_is": "A survey and tracking study of about 2,200 advocates on 98 policy issues before Congress",
+      "page": 13
+    },
+    {
+      "name": "World Bank survey data (Campos & Giovannoni 2007)",
+      "what_it_is": "Survey data used to compare lobbying and corruption across countries",
+      "page": 31
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 44 of 165 passages, 3997 of 13861 words, from pages 1-2, 4-10, 13-14, 17-20, 24, 26, 29-35, 38, 41-43, 45, 47-48 of 48; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: fossil, delegat, observer, conflict of interest, UNFCCC, COP, classif, climate, proxy/proxies, indicator, we define/defined as/refers to, limitation, caveat, drawback, disadvantage, weakness, gray area, right to lobby, survey data, business. There were no matches for fossil, delegation, observer, conflict of interest, UNFCCC, COP or climate (the only 'unfccc' match is the library file path). As a result I read in full pages 4 (including footnote 1), 5-8 and 30-36, and checked the 'classifications' match on page 12, which refers to customs classifications and is not relevant."
+}

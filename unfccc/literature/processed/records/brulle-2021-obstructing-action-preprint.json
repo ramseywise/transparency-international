@@ -1,0 +1,156 @@
+{
+  "id": "brulle-2021-obstructing-action-preprint",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle",
+      "Galen Hall",
+      "Loredana Loy",
+      "Kennedy Schell-Smith"
+    ],
+    "year": 2021,
+    "title": "Obstructing Action: Foundation Funding and U.S. Climate Change Counter-movement Organizations",
+    "venue_or_publisher": "Research Square (preprint)",
+    "doi_or_url": "https://doi.org/10.21203/rs.3.rs-178750/v1",
+    "type": "preprint research article",
+    "peer_reviewed": "no"
+  },
+  "question": "To update Brulle (2014): how foundations funded U.S. Climate Change Counter-Movement (CCCM) organizations from 2003 to 2018, and how much of that funding cannot be traced to a source.",
+  "data": "A census of CCCM organizations: 508 candidates drawn from earlier CCCM censuses (Brulle 2014, Farrell 2016, McKie 2018), DeSmog's climate misinformation database, all State Policy Network members and all U.S. Atlas Network members. These were cut to 128 organizations registered as 501(c)(3) or 501(c)(4). Income data came from their IRS tax returns. The grants dataset holds 49,354 grants from 3,787 foundations to 116 of the 128 organizations, 2003-2018, totalling $2.65 billion, collected from Foundation Directory Online, grantmakers' IRS 990 forms and grantee lists on funders' websites. Total contributions to the organizations in the same period were $9.77 billion.",
+  "method": "The authors pooled candidate organizations from earlier lists and databases, reviewed each one and coded it as part of the CCCM or not. They kept only 501(c)(3) and 501(c)(4) organizations so that IRS income data could be used. They then compiled all publicly available private grants to these groups and analysed them in Python (growth rates, concentration among top donors, donor type, a sociogram, and the share of unidentified contributions). The paper says the full procedures are in a Supplemental Material file, which was not part of the text read. The coding criteria for CCCM membership are not stated in the main text.",
+  "definitions": [
+    {
+      "term": "Climate Change Counter-Movement (CCCM)",
+      "definition": "A complex network of organizations that works to obstruct climate action.",
+      "quote": "the Climate Change Counter-Movement (CCCM), a complex network of organizations that functions to obstruct climate action (Brulle, 2020)",
+      "page": 2
+    },
+    {
+      "term": "(total) contributions / (foundation) grants",
+      "definition": "'Total contributions' means all contributions to CCCM organizations as reported to the IRS. 'Foundation grants' means the donations captured in the authors' dataset.",
+      "quote": "We use “(total) contributions” to refer to all contributions received by CCCM organizations as reported by the IRS and “(foundation) grants” to refer to the donations captured in our dataset.",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Membership of the CCCM",
+      "indicator": "Listed in earlier CCCM censuses, the DeSmog misinformation-actor database, the State Policy Network or the U.S. Atlas Network, then reviewed and coded by the authors (criteria not given in the main text).",
+      "quote": "A preliminary list of 508 potential CCCM organizations was assembled from the CCCM censuses found in Brulle (2014), Farrell (2016), and McKie (2018) as well as organizations listed in the database of climate misinformation actors maintained by DeSmog",
+      "page": 2
+    },
+    {
+      "concept": "Financial support for CCCM organizations",
+      "indicator": "Total IRS-reported contributions and identifiable foundation grants, used as a proxy for broad support rather than climate-specific funding.",
+      "quote": "we report total grants and contributions on the understanding that they show only broad financial support for CCCM organizations, some of which goes towards climate-related endeavors.",
+      "page": 3,
+      "quote_check": "check-quotes 2026-11-29: closest passage is on p. 2 (similarity 0.94): the quote may be paraphrased or come from a table; check against the PDF and correct before citing"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "CCCM funding grew by 3.4% a year from 2003 to 2018 (in 2020 dollars).",
+      "quote": "The CCCM grew steadily between 2003 and 2018 in terms of both total contributions and foundation grants at an annual rate of 3.4% in 2020 dollars.",
+      "page": 3
+    },
+    {
+      "claim": "Total contributions rose from $357 million in 2003 to $808 million in 2018, peaking at $811 million in 2012.",
+      "quote": "Contributions increased steadily over the sample period, from $357 million in 2003 to $808 million in 2018, with a peak at $811 million in 2012.",
+      "page": 3
+    },
+    {
+      "claim": "74% of all contributions came from sources that cannot be identified.",
+      "quote": "74% of all contributions to CCCM organizations over the sample period come from completely unidentified sources.",
+      "page": 4
+    },
+    {
+      "claim": "Grants are highly concentrated: the top 1% of grant makers give 67% of grants.",
+      "quote": "The top 1% of grant makers account for 67% of grants, and the top 10% of grant makers account for 94% of grants.",
+      "page": 3
+    },
+    {
+      "claim": "Donor-advised funds, which hide who the donors are, made up 18% of grants in 2018. Donors Trust and Donors Capital Fund alone account for 13.7% of grants.",
+      "quote": "donor-advised funds (DAFs), which anonymize their donors, grew to account for 18% of all grants to the CCCM in 2018.",
+      "page": 3
+    },
+    {
+      "claim": "The CCCM's organizational structure matches that of the wider U.S. conservative movement.",
+      "quote": "The organizational structure of the CCCM is thus fundamentally identical to that of the overall conservative movement",
+      "page": 4
+    },
+    {
+      "claim": "The ExxonMobil Foundation appears among the top grant makers in Figure 2, with $26 million (1%). This is the only fossil-fuel company-linked funder visible in the text, and the paper does not discuss it.",
+      "quote": "E><xonmobll Foundation S26 MM (1 %)",
+      "page": 7
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Only part of the money supports climate work. A grant's purpose is usually not recorded, so the totals show broad support only.",
+      "stated_by_authors": true,
+      "quote": "We cannot ascertain that any particular grant supports activities directly related to climate change unless specifically stated on the grant records",
+      "page": 3
+    },
+    {
+      "point": "IRS disclosure rules prevent identifying the source of more than three-quarters of the funding.",
+      "stated_by_authors": true,
+      "quote": "the existing IRS disclosure rules do not enable any further investigation in this area.",
+      "page": 5
+    },
+    {
+      "point": "The sample covers only 501(c)(3) and 501(c)(4) organizations, so other kinds of entity are excluded.",
+      "stated_by_authors": true,
+      "quote": "To better focus the analysis, we included only 501(c)(3) and 501(c)(4) members of the CCCM.",
+      "page": 3
+    },
+    {
+      "point": "The criteria for coding an organization as CCCM are not given in the main text; the paper refers to a Supplemental Material that was not available here.",
+      "stated_by_authors": false,
+      "quote": "A full description of the data collection and analysis procedures are provided in the Supplemental Material.",
+      "page": 3
+    },
+    {
+      "point": "This is a non-peer-reviewed preprint covering U.S. organizations only. It says nothing about COP or UNFCCC delegations, business observers or fossil-fuel classification at climate conferences.",
+      "stated_by_authors": false,
+      "quote": "Preprints are preliminary reports that have not undergone peer review.",
+      "page": 1
+    },
+    {
+      "point": "The figure text was extracted by OCR and is garbled, so figure values (for example funder totals) may be misread.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 7
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "DeSmog database of climate misinformation actors",
+      "what_it_is": "An external database used as one source of candidate CCCM organizations",
+      "page": 2
+    },
+    {
+      "name": "State Policy Network membership; Atlas Network (U.S.) membership",
+      "what_it_is": "Membership lists of conservative think-tank networks used as sources of candidate organizations",
+      "page": 2
+    },
+    {
+      "name": "CCCM censuses in Brulle (2014), Farrell (2016), McKie (2018)",
+      "what_it_is": "Earlier lists of CCCM organizations",
+      "page": 2
+    },
+    {
+      "name": "Foundation Directory Online; IRS 990 forms; grantmaker websites",
+      "what_it_is": "Sources of the grant records",
+      "page": 3
+    },
+    {
+      "name": "Supplemental Material (SupplementaryMaterial.docx)",
+      "what_it_is": "Full description of the data collection and analysis procedures; not included in the text read",
+      "page": 8
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "whole source (2777 words). The chunk file holds all 33 passages, pp. 1-8. I also searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, fossil, business, corporate, industry, lobby, COP, UNFCCC, delegat, observer, conflict of interest, classif, coded. The only matches were passages already read ('coded' and 'refer to' p.3, 'means' p.5, 'Corporate' in the Farrell 2016 reference title p.5, plus file metadata). There are no matches for fossil, COP, UNFCCC, delegate, observer, lobbyist or conflict of interest."
+}

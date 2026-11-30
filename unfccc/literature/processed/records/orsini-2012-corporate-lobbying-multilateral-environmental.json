@@ -1,0 +1,149 @@
+{
+  "id": "orsini-2012-corporate-lobbying-multilateral-environmental",
+  "citation": {
+    "authors": [
+      "Amandine Orsini",
+      "Daniel Compagnon"
+    ],
+    "year": 2011,
+    "title": "Corporate lobbying and multilateral environmental agreements: Examples from the climate change and biosecurity sectors",
+    "venue_or_publisher": "Revue française de science politique (English edition), Vol. 61 No 2, Presses de Sciences Po; translated from French by Kathryn Kleppinger",
+    "doi_or_url": "https://doi.org/10.3917/rfsp.612.0231",
+    "type": "journal article (English translation of 'Lobbying industriel et accords multilatéraux d'environnement')",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Whether the neo-Gramscian thesis of corporate hegemony explains business influence on multilateral environmental agreements, tested on the Kyoto Protocol (climate) and the Cartagena Protocol (biosafety): how unified business positions were and whether firms influenced negotiation outcomes.",
+  "data": "Two qualitative case studies (Kyoto Protocol negotiations up to 1997 with later developments to about 2010; Cartagena Protocol negotiations 1995-2000 and after), built mainly from secondary literature, press and NGO reports, with some interview material mentioned (e.g. 'from interview records', and negotiators 'in interview'). No dataset, counts of delegates or participant lists are used.",
+  "method": "Theory-testing qualitative comparison: confronts the neo-Gramscian hegemony hypothesis with empirical accounts of the two negotiations. Firms' positions are analysed using criteria from the business conflict school (position in the production chain, national vs international regulatory framework; the third criterion, technological innovation, is set aside). No classification or counting of organisations or delegates.",
+  "definitions": [
+    {
+      "term": "hegemony (neo-Gramscian)",
+      "definition": "Domination resting on the state understood as a social organization including civil society organized in social classes, and on intellectual and moral leadership, not only material power.",
+      "quote": "neo-Gramscians define hegemony as a form of domination that does not rest solely on the state in its restrictive, administrative definition but rather on the state understood as a social organization",
+      "page": 5
+    },
+    {
+      "term": "production chain",
+      "definition": "Borrowed from world-system theorists: networks around one product linking households, businesses and states; used to place a firm's position and interests.",
+      "quote": "a series of interorganizational networks clustered around one product or commodity, linking households, businesses, and states to one another within the world-economy.",
+      "page": 8
+    },
+    {
+      "term": "criteria for business positions (business conflict school)",
+      "definition": "Firms' political positions are evaluated by place in production of goods and services, national vs international character, and capacity for innovation.",
+      "quote": "their place in the process of production of goods and services; whether they are national or international",
+      "page": 7
+    },
+    {
+      "term": "JUSCANZ",
+      "definition": "Inter-state coalition of Japan, the United States, Canada, Australia and New Zealand.",
+      "quote": "The JUSCANZ is an inter-state coalition bringing together Japan, the United States, Canada, Australia, and New Zealand.",
+      "page": 11
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "a firm's climate position / interest",
+      "indicator": "the industrial sector the firm belongs to and how its activities are affected by the regime; and the firm's geographic origin",
+      "quote": "Which sector a firm was part of and how its activities were affected by the international climate change regime were thus decisive elements defining its position.",
+      "page": 12
+    },
+    {
+      "concept": "influence (methodological caution)",
+      "indicator": "Authors argue COP participation and similarity of position papers are not valid indicators of influence without tracing text changes made under lobbyist pressure.",
+      "quote": "the similarity of position papers is more an indicator of convergence than of influence if one does not pre-cisely retrace the modifications introduced under pressure from lobbyists.",
+      "page": 19
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Fossil fuel and car industry formed the Global Climate Coalition (from 1989), led in practice by US oil and coal producers, which failed to prevent binding Kyoto targets.",
+      "quote": "leadership of the coalition was in practice exerted by the firms that were the most directly affected by the future decisions – namely American producers of oil products and coal.",
+      "page": 11
+    },
+    {
+      "claim": "Fossil fuel users and producers had different interests; ICCP, insurance and nuclear sectors took more moderate or pro-reduction positions.",
+      "quote": "Firms using fossil fuels do not necessarily have the same interests as those producing gas and coal.",
+      "page": 12
+    },
+    {
+      "claim": "European fossil fuel producers (Shell, BP) took more open positions than US competitors; BP left the GCC in 1996.",
+      "quote": "as early as 1995, European companies involved in fossil fuels production adopted a more open position than their American competitors.",
+      "page": 12
+    },
+    {
+      "claim": "Industrial coalitions can infiltrate national delegations, but Kyoto's final compromises were negotiated by a few state delegates.",
+      "quote": "industrial coalitions are often capable of infiltrating certain national delegations, of taking advantage of their technical expertise to influence these delegations",
+      "page": 13
+    },
+    {
+      "claim": "Business Council for Sustainable Energy is represented at UNFCCC COPs; WBCSD supports Kyoto instruments while ICC is more ambiguous.",
+      "quote": "the Business Council for Sustainable Energy now represented at the conferences of the parties (COPs) of the CCC, the private sector has never been as divided",
+      "page": 13
+    },
+    {
+      "claim": "Fossil fuel lobbying worked mainly at national level, aided by 'revolving doors' in the US.",
+      "quote": "these companies had concentrated their lobbying on decision-making at the national level, ahead of the multilateral negotiations.",
+      "page": 10
+    },
+    {
+      "claim": "Final Cartagena negotiations took place in small groups which business observers could not control.",
+      "quote": "the final phase of the Cartagena protocol negotiations took place in small negotiating groups,2 over which business observers – and even certain state delegations – had no control.",
+      "page": 17
+    },
+    {
+      "claim": "Firm participation in negotiations is uneven and often less effective than environmental NGO coalitions; lobbying is more effective nationally.",
+      "quote": "The participation of firms in the actual negotiations is in fact uneven, fluctuating and often less effective, including in comparison to environmental NGO coalitions.",
+      "page": 18
+    },
+    {
+      "claim": "Studying coalitions alone misses influence tactics such as national lobbying and alliances with governments (authors' argument for research design).",
+      "quote": "using organizations as a point of entry – particularly through transnational lobbying coalitions – ... does not really appear to take into account influencing tactics operating in international negotiations.",
+      "page": 19
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Attending COPs does not prove influence; influence analysis needs detailed empirical tracing (authors' methodological caution).",
+      "stated_by_authors": true,
+      "quote": "Just as merely participating in the conferences of the parties does not guarantee any effective influence",
+      "page": 19
+    },
+    {
+      "point": "Difficulty of identifying which networks link pressure groups with members of government delegations.",
+      "stated_by_authors": true,
+      "quote": "the difficulty of determining in practice which networks can unite pressure groups and members of governmental delegations.",
+      "page": 19
+    },
+    {
+      "point": "Evidence is drawn largely from existing literature not focused on firms, rather than systematic primary data; no participant counts or classification method.",
+      "stated_by_authors": false,
+      "quote": "against the findings of research into international environmental negotiations, which, even when not focused on the role of firms, presented useful information",
+      "page": 18
+    },
+    {
+      "point": "Coverage ends around 2010; climate case centres on Kyoto (1997), not later COP delegation composition.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Sourcewatch (Cato Institute page)",
+      "what_it_is": "Web source cited for fossil fuel funding of climate-sceptic think tanks",
+      "page": 10
+    },
+    {
+      "name": "Greenpeace, 'Koch Industries secretly funding the climate denial machine' (2010)",
+      "what_it_is": "NGO report cited for Koch and ExxonMobil spending on climate denial 2006-2009",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "selected by code: 25 of 90 passages, 3979 of 11443 words, from pages 1, 5-9, 11-17 of 20; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, interview, method, case stud, observer, delegat, lobbyist, COP, UNFCCC, conflict of interest, classif, BINGO, ICC, WBCSD; and read the matching passages on pages 2-6 and 8-20 (pages 7 seen only via chunk file). No matches for conflict of interest, classif, BINGO, proxy, or lobbying registration/badge rules."
+}

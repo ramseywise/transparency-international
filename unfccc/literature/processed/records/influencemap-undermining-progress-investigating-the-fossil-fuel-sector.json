@@ -1,0 +1,187 @@
+{
+  "id": "influencemap-undermining-progress-investigating-the-fossil-fuel-sector",
+  "citation": {
+    "authors": [
+      "InfluenceMap"
+    ],
+    "year": 2024,
+    "title": "How the Oil Industry Has Sustained Market Dominance Through Policy Influence (Undermining Progress: Investigating the Fossil Fuel Sector's Continual Dominance)",
+    "venue_or_publisher": "InfluenceMap (briefing web page)",
+    "doi_or_url": "https://influencemap.org/briefing/Undermining-Progress-Investigating-the-Fossil-Fuel-Sector-s-Continual-Dominance-26562",
+    "type": "NGO / think-tank briefing (web page summarising a full report)",
+    "peer_reviewed": "no"
+  },
+  "question": "How three oil and gas industry associations (American Petroleum Institute, FuelsEurope, Fuels Industry UK) used recurring narratives to oppose renewable energy and electric vehicles from 1967 to 2023, what emissions are associated with their members, and how far the associations' advocacy aligns with their member companies.",
+  "data": "A dataset compiled by Dario Kenner (University of Sussex) of over 50 (51) instances of API, FuelsEurope and Fuels Industry UK advocacy against renewables and EVs, 1967-2023; Carbon Majors database emissions for association members, 1950-2022 (Europe 1990-2021); US EIA energy consumption, US Department of Transportation vehicle registrations, IEA EV Outlook, Eurostat; InfluenceMap LobbyMap scores (Q1 2024); company disclosures of association membership fees; association membership as of January/March 2024.",
+  "method": "Qualitative coding of each advocacy instance into one of three narratives (Solution Skepticism, Policy Neutrality, Affordability and Energy Security), each compared with IPCC AR6 WG3 as the benchmark for 'science-aligned climate policy'. Member emissions summed from the Carbon Majors database for companies holding membership in at least one association. Association-member alignment compared using LobbyMap scores (letter grade and engagement intensity) and company industry-association reviews. Details are said to be in the methodology section of the full report, which was not part of this source.",
+  "definitions": [
+    {
+      "term": "Solution Skepticism",
+      "definition": "Narrative that downplays the impact and viability of alternative energy sources and stresses their challenges and uncertainties.",
+      "quote": "This narrative systematically downplays the potential impact and viability of alternative energy sources, casting doubt on their efficacy while emphasizing challenges and uncertainties.",
+      "page": "1. The Playbook for Opposing Fossil Fuel Alternatives"
+    },
+    {
+      "term": "Policy Neutrality",
+      "definition": "Narrative opposing policy that promotes only alternatives to fossil fuels, favouring consumer choice, market solutions and minimal government intervention.",
+      "quote": "This narrative is used to oppose policy that promotes solely alternatives to fossil fuels. Instead, it promotes consumer choice, market solutions, and minimal government intervention.",
+      "page": "1. The Playbook for Opposing Fossil Fuel Alternatives"
+    },
+    {
+      "term": "Affordability and Energy Security",
+      "definition": "Narrative presenting fossil fuels as central to cheap, secure energy and framing the shift to alternatives as a significant risk.",
+      "quote": "Fossil fuels are presented as central to both causes, while a shift to technology alternatives is framed as a significant risk.",
+      "page": "1. The Playbook for Opposing Fossil Fuel Alternatives"
+    },
+    {
+      "term": "InfluenceMap score F / engagement intensity",
+      "definition": "Lowest LobbyMap score; with engagement intensity, indicates negative and highly active climate policy advocacy.",
+      "quote": "The group scores the lowest possible score on InfluenceMap's database (F), with an engagement intensity of 51%, indicating negative and highly active advocacy on climate-related policy.",
+      "page": "Alignment between the API and its Members"
+    },
+    {
+      "term": "dual advocacy",
+      "definition": "Companies supporting alternatives publicly while staying aligned with the API on fossil fuel exploration and development.",
+      "quote": "these same companies are employing a “dual advocacy” approach to their climate policy engagement, as their alignment with the American Petroleum Institute (API) on matters concerning fossil fuel exploration and development remains steadfast.",
+      "page": "The API's Climate Policy Engagement vs. its Members"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Fossil fuel industry policy influence / opposition to the transition",
+      "indicator": "Documented instances of advocacy (testimony, consultation comments, position papers, joint letters) by three oil and gas industry associations, from the Kenner dataset",
+      "quote": "Dario Kenner's dataset includes over 50 detailed instances of the American Petroleum Institute, FuelsEurope, and Fuels Industry UK's opposition to green technologies",
+      "page": "Overview of the Analysis"
+    },
+    {
+      "concept": "Climate impact of association members",
+      "indicator": "Cumulative Carbon Majors emissions of all companies holding membership in at least one of the associations",
+      "quote": "the cumulative greenhouse gas emissions between 1950 – 2022 from all the companies that hold a membership with at least one of the three industry associations covered in the report is 350 billion tonnes",
+      "page": "2. The Impact of the Playbook on Global Climate Action"
+    },
+    {
+      "concept": "Misalignment with science",
+      "indicator": "Comparison of narratives with IPCC AR6 WG3",
+      "quote": "All our assessments are made against accepted benchmarks, such as the Intergovernmental Panel on Climate Change.",
+      "page": "About InfluenceMap"
+    },
+    {
+      "concept": "Company-association alignment",
+      "indicator": "LobbyMap entity scores of associations versus members, and companies' own industry-association reviews",
+      "quote": "A comparison of the LobbyMap profiles of FuelsEurope and Fuels Industry UK with their members reveals that, while the groups appear more aligned with their members than the API, there are still differences",
+      "page": "Alignment between FuelsEurope and Fuels Industry UK and its Members"
+    },
+    {
+      "concept": "Company commitment to an association",
+      "indicator": "Disclosed annual membership fees",
+      "quote": "Shell and Exxon's most recent disclosures showed that they both paid between $10,000,000 and $12,500,000 in annual membership fees",
+      "page": "3. How Industry Associations Represent their Members on Climate"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Three narratives recur across 51 instances of association advocacy against fossil fuel alternatives, 1967-2023, and persist as of 2023.",
+      "quote": "Three distinct narratives can be traced across 51 separate instances of the associations' advocacy against fossil fuel alternatives between 1967 and 2023.",
+      "page": "Download Appendix (para 3)"
+    },
+    {
+      "claim": "All three narratives are misaligned with IPCC recommendations.",
+      "quote": "All three narratives are found to be misaligned with IPCC recommendations.",
+      "page": "Download Press Release (para 4)"
+    },
+    {
+      "claim": "Member companies' cumulative 1950-2022 emissions were 350 Gt GHG (320 Gt CO2), about 18% of world cumulative fossil and industry CO2.",
+      "quote": "This equates to approximately 18% of the world's total cumulative CO2 emissions from fossil fuels and industry in 2022.",
+      "page": "2. The Impact of the Playbook on Global Climate Action"
+    },
+    {
+      "claim": "FuelsEurope and Fuels Industry UK members' combined emissions grew by about 92 Gt GHG, 1990-2021.",
+      "quote": "growing by an approximate 92 billion tons of GHG emissions between 1990 and 2021, of which CO2 made up 87.6 billion tonnes.",
+      "page": "American Petroleum Institute and the US Energy Transition"
+    },
+    {
+      "claim": "The API scores F on LobbyMap and appears misaligned with its corporate members.",
+      "quote": "the API is misaligned with its corporate members on climate policy engagement.",
+      "page": "Alignment between the API and its Members"
+    },
+    {
+      "claim": "Most large oil and gas companies belong to several associations; Exxon, BP, Shell and Phillips 66 belong to all three.",
+      "quote": "Exxon, BP, Shell, and Philips 66 are members of all three associations.",
+      "page": "3. How Industry Associations Represent their Members on Climate"
+    },
+    {
+      "claim": "Members disclose at least partial endorsement of the associations' policy engagement despite some public opposition.",
+      "quote": "have confirmed in their disclosures that they at least partially endorse their industry groups policy engagement strategies.",
+      "page": "Conclusion"
+    },
+    {
+      "claim": "Interpretive claim (argued, not measured): the playbook has likely contributed to delaying the energy transition.",
+      "quote": "Use of these narratives over the last 30-50+ years has likely contributed to delaying the energy transition",
+      "page": "About InfluenceMap (para 7)"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors say it is unclear how far member companies endorse the associations' positions.",
+      "stated_by_authors": true,
+      "quote": "it remains unclear to what extent these companies endorse the API's positions and advocacy on electric vehicles and renewable energy policy.",
+      "page": "Download Graphics (para 5)"
+    },
+    {
+      "point": "The causal impact on EV and renewable uptake is stated as 'likely' or 'appears', not demonstrated; the graphs set advocacy against trends.",
+      "stated_by_authors": false,
+      "quote": "The graph highlights the likely impact that the API's decades-long influencing campaign has had on the emergence of key technologies",
+      "page": "How to view the interactive graphs"
+    },
+    {
+      "point": "Analysis is limited to three associations in the US and Europe and to one external dataset of about 51 instances; methodology is deferred to the full report, which is not in this source.",
+      "stated_by_authors": false,
+      "quote": "Please see the methodology section of the full report for more details.",
+      "page": "How to view the interactive graphs"
+    },
+    {
+      "point": "Internal numeric inconsistencies: API member emissions are given as about 320 billion tons, equal to the CO2 figure for all three associations; Chevron's fee range is written in reverse ($7.5m to $5m).",
+      "stated_by_authors": false,
+      "quote": "the cumulative emissions of the API's members between 1950 and 2022 were approximately 320 billion tons.",
+      "page": "2. The Impact of the Playbook on Global Climate Action"
+    },
+    {
+      "point": "The source does not address COP, the UNFCCC, delegations, observers or badges, so it gives no evidence for Q1 or the participation rules.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Dario Kenner dataset",
+      "what_it_is": "Over 50 instances of API, FuelsEurope and Fuels Industry UK opposition to renewables and EVs since 1967",
+      "page": "Overview of the Analysis"
+    },
+    {
+      "name": "Carbon Majors database",
+      "what_it_is": "Company-level historical emissions, used to total member emissions",
+      "page": "2. The Impact of the Playbook on Global Climate Action"
+    },
+    {
+      "name": "InfluenceMap LobbyMap",
+      "what_it_is": "Platform scoring companies and industry associations on climate policy engagement (letter grade, engagement intensity)",
+      "page": "Alignment between the API and its Members"
+    },
+    {
+      "name": "Association membership mapping (January/March 2024)",
+      "what_it_is": "Figure of the largest oil and gas companies' memberships of the three associations",
+      "page": "The association's and their key member companies"
+    },
+    {
+      "name": "US EIA, US DOT, IEA EV Outlook, Eurostat",
+      "what_it_is": "Energy consumption and vehicle registration series used for context",
+      "page": "How to view the interactive graphs"
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "whole source (3350 words). Searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, COP, UNFCCC, delegat, observer, lobbyist, conflict of interest, classif, methodolog, caveat, unclear. The only new matches were in link metadata: 'lobbyist' in a press-coverage URL and 'unfccc' in the library file path. Everything else was in paragraphs already read. I also read the metadata header: author InfluenceMap, publication date null. The year 2024 comes from the page's 'July 2024' press-coverage section heading, not from a stated publication date. The full report, appendix and methodology were linked but not in the library text and were not read."
+}

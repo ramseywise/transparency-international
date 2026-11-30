@@ -1,0 +1,209 @@
+{
+  "id": "caad-2022-deny-deceive-delay",
+  "citation": {
+    "authors": [],
+    "year": 2022,
+    "title": "Deny, Deceive, Delay: Documenting and Responding to Climate Disinformation at COP26 and Beyond",
+    "venue_or_publisher": "Not named in the extracted text. The cover reads 'In partnership with' but the logos are not extracted. The methodology says ISD built the system with CASM Technology. The source id points to Climate Action Against Disinformation (CAAD), but the text does not say so.",
+    "doi_or_url": "",
+    "type": "NGO report (grey literature)",
+    "peer_reviewed": "no"
+  },
+  "question": "To document the climate mis- and disinformation and 'discourses of delay' that circulated on social media around COP26 in Glasgow (2021), map the networks of accounts spreading it, and propose policy responses for platforms and institutions such as the UNFCCC.",
+  "data": "Social media data from Twitter, Facebook, Instagram, MediaCloud, Telegram, YouTube and Reddit, collected live around COP26. Analysts monitored daily from 25 October to 21 November 2021. Some narrative counts use extended windows, for example from 10 October to 19 November. Actor-based collection covered all posts from 300+ climate-focused actors, plus climate-related posts from 3,200+ non-climate-focused actors. Topic-based collection used keywords on COP26 and the UNFCCC. Brandwatch and CrowdTangle were used for the longitudinal counts. Partner case studies: Graphika network analysis, Eco-Bot.Net sponsored-ad data from Facebook and Instagram (1 Jan to 23 Oct 2021), Media Matters (140 Facebook pages), Avaaz and Global Witness.",
+  "method": "ISD's Beam system ran natural language processing directed by analysts. It classified posts into narratives defined by analysts, identified domains, detected cross-posting, calculated how fast posts were shared and flagged posts with high traction. Accounts were placed by hand in nine 'communities' (Climate, Industry and Lobbying, COP26 Sponsor, Media, Non-climate Influencers, Diplomacy/Politics, Far-right, Far-left), with priority rules where categories overlapped. Each actor also got a geographic label by hand (20 countries). Narratives were counted with Boolean keyword queries in Brandwatch and CrowdTangle. Some posts were coded by hand against the coalition's definition of climate mis- and disinformation. The report does not classify COP delegates; it classifies social media accounts.",
+  "definitions": [
+    {
+      "term": "Industry and Lobbying (actor community)",
+      "definition": "Individual or corporate accounts, including oil, gas, automotive and other industry or lobbying firms; only their climate-keyword posts were collected.",
+      "quote": "Industry and Lobbying Filtered Individual or corporate entities, including accounts of oil, gas, automotive or other industry/lobbying firms",
+      "page": 109
+    },
+    {
+      "term": "COP26 Sponsor (actor community)",
+      "definition": "Corporate sponsors of COP26; only their climate-keyword posts were collected.",
+      "quote": "COP26 Sponsor Filtered Corporate sponsors of COP26",
+      "page": 109
+    },
+    {
+      "term": "Diplomacy/Politics (actor community)",
+      "definition": "Diplomatic missions, ambassadors, government bodies, politicians and other actors officially related to politics.",
+      "quote": "Diplomacy/Politics Filtered Diplomatic missions, Ambassadors, government bodies, politicians and other actors officially related to politics",
+      "page": 109
+    },
+    {
+      "term": "Climate (actor community) and the priority rule",
+      "definition": "Any actor whose content is nearly all about climate. This category takes priority when an actor fits more than one.",
+      "quote": "Any type of actor whose content is nearly 100% related to climate issues. In case of conflicts, “climate” will take priority over other categories",
+      "page": 109
+    },
+    {
+      "term": "Climate mis- and disinformation",
+      "definition": "Definition developed by a coalition (including Global Witness, DeSmog, ISD and Greenpeace): deceptive or misleading content that undermines the existence or impacts of climate change, misrepresents scientific data, or falsely presents efforts as supporting climate goals.",
+      "quote": "Climate mis- and disinformation refers to deceptive or misleading content that:",
+      "page": 46
+    },
+    {
+      "term": "Misinformation / Disinformation",
+      "definition": "Misinformation is false or misleading information shared by accident. Disinformation is information deliberately created to deceive.",
+      "quote": "‘Disinformation’ refers to any information that has been deliberately created to deceive people or give them an inaccurate understanding of an issue.",
+      "page": 46
+    },
+    {
+      "term": "Climate denial",
+      "definition": "Outright rejection of climate change, its causes and its impacts.",
+      "quote": "refers to the overt rejection of climate change as a phenomenon, as well as its related causes and impacts.",
+      "page": 2
+    },
+    {
+      "term": "Discourses of delay / delayism",
+      "definition": "Discourses that accept climate change but justify inaction or inadequate effort (citing Lamb et al. 2020).",
+      "quote": "accept the existence of climate change but justify inaction or inadequate efforts.",
+      "page": 2
+    },
+    {
+      "term": "Carbon Majors",
+      "definition": "100 companies said to be responsible for over 70% of historic global greenhouse gas emissions (CDP and Climate Accountability Institute).",
+      "quote": "The Carbon Majors comprise 100 companies allegedly responsible for over 70% of all historic global greenhouse gas emissions.",
+      "page": 96
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Industry and lobbying actors linked to COP26 (actors chosen for monitoring)",
+      "indicator": "Being an official COP26 sponsor, or an industry lobbyist registered as a COP delegate or documented by partners such as Global Witness. The DeSmog Climate Disinformation Database and Stop Funding Heat lists were also used.",
+      "quote": "official COP26 sponsors; and other industry lobbyists registered as delegates or documented by partners such as Global Witness.",
+      "page": 108
+    },
+    {
+      "concept": "Climate sceptic actors (comparison sample)",
+      "indicator": "A track record of spreading scepticism, delay or disinformation, judged mainly from DeSmog's Climate Disinformation Database",
+      "quote": "These were selected using a range of credible and pre-existing sources, primarily Desmog’s Climate Disinformation Database.",
+      "page": 112
+    },
+    {
+      "concept": "High-emission (fossil fuel) companies",
+      "indicator": "Membership of the Carbon Majors list (CDP and Climate Accountability Institute)",
+      "quote": "The group includes industry giants such as ExxonMobil, Shell, BP, Chevron, Saudi Aramco, Shenhua Group and Gazprom",
+      "page": 96
+    },
+    {
+      "concept": "Climate misinformation Facebook pages (Media Matters)",
+      "indicator": "The page posted climate or energy misinformation at least once every two weeks (one of several criteria)",
+      "quote": "Pages that posted climate or energy-related misinformation at least once every two weeks.",
+      "page": 113
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Some activist posts criticised how many industry-linked delegates attended COP26 compared with representatives of indigenous and frontline communities.",
+      "quote": "the relative attendance of industry-linked delegates versus those representing indigenous communities and other frontline movements",
+      "page": 10
+    },
+    {
+      "claim": "16 Carbon Majors ran 1,705 sponsored ads classed as climate or energy mis- and disinformation from January to September 2021, with over 150 million impressions (Eco-Bot.Net data).",
+      "quote": "16 Carbon Majors ran 1705 sponsored ads classified as containing climate or energy mis- and disinformation from January to September 2021.",
+      "page": 96
+    },
+    {
+      "claim": "ExxonMobil spent over $4 million on 1,211 such sponsored ads, over 70% of the Carbon Majors' advertising retrieved.",
+      "quote": "ExxonMobil spent over $4 million on 1,211 sponsored ads on Facebook and Instagram that contained mis- and/or disinformation",
+      "page": 97
+    },
+    {
+      "claim": "The 'Hypocrisy and Elitism' narrative was the most active one around COP26.",
+      "quote": "In total we identified 199,676 mentions of this narrative on Twitter (tweets and retweets) and 4,377 posts on Facebook",
+      "page": 10
+    },
+    {
+      "claim": "Climate sceptic actors posted much more than authoritative sources during COP26.",
+      "quote": "pages affiliated with the Climate Science Center produced 188 posts, while climate sceptic actors on Facebook produced 449 matching our climate-related keywords.",
+      "page": 76
+    },
+    {
+      "claim": "Language on climate disinformation could not be agreed in the COP26 Negotiated Outcome despite interest from delegations. The report argues for a unified definition within the UNFCCC and the COP Presidency (a recommendation, not a finding).",
+      "quote": "language could not be passed within the Negotiated Outcome at COP26",
+      "page": 50
+    }
+  ],
+  "limitations": [
+    {
+      "point": "API limits stopped the researchers from retrieving images without captions, and Twitter had no image search, so the spread of some posts could not be fully tracked.",
+      "stated_by_authors": true,
+      "quote": "due to API constraints we were unable to retrieve images without captions",
+      "page": 107
+    },
+    {
+      "point": "Whether media outlets intended to mislead was outside the scope of the research.",
+      "stated_by_authors": true,
+      "quote": "Whether such coverage is intended to mislead is not within our scope of research",
+      "page": 81
+    },
+    {
+      "point": "The main analysis did not rely on the topic-based narrative collections, and the full keyword lists are only available on request.",
+      "stated_by_authors": true,
+      "quote": "the main analysis did not rely on these more granular, topic-based narratives.",
+      "page": 110
+    },
+    {
+      "point": "The report does not give the list or number of 'industry lobbyists registered as delegates' or of COP26 sponsors it monitored, or how they were matched to social media accounts. It is not a delegate count, so its relevance to Q1 and Q2 is indirect.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 108
+    },
+    {
+      "point": "The text gives the date range as 10 October to 19 November 2022, but the summit and graph labels are 2021; this looks like a typographical error.",
+      "stated_by_authors": false,
+      "quote": "between 10 October and 19 November 2022",
+      "page": 10
+    },
+    {
+      "point": "The authors and publisher are not named in the extracted text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "DeSmog Climate Disinformation Database",
+      "what_it_is": "Database of climate disinformation actors, used to select the monitored and sceptic accounts",
+      "page": 108
+    },
+    {
+      "name": "Stop Funding Heat lists",
+      "what_it_is": "Facebook pages and groups identified as spreading climate disinformation",
+      "page": 108
+    },
+    {
+      "name": "Official COP26 sponsors",
+      "what_it_is": "Corporate sponsors of the summit, monitored as their own actor community",
+      "page": 108
+    },
+    {
+      "name": "Industry lobbyists registered as delegates / Global Witness documentation",
+      "what_it_is": "Delegate registrations and partner research used to pick the industry lobbyist accounts to monitor; not reproduced in the report",
+      "page": 108
+    },
+    {
+      "name": "Carbon Majors (CDP / Climate Accountability Institute)",
+      "what_it_is": "List of 100 high-emitting companies",
+      "page": 96
+    },
+    {
+      "name": "German Marshall Fund Hamilton 2.0 Dashboard; Media Cloud",
+      "what_it_is": "Sources for the non-climate-focused actors",
+      "page": 108
+    },
+    {
+      "name": "Eco-Bot.Net sponsored ad dataset",
+      "what_it_is": "Sponsored ads from Facebook and Instagram APIs, 1 Jan to 23 Oct 2021, from high-emission sectors",
+      "page": 95
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 39 of 387 passages, 3997 of 37491 words, from pages 1-6, 11, 14, 16, 21, 28, 36, 44-45, 50, 62-63, 71, 74, 76, 81, 87, 90, 92, 94, 97, 105, 107-114 of 116; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: delegat, lobbyist, observer, registered, sponsor, conflict of interest, badge, limitation, caveat, defin/refers to/for the purposes of, proxy, indicator, exclud, Industry and Lobbying, Global Witness, fossil fuel lobby. Read as a result: pages 2-3 (glossary), 10, 45-46 (coalition definition), 75, 81, 92-97 (Carbon Majors and sponsored ads), 107-111 (methodology appendix and actor community table). The other 'delegat' hits were about delegates' travel and the hypocrisy narrative. The 'observer' hits were URLs only. No conflict-of-interest or badge rules were found."
+}

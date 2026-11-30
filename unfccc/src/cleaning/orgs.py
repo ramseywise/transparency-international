@@ -257,13 +257,16 @@ def propose_merges(orgs: pd.DataFrame, cutoff: float = PROPOSE_CUTOFF, auto_thre
     return out.sort_values(["decision", "score", "country", "name_a"], ascending=[True, False, True, True], ignore_index=True)
 
 
-def resolve_auto_merges(pairs: pd.DataFrame, sizes: dict[str, int]) -> dict[str, str]:
+def resolve_auto_merges(pairs: pd.DataFrame, sizes: dict[str, int], priority: dict[str, int] | None = None) -> dict[str, str]:
     """Map merged org_id -> surviving org_id using only `auto` pairs.
 
     A connected group is merged only if every two members are themselves an auto pair (a clique),
     so chains A~B, B~C with A and C dissimilar are left for review. The survivor is the member
-    with the most delegates (ties: smallest id).
+    with the most delegates (ties: smallest id). `priority`, if given, ranks first (higher wins):
+    the all-delegation run passes each organisation's number of EU delegates, so that an
+    organisation the EU run kept as the survivor (and whose id the EU wave records use) stays one.
     """
+    priority = priority or {}
     auto = pairs[pairs["decision"] == "auto"]
     adj: dict[str, set[str]] = {}
     for a, b in zip(auto["org_id_a"], auto["org_id_b"]):
@@ -283,7 +286,7 @@ def resolve_auto_merges(pairs: pd.DataFrame, sizes: dict[str, int]) -> dict[str,
             stack.extend(adj[n] - comp)
         visited |= comp
         if all(comp - {m} <= adj[m] for m in comp):
-            survivor = sorted(comp, key=lambda m: (-sizes.get(m, 0), m))[0]
+            survivor = sorted(comp, key=lambda m: (-priority.get(m, 0), -sizes.get(m, 0), m))[0]
             for m in comp:
                 if m != survivor:
                     mapping[m] = survivor

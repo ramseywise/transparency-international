@@ -1,0 +1,167 @@
+{
+  "id": "fossil-free-politics-2024-von-der-leyen-commission",
+  "citation": {
+    "authors": [],
+    "year": 2024,
+    "title": "Von der Leyen's 2019-2024 Commission Full-Time Report: Methodology",
+    "venue_or_publisher": "Fossil Free Politics campaign (builds on Friends of the Earth Europe half-time analysis, June 2022)",
+    "doi_or_url": "",
+    "type": "methodology annex to an NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How many meetings European Commissioners and their cabinets held with fossil fuel companies and with organisations that have fossil fuel company members during the 2019-2024 von der Leyen Commission, and how often those meetings happened over time (e.g. before and after Russia's invasion of Ukraine).",
+  "data": "Meeting lists of Commissioners and their cabinets downloaded from the European Commission's website. Half-time analysis: data as of 10/03/22, updated to 04/05/22 for some Commissioners. Second half: downloaded 15/05/24. Full period 01/12/19 to 15/05/24. 'Thousands of meeting entries involving hundreds of energy companies' were analysed, giving a total of 887 meetings. Lobbying expenditure came from EU Transparency Register entries as of June 2024.",
+  "method": "Each meeting was put by hand into one of three categories: (1) fossil fuel companies, on any topic, under the Fossil Free Politics definition; (2) organisations (trade associations, think tanks, others, but not renewable energy associations) with one or more fossil fuel company members or partners, counted only for meetings on climate and energy topics; (3) renewable energy associations with one or more fossil fuel company members, on climate and energy topics, counted separately and left out of the total. Climate and energy topics were defined by a list of EU policy files. Companies and organisations already classified in the half-time analysis were checked again where there was reasonable doubt and dropped for the second half if they no longer clearly met the criteria. Earlier classifications were not changed. New entities were checked against the same criteria. Meetings that included both a fossil fuel company and a member organisation counted only as fossil fuel company meetings, to avoid double counting. Commissioners were ranked by the number of fossil fuel company meetings. Frequency was calculated as meetings per week or per working day, with about 83 EU public holidays subtracted.",
+  "definitions": [
+    {
+      "term": "fossil fuel companies",
+      "definition": "Under the Fossil Free Politics campaign definition: companies that extract fossil fuels (coal, oil and gas); companies that build or operate infrastructure to transport or store fossil fuels; companies that mainly trade or sell fossil fuels (more than 51% of turnover); and energy utilities that mainly burn fossil fuels to generate electricity (more than 51% of turnover).",
+      "quote": "Companies involved in the extraction of fossil fuels (coal, oil and gas); Companies involved in building and operating infrastructure used to transport and/or s tore fossil fuels;",
+      "page": 4
+    },
+    {
+      "term": "fossil fuel companies (turnover thresholds)",
+      "definition": "The 51% turnover threshold applies to traders and sellers and to electricity utilities.",
+      "quote": "Companies involved primarily (more than 51% of their turnover) in trading and selling f ossil fuels; Energy utilities who primarily (more than 51% of their turnover) consume fossil fuels to generate electricity.",
+      "page": 4
+    },
+    {
+      "term": "organisations with one or more fossil fuel company members",
+      "definition": "Trade associations, think tanks and other organisations (but not renewable energy associations) that have one or more fossil fuel company members or partners.",
+      "quote": "This includes trade associations, think tanks and other organisations [3] with one or more fossil fuel company members or partners.",
+      "page": 5
+    },
+    {
+      "term": "climate and energy issues",
+      "definition": "Meeting subjects connected to the European Green Deal, Fit for 55, sector decarbonisation, net zero, sustainable finance/taxonomy, just transition, CBAM, ETS, the Renewable Energy Directive, RePower EU, Electricity Market Design and similar files ('etc.').",
+      "quote": "Topics categorised as climate and energy issues include meetings with subjects relating to the European Green Deal (EGD, or green economy/ green transition); Fi t for 55;",
+      "page": 5
+    },
+    {
+      "term": "renewable energy associations with fossil fuel company members",
+      "definition": "A separate category. It uses the same climate and energy topic list, is counted separately, and is not included in the total.",
+      "quote": "These were counted separately to the above category of organisations with one or more fossil fuel company members, and are not included in the total number o f meetings",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel company",
+      "indicator": "The company's business activity (extraction, transport or storage infrastructure) and the share of turnover from fossil fuel trading or fossil-fired electricity (above 51%)",
+      "quote": "Companies involved primarily (more than 51% of their turnover) in trading and selling f ossil fuels;",
+      "page": 4
+    },
+    {
+      "concept": "fossil fuel-linked organisation",
+      "indicator": "Membership or partner lists: having at least one member or partner that counts as a fossil fuel company",
+      "quote": "included if they were foun d to have one or more fossil fuel company member or partner.",
+      "page": 5
+    },
+    {
+      "concept": "fossil fuel company (worked example)",
+      "indicator": "Enel counted for the first half because of its gas exploration and production in Algeria and Egypt. It was dropped for the second half because there was no evidence that it met the 51% threshold.",
+      "quote": "ENEL WAS CATEGORISED AS A FOSSIL FUEL COMPANY BASED ON ITS GAS E&P IN ALGERIA AND EYGPT",
+      "page": 11
+    },
+    {
+      "concept": "lobbying expenditure",
+      "indicator": "The entity's entry in the EU Transparency Register, as of June 2024",
+      "quote": "it is based on the respective entity’s Transparency Register entry as of June 2024.",
+      "page": 10
+    }
+  ],
+  "findings": [
+    {
+      "claim": "887 meetings were held by all Commissioners and cabinets with fossil fuel companies or with organisations that have fossil fuel company members, from 01/12/19 to 15/05/24.",
+      "quote": "Calculation of total 887 meetings held by all Commissioners/cabinets with fossil fuel companies or organisations with one or more fossil fuel compan y member [4], for the period 01/12/19 up till 15/05/24",
+      "page": 7
+    },
+    {
+      "claim": "This works out at one meeting every 1.2 working days.",
+      "quote": "887 meetings in 1079.5 days = one meeting every 1.2 working days",
+      "page": 9
+    },
+    {
+      "claim": "Simson and her cabinet met fossil fuel companies 50% more often after the invasion of Ukraine (from 0.4 to 0.6 meetings a week).",
+      "quote": "Average 0.4 times a week to average 0.6 times a week = a jump in frequency of 50%.",
+      "page": 10
+    },
+    {
+      "claim": "Von der Leyen and her cabinet had 1 fossil fuel company meeting before the invasion and 7 after it.",
+      "quote": "1 meeting in the two and quarter years before the invasion, 7 meetings in the two and quarter years after the invasion = a seven fold increase.",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The totals are likely an under-estimate, because of the 15 May 2024 cut-off and the delay before meetings appear in the Commission's transparency data.",
+      "stated_by_authors": true,
+      "quote": "It should therefore be noted that the total fossil fuel company and lobby group meeting numbers are likely an under-estimate.",
+      "page": 3
+    },
+    {
+      "point": "Meetings added to the data after the half-time cut-off were not included, so that the two halves of the mandate stay comparable.",
+      "stated_by_authors": true,
+      "quote": "we have not attempted to incorporate these meetings, but have started the new analysis of the second half from the previous cut-off date only",
+      "page": 2
+    },
+    {
+      "point": "The classification of companies may contain human error, because there was no scope for exhaustive research into each company.",
+      "stated_by_authors": true,
+      "quote": "without the scope for lengthy and exhaustive research into eac h company’s profile, the classification of companies is subject to reasonable human error.",
+      "page": 4
+    },
+    {
+      "point": "The classification of organisations from long membership lists may also contain human error.",
+      "stated_by_authors": true,
+      "quote": "the categorisation o f fossil fuel companies is subject to reasonable human error, in the context of the often extensive membership lists of hundreds of organisations analysed.",
+      "page": 5
+    },
+    {
+      "point": "Because of the double-counting rule, meetings with member organisations and with renewable associations may be undercounted.",
+      "stated_by_authors": true,
+      "quote": "the total number of meetings with organisations with one or more fossil fuel members may be hig her than the numbers given",
+      "page": 7
+    },
+    {
+      "point": "Classifications changed between the two halves (e.g. Enel) and the first-half results were not revised, so the two halves are not classified in exactly the same way.",
+      "stated_by_authors": true,
+      "quote": "the categorisatio ns of companies classed as fossil fuel companies as of May 2022 (and counted in the first half of the Commission, Dec 2019 to May 2022) were not retrospectively changed.",
+      "page": 4
+    },
+    {
+      "point": "The study covers EU Commission meetings, not COP or UNFCCC delegations. Searching the full text for COP, UNFCCC, delegate, observer and conflict of interest found nothing. Page 8 (the calculation table) has no extracted text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "European Commission meeting lists (Commissioners and cabinets)",
+      "what_it_is": "Published records of meetings with interest representatives, downloaded on 10/03/22, 04/05/22 and 15/05/24",
+      "page": 2
+    },
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "Source of entity lobbying expenditure, as of June 2024",
+      "page": 10
+    },
+    {
+      "name": "Fossil Free Politics definition of fossil fuel companies",
+      "what_it_is": "The campaign's criteria for what counts as a fossil fuel company, reused here",
+      "page": 4
+    },
+    {
+      "name": "Friends of the Earth Europe half-time analysis (June 2022)",
+      "what_it_is": "The earlier analysis whose method and classifications this report extends",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "whole source (2447 words). All 27 passages were read (pp.1-7, 9-11). Searched the full text for: defin, proxy, indicator, limitation, COP, UNFCCC, delegat, observer, conflict of interest, and the page 8 entry. Page 8 has no extracted text (blocks and tables are empty; it probably held the calculation table referred to on p.7). The search found no further passages beyond those already read. Author metadata in the text file reads 'Yvonne Lemmen' (probably the person who made the PDF, not the author), so authors are left empty. The year comes from the PDF metadata (published 2024-09-25)."
+}

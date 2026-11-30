@@ -1,0 +1,198 @@
+{
+  "id": "errichiello-2025-navigating-climate-policy-influence",
+  "citation": {
+    "authors": [
+      "Grazia Errichiello",
+      "Pasquale Marcello Falcone",
+      "Lilit Popoyan"
+    ],
+    "year": 2025,
+    "title": "Navigating climate policy: The influence of lobbying trends and narratives in Europe",
+    "venue_or_publisher": "Environmental Science and Policy 163, 103974 (Elsevier)",
+    "doi_or_url": "https://doi.org/10.1016/j.envsci.2024.103974",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How European lobbying has influenced the evolution of EU climate policies over time, and which strategies and discourses are emerging as central to shaping climate policymaking. It identifies leading lobbyists, analyses their narratives and assesses the type of pressure they exert (global/local, positive/negative).",
+  "data": "LobbyMap (InfluenceMap) profiles and scores for European companies and industry associations, combined with the EU Transparency Register (and LobbyFacts where an organisation is not in the Register) for lobbying budgets (updated to March 2024). LobbyMap information spans 2012 to March 2024. The dataset has about 201-202 organisations: 147 companies and 55 industry associations, mainly from the energy and transport sectors (p.4-5; p.8 gives 201 analysed, 146 corporations and 55 associations). 28 EU climate policies are coded, including 'UNFCCC-COP'. The organisation list is in Appendix B, which is supplementary material and is not in the text.",
+  "method": "Three steps. (i) Actor identification from LobbyMap, combined with EU Transparency Register data. (ii) Discourse and narrative analysis of LobbyMap text in MAXQDA, which produced three storylines. (iii) Pressure-source assessment using the LobbyMap influence score. Organisations scored A/B/D/E/F are classed as positive or negative, and C as neutral (119 of 201 are non-neutral). Organisations are classed as corporation or industry association, global or local by operational scope, and by sector. The 'most active' lobbyists are the top 10% (90th percentile) by the number of the 28 policies lobbied on: at least 9 policies for positive lobbying and at least 5 for negative.",
+  "definitions": [
+    {
+      "term": "negative lobbying",
+      "definition": "Efforts to weaken, delay or oppose one or more climate policies; organisations opposing specific policies.",
+      "quote": "“nega­ tive lobbying” refers to efforts aimed at weakening, delaying, or opposing one or more climate policies.",
+      "page": 1
+    },
+    {
+      "term": "positive lobbying",
+      "definition": "Organisations supporting favourable policies, meaning policies aimed at reducing greenhouse gases and increasing renewables.",
+      "quote": "In this paper we refer to positive lobbying to organizations supporting favorable policies, while negative lobbying denotes organizations opposing specific policies",
+      "page": 1
+    },
+    {
+      "term": "negative lobbying (climate)",
+      "definition": "Lobbying opposed to EU climate policy that aims at continued fossil fuel use and the abolition of taxes on it.",
+      "quote": "Negative lobbing opposes to EU climate policy, aiming at the use of fossil fuels and the abolition of any tax deriving from their use",
+      "page": 2
+    },
+    {
+      "term": "global pressure",
+      "definition": "Pressure exerted by organisations operating internationally, including outside Europe.",
+      "quote": "global pressure is exerted by organizations that operate on an international scale, including outside Europe.",
+      "page": 5
+    },
+    {
+      "term": "Global/Local (table variable)",
+      "definition": "The geographical scope of an organisation's interests: national/European (local) or global.",
+      "quote": "Global/Local: indicates the geographical scope of their influen­ ce—whether their interests are national/European, or global",
+      "page": 7
+    },
+    {
+      "term": "Type (table variable)",
+      "definition": "Whether the entity is a corporation or an industry association.",
+      "quote": "Type: specifies whether the entity is a corporation or an industry association.",
+      "page": 7
+    },
+    {
+      "term": "neutral organisation",
+      "definition": "An organisation with a LobbyMap influence score of C.",
+      "quote": "Organizations with an Influence score of C are considered neutral.",
+      "page": 8
+    },
+    {
+      "term": "discourse",
+      "definition": "Hajer et al. (2006): an ensemble of ideas, concepts and categories that gives meaning to phenomena.",
+      "quote": "“an ensemble of ideas, concepts, and categories through which meaning is given to social and physical phenomena",
+      "page": 5
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "direction of climate lobbying (positive/negative)",
+      "indicator": "LobbyMap influence score: A/B/D/E/F count as positive or negative, C as neutral",
+      "quote": "To discriminate between negative and positive pressure, only organizations with influence scores A/B/D/E/F were chosen.",
+      "page": 8
+    },
+    {
+      "concept": "lobbying activity / most active lobbyists",
+      "indicator": "Number of the 28 EU climate policies on which an organisation lobbied; top 10% threshold",
+      "quote": "To identify the most active lobbying entities, we analyzed the number of policies listed in Table 1 on which each orga­ nization lobbied.",
+      "page": 6
+    },
+    {
+      "concept": "lobbying resources",
+      "indicator": "Maximum declared lobbying budget in the EU Transparency Register, or LobbyFacts",
+      "quote": "Lobbying Budget: shows the maximum amount allocated for lobbying activities, as reported on the EU Transparency Register (updated to March 2024), or LobbyFacts",
+      "page": 7
+    },
+    {
+      "concept": "lobbying pressure of an organisation",
+      "indicator": "LobbyMap index score, based on direct lobbying, public campaigns and coalition-building",
+      "quote": "We used the index score present in LobbyMap, it gives us an evaluation of lobbying activity of each the organization.",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "25 organisations lobbied positively and none negatively on 'UNFCCC-COP' (Table 1).",
+      "quote": "UNFCCC-COP 25 0",
+      "page": 5
+    },
+    {
+      "claim": "The ETS draws the most lobbying (109 positive, 71 negative). CBAM is contested (30 positive, 36 negative). The Paris Agreement has 110 positive and 1 negative.",
+      "quote": "109 positive against 71 negative for the latter",
+      "page": 6
+    },
+    {
+      "claim": "Of the 201 organisations, 35 operate locally (8 corporations, 27 associations) and 166 globally (138 corporations, 28 associations). 49 lobby positively and 70 negatively.",
+      "quote": "of these 35 operate locally within Europe, including 8 corporations and 27 industry associations",
+      "page": 8
+    },
+    {
+      "claim": "59.86% of corporations in the dataset are members of associations that engage in negative lobbying.",
+      "quote": "Notably, 59.86 % of corporations in the dataset are members of associations that engage in negative lobbying.",
+      "page": 7
+    },
+    {
+      "claim": "Global negative lobbying predominates, driven by the energy, transport and metals & mining sectors, and higher budgets are linked to opposition.",
+      "quote": "higher lobbying budgets are linked to greater opposition to climate policies",
+      "page": 9
+    },
+    {
+      "claim": "The most active negative lobbyists include IOGP, PGNiG, Cefic, BusinessEurope, BASF and ArcelorMittal (Table 3).",
+      "quote": "Table 3 Most active lobbyists on climate policies – negative lobbying.",
+      "page": 7
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Relies on public data and disclosures, so it may miss informal or undisclosed lobbying and underestimate the total.",
+      "stated_by_authors": true,
+      "quote": "it relies on publicly available data and disclosures, potentially missing lobbying activities conducted through informal channels or not publicly dis­ closed.",
+      "page": 10
+    },
+    {
+      "point": "Influence scores rest on subjective assessments and public information.",
+      "stated_by_authors": true,
+      "quote": "the use of influence scores, based on subjective as­ sessments and public information, may not fully capture the nuanced strategies",
+      "page": 10
+    },
+    {
+      "point": "The dataset is biased towards larger, more transparent organisations.",
+      "stated_by_authors": true,
+      "quote": "the dataset may be biased towards larger, more transparent organizations",
+      "page": 10
+    },
+    {
+      "point": "Does not explore motivations or actual policy impact.",
+      "stated_by_authors": true,
+      "quote": "the study focuses on identifying and categorizing lobbying activities without deeply exploring motivations or actual policy impacts",
+      "page": 10
+    },
+    {
+      "point": "Lobbying budget is an imprecise measure of influence.",
+      "stated_by_authors": true,
+      "quote": "The lobbying budget is frequently used as an important factor, but it is not very accurate.",
+      "page": 6
+    },
+    {
+      "point": "LobbyMap information is time-heterogeneous (2012 to 2024).",
+      "stated_by_authors": true,
+      "quote": "Lobby Map contain time heterogeneous information, from 2012 to 2024 (until March).",
+      "page": 4
+    },
+    {
+      "point": "Reader's note: the organisation list (Appendix B) and the score details (Appendix D) are supplementary and are not in the text. Data are available only on request. Organisation totals are inconsistent (147+55=202 vs 201; 146 corporations on p.8). The study concerns EU policy lobbying, not COP delegations, and says nothing about badges or registration.",
+      "stated_by_authors": false,
+      "quote": "Data will be made available on request.",
+      "page": 11
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "LobbyMap (InfluenceMap)",
+      "what_it_is": "Scores about 750 of the largest companies and industry associations worldwide on the degree and direction of their climate lobbying (https://lobbymap.org/LobbyMapScores)",
+      "page": 4
+    },
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "Register of interest representatives lobbying EU institutions; source of lobbying budgets",
+      "page": 4
+    },
+    {
+      "name": "LobbyFacts",
+      "what_it_is": "Fallback source for lobbying budgets of organisations not in the Transparency Register",
+      "page": 7
+    },
+    {
+      "name": "Appendix B / Appendix D (supplementary)",
+      "what_it_is": "List of the organisations analysed, and influence score details; not in the text",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 28 of 98 passages, 3991 of 12124 words, from pages 1-2, 4-8, 10-12 of 12; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: UNFCCC, COP, delegat, observer, conflict of interest, defin, refers to, we understand, proxy, indicator, limitation, influence score, Appendix, threshold, fossil. As a result I also read pages 1-6 in full (including the omitted p.2-3 text and p.4-5 footnotes 4-6), p.6 (Table 1 discussion, Table 3 discussion, footnotes 7-8), p.8 (storylines S2/S3, section 4.3, footnote 9), p.9 (pressure matrix discussion, footnote 10, conclusion) and p.10-11 (policy implications, limitations, future research, data availability). Nothing found on COP delegations, observers, badges or conflict of interest, apart from 'UNFCCC-COP' as one coded policy in Table 1."
+}

@@ -1,0 +1,166 @@
+{
+  "id": "backstrand-2021-from-collaboration",
+  "citation": {
+    "authors": [
+      "Karin Bäckstrand",
+      "Jonathan Kuyper",
+      "Naghmeh Nasiritousi"
+    ],
+    "year": 2021,
+    "title": "From collaboration to contestation? Perceptions of legitimacy and effectiveness in post-Paris climate governance",
+    "venue_or_publisher": "Earth System Governance (Elsevier)",
+    "doi_or_url": "https://doi.org/10.1016/j.esg.2021.100115",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How UNFCCC governance arrangements for engaging non-state actors (SBI observer engagement rules and the Global Climate Action Agenda) affect non-state actors' perceptions of legitimacy and effectiveness, and whether deeper engagement produces collaboration or contestation among them.",
+  "data": "Non-state actor submissions to the UNFCCC: submissions to the SBI on enhancing the engagement of observers (2010, 2017, 2018) and submissions on the GCAA roadmap (2016). After state submissions were excluded: 16 (2010), 56 (2016), 43 (2017) and 8 (2018) documents. Taken from the UNFCCC submission portal (accessed 20 October 2020). The roughly 20 GCA submissions of mid-August 2020 are excluded.",
+  "method": "Qualitative document analysis. Submissions were read in full and coded in NVivo. First each was categorised by author type, using UNFCCC constituency (e.g. BINGO, ENGO, RINGO, YOUNGO). Then passages mentioning legitimacy dimensions (inclusion, transparency, procedural fairness, accountability) or effectiveness dimensions (output, outcome, impact) were coded. Results are reported as tables of trade-offs, with example submitters, and as the share of submissions per round that explicitly raise conflict of interest (Fig. 3). No classification of organisations as fossil fuel-linked, and no count of COP delegates.",
+  "definitions": [
+    {
+      "term": "non-state actors",
+      "definition": "Used broadly: NGOs, multinational corporations and sub-national bodies, in line with the UNFCCC term 'Non-Party Stakeholders'.",
+      "quote": "we refer to non-state actors in a broad sense, encompassing non-governmental organizations, multinational corporations, sub-national bodies consistent with the UNFCCC nomenclature concerning ‘Non-Party Stakeholders’",
+      "page": 1
+    },
+    {
+      "term": "observer constituencies (BINGO etc.)",
+      "definition": "UNFCCC observer participation is organised in constituencies based on the Rio 'major groups', including business and industry NGOs (BINGO). Each constituency self-organises around broadly clustered interests.",
+      "quote": "non-state actor participation is organized around nine constituencies: business and in­ dustry nongovernmental organizations (BINGO); environmental non- governmental organizations (ENGO)",
+      "page": 4
+    },
+    {
+      "term": "conflict of interest",
+      "definition": "As stakeholders' submissions frame it: the concern that an enhanced role for non-state actors admits private actors, such as the fossil fuel industry, whose profit aims contradict the Paris Agreement. The authors give no formal definition of their own.",
+      "quote": "risks admitting the views of private actors (such as the fossil fuel industry) whose commercial aims to maximize profits contradict the Paris Agreement",
+      "page": 8
+    },
+    {
+      "term": "legitimacy",
+      "definition": "Rule-making considered worthy of support even if abrogation would be relatively costless. Normative and sociological senses are distinguished.",
+      "quote": "legitimacy can be defined as rule-making that is considered worthy of support, even if abrogation would be relatively costless (Scharpf 1999)",
+      "page": 2
+    },
+    {
+      "term": "procedural legitimacy",
+      "definition": "Input and throughput legitimacy taken together.",
+      "quote": "perceptions of input and throughput legitimacy – which we call procedural legitimacy – matters",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "actor type (business vs. other)",
+      "indicator": "The UNFCCC constituency of the organisation that wrote a submission",
+      "quote": "they were categorized by who wrote the submission (cases represent type of non-state actor by constituency)",
+      "page": 6
+    },
+    {
+      "concept": "concern about conflict of interest",
+      "indicator": "Share of submissions per round that explicitly bring up conflict of interest",
+      "quote": "the percentage of submissions per each submission round that explicitly bring up the topic of conflict of interest",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Efforts to deepen non-state engagement in the UNFCCC are generating contestation between actors, not collaboration.",
+      "quote": "We find that efforts to deepen engagement is generating contestation between actors, not fostering collaboration.",
+      "page": 1
+    },
+    {
+      "claim": "Concern about conflict of interest rose sharply after the Paris Agreement. The only 2010 mention came from a BINGO submission, in a different context.",
+      "quote": "showing the sharp rise in these concerns after the signing of the Paris Agreement",
+      "page": 8
+    },
+    {
+      "claim": "Many actors, chiefly NGOs, are concerned about conflict of interest and call for rules of procedure that differentiate between observers by their interests.",
+      "quote": "calls on the UNFCCC to create rules of procedure that differentiate between observers based on their interests",
+      "page": 8
+    },
+    {
+      "claim": "Business submitters (e.g. Business Europe, IETA, USCIB, Global CCS Institute) argued against treating businesses differently from other observer groups.",
+      "quote": "Against treating businesses differently from other observer groups: Global CCS Institute (2017); Business Europe (2017); IETA (2017)",
+      "page": 7
+    },
+    {
+      "claim": "Venezuela and Ecuador (2016), followed by NGOs, called for a UNFCCC conflict-of-interest definition modelled on the WHO's framework for limiting tobacco industry access.",
+      "quote": "called for the UNFCCC to adopt a definition of conflict of interest that can be modelled on the World Health Organi­ zation’s (WHO) framework",
+      "page": 8
+    },
+    {
+      "claim": "The Women and Gender constituency reported committees where it has two seats while the Business and Industry constituency has up to 11.",
+      "quote": "the Women and Gender con­ stituency only has two seats while the Business and Industry constitu­ ency has up to 11 seats",
+      "page": 8
+    },
+    {
+      "claim": "After COP15 (2009), when observer numbers exceeded venue capacity, a quota system and a differential badge system were introduced for observers.",
+      "quote": "a quota system, and differ­ ential badge system, was introduced for the succeeding conferences in order to ensure manageable numbers of observers",
+      "page": 5
+    },
+    {
+      "claim": "More than 2,200 observer organisations have been accredited.",
+      "quote": "the number of accredited observer organizations has grown to more than 2200",
+      "page": 4
+    },
+    {
+      "claim": "One submission (University of California) said badge allocation was non-transparent and asked that organisation size be a criterion for allocating badges.",
+      "quote": "The size of the organization should be one criterion for the allocation of badges to ensure fairer representation",
+      "page": 7
+    },
+    {
+      "claim": "ENGOs worried about greenwashing by business demand stronger procedural norms for actors whose goals conflict with the UNFCCC mandate.",
+      "quote": "ENGOs who are concerned about greenwashing by the business sector and therefore demand stronger procedural norms",
+      "page": 9
+    }
+  ],
+  "limitations": [
+    {
+      "point": "No data on actors that chose not to join or that dropped out of the UNFCCC.",
+      "stated_by_authors": true,
+      "quote": "A limitation in our material is thus that we do not have data on those actors who have decided not to join or have dropped out of participating in the UNFCCC.",
+      "page": 6
+    },
+    {
+      "point": "Submitters self-select, so the views recorded may be more extreme and come from better-resourced actors.",
+      "stated_by_authors": true,
+      "quote": "these might be more ‘extreme’ views as those with more resources and strongly-held views are likely to make submissions",
+      "page": 6
+    },
+    {
+      "point": "No geographical analysis: the number of submissions is low and the author is not always clear.",
+      "stated_by_authors": true,
+      "quote": "The number of submissions is low and the author is not always clear.",
+      "page": 6
+    },
+    {
+      "point": "The study makes no causal claims and does not measure actual effectiveness.",
+      "stated_by_authors": true,
+      "quote": "We do not actually measure the effectiveness of the GCAA or the Paris Agreement more broadly.",
+      "page": 2
+    },
+    {
+      "point": "Relevance to this study: the source analyses policy submissions, not COP participant lists. It does not count business delegates or identify fossil fuel-linked organisations.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC submissions portal (submissions from non-Party stakeholders)",
+      "what_it_is": "The source of all observer submissions analysed",
+      "page": 8
+    },
+    {
+      "name": "Dambacher, Stilwell & McGee (2019), 'Clearing the air: avoiding conflicts of interest within the UNFCCC', J. Environ. Law",
+      "what_it_is": "Cited source on the call for a UNFCCC conflict-of-interest policy",
+      "page": 8
+    }
+  ],
+  "relevant_to": [
+    "context",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 30 of 95 passages, 3976 of 11671 words, from pages 1-11 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for: industry, corporat, defin, BINGO, badge, categori, limitation, fossil, lobby, proxy, indicator, footnote 12. As a result I read the unread passages on pages 2-10 (main text and footnotes 3-13, Tables 1-2, the Fig. 3 caption and the conclusions). The 'fossil' hits on pages 11+ were reference-list entries only."
+}

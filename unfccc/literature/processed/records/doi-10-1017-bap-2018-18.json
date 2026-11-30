@@ -1,0 +1,157 @@
+{
+  "id": "doi-10-1017-bap-2018-18",
+  "citation": {
+    "authors": [
+      "Christian Downie"
+    ],
+    "year": 2018,
+    "title": "Ad hoc coalitions in the U.S. energy sector: Case studies in the gas, oil, and coal industries",
+    "venue_or_publisher": "Business and Politics 20(4): 643-668, Cambridge University Press",
+    "doi_or_url": "https://doi.org/10.1017/bap.2018.18",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "What ad hoc coalitions are (their defining elements), and why business actors in the U.S. gas, oil and coal industries set them up instead of lobbying on their own or through formal industry associations. Studied through three cases from the Obama years.",
+  "data": "Mainly 71 semi-structured interviews, held 2014-2015, most of them face to face with senior executives and lobbyists from energy corporations and industry associations. Also coalition websites, testimony, newspaper articles and published works. Covers three U.S. federal policy contests, 2011-2016: America's Energy Advantage (gas exports), the CRUDE Coalition (crude oil exports) and the Partnership for a Better Energy Future (Clean Power Plan).",
+  "method": "Qualitative comparison of three cases. The cases were chosen because they are alike (Obama era, federal level, defending the status quo, large multinationals) but come from different industries (oil, gas, coal). Each coalition was tested against four defining elements drawn from Berry (1984), Pijnenburg (1998) and Mahoney (2007). The interviews were cross-checked against other primary and secondary sources. The paper does not classify or count delegates or organisations at any conference.",
+  "definitions": [
+    {
+      "term": "coalitions",
+      "definition": "Sets of actors who coordinate their efforts, to some degree, to advance common policy agendas. The author reports this as the general view in the literature.",
+      "quote": "coalitions are generally considered to be sets of actors who coordinate eﬀorts to some degree to advance common policy agendas.",
+      "page": 5
+    },
+    {
+      "term": "formal coalitions",
+      "definition": "Coalitions that keep lasting relationships among their members, coordinate their activities, and often work across several issues. Examples are industry, sectoral and economy-wide business associations.",
+      "quote": "At the formal end of the spectrum are coalitions that maintain durable relationships among their members, coordinate their activities, and often do so across multiple issues.",
+      "page": 5
+    },
+    {
+      "term": "ad hoc coalitions",
+      "definition": "Informal coalitions identified by four defining elements: informal structure, temporary duration, focus on a single issue, and autonomy of members.",
+      "quote": "ad hoc coalitions can be identiﬁed by four deﬁning elements, that is their informal structure; temporary duration; single-issue focus; and the autonomy of their members",
+      "page": 6
+    },
+    {
+      "term": "business actors",
+      "definition": "Instrumentally rational actors who use the information and resources available to them to pursue their commercial interests. The author reports this as the general view.",
+      "quote": "Business actors are generally considered to be instrumentally rational actors that use the available information and resources to pursue their commercial interests.",
+      "page": 7
+    },
+    {
+      "term": "fully integrated (oil and gas firms)",
+      "definition": "Firms that both produce oil and gas and refine crude oil into products.",
+      "quote": "many of these ﬁrms are fully integrated, which means that they produce oil and gas, but also reﬁne crude oil into products such as gasoline and diesel fuel oil.",
+      "page": 2
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "ad hoc coalition (as distinct from a formal association)",
+      "indicator": "No formal organisational structure or fixed membership; few obligations on members; no permanent buildings or staff (often run out of lobbying law firms' offices); disbands once the policy contest ends.",
+      "quote": "in many cases they do not have permanent buildings or staﬀ. Instead they tend to operate out of the oﬃces of existing law ﬁrms that lobby on behalf of business actors",
+      "page": 6
+    },
+    {
+      "term_note": "",
+      "concept": "principal business actors in oil and gas",
+      "indicator": "Ranking by annual revenue (Shell first) and by share of domestic oil production (ConocoPhillips).",
+      "quote": "Shell is the largest oil and gas corporation operating in the United States based on annual revenues",
+      "page": 2
+    },
+    {
+      "concept": "principal business actors in coal and utilities",
+      "indicator": "Coal companies ranked by production; investor-owned utilities ranked by market capitalisation.",
+      "quote": "made up the top three coal companies based on production",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "All three coalitions showed the four defining elements. None had a formal organisational structure, membership carried few obligations, and their offices, staff and online presence were wound up within two or three years.",
+      "quote": "none of the coalitions had a formal organizational structure and membership carried limited obligations.",
+      "page": 20
+    },
+    {
+      "claim": "The author identifies four reasons firms create ad hoc coalitions: an existing association takes a position they oppose; existing associations are not engaged enough on the issue; an entrepreneurial leader is willing to coordinate; or the issue cuts across firms and industries that do not normally align.",
+      "quote": "Four factors appear to be present. One is that business actors create an ad hoc coalition because existing coalitions adopt a position they do not support.",
+      "page": 21
+    },
+    {
+      "claim": "Industry associations with a mixed membership, such as AFPM, did not engage because they could not agree a common position.",
+      "quote": "existing coalitions were not suﬃciently engaged on the issue, because they could not reach a common position given the conﬂicting interests of their members.",
+      "page": 21
+    },
+    {
+      "claim": "The Partnership for a Better Energy Future, launched by the Chamber of Commerce and the National Association of Manufacturers, linked more than 200 coalitions across many sectors to oppose the Clean Power Plan.",
+      "quote": "It did so by tying together more than 200 coalitions including state and national associations from the mining, manufacturing, transport, farming, oil, and gas sectors",
+      "page": 18
+    },
+    {
+      "claim": "Ad hoc coalitions are harder to identify than formal associations, which have permanent buildings and staff. Some are set up in secret, with names that hide their agendas.",
+      "quote": "in some cases they are created in secret with names that obscure their agendas.",
+      "page": 3
+    },
+    {
+      "claim": "The author concludes that ad hoc coalitions are likely an important vehicle for incumbent fossil fuel firms trying to shape policy. Interviewees said such coalitions are becoming more common, which the author treats as a claim for future research to test.",
+      "quote": "ad hoc coalitions are likely to be an important vehicle for business actors in incumbent fossil fuel industries seeking to shape contemporary policy contests",
+      "page": 22
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Elite interviews carry a risk of bias. The author says this was reduced by cross-checking against other sources.",
+      "stated_by_authors": true,
+      "quote": "Although there are always risks of bias with such elite interviews,17 these were mitigated by cross checking against other primary and secondary sources.",
+      "page": 4
+    },
+    {
+      "point": "Little public data exists on these coalitions, so the study rests mainly on interviews.",
+      "stated_by_authors": true,
+      "quote": "given the limited publicly available data on these coalitions, I primarily relied on semi-structured interviews",
+      "page": 4
+    },
+    {
+      "point": "The findings apply only to cases with similar conditions, not to business behaviour everywhere.",
+      "stated_by_authors": true,
+      "quote": "while the ﬁndings will not be applicable to business behavior everywhere, they will be generalizable to cases that meet similar conditions.",
+      "page": 4
+    },
+    {
+      "point": "The four elements are a guide, not a strict rule. A coalition's characteristics cannot always be told apart precisely.",
+      "stated_by_authors": true,
+      "quote": "these four elements will be more useful as a guide than a rule for identifying coalitions.",
+      "page": 7
+    },
+    {
+      "point": "Only coalitions that were actually created were studied. Cases where none formed, or one fell apart, were not, and other contexts (small firms, state level) remain untested.",
+      "stated_by_authors": true,
+      "quote": "further empirical work is needed to consider whether the factors behind the creation of ad hoc coalitions are the same in diﬀerent contexts, such as small ﬁrms operating at the state level.",
+      "page": 22
+    },
+    {
+      "point": "The study is about U.S. domestic federal lobbying only. It does not cover COP, UNFCCC, delegations, observers, badges or conflict-of-interest rules, so its relevance to Q1 and context is indirect at most. Full-text search for these terms found nothing.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "U.S. fossil fuel industry associations named in the paper",
+      "what_it_is": "Associations the author names as the main ones for each industry: API, ANGA, IPAA (oil and gas); AFPM (refiners); American Coal Council and National Mining Association (coal); Edison Electric Institute (investor-owned utilities). Peak bodies: Business Roundtable, U.S. Chamber of Commerce, National Association of Manufacturers. These are named examples, not a systematic list.",
+      "page": 3
+    },
+    {
+      "name": "Heede (2014)",
+      "what_it_is": "Cited study that traces carbon dioxide and methane emissions to fossil fuel and cement producers (fewer than 100 companies account for two-thirds of emissions).",
+      "page": 1
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 40 of 119 passages, 3997 of 10286 words, from pages 1-12, 15-18, 22-25 of 26; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: COP, UNFCCC, delegat, observer, conflict of interest, classif, defin (including the ligature spelling 'deﬁn'), we understand, refers to, proxy, indicator, limitation, lobbyist, Table 1, elements, single-issue, temporary, limit, bias. No matches for COP, UNFCCC, delegation, observer, conflict of interest, classification, proxy or indicator. As a result, also read the full-text pages 1-7 and 17-22 (adding the parts of pages 2-3 and 5-7 and the pages 19-21 that the chunk file left out). Pages 13-14 were not read."
+}

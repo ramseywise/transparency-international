@@ -1,18 +1,18 @@
 # Research proposal: Business and fossil fuel presence in government delegations at COP31
 
-Drafted 25 November 2026 (version 7)
+Drafted 29 November 2026 (version 8)
 
-*Status: draft for comments, version 7, 25 November 2026. Version 6 went to the lead researcher on 25 November 2026; this version corrects the faults the study's independent check found in it, and the lead researcher's comments on version 6 will be merged in when they return. It is not approved. Decision numbers refer to the study's decision register; each change from version 6 is listed in the study's decision log.*
+*Status: draft for the lead researcher, version 8, 29 November 2026. It is not approved. It extends version 7 from the 28 EU delegations to all 194 Party delegations, the EU kept as a subgroup: a material change that needs renewed approval (section 8, question 6). Decision numbers refer to the study's decision register and decision log.*
 
 ## 1. Summary
 
-The study asks two questions of the delegations of the European Union and its Member States at COP31: how many delegates are affiliated with business, and how many of those are linked to the fossil fuel industry. Of the 34,809 registrations on Party and Party overflow badges, 3,821 are on the delegations of the EU and its Member States. They name about 1,500 organisations in self-declared free text, with no organisation type. The list records registrations, not people, and the study counts registrations.
+The study asks two questions of all 194 Party delegations at COP31: how many delegates are affiliated with business, and how many of those are linked to the fossil fuel industry. The European Union and its Member States are reported as a subgroup (3,821 registrations). The 34,809 registrations on Party and Party overflow badges name organisations in self-declared free text, with no organisation type. The list records registrations, not people, and the study counts registrations.
 
 Earlier counts, including Transparency International's for COP30, differ in what they count (3.4); no source read defines "business" for this purpose, so the definition here is the study's own (4.2).
 
 The method classifies organisations, not people. Each organisation is identified, then given separate attributes (kind, commercial activity, sector, state ownership, a flag for each kind of fossil fuel link), from which a fixed table gives business status. A language model finds the evidence for each organisation and, in a separate step, applies the written rules to it; subsamples of its labels are checked by people who do not see them (6.5).
 
-Section 8 sets out five questions and the further choices that need approval; no classification starts before the lead researcher replies.
+Section 8 sets out six questions and the further choices that need approval; no classification starts before the lead researcher replies.
 
 ## 2. Background and research questions
 
@@ -24,13 +24,13 @@ The brief distinguishes two badge types. A Party badge is "the official national
 
 **Question 1: "How many delegates come from business, and from which sectors?"**
 
-For the EU and each of its 27 Member States, the brief asks for a count of Party and Party overflow delegates whose home organisation is a business, by sector, with the two badge types shown separately, as a number and as a share of each delegation. Across all countries, "we could repeat the count if feasible", with priority to business on full Party badges.
+For the EU and each of its 27 Member States, the brief asks for a count of Party and Party overflow delegates whose home organisation is a business, by sector, with the two badge types shown separately, as a number and as a share of each delegation. Across all countries, "we could repeat the count if feasible", with priority to business on full Party badges. This proposal makes all countries the scope, still reporting the EU and each Member State (section 8, question 6).
 
 The brief defines business as "for-profit companies, industry and trade associations, consultancies, law firms, and financial institutions". It adds: "Could be interesting to count state-owned enterprises separately rather than as public sector. Exclude NGOs, universities, think tanks and media."
 
 **Question 2: "How many fossil fuel-linked delegates did EU countries invite?"**
 
-The brief sets three tiers:
+This proposal asks it of all delegations (question 6). The brief sets three tiers:
 
 - Tier 1 (direct fossil fuel interests): oil, gas and petrochemical companies, as well as fossil fuel infrastructure operators.
 - Tier 2 (partial fossil fuel exposure): utilities and companies operating in sectors with ongoing fossil fuel activities or dependencies.
@@ -56,11 +56,11 @@ Transparency International's analysis of COP30 sorted non-state participants int
 
 ### 3.4 What "fossil fuel-linked" has meant
 
-The counts most cited differ in what they count. A campaign coalition reports 2,456 fossil fuel lobbyists at COP28 and 1,773 at COP29. Its definition turns on intent: a person counts where it "can be reasonably assumed" they represent fossil fuel interests; a company counts where fossil fuels are a "significant" part of its business, meaning publicly declared; a trade association counts on any one of three criteria; finance, agribusiness and transport are not counted.[17][18][19][20][21] A related count finds 84 such delegates brought by nine EU governments to COP30,[22] and another 113 in the EU national delegations at COP29.[77] A peer-reviewed study took 2,347 delegates from the coalition's COP28 list, 3 per cent of 69,999, and checked them against its own sources.[25] Of the 339 people on the coalition's list who sat in national delegations at COP29, about 74 per cent (252) were affiliated with fully or partly state-owned companies and 23 per cent (81) with private companies or independent associations.[44] Trade associations are said to have a "lowest common denominator effect" on members' positions.[27] Consultancies are counted only where fossil fuel clients are "the overwhelming majority", with no figure given;[59] Transparency International's own declaration lists ties through "consultancy firms contracted by such industries", which a badge does not show.[28] Transparency International's count for COP30 found 63 delegates from 21 entities in the EU delegations,[23] and excluded steel and shipping.[24] The 84 and the 63 are not directly comparable: definitions, organisations and coverage all differ.[22][23] The UN secretariat's own partnership rules exclude, with conditional exceptions, entities "including but not limited to entities whose core products or core related services include fossil fuels"; they apply to the secretariat's partners, not to delegations.[115] Which criteria Transparency International applied at COP30 is a question for the lead researcher (section 8, question 3).
+The counts most cited differ in what they count. A campaign coalition reports 2,456 fossil fuel lobbyists at COP28 and 1,773 at COP29. Its definition turns on intent: a person counts where it "can be reasonably assumed" they represent fossil fuel interests; a company counts where fossil fuels are a "significant" part of its business, meaning publicly declared; a trade association counts on any one of three criteria; finance, agribusiness and transport are not counted.[17][18][19][20][21] A related count finds 84 such delegates brought by nine EU governments to COP30,[22] and another 113 in the EU national delegations at COP29.[77] A peer-reviewed study took 2,347 delegates from the coalition's COP28 list, 3 per cent of 69,999, and checked them against its own sources.[25] Of the 339 people on the coalition's list who sat in national delegations at COP29, about 74 per cent (252) were affiliated with fully or partly state-owned companies and 23 per cent (81) with private companies or independent associations.[44] Trade associations are said to have a "lowest common denominator" effect on members' positions.[27] Consultancies are counted only where fossil fuel business activities and services are "the overwhelming majority", with no figure given;[59] Transparency International's own declaration lists ties through "consultancy firms contracted by such industries", which a badge does not show.[28] Transparency International's count for COP30 found 63 delegates from 21 entities in the EU delegations,[23] and excluded steel and shipping.[24] The 84 and the 63 are not directly comparable: definitions, organisations and coverage all differ.[22][23] The UN secretariat's own partnership rules exclude, with conditional exceptions, entities "including but not limited to entities whose core products or core related services include fossil fuels"; they apply to the secretariat's partners, not to delegations.[115] Which criteria Transparency International applied at COP30 is a question for the lead researcher (section 8, question 3).
 
 ### 3.5 Methods of earlier counts and their limits
 
-The closest precedent to this study's method is the coalition's COP29 count: clean the list, match names against lists and registers, search the web for each organisation, have a language model judge with references, then fact-check by hand.[30] Its COP28 count matched by script and then checked line by line.[29] Transparency International's COP30 count used "AI assistance", and 12 of its 21 entities were in a database of corporate policy engagement[31] that leaves out think tanks and consultancies, cannot see undisclosed lobbying and reports no agreement between scorers.[86] Other counts describe their own sources and searches.[32] None of the counts cited here reports its accuracy.[72][73][74][75][76][77] At COP29 nearly 15 per cent of participants (over 6,200) gave no affiliation, more than 90 per cent of them on Party or overflow badges,[36] and about 10 per cent of Party badge holders were listed as unpaid advisers.[8] Registers miss part of what they record: the EU Transparency Register "is not legally binding" and in 2013 was estimated to cover "75 percent for business organizations and 60 percent for non-governmental organizations (NGOs)";[117] a study of US regulation warns that unreported contacts pose, in its words, "significant methodological problems for those who rely on lobbying registrations".[121] significant methodological problems for those who rely on lobbying registrations".[121] Further limits are stated by the authors or their critics: counts may run too high[34] or, by the coalition's own account, too low,[33] seven COP30 delegates could not be classified,[35] the lists rely on self-description,[46] and presence is not influence.[37][38][43][60][63]
+The closest precedent to this study's method is the coalition's COP29 count: clean the list, match names against lists and registers, search the web for each organisation, have a language model judge with references, then fact-check by hand.[30] Its COP28 count matched by script and then checked line by line.[29] Transparency International's COP30 count used "AI assistance", and 12 of its 21 entities were in a database of corporate policy engagement[31] that leaves out think tanks and consultancies, cannot see undisclosed lobbying and reports no agreement between scorers.[86] Other counts describe their own sources and searches.[32] None of the counts cited here reports its accuracy.[72][73][74][75][76][77] At COP29 nearly 15 per cent of participants (over 6,200) gave no affiliation, more than 90 per cent of them on Party or overflow badges,[36] and about 10 per cent of Party badge holders were listed as unpaid advisers.[8] Registers miss part of what they record: the EU Transparency Register "is not legally binding" and in 2013 was estimated to cover "75 percent for business organizations and 60 percent for non-governmental organizations (NGOs)";[117] a study of US regulation warns that unreported contacts pose, in its words, "significant methodological problems for those who rely on lobbying registrations".[121] Further limits are stated by the authors or their critics: counts may run too high[34] or, by the coalition's own account, too low,[33] seven COP30 delegates could not be classified,[35] the lists rely on self-description,[46] and presence is not influence.[37][38][43][60][63]
 
 ### 3.6 Influence and integrity
 
@@ -76,7 +76,7 @@ The literature on influence at the conferences, and on conflicts of interest in 
 | No study counts business registrations inside EU party delegations by sector[88] | Knowledge | The literature search, continuing |
 | A name on the list does not always identify one body (section 5) | Decision and empirical | Identity rules (6.1); names they do not settle stay unknown |
 
-The study claims no priority while the search is unfinished. The method literature gives precedents for correcting estimates made from model labels,[69][102][68] testing models against detailed coding rules[70][49] and comparing model and human labels.[71][50] It calls validation against human coding "essential",[100][106] finds that instruction wording changes labels and conclusions,[101][109] recommends results "robust to synonymous prompts",[110] and notes that one run cannot show whether it is typical.[105] Models are least reliable where people disagree;[103][110][112] one agreed with expert coders as often as they agreed with each other,[111] and two manuscripts report patterns the coders "had not accounted for".[107][108] None tests classifying organisations by sector or fossil fuel link. A guide on responsible corporate engagement was not obtained and NACE has not been read in full; no definition rests on either.
+The study claims no priority while the search is unfinished. The method literature gives precedents for correcting estimates made from model labels,[69][102][68] testing models against detailed coding rules[70][49] and comparing model and human labels.[71][50] It calls validation against human coding "essential",[100][106] finds that instruction wording changes labels and conclusions,[101][109] recommends results "robust to synonymous prompts",[110] and notes that one run cannot show whether it is typical.[105] Models are least reliable where people disagree;[103][110][112] on one of two measures (ideology), one agreed with expert coders as often as they agreed with each other,[111] and one manuscript reports patterns the coders "had not accounted for".[107] None tests classifying organisations by sector or fossil fuel link. A guide on responsible corporate engagement was not obtained and NACE has not been read in full; no definition rests on either.
 
 ## 4. Proposed definitions
 
@@ -173,25 +173,27 @@ For a claim that an organisation has reason to understate, an independent source
 
 ## 5. Data
 
-The registration list holds 34,809 registrations: 18,812 on party badges and 15,997 on overflow badges. The EU and its Member States form 28 delegations, with 3,821 registrations: 1,381 party and 2,440 overflow. Delegations range from 15 to 607 registrations; the EU's own has 271. These and the figures below come from the study's data profile and its list of numbers.
+The registration list holds 34,809 registrations on Party and Party overflow badges, from 194 delegations. The figures below are provisional, from the study's interim count, not checked by the expert.
 
-Of the 3,821 registrations, 3,799 name an organisation; the other 22 are blank, a placeholder, a generic term, a country or a person (6.3). The organisation names are typed in 1,599 different ways. Fixed cleaning rules reduce these to 1,582; matching names that are identical once cleaned gives 1,507; and six automatic merges give 1,501 organisations, government bodies included, of which 840 have a single registration.
+Nineteen overflow rows repeat a person on the same delegation's Party badge and are counted once, giving 34,790 delegates. Of these, 32,455 name an organisation and 2,335 do not (6.3).
 
-Two problems of identity remain, measured in registrations, as shares of the 3,799 that name an organisation. There are 108 pairs of similar names awaiting review, involving 137 organisations and 529 registrations (13.9 per cent); if every pair were accepted, 1,421 organisations would remain and 146 registrations would change organisation. There are 122 acronyms, covering 390 registrations (10.3 per cent). Together the two problems touch 919 registrations (24.2 per cent), in 23 of the 28 delegations. The number to classify is therefore between 1,421 and 1,501 before government bodies are set aside; the figure of about 1,250 used for planning leaves them out and is an estimate, not a count.
+So far, 6,670 delegates have a kind of organisation from a classified record and 17,796 from a name rule only (6.1); for 7,837 the kind is not yet known (this includes research bodies, whose kind the name leaves open). Business and fossil fuel results are interim and are left out, so that no definition is set after seeing them.
 
-One person is listed twice on the same badge type, and no person holds both badge types for one country; all 3,821 rows are counted as registrations, not as distinct people. Title, department and relation fields are not used to classify.
+The EU and its Member States form 28 delegations with 3,821 registrations (1,381 party, 2,440 overflow), about 1,500 organisations once cleaned; the data profile describes their open identity questions.
+
+Registrations are counted, not distinct people. Title, department and relation fields are not used to decide what an organisation is; for a delegate who names no organisation, the role rules give a kind from the title or department (444 delegates). It is counted on its own line, at low confidence, in a column beside the blank, never in place of it (rule 5).
 
 ## 6. Method
 
 ### 6.1 Preparing the data and resolving identity
 
-Cleaning is done by code, logged, and keeps the original text. Identity is a step of its own, under nine written rules (decision 37) covering legal entities, parents, brands, branches and subsidiaries, joint ventures, holding companies, mergers, shared acronyms and bodies in two delegations. Ambiguous cases are reviewed by a person, the largest first. Each organisation receives a stable identifier, and the unresolved share is reported for each delegation.
+Cleaning is done by code for all delegations, logged, and keeps the original text. Written name rules (a ministry or embassy named outright, for example) set only the kind of organisation, at low or medium confidence, beside the original, and are tested against classified records. Identity is a step of its own, under nine written rules (decision 37) covering legal entities, parents, brands, branches and subsidiaries, joint ventures, holding companies, mergers, shared acronyms and bodies in two delegations. Ambiguous cases are reviewed by a person, the largest first. Each organisation receives a stable identifier, and the unresolved share is reported for each delegation.
 
 ### 6.2 Evidence
 
 Each organisation goes through six steps, one at a time. The first four find and store evidence; the last two classify it.
 
-1. **Search.** The search is given only the organisation's name as written, its country and its variant spellings. It starts from a fixed list of sources (the national company register, open registers of companies, annual reports and the EU Transparency Register), then searches the web in the language of the nominating country and in English, to a stated minimum (decision 44). The financing databases for tier 3 are approved by the lead researcher (decision 6). Each search, its language, and each source tried, reached or refused is logged, and unknowns are reported by language.
+1. **Search.** The search is given only the organisation's name as written, its country and its variant spellings. It starts from a fixed list of sources (the national company register, open registers of companies, annual reports and the EU Transparency Register), then searches the web in the language of the nominating country and in English, to a stated minimum (decision 44). Code runs these searches and saves the pages; a model then reads them, and an agent search takes the cases that code cannot settle. The financing databases for tier 3 are approved by the lead researcher (decision 6). Each search, its language, and each source tried, reached or refused is logged, and unknowns are reported by language.
 2. **Store.** Each page used is saved with its address, the time it was retrieved and an archived copy with a hash, so that anyone can later see exactly what was read.
 3. **Quote.** The model reads the stored pages and copies the passages that show what the organisation is, who controls it and what it does, with the claim each supports, the evidence level (A to E), its independence, language and any translation (decision 38).
 4. **Check the quotes.** Code checks that each quotation appears word for word in the stored page. A further check asks whether the quotation states the claim, about the matched organisation, for the required period; a claim that fails goes to unknown.
@@ -202,7 +204,7 @@ Steps 1 to 3 and step 5 are separate runs of one model; the model and version ac
 
 ### 6.3 Missing organisations
 
-The 22 registrations that name no organisation stay in the total. The proposed procedure, for a blank or generic affiliation only, searches public pages for the person's employer and records only the employer and the source address, in a column of its own beside the original; it uses no logged-in pages, and a match needs two agreeing details. Whether it is used is a decision for the lead researcher, after Transparency International's data-protection lead has reviewed it (decisions 41 and 11).
+The 2,335 delegates who name no organisation (11 in the EU subgroup) stay in the total. The proposed procedure, for a blank or generic affiliation only, searches public pages for the person's employer and records only the employer and the source address, in a column of its own beside the original; it uses no logged-in pages, and a match needs two agreeing details. It is run last, after every name and role rule, within a limited budget (decision log, 30 November 2026): the title is used first, and only where it does not identify the employer is the person looked up. Delegates it does not settle are reported as having no organisation, or a kind from title or department where the role rules give one. Its use needs the lead researcher's confirmation and TI's data-protection review.
 
 ### 6.4 Checks
 
@@ -221,17 +223,17 @@ People check the model's work on four sets. The pilot and the fixed test set are
 
 The full validation design, which measures accuracy on the whole run (its sample, weights and intervals), is approved separately at the validation stage, before any result is published.
 
-Shares are out of all registrations (decision 14); unknowns stay in the total, with bounds never called a confidence interval. Classification error, coverage and sampling are reported as three separate uncertainties. Coverage, meaning the share of organisations resolved, is reported by delegation, by language and by badge type. Tier 2B is shown in both variants side by side (decision 35), with associations, consultancies and the EU delegation on lines of their own (decisions 33, 34 and 10). A leave-one-delegation-out check shows whether one delegation drives the result.
+Shares are out of all registrations (decision 14); unknowns stay in the total, with bounds never called a confidence interval. Classification error, coverage and sampling are reported as three separate uncertainties. Coverage, meaning the share of organisations resolved, is reported by delegation, by language and by badge type. Tier 2B is shown in both variants side by side (decision 35), with associations, consultancies and the EU delegation on lines of their own (decisions 33, 34 and 10). Results for non-EU delegations are shown apart from the EU subgroup, marked by how they were made, until both use the same method. A leave-one-delegation-out check shows whether one delegation drives the result.
 
 The study produces one table with a row per organisation, to which registrations join, so the count can be re-run under another definition without new searches; its publication belongs with decision 18.
 
 ## 7. Use of a language model
 
-A language model reads sources, looks up and classifies organisations, and drafts text from the tables; counting, matching, sampling and statistics are ordinary code. It is used because of scale (between 1,421 and 1,501 organisations, no type in the data, no labelled list from an earlier conference) and treated as an assistant whose work is measured, not as an authority.
+A language model reads sources, looks up and classifies organisations, and drafts text from the tables; counting, matching, sampling and statistics are ordinary code. It is used because of scale (34,809 registrations from 194 delegations, no type in the data, no labelled list from an earlier conference) and treated as an assistant whose work is measured, not as an authority.
 
 - **Finding evidence is kept apart from classifying it:** a step with no web access classifies from the stored evidence (6.2, step 5) and cites the rule it applies, so the two kinds of error can be told apart.
 - **Code decides what a fixed rule can:** exact name matches, precedence between flags, overall confidence.
-- **Every run is recorded:** model and version, instructions, searches, pages, settings, date, retries and manual fixes; one version throughout.
+- **Every run is recorded:** model and version, instructions, searches, pages, settings, date, retries and manual fixes, with the codebook version of each record; results from different versions are never added together.
 - **Repeatability, validity and coverage are measured separately** (6.4, 6.5). Instructions are tuned on the fixed test set of 50 (one source suggests 100 to 200[67]), never on the pilot or the validation sample.
 
 The risks that arise from the model itself, and the control for each:
@@ -247,7 +249,7 @@ The risks that arise from the model itself, and the control for each:
 
 ## 8. Questions for the lead researcher
 
-Questions 1 to 4 are needed before the pilot, question 5 only before publication; the section named holds the detail.
+Questions 1 to 4 and 6 are needed before the pilot, question 5 only before publication; the section named holds the detail.
 
 1. **Which borderline organisations count as business?** The brief settles the clear cases (4.2). For the rest, the table in 4.2 proposes a side for each case, such as public-law chambers, public development banks and cooperatives, and counts each on its own line, so the total can be recalculated. *Question:* does any fall on the wrong side for Transparency International? *Recommendation:* accept them; 4.2 gives the alternative for each.
 
@@ -258,6 +260,8 @@ Questions 1 to 4 are needed before the pilot, question 5 only before publication
 4. **How accurate must the pilot be before the full run?** In the pilot, a sector expert classifies 50 organisations drawn at random, without seeing the model's answers (6.5). The proposed standard, for business and for any fossil fuel tier: at least 90 per cent of the model's labels agree with the expert; the model finds at least 80 per cent of the cases the expert identifies; and no more than 20 per cent of the 50 are unknown. Figures by tier are indicative. If the pilot falls short, the codebook is revised and re-run on a new random sample. *Question:* are these levels right? *Recommendation:* as proposed; they are this study's own, as no earlier count reports its accuracy (3.5).
 
 5. **Will organisations be named?** Whether organisations classified as fossil fuel-linked are named in the report, and if so whether each is first offered the chance to respond. No recommendation is made; this is a matter of Transparency International's practice.
+
+6. **Which delegations are in scope?** The brief asks Question 2 of EU countries, and the all-country count only "if feasible" (section 2); version 7 covered the 28 EU delegations. *Question:* all delegations, or the EU only (decision 16)? *Recommendation:* all delegations, with non-EU results shown apart until both use the same method (6.5). *Decided 29 November 2026 (user): all 194 delegations, for the lead researcher to confirm with this version.*
 
 **Further choices that need the lead researcher's approval,** each with a recommendation in the section named: the sector scheme (4.3); whether coal counts in tier 1 (4.5, decision 32); the rule for subsidiaries (4.5, decision 8); whether the EU's own delegation is reported with the Member States (decision 10); the order in which evidence is ranked (4.7); the variant of tier 1 used for the headline (4.5); and, at the validation stage, the design of the validation sample.
 
@@ -299,7 +303,7 @@ Each note gives the full reference and the page, section or paragraph.
 24. Transparency International 2026, "COP Talks", section "Methodology".
 25. Xie and others 2025, sections "COP28 delegation", "Paths of interest group access to COP28" and "Interest group identification". The 3 per cent is the source's own rounding.
 26. Gverdtsiteli 2025, *Fuelling Delay*, p. 8.
-27. InfluenceMap 2025, "European Industry", Executive Summary ("lowest common denominator effect"); section "Corporate Climate Policy Engagement in the EU from 2019-2025" ("most negative voices"); table "How Europe's Key Industry Associations Compare on Climate Policy Engagement" (sector labels).
+27. InfluenceMap 2025, "European Industry", Executive Summary ("lowest common denominator"); section "Corporate Climate Policy Engagement in the EU from 2019-2025" ("most negative voices"); table "How Europe's Key Industry Associations Compare on Climate Policy Engagement" (sector labels).
 28. Transparency International 2025, "Climate Summit or Industry Trade Fair?", para. 27, section "Petrobras".
 29. Kick Big Polluters Out 2023, paras 44 to 46.
 30. Kick Big Polluters Out 2024, paras 28 to 35.

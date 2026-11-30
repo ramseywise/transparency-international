@@ -1,0 +1,170 @@
+{
+  "id": "doi-10-1162-glep-a-00556",
+  "citation": {
+    "authors": [
+      "Barbara Saerbeck",
+      "Mareike Well",
+      "Helge Jörgens",
+      "Alexandra Goritz",
+      "Nina Kolleck"
+    ],
+    "year": null,
+    "title": "Brokering Climate Action: The UNFCCC Secretariat between Parties and Non-Party Stakeholders",
+    "venue_or_publisher": "Global Environmental Politics (pre-publication manuscript)",
+    "doi_or_url": "https://doi.org/10.1162/glep_a_00556",
+    "type": "journal article (author manuscript)",
+    "peer_reviewed": "yes"
+  },
+  "question": "What role the UNFCCC secretariat plays in global climate governance: where it sits in the UNFCCC stakeholder network, and how it deals with parties and non-party stakeholders. In particular, whether it acts as a knowledge or policy broker.",
+  "data": "A large-N survey of organisations in global climate governance, run September 2015 to March 2016. Respondents were found through lists of COP participants from earlier years, then by snowball. 2474 people received it and 769 answered at least partly (31% response rate). The network has 1021 nodes and 1834 ties. Also 33 interviews (7 secretariat staff, 18 party stakeholders, 8 non-party stakeholders including business representatives), done 2015-2018 during and between COP 21 and COP 23, plus document analysis (ENB, TWN updates, UNFCCC pages).",
+  "method": "Social network analysis. Two survey questions (close cooperation, and receiving trustworthy information, both over the last 12 months) were combined into one undirected network. The secretariat's position was measured with betweenness and eigenvector centrality, and the top 25 actors are listed by actor type. Respondents assigned their own actor group. The figures use five types: international organisation, government, research, NGO and business. In a robustness check, UNFCCC and the secretariat were merged into one actor. Semi-structured interviews and documents were used to check the network results.",
+  "definitions": [
+    {
+      "term": "non-party stakeholder",
+      "definition": "Reported definition from a secretariat member: any non-governmental actor who wants to contribute to the process",
+      "quote": "Defined as “anybody who is not a governmental actor and wants to contribute to the process” (Interview 6) by a member of the secretariat",
+      "page": "The Climate Secretariat and Non-Party Stakeholders"
+    },
+    {
+      "term": "actor type (incl. business)",
+      "definition": "Five actor types used in the network figures; business is one category. The paper gives no rule for what counts as business.",
+      "quote": "The node color represents the actor type: international organizations = blue, government = green, research = red, NGOs = pink, business = orange.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network (Figure 1 note)"
+    },
+    {
+      "term": "betweenness centrality",
+      "definition": "How often an actor lies on the shortest path between two other actors; used as a measure of broker potential",
+      "quote": "It is calculated by counting how often an actor lies on the shortest path between two other actors.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "term": "eigenvector centrality",
+      "definition": "How well an actor is connected to other well-connected actors",
+      "quote": "it shows us how well an actor is connected to other well‐connected actors.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "term": "knowledge/policy broker",
+      "definition": "An actor who brings parties together and mediates information among actors who lack access to or trust in one another",
+      "quote": "actors possessing a brokerage position “bring parties together” and create an “enabling environment” (Lepoutre et al. 2007, p. 10) among actors who lack “access to or trust in one another”",
+      "page": "The Climate Secretariat as Knowledge Broker?"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "actor group membership (e.g. business)",
+      "indicator": "The survey respondent's own statement of which actor group they represent",
+      "quote": "UNFCCC stakeholders were asked, amongst other, to indicate the actor group they represent.",
+      "page": "Methodological approach and data sources"
+    },
+    {
+      "concept": "organisations in the field of global climate governance (sampling frame)",
+      "indicator": "Appearing on lists of participants at earlier COPs",
+      "quote": "Respondents were identified through lists of COP participants in previous years.",
+      "page": "Methodological approach and data sources"
+    },
+    {
+      "concept": "broker potential / influence of the secretariat",
+      "indicator": "Betweenness and eigenvector centrality in the survey-based network, and the type of information the secretariat supplies",
+      "quote": "Betweenness centrality is often described as a measure to assess an actor’s broker potential within a specific network.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "On both centrality measures the UNFCCC ranks fourth and the secretariat sixth in the stakeholder network.",
+      "quote": "For both centrality measures, the UNFCCC ranks fourth and the UNFCCC secretariat sixth (see table 1).",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "claim": "When UNFCCC and the secretariat are merged into one actor, it scores highest on both measures.",
+      "quote": "In the adapted stakeholder network, the climate secretariat obtains the highest scores for both betweenness and eigenvector centrality.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "claim": "The other highly central actors are international organisations, NGOs and government agencies. One business-type actor (UIC) appears in the betweenness top 25.",
+      "quote": "Other actors with high scores for both measures are international organizations such as the United Nations Development Program (UNDP), the United Nations Environment Program (UNEP), globally-active NGOs",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network (Table 1)"
+    },
+    {
+      "claim": "The secretariat mainly provides procedural information, but policy-relevant information is the second most common answer across actor types.",
+      "quote": "Among all actor types, policy relevant information was the second most common answer, ranging from 24 per cent for IOs to almost 30 per cent for NGOs.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "claim": "Party and non-party stakeholders are about equally represented in the secretariat's egocentric network.",
+      "quote": "We can see that party and non-party stakeholders are almost equally represented.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "claim": "To apply for a side event or exhibit slot, states must formally collaborate with an observer organisation.",
+      "quote": "states are formally required to collaborate with an observer organization in order to apply via the climate secretariat for a side event and/or an exhibit slot.",
+      "page": "The Climate Secretariat as Communication Hub between Party and Non-Party Stakeholders"
+    },
+    {
+      "claim": "Non-party stakeholders are eager to register as observers and to organise side events.",
+      "quote": "Non-party stakeholders are very keen to register and participate as observers in UNFCCC negotiations and to organize side events",
+      "page": "The Climate Secretariat as Communication Hub between Party and Non-Party Stakeholders"
+    },
+    {
+      "claim": "The secretariat appears to be moving from a neutral, instrumental stance to a proactive and influential role.",
+      "quote": "the climate secretariat may gradually be moving from a rather neutral and instrumental stance to playing a proactive and influential role in international climate governance.",
+      "page": "Conclusion"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Respondents may have mixed up the UNFCCC and the secretariat. The authors kept them as separate actors so as not to over-interpret the data.",
+      "stated_by_authors": true,
+      "quote": "Some respondents, however, might not have clearly distinguished between the UNFCCC as a treaty regime and the climate secretariat as an international bureaucracy.",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network"
+    },
+    {
+      "point": "The authors call their conclusions about how the secretariat connects with others preliminary.",
+      "stated_by_authors": true,
+      "quote": "allowed us to draw preliminary conclusions about the ways in which it connects with other stakeholders",
+      "page": "Conclusion"
+    },
+    {
+      "point": "Response rate was 31%, and the sample came from earlier COP participant lists plus snowballing. The authors report these facts but do not discuss them as a limitation.",
+      "stated_by_authors": false,
+      "quote": "The survey was received by 2474 persons of which 769 answered at least partially, representing a 31 percent response rate.",
+      "page": "Methodological approach and data sources"
+    },
+    {
+      "point": "Actor type, including business, comes from respondents' own reports, with no stated rule or check. There is no fossil-fuel category, and the paper does not count business presence in COP delegations.",
+      "stated_by_authors": false,
+      "quote": "UNFCCC stakeholders were asked, amongst other, to indicate the actor group they represent.",
+      "page": "Methodological approach and data sources"
+    },
+    {
+      "point": "The source text is a pre-publication manuscript converted from Word, with no page numbers. Locations are given as section headings, and wording may differ from the published article.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Lists of COP participants (earlier years)",
+      "what_it_is": "UNFCCC participant lists used to find survey respondents",
+      "page": "Methodological approach and data sources"
+    },
+    {
+      "name": "Original survey-based UNFCCC stakeholder network dataset (2015-2016)",
+      "what_it_is": "The authors' own network of 1021 nodes and 1834 ties from 769 survey responses",
+      "page": "Methodological approach and data sources"
+    },
+    {
+      "name": "Table 1 and Appendices 1-2",
+      "what_it_is": "Top 25 stakeholders by betweenness and eigenvector centrality with actor type, and the robustness check with UNFCCC and the secretariat merged",
+      "page": "The Climate Secretariat within the UNFCCC Stakeholder Network; Appendix"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 29 of 75 passages, 3970 of 8971 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text Grep for: business, fossil, delegat, observer, lobby, industr, corporat, classif, actor type, limitation, defin, we understand, refers to, proxy, indicator, response rate, respondent, categor, caveat, bias; and for conflict of interest, badge, registration, accredit, COP participant, participant list, survey. Extra passages read as a result: paras 1-41 (title through Methodological approach, including para 29 on the survey and response rate), para 170 (Table 1 entry UIC = Business), paras 193-219 (network results, non-party stakeholder sections, Conclusion). No match for fossil, lobby, corporat, classif, badge or accredit outside references. The references list was not read in full."
+}

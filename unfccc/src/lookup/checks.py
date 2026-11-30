@@ -10,8 +10,9 @@ from __future__ import annotations
 import datetime as dt
 import re
 
+from web.pages import normalise, quote_on_page
+
 from .codebook import Codebook
-from .pages import normalise, quote_on_page
 
 STATUSES = ("confident", "uncertain", "abstained", "confirmed negative", "failed")
 SOURCE_TYPES = ("registry", "published list", "independent", "self-description")

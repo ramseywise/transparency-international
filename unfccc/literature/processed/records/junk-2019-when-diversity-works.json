@@ -1,0 +1,180 @@
+{
+  "id": "junk-2019-when-diversity-works",
+  "citation": {
+    "authors": [
+      "Wiebke Marie Junk"
+    ],
+    "year": 2019,
+    "title": "When Diversity Works: The Effects of Coalition Composition on the Success of Lobbying Coalitions",
+    "venue_or_publisher": "American Journal of Political Science (Wiley, on behalf of Midwest Political Science Association)",
+    "doi_or_url": "https://doi.org/10.1111/ajps.12437",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether and when the composition (diversity) of active lobbying coalitions raises their lobbying success, and whether issue salience among advocates moderates that effect.",
+  "data": "GovLis Project data on 50 policy issues (10 per country) in Denmark, Germany, the Netherlands, Sweden and the UK. Issues drawn quasi-randomly from public opinion polls held 2005-2010. Advocates found through media coding (two newspapers per country, up to 4 years), interviews with policy makers (82% of issues) and consultation desk research: 1,667 actors, 1,410 surveyed, 478 responded. 153 coalitions reported, 130 distinct, 122 analysed across 37 issues. Lobbying expenses from the EU Transparency Register. Replication data on Harvard Dataverse.",
+  "method": "An online survey asked advocates whether they had formally cooperated with others on the issue (joint campaigns or coordinated approaches to policy makers) and to name up to nine partners. The named partners were cleaned and coded into five actor types; inter-coder reliability test with two coders, Krippendorff's alpha .93. Diversity measured as inverse HHI and as a categorical 'Bedfellows' variable. Success = binary preference attainment at end of observation period. Logistic regression with salience interaction; multilevel robustness checks; advocate-level models (N = 418).",
+  "definitions": [
+    {
+      "term": "signaling coalitions (active lobbying coalitions)",
+      "definition": "Coalitions that jointly campaigned in public or approached policy makers in a coordinated way on a specific issue.",
+      "quote": "“signaling coalitions,” meaning coalitions that jointly campaigned in public or concertedly approached policy makers.",
+      "page": 5
+    },
+    {
+      "term": "advocates",
+      "definition": "Interest groups, firms and experts who made statements on the policy issue in the media.",
+      "quote": "media coverage on each issue was coded to identify advocates, meaning interest groups, firms, and experts, who made statements on the specific policy issue in the media venue.",
+      "page": 6
+    },
+    {
+      "term": "actor types (five-category classification)",
+      "definition": "Coalition members coded as (1) Business Associations and Firms; (2) Trade Unions and Occupational Associations; (3) Hobby, Identity, and Religious Groups; (4) Public Interest Groups; (5) Experts, Think Tanks, and Institutional Associations.",
+      "quote": "(1) Business Associations and Firms; (2) Trade Unions and Occupational Associations; (3) Hobby, Identity, and Religious Groups; (4) Public Interest Groups; and (5) Experts, Think Tanks, and Institutional Associations.",
+      "page": 7
+    },
+    {
+      "term": "Strange Bedfellows",
+      "definition": "A coalition that includes Business Associations and Firms plus at least one of the four non-business actor types.",
+      "quote": "Strange Bedfellows (1), meaning coalitions including Business Associations and Firms and at least one of the other four nonbusiness actor types.",
+      "page": 7
+    },
+    {
+      "term": "Nonbusiness Bedfellows",
+      "definition": "A coalition of at least two of the four non-business actor types.",
+      "quote": "Nonbusiness Bedfellows (2), meaning coalitions between at least two of the four nonbusiness actor types (types 2 to 5 above).",
+      "page": 7
+    },
+    {
+      "term": "lobbying success",
+      "definition": "Binary preference attainment: the policy at the end of the observation period matches the coalition's reported position.",
+      "quote": "a binary variable noting whether the resulting policy at the end of the observation period is in line with the position on the issue reported by the survey respondent.",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "business presence in a coalition",
+      "indicator": "Share of named coalition members coded as Business Associations and Firms (0 to 1)",
+      "quote": "operationalized as the share of named coalition members that are classified as Business Associations and Firms and ranges from 0 (no business members) to 1 (only business members).",
+      "page": 8
+    },
+    {
+      "concept": "lobbying budget / financial resources",
+      "indicator": "Lobbying expenses reported in the EU Transparency Register, summed over coalition members and logged",
+      "quote": "lobbying expenses reported in the European Union Transparency Register are used as a proxy for the lobbying budgets of all coalition members.",
+      "page": 8
+    },
+    {
+      "concept": "coalition diversity",
+      "indicator": "Inverse Herfindahl-Hirschman Index over the five actor types",
+      "quote": "Diversity (inverse HHI) is the inverse of the Herfindahl–Hirschman Index (HHI), which was originally used as a measure of market concentration.",
+      "page": 7
+    },
+    {
+      "concept": "advocacy salience",
+      "indicator": "Average number of lobbying actors active on the issue per year, logged",
+      "quote": "salience in the lobbying community is measured by the average number of lobbying actors active on the issue in outside and inside lobbying venues",
+      "page": 7
+    },
+    {
+      "concept": "coalition membership",
+      "indicator": "Survey self-report of formal cooperation and named partners (up to nine)",
+      "quote": "The sub-sequent survey question asked the respondent to name the members of the formal coalition. Up to nine cooperation partners could be entered in free text boxes.",
+      "page": 6
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Salience moderates the effect of diversity: on less salient issues homogenous coalitions succeed more often; on more salient issues diverse coalitions succeed more often.",
+      "quote": "On less salient issues, homogenous coalitions are more likely to succeed, whereas the effect reverses with higher salience, where diverse coalitions are more successful.",
+      "page": 1
+    },
+    {
+      "claim": "No evidence of a business bias at coalition level: diverse coalitions with business did no better than those without business.",
+      "quote": "there is no evidence that there is a business bias at the level of advocacy coalitions, with higher responsiveness to coalitions that include business actors.",
+      "page": 11
+    },
+    {
+      "claim": "Neither the share of business members nor pooled financial resources had a significant effect.",
+      "quote": "Neither the Share of Business actors in the coalition nor the pooled financial resources reveal a significant effect in any of the models.",
+      "page": 11
+    },
+    {
+      "claim": "36% of respondents reported being in a formal coalition on the issue.",
+      "quote": "In all, 36% of respondents reported to have been in a formal coalition on the issue and entered the composition of 153 coalitions.",
+      "page": 6
+    },
+    {
+      "claim": "The author argues (interpretation, not a direct finding) that homogenous coalitions' advantage on low-salience issues points to a risk of policy capture.",
+      "quote": "this is a problematic pattern for democracy, as it points to a higher likelihood of policy capture when the external pressure of high existing advocacy salience is lacking.",
+      "page": 13
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Non-response bias cannot be ruled out.",
+      "stated_by_authors": true,
+      "quote": "Although nonresponse biases cannot be ruled out, SI Table B.2 gives no indication of bias in relation to the dependent variable of preference attainment at the advocate level.",
+      "page": 6
+    },
+    {
+      "point": "Coalitions are hard to observe; data on active cooperation is partly private and leaves no traces, so a survey was needed.",
+      "stated_by_authors": true,
+      "quote": "Capturing, in addition to these, active cooperation between actors requires collecting even more information, some of which is private, as coalitions do not always leave traces.",
+      "page": 5
+    },
+    {
+      "point": "Financial resources were proxied by EU Transparency Register expenses, because the survey captured only the respondent's resources.",
+      "stated_by_authors": true,
+      "quote": "Since our online survey only captured resources of the survey respondent, not by all coalition members",
+      "page": 8
+    },
+    {
+      "point": "Cleaning rules: politicians/parties excluded; plural entries counted conservatively as two partners.",
+      "stated_by_authors": true,
+      "quote": "A conservative rule was applied that this means two partners, whose group type was coded.",
+      "page": 6
+    },
+    {
+      "point": "Subsamples (status quo vs change) too small to test separately; conclusions limited to the pooled sample.",
+      "stated_by_authors": true,
+      "quote": "these split samples are too small to allow testing whether the interaction between diversity and salience holds equally in both subsamples.",
+      "page": 11
+    },
+    {
+      "point": "No temporal analysis of coalition formation and salience.",
+      "stated_by_authors": true,
+      "quote": "Unfortunately, the present data set is not suited to assess such development over time",
+      "page": 13
+    },
+    {
+      "point": "Not about climate, COP or the UNFCCC; national policy issues in five European countries. No fossil fuel identification. Relevance to the study is limited to the method of coding business vs non-business actors.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "GovLis Project dataset and codebook",
+      "what_it_is": "Data on 50 issues, active advocates and actor-type coding; codebook at http://govlis.eu/codebooks-and-data/",
+      "page": 7
+    },
+    {
+      "name": "AJPS Dataverse replication materials",
+      "what_it_is": "Replication data at https://doi.org/10.7910/DVN/PGGBB4",
+      "page": 1
+    },
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "Source of reported lobbying expenditures used as a resource proxy",
+      "page": 8
+    }
+  ],
+  "relevant_to": [
+    "method",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 30 of 92 passages, 3988 of 11049 words, from pages 1-3, 5-14 of 15; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: fossil, UNFCCC, COP, delegat, observer, conflict of interest, climate, limitation, caveat, defin, refers to, we understand, meaning, i.e., proxy, indicator, future research, firms, footnotes 10-16. None of the terms fossil, UNFCCC, COP, delegate, observer, conflict of interest or climate appear. Additionally read: p.1 (opening), p.5 (method opening, definition of signaling coalitions, issue sampling), p.6 (footnote 10), p.13 (discussion and stated limitations)."
+}

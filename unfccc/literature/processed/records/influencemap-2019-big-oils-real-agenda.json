@@ -1,0 +1,183 @@
+{
+  "id": "influencemap-2019-big-oils-real-agenda",
+  "citation": {
+    "authors": [
+      "InfluenceMap"
+    ],
+    "year": 2019,
+    "title": "Big Oil's Real Agenda on Climate Change: How the oil majors have spent $1bn since Paris on narrative capture and lobbying on climate",
+    "venue_or_publisher": "InfluenceMap",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "How much the five largest publicly traded oil and gas majors (ExxonMobil, Shell, Chevron, BP, Total) spent on climate-related lobbying and branding after the Paris Agreement, directly and through trade associations, and whether this supported or opposed climate policy.",
+  "data": "Company disclosures (lobbying registers, regulatory financial filings, annual reports, 2018 CDP disclosures, company websites); company press releases, publications, social media posts and ads across platforms; Facebook's political ad disclosure facility (Facebook and Instagram, four weeks before the 6 November 2018 US midterms); opensecrets.org US political contribution data since 1990; InfluenceMap's online climate lobbying database. Period roughly December 2015 to early 2019. Five oil majors plus their main trade associations in the US, Canada, Europe and Australia.",
+  "method": "Four-stage process (Appendix, p.22): (1) define the scope of activities that can serve climate lobbying or branding, using the 2014 UN Guide for Responsible Engagement in Climate Policy; (2) estimate spending on those activities from disclosures, or from industry norms and outside sources where none exists; (3) estimate climate relevance by scoring every output (press release, publication, social media post, ad) from 0.0 to 1.0; (4) label each spend item as lobbying (pertains to a policy agenda) or branding (purely corporate activity), multiply by climate relevance and add up. Each company's estimated share of its trade associations' climate spending is added to its total. Companies and trade associations are graded A+ to F on support for or opposition to climate policy using InfluenceMap's scoring process (devised 2015). There is no counting or classification of COP delegates or observers.",
+  "definitions": [
+    {
+      "term": "lobbying (wider definition)",
+      "definition": "Covers both capturing the political narrative and public understanding of climate change, and direct efforts to block, oppose or repeal regulations.",
+      "quote": "The wider definition of lobbying used in this research covers both of these strategies.",
+      "page": 8
+    },
+    {
+      "term": "lobbying on climate policy",
+      "definition": "Based on the 2014 UN Guide for Responsible Engagement in Climate Policy: direct interactions with policy makers, comments on regulations, marketing and advertising, financial contributions to campaigns, use of external groups such as trade associations.",
+      "quote": "To define what constitutes ‘lobbying’ on climate policy, InfluenceMap refers to a UN protocol from 2014: the Guide for Responsible Engagement in Climate Policy.",
+      "page": 11
+    },
+    {
+      "term": "lobbying vs branding (spend categorisation)",
+      "definition": "A spend item counts as lobbying if the activity relates to a policy agenda, and as branding if it relates purely to corporate activity.",
+      "quote": "Each spend item is then categorized as lobbying or branding based on whether the activity pertains to a policy agenda (e.g. commentary on the energy mix) or is related purely to corporate activity.",
+      "page": 22
+    },
+    {
+      "term": "climate-motivated policy",
+      "definition": "Includes global treaties, carbon taxes, renewables and emissions limits, following InfluenceMap's platform (details on an FAQ page that is not reproduced in the report).",
+      "quote": "The scope of what constitutes “climate-motivated policy” (e.g. global treaties, carbon taxes, renewables, emissions limits etc.) follows InfluenceMap’s recognized platform",
+      "page": 22
+    },
+    {
+      "term": "Carbon Policy Footprint",
+      "definition": "Ranks companies by their support for or opposition to a benchmark of Paris-aligned regulatory measures, rather than by tons of emissions.",
+      "quote": "rank companies alongside each other according to their support for or opposition to a benchmark of Paris-Aligned regulatory measures around the world.",
+      "page": 6
+    },
+    {
+      "term": "InfluenceMap grades",
+      "definition": "A+ to F scale: B- to A+ is broadly supportive of climate policy; D to F shows increasing opposition.",
+      "quote": "grades between B- and an A+ can be considered broadly supportive of meaningful climate policy, with a D to an F indicating increasing opposition.",
+      "page": 11
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "climate lobbying / branding spend",
+      "indicator": "Line-item spending (communications, government relations, advertising) from disclosures, or estimates where there is no disclosure, weighted by the climate relevance of the outputs",
+      "quote": "uses best-available disclosures to isolate line-item spending for each company across a range of activities (e.g. communications, government relations, advertising, etc.).",
+      "page": 10
+    },
+    {
+      "concept": "climate relevance of an activity",
+      "indicator": "Each press release, publication, social media post or ad scored from 0.0 to 1.0",
+      "quote": "Each is then scored for climate relevance (0.0 for no relevance to 1.0 for full relevance).",
+      "page": 22
+    },
+    {
+      "concept": "indirect lobbying through trade associations",
+      "indicator": "Membership in, and estimated contribution to, trade associations that lobby on climate",
+      "quote": "InfluenceMap’s methodology incorporates estimation of each companies’ contribution to that trade group’s climate related spend and this is included in the company totals.",
+      "page": 22
+    },
+    {
+      "concept": "influence on climate policy",
+      "indicator": "Activities listed in a UN protocol: advertising, social media, trade association membership, direct funding of and contact with regulators",
+      "quote": "InfluenceMap refers to a 2013 UN protocol which sets out a range of activities such as advertising, the use of social",
+      "page": 6
+    },
+    {
+      "concept": "low-carbon vs fossil investment",
+      "indicator": "Company-announced low-carbon capital expenditure (2018 CDP disclosures and others) against total capital expenditure",
+      "quote": "Low carbon expenditure is based on company announcements of their expected yearly investment in low carbon businesses, taken from the 2018 CDP disclosures where available",
+      "page": 10
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The five oil majors spent over $1bn on climate-related lobbying and branding in the three years after Paris, about $400M a year.",
+      "quote": "are investing around $400M annually of shareholder’s money on climate- related lobbying and branding activities between them.",
+      "page": 10
+    },
+    {
+      "claim": "About $200M a year goes to lobbying aimed at controlling, delaying or blocking binding climate policy.",
+      "quote": "the nearly $200M per year spent on lobbying designed to control, delay, or block binding climate-motivated policy.",
+      "page": 3
+    },
+    {
+      "claim": "Climate branding spending is about $195M a year.",
+      "quote": "extensive climate- focused branding activities, totaling $195M annually.",
+      "page": 13
+    },
+    {
+      "claim": "Only about 3% of the majors' planned capital expenditure goes to low-carbon investment.",
+      "quote": "low carbon investments will comprise only about 3% of the oil majors’ expected investments",
+      "page": 10
+    },
+    {
+      "claim": "Trade associations are a key lobbying vehicle; the American Petroleum Institute dominates the spending.",
+      "quote": "The American Petroleum Institute clearly dominates in this spending.",
+      "page": 15
+    },
+    {
+      "claim": "The majors and their agents spent $2M on Facebook and Instagram ads in four weeks around the 2018 US midterms; ExxonMobil spent over $400K.",
+      "quote": "ExxonMobil was by far the most prolific spender, racking up over $400K in four weeks on over 360 individual political ads.",
+      "page": 20
+    },
+    {
+      "claim": "Chevron is graded F, the most opposed to climate policy.",
+      "quote": "Chevron proves the most oppositional to climate with a “F” grade on the A+ to F scale.",
+      "page": 22
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Companies disclose very little about their climate lobbying and branding spending, so where there was no disclosure the figures are estimates.",
+      "stated_by_authors": true,
+      "quote": "InfluenceMap has made best-attempt efforts to estimate budgets based on industry norms and external sources.",
+      "page": 22
+    },
+    {
+      "point": "US political donations were hard to tie to a policy agenda or to their ultimate donors. The sentence that says how they were handled reads 'does take into account', which looks like a typo for 'does not'. As printed, whether the donations are in the totals is unclear.",
+      "stated_by_authors": true,
+      "quote": "Given these limitations in ascertaining targeted policy agenda and ultimate donors, this research does take into account such political donations.",
+      "page": 18
+    },
+    {
+      "point": "The UN protocol is dated 2013 on p.6 and 2014 on pp.11 and 22. The grading method and the scope of 'climate-motivated policy' are only referred to (online FAQ and database), not reproduced. No validation or second-coder check is reported.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The report has nothing on COP delegations, badges, observers or UNFCCC participation. The only COP/UNFCCC mentions are APPEA statements before COP24 and on UNFCCC carbon market rules.",
+      "stated_by_authors": false,
+      "quote": "Shortly before COP24 in December 2018, APPEA stressed the need for policies which reduce emissions at “least cost.”",
+      "page": 27
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "InfluenceMap online climate lobbying database",
+      "what_it_is": "Scored profiles of companies and trade associations with linked evidence items; source of the report's grades",
+      "page": 4
+    },
+    {
+      "name": "Guide for Responsible Engagement in Climate Policy (UN, 2013/2014)",
+      "what_it_is": "UN protocol used to set the scope of activities counted as climate policy influence/lobbying",
+      "page": 22
+    },
+    {
+      "name": "opensecrets.org (Center for Responsive Politics)",
+      "what_it_is": "US political contribution data for the five majors since 1990",
+      "page": 18
+    },
+    {
+      "name": "Facebook political ad disclosure facility",
+      "what_it_is": "Public archive of political ads on Facebook and Instagram, used for the 2018 midterm ad spend",
+      "page": 19
+    },
+    {
+      "name": "Trade association list (API, AFPM, APPEA, CAPP, FuelsEurope, IOGP, WSPA and others)",
+      "what_it_is": "Oil and gas trade groups in the US, Canada, Europe and Australia, profiled and graded in the appendix",
+      "page": 26
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 40 of 111 passages, 3994 of 11257 words, from pages 1-4, 6-11, 18-26, 28-29 of 30; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: COP, UNFCCC, delegat, observer, conflict of interest, defin, refers to, means, proxy, indicator, limitation, estimat, caveat, Stage Three. Read as a result: pages 6-9, 11-22 (including the unselected Stage Three on p.22, the trade association passages on pp.15-17, the branding passages on pp.13-14 and the full limitation text on p.18), pages 23-28 of the profiles, and the hyperlink context entries for COP24/UNFCCC (pp.27-28). Search hits for delegat, observer, conflict of interest, proxy and indicator: none in the body text. Pages 5, 29 (beyond the chunk) and 30 not read in full."
+}

@@ -1,0 +1,134 @@
+{
+  "id": "widerberg-2024-cautionary-tale",
+  "citation": {
+    "authors": [
+      "Oscar Widerberg",
+      "Karin Bäckstrand",
+      "Eva Lövbrand",
+      "Jens Marquardt",
+      "Naghmeh Nasiritousi"
+    ],
+    "year": 2024,
+    "title": "A Cautionary Tale for Polycentric Climate Governance: Sweden's Roles in Orchestrating Decarbonization",
+    "venue_or_publisher": "Global Environmental Politics 24(3), pp. 100-120, MIT Press",
+    "doi_or_url": "https://doi.org/10.1162/glep_a_00750",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "What roles the state plays in polycentric climate governance after the Paris Agreement, contrasting the regulatory state with the orchestrating state, using Sweden's decarbonization as an illustrative case. The article does not study COP delegations, business presence at COPs, or fossil fuel-linked participants.",
+  "data": "Synthesis of two Swedish research projects (FORMAS-funded, 2017-2021): an online survey of 1,500 people in Sweden fielded spring 2020 (538 responses, 36% response rate); document analysis of more than 300 official local climate policy documents from 290 municipalities up to 2019; individual and focus-group interviews in Lysekil in 2020; GHG emissions data from the Swedish Environmental Protection Agency and Swedish Climate Policy Council reports.",
+  "method": "Single illustrative ('extreme') case study of Sweden with multiple methods: survey, document analysis of municipal net-zero targets, interviews and focus groups, and sectoral emissions trend analysis. Municipal targets were categorized as net zero by wording (e.g. 'climate neutral' or 'climate positive'). No classification of organisations or delegates by business or fossil fuel links.",
+  "definitions": [
+    {
+      "term": "orchestration / orchestrating state",
+      "definition": "The state mobilizes intermediaries (companies, NGOs, research institutions, other nonstate actors) to pursue a common goal through indirect, soft governance; distinct from delegation.",
+      "quote": "The concept of orchestration refers to situations in which the state mobilizes intermediaries (e.g., private companies, nongovernmental organizations [NGOs], research institutions, or other nonstate actors) to pursue a common goal.",
+      "page": 6
+    },
+    {
+      "term": "delegation (as opposed to orchestration)",
+      "definition": "A contractual principal-agent relationship; used in the governance-theory sense, not COP delegations.",
+      "quote": "Orchestration is thus different from delegation, as it does not imply a contractual principal–agent relationship (Abbott et al. 2016) but rather relies on mutual exchange of resources.",
+      "page": 6
+    },
+    {
+      "term": "regulatory state",
+      "definition": "The state governing hierarchically through target setting, regulation, monitoring and enforcement.",
+      "quote": "the regulatory state that governs hierarchically through climate target setting, regulation, monitoring, and enforcement (Majone 1994)",
+      "page": 3
+    },
+    {
+      "term": "polycentricity",
+      "definition": "A complex, decentralized system of rule with multiple independent self-regulating units (after Ostrom).",
+      "quote": "the term refers to a complex and decentralized system of rule with multiple independent and self-regulating units (Ostrom 2010a, 2010b).",
+      "page": 5
+    },
+    {
+      "term": "residual emissions",
+      "definition": "Emissions remaining once all possible measures have been taken.",
+      "quote": "residual emissions, that is, those emissions that will remain once all possible measures have been taken, for instance, keeping livestock in agriculture.",
+      "page": 11
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "municipal net-zero target",
+      "indicator": "Long-term target worded as net zero in municipal policy documents, e.g. 'climate neutral' or 'climate positive'",
+      "quote": "merely thirty-nine municipalities had a long-term target that could be categorized as net zero (e.g., “climate neutral” or “climate positive”).",
+      "page": 11
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Fossil-Free Sweden (FFS), a government-created multistakeholder platform with more than 500 nonstate actors, produced 22 sectoral road maps and has been criticized for favouring industry actors and techno-optimistic solutions.",
+      "quote": "it has been criticized for favoring industry actors and techno-optimistic solutions (Brodén Gyberg and Lövbrand 2022; Marquardt and Nasiritousi 2022; Nasiritousi and Grimm 2022).",
+      "page": 10
+    },
+    {
+      "claim": "The state's orchestrating role in FFS is not neutral; it prioritizes industry-led road maps.",
+      "quote": "Thus, in the case of FFS, the state’s role as an orchestrator is not a neutral one. It prioritizes industry-led road maps",
+      "page": 11
+    },
+    {
+      "claim": "Only 39 of 290 municipalities had a long-term net-zero target; targets were heterogeneous in wording and definitions.",
+      "quote": "The targets were also highly heterogenous in wording and deﬁnitions, in scope in terms of GHGs covered, and in time horizons.",
+      "page": 11
+    },
+    {
+      "claim": "Survey respondents want stronger state regulation: about 70% agree the government should regulate more forcefully.",
+      "quote": "Some 70 percent agree with the statement that the government needs to regulate more forcefully,8 and 80 percent are in favor of more ambitious economic instruments.",
+      "page": 15
+    },
+    {
+      "claim": "Swedish decarbonization of about 2% a year is insufficient for 2030 and 2045 targets; the orchestrating state has failed so far.",
+      "quote": "we ﬁnd that the Swedish orchestrating state thus far has failed to foster the change required to bring emissions down in line with set climate goals",
+      "page": 17
+    },
+    {
+      "claim": "Better-resourced actors participate more in polycentric governance.",
+      "quote": "The examples from Sweden indicate that better-resourced actors tend to participate in polycentric governance to a greater extent, leaving others behind.",
+      "page": 17
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Survey used a non-representative strategic sample.",
+      "stated_by_authors": true,
+      "quote": "The targeted group is a nonrepresentative strategic sample of people whom we expect to have insights to and experiences with climate policy in Sweden",
+      "page": 8
+    },
+    {
+      "point": "Mix of regulation and orchestration makes it hard to attribute outcomes to polycentric mechanisms.",
+      "stated_by_authors": true,
+      "quote": "The mix between regulation and orchestration makes it difﬁcult to judge to what extent the polycentric mechanisms of self-organization, experimentation, competition, innovation, learning, and trust building are at play",
+      "page": 15
+    },
+    {
+      "point": "Single-country case (Sweden) about national governance; it says nothing about COP participation, delegations, observers, lobbying or fossil fuel classification, so it has little direct relevance to Q1/Q2.",
+      "stated_by_authors": false,
+      "quote": "we turn to Sweden as an illustrative case study.",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Swedish Environmental Protection Agency (Naturvårdsverket) emissions statistics",
+      "what_it_is": "Official Swedish GHG emissions and removals data by sector, used for the emissions trend analysis",
+      "page": 9
+    },
+    {
+      "name": "Fossil-Free Sweden road maps (Färdplaner)",
+      "what_it_is": "22 sectoral road maps for fossil-free competitiveness",
+      "page": 10
+    },
+    {
+      "name": "OurWorldInData CO2 and greenhouse gas emissions",
+      "what_it_is": "Per-capita CO2 data used for Figure 1",
+      "page": 13
+    }
+  ],
+  "relevant_to": [
+    "context"
+  ],
+  "pages_read": "selected by code: 33 of 84 passages, 3999 of 8678 words, from pages 1-6, 8-17, 19-20 of 22; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: delegat, observer, lobby, conflict of interest, classif, defin, we understand, refers to, proxy, indicator, limitation, caveat, corporate, fossil. Matches read on full-text pages 3-17 (including page 7, Table 1 and Sweden case passage; page 8, full methods; page 11, municipal networks; page 15, survey results). Hits for 'delegat' and 'observer' are only in the governance-theory sense (p.5-6), not COP delegations or observers. No matches for lobby, conflict of interest, classif, proxy or indicator. Reference list pages 18-22 were not read in full."
+}

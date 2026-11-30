@@ -1,9 +1,9 @@
 """Put two reference tables beside the participant list: one row per badge, nothing classified.
 
 Inputs (none of them changed):
-- unfccc/data/raw/unfcc-2026.csv                the participant list, every sheet
+- unfccc/data/raw/unfcc-full-2026.csv                the participant list, every sheet
 - unfccc/data/processed/admitted_ngos.csv       UNFCCC admitted NGOs (cleaning.admitted_ngos)
-- literature/unfccc/data/processed/tables/bankingonclimatechaos-sector-tables-2026.csv
+- unfccc/literature/processed/tables/bankingonclimatechaos-sector-tables-2026.csv
                                                 65 banks in the expansion league tables (cleaning.bank_tables)
 
 Outputs, in unfccc/data/processed/:
@@ -35,9 +35,9 @@ import pandas as pd
 
 from cleaning.clean import _HONORIFICS, ascii_fold
 
-PARTICIPANTS = Path("unfccc/data/raw/unfcc-2026.csv")
+PARTICIPANTS = Path("unfccc/data/raw/unfcc-full-2026.csv")
 ADMITTED = Path("unfccc/data/processed/admitted_ngos.csv")
-BANKS = Path("literature/unfccc/data/processed/tables/bankingonclimatechaos-sector-tables-2026.csv")
+BANKS = Path("unfccc/literature/processed/tables/bankingonclimatechaos-sector-tables-2026.csv")
 OUT = Path("unfccc/data/processed/delegates_with_references.csv")
 OUT_BANKS = Path("unfccc/data/processed/bank_matches.csv")
 OUT_STATS = Path("unfccc/data/processed/badges_match_stats.json")

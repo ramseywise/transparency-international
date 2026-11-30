@@ -1,0 +1,170 @@
+{
+  "id": "doi-10-1080-14693062-2018-1494535",
+  "citation": {
+    "authors": [
+      "Georgia Piggot",
+      "Peter Erickson",
+      "Harro van Asselt",
+      "Michael Lazarus"
+    ],
+    "year": 2018,
+    "title": "Swimming upstream: addressing fossil fuel supply under the UNFCCC",
+    "venue_or_publisher": "Climate Policy, 18:9, 1189-1202 (Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/14693062.2018.1494535",
+    "type": "journal article (synthesis article)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Why and how Parties could address fossil fuel supply (production) under the UNFCCC and the Paris Agreement: the reasons for doing so, and the existing Paris mechanisms (NDCs, long-term strategies, response measures, accounting, transparency, global stocktake, finance, capacity building, non-state actors) through which a phase-down of fossil fuel supply could be reported and supported.",
+  "data": "A synthesis and policy-options article with no dataset on COP participants. The only empirical part is Table 1, which reviews the NDCs of the ten largest fossil fuel producers (top five oil, gas and coal producers in the 2016 BP Statistical Review, 2015 production data). NDCs were taken from the UNFCCC NDC registry (version of 6/6/17), or from the INDC database for Russia, Iran and Qatar. Territorial CO2 emissions come from IEA 2016 (2014 data). Extraction-based emissions were estimated from BP 2016 production data (2014) using IPCC carbon contents.",
+  "method": "A qualitative review and synthesis of the Paris Agreement's provisions and the literature, plus a document review of the NDCs of the ten largest fossil fuel producers. For each NDC it records whether fossil fuel extraction is discussed explicitly and in what context, alongside territorial and extraction-based emissions. It does not classify organisations or delegates.",
+  "definitions": [
+    {
+      "term": "UNFCCC process",
+      "definition": "Used broadly to mean the UN global climate governance regime: the Convention plus later major agreements, with the emphasis on the period after the Paris Agreement.",
+      "quote": "We use the term ‘UNFCCC process’ broadly to refer to the United Nations global climate governance regime, encompassing not only the Framework Convention on Climate Change (UNFCCC), but also other major subsequent agreements.",
+      "page": 12
+    },
+    {
+      "term": "largest fossil fuel producing nations",
+      "definition": "Countries selected as the top five oil, gas and coal producers in the 2016 BP Statistical Review of World Energy.",
+      "quote": "The largest fossil fuel producing nations were selected by taking the top ﬁve oil, gas, and coal producers from the 2016 BP Statistical Review of World Energy",
+      "page": 5
+    },
+    {
+      "term": "response measures",
+      "definition": "Measures taken to reduce emissions that may have negative social and economic impacts.",
+      "quote": "some measures taken to reduce emissions (known as ‘response measures’) may have negative social and economic impacts.",
+      "page": 6
+    },
+    {
+      "term": "NAZCA",
+      "definition": "The Non-state Actor Zone for Climate Action, the online portal where non-state climate activities are registered.",
+      "quote": "Non-state Actor Zone for Climate Action (NAZCA – the online portal for registration of non-state activities)",
+      "page": 10
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil fuel producing nation (state level, not organisations)",
+      "indicator": "Ranking among the top five producers of oil, gas or coal in BP Statistical Review 2016 production data",
+      "quote": "selected by taking the top ﬁve oil, gas, and coal producers from the 2016 BP Statistical Review of World Energy, which summarizes 2015 production data",
+      "page": 5
+    },
+    {
+      "concept": "extraction-based emissions",
+      "indicator": "National fossil fuel production (BP 2016, 2014 data) converted into eventual CO2 using standard IPCC carbon contents",
+      "quote": "From these fossil fuel production statistics, eventual CO2 emissions were estimated based on standard IPCC carbon contents (IPCC, 2006; Vol 2, Table 2)",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Fossil fuel production has been side-lined in UNFCCC negotiations, and the Paris Agreement does not mention fossil fuels.",
+      "quote": "For most of the 25-year history of the UNFCCC process, the topic of fossil fuel production has been side-lined in global negotiations.",
+      "page": 3
+    },
+    {
+      "claim": "The NDCs of the top ten producers mostly discuss extraction in terms of the economic impacts of mitigation or of making the industry more efficient, not in terms of limiting supply.",
+      "quote": "for the most part, countries discuss fossil fuel extraction in terms of the impacts of climate change mitigation measures on fossil-fuel-dependent economies, or future plans to make the industry more eﬃcient.",
+      "page": 4
+    },
+    {
+      "claim": "The authors report that no country has yet set a goal to limit fossil fuel supply in its NDC.",
+      "quote": "As no country has yet set goals to limit fossil fuel supply in their NDC, this opportunity may be missed in the development of the new framework.",
+      "page": 7
+    },
+    {
+      "claim": "Lobbying is one of the roles non-state actors play in the climate regime (citing Nasiritousi et al. 2016 and van Asselt 2016).",
+      "quote": "Non-state actors play multiple roles within the international climate regime, including raising public awareness, representing marginalized voices, lobbying, providing expert advice, implementing their own climate actions",
+      "page": 9
+    },
+    {
+      "claim": "The authors note an unresolved debate on whether the fossil fuel industry has a conflict of interest in climate agreements. This is reported, not resolved.",
+      "quote": "The role for the fossil fuel industry within the Paris framework remains up for debate, with some arguing that the industry has a conﬂict of interest in any climate agreement",
+      "page": 10
+    },
+    {
+      "claim": "The Paris call for private sector participation gives fossil fuel companies an acknowledged role (citing Nasiritousi 2017).",
+      "quote": "The commitment to increase public and private sector participation also means that fossil fuel companies have an acknowledged role in meeting Paris goals (Nasiritousi, 2017).",
+      "page": 10
+    },
+    {
+      "claim": "Major fossil fuel producer states have worked to protect their interests in negotiations, and the US held a side event promoting fossil fuels at COP 23.",
+      "quote": "Indeed, at COP 23, the US held a side-event touting the virtues of fossil fuels (Friedman, 2017).",
+      "page": 11
+    },
+    {
+      "claim": "Observers' reports suggest that opposition from oil-producing nations led to fossil fuel references being dropped from the Paris text. This is second-hand, citing press sources.",
+      "quote": "Reports from observers suggest that opposition from some oil-producing nations led to this text being dropped from the Agreement (Meyer, 2015; Yeo, 2015).",
+      "page": 12
+    },
+    {
+      "claim": "Recommendation, not a finding: Parties could add supply-side targets to NDCs and long-term strategies, create a supply-side category in NAZCA, and form coalitions of willing countries.",
+      "quote": "a dedicated category for supply-side actions could be set up in the Non-state Actor Zone for Climate Action (NAZCA",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors acknowledge that a global commitment to phase down production is unlikely in the current political climate, and that consensus decision-making lets producer states block such steps.",
+      "stated_by_authors": true,
+      "quote": "We acknowledge that the present political climate makes a global commitment to phase down fossil fuel production unlikely",
+      "page": 11
+    },
+    {
+      "point": "The NDC review covers only ten countries and a single snapshot (registry version of 6/6/17). Three countries' INDCs were used in place of NDCs.",
+      "stated_by_authors": false,
+      "quote": "except Russia, Iran, and Qatar, which were sourced from the UNFCCC INDC database",
+      "page": 5
+    },
+    {
+      "point": "Of limited use for this study. The article works at the level of states and policy design. It does not count, define or classify business, fossil fuel or other delegates or observers at COPs, and gives no rules on badges, registration or conflict-of-interest policy.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The authors are funded by KR Foundation and a Formas project on leaving fossil fuels in the ground, and the article argues openly for supply-side policy.",
+      "stated_by_authors": true,
+      "quote": "This work was supported by KR Foundation and the Svenska Forskningsrådet Formas project ‘From emissions to extraction: The political economy and governance of leaving fossil fuels in the ground.’",
+      "page": 12
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "BP Statistical Review of World Energy 2016",
+      "what_it_is": "Production data used to select the top fossil fuel producing countries and to estimate extraction-based emissions",
+      "page": 5
+    },
+    {
+      "name": "UNFCCC NDC Registry and INDC database",
+      "what_it_is": "Source of the national climate pledges reviewed in Table 1",
+      "page": 5
+    },
+    {
+      "name": "IEA CO2 Emissions from Fuel Combustion 2016",
+      "what_it_is": "Source of territorial CO2 emissions",
+      "page": 5
+    },
+    {
+      "name": "NAZCA (Non-state Actor Zone for Climate Action)",
+      "what_it_is": "UNFCCC online portal registering non-state climate actions",
+      "page": 10
+    },
+    {
+      "name": "Heede (2013) carbon majors",
+      "what_it_is": "Cited for emissions traced to a small group of fossil fuel and cement producers. A possible list of fossil fuel companies, cited only, not used here.",
+      "page": 10
+    },
+    {
+      "name": "Nasiritousi (2017); Nasiritousi, Hjerpe & Linnér (2016)",
+      "what_it_is": "Cited studies on the governance activities of oil and gas companies and on the roles of non-state actors. Leads for Q1 and Q2.",
+      "page": 14
+    }
+  ],
+  "relevant_to": [
+    "context",
+    "Q2"
+  ],
+  "pages_read": "selected by code: 33 of 89 passages, 3958 of 9235 words, from pages 1-8, 10-13, 15 of 15; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: defin, we understand, refers to, means, proxy, indicator, limitation, caveat, lobby, observer, delegat, business, corporate, conflict of interest, non-state, badge, classif, plus the Table 1 note continuation (Extrac-). Read the matching passages not in the chunk file: pages 3-4 (purpose statement, section 2, section 3.1 on non-state observers), page 5 (Table 1 note on the extraction-based emissions method), pages 6-9 (sections 3.4, 3.6, 3.8-3.11, including the non-state actor roles with lobbying), page 10 (further section 3.11 text), page 12 (notes, disclosure, funding), and references on pages 13-14. No matches for delegat, badge, classif, proxy or limitation. 'Conflict of interest' appears only in the industry debate on page 10 and the authors' disclosure on page 12."
+}

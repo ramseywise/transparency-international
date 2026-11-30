@@ -9,7 +9,8 @@ from types import SimpleNamespace as NS
 import httpx
 import pytest
 
-from lookup import checks, codebook, llm, pages, run
+from lookup import checks, codebook, llm, run
+from web import pages
 
 LABELS = {
     "version": "1.0", "label_field": "category",
@@ -171,6 +172,16 @@ def test_excerpt_keeps_paragraphs_naming_the_organisation():
     out = pages.excerpt(text, ["Nordgas"], head=100, limit=400)
     assert "Nordgas supplies gas" in out
     assert len(out.split()) < 1000
+
+
+def test_excerpt_keeps_activity_paragraphs_that_do_not_name_the_organisation():
+    filler = " ".join(["word"] * 5000)
+    text = (filler + "\n\nThe Group operates two lignite power plants.\n\n" + filler
+            + "\n\nNordgas was renamed in 2019.\n\n" + filler)
+    out = pages.excerpt(text, ["Nordgas"], head=100, limit=400, terms=("lignite",))
+    assert "lignite power plants" in out and "Nordgas was renamed" in out
+    assert out.index("lignite") < out.index("renamed")  # page order kept
+    assert "lignite" not in pages.excerpt(text, ["Nordgas"], head=100, limit=400)
 
 
 # ------------------------------------------------------------------ evidence checks
@@ -403,7 +414,7 @@ def test_choose_sample_is_repeatable():
 
 
 def test_json_text_keeps_register_values():
-    from lookup.pages import json_text
+    from web.pages import json_text
     doc = {"obchodniJmeno": "P\u0159\u00edklad s.r.o.", "czNace": ["72100", "85420"], "x": None}
     text = json_text(doc)
     assert "obchodniJmeno: Příklad s.r.o." in text and "czNace: 72100" in text

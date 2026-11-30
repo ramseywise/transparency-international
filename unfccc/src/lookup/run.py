@@ -24,7 +24,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import checks, llm, pages, registries
+from web import pages
+
+from . import checks, llm, registries
 from .codebook import Codebook, load
 
 PROMPTS = Path(__file__).parent / "prompts"

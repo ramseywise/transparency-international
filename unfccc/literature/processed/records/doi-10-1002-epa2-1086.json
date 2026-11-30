@@ -1,0 +1,197 @@
+{
+  "id": "doi-10-1002-epa2-1086",
+  "citation": {
+    "authors": [
+      "Brieuc Lits"
+    ],
+    "year": 2020,
+    "title": "Exploring astroturf lobbying in the EU: The case of responsible energy citizen coalition",
+    "venue_or_publisher": "European Policy Analysis (Policy Studies Organization / Wiley), Eur Policy Anal. 2020;00:1-14",
+    "doi_or_url": "https://doi.org/10.1002/epa2.1086",
+    "type": "journal article (original article)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Whether the Responsible Energy Citizen Coalition (RECC) was an astroturf group; whether its communication on shale gas matched the industry that funded it or the NGOs; and whether the pro-shale coalition including RECC succeeded in shaping two 2012 European Parliament reports (ITRE and ENVI) on shale gas.",
+  "data": "40 position papers from the websites of 40 interest groups that communicated on shale gas and hydraulic fracturing in the EU (12 listed as NGOs in the EU Transparency Register, 28 representing business interests). Also four EP documents: the ITRE draft report (30 March 2012), the ENVI draft report (11 April 2012) and the two final reports adopted 21 November 2012. RECC's website was retrieved through archive.org in 2018.",
+  "method": "A case study of RECC, judged against definitions of astroturfing: self-presentation as a citizen group, funding disclosure, Transparency Register registration, and its representative's ties to a funder. Correspondence analysis (quantitative text analysis in KH Coder/R; corpus lemmatised and stemmed, stop words removed) maps the interest groups by the words they use. Lobbying success follows Klüver and Mahoney (2015): the draft and final reports are added to the correspondence analysis, then the items added between draft and final text are read closely. Groups were sorted as NGO or business using the Transparency Register.",
+  "definitions": [
+    {
+      "term": "astroturf lobbying",
+      "definition": "A deceptive communication strategy started by a political actor that manufactures public support to influence public policies (the author's own definition).",
+      "quote": "the definition suggested in this paper for astroturf lobbying is a deceptive communication strategy initiated by a political actor and manufacturing public support to influence public policies",
+      "page": 3
+    },
+    {
+      "term": "astroturf group",
+      "definition": "An organisation that claims to speak for citizens but is created and to some extent financed by a sponsor that stays hidden. It is treated as a continuum from pure grassroots to total astroturf, not as a yes/no category.",
+      "quote": "an astroturf group could be defined here as an organization pretending to represent the voice of citizens, but which is actually created and financed to a certain extent by a sponsor that remains concealed",
+      "page": 4
+    },
+    {
+      "term": "astroturf group (label)",
+      "definition": "The label applies to any group showing at least some astroturf features.",
+      "quote": "the label astroturf group must be understood as a group presenting at least certain astroturf features, such as the ones suggested by Boulay (2012).",
+      "page": 4
+    },
+    {
+      "term": "astroturfing (original sense)",
+      "definition": "A communication campaign that claims to come spontaneously from concerned citizens while hiding the real sponsor.",
+      "quote": "astroturfing thus refers to a communication campaign pretending to emanate spontaneously from concerned citizens while the identity of the real sponsor of the message is concealed.",
+      "page": 2
+    },
+    {
+      "term": "astroturfing (Boulay 2012, cited)",
+      "definition": "Two conditions: the true source is hidden, and the communication claims to come from a citizens' initiative.",
+      "quote": "a communication strategy whose true source is hidden, and that pretends to emanate from a citizens’ initiative",
+      "page": 3
+    },
+    {
+      "term": "astroturfing (Stauber and Rampton 1995, cited)",
+      "definition": "A grassroots programme that instantly manufactures public support, using uninformed or deceptively recruited activists.",
+      "quote": "a grassroots program that involves the instant manufacturing of public support for a point of view in which either uninformed activists are recruited or means of deception are used to recruit them",
+      "page": 2
+    },
+    {
+      "term": "lobbying success",
+      "definition": "How far an interest group's policy goals are attained. This is kept separate from influence.",
+      "quote": "Success is here understood as the extent to which policy goals of an interest group are attained.",
+      "page": 8
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "astroturf features / hidden industry sponsorship",
+      "indicator": "Funding disclosed only in fine print, here by shale gas companies (PGNiG, KGHM, LOTOS), while the group presents itself as a citizen coalition",
+      "quote": "Presenting itself as a citizen coalition while being financed by the industry therefore tends to demonstrate that RECC shows astroturf features.",
+      "page": 4
+    },
+    {
+      "concept": "astroturf features",
+      "indicator": "The organisation is not registered in the EU Transparency Register",
+      "quote": "However, the organization is not registered in the European Transparency Register.",
+      "page": 4
+    },
+    {
+      "concept": "industry ties of a group's representative",
+      "indicator": "A search of the representative's previous activities found past work with a funding company",
+      "quote": "After searching Henryk Doering's previous activities, it appeared that RECC’s representative had close ties with PGNiG and had worked with that company in the past.",
+      "page": 4
+    },
+    {
+      "concept": "interest group type (NGO vs business)",
+      "indicator": "The group's listing in the EU Transparency Register",
+      "quote": "Among the 40 interest groups, 12 are listed as NGOs in the Transparency Register and the 28 others are representing business interests.",
+      "page": 5
+    },
+    {
+      "concept": "alignment of a group with the interests it truly represents",
+      "indicator": "Closeness of word use in its position paper to other groups' papers in the correspondence analysis",
+      "quote": "The objective is to see whether RECC used words similar to the interests they truly represent or if they communicated in a way closer to legitimate NGOs.",
+      "page": 5
+    },
+    {
+      "concept": "lobbying success (preference attainment)",
+      "indicator": "Movement of the report's wording from draft to final text towards a group's position papers, plus amendments added to the final text",
+      "quote": "if the wording of a report has evolved and moved closer to certain interest groups, that means that they have been successful in steering the debates",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "RECC was funded by three companies with an interest in commercial shale gas, disclosed only in fine print, so it shows astroturf features.",
+      "quote": "The group was financed by PGNiG (Poland), KGHM (Poland), and LOTOS (Lithuania), three companies with a significant interest in the commercial development of shale gas.",
+      "page": 4
+    },
+    {
+      "claim": "RECC held an event inside the EP the day before the vote, co-sponsored by three MEPs, without disclosing its funders. It deleted its website days after the vote.",
+      "quote": "nowhere in their communication material did they mention who was funding the organization and the event.",
+      "page": 4
+    },
+    {
+      "claim": "Word use split the groups: NGOs used risk terms and business groups used economic terms. RECC sat with the pro-shale business associations.",
+      "quote": "In this case, the position of RECC is clearly defined: among other business associations that are pro-shale with a focus on the economic benefits of hydraulic fracturing.",
+      "page": 7
+    },
+    {
+      "claim": "RECC's position paper carried the industry's messages and frames (corporate ventriloquism).",
+      "quote": "The results of the analysis of their position paper show that its purpose was to convey the messages and the frames of the industry.",
+      "page": 12
+    },
+    {
+      "claim": "The final ITRE report moved towards Eurogas, Shale Gas Europe and RECC. The ENVI report moved towards water-focused groups.",
+      "quote": "the coalition of business associations, including the oil and gas industry, can be deemed successful regarding the ITRE report.",
+      "page": 11
+    },
+    {
+      "claim": "RECC got access to the EP that oil and gas companies might have found hard to obtain.",
+      "quote": "Whereas it might prove difficult for oil and gas companies to have the permission to organize an event inside the EP, RECC was successful in gaining access to the institution",
+      "page": 12
+    },
+    {
+      "claim": "EP lobbying rules require the sender to be clearly stated. An MEP is quoted saying that a company claiming to represent citizens breaches the guidelines.",
+      "quote": "Our rules for lobbyists state that it must be clearly stated who the sender is. If a lobbyist claims to represent the citizen yet is in reality a company, then this is not in line with our guidelines.",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Movement of the report's wording towards a group does not show direct influence. Position papers are only one lobbying tactic.",
+      "stated_by_authors": true,
+      "quote": "it does not necessarily mean that these groups had a direct influence on the wording of the report, let alone that this shift was induced solely by the position papers",
+      "page": 9
+    },
+    {
+      "point": "Success can come from outside factors, not lobbying (citing De Bruycker and Beyers).",
+      "stated_by_authors": true,
+      "quote": "success can also be the result of exogenous factors or even lucky co-incidence",
+      "page": 8
+    },
+    {
+      "point": "RECC's impact is hard to assess.",
+      "stated_by_authors": true,
+      "quote": "The impact of RECC is hard to assess",
+      "page": 12
+    },
+    {
+      "point": "Astroturfing is a continuum, so the label means 'shows some features', not a binary classification.",
+      "stated_by_authors": true,
+      "quote": "astroturfing should be envisioned as part of a continuum ranging from pure grassroots to total astroturf, with many groups finding themselves in between.",
+      "page": 4
+    },
+    {
+      "point": "Single-dimension preference-attainment methods reduce debates to business versus civil society.",
+      "stated_by_authors": true,
+      "quote": "it reduces the debate to a single dimension, often a binary struggle between business and civil society organizations.",
+      "page": 8
+    },
+    {
+      "point": "Reader's note: this is a single EU case study (European Parliament, shale gas, 2012). It does not concern the UNFCCC, COP delegations, badges or the counting of delegates. Its relevance to the study is indirect: front groups and how industry funding was identified.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "EU lobby register, used to classify the 40 interest groups as NGO or business, and RECC's absence from it was noted",
+      "page": 5
+    },
+    {
+      "name": "Corpus of 40 interest-group position papers on shale gas",
+      "what_it_is": "The author's own corpus collected from the groups' websites; not published as a dataset in the text",
+      "page": 5
+    },
+    {
+      "name": "Internet Archive (archive.org)",
+      "what_it_is": "Used to retrieve RECC's deleted website",
+      "page": 13
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 31 of 57 passages, 4000 of 6927 words, from pages 1-5, 7-13 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: limit, caveat, Transparency Register, defin, refers to, proxy, indicator, COP, UNFCCC, conflict of interest, delegat, observer, fossil (case-insensitive). The matches had no COP/UNFCCC/delegate/observer/fossil hits, and 'conflict of interest' appeared only in the author's disclosure. Following the matches, I read the full text of pages 2-12, including the passages left out of the selection on pages 2-6, 8, 10 and 12."
+}

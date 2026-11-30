@@ -121,7 +121,8 @@ def rows(wave: int) -> list[dict]:
         activity = (ev.get("activity") or {}).get("text") or ""
         biz = bool(a) and kind_key(a) == "business_and_commercial"
         sec = S.columns(biz, a["business_type"]["label"] if a else "", ev,
-                        S.register_record(folder, r["case"]))
+                        S.register_record(folder, r["case"]),
+                        tier_1_fuel=(a.get("tier_1_fuel") or {}).get("label", "") if a else "")
         out.append({"case": r["case"], "name": rec["name"] if rec else "",
                     "codebook": rec.get("codebook_version", "") if rec else "",
                     "delegation": "; ".join(r["wave_delegations"]),
@@ -270,7 +271,7 @@ def draw_kind(data: list[dict], title: str, note: str, path: Path) -> None:
                 color=INK)
         y += 1
     avg = wave_share(data, "kind", {"public_sector"})
-    _vline(ax, avg, -0.55, y - 0.45, f"public sector, average: {avg:.0f}%")
+    _vline(ax, avg, -0.55, y - 0.45, f"public sector, all delegates: {avg:.0f}%")
     ax.set_xlim(-38, 101)
     ax.set_ylim(y - 0.4, -0.95)
     handles = [Patch(facecolor=c, edgecolor=SURFACE, label=lab)
@@ -413,8 +414,34 @@ def draw_fossil(data: list[dict], title: str, note: str, path: Path) -> None:
     _finish(fig, ax, title, note, path, handles, 3, (len(handles) + 2) // 3)
 
 
-SEQ = ("#e5f5e0", "#a1d99b", "#41ab5d", "#006d2c", "#00441b")   # one hue, light to dark
-BASIS_MARK = {"register code": "R", "business type (C4)": "T", "word match": "W"}
+# Cell colour: hue from the fossil result (the same warm and blue as the fossil and business charts),
+# shade from the delegates: 1, 2-4, 5 or more. (fill, text ink) per step.
+CELL_RAMP = {
+    "tier": (("#f2a17e", INK), ("#ad3f14", "white"), ("#6e2206", "white")),
+    "none": (("#86b6ef", INK), ("#3987e5", INK), ("#104281", "white")),
+    "unknown": (("#e3e2dc", INK), ("#c9c8c2", INK), ("#8f8e88", INK)),
+}
+CELL_RESULT = {"tier": "Fits a fossil tier (any organisation in the cell)",
+               "none": "No fossil link found (every organisation in the cell)",
+               "unknown": "Not established (at least one organisation unknown or not yet searched)"}
+COUNT_STEPS = ("1 delegate", "2-4", "5 or more")
+
+
+def cell_result(results: set) -> str:
+    """'tier' if any organisation in the cell fits a tier; 'none' if every one has no link found;
+    otherwise 'unknown', so a mixed cell is never shown as cleared."""
+    if any(r.startswith("tier:") for r in results):
+        return "tier"
+    if results and all(r.startswith("none:") for r in results):
+        return "none"
+    return "unknown"
+
+
+def count_step(delegates: int) -> int:
+    return 0 if delegates <= 1 else 1 if delegates <= 4 else 2
+
+
+BASIS_MARK = {"register code": "R", "code in quote": "Q", "business type (C4)": "T", "word match": "W"}
 SOE = "◆"
 
 
@@ -426,8 +453,10 @@ def sector_cells(data: list[dict]) -> tuple[list[str], list[str], dict]:
     cells: dict = {}
     for r in biz:
         c = cells.setdefault((r["sector_group"] or "unknown", r["delegation"]),
-                             {"delegates": 0, "orgs": 0, "soe": 0, "basis": set()})
+                             {"delegates": 0, "orgs": 0, "soe": 0, "basis": set(),
+                              "fossil": set()})
         c["delegates"] += r["delegates"]
+        c["fossil"].add(r.get("fossil") or "unknown")
         c["orgs"] += 1
         c["soe"] += r["state_ownership"] == "majority_state"
         if r["sector_basis"]:
@@ -441,15 +470,35 @@ def sector_cells(data: list[dict]) -> tuple[list[str], list[str], dict]:
     return groups, cols, cells
 
 
+def fuel_tags(data: list[dict], group: str) -> str:
+    """Fuels named by the business organisations in one sector row, with the number of
+    organisations naming each ("gas 1 · nuclear 1"); W marks a fuel known only from words.
+    Not additive: one organisation can name several."""
+    biz = [r for r in data if r["kind"] == "business_and_commercial"
+           and (r["sector_group"] or "unknown") == group and r.get("fuels_named")]
+    out = []
+    for f in S.FUELS:
+        named = [r for r in biz if f in r["fuels_named"].split("; ")]
+        if named:
+            words_only = all(f"{f}: word match" in r["fuels_basis"] for r in named)
+            out.append(f"{f} {len(named)}" + (" W" if words_only else ""))
+    return " · ".join(out)
+
+
 def draw_sector(data: list[dict], title: str, note: str, path: Path) -> None:
-    """Business delegates by sector (rows) and delegation (columns). Shade: delegates, one hue.
-    In each cell: delegates, organisations, the basis of the sector (R register code, T business
-    type, W word match) and majority state-owned organisations (◆). The "sector unknown" row is
-    grey and kept last, however large, so it is never mistaken for a sector."""
+    """Business delegates by sector (rows) and delegation (columns). Hue: the fossil result of the
+    organisations in the cell (warm: fits a tier, blue: no link found, grey: not established);
+    shade: delegates (1, 2-4, 5+). The "All" column is shaded grey by delegates only: it would pool
+    fossil results across codebook versions, which is never done. In each cell: delegates,
+    organisations, the basis of the sector (R register code, Q code or class title quoted from a
+    register page, T business type, W word match) and majority state-owned organisations (◆). The
+    "sector unknown" row is kept last, however large, so it is never mistaken for a sector."""
     groups, cols, cells = sector_cells(data)
-    top = max(c["delegates"] for c in cells.values())
     n_c, n_r = len(cols) + 1, len(groups)
-    fig, ax = plt.subplots(figsize=(max(7.5, 2.4 + 0.62 * n_c), 0.42 * n_r + 2.9), dpi=200)
+    tags = {g: fuel_tags(data, g) for g in groups}
+    tag_w = 2.6 if any(tags.values()) else 0
+    fig, ax = plt.subplots(figsize=(max(7.5, 2.4 + 0.62 * (n_c + tag_w)), 0.42 * n_r + 2.9),
+                           dpi=200)
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
     ax.axis("off")
@@ -464,19 +513,19 @@ def draw_sector(data: list[dict], title: str, note: str, path: Path) -> None:
         row = [cells.get((g, d)) for d in cols]
         tot = {"delegates": sum(c["delegates"] for c in row if c),
                "orgs": sum(c["orgs"] for c in row if c), "soe": sum(c["soe"] for c in row if c),
-               "basis": set().union(*[c["basis"] for c in row if c])}
+               "basis": set().union(*[c["basis"] for c in row if c]), "fossil": None}
         ax.text(x0, y + 0.5, S.LABEL[g], ha="left", va="center", fontsize=7.5, color=INK,
                 weight="bold" if g == "unknown" else "normal")
+        if tags[g]:
+            ax.text(n_c + 0.15, y + 0.5, tags[g], ha="left", va="center", fontsize=6.5,
+                    color=INK)
         for j, c in enumerate(row + [tot]):
             if not c or not c["delegates"]:
                 ax.add_patch(plt.Rectangle((j + 0.04, y + 0.04), 0.92, 0.92, fc="none",
                                            ec=GREY, lw=0.4))
                 continue
-            if g == "unknown":
-                fc, ink = NO_EVIDENCE, INK
-            else:
-                step = min(len(SEQ) - 1, int(len(SEQ) * c["delegates"] / (top + 1)))
-                fc, ink = SEQ[step], "white" if step >= 2 else INK
+            hue = "unknown" if c["fossil"] is None else cell_result(c["fossil"])
+            fc, ink = CELL_RAMP[hue][count_step(c["delegates"])]
             ax.add_patch(plt.Rectangle((j + 0.04, y + 0.04), 0.92, 0.92, fc=fc,
                                        ec=INK if j == len(cols) else SURFACE, lw=0.8))
             ax.text(j + 0.5, y + 0.38, str(c["delegates"]), ha="center", va="center",
@@ -489,13 +538,24 @@ def draw_sector(data: list[dict], title: str, note: str, path: Path) -> None:
     if n_fossil:
         ax.text(x0, -0.05, "Fossil-relevant sectors", ha="left", va="bottom", fontsize=7,
                 color=MUTED, style="italic")
+    if tag_w:
+        ax.text(n_c + 0.15, -0.25, "Fuels named (organisations)", ha="left", va="bottom",
+                fontsize=7, color=INK, rotation=40, rotation_mode="anchor")
     bottom = n_r + 0.7
-    ax.set_xlim(x0 - 0.1, n_c + 0.1)
+    ax.set_xlim(x0 - 0.1, n_c + 0.1 + tag_w)
     ax.set_ylim(bottom, -2.6)
+    present = {cell_result(c["fossil"]) for c in cells.values()}
+    handles = ([Patch(facecolor=CELL_RAMP[k][2][0], edgecolor=SURFACE, label=lab)
+                for k, lab in CELL_RESULT.items() if k in present]
+               + [Patch(facecolor=CELL_RAMP["unknown"][i][0], edgecolor=SURFACE,
+                        label=f"Shade: {s}") for i, s in enumerate(COUNT_STEPS)])
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, 0), ncol=2, frameon=False,
+              fontsize=7, labelcolor=MUTED, handlelength=1.6)
+    legend_rows = (len(handles) + 1) // 2
     h = fig.get_figheight()
     note = "\n".join(textwrap.fill(line, int(fig.get_figwidth() * 18)) for line in note.split("\n"))
     fig.subplots_adjust(left=0.02, right=0.98, top=1 - 0.45 / h,
-                        bottom=(0.3 + 0.14 * note.count("\n")) / h)
+                        bottom=(0.3 + 0.14 * note.count("\n") + 0.2 * legend_rows) / h)
     fig.text(0.02, 1 - 0.12 / h, title, fontsize=10, color=INK, weight="bold", va="top")
     fig.text(0.02, 0.08 / h, note, fontsize=6.5, color=MUTED, va="bottom", linespacing=1.4)
     fig.savefig(path, facecolor=SURFACE)
@@ -579,14 +639,26 @@ def sector_note(biz: list[dict]) -> str:
     """Counts by basis, and what the sector grouping is and is not."""
     n = {b: sum(r["sector_basis"] == b for r in biz) for b in BASIS_MARK}
     unk = sum((r["sector_group"] or "unknown") == "unknown" for r in biz)
-    return (f"Sector is a derived grouping on NACE Rev. 2, not a codebook label, and the grouping "
-            f"is for the lead researcher to approve. Basis: R register code {n['register code']}, "
+    named = sum(bool(r.get("fuels_named")) for r in biz)
+    return ("Cell colour: warm if any organisation in the cell fits a fossil tier, blue if every "
+            "one has no fossil link found, grey if any is unknown or not yet searched (a mixed cell "
+            "is never cleared); darker = more delegates. The All column is grey by count only: "
+            "fossil results are never pooled across codebook versions.\n"
+            f"Sector is a derived grouping on NACE, not a codebook label, and the grouping is for "
+            f"the lead researcher to approve. Basis: R register code {n['register code']}, "
+            f"Q code or NACE class title quoted from a register page {n['code in quote']} (medium), "
             f"T business type (C4) {n['business type (C4)']}, W word match in the stored evidence "
-            f"{n['word match']} (low confidence; fossil-relevant sectors only); sector unknown "
+            f"{n['word match']} (low confidence; self-descriptions only); sector unknown "
             f"{unk} of {len(biz)}. Unknown means no activity code was stored, not that the "
             f"organisation has no sector: codes are recorded from wave 2. {SOE} majority "
-            "state-owned. Electricity (D35.1) includes nuclear and renewables; a sector is not "
-            "a fossil link.")
+            "state-owned. Codes are split by fuel or source (crude oil, natural gas, coke, refining, "
+            "renewable or non-renewable electricity) only where they are NACE 2.1 (2025).\n"
+            f"Fuels named ({named} of {len(biz)} organisations): from a code that fixes the fuel, "
+            "the classifier's tier 1 fuel (F6), or words for running a plant, mine, field or "
+            "refinery (\"gas-fired\", \"nuclear power plant\"; W: words only, low confidence). "
+            "Words of financiers, consultancies, law firms and associations are not counted: they "
+            "describe clients or members. One organisation can name several fuels, so these do not "
+            "add up. Neither sector nor fuel is a fossil link: see the fossil chart.")
 
 
 def run_label(wave: int, data: list[dict]) -> str:

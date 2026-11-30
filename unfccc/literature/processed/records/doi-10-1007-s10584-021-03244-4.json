@@ -1,0 +1,184 @@
+{
+  "id": "doi-10-1007-s10584-021-03244-4",
+  "citation": {
+    "authors": [
+      "Robert J. Brulle",
+      "Carter Werthman"
+    ],
+    "year": 2021,
+    "title": "The role of public relations firms in climate change politics",
+    "venue_or_publisher": "Climatic Change 169: 8 (Springer Nature)",
+    "doi_or_url": "https://doi.org/10.1007/s10584-021-03244-4",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "The extent and nature of PR firms' involvement in US national climate politics: how much PR firms are engaged by organisations in five sectors, which PR firms are used most, and what activities the leading PR firms carry out.",
+  "data": "214 major US national organisational actors in climate politics, drawn from Downie (2019), Pooley (2010) and Brulle (2018) lobbying data for 2000-2016, in five sectors. Their PR firm engagements for 1989-2020 come from O'Dwyer's directory 'Public Relations Firms in the U.S.', IRS 990 forms (Independent Contractor section) for nonprofits, major PR award recipients and newspaper accounts. This gave 2,867 engagements: 192 organisations and 627 PR firms. Profiles of 20 PR firms were built from twelve major publications, a Nexis Uni search of local news and the firms' websites, giving 65 campaigns. Lobbying levels for the 192 organisations come from Brulle (2018).",
+  "method": "Organisations were assigned to five sectors (Coal/Steel/Rail, Environmental Movement, Gas & Oil, Renewable Energy, Utilities). Engagements were added in sequence across four overlapping sources, and each verified organisation-PR firm relationship in a year counted as one engagement. Where a subsidiary was used to conceal a relationship, the parent PR firm was coded. PR engagement was treated as a binary data point. Methods were ANOVA by sector, a cross-check against lobbying levels (inside versus outside lobbying), two-mode network analysis in UCINET, and qualitative profiles of 20 PR firms coded by three strategies and four tactics.",
+  "definitions": [
+    {
+      "term": "engagement (PR firm/organisation)",
+      "definition": "Any documented relationship between an organisation and a PR firm, counted once per year, because contract details could not be accessed.",
+      "quote": "Thus, we refer to all documented relationships as engagements. We counted each verified relationship in a year as one engagement.",
+      "page": 6
+    },
+    {
+      "term": "fossil fuel-associated sectors",
+      "definition": "The authors call the Oil & Gas, Coal/Steel/Rail and Utilities sectors the ones associated with fossil fuels.",
+      "quote": "Since the latter three sectors are associated with the production and use of fossil fuels",
+      "page": 16
+    },
+    {
+      "term": "inside lobbying / outside lobbying",
+      "definition": "Inside lobbying is lobbyists talking directly with politicians. Outside lobbying is building public support through PR techniques. The authors take this distinction from the political science literature (Kollman 1998).",
+      "quote": "inside lobbying (lobbyists talking directly with politicians) and outside lobbying (which involves garnering public support for the organization and the policies it desires through public relations techniques)",
+      "page": 9
+    },
+    {
+      "term": "corporate image promotion (greenwashing)",
+      "definition": "Campaigns that try to make the client look trustworthy and socially responsible.",
+      "quote": "Commonly called greenwashing, corporate image promotion efforts are a major component of corporate reputation management",
+      "page": 18
+    },
+    {
+      "term": "astroturfing",
+      "definition": "Creating organisations that simulate citizen support for a corporate position.",
+      "quote": "Astroturfing involves the creation of organizations that simulate citizen support for a corporate position (Lits 2021: 1665).",
+      "page": 18
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "major organisational actor in US climate politics",
+      "indicator": "Listed in Downie (2019), mentioned in Pooley (2010), or recorded as lobbying on climate change 2000-2016 (Brulle 2018), and belonging to one of five sectors.",
+      "quote": "developed utilizing the listing in Downie (2019), mentioned in Pooley (2010), or identified as lobbying on climate change from 2000 to 2016 (Brulle 2018)",
+      "page": 5
+    },
+    {
+      "concept": "use of a PR firm by an organisation",
+      "indicator": "Appearance in the O'Dwyer's directory, IRS 990 Independent Contractor listings, PR award records or newspaper accounts.",
+      "quote": "we utilized four partially overlapping sources to identify the selected organizations' use of PR firms",
+      "page": 5
+    },
+    {
+      "concept": "reliability of sector differences in PR use (outside lobbying)",
+      "indicator": "Lobbying levels (inside lobbying) from Brulle (2018), correlated with PR engagement levels.",
+      "quote": "the lobbying levels of the 192 firms in the sample were retrieved from Brulle (2018)",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Engaging PR firms is widespread in all five sectors. The Utilities and Gas & Oil sectors engage the most PR firms and the Environmental Movement the fewest.",
+      "quote": "In absolute terms, the Utility and Gas & Oil sectors engage the most PR firms, and the Environmental Movement engages the fewest.",
+      "page": 1
+    },
+    {
+      "claim": "The Utilities Sector's use of PR firms is significantly higher than the other sectors', driven by General Electric and Siemens.",
+      "quote": "The high use of PR firms in the Utilities Sector was driven by the exceptional use of PR firms by General Electric and Siemens.",
+      "page": 7
+    },
+    {
+      "claim": "The share of organisations using no PR firm ranged from 0% (Gas & Oil) to 33% (Renewable Energy). The average was 13.4 engagements per organisation.",
+      "quote": "The percentage of organizations not employing PR firms ranged from 0% for the Gas & Oil Sector to a high of 33% for Renewable Energy Sector.",
+      "page": 7
+    },
+    {
+      "claim": "Lobbying levels correlate with PR engagement levels, and the Utilities Sector also has the highest use of lobbying firms.",
+      "quote": "Additionally, as expected, lobbying levels correlated with PR firm engagement levels.",
+      "page": 9
+    },
+    {
+      "claim": "Few PR firms work both for the Environmental Movement and for the fossil-fuel-associated sectors.",
+      "quote": "very few work for both the Environmental Movement and for the Oil & Gas, Coal/Steel/Rail, and Utilities sectors.",
+      "page": 16
+    },
+    {
+      "claim": "Corporate image promotion is the most common strategy, third-party mobilisation the second, and delegitimisation of the opposition the least common. About 40% of firms were involved in grassroots events.",
+      "quote": "the most common strategy PR firms use is corporate image promotion.",
+      "page": 18
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The study covers national-level engagement only, not state or local.",
+      "stated_by_authors": true,
+      "quote": "First, it does not examine the engagement of PR firms at the state and local level, only nationally.",
+      "page": 7
+    },
+    {
+      "point": "In-house PR efforts cannot be captured.",
+      "stated_by_authors": true,
+      "quote": "this methodology can only capture the use of external PR firms and is unable to identify in-house PR efforts",
+      "page": 7
+    },
+    {
+      "point": "Nonprofits must report contracts on IRS 990 forms but corporations need not, which may bias the sample towards nonprofits.",
+      "stated_by_authors": true,
+      "quote": "This reporting requirement could bias the sample of PR firm engagement in favor of nonprofits.",
+      "page": 7
+    },
+    {
+      "point": "Controversial, undisclosed campaigns are likely undercounted, so the results are a minimum estimate.",
+      "stated_by_authors": true,
+      "quote": "this analysis merely establishes a baseline, minimal estimate of the use of PR firms by the organizations in the sample",
+      "page": 7
+    },
+    {
+      "point": "The nature, number and length of contracts could not be examined.",
+      "stated_by_authors": true,
+      "quote": "we were unable to examine the nature, number, or length of any contractual relationships.",
+      "page": 6
+    },
+    {
+      "point": "With public data it is virtually impossible to link specific PR companies to specific campaigns, and campaign information comes largely from PR firms' own self-promotion.",
+      "stated_by_authors": true,
+      "quote": "given the datasets available to the public, it is virtually impossible to connect specific PR companies with specific organizations' campaigns.",
+      "page": 19
+    },
+    {
+      "point": "Renewable Energy was not tested statistically because there were too few cases.",
+      "stated_by_authors": true,
+      "quote": "Due to the small number of cases, an analysis of the Renewable Energy Sector was not conducted.",
+      "page": 9
+    },
+    {
+      "point": "The study is US-only and about PR firms. It does not cover COP or UNFCCC delegations, badges or participant lists, so it is relevant to the UNFCCC study only indirectly.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "O'Dwyer's 'Public Relations Firms in the U.S.' directory",
+      "what_it_is": "Annual industry directory of PR firm clients, 1989-2020. Primary source for 95% of engagements.",
+      "page": 5
+    },
+    {
+      "name": "IRS 990 forms (Independent Contractor section)",
+      "what_it_is": "US nonprofit tax returns listing the five largest contracts.",
+      "page": 5
+    },
+    {
+      "name": "Brulle (2018) climate lobbying data",
+      "what_it_is": "Data on organisations lobbying on climate change 2000-2016. Used for the sample and for lobbying levels.",
+      "page": 5
+    },
+    {
+      "name": "Downie (2019) 'Business battles in the US energy sector'; Pooley (2010)",
+      "what_it_is": "Lists of major organisational actors in US climate politics, used to build the sample.",
+      "page": 5
+    },
+    {
+      "name": "Supplemental Material (Tables S-1 to S-8, PR firm profiles)",
+      "what_it_is": "Sample list (Table S-8), network metrics, profile methods, and the categorisation of strategies and tactics. Not in the text file. Data available from the author on request.",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "method"
+  ],
+  "pages_read": "selected by code: 26 of 84 passages, 3995 of 9274 words, from pages 1-3, 5-7, 9, 11, 14-16, 18-20 of 21; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: defin, refers to, we understand, means, proxy, indicator, limitation, fossil, UNFCCC, COP, delegat, observer, lobbyist, conflict of interest, classif, categor, coded. As a result I read the rest of pages 4-7 (research questions, the PR firm profile method and footnotes 3-7) and pages 18-19 (conclusion). No mention of UNFCCC, COP, delegations, delegates or observers was found. 'Conflict of interest' appears only in the authors' declaration (p.20). Sector assignment criteria are deferred to the Supplemental Material, which is not in the text."
+}

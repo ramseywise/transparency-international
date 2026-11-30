@@ -3,9 +3,9 @@
 Reads
 - unfccc/data/processed/organisations_eu.parquet   the sample (one row per organisation)
 - unfccc/data/processed/admitted_ngos.csv          the UNFCCC list of admitted observer organisations
-- literature/unfccc/data/processed/tables/bankingonclimatechaos-sector-tables-2026.csv
+- unfccc/literature/processed/tables/bankingonclimatechaos-sector-tables-2026.csv
                                                    65 banks, financing of oil and gas expansion
-- literature/unfccc/data/processed/tables/bankingonclimatechaos-top12-2026.csv
+- unfccc/literature/processed/tables/bankingonclimatechaos-top12-2026.csv
                                                    the report's own group of the twelve largest
                                                    financiers of all fossil fuels, 2021 to 2025
 
@@ -45,7 +45,7 @@ from cleaning.badges import ADMITTED, BANKS, CONTAINS, OWN_NAME, UNCONFIRMED, fi
 SAMPLE = Path("unfccc/data/processed/organisations_eu.parquet")
 OUT = Path("unfccc/data/processed/sample_references.csv")
 OUT_STATS = Path("unfccc/data/processed/sample_references_stats.json")
-TOP12 = Path("literature/unfccc/data/processed/tables/bankingonclimatechaos-top12-2026.csv")
+TOP12 = Path("unfccc/literature/processed/tables/bankingonclimatechaos-top12-2026.csv")
 
 _KIND_ORDER = [OWN_NAME, CONTAINS, UNCONFIRMED]
 

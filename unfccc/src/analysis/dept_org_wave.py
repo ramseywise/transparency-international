@@ -76,7 +76,7 @@ def inputs(d: pd.DataFrame) -> list[dict]:
             "case": f"W{WAVE}-{i:04d}", "org_id": "", "batch": 1,
             "name": name, "other_spellings": sorted(set(names.index) - {name}),
             "nominated_by": [deleg], "wave_delegations": [deleg], "country_context": deleg,
-            "delegates": n, "known_kind": kind,
+            "delegates": n, "party": n, "overflow": 0, "known_kind": kind,
             "next_step": part["queue"].iloc[0],
             "gather": "full" if kind else "identity first",
             "list_context": lc.counts(recs),

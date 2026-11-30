@@ -1,0 +1,162 @@
+{
+  "id": "corporateeurope-a-grey-deal",
+  "citation": {
+    "authors": [],
+    "year": null,
+    "title": "A grey deal?",
+    "venue_or_publisher": "Corporate Europe Observatory (CEO)",
+    "doi_or_url": "https://corporateeurope.org/en/a-grey-deal",
+    "type": "NGO web article / briefing",
+    "peer_reviewed": "no"
+  },
+  "question": "How the fossil fuel industry and other business interests influenced the European Green Deal (EGD), mainly through access to the top of the European Commission during the EGD's first 100 days and during the corona crisis.",
+  "data": "The European Commission's public record of high-level lobby meetings (last accessed 9 June 2020). It covers meetings about the EGD in its first 100 days (11/12/19 to 20/03/20) held by Commissioners Timmermans, Simson and von der Leyen, their cabinets, and the directors-general of DG Clima and DG Energy. It also uses EU Transparency Register entries, organisations' websites, access-to-documents requests for meeting minutes, and meetings logged between 23 March and 26 May 2020. The source gives no publication date; the year is not stated.",
+  "method": "Meetings were counted from Commission calendars. The same meeting with the same stakeholder in two calendars of one DG (for example a Commissioner and their Cabinet) counts once. A meeting with several stakeholders counts once per stakeholder. CEO categorised the entities itself, comparing each organisation's Transparency Register class and subclass with its website and other sources. It grouped them as Business, Public interest or Other, and classed companies as 'fossil fuel industry' by type of activity and a turnover threshold above 51 per cent. Minutes were requested under the access-to-documents rules.",
+  "definitions": [
+    {
+      "term": "Business",
+      "definition": "Transparency Register subclasses: individual corporation, trade group, consultancies and law firms, and 'other business interest'.",
+      "quote": "Business refers to subclasses ‘Individual corporation’,‘Trade group’, ‘Consultancies, law firms’, ‘Other business interest’ (a very small number for which the category is blurred but appear to represent corporate interests).",
+      "page": "Methodology and disclaimer (para 91)"
+    },
+    {
+      "term": "Public interest",
+      "definition": "Transparency Register subclasses: NGOs, trade unions and consumer organisations.",
+      "quote": "Public interest refers to subclasses ‘NGOs’, ‘Trade unions’ and ‘Consumer organisation’.",
+      "page": "Methodology and disclaimer (para 92)"
+    },
+    {
+      "term": "Other",
+      "definition": "Think tanks, foundations, municipality/region, academia, other academia, and other.",
+      "quote": "The remaining ‘Other’ subclasses (which make up the remaining percentile in comparisons of Business vs. Public interest organisations), are those falling under classifications ‘Think tanks’, ‘Foundation’, ‘Municipality/region’, ‘Academia’, ‘Other academia’, ‘Other’.",
+      "page": "Methodology and disclaimer (para 93)"
+    },
+    {
+      "term": "fossil fuel industry",
+      "definition": "Companies that extract coal, oil or gas; companies that build or operate infrastructure to transport or store fossil fuels; companies with more than 51% of turnover from trading and selling fossil fuels; and energy utilities with more than 51% of turnover from burning fossil fuels to generate electricity.",
+      "quote": "Companies were classified as 'fossil fuel industry' according to type of activity and their involvement in fossil fuels:",
+      "page": "Methodology and disclaimer (paras 95-99)"
+    },
+    {
+      "term": "Revolving doors",
+      "definition": "EU institutions hiring policy experts from the corporate sectors they regulate, or the other way round.",
+      "quote": "these are cases where EU institutions hire “policy experts” that have had careers in the very same corporate sectors they are then tasked to help regulate, or the other way round.",
+      "page": "How close is the fossil fuel industry to policymakers in the creation of the EGD? (para 56)"
+    },
+    {
+      "term": "False solutions",
+      "definition": "Measures that let fossil fuel companies keep polluting without much disruption to their business model.",
+      "quote": "These are generally 'solutions' that allow fossil fuel companies to keep polluting with not much disruption to their business model.",
+      "page": "Wait, hold on, false solutions, what’s that? (para 27)"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "business vs public interest category of an organisation",
+      "indicator": "The class and subclass the organisation chose in the EU Transparency Register, checked against its website and other sources",
+      "quote": "after comparing the classification and subclass chosen by each organisation in its Transparency Register (TR) entry to the information included in their website and other sources.",
+      "page": "Methodology and disclaimer (para 90)"
+    },
+    {
+      "concept": "fossil fuel company (trader/seller, utility)",
+      "indicator": "More than 51 per cent of turnover from trading and selling fossil fuels, or from burning fossil fuels to generate electricity",
+      "quote": "Companies involved primarily (more than 51 per cent of their turnover) in trading and selling fossil fuels;",
+      "page": "Methodology and disclaimer (para 98)"
+    },
+    {
+      "concept": "fossil fuel company (upstream and midstream)",
+      "indicator": "Extraction of coal, oil or gas; building or operating fossil fuel transport or storage infrastructure",
+      "quote": "Companies involved in building and operating infrastructure used to transport and/or store fossil fuels;",
+      "page": "Methodology and disclaimer (para 97)"
+    },
+    {
+      "concept": "lobby access / influence",
+      "indicator": "Number of disclosed meetings with Commissioners, their cabinets and directors-general, counted per stakeholder",
+      "quote": "we decided to consider a meeting registered with, for instance, four different stakeholders, as four meetings.",
+      "page": "Methodology and disclaimer (para 89)"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "In the EGD's first 100 days, the key Commission officials met business interest representatives 151 times and public interest representatives 29 times.",
+      "quote": "met 151 times with business interests representatives. That’s around 11 meetings a week! In comparison, they only met 29 times with public interest representatives",
+      "page": "How did industry manage to influence it? (para 46-47)"
+    },
+    {
+      "claim": "The fossil fuel industry alone had about two meetings a week with key Commission executives in the first 100 days.",
+      "quote": "they alone had 2 meetings a week with key Commission executives during those first 100 days.",
+      "page": "How did industry manage to influence it? (para 48)"
+    },
+    {
+      "claim": "Minutes were provided for only 3 of 56 meetings by Timmermans and his Cabinet.",
+      "quote": "Out of 56 meetings we were only given minutes to 3.",
+      "page": "How did industry manage to influence it? (para 50)"
+    },
+    {
+      "claim": "Between 23 March and 26 May 2020, key officials logged 25 meetings with fossil fuel lobbyists.",
+      "quote": "Between 23 March and 26 May 2020, 25 meetings of fossil fuel lobbyists were logged by the key Commission officials in charge of climate and energy policymaking.",
+      "page": "Has the corona-crisis been a setback for the fossil fuel lobby? (para 70)"
+    },
+    {
+      "claim": "The European Energy Forum brings together 22 MEP members and 84 corporate associate members, including oil majors.",
+      "quote": "The EEF brings together 22 MEP members with 84 corporate associate members, including Shell, Total, ExxonMobil, BP, Chevron, and Eni.",
+      "page": "How close is the fossil fuel industry to policymakers in the creation of the EGD? (para 54)"
+    },
+    {
+      "claim": "Recommendation, not a finding: the authors call for a firewall against fossil fuel lobbyists, modelled on WHO tobacco rules, covering meetings and conflicts of interest.",
+      "quote": "This means no more meetings, conflicts of interest, partnerships, or collaborations with fossil fuel lobbyists in our democratic institutions.",
+      "page": "So what can we do?! (para 84)"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The disclosure rules cover only about 300 senior Commission posts, so lower-level meetings are not counted.",
+      "stated_by_authors": true,
+      "quote": "the transparency rules are very limited and only cover the top Commission posts, around 300 people of the almost 30,000 Commission staff.",
+      "page": "How did industry manage to influence it? (para 49)"
+    },
+    {
+      "point": "Totals are hard to compare because they depend on how the Commission recorded meetings, which can appear in several calendars.",
+      "stated_by_authors": true,
+      "quote": "there are some difficulties comparing the total numbers of meetings and/or entities met. This depends upon how the Commission has recorded the data.",
+      "page": "Methodology and disclaimer (para 88)"
+    },
+    {
+      "point": "The count of corporate meetings is conservative: think tanks with corporate or fossil fuel membership, such as CEPS, were put in 'Other'.",
+      "stated_by_authors": true,
+      "quote": "We have opted for a conservative ‘counting’ of the number of meetings with corporate interests",
+      "page": "Methodology and disclaimer (para 94)"
+    },
+    {
+      "point": "All numbers are subject to a margin of error.",
+      "stated_by_authors": true,
+      "quote": "All numbers in the report are subject to a reasonable margin of error.",
+      "page": "Methodology and disclaimer (para 100)"
+    },
+    {
+      "point": "This is an advocacy piece by a campaigning NGO linked to the Fossil Free Politics campaign. It concerns EU Commission lobbying, not COP or UNFCCC delegations, and was not peer reviewed.",
+      "stated_by_authors": false,
+      "quote": "Check more about the Fossil Free Politics campaign and join the call.",
+      "page": "So what can we do?! (para 84)"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "European Commission public record of high-level lobby meetings",
+      "what_it_is": "Disclosed meetings of Commissioners, cabinets and directors-general; the source of the meeting counts",
+      "page": "Methodology and disclaimer (para 87)"
+    },
+    {
+      "name": "EU Transparency Register",
+      "what_it_is": "Register of lobbyists with self-chosen classes and subclasses, used as the starting point for categorising organisations",
+      "page": "Methodology and disclaimer (para 90)"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 42 of 64 passages, 3994 of 5857 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I also searched the full text for: COP, UNFCCC, delegat, observer, conflict of interest, defin, refers to, means, proxy, indicator, limitation, classif, Transparency Register, lobbyist. As a result I read paras 64-71 and paras 88-99 of the methodology, plus the link context for para 49. There were no matches for COP, UNFCCC, delegat, observer, proxy, indicator or limitation."
+}

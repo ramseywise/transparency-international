@@ -1,0 +1,78 @@
+{
+  "id": "transparency-cop30-talks-at-risk-transparency-international-calls-for",
+  "citation": {
+    "authors": [
+      "Transparency International"
+    ],
+    "year": 2025,
+    "title": "COP30 talks at risk: Transparency International calls for global pledge to block fossil fuel influence",
+    "venue_or_publisher": "Transparency International (press release)",
+    "doi_or_url": "https://www.transparency.org/en/press/cop30-talks-at-risk-transparency-international-calls-for-global-pledge-to-block-fossil-fuel-influence",
+    "type": "press release",
+    "peer_reviewed": "no"
+  },
+  "question": "This is an advocacy press release, not a study. It announces an eight-commitment integrity pledge for national delegations to COP30, meant to limit fossil fuel influence and prevent conflicts of interest.",
+  "data": "No data of its own. It cites figures from Transparency International's own research on COP29 in Azerbaijan: 1,770 fossil fuel lobbyists, at least 339 of them accredited as national negotiators, and 867 holding 'Party Overflow' badges. It gives no data source, date range or method for these counts. The year 2025 is inferred from the text (the March 2025 open letter, COP30 'this November'). The release has no explicit date.",
+  "method": "Not stated. The release does not say how fossil fuel lobbyists were identified or counted. It points to TI's June report 'Behind the Badge' for the underlying research.",
+  "definitions": [],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "At COP29 in Azerbaijan, TI counted 1,770 fossil fuel lobbyists. At least 339 were accredited as official national negotiators.",
+      "quote": "the last COP, held in Azerbaijan, saw 1,770 fossil fuel lobbyists, with at least 339 accredited as official national negotiators",
+      "page": "para 4"
+    },
+    {
+      "claim": "A further 867 fossil fuel lobbyists held government-issued Party Overflow badges.",
+      "quote": "A further 867 were provided government-issued “Party Overflow” badges, allowing additional access with minimal oversight.",
+      "page": "para 4"
+    },
+    {
+      "claim": "Context on the badges: Party Overflow badges give access to negotiations beyond official delegation members.",
+      "quote": "restricting the use of party overflow badges, which grant additional access to negotiations beyond official delegation members",
+      "page": "paras 5-8"
+    },
+    {
+      "claim": "TI's June report 'Behind the Badge' is cited as having shown how large fossil fuel industry participation in UN climate talks is and what form it takes.",
+      "quote": "Behind the Badge: Understanding the roles, reach, and risks of fossil fuel industry participation in UN climate talks",
+      "page": "paras 14-16"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Not stated by the source. The COP29 counts are reported without a definition of 'fossil fuel lobbyist', a method or a data source. They cannot be verified from this document and should be traced to 'Behind the Badge' or the underlying dataset.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Not stated by the source. This is an advocacy press release, and its commitments are recommendations, not findings. Recommendations recorded for context: exclude representatives with direct ties to fossil fuel and other high-polluting industries from delegations; restrict Party Overflow badges; publish delegate lists with affiliations; require a code of conduct; adopt conflict of interest rules.",
+      "stated_by_authors": false,
+      "quote": "Excluding representatives with direct ties to fossil fuel and other high-polluting industries from national delegations",
+      "page": "paras 5-8"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Behind the Badge: Understanding the roles, reach, and risks of fossil fuel industry participation in UN climate talks",
+      "what_it_is": "Transparency International report, June 2025. The underlying research on fossil fuel industry participation at COPs.",
+      "page": "paras 14-16"
+    },
+    {
+      "name": "Integrity Checklist for National Delegations to COP",
+      "what_it_is": "TI's full checklist of commitments for national delegations",
+      "page": "paras 14-16"
+    },
+    {
+      "name": "Open letter signed by 250+ organisations, March 2025",
+      "what_it_is": "Joint civil society letter calling for the fossil fuel lobby to be excluded from COP30",
+      "page": "para 17"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "whole source (456 words). All 7 passages read. Searched the full text for: defin, refers to, means, proxy, indicator, limitation, methodolog, affiliation. The only match was 'affiliation' (the recommendation to publish delegate affiliations, paras 5-8, already read). No definition, proxy or method text found."
+}

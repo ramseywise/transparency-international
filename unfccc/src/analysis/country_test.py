@@ -27,7 +27,7 @@ from cleaning.orgs import split_acting_for
 STUDY = G.STUDY
 BASE = STUDY / "data" / "processed" / "draft-codebook"
 OUT = STUDY / "outputs" / "draft-codebook"
-RAW = STUDY / "data" / "raw" / "unfcc-2026.csv"
+RAW = STUDY / "data" / "raw" / "unfcc-full-2026.csv"
 
 KINDS = ("public_sector", "civil_society_and_other_non_state", "business_and_commercial")
 KIND_ORDER = KINDS + ("other", "not_identified")

@@ -78,10 +78,18 @@ def agreement(wave: int) -> list[dict]:
 def summary(rows: list[dict]) -> dict:
     by_attr: dict = {}
     for r in rows:
-        by_attr.setdefault(r["attribute"], ([], []))
-        by_attr[r["attribute"]][0].append(r["run1"])
-        by_attr[r["attribute"]][1].append(r["run2"])
-    return {k: agree(a, b) for k, (a, b) in by_attr.items()}
+        by_attr.setdefault(r["attribute"], ([], [], 0))
+        a, b, missing = by_attr[r["attribute"]]
+        # an attribute one run left out is not a disagreement on a label: count it apart
+        if r["run1"] is None or r["run2"] is None:
+            by_attr[r["attribute"]] = (a, b, missing + 1)
+            continue
+        a.append(r["run1"])
+        b.append(r["run2"])
+    out = {}
+    for k, (a, b, missing) in by_attr.items():
+        out[k] = {**(agree(a, b) if a else {"n": 0}), "missing_in_one_run": missing}
+    return out
 
 
 def _write(wave: int, name: str, rows: list[dict]) -> Path:

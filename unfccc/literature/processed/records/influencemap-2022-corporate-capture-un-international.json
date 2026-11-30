@@ -1,0 +1,227 @@
+{
+  "id": "influencemap-2022-corporate-capture-un-international",
+  "citation": {
+    "authors": [
+      "InfluenceMap"
+    ],
+    "year": 2022,
+    "title": "Corporate Capture and the UN International Civil Aviation Organization: How corporate interests influence global climate policy at the UN agency for aviation",
+    "venue_or_publisher": "InfluenceMap",
+    "doi_or_url": "",
+    "type": "NGO report",
+    "peer_reviewed": "no"
+  },
+  "question": "To what extent industry influence has affected global climate policy for aviation at ICAO, examined through ICAO's climate governance and transparency rules (compared with the UNFCCC and IMO), how many industry delegates attend ICAO climate meetings, and how industry engages with aviation climate policy.",
+  "data": "Public delegate lists from three post-Paris meetings of ICAO's Committee on Aviation Environmental Protection (CAEP/10 2016, CAEP/11 2019, CAEP/12 2022, held virtually), with over 850 attending delegates. Also public UN documents, media, academic and civil society reports on governance rules, and InfluenceMap's own database scoring companies and industry associations on climate policy engagement (2 industry associations and 9 aviation companies assessed for this report).",
+  "method": "Delegate lists were analysed and each delegate assigned a type: corporate representative in an industry association delegation, corporate representative in a state delegation, or environmental NGO delegate. ICAO does not disclose the affiliations of CAEP delegates, so state delegates' job titles and employers were found by manual Google, social media and LinkedIn searches. Shares were computed against all delegates, counting 'observer' states as state delegates and leaving out ICAO secretariat delegates. Governance rules at ICAO, the UNFCCC and the IMO were compared in a yes/no/partly table. Industry engagement was scored with InfluenceMap's method (Organization Score, Engagement Intensity, Relationship Score, Performance Band) against benchmarks aligned with the Paris Agreement.",
+  "definitions": [
+    {
+      "term": "Policy capture",
+      "definition": "Taken from the OECD: any situation where decisions in a policy cycle mainly reflect the interests of a narrow interest group.",
+      "quote": "This report uses the broad OECD definition of policy capture as “encompassing any situation where the decisions taken in a policy cycle mainly reflect the interests of a narrow interest group”",
+      "page": 8
+    },
+    {
+      "term": "Policy engagement",
+      "definition": "Based on the 2013 UN Global Compact Guide: a range of activities that inform or influence climate policy, including direct lobbying, marketing and advertising, financial contributions and expert input to policy working groups.",
+      "quote": "range of activities that inform or influence climate policy, including direct lobbying of policymakers,",
+      "page": 5
+    },
+    {
+      "term": "Policy engagement (methodology section)",
+      "definition": "Corporate activities counted as engagement include advertising, social media, public relations, and direct contact with regulators and elected officials.",
+      "quote": "which defines a range of corporate activities as engagement, such as advertising, social media, public relations, and direct contact with regulators and elected officials.",
+      "page": 8
+    },
+    {
+      "term": "Organization Score",
+      "definition": "A 0-100 measure of how supportive (100) or obstructive (0) an organisation is towards climate policy aligned with the Paris Agreement.",
+      "quote": "The Organization Score (0-100) expresses how supportive or obstructive the organization is towards climate policy aligned with the Paris Agreement, with 100 being fully supportive and 0 being fully opposed.",
+      "page": 17
+    },
+    {
+      "term": "Performance Band",
+      "definition": "A grade from A+ to F that combines a company's own climate policy engagement with that of its industry groups.",
+      "quote": "The Performance Band expresses a full measure of a company’s climate policy engagement, including both its own and its industry groups’ activity on an A+ through to F scale",
+      "page": 17
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Industry (corporate) delegate in a state delegation",
+      "indicator": "The current or recent employer of a state delegate, found by manual search of delegate names on Google and social media (LinkedIn), because CAEP lists do not give affiliations",
+      "quote": "Based on manual searching of delegate names as ICAO does not disclose direct affiliations of delegates at CAEP",
+      "page": 15
+    },
+    {
+      "concept": "Aviation or fossil fuel industry link of state delegates",
+      "indicator": "Apparent employment by airlines, aerospace companies or oil companies (for example Saudi Aramco), according to LinkedIn records",
+      "quote": "InfluenceMap has identified over 20 state delegates that appear to have been employed by the aviation or fossil fuel industries.",
+      "page": 16
+    },
+    {
+      "concept": "Corporate representatives in industry association delegations",
+      "indicator": "Delegates attending CAEP as members of industry association delegations (seven industry organisations admitted, for example ICCAIA and IATA)",
+      "quote": "CORPORATE REPRESENTATIVES IN INDUSTRY ASSOCIATION DELEGATIONS",
+      "page": 15
+    },
+    {
+      "concept": "Fossil fuel industry presence at COP26 (cited, Global Witness)",
+      "indicator": "Delegates representing interests associated with the fossil fuel value chain",
+      "quote": "there were 503 attending delegates representing industry interests associated with the fossil fuel value chain.",
+      "page": 16
+    },
+    {
+      "concept": "Corporate climate policy engagement",
+      "indicator": "Public sources: organisation websites, statements by senior managers, comments on regulatory consultations, financial disclosures and media reports",
+      "quote": "These include organizational websites, senior management statements, regulatory consultation comments, financial disclosures, and reports from reliable media outlets.",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Of over 850 delegates at three post-Paris CAEP meetings, 31% directly represented corporate interests, compared with 4% representing environmental NGOs.",
+      "quote": "and found that out of over 850 attending delegates, 31% directly represented corporate interests, compared to 4% representing environmental NGOs",
+      "page": 15,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "claim": "Industry representatives outnumbered civil society delegates by more than seven to one, and only one environmental group (ICSA) is admitted, compared with seven industry organisations.",
+      "quote": "Overall, industry representatives outnumber civil society delegates by more than seven to one at ICAO climate negotiations.",
+      "page": 15,
+      "quote_check": "check-quotes 2026-11-29: not found in the extracted text: may be a misquote, or text the extraction missed (table, figure, scan); check against the PDF before citing"
+    },
+    {
+      "claim": "Most industry delegates came through industry associations (28%), with 3% identified as industry figures in state delegations. Some delegates represented both states and associations.",
+      "quote": "A larger number of industry delegates at CAEP meetings were also directly employed by industry associations (28%) compared to identified industry figures in state delegations (3%).",
+      "page": 16
+    },
+    {
+      "claim": "ICCAIA's delegation was larger than any state delegation at all three CAEP meetings.",
+      "quote": "has the largest attending delegation, which is greater than any state delegations at all three CAEP meetings since the Paris Agreement.",
+      "page": 16
+    },
+    {
+      "claim": "Most of Saudi Arabia's 2022 CAEP delegation appeared to work for Saudi Aramco.",
+      "quote": "with the majority of Saudi Arabia’s 2022 CAEP delegation appearing to work for Saudi Aramco, according to LinkedIn records.",
+      "page": 16
+    },
+    {
+      "claim": "Cited comparison: at COP26, fossil fuel-linked delegates (Global Witness count of 503) were about 1% of 30,000+ provisional delegates. About 25% at a 2021 IMO meeting (NYT and InfluenceMap) and 31% at ICAO represented industry.",
+      "quote": "However, this represents around just 1% of all the 30,000+ provisional delegates participating at COP26, excluding media and UN secretariat officials.",
+      "page": 16
+    },
+    {
+      "claim": "Like the UNFCCC and IMO, ICAO appears to have no formal rules on corporate lobbying or on industry members in state delegations.",
+      "quote": "Like at the UNFCCC and IMO, ICAO does not appear to impose formal institutional rules regulating corporate lobbying and influence or industry’s inclusion in member state delegations.",
+      "page": 13
+    },
+    {
+      "claim": "The UNFCCC has discussed a conflict of interest policy, but the negotiations appear to have stalled.",
+      "quote": "the UNFCCC has recently discussed introducing a “conflict of interest” policy to limit fossil-fuel capture, such as at COP26, yet negotiations appear to have stalled.",
+      "page": 13
+    },
+    {
+      "claim": "CAEP delegate lists do not disclose employment or affiliations, unlike those of key IMO and UNFCCC climate committees. The comparison table rates disclosure of negotiators' job affiliations as 'partly' at all three bodies.",
+      "quote": "Unlike with key IMO and UNFCCC climate committees, publicly available delegate lists for CAEP do not disclose participating delegates’ current employment or affiliations.",
+      "page": 11
+    },
+    {
+      "claim": "The UNFCCC admits industry and civil society observers to non-closed COP meetings and publishes meeting documents.",
+      "quote": "the UNFCCC allows industry and civil society groups with “observer” status to attend non-closed COP committee meetings.",
+      "page": 12
+    },
+    {
+      "claim": "IATA appears to have proposed carbon-neutral growth from 2020, helped develop CORSIA, and in 2020 led successful efforts to weaken its baseline.",
+      "quote": "After its adoption, IATA successfully led 2020 advocacy efforts to weaken the policy by changing the baseline year, a measure supported by ICAO a few months later",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Delegate affiliations at CAEP are not disclosed, so state delegates' industry links rest on manual name searches.",
+      "stated_by_authors": true,
+      "quote": "Based on manual searching of delegate names as ICAO does not disclose direct affiliations of delegates at CAEP",
+      "page": 15
+    },
+    {
+      "point": "Full delegate names were not disclosed for CAEP/10, so its figure for corporate representatives in state delegations is likely an underestimate.",
+      "stated_by_authors": true,
+      "quote": "N/A as full delegate names from CAEP/10 not disclosed, figure therefore likely to be an underestimate",
+      "page": 15
+    },
+    {
+      "point": "CAEP/12 was held virtually, and attendance was much higher than at in-person meetings, which affects comparisons between meetings.",
+      "stated_by_authors": true,
+      "quote": "CAEP/12 was held virtually in 2022, due to the COVID-19 pandemic, with attendance significantly higher than other recent in-person CAEP negotiations.",
+      "page": 15
+    },
+    {
+      "point": "Many attributions are hedged ('appear to'). Employment is inferred from LinkedIn and social media, with no stated verification step or rule for past against current employment.",
+      "stated_by_authors": false,
+      "quote": "over 20 state delegates that appear to have been employed by the aviation or fossil fuel industries",
+      "page": 16
+    },
+    {
+      "point": "The UNFCCC and IMO comparison figures come from other analyses (Global Witness; NYT and InfluenceMap) that use different bases and definitions, so the three percentages are not strictly comparable.",
+      "stated_by_authors": false,
+      "quote": "In comparison, around 25% of delegates at a 2021 IMO climate negotiation meeting represented industry, according to a previous New York Times & InfluenceMap analysis",
+      "page": 16
+    },
+    {
+      "point": "Advocacy report by an NGO that scores the organisations it studies; not peer reviewed.",
+      "stated_by_authors": false,
+      "quote": "this report relies on InfluenceMap’s recognized process for scoring and ranking companies and industry associations",
+      "page": 8
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "CAEP delegate lists (CAEP/10, CAEP/11, CAEP/12)",
+      "what_it_is": "Public ICAO participant lists, without affiliations, used to count delegate types",
+      "page": 15
+    },
+    {
+      "name": "InfluenceMap / LobbyMap database",
+      "what_it_is": "Scores of over 400 companies and over 200 industry associations on climate policy engagement (lobbymap.org methodology)",
+      "page": 8
+    },
+    {
+      "name": "Climate Action 100+ company tables",
+      "what_it_is": "Investor benchmark that uses InfluenceMap's assessments of engagement",
+      "page": 8
+    },
+    {
+      "name": "Global Witness COP26 analysis",
+      "what_it_is": "Count of 503 fossil fuel-linked delegates at COP26 (cited)",
+      "page": 16
+    },
+    {
+      "name": "UNFCCC list of admitted NGOs",
+      "what_it_is": "Linked as the source for observer NGOs at the UNFCCC",
+      "page": 15
+    },
+    {
+      "name": "Table 3: Industry delegates at ICAO climate negotiations since the Paris Agreement",
+      "what_it_is": "Delegate shares by type and meeting",
+      "page": 15
+    },
+    {
+      "name": "Table 2: Comparing transparency and industry influence over UN climate negotiations",
+      "what_it_is": "Yes/no/partly comparison of rules at the UNFCCC, IMO and ICAO",
+      "page": 14
+    },
+    {
+      "name": "Appendix 1: Corporate Membership of IATA",
+      "what_it_is": "Airline and manufacturer membership of IATA",
+      "page": 31
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 53 of 161 passages, 3993 of 11586 words, from pages 1-5, 7-9, 11-17, 20, 24-29, 31 of 31; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: defin, refers to, we understand, means, proxy, indicator, limitation, underestimat, fossil fuel, manual search, LinkedIn, affiliation, classif, conflict of interest, lobbyist, industry/state delegate(s), four metrics/Organization Score/Performance Band/obstructive. As a result I read the full blocks of pages 5-8 (glossary, About this Report, methodology), 15-16 (Table 3 with its footnotes), the start of page 17 (four metrics), and the link entries for pages 8 and 13-15."
+}

@@ -55,7 +55,7 @@ __all__ = [
     "main",
 ]
 
-RAW_CSV = Path(__file__).resolve().parents[2] / "data" / "raw" / "unfcc-2026.csv"
+RAW_CSV = Path(__file__).resolve().parents[2] / "data" / "raw" / "unfcc-full-2026.csv"
 
 # The form's six answers, as written in the file, with the short label used in charts.
 RELATION_OPTIONS: dict[str, str] = {
