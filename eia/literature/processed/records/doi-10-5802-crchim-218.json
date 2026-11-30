@@ -1,0 +1,191 @@
+{
+  "id": "doi-10-5802-crchim-218",
+  "citation": {
+    "authors": [
+      "Iliana Papamichael",
+      "Foteini Tsiolaki",
+      "Marinos Stylianou",
+      "Irene Voukkali",
+      "Georgia Sourkouni",
+      "Nikolaos Argirusis",
+      "Christos Argirusis",
+      "Antonis A. Zorpas"
+    ],
+    "year": 2023,
+    "title": "Evaluation of the effectiveness and performance of environmental impact assessment studies in Greece",
+    "venue_or_publisher": "Comptes Rendus Chimie, Vol. 26, Special Issue S1, p. 199-220",
+    "doi_or_url": "https://doi.org/10.5802/crchim.218",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Whether Greece's EIA system for Category A (A1/A2) projects fulfils its objectives, and what its strengths and deficiencies are. The focus is mainly on substantive rather than procedural effectiveness.",
+  "data": "A Pan-Hellenic online questionnaire open 15/11/2018 to 30/11/2018, with 220 responses (81 of them from licensing authorities). Respondents were EIA actors: developers, EIA consultants, licensing authorities, statutory consultees, inspectors, political actors, and the environmental science community. Also used: a review of Environmental Terms Approval Decisions for all Category A projects issued 2015 to end-2017, the international literature, and results from Pediaditi et al.",
+  "method": "The authors built effectiveness criteria from the literature, mainly the models of Theophilou et al. and Chanchitpricha and Bond with sub-criteria added. Criteria were grouped into substantive, transactive and normative dimensions (Table 1) and used to build the questionnaire. The criteria were then condensed into a SWOT matrix. AHP pairwise comparisons on the Saaty scale, made in the free version of TransparentChoice and based on the survey, the authors' experience and the literature, gave local and global weights.",
+  "definitions": [
+    {
+      "term": "Substantive effectiveness",
+      "definition": "Equated with performance. Its criteria: contribution to the final decision, informed decision making (quality of the EIA research), environmental protection, close collaboration, early start, successful statutory and public consultation, and contribution to sustainability.",
+      "quote": "Substantial effectiveness = Performance",
+      "page": 6
+    },
+    {
+      "term": "Transactive effectiveness",
+      "definition": "Equated with proficiency: time, financial resources (EIA cost relative to project cost), and the skills of the competent authority and of the EIA consultants.",
+      "quote": "Transactive effectiveness τα = Proficiency",
+      "page": 7
+    },
+    {
+      "term": "Normative efficacy",
+      "definition": "Equated with objective or aim: learning, changes in policy choices, improvement of health and quality of life. The authors say this dimension and the transactive one are unclear concepts.",
+      "quote": "the last two dimensions are not clear concepts and, consequently, are harder to be defined",
+      "page": 5
+    },
+    {
+      "term": "Successful public consultation (criterion A7)",
+      "definition": "Whether the public had a fair opportunity to contribute and whether their views were taken into account.",
+      "quote": "Did the public consultation bodies have a fair opportunity to contribute and were their views and comments taken into account?",
+      "page": 6
+    },
+    {
+      "term": "EIA",
+      "definition": "An ex ante decision-support and preventive tool that identifies likely consequences early, before final planning decisions.",
+      "quote": "EIA could be characterized as an ex ante decision-support tool serving as a preventive measure for practicing environmental policy and management",
+      "page": 3
+    },
+    {
+      "term": "EIA effectiveness (context dependence)",
+      "definition": "Effectiveness depends on the implementation context, the actors involved and their interests, and the regulatory context. Any assessment has to include socioeconomic, political and cultural elements.",
+      "quote": "any assessment of the effectiveness of EIA is meaningful only when it includes socioeconomic, political and cultural elements",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Contribution to the final decision (substantive effectiveness)",
+      "indicator": "Criterion A1.1: how far proposals from the EIA study and from consultation were taken into account in the final project, as perceived by respondents",
+      "quote": "to what extent the proposals that resulted from EIA study and emerged from consultation process were taken into account in the final version of the project",
+      "page": 6
+    },
+    {
+      "concept": "Informed decision making / EIA report quality",
+      "indicator": "Criterion A2.1: validity and comprehensiveness of the research underlying the EIA, and completeness of the study for setting conditions",
+      "quote": "Quality of the research underlying EIA (i.e. validity and comprehensiveness)",
+      "page": 6
+    },
+    {
+      "concept": "Early start",
+      "indicator": "Criterion A5.1: whether agreement on the proposal already existed before the EIA was conducted",
+      "quote": "Extent to which there was already an agreement on the proposal before the EIA was conducted",
+      "page": 6
+    },
+    {
+      "concept": "Competent authority capacity",
+      "indicator": "Criterion B3.1.1: logistical infrastructure and trained staff to evaluate the EIA",
+      "quote": "Does the competent authority have the appropriate logistical infrastructure and properly trained staff in order to evaluate the EIA in the shortest possible time and at the least cost?",
+      "page": 7
+    },
+    {
+      "concept": "Corruption / political interference as a threat",
+      "indicator": "Free-text answers to open-ended survey questions. These were turned into the SWOT threat element 'Corruption–Political interference' and weighted with AHP.",
+      "quote": "in open-ended questions, there were responses that raised the issue of corruption, clientelism and political involvement as being deterrents to the effectiveness of the EIA institution",
+      "page": 11
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Most respondents saw the EIA's contribution to the final decision as minor. Only 2% said EIA leads to extensive changes in project planning.",
+      "quote": "very few respondents (just 2%) believe that by implementing EIA, extensive changes are made in a project’s planning",
+      "page": 8
+    },
+    {
+      "claim": "142 of 220 respondents said the results of public consultation are taken into account barely or not at all.",
+      "quote": "142 out of 220 respondents consider that the results of public consultation are not taken into consideration as much as they should",
+      "page": 8
+    },
+    {
+      "claim": "Most respondents said EIA studies are carried out after the key project decisions have already been made.",
+      "quote": "most of the respondents agree that EIA studies are carried out after the key decisions related to a project or activity (location, size, applied technology, etc.) had already been made",
+      "page": 9
+    },
+    {
+      "claim": "The prevailing view was that studies are tailored to developers' requirements, that finance drives planning, that design and evaluation are highly subjective, and that authorities check documentation loosely ('flexible'), a view held even by licensing-authority respondents.",
+      "quote": "The prevailing view was that studies are tailored according to the requirements of project stakeholders, that the most important criterion for project planning is the financial one",
+      "page": 10
+    },
+    {
+      "claim": "Corruption, mainly through political interests but also through members of specific sectors in the EIA process, was identified as a threat. In the AHP it carries a 20% local weight and an 11% global weight.",
+      "quote": "the issue of corruption, mainly in terms of the involvement of political interests but also of members of specific sectors involved in the EIA process",
+      "page": 15
+    },
+    {
+      "claim": "Threats carry the largest weight (53%). The economic crisis has the highest weight overall (43% global).",
+      "quote": "the threats had the greatest weight at 53%, and economic crisis that constitutes an element of threats was classified as the one with the highest local weight (43%)",
+      "page": 16
+    },
+    {
+      "claim": "The institutional framework is a strength, but it is not implemented as intended. Substantive effectiveness is low.",
+      "quote": "the evaluation system’s performance, mainly in terms of its substantive dimension of effectiveness, is low",
+      "page": 20
+    },
+    {
+      "claim": "Greek EIA has weaknesses similar to those in poorer countries, including the corruption and political involvement found in Albania. Common weaknesses are in public participation, consideration of alternatives, cumulative impacts and monitoring.",
+      "quote": "the corruption and political involvement that were identified by Williams and Dupuy [105] in the Albanian system are also a threat to the Greek system and its performance",
+      "page": 19
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The SWOT step cannot quantify how important each factor is, and qualitative judgement is subjective.",
+      "stated_by_authors": true,
+      "quote": "A major limitation of the method is that the importance of each factor in decision making cannot be quantified",
+      "page": 7
+    },
+    {
+      "point": "The AHP pairwise ratings are subjective. The authors re-ran them with variations and report that results did not change substantially.",
+      "stated_by_authors": true,
+      "quote": "As the rating of one criterion over the other is subjective and a matter of personal perception of each evaluator",
+      "page": 16
+    },
+    {
+      "point": "The study examined only part of the system's performance, and further research is needed.",
+      "stated_by_authors": true,
+      "quote": "The effort made in this study only examined part of this aspect, and certainly further research is needed",
+      "page": 20
+    },
+    {
+      "point": "Findings are based on stakeholder perceptions from a self-selected email survey sample. Sampling frame, response rate and representativeness are not reported. The corruption evidence rests on free-text answers only, with no count of how many respondents raised it.",
+      "stated_by_authors": false,
+      "quote": "the relevant link was sent via e-mail to the respondents",
+      "page": 5
+    },
+    {
+      "point": "Weaknesses were classified partly from an 'AERO review' that is never expanded or described in the passages read. It presumably refers to the review of Environmental Terms Approval Decisions, but this is not confirmed.",
+      "stated_by_authors": false,
+      "quote": "The criteria that were classified as weaknesses due to the responses and the AERO review are clearly exceed the strengths.",
+      "page": 13
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: initially selected criteria per effectiveness dimension",
+      "what_it_is": "A list of EIA effectiveness criteria and sub-criteria (substantive A1-A8, transactive B1-B3, normative C1-C3) adapted from Theophilou et al. and Chanchitpricha and Bond",
+      "page": 6
+    },
+    {
+      "name": "Table 3: AHP results",
+      "what_it_is": "Local and global weights for each SWOT element, including Corruption–Political interference (20% local / 11% global)",
+      "page": 18
+    },
+    {
+      "name": "Environmental Terms Approval Decisions, Category A projects, 2015-2017",
+      "what_it_is": "Greek EIA approval decisions reviewed as evaluation data",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 42 of 109 passages, 3996 of 9505 words, from pages 1-8, 10-11, 13, 16, 19-22 of 23; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: substantive/transactive/normative/procedural effectiveness, defin, refers to, corrupt, clientel, political, independen, climat, emission, Peru, Indonesia, limitation, respondents, AERO, Category A, screening, scoping. Read as a result: further text on pp. 3-6 (Table 1 substantive criteria, survey dates and n=220), p. 7 (Table 1 transactive/normative), pp. 8-11, 13, 15 (threats: corruption), 17-18 (Table 3 AHP weights), 19-20. No Peru or Indonesia content. 'Independen' had no match: reviewing-body independence is not discussed, only authority staffing and capacity. Climate and emissions appear only in the introduction's EU Green Deal context (p. 3) and in reference titles, not in how EIA treats them, so nothing for Q4."
+}

@@ -1,0 +1,160 @@
+{
+  "id": "doi-10-4236-jep-2020-1110056",
+  "citation": {
+    "authors": [
+      "Yang Yang"
+    ],
+    "year": 2020,
+    "title": "Reformed Environmental Impact Assessment in China: An Evaluation of Its Effectiveness",
+    "venue_or_publisher": "Journal of Environmental Protection, 11, 889-908 (Scientific Research Publishing)",
+    "doi_or_url": "https://doi.org/10.4236/jep.2020.1110056",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Whether China's EIA reforms since 2015 (the 'reform storm') improved the effectiveness of the EIA system, judged against a revised version of Ahmad and Wood's (2002) criteria. Focus is Project EIA.",
+  "data": "Laws and regulations, official policy interpretations, project documents, academic articles and news reports from roughly the past ten years, plus in-depth semi-structured interviews with six senior EIA engineers. Some MEE statistics are cited, e.g. 91,686 projects conducted EIA in fiscal year 2018.",
+  "method": "Qualitative descriptive evaluation. The author revised Ahmad and Wood's criteria for the Chinese context: notions mentioned often in the literature and interviews were identified, irrelevant sub-criteria deleted, important ones added, and all reclassified into systemic measures (legislative provisions, administrative set-up, EIA process) and foundation measures (supervision, penalties, appeals, training, quality control, coordination). Each criterion was then assessed through document analysis, supplemented by open-question interviews, listing advantages and insufficiencies (Tables 2 and 3).",
+  "definitions": [
+    {
+      "term": "systemic measures (of an EIA system)",
+      "definition": "From Ahmad and Wood: features of an EIA system meant to assure quality in EIA practice and administration, covering legislative provisions, administrative set-up and the EIA process.",
+      "quote": "The systemic measures are defined as “features of EIA systems that are designed to deliver quality assurance in the practice and administration of EIA”.",
+      "page": 4
+    },
+    {
+      "term": "foundation measures (of an EIA system)",
+      "definition": "From Ahmad and Wood: features that support good practice and underpin the systemic measures, such as training and capacity building. Yang's revision adds supervision, penalties, appeals, quality control in agencies, and coordination with pollution control.",
+      "quote": "Foundation measures are described as “features which promote good practice and underpin the successful application of the systemic approaches”, such as training and capacity building.",
+      "page": 4
+    },
+    {
+      "term": "Strategic EIA (SEA)",
+      "definition": "EIA for policies, plans and programmes. In China it covers only plans (Planning EIA).",
+      "quote": "the Strategic EIA (SEA), which refers to EIA for policies, plans and programs (PPP), has been given more emphasis",
+      "page": 10
+    },
+    {
+      "term": "screening categories A/B/C",
+      "definition": "Projects are sorted into three categories by a list-and-threshold approach. A needs a full report (EIR), B a simplified form (EIF), C only a registration form (EIRF) submitted online.",
+      "quote": "In the screening phase, projects can be divided into A, B and C three categories using the list and threshold approaches",
+      "page": 6
+    },
+    {
+      "term": "double-penalty system",
+      "definition": "When an EIA statement has severe quality problems, both the agency and the individuals responsible are punished.",
+      "quote": "the double-penalty system is adopted, which means that, if the EISs are found having severe quality problems, both related organizations and personnel are punished",
+      "page": 14
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA system performance",
+      "indicator": "Quality of the Environmental Impact Statement (EIS), as cited from earlier literature",
+      "quote": "Environmental Impact Statement (EIS), as the direct outcome of EIA, is an indicator of the performance of the EIA systems",
+      "page": 4
+    },
+    {
+      "concept": "EIA effectiveness",
+      "indicator": "Whether each sub-criterion of the revised Ahmad and Wood framework is met (for example 2.1 specified EIA review body, 3.7 public participation, 4.2 effective warning and deterrent of penalties), assessed from documents and interviews",
+      "quote": "we evaluate the effectiveness of the reformed EIA system against the revised Ahmed and Wood’s criteria.",
+      "page": 7
+    },
+    {
+      "concept": "effectiveness of appeal / judicial review",
+      "indicator": "Number and outcome of EIA lawsuits against environmental protection bureaus (EPBs), 2000-2014, cited from earlier literature",
+      "quote": "In almost 80% of cases, EPBs defendants were cleared of charges.",
+      "page": 15
+    }
+  ],
+  "findings": [
+    {
+      "claim": "A 2015 national inspection team found integrity problems in China's EIA: officials and relatives interfering in approvals, government-affiliated agencies acting as both evaluator and reviewer, licences bought with bribes, lenient approval, and corruption in local environmental departments.",
+      "quote": "a large number of EIA agencies are government-affiliated, which practically play a dual role of both evaluators and reviewers, 4) some EIA agencies get licenses through bribes",
+      "page": 2
+    },
+    {
+      "claim": "Same 2015 inspection list: officials intervening in approvals and local departments prone to corruption at the approval stage.",
+      "quote": "some leading cadres and their relatives illegally intervene in the EIA approval process or set up agencies to undertake EIA",
+      "page": 1
+    },
+    {
+      "claim": "Reform response: government-affiliated EIA agencies had to become companies or leave the market by the end of 2016, so that agencies were decoupled from the environmental authorities.",
+      "quote": "All those EIA agencies are required to change to companies or withdraw from the EIA service market by the end of 2016.",
+      "page": 2
+    },
+    {
+      "claim": "Local governments wanting economic growth approve polluting projects leniently. After review of thermal power was delegated to provinces in 2015, Shanxi approved two coal power projects the national ministry had rejected, then 21 similar projects within three months.",
+      "quote": "local governments, driven by the desire of economic development, tend to give EIA approvals to polluting industries leniently.",
+      "page": 12
+    },
+    {
+      "claim": "Corruption in EIA review can now draw administrative or criminal penalties. Fines for building before approval rose to 1-5% of total investment, because earlier fines were lower than developers' profits.",
+      "quote": "If any corruption is found during the EIA review process, the responsible environmental authorities may be given administrative or criminal penalties",
+      "page": 14
+    },
+    {
+      "claim": "Courts defer to environmental protection bureaus: in almost 80% of EIA cases the bureau was cleared, and judges often simply rejected the suits.",
+      "quote": "the judges tend to be highly self-restrained and deferential in reviewing EPBs’ EIA decision",
+      "page": 15
+    },
+    {
+      "claim": "Alternatives are limited to technical options. Interviewees say a project is assumed to go ahead before EIA starts.",
+      "quote": "there is an acquiescent condition that this project will finally be constructed; the only thing EIA needs to do is setting the requirements it should comply.",
+      "page": 13
+    },
+    {
+      "claim": "Overall conclusion: despite problems at the start of the reforms, EIA effectiveness improved significantly. Remaining weaknesses are the low legal rank of the Environmental Protection Law and coordination between departments. Public participation now covers almost the whole process, but citizens' environmental right is not declared.",
+      "quote": "despite the problems occurring at the initial phase of the reforms, the effectiveness of the reformed EIA system is significantly improved.",
+      "page": 16
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The study rests mainly on documents and literature, with only six interviews. It assesses the system's design and does not cover substantive, transactive or normative effectiveness, which it leaves to future research.",
+      "stated_by_authors": true,
+      "quote": "Our study is mainly based on document analysis and literature review, which is supplemented with in-depth interviews.",
+      "page": 16
+    },
+    {
+      "point": "Covers Project EIA only, not SEA, because the reforms mainly concern Project EIA.",
+      "stated_by_authors": true,
+      "quote": "Considering that the reforms are mainly about the process of Project EIA, the discussion specifically focuses on Project EIA.",
+      "page": 4
+    },
+    {
+      "point": "The corruption evidence is a second-hand list from a 2015 government inspection team (ref [3]). The paper does not measure corruption itself, and does not test whether the reforms reduced it.",
+      "stated_by_authors": false,
+      "quote": "six severe problems in China’s EIA system were pointed out by the third inspection team organized by the national government in 2015",
+      "page": 1
+    },
+    {
+      "point": "China only. No content on Peru or Indonesia, and no treatment of climate, greenhouse gases or carbon in EIA. The only fossil-fuel content is the Shanxi coal-power approvals example.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: list of EIA reforms since 2015",
+      "what_it_is": "Each reform with its start date and legal instrument, comparing the system before and after",
+      "page": 2
+    },
+    {
+      "name": "Table 2: revised Ahmad and Wood evaluation criteria",
+      "what_it_is": "Systemic and foundation criteria and sub-criteria, marking which are new and which the reforms cover",
+      "page": 8
+    },
+    {
+      "name": "Table 3: evaluation results",
+      "what_it_is": "Advantages and insufficiencies for each criterion",
+      "page": 8
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 53 of 119 passages, 3967 of 8138 words, from pages 1-11, 13-18, 20 of 20; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, brib, independen, conflict of interest, capture, participat, climate, carbon, greenhouse, Peru, Indonesia, defin, limitation, dual role, interference, future, further research, shortcoming, bias. As a result I also read the unselected passages on pp. 1-2 (inspection-team list), 3 (public-participation reform), 4 (foundation-measures definition), 9 (Table 3, criteria 3.7-4.3), 10-13 (administrative setup, screening, EIS review incl. Shanxi coal power case, monitoring, public participation, supervision) and 15-16 (conclusions and stated limitation). Climate, carbon, greenhouse, Peru, Indonesia, conflict of interest and capture: no matches. Page 19 (references) not read."
+}

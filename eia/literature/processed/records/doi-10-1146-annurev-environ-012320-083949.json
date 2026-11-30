@@ -1,0 +1,179 @@
+{
+  "id": "doi-10-1146-annurev-environ-012320-083949",
+  "citation": {
+    "authors": [
+      "Luca Tacconi",
+      "David Aled Williams"
+    ],
+    "year": 2020,
+    "title": "Corruption and Anti-Corruption in Environmental and Resource Management",
+    "venue_or_publisher": "Annual Review of Environment and Resources 45:5.1-5.25 (Review in Advance, posted 13 May 2020)",
+    "doi_or_url": "https://doi.org/10.1146/annurev-environ-012320-083949",
+    "type": "journal article (literature review)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How corruption shows up in environmental and resource management (ERM) sectors (extractive industries, irrigation, agriculture, forestry, fisheries, conservation), what impacts it has, and what is known about anti-corruption policies in these sectors.",
+  "data": "Published research on corruption in ERM sectors and the wider corruption and anti-corruption literature. The paper does not report the search strategy, the period covered or the number of studies.",
+  "method": "A narrative review, arranged by sector. It compares principal-agent theory with collective action theory and summarises econometric and case-study evidence. It gives no systematic search protocol, apart from a mention of 'our literature search', in which the livestock sector had the fewest references.",
+  "definitions": [
+    {
+      "term": "corruption",
+      "definition": "Abuse of authority or power, in the public or private sector, for personal gain. This definition rests on principal-agent theory.",
+      "quote": "Corruption: abuse of authority or power (in public or private sector) for personal gain; a definition based on principal-agent theory",
+      "page": 2
+    },
+    {
+      "term": "bribery",
+      "definition": "Giving or receiving something of value to influence someone in a position of authority.",
+      "quote": "Bribery: giving or receiving something of value to influence the actions of someone in a position of authority or power",
+      "page": 2
+    },
+    {
+      "term": "systemic corruption",
+      "definition": "Corruption that comes from weak or elite-captured institutions. In such systems corruption is the norm, not a deviation from normal behaviour.",
+      "quote": "Systemic corruption: individuals behave corruptly as a result of institutions/ organization that are weak and/or captured by an elite",
+      "page": 4
+    },
+    {
+      "term": "corruption (no agreed definition)",
+      "definition": "The authors state that the academic literature has no single accepted definition and that the UN Convention against Corruption leaves the definition to its member states.",
+      "quote": "In academic writings, there is not a single, accepted definition of corruption, partly because there are several manifestations and interpretations of corruption",
+      "page": 3
+    },
+    {
+      "term": "grand vs petty corruption",
+      "definition": "Grand corruption means the payment of large bribes, typical of concentrated, high-value extractive concessions. Petty corruption means small payments.",
+      "quote": "The latter refers to the payment of large bribes, as opposed to petty corruption, which involves small payments",
+      "page": 6
+    },
+    {
+      "term": "collective action theory",
+      "definition": "Groups trying to provide a public good efficiently struggle because of free riding. The authors propose this framing for systemic corruption.",
+      "quote": "Collective action theory: any group of individuals seeking to provide a public good efficiently finds it difficult due to free riding behavior and difficult determination of the optimal group size",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "corruption (in the EITI impact studies reviewed)",
+      "indicator": "Transparency International Corruption Perceptions Index (CPI), used as the dependent variable",
+      "quote": "corruption [measured with the Transparency International’s Corruption Perception Index (CPI)] as the dependent variable",
+      "page": 14
+    },
+    {
+      "concept": "countries where anti-corruption work is feasible ('competitive particularistic')",
+      "indicator": "Rated Free or Partly Free by Freedom House, with a Control of Corruption score between 3.3 and 6.6",
+      "quote": "countries ranked as Free or Partly Free by Freedom House, and having a Control of Corruption Index between 3.3 and 6.6",
+      "page": 5
+    },
+    {
+      "concept": "resource dependence",
+      "indicator": "Resource revenues or exports of at least 20% of total fiscal or export revenues",
+      "quote": "defined as having average revenues or exports of at least 20% of total fiscal or total export revenues",
+      "page": 6
+    },
+    {
+      "concept": "systemic corruption (in sector studies)",
+      "indicator": "Many officials across several government departments and the judiciary found to be corrupt, rather than isolated individuals",
+      "quote": "many officials from various government departments and the judiciary are corrupt, which does tend to indicate the presence of systemic corruption",
+      "page": 13
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Contract approval is a step in extractive industries that is especially exposed to corruption (the Shell/ENI Nigeria case). Ministers approved the deal against the advice of their civil servants.",
+      "quote": "The Nigerian case demonstrates how the approval stage of contracts is a particularly significant step at risk of corruption in the extractive industries sector.",
+      "page": 7
+    },
+    {
+      "claim": "Fuel exports clearly increased corruption over 1998-2002, according to a reviewed study.",
+      "quote": "Fuel exports unambiguously increased corruption over the period 1998–2002 (41).",
+      "page": 7
+    },
+    {
+      "claim": "Corruption affects every ERM process: land-use planning, concession allocation, monitoring and law enforcement.",
+      "quote": "It impacts land use planning, conservation activities, the allocation of concessions for resource extraction, the use and extraction of resources, their monitoring and law enforcement.",
+      "page": 17
+    },
+    {
+      "claim": "In forestry, corruption affects land zoning and the allocation of concessions, and it weakens monitoring and enforcement (inspectors bribed, breaches not reported, prosecution documents lost).",
+      "quote": "corruption has affected the zoning of forested land into conservation and logging land uses (68) and the allocation of logging concessions in return of financial and/or political favors",
+      "page": 10
+    },
+    {
+      "claim": "Corruption in ERM sectors is widespread and systemic, and has negative environmental and economic impacts.",
+      "quote": "corruption is widespread across the ERM sectors analyzed, and there is also evidence that it is systemic.",
+      "page": 13
+    },
+    {
+      "claim": "Anti-corruption measures based on principal-agent theory (civil service reform, anti-corruption agencies, freedom of information laws) have not been effective against systemic corruption. Enforcement fails when the enforcement agencies are themselves corrupt.",
+      "quote": "in the presence of systemic corruption there is an actual lack of enforcement of the law (most often due to corruption in the enforcement agencies), often compounded by corruption in the judiciary.",
+      "page": 15
+    },
+    {
+      "claim": "Evidence on implemented ERM anti-corruption measures is very limited. The evidence on EITI is mixed: membership improved disclosure but was not significant for CPI in one study.",
+      "quote": "there is very limited evidence in relation to the effectiveness of measures that have been actually implemented.",
+      "page": 14
+    },
+    {
+      "claim": "Civil society can raise accountability by scrutinising concession decisions and taking part in forums, but how to strengthen civil society has not been studied in the ERM literature.",
+      "quote": "increasing accountability by scrutinizing governments’ decisions in relation to the award of mining and logging concessions (7) and participating in open forums",
+      "page": 16
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The review does not cover whether countries have actually implemented anti-corruption reforms in ERM sectors.",
+      "stated_by_authors": true,
+      "quote": "it has not considered the extent to which countries have actually implemented anticorruption reforms in the ERM sectors.",
+      "page": 20
+    },
+    {
+      "point": "The total costs of corruption in extractive industries are unknown, because corruption is hidden.",
+      "stated_by_authors": true,
+      "quote": "The aggregate costs of corruption associated with extractive industries are unknown due to the hidden nature of corruption itself.",
+      "page": 7
+    },
+    {
+      "point": "Cross-country links between corruption and forest loss did not hold up once missing variables were added. The authors call for clear causal models.",
+      "stated_by_authors": true,
+      "quote": "However, those findings were shown not to be robust.",
+      "page": 10
+    },
+    {
+      "point": "Few sector studies reveal how a corruption system works internally. Researchers face access and safety risks.",
+      "stated_by_authors": true,
+      "quote": "Many of the studies considered for the various sectors are not able to show the inner and systemic working of the corruption system",
+      "page": 13
+    },
+    {
+      "point": "The paper does not mention EIA (environmental impact assessment), regulatory capture by industry, conflict of interest or climate/emissions assessment. Its value for this study is indirect (approvals, concessions, enforcement). No search method is reported. This is a reader's note.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: Selected anti-corruption measures based on principal-agent theory",
+      "what_it_is": "Measures by sector (forestry, fisheries, wildlife) with references, e.g. monitoring of enforcement agencies, teams of enforcers checking each other",
+      "page": 16
+    },
+    {
+      "name": "Caripis L. 2017, Combatting Corruption in Mining Approvals (Transparency International), ref. 45",
+      "what_it_is": "Cited as recent attention to corruption risk at the approval stage, covering 18 resource-rich countries",
+      "page": 22
+    },
+    {
+      "name": "Indonesia references 51, 71, 75",
+      "what_it_is": "Institutionalised corruption in Indonesian irrigation (upeti system); Indonesia's Reforestation Fund; illegal logging and collusive corruption in Kalimantan",
+      "page": 23
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 31 of 125 passages, 3995 of 15185 words, from pages 1-4, 6, 9-10, 12-15, 17, 20-22, 24 of 25; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for: environmental impact, EIA/EIAs, impact assessment, capture, conflict of interest, participat, independen, Peru, Indonesia, climate, emission, fossil, lobby, undue, literature search, Web of Science/Scopus, scope of this review, limitation, refers to, we define. As a result I read pages 2, 4-10 and 13-20, plus the reference lists on pages 22-23. Results: EIA is never mentioned ('impact assessment' appears only for EITI impact studies, p.18); 'capture' refers to elite-captured institutions (p.4), foreign exchange captured by officials (p.10) and capture fisheries; 'independence' appears only as judicial independence; climate appears only in a Benin adaptation case (p.9). No Peru content. Indonesia appears only in the irrigation rent-seeking examples (p.8) and in references 51, 71 and 75. Pages 11-12 (fisheries/conservation) were read only through the chunk passages."
+}

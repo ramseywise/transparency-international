@@ -1,0 +1,222 @@
+{
+  "id": "retief-2026-eia-state-of-art",
+  "citation": {
+    "authors": [
+      "F.P. Retief",
+      "A.J. Bond",
+      "R.C. Alberts",
+      "C. Roos",
+      "D.P. Cilliers"
+    ],
+    "year": 2026,
+    "title": "The state of the art of environmental impact assessment (EIA)",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal (IAIA / Taylor & Francis)",
+    "doi_or_url": "https://doi.org/10.1080/14615517.2026.2612894",
+    "type": "journal article (literature review with SWOT analysis)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "To give a current view of the state of the art of project-level EIA in theory, practice and effectiveness, updating Morgan (2012). It bears on Q2 (effectiveness and report quality), Q3 (public participation, transparency), Q1 (political interference, developer lobbying, consultant influence) and, briefly, Q4 (indirect emissions from hydrocarbon extraction).",
+  "data": "Peer-reviewed and grey literature found in Scopus and Google Scholar. For practice and effectiveness, publications before 2012 were screened out, so effectiveness research covers 2012 to 2025. Best practice principles were taken from the IAIA website. The effectiveness search was run for every UN member state, English-language literature only. The number of publications reviewed is not stated.",
+  "method": "Structured literature review organised by three themes (theory, practice, effectiveness). Each theme had its own search string; results were screened for relevance, quality and applicability. Effectiveness findings were synthesised by world region (six regions), taking the results 'at face value' because they were peer reviewed. A SWOT analysis (strengths, weaknesses, opportunities, threats) was then built by coding and thematic analysis of all the papers.",
+  "definitions": [
+    {
+      "term": "EIA (as science and art)",
+      "definition": "Following Kennedy (1988): as 'science', the methods for identifying, predicting and evaluating the environmental impacts of development actions; as 'art', the decision-making procedures that ensure such analysis and influence the decision.",
+      "quote": "EIA has always been understood as a decision aiding policy implementation instrument that functions as both a ‘science’ and an ‘art,’ after Kennedy (1988, 257)",
+      "page": 2
+    },
+    {
+      "term": "EIA process elements",
+      "definition": "Screening, scoping, assessment, decision-making, public participation and follow-up.",
+      "quote": "the basic understanding of EIA process elements (i.e. screening, scoping, assessment, decision-making, public participa­ tion, follow-up)",
+      "page": 2
+    },
+    {
+      "term": "EIA effectiveness (as a theme)",
+      "definition": "Effectiveness is framed as the question of what EIA is achieving. No operational definition is given.",
+      "quote": "asks: What is EIA achieving?",
+      "page": 3
+    },
+    {
+      "term": "EIA practice / process quality",
+      "definition": "The practice theme covers system design and best practice guidelines at macro level, and process quality, reporting standards and methodological rigour at micro level.",
+      "quote": "micro-level considerations like pro­ cess quality, reporting standards, and methodological rigour",
+      "page": 2
+    },
+    {
+      "term": "Screening",
+      "definition": "The step that sets the number and scope of EIAs carried out; a pivotal regulatory element and a frequent target of reform and litigation.",
+      "quote": "Screening determines the number and scope of EIAs conducted and is a pivotal regulatory element.",
+      "page": 5
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA effectiveness",
+      "indicator": "Effectiveness was measured in different ways across the reviewed literature: literature reviews, legislative evaluations, document analyses, surveys, case studies and stakeholder interviews.",
+      "quote": "Research methods to determine effectiveness varied across the entire literature, including literature reviews, legislative evaluations, document analyses, surveys, case studies, and stakeholder interviews.",
+      "page": 6
+    },
+    {
+      "concept": "State of EIA practice globally",
+      "indicator": "The number of countries with EIA legislation, and the size of the IAIA network (members, countries, affiliates).",
+      "quote": "Over 190 countries have some form of EIA legislation or policy in place (UN Environment 2018)",
+      "page": 4
+    },
+    {
+      "concept": "Literature selection",
+      "indicator": "Search strings combined with the screening criteria of relevance, quality and applicability.",
+      "quote": "The results were systematically screened and analysed based on relevance, quality, and applicability",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIA is established worldwide, but weaknesses persist, including poor follow-up, limited stakeholder engagement and political interference.",
+      "quote": "weaknesses, such as poor follow-up, limited stakeholder engagement, and political interference persist",
+      "page": 2
+    },
+    {
+      "claim": "Pressure to streamline, political and development agendas, and substitution by other instruments are the main threats.",
+      "quote": "streamlining pressures, poli­ tical and development agendas, and substitution by other instruments remain significant threats",
+      "page": 2
+    },
+    {
+      "claim": "In Africa, the push for economic development drives streamlining that erodes transparency and participation (South Africa, Ghana).",
+      "quote": "The drive for economic development in the region underpins efforts to streamline the EIA and subse­ quently erode transparency and participation",
+      "page": 7
+    },
+    {
+      "claim": "In Zimbabwe and South Africa, EIA reports are often of poor quality and are weakly incorporated into final decisions.",
+      "quote": "where reports are often of poor quality, and weakly incorporated into final decisions",
+      "page": 6
+    },
+    {
+      "claim": "In Asia, public trust is tenuous because of perceived tokenism and procedural manipulation; political interference is expected to weaken enforcement (Pakistan, Indonesia).",
+      "quote": "Public trust remains tenuous, with perceptions of tokenism and procedural manipulation. Political interference and weak political will are anticipated to further weaken enforcement",
+      "page": 7
+    },
+    {
+      "claim": "In Asia, consultant capacity and scientific rigour are limited, and poor report quality is reported.",
+      "quote": "Consultant capa­ city (Khan et al. 2020), and scientific rigour (Hegde et al. 2022) are often limited",
+      "page": 7
+    },
+    {
+      "claim": "In Europe, perceived consultant influence and formalism raise concerns about bias and legitimacy, which undermines trust (Denmark).",
+      "quote": "Concerns about bias and legiti­ macy also arise, with perceptions of consultant influ­ ence and formalism undermining trust",
+      "page": 7
+    },
+    {
+      "claim": "In Europe, political and economic pressure to fast-track projects is pervasive, and project scoping loopholes threaten the integrity of assessments (Germany, Austria).",
+      "quote": "continual political and economic pres­ sures to fast-track projects and reduce costs remain pervasive",
+      "page": 8
+    },
+    {
+      "claim": "In Australia, single-minister approvals lack transparency, and bureaucratic incentives to fast-track are driven partly by developer lobbying.",
+      "quote": "bureaucratic incentives to fast-track pro­ jects, driven by resource constraints, time pressures, and developer lobbying",
+      "page": 8
+    },
+    {
+      "claim": "In South America, political interference in strategic sectors leads to fast-tracking and shorter review periods, reducing oversight and objectivity.",
+      "quote": "Political interference, especially in strategic sec­ tors, often leads to fast-tracking and shortened review timeframes, diminishing oversight and objectivity",
+      "page": 9
+    },
+    {
+      "claim": "In South America, many EIA reports are generic or 'copy-paste', and streamlining reforms reduce consultation.",
+      "quote": "Many EIA reports are perceived to be overly procedural and technocratic, often generic, or ‘copy-paste,’ producing weak evaluations",
+      "page": 9
+    },
+    {
+      "claim": "Public participation is weak or inconsistent in many regions (Africa, Asia, Europe, South America), often because of weak communication and limited stakeholder influence.",
+      "quote": "Public participation, though widely required, is often ineffective due to weak com­ munication and limited stakeholder influence.",
+      "page": 9
+    },
+    {
+      "claim": "Certification of practitioners promotes professionalism but can also foster protectionism.",
+      "quote": "While these frameworks promote professional­ ism, they can also foster protectionism, poten­ tially limiting inclusivity and innovation.",
+      "page": 5
+    },
+    {
+      "claim": "The SWOT lists 'green washing'/legitimising unsustainable development among the weaknesses, and political interference/buy-in among the threats.",
+      "quote": "‘Green washing’/legitimizing unsustainable development",
+      "page": 9
+    },
+    {
+      "claim": "EIA effectiveness has changed little in core areas since 2012.",
+      "quote": "EIA's effectiveness has therefore changed little in certain core areas, despite broader geographic cover­ age and a decade of additional experience",
+      "page": 9
+    },
+    {
+      "claim": "The authors cite a 2024 UK court case holding that indirect emissions from hydrocarbon extraction must be included in EIA.",
+      "quote": "A 2024 UK court case confirmed that indirect emis­ sions, such as future emissions from hydrocarbon extraction, must be included in EIA assessments (R v Surrey County Council, 2024)",
+      "page": 10
+    },
+    {
+      "claim": "Recommendation (not a finding): opportunities include strengthening transparency, accountability, monitoring and public participation, and life-cycle thinking.",
+      "quote": "Promising opportunities include strengthening transparency, accountability, and monitoring, and broadening public participation to rebuild trust and consistency.",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Different terms for 'EIA' or 'effectiveness' in different systems may have caused some regions to be under-represented; search terms were not adapted to local usage (for example, Canada).",
+      "stated_by_authors": true,
+      "quote": "Terminological variations across the EIA systems may have affected the search results, with regions using different terms for ‘EIA’ or ‘effectiveness’ potentially under-represented.",
+      "page": 4
+    },
+    {
+      "point": "Search terms were deliberately left unrefined to keep the dataset manageable.",
+      "stated_by_authors": true,
+      "quote": "Although potentially limiting, this was a pragmatic choice to keep the dataset manageable.",
+      "page": 4
+    },
+    {
+      "point": "Only English-language literature was covered, and the regional literature is incomplete (no studies for the Pacific Islands or Central America, few for Canada, sparse for the US).",
+      "stated_by_authors": true,
+      "quote": "Within these regions, the published literature remains incom­ plete.",
+      "page": 6
+    },
+    {
+      "point": "Findings from the reviewed studies were taken at face value rather than appraised individually.",
+      "stated_by_authors": true,
+      "quote": "The synthesis below takes the results at face value based on all publications having undergone peer review.",
+      "page": 6
+    },
+    {
+      "point": "Literature before 2012 was excluded for practice and effectiveness, and the scope is project-level EIA only.",
+      "stated_by_authors": true,
+      "quote": "The scope of the paper is limited to project-level EIA",
+      "page": 2
+    },
+    {
+      "point": "Not stated by the authors: corruption, bribery, conflict of interest and regulatory capture are not discussed. Undue influence appears only as 'political interference', 'developer lobbying' and 'consultant influence', reported from secondary studies without measurement. The number of papers reviewed is not reported.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: IAIA best practice principles",
+      "what_it_is": "A list of IAIA best practice principles relevant to EIA, including Public Participation (André et al. 2006), Climate Change in Impact Assessment (Byer et al. 2018), Compliance and Enforcement (Wasserman et al. 2023), and Principles of EIA Best Practice (IAIA and IEA 1999).",
+      "page": 5
+    },
+    {
+      "name": "Figure 4: global effectiveness research, 2012 to 2025",
+      "what_it_is": "A map of the countries with English-language academic literature on EIA effectiveness.",
+      "page": 6
+    },
+    {
+      "name": "Table 2: combined SWOT analysis",
+      "what_it_is": "The strengths, weaknesses, opportunities and threats of EIA as synthesised by the authors.",
+      "page": 9
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 37 of 77 passages, 3997 of 7780 words, from pages 1-13 of 13; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched with Grep for: corrupt, brib, capture, conflict of interest, lobby, independen, consultant, political, greenhouse, emission, fossil, climate, limitation, defin, proxy, indicator, refers to, we understand, quality, Aarhus, accountab. Read the matching passages on pages 2-10. Through the search, the body text of pages 2-10 was read in full, including the scope statement and Section 3 (p.2, p.4), the screening, participation and certification bullets (p.5), Sections 5.1 to 5.6, the SWOT table and the conclusion (pp.6-10). No matches for corruption, bribery, regulatory capture, greenhouse gas, fossil fuel, scope 3 or Aarhus; 'conflict of interest' appears only in the authors' disclosure statement (p.10). Reference-list pages 10-13 were read only in the chunk-file passages and wherever a search term matched."
+}

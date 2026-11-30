@@ -1,0 +1,35 @@
+{
+  "id": "doi-10-14288-1-0395478",
+  "citation": {
+    "authors": [],
+    "year": null,
+    "title": "Not known: the saved page is titled 'Verify your browser', not the document",
+    "venue_or_publisher": "University of British Columbia (UBC) service, from the verification page text",
+    "doi_or_url": "https://doi.org/10.14288/1.0395478",
+    "type": "unknown (the DOI prefix 10.14288 is UBC's; the record behind it was not retrieved)",
+    "peer_reviewed": "unknown"
+  },
+  "question": null,
+  "data": null,
+  "method": null,
+  "definitions": [],
+  "proxies": [],
+  "findings": [],
+  "limitations": [
+    {
+      "point": "The saved file is not the source. It is a UBC bot-check page, so the document's content was never captured and nothing about EIA can be taken from it. The source has to be fetched again (for example from open.library.ubc.ca) or downloaded by hand.",
+      "stated_by_authors": false,
+      "quote": "Before continuing, we need to confirm that your browser supports the security features required to access this UBC service.",
+      "page": "para 1"
+    },
+    {
+      "point": "The page needs JavaScript to pass the check, so the automated download failed.",
+      "stated_by_authors": false,
+      "quote": "JavaScript and browser security features must be enabled to complete verification.",
+      "page": "Why am I seeing this?"
+    }
+  ],
+  "reference_lists_or_datasets": [],
+  "relevant_to": [],
+  "pages_read": "whole source (58 words). The saved page is a browser-verification (bot-check) page, not an abstract or the document. Searched the full text for: impact assessment, corrupt, defin, influence, capture, particip, limitation. No matches. All fields are empty because the content was never retrieved, not because the source says nothing on these topics."
+}

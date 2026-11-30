@@ -1,0 +1,372 @@
+{
+ "id": "green-2025-fossil-fuel-emissions-eia-law",
+ "title": "Microsoft Word - F Green, Fossil Fuels and EIA Law Working Paper_July 2025",
+ "kind": "pdf",
+ "url": null,
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 24,
+  "passages_total": 107,
+  "words_given": 3989,
+  "words_total": 14270,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   12,
+   18,
+   19,
+   25,
+   26,
+   27,
+   28
+  ],
+  "pages_total": 29,
+  "note": "selected by code: 24 of 107 passages, 3989 of 14270 words, from pages 1-5, 7-8, 12, 18-19, 25-28 of 29; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Abstract: Despite the unfolding climate crisis, fossil fuel production is increasing, and new projects continue to be approved. When fossil fuel producers seek government approval to extract fossil fuels, they are typically required to undertake an environmental impact assessment (‘EIA’) of the proposed project, to inform the public and administrative decision-makers. These assessments, and the associated administrative decisions, often minimise the climate impacts of such projects and are thus often challenged in court by environmental groups. Such litigation faces many hurdles. A key one is the argument, often made by proponents and decision-makers, that any single project’s emissions could not have a ‘signiﬁcant’ climate impact; they are just a ‘drop in the bucket’ of the climate problem. This article critically scrutinises the assumptions implicit in this argument and oƯers an original, constructive proposal for assessing the signiﬁcance of fossil fuel extraction projects’ climate impacts in a legally-appropriate manner. The proposed ‘Committed Remaining Global Carbon Budget Approach’ compares: (i) the sum of a project’s scope 1, 2 and 3 emissions and other ‘committed emissions’ from fossil fuel project-based sources of carbon dioxide emissions globally with (ii) a Paris Agreement-aligned remaining global carbon budget. I argue that this is the most appropriate approach to assessing the signiﬁcance of climate impacts given the nature and objectives of EIA-informed administrative decision-making. Since committed emissions"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "The Overﬂowing Bucket: The Signiﬁcance of Fossil Fuel Emissions under Environmental Impact Assessment Law Fergus Green* Working Paper, version 1.3 as at 7 July 2025. from fossil fuel projects dwarf plausible estimates of Paris-aligned carbon budgets, the approach yields the conclusion that all new fossil fuel extraction projects have highly signiﬁcant climate impacts; new projects add water to an already overﬂowing bucket. I defend this implication of the approach, as it accurately and transparently conveys to the public and decision-makers the dangers posed by new fossil fuel extraction projects."
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "* BA, LLB (Hons.), MSc, PhD; Associate Professor, Department of Political Science and School of Public Policy, University College London; Member, UCL Centre for Law and Environment. Correspondence: fergus.green@ucl.ac.uk. I am especially grateful to Bec Nelson and Clare Rothwell-Hemsted for helpful discussion of numerous issues raised in this paper. Maria Lee, Sophie Marjanac, Bec Nelson and Carol Yuen provided thoughtful comments on a draft. I am also grateful to Mark Campanale, Brook Dambacher, Julia Dehm, Daniel Horen Greenford, Greg Muttitt, and Pedro Schilling de Carvalho for helpful conversations, and to Tejas Rao for research assistance relating to US developments. Research for this project was supported by a UCL Grand Challenges—Climate Crisis Small Grant 2024–25, Shaping UK Climate Policy through a UCL 'Green Corporate and Financial Reform Hub'. Some of the material in the paper builds on a submission by myself and Pedro Schilling de Carvalho to the UK Government’s consultation on draft supplementary guidance for assessing the eƯects of scope 3 emissions on climate from oƯshore oil and gas projects (see note 24 of this paper and surrounding text). The relevant parts of the submission that informed the present paper were drafted by me."
+  },
+  {
+   "chunk": 3,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "1. Introduction Despite the unfolding climate crisis, fossil fuel production is increasing, year on year, and new projects continue to be approved in many jurisdictions.1 Public interest environmental lawyers and their clients have long sought to use available legal tools to stop new fossil fuel extraction (‘FFE’) projects and hold fossil fuel producers accountable for their causal contribution to climate change.2 One such tool, available in most jurisdictions, is Environmental Impact Assessment (‘EIA’).3 Typically, an EIA must inform administrative decisions about whether or not a proposed project receives government approval.4 Yet, climate-motivated legal challenges to EIA-based administrative decisions approving new FFE projects have faced multiple hurdles.5 One such hurdle, and the subject of this article, is the tendency to dismiss the climate impacts of new FFE projects as insigniﬁcant—or at least insuƯiciently signiﬁcant6 to outweigh the economically and socially beneﬁcial impacts of such projects (e.g., investment, jobs)—given that any single project is only one among countless diƯuse sources of emissions that contribute to climate change. Emissions from any given fossil fuel project are, so the metaphor goes, a mere ‘drop in the bucket’.7"
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "1 SEI et al., The Production Gap: Phasing down or Phasing up? Top Fossil Fuel Producers Plan Even More Extraction despite Climate Promises, 8 November 2023. 2 See Sabin Centre for Climate Change Law, ‘Climate Change Litigation Databases’, <https://climatecasechart.com/>, especially the Global Climate Change Litigation database (cases against corporations, and cases against governments—environmental assessment and permitting). 3 Rebecca Nelson and L. M. Shirley, “The Latent Potential of Cumulative EƯects Concepts in National and International Environmental Impact Assessment Regimes,” Transnational Environmental Law 12 (2023): 150–74, at p. 160 (identifying 186 countries that have a national EIA law). 4 See Part 2, below. 5 See, e.g., Jacqueline Peel, “Issues in Climate Change Litigation,” Carbon & Climate Law Review 5 (2011): 15–24. 6 An alternative way to phrase this is ‘of insuƯicient magnitude’: see the third paragraph of Part 2, below. For the reasons explained there, I will hereafter refer only to ‘signiﬁcance’. 7 This has also been referred to as the ‘drop in the ocean’ problem: see, e.g., Peel op. cit., sec.II."
+  },
+  {
+   "chunk": 6,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This contribution is timely in light of recent developments that have helped to surmount a related but logically prior hurdle, concerning the scope of a FFE project’s emissions that must be assessed. While many jurisdictions’ EIA regimes encompass climate impacts,8 FFE projects’ assessed GHG emissions have often been limited to a project’s direct (‘scope 1’) emissions from extraction operations (e.g., the venting, ﬂaring or unintended escape of methane from wells or mines) and its indirect emissions from the use of energy produced oƯsite to power those extraction operations (‘scope 2’ emissions).9 But the vast majority of such projects’ climate impact comes from the combustion of the produced fossil fuels by downstream users (typically diƯerent entities from the producer). Despite these combustion emissions being the key category of so-called ‘scope 3’ emissions for FFE projects,10 they have often been excluded from consideration in EIAs and administrative decisions concerning such projects on the assumption that they are not, in law, ‘eƯects’ of the FFE project.11 A consequence of that exclusion is that it has been easier to dismiss the signiﬁcance of the smaller, upstream (i.e. scope 1 and 2) emissions that are typically assessed.12"
+  },
+  {
+   "chunk": 7,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "8 Many jurisdictions with EIA laws have incorporated an obligation to assess climate impacts explicitly in regulations or policy guidance, or via judicial interpretation of more general provisions: see Benoit Mayer, “Climate assessment as an emerging obligation under customary international law,” International and Comparative Law Quarterly 68 (2019): 271–308, at pp. 282–9; Rose Mayembe et al., “Integrating climate change in Environmental Impact Assessment: A review of requirements across 19 EIA regimes,” Science of the Total Environment 869 (2023): 161850. 9 See Daria Shapovalova, “Climate change and oil and gas production regulation: an impossible reconciliation?,” Journal of International Economic Law 26 (2023): 817–35, at pp. 831–2 (discussing the UK); Michael Burger and Jessica Wentz, “Downstream and Upstream Greenhouse Gas Emissions: The Proper Scope of NEPA Review,” Harvard Environmental Law Review 41 (2017): 109–88 (discussing the US); Julia Dehm, “Coal mines, carbon budgets and human rights in Australian climate litigation: Reﬂections on Gloucester Resources Limited v Minister for Planning and Environment,” Australian Journal of Human Rights 26 (2020): 244–73, at pp. 257–60 (discussing Australia). 10 Hereafter, when referring to ‘scope 3 emissions’ from FFE projects, I mean only downstream combustion emissions. 11 See above, note 9. 12 See, e.g., R (Finch) v Surrey County Council [2024] UKSC 20 (‘Finch’) [82] (commenting on the proponent’s dismissal of the scope 1 and 2 emissions"
+  },
+  {
+   "chunk": 11,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "eƯects of certain public and private projects on the environment OJ 2012 L 26/1, as amended by Directive 2014/52/EU of the European Parliament and of the Council of 16 April 2014, OJ 2014 L 124/1 (‘EU EIA Directive’). 17 In Finch, the relevant law was the Town and Country Planning (Environmental Impact Assessment) Regulations 2017 (SI 2017/571). As the Court noted, at [25]–[28], those Regulations were one of a number—including separate regulations dealing with oƯshore petroleum production—that implement the EU EIA Directive. The relevant Norwegian legislation is the Petroleum Act. 18 The EFTA Court decision is only binding on the EFTA countries (Norway, Iceland, Liechtenstein, and Switzerland), but the Court of Justice of the EU is likely to view the EFTA Court’s decision as persuasive. Certainly, no rational fossil fuel company would now take the legal risk of excluding scope 3 emissions from EIA. 19 As noted above, note 13, assessment of scope 3 emissions has been required in some Australian states for some time. 20 Another remaining hurdle, not discussed in the present article, is the so-called ‘market substitution’ argument: see Justine Bell-James and Briana Collins, “‘If We Don’t Mine Coal, Someone Else Will’: Debunking the ‘Market Substitution Assumption’ in Queensland Climate Change Litigation,” Environmental and Planning Law Journal 37 (2020): 167–85. 21 See, e.g., Statement of reasons for"
+  },
+  {
+   "chunk": 13,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "project’s scope 1, 2 and 3 emissions were ten times the project’s scope 1 and 2 emissions, the proponent would likely claim, eƯectively, that the project’s emissions were still just a drop in the bucket—or, at most, ten drops in the bucket.22 With fossil fuel producers’ scope 3 emissions now squarely in the spotlight,23 decision-makers are grappling anew with this ‘signiﬁcance’ question. For instance, the Finch decision prompted the UK Government to issue draft guidance to fossil fuel producers on how they should incorporate scope 3 emissions into EIAs, on which a public consultation process was held between October 2024 and January 2025; a key question raised in the consultation document concerned how the signiﬁcance of the climate impacts from petroleum extraction projects’ scope 3 emissions should be assessed.24 The ﬁnal guidance was issued in June 2025.25 It is consistent with the proposal developed in the present article, but has not yet been tested in court. Now is thus an opportune time to critically reﬂect on the law and practice concerning the assessment of the ‘signiﬁcance’ of FFE projects’ climate impacts, with a critical eye to the ‘drop in the bucket’ argument."
+  },
+  {
+   "chunk": 15,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "proceedings, and aƯirmed on appeal. The appeal decision is: Environment Council of Central Queensland Inc. v Minister for the Environment and Water [2024] FCAFC 56, 304 FCR 91 (‘Living Wonders’). See more generally Graham Wood, “Thresholds and criteria for evaluating and communicating impact signiﬁcance in environmental statements: ‘See no evil, hear no evil, speak no evil’?,” Environmental Impact Assessment Review 28 (2008): 22–38 (discussing how the complexity and subjectivity of impact signiﬁcance assessment tends to favour project proponents, who have extensive control over the EIA process). 22 I say ‘at most’ because, typically, proponents plead the ‘market substitution’ argument (see above note 20) to argue that the net emissions from their projects are much lower than the gross emissions, zero, or negative: see, e.g., Mount Pleasant coalmine decision [57]–[59]; Friends of the Earth Limited v Secretary of State for Levelling Up, Housing and Communities [2024] EWHC 2349 (Admin) (‘Cumbria Coalmine’) [166]. 23 The public salience of scope 3 emissions is partly due to the high-proﬁle EIA cases alluded to above, but also for other reasons: see, e.g., Madison Condon, “What’s Scope 3 Good For?,” UC Davis Law Review 56 (2023): 1921–62. 24 Department for Energy Security and Net Zero (‘DESNZ’), Environmental Impact Assessment (EIA) – Assessing eƯects of scope 3 emissions on climate. Consultation on draft supplementary guidance for assessing"
+  },
+  {
+   "chunk": 16,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "the eƯects of scope 3 emissions on climate from oƯshore oil and gas projects (October 2024) 10 (Questions 3 and 3(a)). 25 DESNZ, Environmental Impact Assessment (EIA) – Assessing eƯects of downstream scope 3 emissions on climate: Supplementary guidance for assessing the eƯects of downstream scope 3 emissions on climate from oƯshore oil and gas projects (June 2025) (‘UK Scope 3 Guidance’). 26 See especially, Iowa v Council on Environmental Quality (D North Dakota, No. 1:24-cv-00089, 3 February 2025) (the defendants have issued notices of appeal); Sabin Centre for Climate Change Law, Climate Backtracker, <https://climate.law.columbia.edu/content/climate-backtracker>; and see above note 13)."
+  },
+  {
+   "chunk": 22,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "29 Elizabeth Fisher, Bettina Lange and Eloise Scotford, Environmental Law: Text, Cases & Materials, 2nd ed. (Oxford: Oxford University Press, 2019), p. 693. 30 Note 13, above. 31 Fisher, Lange and Scotford op. cit., pp.693, 695, 697. See, e.g., Convention on Environmental Impact Assessment in a Transboundary Context (adopted 25 February 1991, entered into force 10 September 1997) 1989 UNTS 309; Rio Declaration on Environment and Development (1992), Principle 17; UN Convention on the Law of the Sea (adopted 10 December 1982, entered into force 16 November 1994) 1833 UNTS 397, art 206; Convention on Access to Information, Public Participation in Decision-Making and Access to Justice in Environmental Matters (adopted 25 June 1998, entered into force 30 October 2001) 2161 UNTS 447 (‘Aarhus Convention’). See also Pulp Mills (Argentina v Uruguay) (2010) 152 ILR 1, [204]; Climate Emergency and Human Rights (Advisory Opinion) (Inter-American Court of Human Rights, OC-32/25, 29 May 2025) [358]–[363]; Mayer, “Climate Assessment”, op. cit., pp.274–80. 32 Whether an EIA must be undertaken for a particular project is usually determined through a ‘screening’ process: see Fisher, Lange and Scotford op. cit., pp.694–5. Since most fossil fuel extraction projects are required to undergo an EIA, I do not discuss screening further. 33 The precise phrasing of the required scope of assessment varies across jurisdictions. For instance, the EU"
+  },
+  {
+   "chunk": 26,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "quantitative assessment of the ‘size, magnitude or extent’ of the impact is arguably needed to inform the above-mentioned balancing exercise that 36 Angus Morrison-Saunders, Advanced Introduction to Environmental Impact Assessment, 2nd ed. (Cheltenham: Edward Elgar, 2023), p. 63. 37 Joe Weston, “EIA, decision-making theory and screening and scoping in UK practice,” Journal of Environmental Planning and Management 43 (2000): 185–203, at p. 186 (Table 1). 38 See Morrison-Saunders op cit. 59–63 and references there cited. See also EU, Environmental Impact Assessment of Projects: Guidance on the preparation of the Environmental Impact Assessment Report (2017) (‘EU EIA Report Guidance’) 48–49. 39 Alan Ehrlich and William Ross, “The signiﬁcance spectrum and EIA signiﬁcance determinations,” Impact Assessment & Project Appraisal 33 (2015): 87–97. 40 In Nelson’s approach, the magnitude of an above-threshold (signiﬁcant) eƯect should inﬂuence the nature and extent of the regulatory response: Rebecca L. Nelson, Regulating a Thousand Cuts: Global Law and Policy Solutions to Cumulative Environmental Problems, (Cambridge: Cambridge University Press, forthcoming 2025). 41 See, e.g., Cumbria Coalmine [106] (‘“signiﬁcance” … can have a quantitative aspect’); Gloucester Resources Ltd v Minister for Planning [2019] NSWLEC 7, (2019) 234 LGERA 257 [553]–[555] (‘Gloucester Resources’). 42 UK Scope 3 Guidance 12 (emphasis added)."
+  },
+  {
+   "chunk": 39,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "65 NEPA GHG Interim Guidance 1201; UK Scope 3 Guidance 12. 66 On cumulative emissions, see below, Part 4. See also Waratah Coal [720]; UK Scope 3 Guidance 12. 67 Brian J. Preston, “The Inﬂuence of the Paris Agreement on Climate Litigation: Legal Obligations and Norms (Part I),” Journal of Environmental Law 33 (2021): 1–32, at p. 21; Clemens Kaupa, “Is it still permissible under EU law to issue new permits for oil and gas extraction?,” Review of European, Comparative and International Environmental Law 33 (2024): 236–49, at p. 241; IEMA Guide, 23–24. Many EIA regimes require or advise that reference must be had to relevant policies or objectives. For example, in the EU, environmental protection objectives established at the Union or Member State level must be considered when contextualising the signiﬁcance of a project’s impacts: EU EIA Directive, Annex IV, [5]; UK Scope 3 Guidance 8; NEPA GHG Interim Guidance 1203. 68 Paris Agreement, art 2.1(a). The goal is referred to as a benchmark for climate-related EIA in Brian J. Preston, “Contemporary issues in environmental impact assessment,” Environmental and Planning Law Journal 37 (2020): 423–42, at p. 430; Kaupa op. cit., p.241; IEMA Guide, 23–27; UK Scope 3 Guidance 8. See also Gloucester Resources [526]–[527] and Waratah Coal [1846], both discussed below. 69 Paris Agreement art 4.1. This was"
+  },
+  {
+   "chunk": 40,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "From a given temperature limit, a ‘global carbon budget’—the maximum cumulative anthropogenic CO2 emissions that would result in limiting global warming to a given level with a given probability70—can be derived, against which the project’s emissions can meaningfully be compared.71 A carbon budget oƯers a conceptually simple, yet considered relevant in, e.g., Gloucester Resources [526]–[527]. See also UK Scope 3 Guidance 8 (referring to the net zero goal); Preston, “The Inﬂuence”, op. cit., 25–27. 70 Intergovernmental Panel on Climate Change (‘IPCC’), ‘Annex I: Glossary’ [A., D. Reisinger, et al. (eds.)] in Climate Change 2023: Synthesis Report. Contribution of Working Groups I, II and III to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (IPCC, Geneva) 121 (deﬁnition of ‘Carbon budget’). ‘This is referred to as the Total Carbon Budget when expressed starting from the pre-industrial period, and as the Remaining Carbon Budget when expressed from a recent speciﬁed date’ (at 121). The budget is expressed in terms of CO2 but takes into account the eƯect of other anthropogenic climate forcers (at 121). 71 Preston, “Contemporary Issues”, op. cit., p.430."
+  },
+  {
+   "chunk": 59,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "An alternative method of accounting for committed emissions focuses on fossil fuel-producing infrastructure, estimating the emissions ‘embodied’ in fossil fuels to be extracted as a result of existing and/or planned FFE projects (i.e. scope 1 and 3 emissions).116 Trout and colleagues conducted the ﬁrst ‘bottom-up assessment of committed CO2 emissions from fossil fuel-producing infrastructure, deﬁned as existing and under-construction oil and gas ﬁelds and coal mines’.117"
+  },
+  {
+   "chunk": 60,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "It does not matter which of these commitment accounting methods is used to estimate committed global emissions, since it is ultimately the emissions as such that matter for the purposes of estimating reasonably foreseeable future cumulative emissions, not their source. That said, the latter, extraction-based approach is arguably the most relevant when assessing the impact-signiﬁcance of FFE projects, since the accounting method used in that approach will be comparable to that used to account for the (scope 1 and 3) emissions from the assessed project itself, as noted above."
+  },
+  {
+   "chunk": 62,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "114 See, e.g., Dan Tong et al., “Committed emissions from existing energy infrastructure jeopardize 1.5°C climate target,” Nature 572 (2019): 373–7; Alexander PfeiƯer et al., “Committed emissions from existing and planned power plants and asset stranding required to meet the Paris Agreement,” Environmental Research Letters 13 (2018): n. 054019. 115 Minal Pathak et al., “Technical Summary,” in Climate Change 2022: Mitigation of Climate Change. Working Group III Contribution to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change, ed. Priyadarshi R. Shukla (Cambridge: Cambridge University Press, 2022), p. 68. 116 EƯectively, this includes the scope 1 and scope 3 (combustion) emissions from fossil fuel extraction projects. 117 Trout, K. et al. (2022) “Existing fossil fuel extraction would warm the world beyond 1.5°C” Environmental Research Letters, 17, n. 064010, 1. 118 Projects that have received the relevant government approvals needed to develop and produce the fuels, but not yet received FID, would arguably also be ‘reasonably foreseeable’ projects. Even projects merely submitted for regulatory approval have been held to be reasonably foreseeable: San Franciscans for Reasonable Growth v City of San Francisco 198 Cal Rptr 634 (Cal Ct App, 1984), 641; European Commission, Commission notice: Assessment of plans and projects in relation to Natura 2000 sites — Methodological guidance on Article 6(3) and (4) of the Habitats Directive 92/43/EEC"
+  },
+  {
+   "chunk": 66,
+   "loc": "p.19",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "119 Fergus Green et al., “No new fossil fuel projects: The norm we need,” Science 384 (2024): 954–7, at pp. 955–6; Karen C. Seto et al., “Carbon Lock-In: Types, Causes, and Policy Implications,” Annual Review of Environment and Resources 41 (2016): 425–52. 120 Most fossil fuel companies will in any case have direct access to detailed models with granular information about other projects globally, such as Rystad’s UCube (which was used for the oil and gas production analysis in the study by Trout et al.). 121 This is not without precedent in EIA regimes. For instance, the European Commission recommends this ‘database’ approach to assist proponents to assess cumulative impacts of projects on protected areas: EC Habitats Guidance 21–22, 46. 122 Trout et al’s original study found committed emissions of 936 Gt CO2, based on the situation in 2019 (the most recent year for which full data were available at the time of that study). An update to the oil and gas ﬁgures estimated these to equal 469 Gt CO2 as at the start of 2023: Kelly Trout, Sky’s Limit Data Update, 2023, <https://www.oilchange.org/wp-content/uploads/2023/08/skys-limit-data-update-2023v3.pdf>. Combining the updated (and not-rounded) oil and gas estimates with the 2019 coal estimate yields a total of 915 Gt CO2. 123 Forster op. cit., pp.2663, Table 8 (estimating the remaining budget to be 130 Gt"
+  },
+  {
+   "chunk": 88,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "properly informed, in that decision-making process.151 That purpose cannot be adequately served unless the full climate implications of all emissions-intensive projects, not least FFE projects, are presented clearly, transparently and in light of their appropriate context.152 In this vein, a virtue of the CRGCB Approach is its transparency.153 Expressed as a simple ratio with only three parameters, the approach incorporates the most relevant information about the climate (warming) eƯects of the project in light of its relevant factual (biophysical) and normative context, and yields a straightforward result that is easy for non-experts to interpret. This transparency facilitates informed public participation in decision-making about climate-aƯecting projects, without compromising the appropriateness of the assessment."
+  },
+  {
+   "chunk": 95,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Both model-based approaches have their uses. The former is highly informative for understanding how climate ‘transition risk’ aƯects fossil fuel investments, and is thus appropriate for use in ﬁnancial analysis and stock-exchange listing processes.157 The latter tells us that new fossil fuel projects are not needed to meet fossil fuel energy demands in Paris-aligned economic scenarios, which can inform national planning decisions. However, the key limitation of both model-based approaches for EIA is that they are insensitive to the speciﬁc quantity of emissions from the project under examination. Consequently, they yield results that are insuƯiciently connected to the way climate impacts of projects are legally required to be, and in practice are, assessed"
+  },
+  {
+   "chunk": 96,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "155 Carbon Tracker Initiative, Oil and Gas Least-Cost Analysis: Carbon Tracker Methodology, September 2024. I’m grateful to Mark Campanale for discussion of this approach. 156 International Energy Agency, Net Zero by 2050: A Roadmap for the Global Energy Sector (Paris, 2021); Green et al. op. cit. 157 Carbon Tracker Initiative and Client Earth, FCA Consultation on Reforming Fossil Fuel Prospectus, <https://carbontracker.org/wp-content/uploads/2024/09/FCA-Consultation-Investor-Brieﬁng-September-2024.pdf>."
+  },
+  {
+   "chunk": 98,
+   "loc": "p.27",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Economic valuation tools Third, economic evaluation tools could be used to determine impact-signiﬁcance by attaching an economic value to each tonne of emissions using a ‘social cost of carbon’ (‘SCC’) estimate.160 Assigning an economic value to GHG emissions has the supposed virtue of allowing the project’s climate impacts to be compared with the project’s economic and (monetised) social beneﬁts along the same dimension: monetary value.161 However, SCC-based economic valuations poorly capture the complexities and nuances of climate science and depend on a range of normatively-controversial assumptions.162 Consequently, assessments of signiﬁcance based on such estimates cannot be said to be based on best available science, and suƯer from a lack of transparency. More fundamentally, reducing the multiple values at stake to a monetary value involves an inappropriate commodiﬁcation of the environmental values that must be weighed by administrative decision-makers in light of democratic input.163 As with model-based approaches, such tools should at most be used as supplemental approaches to assessing signiﬁcance."
+  },
+  {
+   "chunk": 100,
+   "loc": "p.28",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "emissions ‘committed’ by operational and in-development fossil fuel projects. While the approach is relevant for all GHG-emitting projects, this paper has focused on FFE projects, since many public-interest challenges to administrative approvals for such projects have failed at the ‘signiﬁcance’ hurdle. Far from being a ‘drop in the bucket’, the CRGCB Approach I propose reveals that such projects are metaphorically adding water to an overﬂowing bucket. This approach, I argued, is the appropriate one for assessing the climate warming eƯects of a project’s GHG emissions, as it reﬂects both the best available climate science and internationally-agreed normative goals. Moreover, because the Approach is simple and transparent, it serves the fundamental purpose of EIA: facilitating informed public participation in administrative decision-making about projects aƯecting the environment."
+  }
+ ]
+}

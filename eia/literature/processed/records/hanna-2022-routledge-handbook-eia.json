@@ -1,0 +1,329 @@
+{
+  "id": "hanna-2022-routledge-handbook-eia",
+  "citation": {
+    "authors": [
+      "Hanna, Kevin (ed.)"
+    ],
+    "year": 2022,
+    "title": "Routledge Handbook of Environmental Impact Assessment",
+    "venue_or_publisher": "Routledge",
+    "doi_or_url": "",
+    "type": "edited handbook (19 chapters by different authors)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Bears on Q1 (corruption and political interference in EIA, mainly ch.15, and the independence of the competent authority, ch.16), Q2 (effectiveness principles, ch.1; how report quality links to system effectiveness, ch.15), Q3 (participation, independence of review and regulatory capture, ch.1, 14, 16, 19) and Q4 (climate and GHG in EIA, ch.7, 16, 17). The handbook as a whole sets out to survey EIA types, issues, practices and jurisdictional systems.",
+  "data": "No single dataset. The chapters synthesise literature, law and case studies. Examples: Hanna & Noble (2015) Delphi-based effectiveness principles (ch.1); a theory-of-change reading of developing-country EIA literature, citing Alberts (2020) on 42 South African EIA cases (ch.15); EU figures of about 16,000 EIAs and 34,000 screening decisions in 2005-2008 (GHK 2010), German 2018 EIA portal data (UfU 2020), and the Tesla Gigafactory case (ch.16); a review of 12 climate-related NEPA cases (Goldfuss 2019) and Keele's 99 NEPA cases from 1989-2017 (ch.17); Canada's 2016 Expert Panel (ch.14, 19).",
+  "method": "Narrative review chapters by separate authors. Ch.1 (Hanna & Arnold) bases its principles on 'observational (the EIA literature, law and regulations, and policy) and conversational' knowledge (p.37, fn 4). Ch.15 (Alberts, Retief, Roos & Cilliers) uses a Theory of Change with 18 numbered assumptions and the WESP classification of developing countries (p.280). Ch.16-19 are jurisdictional profiles with case studies.",
+  "definitions": [
+    {
+      "term": "EIA / EA / impact assessment",
+      "definition": "Hanna & Arnold (ch.1): EIA and EA are used interchangeably; some use 'impact assessment' for the full range of processes and impacts. Their EIA covers biophysical and human (social, cultural, economic) realms.",
+      "quote": "Some jurisdictions and some researchers use the term impact assessment to capture the range of assessment processes and scope of impacts considered",
+      "page": 23
+    },
+    {
+      "term": "effective participation",
+      "definition": "Hanna & Arnold (ch.1): participation that can influence the outcome.",
+      "quote": "Effective participation has the capacity to influence the outcome of the EIA process.",
+      "page": 37
+    },
+    {
+      "term": "EIA effectiveness (principles)",
+      "definition": "Hanna & Arnold (ch.1), citing Hanna & Noble 2015: nine principles of effectiveness, including stakeholder confidence in unbiased application, open access to information, an independent process, and impartial, well-resourced authorities.",
+      "quote": "administered by competent and impartial authorities with sufficient resources to ensure the integrity and effectiveness of the process.",
+      "page": 25
+    },
+    {
+      "term": "effectiveness (contextual)",
+      "definition": "Hanna & Arnold (ch.1): effectiveness is shaped by the legal and social setting and differs between actors.",
+      "quote": "understandings and interpretations of effectiveness are collectively shaped by the legal and social setting within which EIA functions and may vary from the proponent to the regulator and to public stakeholders",
+      "page": 25
+    },
+    {
+      "term": "public involvement (Sadler principle)",
+      "definition": "Hanna & Arnold (ch.1), citing Sadler 1996: those affected must be consulted, and their concerns must be able to affect the decision.",
+      "quote": "Not only must those affected and interested be consulted, but also their concerns should be able to affect the decision.",
+      "page": 24
+    },
+    {
+      "term": "decision impact (meaningful participation)",
+      "definition": "Sinclair, Diduck & Parkins (ch.14), Table 14.2: an essential element of meaningful participation.",
+      "quote": "Input is not treated as advisory only but can impact and change the course of the decision at hand",
+      "page": 262
+    },
+    {
+      "term": "cumulative impact",
+      "definition": "Noble (ch.3), citing US-CEQ 1978.",
+      "quote": "impact on the environment which results from the incremental impact of the action when added to other past, present, and reasonably foreseeable future actions",
+      "page": 62
+    },
+    {
+      "term": "competent authority independence (EU)",
+      "definition": "Geißler, Köppel & Grimm (ch.16): member states must ensure the competent authority is independent from the developer so it can act objectively and avoid conflicts of interest (Art. 9a).",
+      "quote": "puts provisions/regulations in place to ensure that the competent authority is independent from a developer.The goal is to safeguard that the competent authority, so it can act in an objective manner, avoiding conflicts of interest.",
+      "page": 307
+    },
+    {
+      "term": "developing countries",
+      "definition": "Alberts et al. (ch.15) use the UN WESP classification. They note shared traits: low per capita income, high population growth, high unemployment, reliance on primary sectors.",
+      "quote": "even within the classification of developing countries significant differences do exist based on historical development trajectories, demographics, and political context.",
+      "page": 280
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA system effectiveness",
+      "indicator": "EIA report quality, graded with review packages (Alberts et al., ch.15)",
+      "quote": "there is a clear relationship between the quality of the EIA reports and the effectiveness of the EIA system (Wende 2002; Alberts et al. 2020)",
+      "page": 292
+    },
+    {
+      "concept": "factors in report quality",
+      "indicator": "practitioner experience, project size, guidance, political will, practitioner independence (Kamijo & Huang 2019, cited in ch.15)",
+      "quote": "the experience of EIA practitioners, consultants, authorities and stakeholders, the size of projects, availability of guidance, political will, and EIA practitioner independence",
+      "page": 292
+    },
+    {
+      "concept": "quality of review",
+      "indicator": "Hanna & Arnold (ch.1): review checks completeness, accuracy, adherence to terms of reference, likely mitigation effectiveness and the quality of public participation",
+      "quote": "Ideally, the review process is independent and transparent (Hanna & Noble, 2015; Joseph et al., 2015).",
+      "page": 31
+    },
+    {
+      "concept": "climate consideration at scoping",
+      "indicator": "Jiricka-Pürrer & Fischer (ch.7), Table 7.1: whether GHG reduction targets and GHG emission trends are considered",
+      "quote": "Are targets for GHG reduction considered?",
+      "page": 139
+    },
+    {
+      "concept": "EIA transparency (Germany)",
+      "indicator": "share of EIA procedures documented in the EIA portal (Geißler et al., ch.16)",
+      "quote": "only 190 of those were documented in the EIA portal (UfU 2020)",
+      "page": 310
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Alberts, Retief, Roos & Cilliers (ch.15): corruption in EIA is pervasive in developing countries but poorly researched.",
+      "quote": "A pervasive phenomenon that is highly relevant within developing country contexts, and which is not well researched in the field of EIA, is corruption and malfeasance within EIA systems.",
+      "page": 294
+    },
+    {
+      "claim": "Alberts et al. (ch.15): emerging evidence of bribery, collusion and conflicts of interest in EIA. Mega-projects are especially vulnerable.",
+      "quote": "emerging empirical evidence suggests that EIAs are being influenced by corrupt practices, including bribery, collusion, and conflicts of interest (Desta 2019;Williams and Dupuy 2017).",
+      "page": 295
+    },
+    {
+      "claim": "Alberts et al. (ch.15): large project scale and budgets make EIA vulnerable to corruption.",
+      "quote": "The large scale and budgets of many mega infrastructure projects suggest that EIA systems are particularly vulnerable to corrupt practices (Williams and Dupuy 2017).",
+      "page": 295
+    },
+    {
+      "claim": "Alberts et al. (ch.15): corruption would destroy the causal logic of effective EIA. Political interference and undue influence back unsustainable projects.",
+      "quote": "often EIA processes are subjected to political interference and undue influence in support of unsustainable developments.",
+      "page": 295
+    },
+    {
+      "claim": "Alberts et al. (ch.15): officials see political interference as a barrier to EIA's benefits.",
+      "quote": "government officials perceive political interference in the EIA process as a barrier to EIA achieving its potential benefits.",
+      "page": 294
+    },
+    {
+      "claim": "Alberts et al. (ch.15), citing Zuhair & Kurian 2016: politicised decisions reduce public willingness to participate.",
+      "quote": "a politically influenced decision-making process reduces the willingness of the public to participate in the EIA process.",
+      "page": 294
+    },
+    {
+      "claim": "Alberts et al. (ch.15), citing Alberts 2020 (42 South African cases): regulators decided on reports of poor substantive quality.",
+      "quote": "despite poor quality substantive report content, the regulators still used these reports as the basis for decision-making.",
+      "page": 294
+    },
+    {
+      "claim": "Alberts et al. (ch.15): consultants' capacity often exceeds that of regulators.",
+      "quote": "the capacity of the consultants in many cases exceeds that of regulators.",
+      "page": 294
+    },
+    {
+      "claim": "Alberts et al. (ch.15): reports score lower on analytical sections than on descriptive ones.",
+      "quote": "EIA reports score lower grades in the more analytical areas (i.e., scoping and significance) compared to the higher grades in the more descriptive and presentational areas",
+      "page": 292
+    },
+    {
+      "claim": "Alberts et al. (ch.15), conclusion: report quality is poor while process appears satisfactory, and politics and corruption put EIA at risk.",
+      "quote": "Furthermore, political interference and corrupt practices may place EIA processes at risk.",
+      "page": 296
+    },
+    {
+      "claim": "Alberts et al. (ch.15): screening of large energy and transport projects happens amid intense political interest.",
+      "quote": "these projects often take place within a complex and ambiguous legal framework for EIA with intense political interest.",
+      "page": 292
+    },
+    {
+      "claim": "Sinclair, Diduck & Parkins (ch.14): one benefit of public participation is preventing regulatory capture of IA agencies by proponents.",
+      "quote": "prevention of “regulatory capture” of IA agencies by project proponents",
+      "page": 259
+    },
+    {
+      "claim": "Sinclair, Diduck & Parkins (ch.14): unequal access to political and administrative authorities, power imbalances and unequal resources are challenges to participation.",
+      "quote": "Differential access to political and administrative authorities",
+      "page": 260
+    },
+    {
+      "claim": "Sinclair, Diduck & Parkins (ch.14): political and administrative pressure to speed up approvals is a critical barrier to meaningful participation.",
+      "quote": "a critical barrier to over­ come in achieving these ends is created by the political and administrative pressures to accelerate timelines for assessment approvals.",
+      "page": 271
+    },
+    {
+      "claim": "Geißler, Köppel & Grimm (ch.16): EU competent authorities are often sectoral agencies without environmental expertise and possibly with an interest in projects.",
+      "quote": "without expertise in environmental questions and perhaps a specific interest in certain projects.",
+      "page": 307
+    },
+    {
+      "claim": "Geißler et al. (ch.16), Tesla case: the quality and independence of consultants is a challenge. An independent expert opinion found major deficits. The project had strong political support and a tight timeline.",
+      "quote": "ensuring the quality and independence of the environmental consultants is important and challenging.",
+      "page": 312
+    },
+    {
+      "claim": "Geißler et al. (ch.16): independence from developers remains weak in several countries.",
+      "quote": "Ensuring adequate expertise in competent authorities and consultancies working on EIA reports, with independence from developers, is a quality where practice and national legislation in several countries remain weak.",
+      "page": 315
+    },
+    {
+      "claim": "Geißler et al. (ch.16): mandatory assessment of alternatives was watered down in the legislative process, leaving leeway for developers.",
+      "quote": "did not make it into the final version of the Directive because it was watered down in the legislative process (Fischer 2016)",
+      "page": 308
+    },
+    {
+      "claim": "Geißler et al. (ch.16): German case law held that GHG emissions need not be considered under the pre-2014 Directive. Climate consideration in many member states is still poor.",
+      "quote": "In Germany, case law reinforced this and upheld that there is no need to consider greenhouse gas emissions in an EIA under the pre-2014 version of the Directive (Verheyen and Schayani 2020).",
+      "page": 308
+    },
+    {
+      "claim": "Geißler et al. (ch.16): current practice in many member states handles climate change poorly.",
+      "quote": "current EIA practice in many EU member states still performs rather poorly in considering climate change effects and adaptation",
+      "page": 308
+    },
+    {
+      "claim": "Geißler et al. (ch.16), Tesla case: the plant's climate-related emissions had not been quantified.",
+      "quote": "Emissions from the construction and operation of the plant, including potential effects on the climate have not yet been quantified.",
+      "page": 313
+    },
+    {
+      "claim": "Jiricka-Pürrer & Fischer (ch.7): carbon footprint statements in EIA are largely ignored and change little.",
+      "quote": "'carbon footprint statements' (CFSs) have been largely ignored and tend to result in only marginal changes, if any (Margelik and McCallum 2014)",
+      "page": 135
+    },
+    {
+      "claim": "Lindstrom & West (ch.17), citing Goldfuss 2019 (12 cases): US courts required GHG emissions to be considered under NEPA.",
+      "quote": "the courts have made it eminently clear that the Trump administration must consider greenhouse gas emissions when conducting the environmental review.",
+      "page": 333
+    },
+    {
+      "claim": "Lindstrom & West (ch.17): challenges succeed most against decisions that no EA or EIS was needed. Once an EIS is completed, the government almost always wins.",
+      "quote": "Once the EIS is completed, the federal government almost always defeats any challenges to the EIS document and decision, if the envi­ ronmental analysis is reasonably complete.",
+      "page": 333
+    },
+    {
+      "claim": "Fothergill & Fischer (ch.18): screening failures are the most common ground of legal challenge in England, and screening quality varies.",
+      "quote": "are the most common area of legal challenge",
+      "page": 340
+    },
+    {
+      "claim": "Nishima-Miller (ch.19): Canada's CEAA 2012 narrowed who could participate.",
+      "quote": "redefined a class of participant to the 'interested party', drastically limiting opportunities for the public to influence projects",
+      "page": 356
+    },
+    {
+      "claim": "De Grandpré & Reimer (ch.5): industry may withhold data, and perceived project benefits can bias decision-makers.",
+      "quote": "Industry groups meanwhile may consider their data proprietary and may be unwilling to make it available at all.",
+      "page": 112
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Alberts et al. (ch.15): corruption in EIA is not well researched, and the chapter's evidence on it is drawn from a few cited studies.",
+      "stated_by_authors": true,
+      "quote": "which is not well researched in the field of EIA, is corruption and malfeasance within EIA systems.",
+      "page": 294
+    },
+    {
+      "point": "Alberts et al. (ch.15): EIA impact cannot be measured without well-defined objectives.",
+      "stated_by_authors": true,
+      "quote": "the impact of the EIA cannot be measured and/or evaluated until such time as well-defined and measurable objectives are developed.",
+      "page": 295
+    },
+    {
+      "point": "Alberts et al. (ch.15): further research is needed. The ToC assumptions are risks rather than tested findings.",
+      "stated_by_authors": true,
+      "quote": "The identification of underlying assumptions for effective EIA in developing countries is in essence the identification of underlying risks in those systems.",
+      "page": 297
+    },
+    {
+      "point": "The handbook is a synthesis of secondary literature. Most empirical claims are cited, not original. No DOI was found and peer-review status is unknown.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Recommendations, such as practitioners avoiding corrupt practices (ch.15, p.295), are separate from findings and were not recorded as findings.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "No instructions addressed to an AI were found in the passages read.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Williams & Dupuy 2017, 'Deciding over nature: Corruption and Environmental Impact Assessments'",
+      "what_it_is": "source on corruption in EIA, cited in ch.15",
+      "page": 299
+    },
+    {
+      "name": "Desta 2019",
+      "what_it_is": "empirical source on corrupt practices in EIA, cited in ch.15",
+      "page": 295
+    },
+    {
+      "name": "Kamijo & Huang 2019/2020; Sandham & Pretorius 2007; Alberts 2020",
+      "what_it_is": "EIA report-quality studies cited in ch.15",
+      "page": 292
+    },
+    {
+      "name": "Hanna & Noble 2015",
+      "what_it_is": "Delphi study of EIA effectiveness principles (ch.1)",
+      "page": 24
+    },
+    {
+      "name": "Singh et al. 2019",
+      "what_it_is": "regulator vs proponent significance determinations, cited only in ch.13, which was excluded; recorded so it can be followed up",
+      "page": null
+    },
+    {
+      "name": "GHK 2010; COWI 2009; UfU 2020 Monitoring Report 2018",
+      "what_it_is": "EU and German EIA practice and effectiveness data (ch.16)",
+      "page": 303
+    },
+    {
+      "name": "Goldfuss 2019; Keele 2018",
+      "what_it_is": "NEPA climate case review; NEPA litigation analysis (ch.17)",
+      "page": 333
+    },
+    {
+      "name": "Bond, Fischer & Fothergill 2017; IEMA Quality Mark",
+      "what_it_is": "English EIA quality scheme (ch.18)",
+      "page": 349
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "Coverage note: selected by code: 118 of 1835 passages, 15000 of 190362 words, from pages 1-2, 10, 12, 16-17, 23, 25-26, 31, 35-38, 47-48, 58, 62, 73, 100, 103, 105-106, 112, 134-135, 139, 144, 147-148, 151, 154, 178, 198, 207, 218, 222, 226-227, 232, 259-260, 262, 266, 273, 275, 277, 280, 290, 292, 294-295, 298-300, 302-303, 305-306, 308-310, 312-315, 317-318, 321-324, 331, 333, 336, 338-340, 347, 349, 356-357, 361, 365, 374, 376, 378, 381 of 387; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Page numbers are PDF pages, about 19-20 higher than printed pages. Full-text searches: corrupt, bribe, undue influence, regulatory capture, conflict(s) of interest, independen, captur, lobby (no hits), political interference, political pressure, political, fossil (one hit, in the preface p.~10, not EIA-specific), scope 3 (no hits), downstream (hits only on hydrological/ecological downstream effects), Aarhus, greenhouse gas. I also read the matching passages on pp.24-25, 31-32, 36-37, 271, 280, 291-297, 307-315, 333. Not searched: defin, proxy, indicator, limitation, effectiveness, quality, consultation, transparency, accountability, emissions, climate as standalone terms. Chapters read in part (picks plus search hits): 1 Introduction (Hanna & Arnold); 2 SEA (Partidario); 3 CEA (Noble); 5 Risk (De Grandpré & Reimer); 7 Climate change in EA in Europe (Jiricka-Pürrer & Fischer); 9 Disaster risk (McMillan); 12 GIS (Bourbonnais); 14 Public participation (Sinclair, Diduck & Parkins); 15 Developing countries (Alberts, Retief, Roos & Cilliers); 16 EU EIA Directive (Geißler, Köppel & Grimm); 17 NEPA (Lindstrom & West); 18 England (Fothergill & Fischer); 19 Canada (Nishima-Miller). Not read beyond the few picks or search hits: 4 Social impacts (Hansen); 6 Sustainability assessment (Morrison-Saunders et al.); 8 Health impact assessment (Buse); 10 Regional assessment (Arnold et al.); 11 Gender analysis (Bala-Miller, Peletz & Hanna). Not read, by instruction: 13 Indigenous impact assessment (O'Faircheallaigh & MacDonald), held as a separate source."
+}

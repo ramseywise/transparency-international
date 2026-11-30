@@ -1,0 +1,184 @@
+{
+  "id": "doi-10-1016-j-eiar-2013-12-002",
+  "citation": {
+    "authors": [
+      "Alan Bond",
+      "Jenny Pope",
+      "Angus Morrison-Saunders",
+      "Francois Retief",
+      "Jill A.E. Gunn"
+    ],
+    "year": 2014,
+    "title": "Impact assessment: Eroding benefits through streamlining?",
+    "venue_or_publisher": "Environmental Impact Assessment Review 45 (2014) 46–53, Elsevier",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2013.12.002",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether government streamlining of impact assessment (IA) over the previous five years, aimed at cutting cost and delay, has eroded the benefits IA delivers: 'consistency and fairness', 'early warning', 'environment and development' and 'public involvement'.",
+  "data": "Qualitative review of legislative and procedural changes, policy statements and secondary literature in four jurisdictions (Canada, South Africa, the UK, Western Australia), covering about 2008-2013. No dataset or sample size. The jurisdictions were chosen from the authors' own expertise, not by sampling.",
+  "method": "An evaluation framework built from four benefits of EIA that O'Riordan argued for in 1982. Each benefit is broken into key points (for example, consistency of approach and quality of information). Recent changes in each jurisdiction are judged on whether they uphold or erode these points. Political rhetoric is also noted.",
+  "definitions": [
+    {
+      "term": "impact assessment (IA)",
+      "definition": "The authors' collective term for the portfolio of decision-support tools that grew out of EIA, covering all tiers of decision-making and all components of sustainability.",
+      "quote": "This has produced a large number of related decision-support tools (Pope et al., 2013) which we collectively refer to as ‘impact assessment’ (IA)",
+      "page": 2
+    },
+    {
+      "term": "recent streamlining (time frame)",
+      "definition": "Government streamlining of IA to counter concerns over cost and delay. 'Recent' is defined as the last five years.",
+      "quote": "Governments have sought to streamline impact assessment in recent years (deﬁned as the last ﬁve years) to counter concerns over the costs and potential for delays to economic development",
+      "page": 2
+    },
+    {
+      "term": "consistency and fairness",
+      "definition": "A consistent approach across jurisdictions and decisions that delivers justice to all stakeholders, together with quality of information.",
+      "quote": "Consistency of approach (across different jurisdictions and decisions)— delivering justice to all stakeholders",
+      "page": 3
+    },
+    {
+      "term": "early warning",
+      "definition": "IA leads to better designs earlier in the process, with cost savings, and to better cooperation between environmental and planning authorities.",
+      "quote": "IA will lead to better designs earlier in the process, with associated cost savings",
+      "page": 4
+    },
+    {
+      "term": "public involvement",
+      "definition": "IA should facilitate public engagement with decision-making for sustainability. People should be, and want to be, involved in decisions affecting their lives.",
+      "quote": "IA should facilitate public engagement with decision-making for sustainability",
+      "page": 4
+    },
+    {
+      "term": "natural justice (in EIA)",
+      "definition": "People affected by a decision should have the opportunity to be involved in making it. Expertise does not override direct interest.",
+      "quote": "the people affected by a decision should have the opportunity to be involved in the decision-making process; i.e. ‘expertise’ or specialist knowledge does not trump direct interest",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "erosion of IA benefits through streamlining",
+      "indicator": "Specific legal or procedural changes: discretionary screening, raised screening thresholds, removed appeal mechanisms, fewer assessment levels with public review, delegation of screening to sector agencies, restricted scope",
+      "quote": "The implications of any streamlining on each of the beneﬁts based on O'Riordan (Garner and O'Riordan, 1982) will then be considered in turn",
+      "page": 4
+    },
+    {
+      "concept": "curtailed public participation (Canada)",
+      "indicator": "Number of federal EIAs per year: about 6000 under CEAA 1995, about 20 under CEAA 2012",
+      "quote": "reduced from about 6000 annually (Commissioner of the Environment and Sustainable Development (CESD), 2009) to approximately 20",
+      "page": 7
+    },
+    {
+      "concept": "power of an institution (EU)",
+      "indicator": "Directorate-General budgets",
+      "quote": "The different Directorate Generals in the European Commission are regarded as having different levels of power, usually reﬂected in their budgets",
+      "page": 8
+    },
+    {
+      "concept": "cost of EIA",
+      "indicator": "Cost of EIA as a share of total project cost (cited studies: about 1% in Ontario; 0.01-5% across countries)",
+      "quote": "EIA in most countries incurred a cost between 0.01 and 5% of the cost of the project, with costs over 1% being rarer",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Industry-sector agencies were given control over screening in Western Australia. Under a 2009 MoU, the Department of Mines and Petroleum decides whether mining and petroleum proposals are referred to the EPA, with considerable discretion.",
+      "quote": "effectively delegates responsibility to the DMP for determining whether or not a mining or petroleum proposal potentially has signiﬁcant environmental impacts and should therefore be referred to the EPA for EIA",
+      "page": 5
+    },
+    {
+      "claim": "In Canada, CEAA 2012 introduced discretionary screening: only projects designated by regulation are screened, and few of those are assessed. The authors find that this erodes consistency.",
+      "quote": "the screening process introduces a signiﬁcant amount of discretion on the part of a responsible authority about whether or not an EIA will be undertaken for a designated project",
+      "page": 4
+    },
+    {
+      "claim": "In Canada, the body that decides who counts as an 'interested party' (for example the National Energy Board) may be seen as representing the proponent. This bears on the independence of the deciding body.",
+      "quote": "such as the National Energy Board, which may also be perceived as representing the interests of the project proponent",
+      "page": 7
+    },
+    {
+      "claim": "Canada's CEAA 2012 was driven mainly by energy-sector approval concerns, although lengthy EIAs were shown to be largely a myth.",
+      "quote": "a primary reason for enacting CEAA 2012 was to alleviate perceived time and resource constraints on development approvals, primarily in the energy sector",
+      "page": 5
+    },
+    {
+      "claim": "Restricted scope in the UK: the Sustainability Appraisal for the National Policy Statement on coal-fired power stations could not consider alternative ways of producing energy. This is the only fossil-fuel or climate-related content found.",
+      "quote": "those conducting the Sustainability Appraisal for the NPS on coal-ﬁred power station were not allowed to consider alternative ways of producing energy",
+      "page": 5
+    },
+    {
+      "claim": "In the EU, the more powerful DG Enterprise, not DG Environment, commissioned a study of the EIA Directive. That study recommended reducing the need for EIA through changes to screening.",
+      "quote": "it was DG ENTR which commissioned a study on the EIA Directive, seeing it as a barrier to development",
+      "page": 8
+    },
+    {
+      "claim": "Public involvement was curtailed in all four jurisdictions, through fewer IAs, interested-party tests, the loss of appeal mechanisms, special-project designations and late-stage participation.",
+      "quote": "For public involvement, changes to all four systems have curtailed public involvement in various ways",
+      "page": 8
+    },
+    {
+      "claim": "Overall conclusion: streamlining in Canada, the UK and Western Australia is associated with reduced IA benefits. South Africa is mixed, tempered by its constitutional environmental right.",
+      "quote": "this has been associated with some reduction of the potential beneﬁts of EIA which this research has speciﬁcally examined",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The study does not measure EIA effectiveness, or whether IA became less effective.",
+      "stated_by_authors": true,
+      "quote": "it does not examine the effectiveness of impact assessment and we are not examining whether impact assessment has become less effective over this time frame",
+      "page": 2
+    },
+    {
+      "point": "Jurisdictions were chosen by the authors' expertise, not by a sampling strategy.",
+      "stated_by_authors": true,
+      "quote": "The choice of countries reﬂects the authors' expertise rather than using a particular sampling strategy",
+      "page": 2
+    },
+    {
+      "point": "The five-year time frame is arbitrary. Other benchmarks, timescales or jurisdictions could lead to different conclusions, and improvements in practice could offset the losses found.",
+      "stated_by_authors": true,
+      "quote": "Different benchmarks would likely lead to different conclusions, as would the consideration of IA over different timescales or in different jurisdictions",
+      "page": 2
+    },
+    {
+      "point": "The study cannot compare relative changes in costs and benefits, so it reaches no conclusion on cost-effectiveness. It is not an objective look at the value IA adds.",
+      "stated_by_authors": true,
+      "quote": "we cannot comment on the relative change in costs and beneﬁts and therefore no conclusion can be reached on whether such streamlining can be seen as cost effective or not",
+      "page": 8
+    },
+    {
+      "point": "The framework rests on the assumption that four 1982 benefits of EIA are valid for the wider IA portfolio, and it is not a systematic benefits framework.",
+      "stated_by_authors": true,
+      "quote": "A key assumption is that these four beneﬁts of EIA are equally valid to the broader portfolio of IA tools",
+      "page": 3
+    },
+    {
+      "point": "The paper discusses 'power games' and the influence of development interests, but does not use the terms corruption, regulatory capture, conflict of interest or integrity. It provides no Peru or Indonesia content.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "WA EPA–Department of Mines and Petroleum Memorandum of Understanding (2009)",
+      "what_it_is": "An agreement delegating screening of mining and petroleum proposals to the DMP (http://www.dmp.wa.gov.au/documents/MOU.pdf)",
+      "page": 5
+    },
+    {
+      "name": "Shared Environmental Assessment Knowledge (SEAK)",
+      "what_it_is": "A Western Australian initiative begun in 2009 to store EIA data sets and open them to stakeholders",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 29 of 78 passages, 3990 of 10114 words, from pages 1-9 of 9; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: defin*, we understand, refers to, corrupt, capture, conflict of interest, undue, independen*, climate, fossil, coal, Peru, Indonesia, effectiveness, limitation. Matches found for coal, independen* and effectiveness; there were no matches for corruption, capture, conflict of interest, undue, climate, fossil, Peru or Indonesia. As a result, read the full text blocks of pages 2-8 (introduction, the framework in section 2, the jurisdiction sections 3.1-3.4, discussion). The reference list on page 9 was not read beyond the chunk passages. Page numbers are PDF pages; journal page = PDF page + 44 (PDF p.2 = journal p.46)."
+}

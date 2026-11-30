@@ -1,0 +1,175 @@
+{
+  "id": "doi-10-51584-ijrias-2026-11013sp0022",
+  "citation": {
+    "authors": [
+      "Abaekih, Charles Emeka",
+      "Abaekih, Ifeyinwa Stella"
+    ],
+    "year": 2026,
+    "title": "Effectiveness of Environmental Impact Assessment as a Tool for Sustainable Development",
+    "venue_or_publisher": "International Journal of Research and Innovation in Applied Science (IJRIAS), Vol. XI Issue XIII (Special Issue on Innovations in Environmental Science and Sustainable Engineering), June 2026",
+    "doi_or_url": "https://doi.org/10.51584/IJRIAS.2026.11013SP0022",
+    "type": "journal article (survey study)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Aim: 'to ascertain the effectiveness of Environmental Impact Assessment as a tool for Sustainable Development', with two objectives: (1) assess the influence of EIA on project design and decision-making; (2) ascertain the effectiveness of mitigation measures implemented as a result of EIA (p.2).",
+  "data": "Structured questionnaire given to 40 environmental experts from two universities in Anambra State, Nigeria (Nnamdi Azikiwe University, Awka, and Chukwuemeka Odumegwu Ojukwu University, Igbariam). The whole population of 40 was used as the sample. Data were collected over 4 days. The period of collection is not stated (pp.7).",
+  "method": "Descriptive survey design. Questionnaire with Section A (personal information) and Section B ('grading of respondent responses based on the oral interview'). Distributed by 'purposeful sampling', although the population is described as experts 'select randomly'. Analysed by simple percentages. Each respondent appears to pick one role or benefit of EIA per table: Table 1 covers influence on design and decisions, Table 2 covers the effectiveness of mitigation measures (pp.7-9). The literature review summarises secondary studies from the UK, Spain, the Netherlands, Australia and Canada (p.6).",
+  "definitions": [
+    {
+      "term": "Environmental Impact Assessment (EIA)",
+      "definition": "A comprehensive process evaluating the potential environmental effects of proposed projects, policies or programs before decisions are made (citing Smith, 2020).",
+      "quote": "Environmental Impact Assessment (EIA) is defined as a comprehensive process that evaluates the potential environmental effects of proposed projects, policies, or programs before decisions are made (Smith, 2020).",
+      "page": 2
+    },
+    {
+      "term": "EIA (as legal framework)",
+      "definition": "A mandatory legal and policy framework for assessing and addressing project impacts (citing Brown et al., 2019).",
+      "quote": "Brown et al., (2019) defined Environmental Impact Assessment as a mandatory legal and policy framework designed to assess and address the environmental impacts of proposed projects.",
+      "page": 2
+    },
+    {
+      "term": "EIA (as participation mechanism)",
+      "definition": "A mechanism for stakeholder engagement and public participation in environmental decisions (citing Nguyen & Le, 2022).",
+      "quote": "Nguyen & Le, (2022) defined EIA as a mechanism for stakeholder engagement which provide a platform for public participation in environmental decision-making.",
+      "page": 2
+    },
+    {
+      "term": "EIA stages",
+      "definition": "Implementation runs through screening, scoping, impact analysis, mitigation, reporting and monitoring.",
+      "quote": "The implementation of EIA involves various stages including screening, scoping, impact analysis, mitigation, reporting, and monitoring.",
+      "page": 2
+    },
+    {
+      "term": "Mitigation measures",
+      "definition": "Actions to avoid, minimise, rectify, reduce or compensate for adverse impacts identified in the EIA.",
+      "quote": "Mitigation measures are strategies and actions designed to avoid, minimize, rectify, reduce, or compensate for adverse environmental impacts identified during the EIA process.",
+      "page": 4
+    },
+    {
+      "term": "Effective mitigation measures",
+      "definition": "Well-conceived, scientifically sound, specific and actionable measures tailored to the identified impacts (citing Morrison-Saunders et al., 2018).",
+      "quote": "effective mitigation measures are those that are well- conceived, scientifically sound, and based on a thorough understanding of the potential impacts of a project.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA effectiveness (mitigation)",
+      "indicator": "Share of 40 surveyed experts naming each of six benefits (reduction of impacts, stakeholder engagement, ecosystem/biodiversity protection, environmental quality, project risk reduction, sustainable development objectives)",
+      "quote": "Protection of Ecosystems and Biodiversity 10 (25%)",
+      "page": 8
+    },
+    {
+      "concept": "Influence of EIA on project design and decision-making",
+      "indicator": "Share of experts endorsing each of six roles of EIA in Table 1 (e.g. stakeholder engagement 26%, risk identification 23%, mitigation recommendations 22%)",
+      "quote": "The importance of stakeholder engagement and public consultation is highlighted by 26% of respondents.",
+      "page": 8
+    },
+    {
+      "concept": "Effectiveness of mitigation (literature)",
+      "indicator": "Presence of an implementation framework with clear roles, timelines and performance indicators, plus monitoring (citing Bina, 2019)",
+      "quote": "a robust implementation framework, including clear roles and responsibilities, timelines, and performance indicators.",
+      "page": 5
+    },
+    {
+      "concept": "Factors of EIA report quality (literature)",
+      "indicator": "Baseline data availability, practitioner expertise, level of stakeholder engagement",
+      "quote": "The quality and rigor of EIA reports can vary, influenced by factors such as the availability of baseline environmental data, the expertise of EIA practitioners, and the level of stakeholder engagement.",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "(Literature review, Q1) EIA can be undermined by political interference, inadequate enforcement or limited participation. This is the only passage in the source that comes close to undue influence; it has no further analysis and no evidence of its own.",
+      "quote": "In some cases, EIA processes may be undermined by inadequate enforcement, political interference, or limited public participation, reducing their impact on project outcomes.",
+      "page": 4
+    },
+    {
+      "claim": "(Literature review, Q2/Q3) Regulators need the authority and capacity to enforce; weak frameworks or lack of enforcement undermine mitigation and public trust (citing Bina, 2018).",
+      "quote": "Bina (2018) emphasizes that weak regulatory frameworks or lack of enforcement can significantly undermine the effectiveness of mitigation measures, leading to environmental degradation and loss of public trust in the EIA process.",
+      "page": 5
+    },
+    {
+      "claim": "(Literature review, Q2) Effectiveness depends on the legal framework, implementation, participation and adaptive capacity. Legislation that mandates public participation and transparent decisions improves efficacy.",
+      "quote": "Legislation that mandates comprehensive assessment procedures, public participation, and transparent decision-making processes contributes significantly to the efficacy of EIA.",
+      "page": 1
+    },
+    {
+      "claim": "(Empirical studies summarised, Q2) The cited studies from the UK, Spain and Australia report weaknesses in post-approval monitoring, follow-up and enforcement, plus regulatory gaps.",
+      "quote": "they also noted challenges such as inconsistent application and insufficient post-approval monitoring, which sometimes undermined its effectiveness.",
+      "page": 6
+    },
+    {
+      "claim": "(Survey, Q2) Experts' views on mitigation effectiveness: biodiversity protection 25%, environmental quality 22.5%, reduction of impacts 17.5%, stakeholder engagement 12.5%, risk reduction 12.5%, sustainable development objectives 10%.",
+      "quote": "Reduction of environmental impacts is recognized by 17.5% of respondents.",
+      "page": 9
+    },
+    {
+      "claim": "(Survey, Q2/Q3) On EIA's influence on design and decisions, stakeholder engagement and public consultation were the role named most often (26%), followed by risk identification (23%), mitigation recommendations (22%), site evaluation (17%) and regulatory compliance (12%).",
+      "quote": "Compliance with environmental laws, regulations, and permitting processes is a crucial aspect of EIA, as evidenced by the 12% of respondents who recognized EIA as a regulatory requirement in many jurisdictions.",
+      "page": 8
+    },
+    {
+      "claim": "(Literature review, Q4) The paper asserts without evidence that EIAs of energy projects often favour renewables over fossil fuels and so reduce GHG emissions (citing Patel & Sharma, 2023).",
+      "quote": "in energy projects, EIAs often promote the use of renewable energy sources and energy-efficient technologies over traditional fossil fuels, thereby reducing greenhouse gas emissions",
+      "page": 3
+    },
+    {
+      "claim": "(Recommendation, not a finding) Regulators should strictly enforce EIA guidelines and mitigation, with adequate monitoring and compliance checks.",
+      "quote": "regulatory bodies should ensure strict implementation and enforcement of EIA guidelines and mitigation measures.",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors state no limitations section. A search for 'limitation' found only a passage on predictive uncertainty in mitigation, which is about EIA itself rather than this study.",
+      "stated_by_authors": false,
+      "quote": "Predictive uncertainty can result from limitations in scientific knowledge, variability in environmental conditions, and unforeseen cumulative impacts.",
+      "page": 5
+    },
+    {
+      "point": "Small, local sample of 40 academics from two universities in one Nigerian state. The sampling description contradicts itself (randomly selected, whole population, purposeful sampling). The instrument mixes questionnaire and 'oral interview'.",
+      "stated_by_authors": false,
+      "quote": "the population of the study consisted of all 40 environmental experts select randomly from two universities",
+      "page": 7
+    },
+    {
+      "point": "The survey measures which benefit experts attribute to EIA, not observed outcomes or report quality. Analysis is simple percentages only. Table 1's last item is 'not directly quantified', and its four quantified rows plus regulatory compliance sum to 100%.",
+      "stated_by_authors": false,
+      "quote": "While not directly quantified in the table, the cumulative understanding reflected in the responses highlights the ongoing commitment",
+      "page": 8
+    },
+    {
+      "point": "The source does not analyse corruption, capture, conflict of interest or the independence of the reviewing body. Political interference gets one sentence, in the literature review. The paper has no Peru or Indonesia content; the only country studied is Nigeria.",
+      "stated_by_authors": false,
+      "quote": "In some cases, EIA processes may be undermined by inadequate enforcement, political interference, or limited public participation",
+      "page": 4
+    },
+    {
+      "point": "Several cited works (e.g. Smith 2020; Holling & Meffe 2023; Patel & Sharma 2023) could not be checked from the passages read. Peer-review status of this special-issue venue is unknown.",
+      "stated_by_authors": false,
+      "quote": "Received: 04 May 2026; Accepted: 09 May 2026; Published: 13 June 202",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: Influence of EIA on Project Design and Decision-Making",
+      "what_it_is": "Survey responses of 40 experts by role of EIA",
+      "page": 7
+    },
+    {
+      "name": "Table 2: Effectiveness of Mitigation Measures Implemented as a Result of EIA",
+      "what_it_is": "Survey responses of 40 experts across six benefit categories",
+      "page": 8
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q1",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 37 of 55 passages, 3962 of 6059 words, from pages 1-10 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: corrupt, capture, conflict of interest, independen, integrity, political, transparen, limitation, Peru, Indonesia, climate, greenhouse, fossil, screening, scoping, review, Table 2, conclusion, objective, Nigeria. As a result, read the extra passages on p.2 (objectives), p.4 (political interference; decision-support role), p.5 (regulatory oversight, stakeholder involvement, adaptive management), p.8 (Table 1 percentages, Table 2) and pp.9-10 (Table 2 total, conclusion). No hits for corruption, capture, conflict of interest, independence, Peru or Indonesia. Page 11 (references) was not read."
+}

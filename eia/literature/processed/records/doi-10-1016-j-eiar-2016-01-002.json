@@ -1,0 +1,181 @@
+{
+  "id": "doi-10-1016-j-eiar-2016-01-002",
+  "citation": {
+    "authors": [
+      "Alan Bond",
+      "Jenny Pope",
+      "Angus Morrison-Saunders",
+      "Francois Retief"
+    ],
+    "year": 2016,
+    "title": "A game theory perspective on Environmental Assessment: what games are played and what does this tell us about decision making rationality and legitimacy?",
+    "venue_or_publisher": "Environmental Impact Assessment Review (author's accepted manuscript)",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2016.01.002",
+    "type": "journal article (conceptual/theoretical case study)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Using game theory, what kinds of decision games are played at the decision points of English project EIA and Sustainability Appraisal, and what does this say about the rationality (instrumental vs deliberative) and legitimacy of the decisions?",
+  "data": "No empirical data. The case is the legal and procedural framework of English EIA in the land-use planning sector (Town & Country Planning (EIA) Regulations 2011, said to cover 60-70% of UK EIAs) and English Sustainability Appraisal (strategic level). Actual decisions in specific cases were not examined.",
+  "method": "Qualitative theoretical analysis. The authors identify decision windows: for EIA, DW1 screening, DW2 scoping and DW3 project approval; for Sustainability Appraisal, DW1 scoping and DW2 plan proposal. Each window is matched to a game (cake slicing, prisoner's dilemma, zero-sum, one-armed bandit, ultimatum, dictator) and rated on decision timing (simultaneous or sequential), behaviour type (competitiveness, reciprocity or equity) and level of engagement (cooperative or non-cooperative), which together indicate likely legitimacy (Tables 3-5).",
+  "definitions": [
+    {
+      "term": "legitimate EA process",
+      "definition": "An EA process that all stakeholders agree is fair and that delivers an acceptable outcome for all parties.",
+      "quote": "We therefore define a legitimate EA process as one which all stakeholders agree is fair and which delivers an acceptable outcome for all parties.",
+      "page": 3
+    },
+    {
+      "term": "legitimacy (cited from Suchman 1995)",
+      "definition": "A generalised perception that an entity's actions are desirable, proper or appropriate within socially constructed norms.",
+      "quote": "a generalized perception or assumption that the actions of an entity are desirable, proper, or appropriate within some socially constructed system of norms, values, beliefs, and definitions",
+      "page": 3
+    },
+    {
+      "term": "instrumental rationality",
+      "definition": "In EA, taking the decision that best delivers the goals of EA on the available evidence. Elsewhere described as rationality based on individual self-interest.",
+      "quote": "‘instrumental rationality’ which in the context of EA means taking the decision, based on the evidence available, which best delivers the goals of EA",
+      "page": 3
+    },
+    {
+      "term": "deliberative rationality",
+      "definition": "A broad cross-section of society agreeing normative expectations they can all live with. Proposed as a safeguard against EA being manipulated by powerful interests.",
+      "quote": "to avoid the possibility of EA being manipulated for the instrumental ends of the powerful, Owens and Cowell (2002) argue that ‘deliberative rationality’ needs to be exercised",
+      "page": 3
+    },
+    {
+      "term": "decision windows",
+      "definition": "The points at which the assessment process meets the decision-making process. These are the only opportunities for EA to influence outcomes.",
+      "quote": "These windows are the opportunities for EA to have any influence on the outcomes.",
+      "page": 8
+    },
+    {
+      "term": "EIA decision windows (screening, scoping, approval)",
+      "definition": "Screening asks whether the proposal needs assessment. Scoping asks what the assessment should focus on. Project approval asks whether the impacts are acceptable.",
+      "quote": "DW1 – screening – does the proposal require environmental assessment? DW2 – scoping – what should the environmental assessment focus on?",
+      "page": 8
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "likelihood of a legitimate decision",
+      "indicator": "The combination of decision timing, behaviour type and level of engagement in each decision window. Sequential timing, equity and cooperative engagement are treated as most likely to give legitimacy.",
+      "quote": "a particular combination of level of engagement, behaviour type and decision timing is more likely to lead to legitimacy: i.e. those which deliver equity, are cooperative, and sequential",
+      "page": 11
+    },
+    {
+      "concept": "transparency",
+      "indicator": "Sequential rather than simultaneous decision timing",
+      "quote": "one timing is based purely on anticipation and prediction and therefore not transparent, the other on some knowledge (albeit still with some anticipation), reflecting transparency",
+      "page": 10
+    },
+    {
+      "concept": "deliberative vs instrumental values in a decision",
+      "indicator": "Behaviour type inferred from the game that best matches the decision context",
+      "quote": "the type of behaviour exhibited in environmental assessment-related decisions can be inferred from the game that is most closely matched by the decision context",
+      "page": 7
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Developers can frame the information they give the local authority at screening to steer its discretionary decision. The authors say broader engagement could counter this. (Relevant to Q1: an entry point for industry influence.)",
+      "quote": "the developer will likely frame their dialogue with the decision maker according to the outcome they wish to see, for example to influence the decision maker’s exercise of discretion in relation to screening",
+      "page": 13
+    },
+    {
+      "claim": "At scoping, the developer's scoping report frames the decision. The scoping opinion is made by the local authority alone, so public input may or may not shape the decision: the 'paradox of public participation'.",
+      "quote": "the developer will likely produce a scoping report to frame the decision made by the local authority",
+      "page": 13
+    },
+    {
+      "claim": "Project EIA in England is typically non-cooperative and offers little chance to deliberate or achieve equity. Legitimacy depends on decision makers acting in the public interest, and no mechanism ensures that they do.",
+      "quote": "game theory suggests EIA is unlikely to deliver legitimacy in its current format in the UK",
+      "page": 13
+    },
+    {
+      "claim": "Because information can be framed in favour of one outcome, it is doubtful that wider societal values are considered in the decision windows.",
+      "quote": "the opportunity for the information to be framed in favour of one outcome in the decision windows, calls into question the extent to which wider societal values are considered",
+      "page": 13
+    },
+    {
+      "claim": "Instrumental rationality can let powerful stakeholders influence outcomes, since power can control the knowledge decision makers receive (citing Cashmore and Axelsson).",
+      "quote": "Another issue with decision makers displaying instrumental rationality is the argument that it allows powerful stakeholders to influence outcomes to meet their own ends.",
+      "page": 3
+    },
+    {
+      "claim": "Local authorities that decide on EIA may face an incentive to approve development, because they gain business rate income (a possible conflict of interest, though the authors do not use that term).",
+      "quote": "authorities will benefit from rates paid by businesses operating in their geographical area – which could be argued to incentivise development",
+      "page": 11
+    },
+    {
+      "claim": "Sustainability Appraisal at plan level does better than project EIA (its engagement is potentially cooperative), but it still fails to provide conditions for legitimacy and tends to give 'least worst' outcomes (Nash equilibrium).",
+      "quote": "the Sustainability Appraisal process, conducted at plan level, is better than EIA, conducted at project level, but still fails to provide conditions that facilitate legitimacy",
+      "page": 2
+    },
+    {
+      "claim": "EA works as originally designed, applying instrumental rationality, but in its current form it is not built for deliberation and will keep having legitimacy problems.",
+      "quote": "EA in its current form is not designed for deliberation and will continue to suffer from legitimacy problems",
+      "page": 17
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The analysis is theoretical. No actual decisions were examined, so it is unclear which kind of rationality decision makers really apply.",
+      "stated_by_authors": true,
+      "quote": "Our analysis has remained largely theoretical and so we have not investigated the actual decisions made in specific cases.",
+      "page": 16
+    },
+    {
+      "point": "The evaluation is subjective. Other observers could reach different conclusions.",
+      "stated_by_authors": true,
+      "quote": "The evaluation made on the basis of the game theory analytical framework and the environmental assessment decision windows is inherently subjective.",
+      "page": 12
+    },
+    {
+      "point": "The results depend on the chosen decision windows and framework, and on the assumption that players act rationally in their own interest, which some authors dispute for EA.",
+      "stated_by_authors": true,
+      "quote": "The evaluations made in the next section are clearly heavily contingent both on the decision windows identified for the two types of environmental assessment and also on the analytical framework developed above.",
+      "page": 11
+    },
+    {
+      "point": "Covers England only. EU countries' legislation differs, so the analysis could differ elsewhere.",
+      "stated_by_authors": true,
+      "quote": "the specific details of legislation do vary by country even within the EU, and so the analysis could be different in other jurisdictions",
+      "page": 8
+    },
+    {
+      "point": "The concept of legitimacy may be incomplete and miss context-specific variables or better-fitting games.",
+      "stated_by_authors": true,
+      "quote": "our conceptualisation may be incomplete and could miss some essential context-specific variables that also influence legitimacy",
+      "page": 16
+    },
+    {
+      "point": "No discussion of corruption, regulatory capture, EIA report quality or effectiveness metrics, climate or emissions, Peru or Indonesia. Influence is treated only as framing by developers and power over knowledge.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 4 Games that best match project EIA",
+      "what_it_is": "Matches screening, scoping and approval to games, with ratings for timing, behaviour type and engagement",
+      "page": 12
+    },
+    {
+      "name": "Table 5 Games that best match Sustainability Appraisal",
+      "what_it_is": "Matches scoping and plan proposal to games, with the same ratings",
+      "page": 14
+    },
+    {
+      "name": "Table 2 Typical decision timing and behaviour types of different games",
+      "what_it_is": "Reference table for the analytical framework",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 31 of 79 passages, 3985 of 9079 words, from pages 1-8, 11-17, 19-20 of 20; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, captur, conflict of interest, lobby, influence, power, Peru, Indonesia, climate, carbon, emission, screening, scoping, independen, effective, quality. Additional passages read as a result: p.3 (second block), p.7 (engagement and behaviour types), p.8-10 (decision windows and framework), p.11-12 (assumptions 1-3, Table 4), p.13 (screening, scoping and approval analysis), p.14 (Table 5, SA scoping), p.16-17 (conclusions). No hits for corruption, capture, conflict of interest, lobbying, Peru, Indonesia, emissions or carbon. 'climate' appears only in a reference title. 'effective' and 'quality' had no hits."
+}

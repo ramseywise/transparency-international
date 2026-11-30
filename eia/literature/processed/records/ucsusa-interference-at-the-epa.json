@@ -1,0 +1,173 @@
+{
+  "id": "ucsusa-interference-at-the-epa",
+  "citation": {
+    "authors": [
+      "Union of Concerned Scientists, Scientific Integrity Program"
+    ],
+    "year": 2008,
+    "title": "Interference at the EPA: Science and Politics at the U.S. Environmental Protection Agency",
+    "venue_or_publisher": "Union of Concerned Scientists",
+    "doi_or_url": "https://www.ucsusa.org/sites/default/files/2019-09/interference-at-the-epa.pdf",
+    "type": "NGO report (survey plus case studies)",
+    "peer_reviewed": "no"
+  },
+  "question": "How much political interference EPA scientists experience in their scientific work, where it comes from, and how the agency uses science in its decisions, as well as its effectiveness and staff morale.",
+  "data": "Web survey of almost 5,500 EPA scientists (44 questions), fielded June 25 to September 7, 2007 by the Center for Survey Statistics and Methodology (CSSM), Iowa State University. 1,586 completed responses (29% response rate), 855 essay answers. Plus documentary case studies (mercury, climate change reports, NAAQS for PM2.5/ozone/lead, hydraulic fracturing peer review, OMB role) and EPA budget data for 1999-2009.",
+  "method": "UCS built the sample from public EPA web pages, job titles, authorship and the EPA Employee Locator. CSSM excluded nonscientists (221) and counted 395 bounced emails. Respondents reported how often they had experienced listed forms of interference (frequently/occasionally/seldom/never) and how many cases they knew of. CSSM computed frequencies with standard errors and 95% confidence intervals, plus cross-tabulations by office and location. Case studies were built from inspector general and GAO reports, congressional investigations and press reports.",
+  "definitions": [
+    {
+      "term": "scientist (survey eligibility)",
+      "definition": "A broad definition covering PhD scientists promoted to policy positions as well as bachelor's-level staff who run experiments.",
+      "quote": "We used a broad definition of “scientist” when compiling the mailing list. That is, we included Ph.D. scientists who had been promoted to policy-making positions and who no longer performed bench science",
+      "page": 31
+    },
+    {
+      "term": "political interference (operational list)",
+      "definition": "The survey defines interference by listing its forms. These include inappropriate influence by political appointees, inappropriate influence by commercial, non-governmental or advocacy interests, and being directed to provide misleading information.",
+      "quote": "Inappropriate influence of EPA or other agency political appointees in scientific decisions • Inappropriate influence by commercial, non-governmental, or advocacy interests",
+      "page": 83
+    },
+    {
+      "term": "environmental impact statement (EIS) under NEPA",
+      "definition": "NEPA requires federal agencies to consider environmental results before significant actions, through a public EIS. The EPA reviews, comments on and archives other agencies' EISs.",
+      "quote": "requires federal agencies to consider the environmental results before undertaking any significant action, through a publicly available environmental impact statement (EIS). The EPA is responsible for reviewing, commenting on, and archiving EISs",
+      "page": 22
+    },
+    {
+      "term": "conflict of interest (recommended standard)",
+      "definition": "Staff and advisory committee members involved in regulation should disclose conflicts and special interests that might affect their ability to act without bias.",
+      "quote": "should disclose all conflicts of interest and special interests that might affect their ability to do their job in an unbiased manner.",
+      "page": 69
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "political interference",
+      "indicator": "Share of surveyed scientists who report personally experiencing listed forms of interference frequently or occasionally, and self-reported counts of incidents over five years",
+      "quote": "Survey questions also asked respondents to specify how many incidents of interference they had experienced over the past five years (0, 1–5, 6–10, 11–20, or more than 20).",
+      "page": 34
+    },
+    {
+      "concept": "industry influence",
+      "indicator": "Number of scientists who know of 'many or some' cases where commercial interests induced reversal or withdrawal of EPA scientific conclusions",
+      "quote": "knew of “many or some” cases where “commercial interests have inappropriately induced the reversal or withdrawal of EPA scientific conclusions or decisions through political intervention.”",
+      "page": 35
+    },
+    {
+      "concept": "agency effectiveness",
+      "indicator": "Scientists' self-reported change in the effectiveness of their office or division over five years",
+      "quote": "Twice as many respondents reported a decrease in the effectiveness of their office or division over the past five years (696 scientists, or 45 percent)",
+      "page": 16
+    },
+    {
+      "concept": "use of science in decisions",
+      "indicator": "Perceived frequency with which EPA determinations use staff scientists' best judgment or advisory committee advice",
+      "quote": "640 scientists (42 percent) felt that the EPA’s determinations frequently or always make use of the best judgment of its scientific staff.",
+      "page": 54
+    }
+  ],
+  "findings": [
+    {
+      "claim": "60% of respondents had personally experienced at least one incident of political interference in the past five years.",
+      "quote": "A total of 889 scientists (60 percent) had personally experienced one or more such incidents.",
+      "page": 34
+    },
+    {
+      "claim": "22% had experienced selective or incomplete use of data to justify a specific regulatory outcome. 18% had experienced edits that changed the meaning of findings.",
+      "quote": "285 scientists (22 percent) had personally experienced frequent or occasional “selective or incomplete use of data to justify a specific regulatory outcome.”",
+      "page": 12
+    },
+    {
+      "claim": "Pressure came from internal and external sources, mainly top political appointees and leaders rather than mid-level managers. 42% knew of cases where commercial interests induced reversals, and 28% knew of such cases involving NGOs or advocacy groups.",
+      "quote": "pressure comes mainly from top political appointees and EPA leaders, not mid-level managers",
+      "page": 35
+    },
+    {
+      "claim": "Interference was highest at headquarters and in the regulatory program offices.",
+      "quote": "A total of 337 scientists in these program offices (68 percent) and 379 scientists located in Washington, DC, at EPA headquarters (69 percent) reported at least one incident",
+      "page": 35
+    },
+    {
+      "claim": "A whistleblower alleged that most members of the peer review panel behind the 2004 hydraulic fracturing report had conflicts of interest. That report found little threat to drinking water.",
+      "quote": "five of the seven members of this panel appear to have conflicts-of-interest and may benefit from EPA’s decision not to conduct further investigation",
+      "page": 58
+    },
+    {
+      "claim": "New NAAQS rules removed independent scientific assessment and brought political appointees in from the start. The rules closely followed industry recommendations. OMB manipulated a regulatory impact assessment.",
+      "quote": "The new rules closely follow recent recommendations from the American Petroleum Institute (Boxer et al. 2006).",
+      "page": 57
+    },
+    {
+      "claim": "White House officials edited or removed climate change content in EPA reports, including inserting an American Petroleum Institute-funded study.",
+      "quote": "Cooney also inserted references to a study by Willie Soon and Sallie Baliunas, funded by the American Petroleum Institute, disputing the scientific consensus on climate change.",
+      "page": 43
+    },
+    {
+      "claim": "Veterans said interference had increased: 43% said it was more frequent than in the previous five years.",
+      "quote": "percent) said interference had occurred more often over the past five years than during the previous five years.",
+      "page": 35
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The mailing list was compiled from web sources and was of uneven quality. It may include nonscientists, may exclude some scientists, and is biased toward agency veterans.",
+      "stated_by_authors": true,
+      "quote": "This approach also produced a notable bias toward agency veterans, as their names were more likely to appear on a website, at the expense of younger scientists and new hires.",
+      "page": 30
+    },
+    {
+      "point": "Because of unknown selection effects, the true response rate is uncertain. UCS and CSSM report different response rates.",
+      "stated_by_authors": true,
+      "quote": "because of the unknown selection effects described above, the true response rate for EPA scientists is uncertain.",
+      "page": 31
+    },
+    {
+      "point": "The eligibility definition of 'scientist' was vague, so recipients may have interpreted it differently.",
+      "stated_by_authors": true,
+      "quote": "The definition of “scientist” or “scientific work” from an eligibility perspective was of necessity somewhat vague",
+      "page": 98
+    },
+    {
+      "point": "Incident counts assume each reported incident is distinct, so overlapping reports may inflate the total.",
+      "stated_by_authors": true,
+      "quote": "If each such incident was a distinct event, this represents at least 2,604 cases of political interference.",
+      "page": 34
+    },
+    {
+      "point": "The survey cannot establish causes. For example, it finds only a correlation between interference and job satisfaction.",
+      "stated_by_authors": true,
+      "quote": "Our survey cannot shed definitive light on the reasons for this decreasing job satisfaction and low morale.",
+      "page": 64
+    },
+    {
+      "point": "The source is an advocacy NGO report on US federal regulation and science. It is not about project-level EIA. It mentions EIS review under NEPA only descriptively and has no Peru or Indonesia content.",
+      "stated_by_authors": false,
+      "quote": "The UCS Scientific Integrity Program mobilizes scientists and citizens alike to defend science from political interference",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UCS 2007 EPA scientist survey",
+      "what_it_is": "1,586 responses to a 44-question survey. Detailed tables are in Appendix B, with more data at ucsusa.org/surveys.",
+      "page": 85
+    },
+    {
+      "name": "CSSM Methodology Report",
+      "what_it_is": "Appendix D: survey design, implementation and response rate report",
+      "page": 96
+    },
+    {
+      "name": "Recommendations on conflict-of-interest and revolving-door policies",
+      "what_it_is": "Recommended disclosure, recusal from decisions, and limits on appointing industry officials as regulators",
+      "page": 69
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 50 of 503 passages, 3999 of 38240 words, from pages 1, 3-4, 12, 16, 22, 29-31, 33, 35, 39, 46-47, 53-56, 62, 64, 67, 78, 83, 85, 95-96, 98-103 of 108; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: environmental impact, NEPA, conflict(s) of interest, regulatory capture, corrupt, undue influence, Peru, Indonesia, we define, defined as, refers to, limitation, caveat, commercial non-governmental, climate change, global warming, revolving, industry influence/pressure, external. Additional pages read as a result: 22-23, 34-36, 42-43, 54-59, 69, 102. 'Regulatory capture', 'corrupt', 'undue influence', 'Peru' and 'Indonesia' were not found."
+}

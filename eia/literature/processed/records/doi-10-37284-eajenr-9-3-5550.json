@@ -1,0 +1,172 @@
+{
+  "id": "doi-10-37284-eajenr-9-3-5550",
+  "citation": {
+    "authors": [
+      "Wellars Nkomeje",
+      "Denys Uwimpuhwe"
+    ],
+    "year": 2026,
+    "title": "Effectiveness of Environmental Impact Assessment as a Tool for Environmental Protection in Construction Projects: A Case of Muhanga District, Rwanda",
+    "venue_or_publisher": "East African Journal of Environment and Natural Resources 9(3), 377-388 (East African Nature & Science Organization)",
+    "doi_or_url": "https://doi.org/10.37284/eajenr.9.3.5550",
+    "type": "journal article (original article)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How effective EIA is as a tool for environmental protection in construction projects in Muhanga District, Rwanda: how well EIA is implemented, how much environmental protection results, and how strongly the two are related.",
+  "data": "Questionnaires from 181 respondents (197 distributed, 91.9% response) in five stakeholder groups (project managers, environmental consultants, regulatory officials, community members, construction workers; target population 385); 20 key-informant interviews (district environmental officers, REMA officials, senior consultants, construction company directors); documentary review of 35 EIA reports and environmental management plans; field observations at construction sites. Primary data 2026. Muhanga District, Rwanda.",
+  "method": "Descriptive-correlational mixed-methods design. Five-point Likert scales for EIA implementation (five dimensions) and environmental protection (six dimensions); SPSS 26 descriptive statistics, one-way ANOVA across stakeholder groups and project types, Pearson correlation, multiple regression (environmental protection on EIA implementation, government intervention, institutional support, project scale). Thematic analysis (Braun and Clarke) of interviews; content analysis of EIA reports with a documentary review checklist scoring presence, completeness and quality of key elements. Cronbach's alpha above 0.70 for all scales.",
+  "definitions": [
+    {
+      "term": "EIA effectiveness (procedural, substantive, transactive)",
+      "definition": "Following Sadler (1996): procedural = compliance with procedures; substantive = achievement of environmental protection goals; transactive = efficiency in time and resources.",
+      "quote": "procedural effectiveness (compliance with established procedures), substantive effectiveness (achievement of environmental protection goals), and transactive effectiveness (efficiency in terms of time and resources)",
+      "page": 3
+    },
+    {
+      "term": "normative effectiveness",
+      "definition": "Extension of Sadler's framework covering learning and capacity building in the EIA process (citing Bond et al. 2013; Cashmore et al. 2004).",
+      "quote": "extended by subsequent scholars to include normative effectiveness, which examines learning and capacity building within the EIA process",
+      "page": 3
+    },
+    {
+      "term": "Environmental Impact Assessment (EIA)",
+      "definition": "Regulatory mechanism for identifying, predicting and mitigating environmental consequences of projects before implementation.",
+      "quote": "the primary regulatory mechanism designed to reconcile these competing demands by identifying, predicting, and mitigating the environmental consequences of development projects before implementation",
+      "page": 2
+    },
+    {
+      "term": "implementation gap",
+      "definition": "Divergence between formal regulatory requirements (as rated by officials and consultants) and the realities experienced by affected communities and workers.",
+      "quote": "This divergence in perceptions suggests an \"implementation gap\" between formal regulatory requirements and on-the-ground realities experienced by affected communities and workers.",
+      "page": 5
+    },
+    {
+      "term": "institutional pillars (regulative, normative, cognitive)",
+      "definition": "From Scott (2014): regulative = EIA laws and regulations; normative = professional standards and training; cognitive = shared understanding of environmental protection.",
+      "quote": "the regulative pillar (EIA laws and regulations) is often well-established, but the normative pillar (professional standards and training) and cognitive pillar (shared understanding of environmental protection) remain underdeveloped",
+      "page": 8
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA implementation",
+      "indicator": "Likert-scale stakeholder ratings on five dimensions: screening and scoping, impact assessment quality, mitigation planning, monitoring and enforcement, stakeholder engagement",
+      "quote": "Screening and scoping 3.42 0.78 High Impact assessment quality 3.15 0.82 Moderate Mitigation planning 3.28 0.79 Moderate Monitoring and enforcement 2.89 0.91 Moderate Stakeholder engagement 3.31",
+      "page": 6
+    },
+    {
+      "concept": "Environmental protection (substantive outcome)",
+      "indicator": "Likert ratings of questionnaire statements on air quality, water quality, soil conservation, biodiversity, waste, noise (e.g. dust control, runoff, habitat protection)",
+      "quote": "Construction sites effectively control dust and air pollution; Energyefficient technologies are used in construction processes Air quality management",
+      "page": 7
+    },
+    {
+      "concept": "EIA report quality",
+      "indicator": "Documentary review checklist: presence (%) and quality rating (1-5) of elements such as baseline data, quantifiable mitigation targets, compliance tracking, community concerns and responses",
+      "quote": "Content analysis of EIA reports assessed the presence, completeness, and quality of key elements using a documentary review checklist.",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Political connections let large projects escape enforcement penalties (interview evidence of undue influence at the enforcement/follow-up stage).",
+      "quote": "The legal framework is comprehensive, but enforcement is selective. Large projects with political connections often escape penalties, while small developers bear the full brunt of regulations.",
+      "page": 8
+    },
+    {
+      "claim": "EIA implementation was moderate overall; screening and scoping were the strongest stages and monitoring and enforcement the weakest.",
+      "quote": "The highest implementation level was observed in screening and scoping (M = 3.42)... The lowest implementation level was in monitoring and enforcement (M = 2.89), indicating significant weaknesses in post-approval oversight",
+      "page": 5
+    },
+    {
+      "claim": "Regulators and consultants rated implementation significantly higher than communities and workers; authors read this as possibly inflated insider perceptions.",
+      "quote": "Regulatory officials and environmental consultants, positioned at the centre of formal EIA processes, may have inflated perceptions of implementation quality compared to affected communities and workers",
+      "page": 5
+    },
+    {
+      "claim": "EIA implementation correlates strongly with environmental protection and explains 44.9% of its variance; the regression model explained 53%.",
+      "quote": "Pearson correlation analysis revealed a statistically significant strong positive correlation between EIA implementation and environmental protection (r = 0.67, p < 0.01).",
+      "page": 7
+    },
+    {
+      "claim": "Public consultation was tokenistic, held after key decisions, with residents asked to sign attendance sheets.",
+      "quote": "The consultation process is a formality. Developers come with prepared documents and ask us to sign attendance sheets.",
+      "page": 8
+    },
+    {
+      "claim": "EIA reports had adequate baselines but rarely contained quantifiable mitigation targets, compliance tracking or responses to community concerns.",
+      "quote": "critical gaps existed in quantifiable mitigation targets (31% present, quality rating 1.9/5), compliance tracking mechanisms (22% present, quality rating 1.6/5), and community concerns and responses (28% present",
+      "page": 9
+    },
+    {
+      "claim": "Severe district capacity shortfall: two environmental officers for over 50 EIA applications a year, and no monitoring equipment.",
+      "quote": "We have only two environmental officers for the entire district, yet we receive over 50 EIA applications annually.",
+      "page": 8
+    },
+    {
+      "claim": "Authors conclude EIA is necessary but not sufficient, and that evaluation systems often overstate real effectiveness.",
+      "quote": "suggesting evaluation systems often overstate real effectiveness",
+      "page": 9
+    }
+  ],
+  "limitations": [
+    {
+      "point": "No ANOVA difference across project types; authors say a larger sample is needed.",
+      "stated_by_authors": true,
+      "quote": "the result approaches significance (p < 0.10), suggesting a trend that may warrant further investigation with a larger sample",
+      "page": 6
+    },
+    {
+      "point": "Effectiveness ratings rely on stakeholder perceptions, and these differ systematically by group (insider ratings may be inflated).",
+      "stated_by_authors": true,
+      "quote": "may have inflated perceptions of implementation quality compared to affected communities and workers who experience environmental impacts directly",
+      "page": 6
+    },
+    {
+      "point": "Single district, cross-sectional; authors call for other secondary cities and longitudinal tracking.",
+      "stated_by_authors": true,
+      "quote": "further research should test other secondary cities, track projects longitudinally, assess cost-effectiveness, and explore community monitoring and digital solutions",
+      "page": 9
+    },
+    {
+      "point": "Evidence of political influence comes from a single interview quote, not systematic measurement; corruption, capture and conflict of interest are not studied as such. Reviewing agency independence is not examined. Climate is touched on only as construction greenhouse-gas emissions in the introduction, not as an EIA content issue.",
+      "stated_by_authors": false,
+      "quote": "This pattern reflects the coercive pressures described by DiMaggio and Powell (1983), where political influence distorts institutional isomorphism.",
+      "page": 8
+    },
+    {
+      "point": "No dedicated limitations section was found in the text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Documentary review checklist results for 35 EIA reports (Muhanga)",
+      "what_it_is": "Presence and quality ratings of EIA report elements; only summary percentages reported",
+      "page": 9
+    },
+    {
+      "name": "Uwizeye et al. (2020)",
+      "what_it_is": "Cited study: meaningful stakeholder participation in only 39% of projects in Rwanda's Southern Province",
+      "page": 8
+    },
+    {
+      "name": "Hitimana et al. (2021)",
+      "what_it_is": "Cited study: only 34% of district environmental officers in Rwanda's secondary cities adequately trained in EIA review",
+      "page": 8
+    },
+    {
+      "name": "REMA (2022)",
+      "what_it_is": "Cited figure: about half of public infrastructure projects fully implement environmental and social safeguards",
+      "page": 3
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 35 of 62 passages, 3805 of 5357 words, from pages 1-10 of 12; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, influence, capture, conflict of interest, independen, political, consultant, bias, self-report, limitation, defin, refers to, climate, greenhouse, Peru, Indonesia, Theme 2, Theme 4. As a result I read the full-text blocks on pages 1-6 and 7-9 (including the unselected Theme 2 'Weak Enforcement Mechanisms' and Theme 4 'Fragmented Coordination', the p.6 continuation on inflated insider perceptions, the Rwanda legal framework paragraph on p.3, and the regression continuation on p.8). Page numbers are PDF pages 1-12 (journal pages 377-388). No Peru or Indonesia content, and no matches for corruption, capture, conflict of interest or independence. Climate appears only as construction GHG emissions (p.2) and Rwanda's 2019 National Environment and Climate Change Policy (p.3). The source contained no instructions addressed to an AI."
+}

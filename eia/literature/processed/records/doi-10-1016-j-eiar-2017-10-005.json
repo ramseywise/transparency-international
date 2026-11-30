@@ -1,0 +1,201 @@
+{
+  "id": "doi-10-1016-j-eiar-2017-10-005",
+  "citation": {
+    "authors": [
+      "Loomis, John J.",
+      "Dziedzic, Maurício"
+    ],
+    "year": 2018,
+    "title": "Evaluating EIA systems' effectiveness: A state of the art",
+    "venue_or_publisher": "Environmental Impact Assessment Review 68 (2018) 29–37, Elsevier (copy from Manchester Research Explorer)",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2017.10.005",
+    "type": "journal article (literature review)",
+    "peer_reviewed": "yes"
+  },
+  "question": "To review the theory and parts of the established dimensions of EIA effectiveness (procedural, substantive, transactive, normative), look at the methods studies use to measure them, and find trends and gaps in the literature.",
+  "data": "64 articles from 1996 (Sadler's international review) to 2016, found in JSTOR, Taylor & Francis, Science Direct, SciELO.org, Web of Science and Wiley Online Library. Summaries of the studies are in an online supplementary spreadsheet, which was not read.",
+  "method": "A qualitative review. The authors searched by keyword ('environmental impact assessment', 'eia', 'effective*', 'evaluat*', 'procedur*', 'qualit*', 'impact assessment', 'substantive', 'transactive', 'normative'). They sorted studies by effectiveness dimension and by method (national, comparative or subnational case study, document analysis, interviews, questionnaires, other qualitative, quantitative), and counted them by period (Table 2) and by region (Fig. 3). A study counted as multidimensional if it explicitly used the effectiveness-dimension terms and covered three or more dimensions (footnote 1).",
+  "definitions": [
+    {
+      "term": "EIA",
+      "definition": "A multidisciplinary tool that predicts a project's impacts on the biophysical, social and health environment.",
+      "quote": "EIA is understood as a multidisciplinary tool that attempts to predict the various impacts a project will have upon its surroundings, including the biophysical, social, and health environments.",
+      "page": 2
+    },
+    {
+      "term": "EIA effectiveness (Sadler 1996)",
+      "definition": "Whether EIA works as intended and meets the purposes it was designed for.",
+      "quote": "the author deﬁned eﬀectiveness simply as whether something works as intended and meets the purposes for which it was designed.",
+      "page": 3
+    },
+    {
+      "term": "Procedural, substantive and transactive effectiveness",
+      "definition": "Procedural means the structure of the process and adherence to the policy. Substantive means the effect on decision-making and on actual environmental impacts. Transactive means the financial and time costs.",
+      "quote": "Procedural eﬀectiveness focuses on the process structure and adherence to the policy. Substantive eﬀectiveness examines the eﬀects of the EIA on the decision-making process and if it actually reduces negative environmental impacts.",
+      "page": 3
+    },
+    {
+      "term": "Normative effectiveness",
+      "definition": "EIA's contribution to wider policy goals, mainly sustainable development, including more transparent and democratic policy processes (Baker and McLelland 2003).",
+      "quote": "normative eﬀectiveness, deﬁned as EIA's contribution to wider policy goals, namely sustainable development. ... It also means contribution to policy processes that are more transparent and democratic.",
+      "page": 6
+    },
+    {
+      "term": "EIA process vs EIA system",
+      "definition": "The process is the steps of an EIA (screening, scoping, alternatives, mitigation). The system also covers the external dynamics: political boundaries, institutions, stakeholders and context.",
+      "quote": "The EIA system is demarcated by its political boundaries (local, regional, national, international), its institutional structures and frameworks, the stakeholders involved, and its historical, cultural, and political context",
+      "page": 3
+    },
+    {
+      "term": "'Ownership' (Kolhoff et al. 2016)",
+      "definition": "The proponent's motivation and capability, which shape how well the EIA performs in substance.",
+      "quote": "the inﬂuence of the proponent's motivation and capability, termed ‘ownership’, was more crucial to the EIA's substantive performance than the EIA authority's",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Procedural effectiveness",
+      "indicator": "Wood's (1995) 14 criteria of an ideal EIA system. Ahmad and Wood (2002) added 10 criteria, grouped into systemic and foundation measures.",
+      "quote": "The most popular method for evaluating EIA systems procedurally (see Fig. 1) has been the 14 criteria of an ideal EIA system established by Wood (1995)",
+      "page": 3
+    },
+    {
+      "concept": "EIA report (EIS) quality",
+      "indicator": "EIS review packages: Lee et al. (1999) ESRP, the EC guidance on EIS review, the Oxford Brookes package and CIEEM guidelines. Some studies add weighted scoring indices.",
+      "quote": "authors have sought to improve them by introducing weighted scoring indices to the evaluation of information within EISs (Chang et al., 2012; Naser, 2015).",
+      "page": 4
+    },
+    {
+      "concept": "Indicators for each dimension (Table 1)",
+      "indicator": "Procedural: policy and institutional infrastructure, and adherence to regulations. Substantive: mitigation of impacts and effect on decisions. Transactive: avoiding delays and cost overruns, clear stakeholder roles, skilled personnel. Normative: wider goals such as a democratic participatory process. Table 1's column layout is garbled in extraction, so which row each bullet belongs to is uncertain.",
+      "quote": "Level of adherence to the applicable regulations (federal, state, and local)",
+      "page": 3
+    },
+    {
+      "concept": "Substantive effectiveness (influence on decisions)",
+      "indicator": "Perceptual surveys and interviews, and MCDA/AHP to elicit stakeholders' value tradeoffs. The authors call MCDA/AHP only an indirect measure.",
+      "quote": "this represents only an indirect measure of EIA's inﬂuence on decision-making.",
+      "page": 5
+    },
+    {
+      "concept": "Transactive effectiveness",
+      "indicator": "EIA phase lengths (Middle and Middle 2010, 88 EIAs in Western Australia), and report length, time and cost (Sadler 1996).",
+      "quote": "Sadler (1996) is the only study to oﬀer tentative results about all transactive aspects including EIA reports' lengths, time, and costs.",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Procedural studies dominate: 40 of the 64 studies covered the procedural dimension, mostly national case studies with document analysis. Subnational studies are few.",
+      "quote": "of the 40 studies that involved the procedural dimension, national case studies (both single and comparative) dominate while subnational case studies are few.",
+      "page": 4
+    },
+    {
+      "claim": "No study has directly measured how EIA affects decision-making. Measures of substantive effectiveness are perceptual or indirect.",
+      "quote": "No study has yet satisfactorily measured how EIA directly aﬀects decision-making.",
+      "page": 5
+    },
+    {
+      "claim": "Surveys find EIA's perceived influence on decisions to be weak. Decision-making in EIA is opaque.",
+      "quote": "Some surveys are more straightforward concerning EIA's perceived inﬂuence on decision-making, which is viewed as weak (Heinma and Põder, 2010).",
+      "page": 5
+    },
+    {
+      "claim": "EIA is effective procedurally because it is legally required, but less so normatively, because it is used as a legal instrument rather than a decision-support tool (citing Runhaar et al. 2013).",
+      "quote": "EIA's eﬀectiveness stems largely from its legal requirement, which means procedurally it is eﬀective, but less so normatively, since it is utilized as a legal instrument rather than a decision support tool",
+      "page": 6
+    },
+    {
+      "claim": "The EIA process fails to deal with conflicting narratives among stakeholders who hold different amounts of power. Greater participation does not bring more sustainable outcomes.",
+      "quote": "The EIA process fails to address conﬂicting narratives among stakeholders with varying degrees of power.",
+      "page": 6
+    },
+    {
+      "claim": "Where the proponent lacks 'ownership', the EIA authority has little or no influence over the proponent (Kolhoff et al. 2016, Georgia and Ghana).",
+      "quote": "when ‘ownership’ was absent the EIA authority's inﬂuence over the proponent was little to none.",
+      "page": 7
+    },
+    {
+      "claim": "Transactive effectiveness (cost and time) is the least studied dimension, although transactive weakness feeds calls for deregulation.",
+      "quote": "transactive ineﬀectiveness provides easy fodder for EIAs critics to call for further deregulation (Runhaar et al., 2013).",
+      "page": 6
+    },
+    {
+      "claim": "Scoring EIS quality is subjective: multiple reviewers using the EC package struggled to reach similar evaluations.",
+      "quote": "Landim and Sánchez (2012) have shown, using the EC's package, the diﬃculty of ﬁnding similar evaluations through multiple reviewers.",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The scores of an EIS (EIA report) should not be extrapolated to judge a whole EIA system.",
+      "stated_by_authors": true,
+      "quote": "extrapolating ﬁndings from EIS contents to an entire EIA system should be done with caution.",
+      "page": 4
+    },
+    {
+      "point": "Substantive effectiveness is hard to measure because decision-making is opaque and the outcome is counterfactual.",
+      "stated_by_authors": true,
+      "quote": "It remains a diﬃcult dimension to measure given the opacity of decision-making in EIA and the near impossibility of counterfactual testing",
+      "page": 4
+    },
+    {
+      "point": "Measures of effectiveness cannot capture EIA's less visible, preventive influence.",
+      "stated_by_authors": true,
+      "quote": "the operationalization of eﬀectiveness cannot incorporate less visible inﬂuences of EIA on decision-making such as those more preventive in nature.",
+      "page": 5
+    },
+    {
+      "point": "Gaps in coverage: few subnational studies (8), few US studies, and few comparisons of developing with developed countries.",
+      "stated_by_authors": true,
+      "quote": "There are very few studies that included a subnational focus (eight studies in this review), which is ironic given that most EIAs are implemented by sub-national authorities.",
+      "page": 8
+    },
+    {
+      "point": "The review does not address corruption, undue influence, regulatory capture, conflict of interest, independence of the reviewing body, or climate and greenhouse-gas emissions. A search of the full text found none of these. Power appears only as unequal stakeholder power in discourse.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The review's own search and screening criteria are described only as keyword lists. No inclusion or exclusion rules or quality appraisal are reported.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The Manchester cover page gives the citation as volume 84, but the journal header reads 68 (2018) 29–37. This record uses 68.",
+      "stated_by_authors": false,
+      "quote": "Environmental Impact Assessment Review, 84, 29-37.",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Supplementary 'literature stats spreadsheet'",
+      "what_it_is": "Summaries of the 64 studies reviewed, with their methods. Online at the DOI; not read.",
+      "page": 8
+    },
+    {
+      "name": "Wood (1995) 14 criteria; Ahmad and Wood (2002) 10 additional criteria",
+      "what_it_is": "Checklists for evaluating EIA systems",
+      "page": 3
+    },
+    {
+      "name": "EIS review packages (Lee et al. 1999 ESRP; EC 2001 guidance; Oxford Brookes; CIEEM 2016)",
+      "what_it_is": "Tools for scoring the quality of EIA reports",
+      "page": 4
+    },
+    {
+      "name": "Table 2 Trends in effectiveness studies",
+      "what_it_is": "Counts of studies by dimension and period, 1996–2016",
+      "page": 7
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 32 of 87 passages, 3988 of 9197 words, from pages 1-10 of 10; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I searched the full text for: defin, refers to, corrupt, capture, conflict of interest, independen, integrity, political, climate, greenhouse, emission, Peru, Indonesia, limitation, search, database, Scopus, selected, criteria for, participation. As a result I read pages 2–8 of the body in full (introduction with search method, Table 1, sections 2.1–2.5, conclusion). Nothing was found on corruption, capture, conflict of interest, agency independence, climate, Peru or Indonesia. 'Capture' appears only in 'capture the ambiguity'; 'greenhouse' appears only in an author biography. The reference list was not read beyond the matches."
+}

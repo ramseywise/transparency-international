@@ -1,0 +1,486 @@
+{
+ "id": "kamijo-2020-eia-report-quality-japan",
+ "title": "Decision factors and benchmarks of EIA report quality for Japan’s cooperation projects",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1007/s10668-020-00686-1",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 32,
+  "passages_total": 68,
+  "words_given": 3996,
+  "words_total": 7875,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "pages_total": 18,
+  "note": "selected by code: 32 of 68 passages, 3996 of 7875 words, from pages 1-9, 12-18 of 18; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Environment, Development and Sustainability (2021) 23:2552–2569 https://doi.org/10.1007/s10668-020-00686-1 Decision factors and benchmarks of EIA report quality for Japan’s cooperation projects Tetsuya Kamijo1 · Guangwei Huang2 Received: 6 March 2019 / Accepted: 16 March 2020 / Published online: 25 March 2020 © Springer Nature B.V. 2020 Abstract The quality of environmental impact assessment (EIA) reports is fundamental to making good decisions, but the low quality of EIA reports is a constraint in developing countries. Previous studies pointed out many factors influencing report quality based on professional perspectives. However, the decision factors of report quality are not well known. The purposes of this study are to identify the decision factors and benchmarks of the overall quality of EIA reports for Japan’s cooperation projects and to verify the effects of the decision factors on report quality. The study reviewed the quality of 160 reports from 2001 to 2016 and examined potential factors influencing the overall quality of reports using statistical tests, cluster analysis, decision tree analysis, and covariance structure analysis. The study identified the alternatives and public involvement as the decision factors among potential factors, and their linkage affected the quality of reports. The study concluded that the just satisfactory grade of alternatives and public involvement at scoping and draft reporting stages were the benchmarks for satisfactory EIA reports. Further verification through comparative studies and case studies is needed to confirm how two processes have an effect on the quality of reports."
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Keywords Environmental impact assessment reports · Cooperation projects · Alternatives · Public involvement · Statistical analysis 1 Introduction A product of the environmental impact assessment (EIA) process is an EIA report. The quality of EIA reports is of particular importance for better decision-making regarding environmental and social impacts and is likely to be associated with the effective EIA system (Sandham and Pretorius 2008; Pölönen et al. 2011; Momtaz and Kabir 2013; Gwimbi and Nhamo 2016). Developing countries have strengthened their legal and institutional"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "* Tetsuya Kamijo Kamijo.Tetsuya@jica.go.jp 1 JICA Research Institute, Japan International Cooperation Agency, 10‑5, Ichigaya Honmuracho, Shinjuku‑ku, Tokyo, Japan 2 Graduate School of Global Environmental Studies, Sophia University, 7‑1, Kioicho, Shinjuku‑ku, Tokyo, Japan Vol:.(1234567890)"
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Godfred 2013; Kolhoff et al. 2016). Most of those factors are identified based on professional perspectives. Statistics examined the effects of some factors such as the thickness of environmental impact statements (Badr et al. 2011), improvement in reports over time (Anifowose et al. 2016), and alternatives and public involvement (Kamijo and Huang 2016). However, the decision factors were not identified yet from among potential factors of the report quality. The objectives of the study were: to determine the effects of potential factors of giving influence to the quality of EIA reports for Japan’s cooperation projects; to identify the decision factors of the report quality and the benchmarks for satisfactory reports; and to verify the effects of decision factors on the report quality. To conduct the study, statistical tests were used to see the effects of potential factors influencing the report quality. The cluster analysis and decision tree analysis were used to identify the decision factors of report quality. The scatter diagrams were used to see the effects of decision factors and the benchmark of report quality. At the end, the covariance structure analysis was used to verify the effects of decision factors on the report quality by showing a causal model. The study results could be very useful for donor agencies and developing countries to prepare satisfactory EIA reports."
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2 \u0007Data and methods 2.1 \u0007Sample selection The study examined the quality of EIA reports that JICA prepared between 2001 and 2016, to see the time series changes in report quality following the introduction of JICA"
+  },
+  {
+   "chunk": 8,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The quality of EIA reports was assessed and graded in accordance with the Lee–Colley review package (Lee et al. 1999), because it is robust, comprehensive, and widely used for assessing the report quality in developing and developed countries (Barker and Jones 2013; Kabir and Momtaz 2014; Hildebrandt and Sandham 2014; Anifowose et al. 2016; Gwimbi and Nhamo 2016). A single reviewer, who is a certified professional EIA engineer and is familiar with the JICA guidelines, conducted the review. The review package advises that two reviewers assess the environmental appraisal reports in order to avoid bias of individuals. It requires two reviewers to make an overall judgment on whether or not to approve the report as a planning document. However, it was not possible to have two independent reviewers for this study. Review results between individual and group assessment were different, but the differences were not significant (Peterson 2010). Furthermore, the present study cautiously minimized the bias of a single reviewer through the selection of reports by random sampling, reviewing of as many reports as possible using the same reviewer, re-reviewing the same reports at intervals, and comparing the results with those of previous reviews, and the use of statistical tests. A statistical test provides a mechanism for finding out a significant difference between different groups, and the intent is to"
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The review criteria of the Lee–Colley review package consist of three categories, namely area, category, and subcategory. At the top, there are four areas and under each area, there are categories, and under each category, there are subcategories (Table 1). The review starts to assess subcategories whether tasks of related components are performed satisfactory using assessment symbols (A, B, C, D, E, F, and N/A) (Table 2). In the same way, they assess categories based on the assessment of subcategories and areas based on the assessment of categories and finish with overall quality based on the assessment of areas. The grades for a higher level of the hierarchy are not determined by a simple averaging of the assessments of the components, but by an overall performance grade per category and again for the review area."
+  },
+  {
+   "chunk": 11,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Decision factors and benchmarks of EIA report quality for Japan’s… 2555 Table 1 Review areas and review categories. Source: Lee et al. (1999) 1 Description of the development, the local envi- ronment, and the baseline conditions 1.1 Description of the development 1.2 Site description 1.3 Wastes 1.4 Environment description 1.5 Baseline conditions 2 Identification and evaluation of key impacts 2.1 Definition of impacts 2.2 Identification of impacts 2.3 Scoping 2.4 Prediction of impact magnitude 2.5 Assessment of impact significance 3 Alternatives and mitigation 3.1 Alternatives 3.2 Scope and effectiveness of mitigation meas-"
+  },
+  {
+   "chunk": 13,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "tory because of omissions or inadequacies. E Not satisfactory, significant omissions or inadequacies. F Very unsatisfactory, important tasks poorly done or not attempted. N/A Not applicable. The review topic is not applicable, or it is irrelevant in the context of the statement. 2.3 \u0007Statistical tests for identifying key factors on the overall report quality The difference in overall report quality grades was tested to identify key factors for improving the report quality using statistical tests. The potential factors were selected in reference to findings of previous studies (Barker and Wood 1999; Badr et al. 2004; Pinho et al. 2007; Kabir and Momtaz 2012; Sandham et al. 2013; Kamijo and Huang 2016) and consultation with researchers and practitioners. They were: (1) JICA guidelines in 2004 and 2010; (2) sectors and regions; (3) large-scale projects (EIA level) and small-scale projects (IEE"
+  },
+  {
+   "chunk": 16,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2.4 \u0007Cluster analysis and decision tree analysis for identifying decision factors The cluster analysis and decision tree analysis were used for identifying decision factors on the report quality from key factors. The cluster analysis can be used to find out which objects in a set are similar or dissimilar and classify them into a plurality of clusters (Romesburg 2004). It is widely used in many fields. In the field of EIA study, cluster analysis was applied to the classification of EIA reports (Daini 2000), site alternatives (Kapsimalis et al. 2010), and fishing communities (Pollnac et al. 2015). Satisfactory reports are grouped together, and unsatisfactory reports belong to different groups. Decision tree analysis is used to classify objects in the form of a tree structure, breaks down a dataset into smaller subsets, finds out effective explanation variables influencing a dependent variable, and supports decision-making (Rokach and Maimon 2015). It is easy to obtain a setting combination of optimal branching conditions. In the field of environmental study, decision tree analysis was applied to classification rules for forest hot spot occurrences (Nurpratami and Sitanggang 2015), the assessment of groundwater vulnerability (Stumpp et al. 2016), and select methods for ecosystem service assessment (Harrison et al. 2018)."
+  },
+  {
+   "chunk": 18,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Decision factors and benchmarks of EIA report quality for Japan’s… 2557 The ordinal scales (A to F) were changed to rank scores (6, 5, 4, 3, 2, and 1). Similarly, the nominal scales like EIA or IEE, and yes or no, were converted into dummy variables (one coded as 1 and the other coded as 0, for example, with EIA coded as 1 and IEE as 0, and with yes coded as 1 and no as 0). Treated this way, the ordinal and nominal scales were commonly included in cluster analysis and decision tree analysis. A quantitative data matrix was standardized in order to remove any arbitrary effects and to make attributes contribute more equally to the similarities among objects (Romesburg 2004). The analysis was performed using Ward’s method (popular hierarchical cluster analysis algorithms) and the rpart package (decision tree analysis software) of the free statistical software R version 3.2.3."
+  },
+  {
+   "chunk": 21,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3 \u0007Results 3.1 \u0007Review results of report quality The review results are shown in Table 3. No reports were well performed (A grade), and no reports were very unsatisfactory (F grade). The number and percentage of satisfactory reports (A to C) were 61 and 38%. Area 1 (description of the development and the environment) demonstrated better performance, with 96 and 60% graded as satisfactory. On the other hand, the number and percentage of satisfactory reports of Area 2 (identification and evaluation of key impacts), Area 3 (alternatives and mitigation), and Area 4 (communication of results) were 56 and 35%; 53 and 33%; and 70 and 44%, respectively. These three were less performed areas. Portions of description were better, while analysis was weak. This result was very similar to those observed in Egypt (Badr et al. 2011), Bangladesh"
+  },
+  {
+   "chunk": 22,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Table 3 An overview of the quality review results of 160 reports Summary of category grades ABCDEF N/A A–C (%) D–F (%) 1.1 Description of the development 0 28 118 14 0 0 0 91 9 1.2 Site description 1 25 115 18 1 0 0 88 12 1.3 Wastes 0 7 61 47 24 21 0 43 58 1.4 Environmental description 2 27 74 50 7 0 0 64 36 1.5 Baseline conditions 3 22 47 37 46 5 0 45 55 2.1 Definition of impacts 0 15 54 63 25 3 0 43 57 2.2 Identification of impacts 0 13 52 75 17 3 0 41 59 2.3 Scoping 3 19 38 69 26 5 0 38 63 2.4 Prediction of impact magnitude 2 18 34 45 43 18 0 34 66 2.5 Assessment of impact significance 1 15 35 44 46 19 0 32 68 3.1 Alternatives 4 20 35 43 7 51 0 37 63 3.2 Scope and effectiveness of mitigation measures 1 19 29 63 40 8 0 31 69 3.3 Commitment to mitigation 0 15 45 47 43 10 0 38 63 4.1 Layout 2 21 55 67 15 0 0 49 51 4.2 Presentation 2 21 49 70 18 0 0 45 55 4.3 Emphasis 1 18 46 67 26 2 0 41 59 4.4 Non-technical summary 2 17 51 67 21 2 0 44 56 Summary of review area grades"
+  },
+  {
+   "chunk": 26,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3.3 \u0007Results of cluster analysis and decision tree analysis The data matrix was prepared based on the results of statistical tests including the project scale (EIA level or IEE level), the presence/absence of alternatives and public involvement, the number of stages of public involvement, and the number of alternatives and evaluation criteria (Table 4). These six variables were particularly impactful to the report quality (p < 0.01**). The Ward method of cluster analysis was applied to the standardized data matrix. A dendrogram was divided into two and then was divided into small clusters (Fig. 1). The number of clusters was regarded as 4 based on the interpretation of the dendrogram. The overall report quality of Clusters 1 and 4 was satisfactory, and that of Clusters 2 and 3 was unsatisfactory (Table 5). However, the cluster analysis did not show the decision factors of satisfactory reports."
+  },
+  {
+   "chunk": 31,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "D D D D C 0 0 0 No No EIA 5 C C D D C 7 3 1 Yes Yes IEE 2 Alt alternatives, PI public involvement, Crt criteria"
+  },
+  {
+   "chunk": 36,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The causal model of alternatives and public involvement to the overall quality of reports was calculated (Fig. 4). The scoping and the mitigation were added to see the paths to the overall quality, because alternatives and public involvement could have large effects on these two processes. Alternatives were discussed at the scoping stage, and public involvement could determine the scope of EIA and ensure that mitigation measures were acceptable technically, socially, and culturally. The grades of review categories of alternatives (3.1), the scoping (2.3), the mitigation (3.2), and overall grades as well as the number of public involvement stages (0, 1, 2, and 3) were used as data for calculation of causal model. The grade from A to F was converted to rank scores (6, 5, 4, 3, 2, and 1) and used for analysis. A set of goodness of fit including chi-square (χ2), the degree of freedom (df), the p value, chi-square (χ2) per degree of freedom (df), goodness-of-fit index (GFI), adjusted GFI (AGFI), standardized root-mean-square residual (SRMR), root-mean-square error of approximation (RMSEA), normed fit index (NFI), and comparative fit index (CFI) was very satisfactory. The p value of all path coefficients was < 0.05*, and all paths were considered significant. This causal model could be one of correct models. The multiple correlation coefficient (R2) was 0.77. This model"
+  },
+  {
+   "chunk": 40,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "4.2 \u0007Effects of alternatives and public involvement affecting report quality Increasing the number of stages of public involvement (from PI0 and PI1 to PI2 and PI3) improved the quality of reports over the grade of alternatives (the upper part of Fig. 3). The regression line of PI0 (no ±reports (the percentage of satisfactory reports was 13%). The regression line of PI1 showed a slight improvement, but the majority of reports was still unsatisfactory (ditto 29%). However, the regression lines of PI2 and PI3 showed an improvement in the quality of reports with the majority of reports at a satisfactory level (ditto 74% and 76%). Alternatives and public involvement influenced the report quality, and the effects of alternatives changed depending on the level of public involvement. More than two stages of public involvement (PI2 and PI3) may positively influence the effect of alternatives at the scoping stage, and the linkage between two processes could have a stronger influence on the overall quality of reports."
+  },
+  {
+   "chunk": 46,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "4.5 \u0007Comparison with other findings by quality review studies According to past studies, the proposed solution of report quality was the improvement in the analysis parts such as alternatives, prediction of impacts, and effectiveness of mitigation based on review results. They identified the factors influencing the report quality in developing countries, including experience, project scale, information, guidance, and adequate funds. However, the decision factors for improving the report quality were not well known. This study clarified that the decision factors of satisfactory EIA reports could be alternatives and public involvement and showed that grade C of alternatives and two periods of public involvement were the benchmarks for the grade C (just satisfactory) in overall report quality using statistical analysis. In addition, the study verified the effects of the decision factors on the report quality using the causal model with path coefficients. The statistical methods used here, including statistical tests, cluster analysis, decision tree analysis, and covariance structure analysis, were very useful tools to identify and verify the alternatives and public involvement as the decision factors of satisfactory reports and pro-posing concrete countermeasures to a lack of quality."
+  },
+  {
+   "chunk": 47,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5 \u0007Conclusions and a way forward This study identified and verified the alternatives and public involvement as decision factors, and their linkage influenced the overall quality of the EIA reports for Japan’s cooperation projects. These two processes would give a larger influence on improving the report quality than the project scale. The grade C level of alternatives and public involvement at scoping and draft reporting stages could be the benchmarks for achieving the grade C level of overall report quality. The grade of alternatives can represent the will of project proponents. The public involvement can represent the public pressure. The good will of project proponents, when combines with the public pressure, can positively influence the report quality. Most of the previous studies pointed out the importance of alternatives and public involvement within EIA on professional perspectives. This study would be the first one for identifying the decision factors of report quality using cluster analysis and decision tree analysis and further enhanced the justification and understanding of alternatives and public involvement influencing the report quality. It is expected that the study results would contribute to the improvement in alternatives, public involvement, and the report quality in cooperation projects and developing countries. Further research using comparative studies and case studies needs to be undertaken to show the actual effect of the two processes on the report quality."
+  },
+  {
+   "chunk": 48,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Acknowledgements This study was conducted as a part of the “Improving the Planning Stage of JICA Environmental and Social Considerations” research Project of the JICA Research Institute. References Androulidakis, I., & Karakassis, I. (2006). Evaluation of the EIA system performance in Greece, using quality indicators. Environmental Impact Assessment Review, 26, 242–256. https​://doi.org/10.1016/j. eiar.2005.10.001. Anifowose, B., Lawler, D. M., van der Horst, D., & Chapman, L. (2016). A systematic quality assessment of environmental impact statements in the oil and gas industry. Science of the Total Environment, 572, 570–585. https​://doi.org/10.1016/j.scito​tenv.2016.07.083. Badr, E. A., Cashmore, M., & Cobb, D. (2004). The consideration of impacts upon the aquatic environ-"
+  },
+  {
+   "chunk": 49,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "ment in environmental impact statements in England and Wales. Journal of Environmental Assessment Policy and Management, 6, 19–49. https​://doi.org/10.1142/S1464​33320​40015​72. Badr, E. A., Zahran, A. A., & Cashmore, M. (2011). Benchmarking performance: Environmental impact statements in Egypt. Environmental Impact Assessment Review, 31, 279–285. https​://doi.org/10.1016/j. eiar.2010.10.004. Barker, A., & Jones, C. (2013). A critique of the performance of EIA within the offshore oil and gas sector."
+  },
+  {
+   "chunk": 50,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Environmental Impact Assessment Review, 43, 31–39. https​://doi.org/10.1016/j.eiar.2013.05.001. Barker, A., & Wood, C. (1999). An evaluation of EIA system performance in eight EU countries. Environ- mental Impact Assessment Review, 19, 387–404. https​://doi.org/10.1016/S0195​-9255(99)00015​-3. Betey, C. B., & Godfred, E. (2013). Environmental impact assessment and sustainable development in Africa: A critical review. Environment and Natural Resources Research, 3, 37–51. https​://doi. org/10.5539/enrr.v3n2p​37. Cashmore, M., Christophilopoulos, E., & Cobb, D. (2002). An evaluation of the quality of environmental impact statements in Thessaloniki. Greece. Journal of Environmental Assessment Policy and Management, 4, 371–395. https​://doi.org/10.1142/S1464​33320​20011​21. Chanthy, S., & Grünbühel, C. M. (2015). Critical challenges to consultants in pursuing quality of Envi-"
+  },
+  {
+   "chunk": 51,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "ronmental and Social Impact Assessments (ESIA) in Cambodia. Impact Assessment and Project Appraisal, 33, 226–232. https​://doi.org/10.1080/14615​517.2015.10494​88. Cuppen, M., Broekhans, B., & Enserink, B. (2012). Public participation in EIA and attitude formation. Impact Assessment and Project Appraisal, 30, 63–74. https​://doi.org/10.1080/14615​517.2012.66034​8."
+  },
+  {
+   "chunk": 54,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Selecting methods for ecosystem service assessment: A decision tree approach. Ecosystem Services, 29, 481–498. https​://doi.org/10.1016/j.ecose​r.2017.09.016. Healey, J. F. (2009). Statistics: A tool for social research (8th ed.). Belmont: Cengage. Hildebrandt, L., & Sandham, L. A. (2014). Social impact assessment: The lesser sibling in the South Afri- can EIA process? Environmental Impact Assessment Review, 48, 20–26. https​://doi.org/10.1016/j. eiar.2014.04.003. Hoover, K., & Stern, M. J. (2014). Team leaders’ perceptions of public influence in the US Forest Service:"
+  },
+  {
+   "chunk": 55,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Exploring the difference between doing and using public involvement. Journal of Environmental Planning and Management, 57, 157–172. https​://doi.org/10.1080/09640​568.2012.75680​7. Hydar, F., & Pediaditi, K. (2010). Evaluation of the environmental impact assessment system in Syria. Envi- ronmental Impact Assessment Review, 30, 363–370. https​://doi.org/10.1016/j.eiar.2009.11.0013. [JICA] Japan International Cooperation Agency. (2004). JICA guidelines for environmental and social con- siderations (April 2004 version). https​://www.jica.go.jp/engli​sh/our_work/socia​l_envir​onmen​tal/archi​ ve/revie​ws/index​.html. Retrieved 22 Sept 2018. Jalava, K., Pasanen, S., Saalasti, M., & Kuitunen, M. (2010). Quality of environmental impact assessment:"
+  },
+  {
+   "chunk": 59,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The influence of actor capacities on EIA system performance in low and middle income countriescases from Georgia and Ghana. Environmental Impact Assessment Review, 57, 167–177. https​://doi. org/10.1016/j.eiar.2015.11.011."
+  },
+  {
+   "chunk": 60,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Landim, S. N. T., & Sánchez, L. E. (2012). The contents and scope of environmental impact statements: How do they evolve over time? Impact Assessment and Project Appraisal, 30, 217–228. https​://doi. org/10.1080/14615​517.2012.74682​8. Lee, N., Colley, R., Bonde, J., & Simpson, J. (1999). Reviewing the quality of environmental statements and environmental appraisals. Occasional paper 55, University of Manchester. https​://aardl​ink.files​.wordp​ ress.com/2013/08/op55.pdf. Retrieved 5 March 2019. Momtaz, S., & Kabir, S. M. Z. (2013). Evaluating environmental and social impact assessment in develop-"
+  },
+  {
+   "chunk": 62,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "cal methods. https​://www.itl.nist.gov/div89​8/handb​ook/ index.htm. Retrieved 14 Sept 2018. Nadeem, O., & Hameed, R. (2008). Evaluation of environmental impact assessment system in Pakistan. Environmental Impact Assessment Review, 28, 562–571. https​://doi.org/10.1016/j.eiar.2008.02.003. Nurpratami, I. D., & Sitanggang, I. S. (2015). Classification rules for hotspot occurrences using spatial entropy-based decision tree algorithm. Procedia Environmental Science, 24, 120–126. https​://doi. org/10.1016/j.proen​v.2015.03.016. Panigrahi, J. K., & Amirapu, S. (2012). An assessment of EIA system in India. Environmental Impact"
+  },
+  {
+   "chunk": 64,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "munities in terms of social vulnerability and resilience. Environmental Impact Assessment Review, 55, 136–143. https​://doi.org/10.1016/j.eiar.2015.08.006. Pölönen, I., Hokkanen, P., & Jalava, K. (2011). The effectiveness of the Finnish EIA system - what works, what doesn’t, and what could be improved? Environmental Impact Assessment Review, 31, 120–128. https​://doi.org/10.1016/j.eiar.2010.06.003. Rathi, A. K. A. (2017). Evaluation of project-level environmental impact assessment and SWOT analysis of"
+  },
+  {
+   "chunk": 65,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "EIA process in India. Environmental Impact Assessment Review, 67, 31–39. https​://doi.org/10.1016/j. eiar.2017.08.004. Rega, C., & Baldizzone, G. (2015). Public participation in strategic environmental assessment: A practi- tioners’ perspective. Environmental Impact Assessment Review, 50, 105–115. https​://doi.org/10.1016/j. eiar.2014.09.007. Rokach, L., & Maimon, O. (2015). Data mining with decision trees: Theory and application. Singapore: World Scientific. Romesburg, H. C. (2004). Cluster analysis for researchers. North Carolina: Lulu Press. Ruffeis, D., Loiskandl, W., Awulachew, S., & Boelee, E. (2010). Evaluation of the environmental policy and impact assessment process in Ethiopia. Impact Assessment and Project Appraisal, 28, 29–40. https​:// doi.org/10.3152/14615​5110X​48884​4. Samarakoon, M., & Rowan, J. S. (2008). A critical review of environmental impact statements in Sri Lanka with particular reference to ecological impact assessment. Environmental Management, 41, 441–460. https​://doi.org/10.1007/s0026​7-007-9039-5. Sandham, L. A., & Pretorius, H. M. (2008). A review of EIA report quality in the North West province of South Africa. Environmental Impact Assessment Review, 28, 229–240. https​://doi.org/10.1016/j. eiar.2007.07.002. Sandham, L. A., van Heerden, A. J., Jones, C. E., Retief, F. P., & Morrison-Saunders, A. N. (2013). Does enhanced regulation improve EIA report quality? lessons from South Africa. Environmental Impact Assessment Review, 38, 155–162. https​://doi.org/10.1016/j.eiar.2012.08.001. Slotterback, C. S. (2008). Stakeholder involvement in NEPA scoping processes: Evaluating practices and effects in transportation agencies. Journal of Environmental Planning and Management, 51, 663–678. https​://doi.org/10.1080/09640​56080​22110​60. Stumpp, C., Zurek, A., Wachniew, P., Gargini, A., Gemitzi, A., Filippini, M., et al. (2016). A decision tree tool supporting the assessment of groundwater vulnerability. Environmental Earth Sciences, 75, 1–7. https​://doi.org/10.1007/s1266​5-016-5859-z."
+  },
+  {
+   "chunk": 66,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Decision factors and benchmarks of EIA report quality for Japan’s… 2569 Tzoumis, K. (2007). Comparing the quality of draft environmental impact statements by agencies in the United States since 1998 to 2004. Environmental Impact Assessment Review, 27, 26–46. https​://doi. org/10.1016/j.eiar.2006.08.003. Wende, W. (2002). Evaluation of the effectiveness and quality of environmental impact assessment in the Federal Republic of Germany. Impact Assessment and Project Appraisal, 20, 93–99. https​://doi. org/10.3152/14715​46027​81766​735. Wood, C. (2003). Environmental impact assessment in developing countries. International Development"
+  },
+  {
+   "chunk": 67,
+   "loc": "p.18",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Planning Review, 25, 301–321. https​://doi.org/10.3828/idpr.25.3.5. Wood, C., Barker, A., Jones, C., & Huguhes, J. (1996). Evaluation of the performance of the EIA process. University of Manchester. http://ec.europ​a.eu/envir​onmen​t/archi​ves/eia/eia-studi​es-and-repor​ts/pdf/ eiape​rform​.pdf. Retrieved 5 March 2019. Zeremariam, T. K., & Quinn, N. (2007). An evaluation of environmental impact assessment in Eritrea. Impact Assessment and Project Appraisal, 25, 53–63. https​://doi.org/10.3152/14615​5107X​19060​4. Publisher’s Note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations."
+  }
+ ]
+}

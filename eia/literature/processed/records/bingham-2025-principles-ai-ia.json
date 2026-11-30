@@ -1,0 +1,109 @@
+{
+  "id": "bingham-2025-principles-ai-ia",
+  "citation": {
+    "authors": [
+      "Bingham, C.",
+      "Bond, A.",
+      "et al."
+    ],
+    "year": 2025,
+    "title": "Principles for Use of AI in IA. Special Publication Series No. 16",
+    "venue_or_publisher": "International Association for Impact Assessment (IAIA), Fargo, USA",
+    "doi_or_url": "",
+    "type": "professional association principles / special publication",
+    "peer_reviewed": "no"
+  },
+  "question": "Sets out principles to guide the ethical and responsible use of AI across all stages of impact assessment. It is not an empirical study. It bears only indirectly on Q3 (transparency towards consultation participants and commenters; human responsibility for regulatory review and public comment) and slightly on Q2 (accuracy and verification as conditions of IA quality). It says nothing on Q1 or Q4.",
+  "data": "No empirical data. The principles come from a draft discussed at IAIA24 (Dublin), where 14 facilitators summarised a World Café workshop of about 125 participants. Copilot, ChatGPT and Claude.ai were used to triangulate the synthesis; people did the final synthesis. Comments were then sought through the IAIA Hub, and the IAIA Board adopted the text.",
+  "method": "Consensus drafting by a volunteer team of the IAIA AI and Emerging Technology Section, revised after workshop feedback and member comments, then adopted by the IAIA Board. No identification, classification or counting.",
+  "definitions": [
+    {
+      "term": "AI (artificial intelligence)",
+      "definition": "Adopted from the EU AI Act: a machine-based system that infers from its input how to generate outputs that can influence environments. Satellite imagery, drones and monitoring devices are excluded.",
+      "quote": "Tools such as satellite imagery, drones, or monitoring devices are not AI, but AI can be used to interpret what they record.",
+      "page": 1
+    },
+    {
+      "term": "Transparency (in the use of AI in IA)",
+      "definition": "Users must disclose how AI was used (the tool or system's name, the date and the manner of use), both in the final IA and in data analysed at specific stages, including consultations and public engagement.",
+      "quote": "users of an AI tool or system must disclose in an open and transparent manner how AI was used, speciﬁcally, the name of the tool or system, date, and manner of use.",
+      "page": 2
+    },
+    {
+      "term": "Model collapse",
+      "definition": "Inaccurate output that results when AI-generated output used in IA becomes part of the training data for generative AI tools.",
+      "quote": "a process that could otherwise lead to inaccurate output, known as model collapse.",
+      "page": 2
+    }
+  ],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "Recommendation (not a finding): humans bear full responsibility and accountability for AI use across every IA stage, including regulatory authority review and public comment.",
+      "quote": "Humans must bear full responsibility and accountability for the application of AI to all IA processes from inception through to completion",
+      "page": 2
+    },
+    {
+      "claim": "Recommendation: those soliciting comments must require commenters to disclose their use of AI tools.",
+      "quote": "Those responsible for soliciting comments must oblige those providing comments to disclose their use of AI tools.",
+      "page": 2
+    },
+    {
+      "claim": "Recommendation: participants in consultation or engagement must be told if AI may be used to analyse their input, and must be offered the chance to withdraw.",
+      "quote": "must be advised if AI will or may be used in the future to analyze their input and be oﬀered the opportunity to withdraw their participation",
+      "page": 2
+    },
+    {
+      "claim": "Recommendation: AI should not replace direct communication with affected people, because AI data may misrepresent Indigenous, vulnerable or marginalised groups.",
+      "quote": "AI should not replace direct communication with those aﬀected or the judgment of experts.",
+      "page": 2
+    },
+    {
+      "claim": "Recommendation: AI may supplement but should not replace regulatory or standardised methods unless regulators have certified it.",
+      "quote": "AI tools and systems employed may supplement or complement but should not replace, supersede, or breach recommended or regulatory processes",
+      "page": 2
+    },
+    {
+      "claim": "Recommendation: professional experts should independently verify AI outputs.",
+      "quote": "experts, specialists, and researchers with professional expertise should conduct independent veriﬁcation of the outputs of AI tools used in these situations.",
+      "page": 2
+    },
+    {
+      "claim": "Lists risks of AI that could degrade IA quality, among them bias, hallucinations, incomplete data and ambiguous criteria for judging impact significance.",
+      "quote": "ambiguous criteria to judge impact signiﬁcance; and lack of knowledge of the source and credibility of data.",
+      "page": 2
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The principles are provisional and are to be revised at least every two years. They are not yet best-practice principles.",
+      "stated_by_authors": true,
+      "quote": "the intent is to revise these principles at least every two years, until there is suﬃcient experience and proﬁciency in applying the principles",
+      "page": 1
+    },
+    {
+      "point": "The document is not guidance on how to apply the principles.",
+      "stated_by_authors": true,
+      "quote": "These principles are not intended as a guidance document on how to apply them",
+      "page": 1
+    },
+    {
+      "point": "Not stated by the authors: the source does not discuss corruption, undue influence, conflict of interest, capture, consultant or agency independence (beyond independent verification of AI outputs), EIA effectiveness measurement, climate, or emissions. It is a normative two-page document with no evidence base for Q1–Q4.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Not stated by the authors: AI tools (Copilot, ChatGPT, Claude.ai) were used to help synthesise the workshop input.",
+      "stated_by_authors": false,
+      "quote": "with output from three AI tools (Copilot, ChatGPT and Claude.ai) being used to triangulate the ﬁndings.",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [],
+  "relevant_to": [
+    "Q3",
+    "Q2"
+  ],
+  "pages_read": "Coverage note: whole source (1319 words). All 14 passages read (pp. 1–2). Searched the full text for: corrupt, influence, conflict of interest, capture, lobby, independen, effective, quality, climate, emission, greenhouse, fossil, limitation, proxy, indicator, defin, refers to, means. The only match not already read was 'Climate', in a team member's affiliation (UNFCCC), which has no substantive content. No other passages needed reading."
+}

@@ -1,0 +1,149 @@
+{
+  "id": "doi-10-5937-analipfb1603126d",
+  "citation": {
+    "authors": [
+      "Mirjana Drenovak-Ivanović"
+    ],
+    "year": null,
+    "title": "Environmental Impact Assessment in Serbian Legal System: Current Issues and Prospects for Revision",
+    "venue_or_publisher": "Not stated in the extracted text. The DOI string 'AnaliPFB1603' suggests the Annals of the Faculty of Law in Belgrade, issue 2016/3. This is inferred from the DOI and is not verified. The text cites a 2016 publication of the author's own, so the paper is 2016 or later.",
+    "doi_or_url": "http://dx.doi.org/10.5937/AnaliPFB1603126D",
+    "type": "journal article (legal doctrinal analysis)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "What is the legal nature of the decisions taken at each stage of Serbia's EIA procedure? Is appeal an effective legal remedy in it, with particular attention to delivery of decisions, two-instance review, extraordinary review and provisional measures under the Aarhus Convention? What preconditions would a revised EIA system need?",
+  "data": "Serbian legislation: the Law on EIA (2004, amended 2009), the General Administrative Procedure Act, the Administrative Disputes Act, a 2008 Decree with the lists of projects, Rulebooks from 2005 and the Government Rules of Procedure. Also selected decisions of the Administrative Court and the Constitutional Court of Serbia (2012-2014), one administrative case file on a hydropower plant, the European Commission's Serbia 2015 report and Council of Europe Recommendation R (89) 8. There is no quantitative dataset.",
+  "method": "Doctrinal legal analysis. The author describes the three-stage EIA procedure in Serbian law and analyses the legal nature of the decisions at each stage and the remedies against them, illustrated with selected court decisions. The case selection is not described.",
+  "definitions": [
+    {
+      "term": "EIA",
+      "definition": "A procedure that determines the environmental impact of planned or executed projects, the alternatives and better technologies, and the measures to prevent, mitigate or eliminate adverse impacts. It is a special administrative procedure aimed at preventive protection.",
+      "quote": "EIA is a procedure which determines the environmental impact of projects that are planned or executed, whether there are alternative solutions and the possibility of applying technology that would have a more favourable environmental impact",
+      "page": 1
+    },
+    {
+      "term": "EIA stages (Serbian law)",
+      "definition": "Three stages. First, a decision on whether EIA is needed (screening). Second, a decision on the scope and contents of the study (scoping). Third, a decision on approving the EIA study.",
+      "quote": "In the first stage the decision is made on the need for conducting EIA, in the second stage the scope and contents of the EIA is determined, and, in the third stage, it is decided on the approval of the EIA study.",
+      "page": 3
+    },
+    {
+      "term": "Screening",
+      "definition": "Determining whether a proposed project requires an EIA procedure.",
+      "quote": "The first element is screening, determining whether a proposed project requires an EIA procedure.",
+      "page": 12
+    },
+    {
+      "term": "Scoping",
+      "definition": "Determining the extent of the issues of a planned project to be considered in the EIA.",
+      "quote": "The second element is scoping, determining the extent of issues of planned project to be considered in the EIA.",
+      "page": 12
+    },
+    {
+      "term": "Five key elements of EIA",
+      "definition": "Screening; scoping; preparation of the EIA study; public involvement in decisions on the first three; and administrative and judicial review of EIA decisions.",
+      "quote": "The fourth element is involving the public in decision-making about the first three elements. The fifth element is an administrative and judicial review of decisions made in the EIA procedure.",
+      "page": 13
+    },
+    {
+      "term": "Effective legal remedy (availability in practice)",
+      "definition": "From Constitutional Court practice: a remedy must actually be available in practice, not only in theory.",
+      "quote": "the principle of availability of the legal remedy cannot exist only on a theoretical level, and it is more important that the statutory remedy is actually available in practice",
+      "page": 9
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Effectiveness of the right to appeal in EIA",
+      "indicator": "Three matters: how decisions are delivered to the parties; whether two-instance review and devolution are guaranteed; and whether an extraordinary remedy can make up for missing second-instance review.",
+      "quote": "the manner of delivering the decisions to the parties in the EIA procedure and whether informing as stipulated by the Law on EIA is the same as informing stipulated by GAPA",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Eleven years of applying Serbia's Law on EIA have revealed many procedural deficiencies. The European Commission's 2015 report called for more capacity for effective public participation.",
+      "quote": "Eleven-year practice of applying Law on EIA6 in Serbia has revealed a large number of deficiencies of the procedure",
+      "page": 2
+    },
+    {
+      "term_note": "Relevant to Q2 and Q3",
+      "claim": "Decisions at every stage are delivered only to the project owner. The public concerned is only 'informed', so it may lose its right of appeal without knowing that a decision was adopted.",
+      "quote": "it may occur that the public concerned is precluded in this right, without any knowledge that an act was adopted, which would have a negative impact on the effectiveness of the right to appeal.",
+      "page": 9
+    },
+    {
+      "claim": "The public concerned cannot comment on an EIA study once the authority has amended it after consultation. It therefore cannot check whether its views were taken into account.",
+      "quote": "the Law on EIA does not provide the possibility for the public concerned to express their opinion on the amended EIA study.",
+      "page": 7
+    },
+    {
+      "claim": "Independence of the appeal body (Q1, Q3): when the ministry decides at first instance, the appeal goes to a Government Administrative Commission made up of Government members, and the ministry prepares the proposed act. This raises the question whether genuine two-instance review and devolution exist.",
+      "quote": "The question then arises whether, in case of an appeal, when a ministry is the first instance authority, the Law on EIA ensures devolution and fundamental two-instance decision-making on the appeal.",
+      "page": 10
+    },
+    {
+      "claim": "A first-instance official who takes part in preparing the Commission's decision would open that decision to annulment. The author recommends regulating second-instance decision-making by an act with at least the force of law.",
+      "quote": "The participation of this person in the preparation of a decision of the Administrative Commission would open the possibility that such a decision is annulled before the Administrative Court.",
+      "page": 10
+    },
+    {
+      "claim": "Starting an administrative dispute does not stop the next stage. Projects can therefore receive approval and start while the screening or scoping decision is still in court and may later be reversed.",
+      "quote": "a competent authority consent to the EIA study, which provides the operator with an opportunity to start implementing the project, and having the decision on the scope and contents of impact assessment reversed",
+      "page": 13
+    },
+    {
+      "claim": "The extraordinary review by the Supreme Court of Cassation covers only procedural violations. It cannot challenge substantive legality, which the Aarhus Convention Art. 9(2) guarantees.",
+      "quote": "The request for reviewing court decisions, as an extraordinary legal remedy, does not allow an opportunity to challenge the substantive legality.",
+      "page": 11
+    },
+    {
+      "claim": "Scoping can decide whether a study covers local impacts only or global impacts as well. This is the only point that touches the global or climate dimension; emissions are not discussed.",
+      "quote": "whether the study considers the impact of the planned project on the local level or the global impact as well, etc.",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Single-country doctrinal analysis of Serbia only. The court decisions are illustrative, and how they were selected is not stated.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "There is no domestic court practice on what counts as 'greater' or 'irreparable' damage when deciding provisional measures in environmental matters.",
+      "stated_by_authors": true,
+      "quote": "In the absence of domestic practice, some of the criteria by which the court may order postponing the execution of the administrative act in environmental matters can be found in Recommendation No. R (89) 8",
+      "page": 12
+    },
+    {
+      "point": "The paper does not discuss corruption, undue influence, regulatory capture, conflict of interest, EIA report quality, climate or emissions. The full-text search found only the procedural independence of the appeal body. Who pays for or chooses the registered organisations that prepare studies is not discussed.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Decree on the List of projects for which EIA is mandatory and the List for which EIA can be requested (Official Gazette RS 114/08)",
+      "what_it_is": "Serbian lists of projects needing EIA. List I includes oil processing plants and power plants of 50 MW or more.",
+      "page": 3
+    },
+    {
+      "name": "Register of authorized organizations for EIA studies",
+      "what_it_is": "Only organisations registered in a special register may prepare EIA studies.",
+      "page": 4
+    },
+    {
+      "name": "Rulebook on work of technical committee for EIA study (Official Gazette RS 69/05)",
+      "what_it_is": "Rules for the technical committee that reviews studies and drafts the decision.",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 34 of 58 passages, 3966 of 5982 words, from pages 1-13 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for corrupt, influence, independen, conflict of interest, integrity, climate, emission, Peru, Indonesia, effectiv, defin, refers to, means, limitation, quality and participat. To check the matches I read the remaining blocks of pages 1-14, including the unselected passages on page 4 (first-stage procedure), page 6 (footnote 15), pages 9-11 (delivery, two instances, extraordinary review) and page 13 (conclusion), plus the reference list on page 14. There were no matches for corruption, influence, conflict of interest, integrity, climate, emission, Peru or Indonesia. The paper has no Peru or Indonesia content."
+}

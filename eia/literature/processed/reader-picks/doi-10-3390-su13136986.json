@@ -1,0 +1,411 @@
+{
+ "id": "doi-10-3390-su13136986",
+ "title": "Huneeus, Sebastián, Toro, Sergio, Luna, Juan Pablo, Sazo, Diego, Cruz, Andrés, Alcatruz, Daniel, Castillo, Bryan, Bertranou, Camila & Cisterna, Javier (2021) Delayed and approved: a quantitative study",
+ "kind": "pdf",
+ "url": "https://doi.org/10.3390/su13136986",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 36,
+  "passages_total": 74,
+  "words_given": 3942,
+  "words_total": 7837,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   11,
+   12,
+   13,
+   14
+  ],
+  "pages_total": 14,
+  "note": "selected by code: 36 of 74 passages, 3942 of 7837 words, from pages 1-7, 9, 11-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "opening"
+   ],
+   "text": "Huneeus, Sebastián, Toro, Sergio, Luna, Juan Pablo, Sazo, Diego, Cruz, Andrés, Alcatruz, Daniel, Castillo, Bryan, Bertranou, Camila & Cisterna, Javier (2021) Delayed and approved: a quantitative study of conflicts and the environmental impact assessments of energy projects in Chile 2012–2017. Sustainability, 13(13). https://doi.org/10.3390/su13136986 https://researchonline.lse.ac.uk/id/eprint/111024/ Version: Published Version Licence: Creative Commons: Attribution 4.0 LSE Research Online is the repository for research produced by the London School of Economics and Political Science. For more information, please refer to our Policies page or contact lseresearchonline@lse.ac.uk"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "method",
+    "opening"
+   ],
+   "text": "sustainability Article Delayed and Approved: A Quantitative Study of Conﬂicts and the Environmental Impact Assessments of Energy Projects in Chile 2012–2017 Sebastián Huneeus 1,2,* , Sergio Toro 1,3,* , Juan Pablo Luna 1,2,4,5,*, Diego Sazo 1,6, Andrés Cruz 1, Daniel Alcatruz 1, Bryan Castillo 1, Camila Bertranou 1 and Javier Cisterna 1 1 Millennium Institute for Foundational Research on Data, Santiago 7820436, Chile; d.n.sazo-munoz@lse.ac.uk (D.S.); arcruz@uc.cl (A.C.); dalcatruz@udec.cl (D.A.); bwcastillo@uc.cl (B.C.); cbertranou@uc.cl (C.B.); cisternaﬁgueroa@gmail.com (J.C.) 2 Political Science Institute, Pontiﬁcia Universidad Católica de Chile, Santiago 7820436, Chile 3 Public Administration and Political Science Department, University of Concepción, Concepción 4070396, Chile 4 Center of Applied Ecology and Sustainability (CAPES), Santiago 8331150, Chile 5 School of Government, Pontiﬁcia Universidad Católica de Chile, Santiago 7820436, Chile 6 Department of Government, London School of Economics and Political Science, London WC2A 2AE, UK * Correspondence: lshuneeus@uc.cl (S.H.); sergiotoro@udec.cl (S.T.); jlunaf@uc.cl (J.P.L.)"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening"
+   ],
+   "text": "Abstract: The Sistema de Evaluación de Impacto Ambiental (Environmental Impact Assessment System—SEIA) evaluates all projects potentially harmful to human health and the environment in Chile. Since its establishment, many projects approved by the SEIA have been contested by organized communities, especially in the energy sector. The question guiding our research is whether socio-environmental conﬂicts affect the evaluation times and the approval rates of projects under assessment. Using a novel database comprising all energy projects assessed by the SEIA, we analyzed 380 energy projects that entered the SEIA review process between 2012 and 2017 and matched these projects with protest events. Using linear and logit regression, we ﬁnd no association between the occurrence of protests aimed at speciﬁc projects and the probability of project approval. We do, however, ﬁnd that projects associated with the occurrence of protest events experience signiﬁcantly longer review times. To assess the robustness of this ﬁnding, we compare two run-of-river plants proposed in Mapuche territory in Chile’s La Araucanía region. We discuss the broader implications of these ﬁndings for sustainable environmental decision making."
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "Received: 12 April 2021 Accepted: 17 May 2021 Published: 22 June 2021 Publisher’s Note: MDPI stays neutral 1. Introduction with regard to jurisdictional claims in The Environmental Impact Assessment (EIA) is a common regulation around the world. By 2011, 191 of the 193 member states of the United Nations either had a national legislation or had “signed some form of international legal instrument that refers to the use of EIA” [1] (p. 6). The EIA process consists of evidence accumulation of the potential environmental, economic or social impacts of projects, comparing them to the baseline conditions of the area. EIA mechanisms have also been widely adopted by Latin American countries, with a considerable variation of their procedural quality [2]. With a medium degree of procedural effectiveness, transparency, consultation and technical capacity, the Chilean EIA (Sistema de Evaluación de Impacto Ambiental—SEIA) is a typical case in the Latin American context [2]."
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "lists_and_datasets"
+   ],
+   "text": "published maps and institutional afﬁl- iations. Copyright: © 2021 by the authors. Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons The Chilean model of development, far from being an “oasis”, also echoes many of the other trends in South America. This model is based on natural resource extraction and ﬁts"
+  },
+  {
+   "chunk": 11,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "Building on these previous studies, we expand the scope to small, medium and large-scale energy developments in Chile. Focusing on two speciﬁc variables related to the impact assessment process—time delays and approval rates—we show a statistical relation between opposition and the evaluation of energy projects. We ﬁnd that projects facing organized opposition usually take longer to be evaluated by the SEIA. However, projects with opposition do not necessarily get rejected more often by the SEIA."
+  },
+  {
+   "chunk": 12,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "These results suggest that protests partially counterweight the lack of participatory channels. By establishing a statistical relationship between environmental assessment and societal struggles, we open a debate on the partial responsiveness of EIAs to energy conﬂicts in Latin America. In the next subsection, we analyze the most contemporary literature on EIA, social movements (SMs) and opposition to energy projects. In the Section 2, we describe the methods and the database used. We employ secondary data from the Center for Social Conﬂict and Cohesion Studies (COES) and using computational methods, match conﬂicts with energy projects entering the SEIA. In the Section 3, we analyze the sample using linear and logistic regression and, to complement the statistical analysis, we compare two cases and show that the absence of organized opposition is related to shorter approval time and a higher probability of approval. In the discussion and conclusion, we highlight the implications of these results for understanding the relationship between SMs and EIAs."
+  },
+  {
+   "chunk": 17,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "Social participation in the SEIA is “proactive;” the public can raise objections to the proposed enterprises, but it is not allowed to determine the viability, size or location of the projects. Consequently, environmental conﬂicts have persisted in heavily polluted coastal cities such as Quintero-Puchuncaví, Coronel Bay and the Hualpén-Talcahuano Bay [14]. Several stages of the evaluation process can be the subject of controversy. One example of this is baseline studies, generally ﬁnanced by the companies and carried out by hired professionals. Baselines studies usually create the illusion that all the possible impacts can be monitored and anticipated by the project proponents, creating positive result biases [16]."
+  },
+  {
+   "chunk": 19,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "The status quo inherited from the dictatorship evolved slowly in adopting more citizen participation. Despite the ﬁrst wave of reforms in the 1990s, a “top-down” approach to policy-making prevailed. The new environmental bureaucracy was a missed opportunity to promote environmental inclusion. The resulting assessment system remained hierarchical and centralized, excluding advocacy groups and scientiﬁc communities from the evaluation process."
+  },
+  {
+   "chunk": 23,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "On the forefront of recent SMs, arguably the most iconic has been Patagonia Without Dams, the largest environmental movement in the history of Chile [26]. HidroAysén sought to build a ﬁve-dam complex in the Region of Aysén, located on the Baker River in Chilean Patagonia. The project was approved by the SEIA in Coyhaique. After several years of campaigns, the movement succeeded in revoking the environmental permit of HisdroAysén. Achieving a similar outcome, No to Pascua Lama was the ﬁrst major SM in the north of Chile [27], opposing a gold mine and defending the water and glaciers, and they succeeded in placing glacier law on the political agenda [28]."
+  },
+  {
+   "chunk": 24,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "It should be noted that one of the main gaps in the social movement literature is the selection of “successful movements”, leading to a bias of positive results [29]. The SM literature usually chooses high-proﬁle conﬂicts with considerable impacts. In our study, we expand the focus to less visible conﬂicts and small-scale projects, offering a more nuanced perspective on the role of EMs on the EIA."
+  },
+  {
+   "chunk": 25,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "2. Materials and Methods Do conﬂicts relate to longer processing times and lower approval rates by the Chilean EIA? Our study compares a large number of projects (n = 380) undergoing EIAs, not limited to large-scale projects and “successful” movements. By choosing projects of different sizes, we circumvent the bias of positive results present in the bulk of case studies on the Latin American movement, ultimately acquiring a more balanced assessment of their environmental decision making."
+  },
+  {
+   "chunk": 26,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "To capture the relation between SMs and Environmental Impact Assessments, we employ a mixed-methods empirical strategy to combine the leverage of large-N statistical analysis with the depth of case study comparisons [30]. Using quantitative methods, we ﬁnd statistical associations between protest events and project assessments, and we complement this ﬁnding with a qualitative comparison of two “most similar” cases. Our study covers a wide variety of sizes in proposed projects and state-related behaviors in the evaluation of energy projects opposed by local communities."
+  },
+  {
+   "chunk": 27,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "The case selection for the comparative assessment was performed using a clustering algorithm for mixed categorical and quantitative data and grouped data. The results of this comparison strategy support the claim that, with all other factors ﬁxed, the presence of an organized opposition is a necessary condition for delayed processing and/or rejection by the SEIA. Data Following recent recommendations in how to employ computational methods in the analysis of socio-environmental conﬂicts [31], we obtained our sample using a series of structured and unstructured data sources. In 2019, we scraped the SEIA website [32], which yielded an original dataset of 25,536 projects that entered the Chilean EIA review process between 2006 and 2019. We ﬁltered these projects, keeping only the energy-production enterprises (n = 380) that began the SEIA review process between 2012 and 2017 and that were either approved or rejected within this same timeframe. SEIA provides several project outcome classiﬁcations. For simplicity, however, we used in our analysis only those projects classiﬁed as “approved” or “rejected.” Table 1 describes the data contained in the analysis."
+  },
+  {
+   "chunk": 28,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Table 1. Groupwise statistical comparison of energy projects in the dataset a. Mean Investment N Impact Time Delay (Avg. Conﬂict Rate Assessment Rate Approval Rate Days) (MUSD) 177.09 b Impact Statements (IS) 323 0.01 286.04 0.97 Impact Assessments (IA) 57 283.4 0.14 647.49 0.93 Rejected 13 579.85 0.31 0.15 700.92 Approved 367 179.33 0.14 0.02 327.49 No conﬂict 370 189.22 0.13 328.38 0.97"
+  },
+  {
+   "chunk": 29,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "method"
+   ],
+   "text": "With conﬂict 10 334.1 0.8 780 0.8 a Data is grouped by type of review (IS or IA), outcome (rejected or approved), and presence or absence of organized opposition. Proportions were calculated using the rows in the N column as denominators. b Numbers in bold are those for which the difference between a pair of group means or proportions is statistically signiﬁcant (p < 0.05) using a Welch two-sample t-test."
+  },
+  {
+   "chunk": 31,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "As shown in Table 1, our sample contains 323 ISs and 57 IAs. There are clear differences among these two types of review: an IS takes, on average, 286 days to be evaluated, while an IA takes 647 days on average, a difference that is signiﬁcant at p < 0.05. Additionally, ISs are less controversial as only 1% are associated with conﬂicts, while 14% of IAs are associated with conﬂicts, a difference that is also signiﬁcant at p < 0.05. Finally, ISs have a slightly higher approval rate (97%) than IAs (93%); however, this difference is not statistically signiﬁcant."
+  },
+  {
+   "chunk": 32,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Notable differences are found when grouping the dataset by review outcome. While only 3% (13 out of 380) of the projects in our dataset were rejected, the average monetary value of the rejected projects is almost three times greater than the average monetary value of approved projects, a difference that, despite its large absolute size, is not statistically signiﬁcant. The evaluation time of rejected projects was, on average, more than twice as"
+  },
+  {
+   "chunk": 34,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The opposition to energy projects was coded using a secondary source, the protest events datasets from COES, which is publicly available on the Harvard Dataverse [33]. In the COES dataset, an event is counted as a conﬂict when a social movement publicly expresses a collective grievance by articulating demands to and applying pressure against public or private actors. To identify instances of conﬂict, the COES Observatory systematically reviews digital and printed media. To avoid selection bias, the authors reviewed a wide selection of news sources. Only protest events clearly linked to projects submitted to the SEIA were considered. Using automatic and manual classiﬁcation, we matched protest events and energy projects. As shown in Table 2, this yielded a total of ten protest events directly linked to energy projects submitted to the SEIA. Because we are interested in the statistical effect of these conﬂicts on project review time and approval outcome, we retained protests that occurred after a given project had entered into the SEIA and before the date of the project’s ﬁnal approval decision."
+  },
+  {
+   "chunk": 35,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Table 2. Energy projects in the database that faced organized opposition, 2012–2017. Technology Project Name Investment Region Employed Days in Status (MUSD) Year SEIA Central a Gas Natural Las Arcillas Natural Gas XVI 400 Approved 567 2016 Central de Respaldo Doña Carmen Diesel V 43 Rejected 436 2015 Adecuaciones Operacionales Cogeneradora Natural Gas VI 200 Approved 424 2017 Aconcagua, ENAP"
+  },
+  {
+   "chunk": 37,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Central Hidroeléctrica Añihuerraqui Hydroelectric IX 22 Approved 965 2012 SEIA—Sistema de Evaluación de Impacto Ambiental (Environmental Impact Assessment System). 3. Results Using our sample of energy projects (n = 380), covering a period from 2012 to 2017, we built two statistical models with conﬂict as the main independent variable. Table 3 shows two statistical models, the ﬁrst one is a year ﬁxed effects ordinary linear regression (OLS) capturing the statistical effect of protest events on delay times. The second model is a logistic regression capturing the statistical effect of protest events on the approval rate. To complement these statistical ﬁndings, we conducted a “most similar” comparison of two cases."
+  },
+  {
+   "chunk": 42,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Are projects that face opposition more likely to be rejected? The logistic regression coefﬁcient in Model 2 falls just short of statistical signiﬁcance (p < 0.1). Logistic regression coefﬁcients do not offer as straightforward an interpretation as an OLS analysis; in logistic regression, the coefﬁcients are log odds, so one must convert the coefﬁcients into odds ratios or percent changes [34]. Categorical-dependent-variable models ﬁt the parameters using a logistic link function. To convert the parameters into interpretable odds ratios, therefore, one must exponentiate the parameters [35]. The odds ratio value of the conﬂict dummy variable is exp(−1.69) = 0.18, meaning that a one-unit increase in the conﬂict dummy variable decreases the odds of approval by 0.18, holding all other variables constant. Put differently, the percent change in the odds of approval associated with a one-unit increase in the dummy variable conﬂict equals 100 * (exp(−1.69)–1) = −81.5%, holding all other variables constant. However, the simplest alternative is to compute the coefﬁcient of predicted probabilities; holding all other variables constant, the presence of conﬂict explains a −10% change in the predicted probability that a project will be approved (p < 0.1)."
+  },
+  {
+   "chunk": 43,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "In sum, the OLS model provides evidence that the occurrence of protests is signiﬁcantly associated with longer review times. Projects that face organized opposition take, on average, 239 days longer to be reviewed by the SEIA, a result that is signiﬁcant at p < 0.05. The logistic regression provided weaker evidence that the approval rate for projects that elicit organized opposition differs from those that do not elicit such opposition (p < 0.1)."
+  },
+  {
+   "chunk": 44,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "3.1. Case Selection and Comparative Analysis A mixed-methods strategy allows us to combine the strength of large-N statistical analysis with the depth of case comparisons. Having found statistically signiﬁcant associations between protest events and the EIA outcomes, we now turn to a qualitative comparison of two “most similar” cases, a strategy that enables us to show how variation in one key variable (conﬂict) is related to changes in other variables (delay times/approval rates). To avoid selection bias, we grouped similar observations for comparison using a K-means clustering algorithm with the Gower distance for mixed categorical and numerical features. To visualize the clustering, Figure 1 presents the K-means algorithm compressed into a two-dimensional space using a Barnes–Hut implementation of the t-Distributed Stochastic Neighbor Embedding package for R."
+  },
+  {
+   "chunk": 45,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Table 4 details the cluster number 4 that contains only small hydroelectric projects; it also includes the most extreme case in the dataset, the Hydroelectric Central El Rincón, a small-scale run-in-river plant in the Araucanía. In sharp contrast to El Rincón, the Hydroelectric Central Pasada Condor did not face any organized opposition in La Araucanía. We chose this cluster because the cases are similar, but there is variation in the degree of environmental conﬂict."
+  },
+  {
+   "chunk": 55,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "In conclusion, the “most similar” comparison shows how variation in one key variable (conﬂict) is associated with two key outcomes, delay times and approval rates. The comparison of two almost identical run-of-river projects shows that social licensing, or social approval, plays a signiﬁcant role in the fate of hydroelectric energy projects. 4. Discussion Do conﬂicts matter for the environmental assessment of energy projects? Using a novel dataset of 380 energy projects that entered the SEIA between 2012 and 2017, the analysis shows a statistically signiﬁcant positive relationship between the occurrence of protest events and proposal review duration. Using an OLS regression, the study found that, compared to projects that encountered no protest, projects facing organized opposition took on average 238.8 days longer to be either approved or rejected by the SEIA. More substantially, delays in evaluation times of energy projects can have a considerable impact on the provision of energy for communities and businesses alike. Although statistical association does not equal causation, this observed relationship shows that environmental bureaucracies are partially responsive to social pressure “from below”."
+  },
+  {
+   "chunk": 56,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "On the other hand, the logistic regression model gives weaker support for the claim that protest events affect the likelihood of a project being approved. Holding all other variables constant, the presence of conﬂict is associated with a ten percent decrease in the predicted probability of a project being approved, a difference that falls just short of statistical signiﬁcance (p < 0.1). Our model does not allow us to claim that protests signiﬁcantly affect the approval rates of projects under revision by the SEIA."
+  },
+  {
+   "chunk": 57,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Environmental movements are complex social phenomena generally investigated using in-depth case methodologies. Using a large-N study, we show that protests have a statistically signiﬁcant association with one speciﬁc outcome of the SEIA process in Chile: time delays. While these statistical associations do not prove a causal relation, the comparison of two almost identical run-of-river projects shows that social licensing plays a signiﬁcant role in successfully locating energy enterprises. Because of the limitations of our data, we complemented the quantitative analysis with a “most similar” case comparison between hydroelectric projects in the Mapuche territory in Chile’s La Araucanía region. The case studies support the claim that the presence of organized opposition is associated with a longer duration of the environmental impact review."
+  },
+  {
+   "chunk": 59,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "5. Conclusions Our research pursued the ambitious task of using quantitative reasoning to analyze a large data set of energy projects in EIA. To our knowledge, it is the ﬁrst published quantiﬁcation of time delays and approval rates related to social protests against energy projects in Chile and Latin America. Our data set included data from the SEIA and COES of projects with different sizes entering the SEIA between 2012 and 2017. Using OLS and logit regressions, we found that projects which were opposed by social protests took on average 238.8 days more to be reviewed (p < 0.05) but were not rejected more often (p < 0.1). This partially conﬁrms a pattern found in previous studies that social movements hinder energy developments. Avoiding the selection bias present in many case studies and using quantitative analysis, we found that while SMs affected the timeline, they did not stop energy projects from being approved."
+  },
+  {
+   "chunk": 60,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "Our study contributes to the rich abundance of SM literature on successful and unsuccessful mobilizations. While protests considerably delayed energy investments, SMs did not succeed in blocking the majority of controversial projects. This counterintuitive pattern was found by bypassing the selection bias in previous research, which had been generally based on case studies and highly publicized social movements against mega-projects."
+  },
+  {
+   "chunk": 61,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "In terms of research agendas, our study aligns with a renewed interest in Latin American social movements opposing large-scale projects [37]. From this perspective, we make two interrelated recommendations for future research. The ﬁrst is looking into the determinants of social receptivity to energy projects. In China, for example, on-shore windfarms receive less public acceptance when affected communities do not receive compensations [38]. In Chile, mining projects can avoid social confrontation if they are not perceived as a threat to water availability [22], in other words, if they are perceived as sustainable."
+  },
+  {
+   "chunk": 64,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "Our ﬁndings lead us to consider the role of institutional design for achieving sustainability goals. Restricted EIA procedures can make citizen participation irrelevant, leading to anger and distrust. When Chile joined the OECD in 2010, it was asked to improve its environmental bureaucracy, and a new environmental law and ministry were created. Despite these changes, Chile missed the opportunity to build a more inclusive SEIA. If community stakeholders feel that EIA procedures are irrelevant, they may engage in contentious politics to counter the top-down scheme of environmental decision making. Distrust of institutions and of decision-makers can escalate in episodes such as Chile’s Social Outburst—the mass mobilizations that took place during October and November of 2019. A possible way to overcome this cycle of citizen distrust is enhancing participatory mechanisms and direct democracy in strategic developments."
+  },
+  {
+   "chunk": 65,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions"
+   ],
+   "text": "The main recommendation for policy-makers is to include citizen participation in key stages of the energy projects, especially at the beginning of the process. By understanding citizens’ concerns about future developments, planners and investors can avoid and manage potential social confrontations. Assuming that time delays usually translate into ﬁnancial costs, it is imperative to consider the social acceptance of the projects. Another ethical recommendation to include environmental justice criteria in EIA, with a special focus on inequality, to avoid disadvantaged areas becoming the preferred destination of polluting enterprises."
+  },
+  {
+   "chunk": 67,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Author Contributions: Conceptualization, S.H., S.T., D.S., B.C. and C.B.; Data curation, A.C. and D.A.; Investigation, S.H., D.S., A.C., B.C. and C.B.; Methodology, S.H., S.T., A.C, D.A., B.C., and J.C.; Project administration, S.T., D.S. and C.B.; Resources, J.P.L. and J.C.; Supervision, S.T. and J.P.L.; Validation, J.C.; Visualization, S.H., A.C. and D.A.; Writing—Original Draft Preparation, S.H., S.T., J.P.L. and D.S.; Writing—Review & Editing, S.H., S.T. and J.P.L. All authors have read and agreed to the published version of the manuscript."
+  },
+  {
+   "chunk": 68,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Funding: This research was funded by ANID PIA/BASAL FB0002 and the doctoral grant ANID 21171723. Institutional Review Board Statement: Not applicable. Informed Consent Statement: Not applicable. Data Availability Statement: The datasets and the code for the data analysis is publicly available in the repository of Sebastián Huneeus https://github.com/shuneeus/sustainability. Acknowledgments: We are grateful to the Center of Applied Ecology and Sustainability (CAPES) for the opportunity to carry out this research and ANID PIA/BASAL FB0002 for funding. We thank our colleagues Diego Seco and Vicente Varas from the Millennium Institute for Foundational Research on Data for their support."
+  },
+  {
+   "chunk": 72,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "del conﬂicto de Pascua Lama y la ley de glaciares en Chile. Colomb. Int. 2018, 94, 3–25. [CrossRef] 28. Haslam, P.A. The Two Sides of Pascua Lama: Social Protest, Institutional Responses, and Feedback Loops. Rev. Eur. Estud. Latinoam. Caribe 2018, 106, 163–188. [CrossRef] 29. Hochstetler, K. Social Movements in Latin America. In Routledge Handbook of Latin American Politics; Kingstone, P., Yashar, D., Eds.; Routledge: New York, NY, USA, 2012; pp. 237–248. ISBN 978-0-415-87522-6. 30. Fearon, J.D.; Laitin, D.D. Integrating Qualitative and Quantitative Methods: Putting It Together Again. In The Oxford Handbook of Political Science; Goodin, R.E., Ed.; Oxford University Press: New York, NY, USA, 2011; pp. 1166–1186, ISBN 9780199604456. 31. Haslam, P.A. Bigger Data and Quantitative Methods in the Study of Socio-Environmental Conﬂicts. Sustainability 2020, 12, 7673. [CrossRef] 32. Sistema de Evaluación de Impacto Ambiental. Available online: https://www.sea.gob.cl/ (accessed on 1 August 2019). 33. Reproducible Research, Centre for Social Conﬂict and Cohesion Studies COES, Observatory of Conﬂicts—Cumulative Dataset, 2018, Harvard Dataverse, V2. Available online: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/ GKQXBR (accessed on 1 August 2019). 34. Agresti, A. An Introduction to Categorical Data Analysis, 3rd ed.; Wiley Series in Probability and Statistics; John Wiley & Sons: Hoboken, NJ, USA, 2019; ISBN 9781119405269. 35. Monogan, J.E. Political Analysis Using R, 1st ed.; Springer International Publishing: Cham, Switzerland, 2015; ISBN 978-3-319-23445-8. 36. Vallejos-Romero, A.; Salvo, S.;"
+  }
+ ]
+}

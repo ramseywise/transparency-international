@@ -1,0 +1,539 @@
+{
+ "id": "nelson-2021-communities-place-interest",
+ "title": "Communities of place vs communities of interest in the United States: Citizen information and locally unwanted land uses in EIA",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1016/j.eiar.2020.106534",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 37,
+  "passages_total": 86,
+  "words_given": 3968,
+  "words_total": 8964,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "pages_total": 9,
+  "note": "selected by code: 37 of 86 passages, 3968 of 8964 words, from pages 1-9 of 9; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Contents lists available at ScienceDirect Environmental Impact Assessment Review journal homepage: www.elsevier.com/locate/eiar Communities of place vs communities of interest in the United States: Citizen information and locally unwanted land uses in EIA Hal T. Nelson a,*, Samantha Hass a, Kirsten Sarle a, Alex Renirie b a Portland State University, 506 SW Mill St, Portland, OR 97215, USA b University of Oregon, USA"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "1. Introduction A great deal has changed in the 50 years since the signing of the U.S. National Environmental Policy Act (NEPA) by President Nixon in 1970 (Council on Environmental Quality, 2020). Diffusion of Environmental Impact Assessment (EIA) practices developed under NEPA has been broad, with 191 countries utilizing legal instruments referring to EIA (Morgan, 2012). International adoption of mechanisms for public participation have increased with the Rio Declaration (1992) and Aar­ hus Convention (1998)."
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "In concert with the evolution of EIA, there have been dramatic changes in the context in which EIA has been applied. The global pop­ ulation has more than doubled from 3.68 billion in 1970 to 7.68 billion in 2020 (World Bank, 2019; US Census, 2019). Swelling populations have contributed to increased urbanization as over half of the global population lived in urban areas in 2018 (United Nations, 2018). Urban sprawl and expanded agricultural output have been associated with significant land-use changes (Ritchie and Roser, 2020). In many cases, conflicts about these land-use changes have been mediated by EIA processes (for transportation, see Johnston, 2004; for urban growth boundaries see Seltzer, 2009; for China see Tang et al., 2008)."
+  },
+  {
+   "chunk": 4,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "These structural changes to society have fundamentally changed EIA. Higher standards of living and population increases have increased concerns by segments of the public who might not engage in an EIA for a locally unwanted land-use 50 years ago. Furthermore, access to infor­ mation technologies has dramatically changed the nature of public participation in environmental issues as social media and digital advo­ cacy have broadened citizen participation (Hestres, 2015)."
+  },
+  {
+   "chunk": 5,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Increased public participation has accompanied a better under­ standing of the effects of land use changes contributing to global climate change. Whether or not a project is in the broader public interest is a question that is moving beyond the project proponent’s definition and into the deliberative and fact-finding processes related to EIA, especially around climate change impacts. The divisive nature of fossil fuel projects and environmental non-governmental organizations’ (NGOs) opposition to them, provides little to no middle ground in EIA."
+  },
+  {
+   "chunk": 6,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In addition to climate concerns, the increase in digital or electronic participation has further broadened the spatial scale of participation, where large-scale protests engender regional as well as local political conflicts. Due to the increased capacity of the public to participate in politics via the internet, lead agencies are having to adapt to a larger volume of public participation (Moxley, 2016). Environmental NGOs involvement in the EIA process, and their large internet-mediated membership, gives the public easy access to information and pathways to participation (Wang et al., 2019). Consider that the environmental impact statement for the Keystone XL pipeline in the US received 1.9 million comments that took the State department over 3 months to respond to (US State Department, 2014; Volcovici, 2013). The increased delays from integrating the public comments from large-scale partici­ pation in EIA are also likely accompanied by increased scrutiny by stakeholders of the EIA scoping documents and impact assessments. As a locally unwanted land use (LULU) becomes more salient and attracts greater attention, stakeholders are likely to more closely examine the assumptions and findings in the EIA."
+  },
+  {
+   "chunk": 7,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This research analyzes this type of widespread public participation and its impacts on EIA project outcomes. Following a brief literature review of public participation and the functions of the information it * Corresponding author. E-mail addresses: hnelson@pdx.edu (H.T. Nelson), samhass@pdx.edu (S. Hass), ksarle@pdx.edu (K. Sarle), Arenirie@uoregon.edu (A. Renirie). https://doi.org/10.1016/j.eiar.2020.106534 Received 24 April 2020; Received in revised form 2 December 2020; Accepted 3 December 2020"
+  },
+  {
+   "chunk": 8,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "Available online 29 December 2020 0195-9255/© 2020 Elsevier Inc. All rights reserved."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "provides in Section 2, the types of decision-making associated with local and regional citizen participation are discussed. Section 3 describes the three different sources of data used for the analysis. Section 4 shows the results of the analyses of the interactions between citizen beliefs and participation at varied spatial scales and subsequent project outcomes. Section 5 concludes with implications for EIA theorists and practitioners."
+  },
+  {
+   "chunk": 10,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2. Theories of citizen participation In applications of EIA to LULUs, citizen participation has been perhaps unfairly categorized as narrowly selfish in order to protect residents’ backyard (Schively, 2007). While these Not-In-My-Backyard (NIMBY) dynamics vary on a case-by-case basis, a better theoretical and empirical understanding of the different types of citizen participa­ tion can benefit EIA theorists and practitioners alike. Public participa­ tion has been linked to a host of normative benefits including democratic governance and changing the locus of decision making (Glucker et al., 2013; Beierle and Cayford, 2002). Many of the potential benefits from public participation are not realized in EIA because public participation is designed to be consultative to agency decision making."
+  },
+  {
+   "chunk": 11,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "EIA utilizes a managerial decision-making framework, and does not share decision making with stakeholders, unlike more collaborative processes such as stakeholder councils (Ansell and Gash, 2007). The EIA goal of “decision aiding, rather than decision making” limits the ability of citizen participation to impact decisions except when participation changes the values or political calculus of decision makers (Jay et al., 2007). This research considers the instrumental aspects of citizen participation; specifically, the type of citizen participation and the im­ pacts that information has on decision makers. O’Faircheallaigh (2010) posits there are three instrumental functions from citizen information provision. These three functions provide a template for categorizing the information from citizen comments:"
+  },
+  {
+   "chunk": 12,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "1. Providing missing or overlooked information for the project or its possible impacts. This category includes citizen requests to include the cumulative impacts of the project that could include climate change, ecosystem degradation, as well as air and water quality impacts. 2. Contesting knowledge that project scoping document developers believed to be appropriate for the siting project. This includes in­ formation to change the benefit-cost tests performed for the project, especially the need for the project developed by the project pro­ ponents. Contesting knowledge also includes positing different evaluative criteria such as non-monetized cultural values associated on impacted lands. 3. Providing social learning by providing innovative solutions that were outside the alternatives developed for the siting project. In these cases, local knowledge and ideas provide innovative solutions to reduce impacts and solve problems associated with the project."
+  },
+  {
+   "chunk": 15,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2.2. The value of local knowledge: communities of place The analysis now turns to the location of citizen opposition. There is considerable support for the concept that policymakers and public managers obtain legitimacy for their decisions through public partici­ pation. Legitimacy is defined as, “a generalized perception or assump­ tion that the actions of an entity are desirable, proper, or appropriate within some socially constructed system of norms, values, beliefs, and definitions” (Suchman, 1995, p. 574). For Wondolleck and Yaffee (2000), legitimate law stems from deliberative politics with substantive public input. Thus, procedures that engage citizens provide input legitimacy for EIA decisions. This strand of theory that considers citizen knowledge as a means to evaluate alternatives is consistent with the rationalist decision theory foundations of EIA (Hall, 1982)."
+  },
+  {
+   "chunk": 21,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Membership-based environmental NGOs like the Sierra Club are the most common type of community of interest through which citizens outside the impacted communities participate in EIA. Membership- based NGOs like the Sierra Club have state “chapters” that advocate for issues based on what matters to local members and leaders (Sierra Club, 2020). Ecological and environmental justice groups develop a common understanding of the “objections” and strategy for an EIA. Group members realize that electronic or in-person advocacy is required to influence the project. Membership-based NGOs with significant on­ line advocacy realize that climate change mitigation requires social change and tactics beyond armchair activism (Hestres, 2015). These NGOs often partner with each other in coalitions to oppose headline projects. One such coalition claims it delivered 275,000 objections on the Tesoro-Savage oil-by-rail and export terminal in Washington state (Stand up to Oil, 2016)."
+  },
+  {
+   "chunk": 30,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3. Materials and methods To analyze the effect of the types of citizen comments on project outcomes, three different data sources were utilized. The first requires a method of categorizing comments into emanating from communities of place or communities of interest. To delineate this boundary requires geo-coding both the citizen addresses and project locations and measuring the distance between them. This spatial methodology uses geographical information systems as a tool of “the science of where” to better understand socio-ecological systems (Vardan, 2017)."
+  },
+  {
+   "chunk": 31,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3.1. Locating citizen opposition using historical EIA data To identify the localness of a LULU, the concept of half-length is used. Half-length is the distance from the LULU that encompasses half of the number of comments and is measured as the median distance in kilo­ meters (Nelson et al., 2021). This is equivalent to temporal half-life associated with radioactive substances (Kocher, 1981) and pharma­ cology (Boxenbaum and Battle, 1995) . The smaller the half-length (median), the more localized is the citizen opposition."
+  },
+  {
+   "chunk": 32,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "To develop the half-length measure, historical citizen comment data on six controversial energy projects were collected (Alberhill-California Public Utilities Commission, 2019; Carty II-Oregon Department of En­ ergy, 2019; Constitution-Federal Energy Regulatory Commission, 2014; Ocotillo-Bureau of Land Management, 2011; Tesoro-Washington Energy Facilities Siting Council, 2014; Tule-Bureau of Land Management, 2010). The project data are shown in Table 1: Project data. The sample was selected based on the level of citizen opposition to the energy facility, not on the project outcome, to mitigate any potential bias in inferences caused from the sample selection (Freedman, 2003) Five of the energy projects were located in California and the Pacific NW (the main sample frame) and were identified using Google News searches for the energy technology (eg wind) plus “controversial” “cit­ izen opposition” “comments” and other terms. The search did not return results for controversial pipeline projects in the Western United States which was the main sample frame. As a result, one natural gas pipeline in New York/New Jersey was randomly chosen from the top 10 pipelines with the most comments the Federal Energy Regulatory Commission’s (FERC) database of pipeline projects. The screening criteria for the"
+  },
+  {
+   "chunk": 33,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Approved with modifications sample frame from FERC was that interstate pipelines had to have generated 1300 or more citizen comments. Public records from the EIA provided the citizen comments about each project. Not all projects required citizens to provide addresses at each opportunity for public comments (public scoping, draft EIA report, final EIA report, etc.), so the comments are not necessarily reflective of opposition at all stages of the project. Also, the results include only opposition comments. Not all projects were coded with a field for sup­ portive comments versus opposition comments. However, supportive comments were only about 1.6% of the total, and were from citizens who typically resided far away from the project they commented on."
+  },
+  {
+   "chunk": 35,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3.2. Identifying citizen objections using survey data The second data element was identifying citizen concerns based on their proximity to the project. Survey data collection was used to iden­ tify concerns by distance. The dataset consists of citizen responses to an online survey of approximately 100 questions. The surveys started in January 2018 and closed February 2019. There were two groups of citizens surveys. First, citizen names and email addresses were collected from the public record of citizens who participated in the EIA process (n: Alberhill = 938, Carty II = 4790, Constitution = 440, Ocotillo = 351, Tesoro-Savage = 877, Tule = 122) for a total of 7518 public comments. Our second group of citizens was a random sample of up to 500 for each"
+  },
+  {
+   "chunk": 36,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "Fig. 2. The process for geo-coding historical comments."
+  },
+  {
+   "chunk": 37,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fig. 3. Analytical overview. project from the appropriate county voter list. To increase participation rates, online invitations noted that those who completed surveys were entered into a lottery to win a US $100 gift card (with a one-in-100 chance of winning). In total, 30578 people were sent survey in­ vitations, and 2413 people responded to the survey giving a response rate of 7.9%. The number of completed responses for citizens’ largest concern for each of the projects is displayed in Table 3 below."
+  },
+  {
+   "chunk": 43,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The fossil fuel projects were either a mix of communities of interest and place, or strictly Interest. The strongest regional opposition came to the Carty II generation station where all of the comments came from outside the community of place, as evidenced by the minimum comment distance of 38 km. Opposition citizens were members of NGOs such as the Sierra Club or Physicians Social Responsibility. The Constitution gas pipeline and Tesoro crude-by-rail results are more mixed. These projects faced opposition from highly capable and motivated community-based organizations, as well as environmental NGOs. The project half- lengths for the mixed communities of Constitution and Tesoro of 16.9 and 15.4 km respectively, are between the community of place half- lengths (Alberhill at 3.2 km and Tule at 5.9 km) and the much larger distances for the communities of interest projects (Carty II at 227 km and Ocotillo at 100.4)."
+  },
+  {
+   "chunk": 48,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Table 3 Citizen concerns. Project Largest concern overall Largest local concern (< 8 km) Largest regional concern (>80 km) Number of responses Alberhill Aesthetics Aesthetics NA 47 Carty II CO2 emissions Lack of public engagement CO2 emissions 233 Constitution Health risks Health risks Health risks 26 Ocotillo Wildlife Noise & visual impacts Wildlife 18 Tesoro Environmental damage & oil spills"
+  },
+  {
+   "chunk": 49,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Environmental damage & oil spills Environmental damage & oil spills Tule NA NA NA 0 Source: survey data. coding error, the Tule wind survey instrument had no option for re­ spondents to provide a top concern. 4.2. Project outcomes (from news articles, social media, and EIA documents) Given the analysis of citizen location and concerns, the analysis now links these to project outcomes. At first glance, the three projects that were denied permits (Carty II, Constitution, Tesoro) were all fossil fuel projects and all had huge doses of opposition from communities of in­ terest. Each of the dynamics was different, but included substantive citizen opposition that engaged democratic institutions and elites: either elected officials (Constitution, Tesoro), or appointed officials (Carty II)."
+  },
+  {
+   "chunk": 50,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Carty II natural gas generation Membership-based NGOs rallied strong opposition to the Central Oregon facility based primarily on overlooked information: climate change from fracked gas (methane leakage as well as CO2 from com­ bustion) as well as highlighting air quality and environmental justice problems from the plant. NGOs also contested information about the benefit/cost ratio in the EIA, identifying cost-overruns on the first fa­ cility at the site (Carty I). They also contested the need for the project due to Oregon’s renewable electricity portfolio standard that requires 50% renewable electricity by 2050. Commission staff received 7000 calls and written comments arguing for less natural gas and more renewable energy in the utility resource plan (OPUC, 2017). Ultimately, the Community of Interest that opposed the plant convinced the Oregon Public Utilities Commission to not accept the gas project by contesting knowledge on the need for the project."
+  },
+  {
+   "chunk": 51,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Constitution natural gas pipeline In spite of significant local and regional opposition, the pipeline received a Certificate of Public Convenience and Necessity from the Federal Energy Regulatory Commission (FERC) in December of 2014. The primary strategy of the diverse “Stop the Pipeline” coalition of landowners, local governments, and NGOs was to provide overlooked information: climate change from fracked gas, as well as highlighting air quality, water, and endangered species impacts. FERC’s final EIA did not include climate impacts and FERC was accused of rubber-stamping approval of industry projects (Northey, 2014). However, at the same time that FERC was permitting the Constitution project, and following a primary election challenge from an environmentalist, NY Governor Cuomo banned fracking of natural gas in the state (Kaplan, 2014). Subsequently, in 2016 the NY Department of Environmental Conserva­ tion denied the proponent the 401 Water Quality Certification under the Clean Water Act. In sum, the evidence is not clear that the overlooked information provided by communities of place and interest had much impact on the project outcome for Constitution. Large-scale opposition to the pipeline likely modified NY state elected officials’ preferences, which appears to explain a large part of the NY agency permit denial."
+  },
+  {
+   "chunk": 55,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "both projects alleging procedural violations following the EIAs that were ultimately unsuccessful. 4.3. Integration and implications of the three analyses These six case studies across different technologies offer inferences about the effects of different types of information submitted by com­ munities of place and interest in EIA on outcomes. Communities of place that provided missing information on unwanted local impacts did not appear influential in determining outcomes in five of six cases. The ability of community of place-based opposition to influence decisions was truncated by pro-development lead agency preferences of the Constitution Pipeline and Ocotillo wind project. Local citizen concerns in the Alberhill substation project around missing information on air quality, aesthetics, and noise were noted in the Final EIS and addressed as part of a mitigation plan (CPUC, 2018). Missing information argu­ ments in the Constitution pipeline case were not able to block the lead agency from approving the project."
+  },
+  {
+   "chunk": 58,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The ability of the regional policy environment, and subsequent institutional preferences, to help determine EIA outcomes is consistent with Jay et al. (2007) who find that project outcomes are determined largely by decision maker preferences. Rather than being an aid to instrumental decision making, citizen information shifts the locus of decision making to a negotiated model, which has important implica­ tions for future EIA theory development. The data show that for this sample of projects, lead agencies tend to approve projects that conform to their institutional preferences. But, the FERC-approved pipeline project subsequently got denied by state regulators in New York who withheld a water quality permit. This has occurred in other fossil fuel"
+  },
+  {
+   "chunk": 62,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "others. Morgan (2012) categorizes the main steps in EIA as: 1) Screening, 2) Scoping, 3) Impact prediction, 4) Significance, and 5) Monitoring and follow-up. The analysis indicates that communities of interest commonly objected to missing cumulative effects analysis in the scoping phase for this sample. Both communities objected to the sig­ nificance of impact predictions in the EIAs, albeit with varying spatial scales of the projects’ impacts. In this sample, communities of interest opposition to fossil fuel projects precluded the identification of"
+  },
+  {
+   "chunk": 63,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "environmentally superior alternatives due to the long-term, global na­ ture of the fossil fuels’ pollution. 5. Conclusion This research contributes to our understanding of EIA through its unique sample and three diverse data sources. The diverse technologies (fossil, renewables, infrastructure) all generated significant opposition in the Western US. When combined with the random selection of the Constitution pipeline from the FERC database, the sample allows in­ ferences to be made about the role of information in decision making and project outcomes. The sample eliminates selection bias from selecting on the outcome (deny, modification, approval) that has limited the generalizability of our understanding of EIA dynamics in past research. The authors understand that replication and subsequent generalizability in case study research is difficult due to differing con­ texts and temporal conditions between research sites (Schofield, 2002). The results are not offered as universal inferences about Type of Com­ munity → Concern/Type of Information → Project Outcome. Rather, in the tradition of Guba and Lincoln (1982), the relationships are offered as “working hypotheses” that describe these six cases, and may be trans­ ferable to other cases based on the contextual and temporal similarities."
+  },
+  {
+   "chunk": 64,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Decision makers and EIA managers need new tools that help to frame their approaches to engagement. Recognizing and grouping concerns into various communities of interest or place provides a flexible framework to efficiently manage the many potential project concerns. The use of geocoded distance data enables the bifurcation of citizen opposition into communities of place or interest that likely have very different concerns about the projects. Place protective action against impingements on their quality-of-life using missing information strate­ gies was not effective in project denials. O’Faircheallaigh (2010) states that indigenous and environmental concerns to large-scale projects are based on a value system that is different from the project proponents’. For communities of interest, larger concerns about scope of impacts from the project rather than specific details that have potential for mitigation. For example, a pipeline would not be able to mitigate its connection to fossil fuels, and at no point would be deemed acceptable by climate activists."
+  },
+  {
+   "chunk": 65,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "As with most studies, there are limitations to this research as well. The data show different collaboration styles between communities of place and interest, as well as a mix of results across multiple types of energy infrastructure in the United States. The technological capacity and norms of participation in environmental, health, and social justice NGOs varies considerably across space, including within the United States. Additional research needs to be done to extend the approach to EIA in other jurisdictions."
+  },
+  {
+   "chunk": 66,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, the innovative analytical approach of using geocoded citizen comments to bifurcate participation into communities of place and interest is certainly a generalizable methodology. It is also likely that categorizing citizen comments into providing missing information, contesting knowledge, or offering social learning will provide insights into decision making in other regions of the world as well. Another fruitful line of research could follow on the relationship between EIA and larger political processes including elections. It is possible that communities of place and interest are able to mobilize citizen advocacy on LULUs into subsequent electoral mobilization, then this could help explain the primacy of politics in EIA outcomes as noted by a range of scholars (Jay et al., 2007 among others). The analysis showed that New York incumbent Governor Cuomo might have been pushed to oppose fossil fuels because of the primary election, and the Constitution pipeline might have been a weapon in that primary battle. Additional research using these methods and working hypotheses going forward can likely yield exciting additions to knowledge for both EIA theorists and practitioners."
+  },
+  {
+   "chunk": 72,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Process. Code of Federal Regulations. 36 § 218.25 (a)(3). Department of Agriculture, 27 March. https://www.federalregister.gov/documents/2013/03/27/2013-06857/ project-level-predecisional-administrative-review-process. Devine-Wright, P., 2009. Rethinking NIMBYism: the role of place attachment and place identity in explaining place-protective action. J. Community Appl. Soc. Psychol. 19 (6), 426–441. Edwards, M., 1999. Legitimacy and values in NGOs and voluntary organizations: some sceptical thoughts. In: Lewis, D. (Ed.), International Perspectives on Voluntary Action: Reshaping the Third Sector. Earthscan, London. Environmental Assessment Office of British Columbia, 2013. Coastal GasLink Pipeline."
+  },
+  {
+   "chunk": 73,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Draft Information Requirements. https://projects.eao.gov.bc.ca/p/588511c4aaec d9001b825604/commenting (Accessed 26 Feb, 2020). Environmental Assessment Office of British Columbia, 2020. Environmental Assessment Revitalization. https://www2.gov.bc.ca/gov/content/environment/natural-reso urce-stewardship/environmental-assessments/environmental-assessment-revitalizat ion (Accessed 26 Feb, 2020). Federal Energy Regulatory Commission, 2014. Constitution Pipeline Company, LLC, Iroquois Gas Transmission System, LP; Notice of Availability of the Draft Environmental Impact Statement and Public Comment Meetings for the Proposed Constitution Pipeline and Wright Interconnect Projects. Docket No. CP13-499-000. https://www.federalregister.gov/documents/2014/02/20/2014-03646/constitutio n-pipeline-company-llc-iroquois-gas-transmission-system-lp-notice-of-availability-o f-the#citation-2-p9736."
+  },
+  {
+   "chunk": 79,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3 Nov. https://www.eenews.net/stories/1060008283. O’Faircheallaigh, C., 2010. Public participation and environmental impact assessment: purposes, implications, and lessons for public policy making. Environ. Impact Assess. Rev. 30 (1), 19–27. Oregon Department of Energy, 2019. Carty II Generating Station. Retrieved 2 Oct, 2019. https://www.oregon.gov/energy/facilities-safety/facilities/Pages/CGS.aspx. Oregon Public Utilities Commission, 2017. Order No. 17386. In the Matter of Portland General Electric 2016 Integrated Resource Plan. https://apps.puc.state.or.us/orders/ 2017ords/17-386.pdf (Downloaded 2 Oct, 2019). Pew Research Center, 2019. Internet/Broadband Fact Sheet, 12 June. https://www."
+  },
+  {
+   "chunk": 81,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Dijk, T. (Eds.), Regional Planning for Open Space. Routledge, pp. 151–195. Sierra Club, 2020. Sierra Club: Oregon Chapter. https://www.sierraclub.org/oregon (Accessed 12 August, 2020). Sierra Club Foundation, 2018. Forward Faster: 2018 Annual Report. https://vault.sierra club.org/foundation-annual-report-2018/ (Downloaded 24 Feb, 2020). Stand up to Oil, 2016. Record-breaking Number of Comments Pours in Against Proposed Tesoro-savage Oil Terminal. https://www.standuptooil.org/press-release/record-bre aking-number-of-comments-pours-in-against-proposed-tesoro-savage-oil-terminal/ (22 Jan. Downloaded 24 Feb, 2020). Suchman, M.C., 1995. Managing legitimacy: strategic and institutional approaches."
+  }
+ ]
+}

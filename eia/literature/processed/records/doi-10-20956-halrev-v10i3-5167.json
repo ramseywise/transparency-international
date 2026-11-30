@@ -1,0 +1,175 @@
+{
+  "id": "doi-10-20956-halrev-v10i3-5167",
+  "citation": {
+    "authors": [
+      "Mochamad Agung Sasongko",
+      "Kosuke Mizuno",
+      "Suyud Warno Utomo",
+      "Raldi Hendrotoro Seputro Koestoer"
+    ],
+    "year": 2024,
+    "title": "EIA in Strengthening Law Enforcement and Penalties: A Case of Corruption in Natural Resource Sector for Indonesia",
+    "venue_or_publisher": "Research Square preprint (the text read is the preprint, posted March 21st, 2024, DOI 10.21203/rs.3.rs-3947490/v1). The library DOI 10.20956/halrev.v10i3.5167 points to Hasanuddin Law Review, but the text itself does not name that journal",
+    "doi_or_url": "https://doi.org/10.20956/halrev.v10i3.5167",
+    "type": "research article (preprint version)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How the use of EIA can strengthen law enforcement and increase penalties for corruption in Indonesia's natural resource sector.",
+  "data": "The case dossier (a restricted-access investigation file) of one corruption case brought by Indonesia's Corruption Eradication Commission (KPK/CEC): a nickel mining licence in Southeast Sulawesi, permits issued 2008-2014, final in court in 2021. It includes the expert-witness EIA reports. Also court decisions in natural-resource corruption cases handled by the KPK, 2007-2018. The text says 30 defendants, but Table 3 lists 9 cases without EIA and 1 with EIA.",
+  "method": "Qualitative analysis of the case dossier and the expert-witness reports, assessed against Indonesian environmental regulations. Descriptive comparison of prison sentences, fines and restitution in court verdicts with and without consideration of environmental impact.",
+  "definitions": [
+    {
+      "term": "Environmental Impact Assessment (EIA)",
+      "definition": "A process for evaluating the potential environmental impacts of a proposed project, used so that environmental considerations enter decision-making.",
+      "quote": "Environmental Impact Assessment (EIA) is a process of evaluating the potential environmental impacts of a proposed project or development.",
+      "page": 3
+    },
+    {
+      "term": "EIA (purpose)",
+      "definition": "EIA works before a project to prevent or minimise impacts. It does not itself determine whether damage has occurred.",
+      "quote": "Even though EIA is not used to determine whether the environmental damage has occurred, it is used to identify and evaluate the potential environmental impacts of a project before the project is implemented",
+      "page": 3
+    },
+    {
+      "term": "EIA techniques",
+      "definition": "Six techniques: field survey, secondary data analysis, satellite or remote sensing, model simulation, risk analysis, and environmental economic analysis.",
+      "quote": "Overall, there are six techniques used in Environmental Impact Assessment (EIA).",
+      "page": 3
+    },
+    {
+      "term": "Environmental damage (field criteria)",
+      "definition": "Damage is established when vegetation, soil solum, erosion and topography all exceed set damage thresholds (vegetation <50%, solum <50 cm, erosion >0.9 mm, >40% surface rock).",
+      "quote": "all aspects of environmental damage, namely vegetation, soil solum, erosion and topography were above the threshold for damage criteria.",
+      "page": 5
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "environmental impact of corruption",
+      "indicator": "Loss of land cover, from Landsat images (2009 vs 2015) overlaid on permit and forest maps. Estimated area: 357.20 ha.",
+      "quote": "The measurement results yielded an estimated total area of 357,20 hectare",
+      "page": 5
+    },
+    {
+      "concept": "environmental damage",
+      "indicator": "Field-survey thresholds for vegetation, soil solum, erosion and topography",
+      "quote": "So it can be concluded that environmental damage has occurred at the location where the observation was made.",
+      "page": 5
+    },
+    {
+      "concept": "monetary value of environmental harm",
+      "indicator": "Environmental economic valuation under Indonesian regulations: ecological, biodiversity, economic and restoration losses, including carbon release. Total USD 288.7m.",
+      "quote": "the environmental damage that occurred caused losses worth USD 288,741,408.55",
+      "page": 6
+    },
+    {
+      "concept": "severity of punishment",
+      "indicator": "Prison sentence, fine and restitution in court verdicts",
+      "quote": "We compared prison sentences, fines and restitution imposed by courts.",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Corruption enters through permitting: permit issuance in mining, forestry, and oil and gas was not transparent, which created opportunities for corruption (Q1). This is background drawn from cited literature, not the authors' own finding.",
+      "quote": "the processes of issuing permits in the sector of mining, forestry, oil and gas were often not transparent to the public",
+      "page": 2
+    },
+    {
+      "claim": "Weak enforcement and weak monitoring made the problem worse (Q1, Q2; background from cited literature).",
+      "quote": "the weakness of enforcing the regulations and the lack of effective monitoring mechanisms worsened this problem",
+      "page": 2
+    },
+    {
+      "claim": "Case: a former governor of Southeast Sulawesi abused his authority in approving and issuing mining permits, 2008-2014 (Q1, Indonesia).",
+      "quote": "This case is related to the abuse of authority in approving and issuing the Mining Permit in Southeast Sulawesi province in 2008-2014",
+      "page": 4
+    },
+    {
+      "claim": "This was the first Indonesian corruption case to use EIA in investigation and prosecution. EIA was used after the fact to prove damage.",
+      "quote": "it is the first corruption case in Indonesia that used EIA in the investigation and prosecution process.",
+      "page": 4
+    },
+    {
+      "claim": "The permit areas overlapped protected and limited production forests.",
+      "quote": "the Production Operation permit area overlapped with the Other Use permit Areas, Limited Production Forests, and Protected Forests.",
+      "page": 5
+    },
+    {
+      "claim": "Earlier KPK natural-resource corruption cases did not consider environmental damage.",
+      "quote": "but in these cases the impact of environmental damage has not been considered.",
+      "page": 6
+    },
+    {
+      "claim": "Sentences with EIA evidence were heavier: 12 years vs about 5 years, and a fine of USD 66,666.67 vs USD 21,851.85. The 'with EIA' group is a single case.",
+      "quote": "the average prison sentence for corruption cases involving environmental damage is 12 years, which is considerably longer than the average sentence of approximately 5 years",
+      "page": 8
+    },
+    {
+      "claim": "Carbon release was valued as one component of environmental loss, USD 773,021.56 (the only climate-related content, Q4).",
+      "quote": "Loss due to the release of carbon to air 773,021.56",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Few environmental experts are willing to testify, partly because of pressure from litigants.",
+      "stated_by_authors": true,
+      "quote": "the limited availability of environmental experts who are willing to provide expert testimony in corruption cases, partly due to pressure from litigants.",
+      "page": 8
+    },
+    {
+      "point": "Using EIA in corruption cases adds time and cost.",
+      "stated_by_authors": true,
+      "quote": "Another significant limitation is the additional time and cost required to conduct EIAs in corruption cases.",
+      "page": 8
+    },
+    {
+      "point": "The analysis is descriptive only.",
+      "stated_by_authors": true,
+      "quote": "This study is limited to descriptive, statistical analysis of similarities and differences in the locus of delicti and location of trials",
+      "page": 4
+    },
+    {
+      "point": "The penalty comparison sets 1 case with EIA against 9 cases without. The heavier sentence cannot be attributed to EIA, and the text's '30 cases' does not match the table.",
+      "stated_by_authors": false,
+      "quote": "The average and median final and binding prison sentence (in kracht) in the 30 cases was five years",
+      "page": 7
+    },
+    {
+      "point": "The paper uses EIA in a loose sense: an expert damage assessment after the fact in a prosecution, not the regulatory EIA process. It gives no analysis of the EIA stages, of public participation, or of the reviewing agency's independence.",
+      "stated_by_authors": false,
+      "quote": "In this context, EIA was used to prove how the act of corruption have an impact on environmental damage.",
+      "page": 4
+    },
+    {
+      "point": "The data are available only on request, and the case dossier is restricted.",
+      "stated_by_authors": true,
+      "quote": "available from the corresponding author on reasonable request.",
+      "page": 9
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 3, KPK natural-resource corruption verdicts 2007-2018",
+      "what_it_is": "10 cases (defendants named by initials) with year, state loss, prison sentence, fine and restitution, split into without and with EIA",
+      "page": 7
+    },
+    {
+      "name": "National Institute of Aeronautics and Space of Indonesia (2017) remote-sensing report on the PT AHB mining area",
+      "what_it_is": "Satellite analysis prepared to support the KPK investigation",
+      "page": 12
+    },
+    {
+      "name": "Supreme Court of Indonesia, Judgment of Review 412 PK/PID.SUS/2021",
+      "what_it_is": "The final judgment in the case study",
+      "page": 12
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 41 of 54 passages, 3338 of 4039 words, from pages 1-12 of 12; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: defin, refers to, we understand, means, proxy, indicator, limitation, particip, independen, capture, conflict of interest, undue, AMDAL, Peru, climate, emission, carbon, bribe, screening, scoping, effectiv, Table 3, average. Unread passages then read from pp. 2, 6, 7 (Table 3 rows) and 8-11. No matches for participation, independence, capture, undue influence, AMDAL, Peru, emission, screening or scoping. 'Climate' and 'conflict of interest' appear only in reference titles (p.11)."
+}

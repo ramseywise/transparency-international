@@ -1,0 +1,175 @@
+{
+  "id": "doi-10-1080-14615517-2019-1672452",
+  "citation": {
+    "authors": [
+      "Ali Rahmat Kurniawan",
+      "Takehiko Murayama",
+      "Shigeo Nishikizawa"
+    ],
+    "year": 2020,
+    "title": "A qualitative content analysis of environmental impact assessment in Indonesia: a case study of nickel smelter processing",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal, 38(3), 194-204 (Taylor & Francis; published online 3 Oct 2019)",
+    "doi_or_url": "https://doi.org/10.1080/14615517.2019.1672452",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How Indonesia's EIA (AMDAL) is being carried out today, and how effective its procedure is, judged by the Environmental Impact Reports (EIRs) of five nickel smelters set against effectiveness criteria. The authors also give recommendations.",
+  "data": "Full EIR documents (Terms of Reference, impact analysis, management and monitoring plans) for five nickel smelter projects (S-1 to S-5) in Sulawesi and Java; Indonesian EIA regulations and guidelines (Table 3); semi-structured interviews with 18 respondents (national government MoEF/MEMR, local environmental agencies, university EIA experts, nickel smelter industry) in October-November 2017; field observation.",
+  "method": "Qualitative content analysis. The EIRs are scored against criteria in four clusters that follow the EIA stages: screening and scoping; public participation; evaluation, mitigation and monitoring; reporting. Most criteria come from Wood 2003, Nadeem and Hameed 2008, Toro et al. 2010, Clausen et al. 2011, Hapuarachchi 2014 and NCEA 2014. Completeness is scored with matrices (complete / partial / no information). A 'conformity analysis' links significant impacts to the monitoring items, and report pages are counted by section. Interviews are used to triangulate.",
+  "definitions": [
+    {
+      "term": "procedural effectiveness of EIA",
+      "definition": "How well the phases of the EIA process are designed, implemented and enforced against criteria.",
+      "quote": "we focus on the procedural eﬀectiveness of impact assessment; this is directly tied to how well diﬀerent phases of the EIA process are designed, implemented, and enforced against criteria",
+      "page": 3
+    },
+    {
+      "term": "EIA effectiveness (dimensions)",
+      "definition": "EIA effectiveness is multidimensional, with four dimensions: procedural, substantive, transactive and normative.",
+      "quote": "researchers agree that EIA eﬀectiveness is multidimensional and it has been delineated into four dimensions: procedural, substantive, transactive, and normative",
+      "page": 2
+    },
+    {
+      "term": "EIA (AMDAL)",
+      "definition": "In Indonesia, the principal environmental licence a qualified project proponent must obtain before a project starts; a tool for supporting decisions and managing impacts.",
+      "quote": "a project proponent with speciﬁc qualiﬁcations is required to undertake an Analisis Mengenai Dampak Lingkungan ([AMDAL], in Indonesian, or EIA) as the principal environmental license before project implementation",
+      "page": 2
+    },
+    {
+      "term": "purpose of public participation",
+      "definition": "Power-sharing among the people, industry and government agencies through a fair decision-making process.",
+      "quote": "the purpose of public participation is to achieve power-sharing among the people, industries, and government agencies through a fair decision-making process (O'Faircheallaigh 2010)",
+      "page": 6
+    },
+    {
+      "term": "partial conformity of significant impacts",
+      "definition": "The share of significant impacts in the EIR that have a matching item in the monitoring plan.",
+      "quote": "the percentage of linkages between the total number of corresponding component responses listed in the monitoring process, divided by the amounts of actual signiﬁcant impacts speciﬁed in the EIR",
+      "page": 9
+    },
+    {
+      "term": "EIR quality",
+      "definition": "Whether the report gives the relevant information and assesses significant impacts clearly and precisely; length alone does not decide it.",
+      "quote": "The factors that determine the overall quality of EIR relates to the relevant information and assess the signiﬁcance impacts clearly and precisely.",
+      "page": 10
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA system effectiveness",
+      "indicator": "Quality of the Environmental Impact Report",
+      "quote": "the quality of the EIR is an indicator of the eﬀectiveness of an EIA system",
+      "page": 3
+    },
+    {
+      "concept": "procedural effectiveness by stage",
+      "indicator": "Criteria in four clusters (screening and scoping; public participation; evaluation, mitigation and monitoring; reporting), e.g. length of EIR, prescribed content, analysis of alternatives",
+      "quote": "The four criteria refer to the stages in conducting an EIA: screening and scoping practice, the involvement of stakeholders in the public participation process",
+      "page": 4
+    },
+    {
+      "concept": "consistency between evaluation and monitoring",
+      "indicator": "Partial and cumulative conformity percentages",
+      "quote": "The percentage of cumulative conformity, however, indicates the consistency level of the monitoring report on signiﬁcant impact within the evaluation process.",
+      "page": 9
+    },
+    {
+      "concept": "how far public concerns were taken into account",
+      "indicator": "Level of public concern in the EIR: Low = only mentioned; Moderate = discussed in detail; High = also included in mitigation",
+      "quote": "Low: only mentioned; Moderate: discussed in detail; High: discussed in detail and included in mitigation measures",
+      "page": 7
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Interviewees named political intervention as a hidden, influential factor that weakens monitoring and enforcement. Monitoring is the most critical problem in the system.",
+      "quote": "according to the results of interviews, another veiled and inﬂuential factor was political intervention.",
+      "page": 9
+    },
+    {
+      "claim": "Monitoring reports mostly end up in agency archives instead of informing decisions, mainly because the law is not enforced.",
+      "quote": "Monitoring activities tend to merely ﬁll the environmental agency's archives, as opposed to informing better decisions. The main reason has been the lack of law enforcement",
+      "page": 9
+    },
+    {
+      "claim": "Public participation in Indonesia's mineral industry is a 'political-economy game'. Project owners stressed economic benefits and did not adequately explore environmental and health impacts, including smelter emissions.",
+      "quote": "Public participation in Indonesia's mineral industry is dominated by a 'political-economy game.'",
+      "page": 7
+    },
+    {
+      "claim": "The environmental agency's technical committee directly invited the participants. Participation is pseudo-participation, a formal box-ticking exercise.",
+      "quote": "those who participated were directly invited by the technical committee of the environmental agency as oﬃcials",
+      "page": 7
+    },
+    {
+      "claim": "Most project documents did not follow the government's scoping guidelines. Baseline data was incomplete (e.g. S-1 compliance with spatial planning; S-5 had the least data). Problems were blamed on missing scientific databases, cost, time and expertise.",
+      "quote": "the majority of EIA project documents have not followed these guidelines",
+      "page": 6
+    },
+    {
+      "claim": "The impact evaluation stressed jobs and left out hazardous waste in the operation stage. Evaluation and monitoring were out of step with each other.",
+      "quote": "Evaluation of the critical impacts of nickel smelter activities emphasized job provision while ruling out the potential presence of hazardous waste in the operation stage.",
+      "page": 10
+    },
+    {
+      "claim": "The project with the largest production capacity (S-4) had the shortest EIR (495 pages) and the weakest baseline data. Long EIRs also had data of questionable quality.",
+      "quote": "The smelter S-4 has the least number of report pages compared to other projects, but it has the most prominent annual production capacity",
+      "page": 9
+    },
+    {
+      "claim": "Climate appears only as 'micro climate' and 'local climate description' in the scoping and evaluation matrices. Micro climate was mostly given no information. Greenhouse gases appear only in a reference title.",
+      "quote": "●Micro climate ⊗(≈) ⊗(≈) ⊗(≈) ⊃(≈) ⊗(≈)",
+      "page": 8
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Small sample of five EIRs from one sector, chosen because the authors had access to them. Some of the same local consultants wrote three of the EIRs, so the cases overlap.",
+      "stated_by_authors": true,
+      "quote": "overlapping did occur because several local consultant members had also compiled EIR for the same three projects that were located in the same province",
+      "page": 4
+    },
+    {
+      "point": "The conformity analysis did not assess the magnitude, scale or frequency of impacts.",
+      "stated_by_authors": true,
+      "quote": "factors like magnitude, scale, and frequency of impacts were not assessed; thus, the eﬀects are not fully reported",
+      "page": 9
+    },
+    {
+      "point": "The finding on political intervention rests on unnamed interview statements only. It is not documented, and it is not described further. (Reader's note, not the authors'.)",
+      "stated_by_authors": false,
+      "quote": "according to the results of interviews, another veiled and inﬂuential factor was political intervention.",
+      "page": 9
+    },
+    {
+      "point": "The field work was funded by Indonesia's Ministry of Energy and Mineral Resources, which was also an interviewed body (respondents NG(3), NG(4)). This is a possible conflict of interest that the authors do not discuss. (Reader's note.)",
+      "stated_by_authors": false,
+      "quote": "This work was supported by the Ministry of Energy and Mineral Resources Republic of Indonesia",
+      "page": 11
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 2: evaluation criteria to review performance of EIA",
+      "what_it_is": "Criteria in four clusters for procedural effectiveness, drawn from earlier effectiveness studies",
+      "page": 4
+    },
+    {
+      "name": "Table 3: principal EIA regulation and guidelines in Indonesia",
+      "what_it_is": "Law 32/2009, Government Regulation 27/2012, Ministry of Environment decrees 05/2012 (screening), 16/2012, 17/2012 (participation and disclosure), 8/2013, 3/2013, 45/2005, and two BAPEDAL decrees",
+      "page": 4
+    },
+    {
+      "name": "MoEF (2017) Annual Report",
+      "what_it_is": "Source for five factors that impede enforcement and compliance in Indonesia",
+      "page": 9
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 39 of 86 passages, 3965 of 8145 words, from pages 1-10, 12 of 12; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, politic, interven, conflict of interest, independen, consultant, greenhouse, climate, emission, limitation, defin, refers to, proxy, indicator, bribe, collusion, capture, integrity, Peru, Total, respondents. As a result I read further passages on pp. 2 (intro, effectiveness dimensions), 4 (consultants, interviews), 5 (Table 4, 18 respondents), 7 (participation guidelines, political-economy game, Table 8), 8 (Table 9, micro climate), 9 (monitoring, political intervention), 10 (EIR quality, conclusions, recommendations) and 11 (recommendations, funding). No hits for corruption, bribery, collusion, capture, conflict of interest, independence of the reviewing body, or Peru. The only climate content is micro and local climate; greenhouse gas appears only in a reference title. Indonesia is the subject of the whole paper."
+}

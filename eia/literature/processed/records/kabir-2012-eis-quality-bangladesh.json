@@ -1,0 +1,183 @@
+{
+  "id": "kabir-2012-eis-quality-bangladesh",
+  "citation": {
+    "authors": [
+      "S.M. Zobaidul Kabir",
+      "Salim Momtaz"
+    ],
+    "year": 2012,
+    "title": "The quality of environmental impact statements and environmental impact assessment practice in Bangladesh",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal, 30:2, 94-99 (Taylor & Francis / IAIA)",
+    "doi_or_url": "https://doi.org/10.1080/14615517.2012.672671",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How good are environmental impact statements (EISs) in Bangladesh, and what factors explain their quality? The authors also give recommendations for improving it. Bears on Q2 (EIS quality measurement and effectiveness), Q1 (consultants serving proponents' commercial interests) and Q3 (community involvement, language access, DOE role).",
+  "data": "30 EIA reports (EISs) of development projects from various sectors in Bangladesh, selected at random from EISs produced between 1994 and 2008. Plus face-to-face interviews with 22 participants (30 approached, 26 agreed) from universities, government agencies, donor agencies and environmental NGOs.",
+  "method": "Each EIS was graded with the Lee and Colley (1992) review package, adapted for Bangladesh by adding criteria (marked with an asterisk in Appendix 1). The package is a hierarchy of 4 areas, their categories and sub-categories. Each sub-category was graded A-F (Excellent to Fail) on the adequacy and reliability of its information. Grades were then rolled up to categories, areas and an overall grade, weighted by relative importance rather than averaged. Two independent reviewers graded separately, and significant differences were reviewed a third time. Interviews asked two open-ended questions: what factors affect EIS quality, and what would improve it. The answers were analysed in NVivo, and judgement was used to select the relevant factors.",
+  "definitions": [
+    {
+      "term": "EIS quality (grading scale)",
+      "definition": "Each sub-category is graded A to F on the quality of the information presented. Grades A-C count as satisfactory, D-F as unsatisfactory.",
+      "quote": "each sub-category was graded using the letters A to F (where A ¼ Excellent, B ¼ Good, C ¼ Just satisfactory, D ¼ Poor, E ¼ Very poor, F ¼ Fail)",
+      "page": 3
+    },
+    {
+      "term": "quality of information (grading basis)",
+      "definition": "Grading judges the adequacy and reliability of the information for each criterion.",
+      "quote": "The judgement of the quality of information for each criterion and subsequent grading were based on adequacy and reliability of information.",
+      "page": 3
+    },
+    {
+      "term": "satisfactory / unsatisfactory EIS",
+      "definition": "Satisfactory means grades A-C and unsatisfactory means D-F. The authors add that 'satisfactory' does not mean the information is adequate.",
+      "quote": "‘satisfactory’ does not mean that information presented in EISs is adequate; there are still deﬁciencies in information presented in the EISs since major tasks are poorely performed and omitted.",
+      "page": 3
+    },
+    {
+      "term": "EIS",
+      "definition": "The EIS is the product of the EIA process, and its quality is tied to the quality of the whole process.",
+      "quote": "An EIS is the product of an EIA process: as such the quality of the document is deeply associated with the quality of the whole EIA process (Fuller 1999).",
+      "page": 2
+    },
+    {
+      "term": "criteria or tasks",
+      "definition": "The review criteria are arranged as areas (1-4), categories (1.1...) and sub-categories (1.1.1...), and all of them are called criteria or tasks.",
+      "quote": "All the areas, categories and sub-categories are referred to as criteria or tasks.",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "effectiveness of an EIA system",
+      "indicator": "Quality of the EIS, the report the EIA process produces. The authors cite literature for this.",
+      "quote": "Indeed, it is the fundamental indicator of an effective EIA system (Barker and Wood 1999, Modak and Biswas 1999) that it presents scientiﬁc information (Pinho et al. 2007)",
+      "page": 2
+    },
+    {
+      "concept": "EIA practice performance",
+      "indicator": "Grades from the adapted Lee and Colley review package, given across four review areas: (1) description of development and baseline; (2) identification and evaluation of key impacts; (3) alternatives and mitigation; (4) presentation and communication.",
+      "quote": "A set of review criteria (review package by Lee and Colley 1992) was used to assess the quality of EISs in Bangladesh.",
+      "page": 2
+    },
+    {
+      "concept": "public participation",
+      "indicator": "Added review criterion 2.6 'Community involvement': description of the affected community, its involvement, the methods of involvement, and inputs from the community. Scoping criteria 2.3.2-2.3.3 cover the collection of opinions and inputs from stakeholders.",
+      "quote": "2.6*Community involvement 1.2.1 Land area taken by the development site 2.6.1 Description of community affected",
+      "page": 7
+    },
+    {
+      "concept": "unbiased reporting",
+      "indicator": "Review criterion 4.3.2 'Unbiased statements', under area 4.3 Emphasis.",
+      "quote": "4.3.1 Potentially severe adverse impacts 2.3.1 Arrangements for scoping 4.3.2 Unbiased statements",
+      "page": 7
+    }
+  ],
+  "findings": [
+    {
+      "claim": "66% of sampled EISs were graded satisfactory (A-C) and 34% unsatisfactory (D-F). Grade C was the most common grade (36%), so quality tends to be 'just satisfactory'.",
+      "quote": "66% of EISs are graded sastisfactory (A–C) and 34% of EISs are graded unsatisfactory (D–F).",
+      "page": 3
+    },
+    {
+      "claim": "Identification and evaluation of key impacts (area 2) was the worst-performing area: 50% of EISs were poor or worse. Description of development and baseline (area 1) was the best.",
+      "quote": "this is the least well-performed review area with 50% (15) of EISs found to be poor and very poor.",
+      "page": 4
+    },
+    {
+      "claim": "Weaknesses in area 2 include inadequate coverage of impacts, poor explanation of prediction and evaluation methods, and failure to involve the community.",
+      "quote": "inadequate explanation of methods used to predict and evaluate the impacts, and failure to adequately include the community in the EIA process.",
+      "page": 4
+    },
+    {
+      "claim": "About 30% of EISs were unsatisfactory on baseline information. Data collection methods, survey timing and data sources were often not stated.",
+      "quote": "there are still deﬁciencies found in some tasks, for example related to baseline information where about 30% (9) EISs are unsatisfactory.",
+      "page": 4
+    },
+    {
+      "claim": "Mitigation was weak (more than 27% poor or very poor). Gaps include lack of public involvement in implementing mitigation and poorly described monitoring.",
+      "quote": "lack of public involvement in implementing mitigation measures, lack of adequate mitigation measures for social impacts",
+      "page": 4
+    },
+    {
+      "claim": "All EISs, including their non-technical summaries, were written in English rather than Bengali, which keeps many stakeholders from accessing them. The summaries were often full of jargon.",
+      "quote": "all EISs along with the NTSs were written in English language, not in Bengali, the ofﬁcial language of Bangladesh, and therefore a large number of stakeholders do not have access to these documents.",
+      "page": 4
+    },
+    {
+      "claim": "Interviewees named these factors behind poor quality: inadequate time and funding, inadequate baseline data, lack of consultants' independence, poor terms of reference, no code of conduct or accreditation for consultants, inadequate guidelines, and too few EIA experts.",
+      "quote": "inadequate time and funding to conduct EIA, inadequate baseline data, lack of consultants’ independence, and poor terms of reference (TOR).",
+      "page": 5
+    },
+    {
+      "claim": "Consultants hired by proponents tend to serve the proponents' commercial interests. They do the minimum needed for approval and play down important information, especially for private-sector proponents (based on interviews).",
+      "quote": "consultants hired by the proponent often tend to serve the commercial interest of proponents ignoring the actual objective of the preparation of EIS.",
+      "page": 5
+    },
+    {
+      "claim": "Proponents put pressure on consultants to finish EIA studies within weeks rather than months (based on interviews).",
+      "quote": "often proponents want to complete the EIA study quickly and ask the consultants to complete the study within weeks rather than months (Interview#1).",
+      "page": 5
+    },
+    {
+      "claim": "Recommendation (not a finding): prepare the terms of reference in consultation with the Department of Environment (DOE), introduce codes of ethics and accreditation for consultants, issue best-practice guidelines, and at least publish non-technical summaries in Bengali.",
+      "quote": "The provision of codes of ethics and an accreditation system can force consultants to prepare a good quality of EISs.",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Grading is inherently subjective. The authors respond by using two independent reviewers and a third review where they disagreed.",
+      "stated_by_authors": true,
+      "quote": "Two independent reviewers perform the assessment separately since the attribution of grades is inherently subjective (Lee and Colley 1992).",
+      "page": 3
+    },
+    {
+      "point": "Factors were selected from the interview data by the authors' judgement, and interviewees were chosen on purpose rather than at random. The authors do not present this as a limitation.",
+      "stated_by_authors": false,
+      "quote": "after a systematic analysis of data using NVivo software, judgement was used to select the relevant factors inﬂuencing the quality of EIS in Bangladesh.",
+      "page": 3
+    },
+    {
+      "point": "The text contradicts itself and Table 1. It says 66% satisfactory equals 21 of 30, but 21/30 is 70%. Area 4 is reported as 23% unsatisfactory in section 3.2 and 20% in section 3.2.4. For area 2, 'poor and very poor' gives 50%, while Table 1 D+E sums to 43% and reaches 50% only with F included.",
+      "stated_by_authors": false,
+      "quote": "It is notable that among the EISs graded satisfactory (66% (21)), 30% are graded as A and B, and the share of grade C is the highest (36%).",
+      "page": 3
+    },
+    {
+      "point": "Small sample: 30 EISs drawn from a 14-year period (1994-2008). The paper does not break results down by sector or year.",
+      "stated_by_authors": false,
+      "quote": "In this study, 30 EIA reports of development projects from various sectors were reviewed.",
+      "page": 2
+    },
+    {
+      "point": "Climate, greenhouse gases, emissions and fossil fuels are not mentioned, and corruption and bribery are not addressed directly. Undue influence appears only as consultants serving proponents. The full-text search for these terms found nothing.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Lee and Colley (1992) review package",
+      "what_it_is": "The hierarchical EIS quality review criteria (Occasional paper no. 24, EIA Centre, University of Manchester), used here as the base instrument.",
+      "page": 2
+    },
+    {
+      "name": "Appendix 1: abbreviated review criteria adapted for Bangladesh",
+      "what_it_is": "The full list of the 4 areas, categories and sub-categories used for grading, with the Bangladesh-specific additions marked *.",
+      "page": 7
+    },
+    {
+      "name": "Table 1: comparison between areas of EISs",
+      "what_it_is": "Grade distributions (A-F) for each of the four review areas across the 30 EISs.",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q1",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 35 of 38 passages, 3990 of 4254 words, from pages 1-7 of 7; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: limitation, defin, refers to, we understand, means, proxy, indicator, independen, consult, participat, climate, greenhouse, emission, corrupt, political, review agency, DOE, Department of Environment, transparen, accountab. Read as a result: page 2 (introduction paragraph on developing-country studies and Momtaz 2005), page 4 (Table 1 grade distributions) and page 5 (end of the recommendations and the acknowledgements: PhD project funded by the Australian Government's Endeavour Postgraduate Award). The only 'limitation' match outside the references is Appendix criterion 1.1.8 'Limitation of study' (page 7). No matches for climate, greenhouse, emission, corrupt or political. Page numbers are PDF pages (PDF page 2 = journal page 94)."
+}

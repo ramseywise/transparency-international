@@ -1,0 +1,469 @@
+{
+ "id": "bond-2024-eia-from-scratch",
+ "title": "What would environmental impact assessment look like if we started from scratch today? Designing bet",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1080/14615517.2024.2426117",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 31,
+  "passages_total": 91,
+  "words_given": 3989,
+  "words_total": 10757,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14
+  ],
+  "pages_total": 14,
+  "note": "selected by code: 31 of 91 passages, 3989 of 10757 words, from pages 1-9, 11-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Impact Assessment and Project Appraisal ISSN: 1461-5517 (Print) 1471-5465 (Online) Journal homepage: www.tandfonline.com/journals/tiap20 What would environmental impact assessment look like if we started from scratch today? Designing better EIA for developed neoliberal nations Alan Bond, Francois Pieter Retief, Reece Cronje Alberts, Claudine Roos, Dirk Cilliers & Jurie Moolman To cite this article: Alan Bond, Francois Pieter Retief, Reece Cronje Alberts, Claudine Roos, Dirk Cilliers & Jurie Moolman (2024) What would environmental impact assessment look like if we started from scratch today? Designing better EIA for developed neoliberal nations, Impact Assessment and Project Appraisal, 42:5, 410-422, DOI: 10.1080/14615517.2024.2426117"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "To link to this article: https://doi.org/10.1080/14615517.2024.2426117 © 2024 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group. Published online: 08 Nov 2024. Article views: 5079 Submit your article to this journal View related articles View Crossmark data Citing articles: 21 View citing articles Full Terms & Conditions of access and use can be found at https://www.tandfonline.com/action/journalInformation?journalCode=tiap20"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "IMPACT ASSESSMENT AND PROJECT APPRAISAL 2024, VOL. 42, NO. 5, 410–422 https://doi.org/10.1080/14615517.2024.2426117 What would environmental impact assessment look like if we started from scratch today? Designing better EIA for developed neoliberal nations Alan Bond a,b, Francois Pieter Retief b, Reece Cronje Alberts b, Claudine Roos b, Dirk Cilliers b and Jurie Moolman b aSchool of Environmental Sciences, University of East Anglia, Norwich, UK; bResearch Unit for Environmental Sciences and Management, North-West University, Potchefstroom, South Africa"
+  },
+  {
+   "chunk": 4,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "1. Introduction Environmental impact assessment (EIA) is under threat in many jurisdictions (albeit there is evidence for it being strengthened in others) (Fischer et al. 2023) – driven largely by neoliberalism (also known as free-market capitalism) (Mason 2014; Bond et al. 2020; Snow 2021). However, EIA was first developed and adopted under the United States National Environmental Policy Act (US Congress 1969) more than 50 years ago, before neoliberalism became the predominant political ideology. It is perhaps not a surprise, therefore, that a number of ‘weaknesses’ are currently recognised with EIA practice given its emergence during an era of environmentalism (Bond et al. 2020). It is therefore perhaps time to reflect on the cumulative consequences of these ‘weaknesses’ for the practice of EIA, which perhaps represent mis­ alignment with the contemporary political ideology rather than any specific weakness of design. It is also time to determine if there is a better way of evaluat­ ing future proposals to support sustainable decision- making. Considering Neurath’s analogy (as sum­ marised in Norton 2015, p. 64, after the German"
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "CONTACT Alan Bond alan.bond@uea.ac.uk School of Environmental Sciences, University of East Anglia, Norwich Research Park, Norwich NR4 7TJ, UK © 2024 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group. This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial-NoDerivatives License (http://creativecommons.org/licenses/by- nc-nd/4.0/), which permits non-commercial re-use, distribution, and reproduction in any medium, provided the original work is properly cited, and is not altered, transformed, or built upon in any way. The terms on which this article has been published allow the posting of the Accepted Manuscript in a repository by the author(s) or with their consent."
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "goals; to ignore this means continuing inefficiency through the pro­ duction of voluminous EIA Reports that simply cannot perform their intended function to inform decisions. of legal enforcement and some levels of basic trust in agencies with environmental responsibilities (albeit tempered by a recognition that these agencies often have limited resources to conduct their duties). In many contexts where EIA systems are less mature and there is a continuing need for capacity development (which we consider to reflect the majority of contexts), or in cases where impacts are transboundary, our proposals offer more of a future road map than a realistic propo­ sal for change. There is no structured method for any of the analysis in this paper – it represents a thought piece based on experience, perception and, probably, biases. It represents a suggestion that cannot necessa­ rily emerge from traditional review-based approaches as we are connecting issues to untested potential solu­ tions in this context. It is very much a conceptual suggestion, recognising that the specifics of imple­ mentation would be very different in any single juris­ diction – we would urge readers to view it in this way. Nevertheless, the credibility of all arguments made are supported by literature."
+  },
+  {
+   "chunk": 11,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2. Compelling arguments that EIA needs to change This section draws on the literature to highlight argu­ ments which, in the view of the authors, are compel­ ling arguments that might be used to influence political decision makers. It is not drawn on any"
+  },
+  {
+   "chunk": 15,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2.2. Reports are too dense/long It has long been considered that environmental impact assessment reports (or environmental impact state­ ments, EISs) are too long, making them hard to read and a poor basis for assimilation of information and/or evidence (Fairfax 1978; Miller 1981; Fernández et al. 2018). Even where regulations attempt to control the length of EISs, in practice those published are longer than specified limits, often by a considerable margin. For example, Lyles (2017) reports EISs in the United States being 700 pages in length on average, despite the Council on Environmental Quality (CEQ) regula­ tions limiting this to 150 pages, or 300 pages for EISs of ‘unusual scope or complexity’ (Council on Environmental Quality 2022, s.1502.7). In the UK,"
+  },
+  {
+   "chunk": 18,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "An EIA system that accommodates system 1 think­ ing is a radical departure from current expectations. For system 1 thinking, a decision maker is being asked to use their intuition as to whether a proposed devel­ opment is acceptable or not, rather than trying to per­ form calculations related to predictions of competing impact probabilities (Kahneman and Klein 2009). The challenge is how to facilitate system 1 thinking related to EIA evidence and still ensure the environmental implications are fully considered and significant nega­ tive impacts avoided."
+  },
+  {
+   "chunk": 23,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Political decision cycles are notoriously short – four to five years typically. This reflects a timescale that does not accommodate intergenerational impacts. ‘To the extent that existing theories have sought to explain inter­ temporal policy choices, they have tended to view the problem as one of electoral constraint: politicians seek­ ing re-election avoid costly investment in the long run when they fear near-term punishment at the polls’ (Jacobs 2008, p. 194). Political trade-offs at the point of decision-making subject to EIA is therefore inevita­ ble (Weston 2000; Gibson 2013a; Morrison-Saunders and Pope 2013; Glasson and Therivel 2019), with few decision makers willing to take decisions that reap benefits in the longer term. Underdal (2010) explains that this is caused by the notion that the ‘material self- interest of the present generation will therefore diverge significantly from those of future generations’ (Underdal 2010, p. 388). He goes on to say that this ‘extreme asymmetry with regard to both power and incentives generates a real risk that outcomes will fail to meet frequently invoked standards of intertemporal fairness and efficiency’ (Underdal 2010, p. 388). However, Jacobs argued that it is more nuanced than simply prioritising current over future generations, as ‘interest groups are in principle willing to accept short-run policy costs to avoid even larger long-run losses. They prefer, however, to address"
+  },
+  {
+   "chunk": 30,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Also, the need to radically change EIA is not a new argument. In the early days of EIA, limitations were already clear related to the extent to which prediction of environmental outcomes, subject to considerable uncertainty, were a reliable basis for decision-making. This led to a workshop convened in 1974 by the Scientific Committee on Problems of the Environment (SCOPE) which debated the early experiences with EIA (see Holling 1978; Munn 1979). Further extensive work­ shop deliberations by wide-ranging groups of practi­ tioners took place as a direct response to this early initiative and developed proposals for Adaptive Environmental Assessment and Management; this was radical enough to argue that ‘although the focus of this book is environmental assessment, its central message is that the process itself should be replaced’ (Holling 1978, p. 1). That the recommendations of such studies to deliver a more adaptive EIA process have not been implemented for the most part prob­ ably reflects political pushback driven by uncertain costs."
+  },
+  {
+   "chunk": 31,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The underlying issue with EIA stopping at the point of decision in most jurisdictions is therefore that devel­ opers have one-off costs associated with gaining deci­ sion consent, and no responsibility for future, unintended or unforeseen impacts. Costs associated with these impacts are then inevitably borne by society, either in terms of experiencing impacts, or in terms of public money derived from taxes being spent to mitigate these impacts. This is at odds with the ‘Polluter Pays Principle’."
+  },
+  {
+   "chunk": 34,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "(4) AI needs to be accommodated in a way that delivers the anticipated benefits at the same time as minimising the potential risks (issue 5). (5) EIA needs to deliver acceptable environmental changes for current and future generations rather than simply be a process (issues 1 and 6). 3. Strategies for achieving necessary change in EIA practice To deliver on the five conditions set out in Section 2.7, we have drawn on our experience to propose three strategies: an approach to facilitate better scoping in EIA, adoption of a satisficing approach associated with acceptable harm rules, and the imposition of an externalities tax that can fund a data hub and the means for environmental agencies to manage data and adaptively manage environmental outcomes. To an extent, deciding on these three strategies is already adopting an approach of satisficing (see Section 3.2) because it is based on approaches that the authors determine will work sufficiently well, rather than attempting the impossible task of optimising countless strategies based on systematic literature review and evaluating all of them against all five conditions. Table 1 indicates how these strategies would help to deliver on each of the required conditions of change, with sections 3.1–3.3 elaborating on how each strategy could work in practice. The strategies build on, or modify, existing EIA stages of the EIA processes (that is – we are not proposing a change to the stages which comprise the EIA process itself – just the manner in which some are conducted and a clearer integration with existing environmental regulations) and, for the purposes of brevity, the following text will only identify necessary changes to EIA practice that are required."
+  },
+  {
+   "chunk": 37,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3.1. Better scoping Issues with scoping have long been argued to plague the practice of EIA. In particular, the criticism that EIA Reports include unnecessary content on the impacts on environmental components which should have been scoped out. This was summarised in the 1996 International Effectiveness Study on EIA as ‘It is in narrowing these concerns down again – “closing the scoping diamond” to delete inconsequential or periph­ eral matters – where the difficulty occurs’ (Sadler 1996, p. 113). Hansen and Wood (2016), p. 1) concur by arguing that the ‘“received view” of scoping asserts that effectiveness is constrained by a failure to narrow the assessment focus’, with Snell and Cowell (2006), p. 359) explaining that, as a country example, in the UK ‘the tendency to scope issues in rather than exclude them reflects a pervasive concern for legal challenge, rather than environmental precaution’. That is, despite the fact that scoping was introduced specifically to"
+  },
+  {
+   "chunk": 40,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Our suggestion for encouraging developers and their consultants, and the decision makers (that typi­ cally have the final say over the scope in many jurisdic­ tions), to be more prepared to defend their scoping decisions is based around financial motivation (this is a specific recommendation that we make in section 3.3) and responsibility, that is, if a component is scoped in, then the developer should be mandated to pay an annual externality tax to an agency to enable them to manage the impact for the environmental component they have responsibility for (where such an agency exists – we would recommend one is established if not already in existence), or to the decision-maker where such an agency does not exist. Such a tax would be applied as long as the agency and/or deci­ sion maker deemed the impacts needed to be mana­ ged, so could extend into decommissioning periods and beyond. Over the decades in which EIA has been mandated in developed countries, considerable pro­ gress has been made in developing environmental legislation to control impacts to media such as air and water and, more recently, biodiversity through the application of Biodiversity No Net Loss, or Net Gain (BNG) rules (e.g. Bull and Brownlie 2017; Zu Ermgassen et al. 2021; Souza et al. 2023). Many coun­ tries are subject to water"
+  },
+  {
+   "chunk": 41,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "quality controls, for example, EU countries complying with the Water Framework Directive (European Parliament and the Council of the European Union 2000). This essentially means that a statutory agency will decide what level of dis­ charge to controlled waters is allowed in order to protect or improve the status of those waters. If the impacts on water are effectively controlled in this way, there is no need to include a chapter in the EIA Report outlining the significance of impacts. A decision maker can be confident that the impacts will have to be acceptable or other environmental licenses needed will not be forthcoming. A similar situation exists to an extent for air quality and increasingly for biodiver­ sity (as indicated above – the ideas are conceptual and so such situations can be created if they are not already in place)."
+  },
+  {
+   "chunk": 42,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "If a component is scoped out, then no annual externality tax is paid. To avoid developer’s simply scoping items out to avoid the externality tax, existing legal consequences would continue – such decisions would have to be defensible, and decision authorities should decide the final scope based on consultation with the responsible agencies. For the decision autho­ rities – where a component is scoped out, they have no further responsibility for monitoring in the future which is likely to be a significant incentive to scope appropriately. Thus, the developers will have a financial motivation to scope components out that will at least balance the financial risk of legal challenge against that decision, making them more likely to scope based on evidence rather than financial risk, thereby leading to shorter EIA Reports. Decision makers responsible for scoping would gain some tax income where they scope in an environmental compo­ nent, but will divest themselves of responsibility for post-approval monitoring where they scope out, which is likely to be a significant incentive to also scope on evidence rather than risk."
+  },
+  {
+   "chunk": 48,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "EIA is a decision-support tool and not a decision- making tool. This is an important distinction that underpins the role of EIA as a means of delivering evidence to decision makers to facilitate good deci­ sion-making. This approach can underpin one of the key reasons that EIA needs to change – namely that it often leads to jobs versus environment trade-offs that place politicians in unenviable positions. Nevertheless, in the decades since EIA was first legislated in many jurisdictions, there have been considerable develop­ ments in the understanding and management of some environmental media; in particular, water, air and biodiversity. The role of EIA for these media has largely been relegated to reaffirming standards that exist and proposing means of reducing any impacts. For these media, however, other environmental laws already place limits on what can be done, usually requiring consents from regulatory bodies. For a decision maker, it seems likely that a license granted to pollute air, water, or affect biodiversity means that regulatory bodies with responsibility for these media are formally indicating that these media can accom­ modate the environmental changes proposed. Fundamentally, following a satisficing approach, these components can be removed from the trade- off considerations. The agencies involved should be best placed to ensure environmental thresholds are not exceeded, and to manage consents over geogra­ phical"
+  },
+  {
+   "chunk": 49,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "the decision process, and that satisficing is appropriate where bounded ration­ ality exists or mixed scanning is appropriate decision theory. areas adaptively to accommodate changes. However, the reality often is that those same agencies are under-funded, and therefore fail to manage the environmental components they are tasked to manage as well as they would like (see section 3.3 for the solution to this problem). The proposal is that EIA simply need not report on the impacts for environ­ mental components which are already protected through other legislation, even when scoped into the EIA. This should dramatically reduce the size of EISs and be more likely to facilitate system 1 thinking when making decisions."
+  },
+  {
+   "chunk": 50,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3.3. Externality tax funding a data hub and ensuring adaptive management To ensure that AI can work effectively, and to properly ensure environmental media are protected to a sustainable level, there is a need to ensure a credible, up-to-date dataset. This is far from a trivial undertaking as it requires acquisition of compatible data for each environmental component included in EIA regulations. These vary by country but, as an exam­ ple, in the European Union (EU), the list of environ­ mental components for which environmental impacts have to be predicted include: water; air; biodiversity; landscape, human health; population; soil; land; cul­ tural heritage; climate; material assets (European Parliament and the Council of the European Union 2014). The vision here is for all research on environmental components to be uploaded to centralised databases that are validated and managed by central agencies. This would require an obligation to provide data, and rely on those agencies having the resources to manage the datasets over the long-term. There are precedents, however, with the Crown Estate in England being a notable example as the licensing authority for"
+  },
+  {
+   "chunk": 56,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Figure 1 sets out a decision tree that sets out how scoping and the externality tax should work together. 4. Conclusions This paper has been written based on the premise that, if EIA were to be invented today, it would look different to the process that has been undeniably valuable and which has spread around the world. Taking concerns with the existing process that at times threaten its very existence, some key approaches have been suggested which lead to a streamlined process that will be easier for decision makers to engage with, but that will provide the additional benefits of delivering adaptive environ­ mental management through better funded agen­ cies, and will prevent incremental environmental losses which are inevitably the result of political trade-offs in the face of bewildering levels of often conflicting environmental data. Recognising that democratically-elected decision makers may be uncomfortable with what may be seen as relinquish­ ing decision authority (for example, where a statutory agency refuses to grant a license to dis­ charge emissions to air or water, or to allow biodi­ versity loss in a specific location), such a system would need to ensure that call-in powers existed, such that Governments could override the satisficing approaches where national interest was felt to be jeopardised. This is no different than call-in processes that exist in many jurisdictions already to elevate decision-making from local to central Government."
+  },
+  {
+   "chunk": 57,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "We recognise that suggestions in this paper will be uncomfortable for many EIA practitioners. However, the intention is not to undermine the excellent evaluation work that has, for many years, contributed to environmental decision-making. Rather the intent is to recognise the realities of political decision-making, which is to accept the cog­ nitive limitations of decision makers as well as the time and resource constraints under which they operate – and also the political lobbying they experi­ ence. The proposals remove some environmental components from trade-off consideration, potentially requiring a far stronger case to be made to justify socio-economic gains against environmental losses for the fewer environmental components that would be considered in an Environmental Impact Statement."
+  },
+  {
+   "chunk": 60,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Disclosure statement No potential conflict of interest was reported by the author(s). ORCID Alan Bond http://orcid.org/0000-0002-3809-5805 Francois Pieter Retief http://orcid.org/0000-0001-7164- 9593 Reece Cronje Alberts http://orcid.org/0000-0001-6840- 4405 Claudine Roos http://orcid.org/0000-0002-6290-6129 Dirk Cilliers http://orcid.org/0000-0001-9777-0463 Jurie Moolman http://orcid.org/0000-0003-4848-5871 References Alberts RC, Retief FP, Roos C, Cilliers DP. 2023. Three decades of EIA streamlining: lessons from South Africa. Impact Assess Project Appraisal. 41(3):205–211. doi: 10.1080/ 14615517.2023.2173852 . Arts J. 1998. EIA follow-up. On the role of ex post evaluation in environmental impact assessment. Groningen: GeoPress."
+  },
+  {
+   "chunk": 66,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Commission of the European Communities. 1997. Update of 5-years EIA report, review of the implementation of directive 85/337/EEC, covering the time-period from 1990 to the end of 1996, and undertaken on the Commission’s own initiative. Brussels: Commission of the European Communities, Directorate General XI. Commission of the European Communities. 2003. Report from the commission the European parliament and the council on the application and effectiveness of the EIA directive (directive 85/337/EEC as amended by directive 97/11/EC): how successful are the member states in imple­ menting the EIA directive. Brussels: Commission of the European Communities. 133. Council on Environmental Quality. 2022. National environ­"
+  },
+  {
+   "chunk": 70,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Alberts R, Jiricka-Pürrer A. 2023. Simplification of environ­ mental and other impact assessments–results from an international online survey. Impact Assess Project Appraisal. 41(3):181–189. doi: 10.1080/14615517.2023. 2198839 . Frost R. 1997. EIA monitoring and audit. In: Weston J, editor. Planning and environmental impact assessment in prac­ tice. Harlow): Pearson Education Limited; p. 141–164. Gibson RB. 2013a. Avoiding sustainability trade-offs in envir­"
+  },
+  {
+   "chunk": 73,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "nity impact mitigation. Risk Perspect Environ Impact Assess. 9:99–112. Hansen E, Wood G. 2016. Understanding EIA scoping in practice: a pragmatist interpretation of effectiveness. Environ Impact Assess Rev. 58:1–11. doi: 10.1016/j.eiar. 2016.01.003 . Hellström T, Jacob M. 1996. Uncertainty and values: the case of environmental impact assessment. Knowl Policy. 9 (1):70–84. doi: 10.1007/BF02832234 . HM Government. 2023. Levelling-up and regeneration act"
+  },
+  {
+   "chunk": 79,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "A comparative analysis on how different governance con­ texts may influence strategic environmental assessment. Environ Impact Assess Rev. 72:79–87. doi: 10.1016/j.eiar. 2018.05.010 . Morgan RK. 2012. Environmental impact assessment: the state of the art. Impact Assess Project Appraisal. 30 (1):5–14. doi: 10.1080/14615517.2012.661557 . Morrison-Saunders A, Arts J, Bond A, Pope J, Retief F. 2021. Reflecting on, and revising, international best practice principles for EIA follow-up. Environ Impact Assess Rev. 89:106596. doi: 10.1016/j.eiar.2021.106596 . Morrison-Saunders A, Pope J. 2013. Conceptualising and managing trade-offs in sustainability assessment. Environ Impact Assess Rev. 38:54–63. doi: 10.1016/j.eiar.2012.06.003 . Morrison-Saunders A, Pope J, Gunn JAE, Bond A, Retief F."
+  },
+  {
+   "chunk": 80,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "2014. Strengthening impact assessment: a call for integra­ tion and focus. Impact Assess Project Appraisal. 32(1):2–8. doi: 10.1080/14615517.2013.872841 . Munn RE, editor 1979. Environmental impact assessment (scope 5). Chichester: John Wiley & Sons. Nilsson M, Dalkmann H. 2001. Decision making and strategic environmental assessment. J Env Assmt Pol Mgmt. 3 (3):305–327. doi: 10.1142/S1464333201000728 . Nooteboom SG, Teisman GR. 2003. Sustainable develop­"
+  },
+  {
+   "chunk": 84,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Roos C, Cilliers DP. 2023. Gaining a deeper understanding of the psychology underpinning significance judgements in environmental impact assessment (EIA). Impact Assess Project Appraisal. 41(4):250–262. Ross D. 2018. Environmental impact communication: cape wind EIS, 2001–2015. J Tech Writ Commun. 48(2):222–249. doi: 10.1177/0047281617706910 . Sadler B. 1996. International study of the effectiveness of envir­ onmental assessment final report - environmental assess­ ment in a changing world: evaluating practice to improve performance. Ottawa): Minister of Supply and Services Canada 248. Sandfort R, Uhlhorn B, Geißler G, Lyhne I, Jiricka-Pürrer A."
+  },
+  {
+   "chunk": 89,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "scoping of alternatives 32. Netherlands: Commission for Environmental Impact Assessment. Weston J. 2000. EIA, decision-making theory and screening and scoping in UK practice. J Environ Plann Manag. 43 (2):185–203. doi: 10.1080/09640560010667 . Williams A, Dupuy K. 2017. Deciding over nature: corruption and environmental impact assessments. Environ Impact Assess Rev. 65:118–124. doi: 10.1016/j.eiar.2017.05.002 . Wood C. 2003. Environmental impact assessment: a comparative review. Edinburgh: Prentice Hall. Wood C, Dipper B, Jones C. 2000. Auditing the assessment of the environmental impacts of planning projects. J Environ Plann Manag. 43(1):23–47. doi: 10.1080/09640560010757 . Wood G, Becker J. 2005. Discretionary judgement in local planning authority decision-making: screening develop­ ment proposals for environmental impact assessment. J Environ Plann Manag. 48(3):349–371. doi: 10.1080/ 09640560500067467 . World Bank. 1999. World bank environmental assessment sourcebook: update 25 ‘environmental management plans’. (WA) (DC): World Bank. Zu Ermgassen SOSE, Marsh S, Ryland K, Church E, Marsh R,"
+  },
+  {
+   "chunk": 90,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Bull JW. 2021. Exploring the ecological outcomes of man­ datory biodiversity net gain using evidence from early-adopter jurisdictions in England. Conserv Lett. 14 (6). doi: 10.1111/conl.12820."
+  }
+ ]
+}

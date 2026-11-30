@@ -1,0 +1,173 @@
+{
+  "id": "iaia-acerbi-20marcelo-20-20eia-20systems-20in-20latin-20america-20and",
+  "citation": {
+    "authors": [
+      "Marcelo Acerbi",
+      "Ernesto Sánchez-Triana",
+      "Santiago Enríquez",
+      "Ruth Tiffer-Sotomayor",
+      "Ana Luisa Gomes Lima",
+      "Katharina Siegmann",
+      "Pilar Clemente-Fernandez",
+      "Nyaneba E. Nkrumah"
+    ],
+    "year": 2014,
+    "title": "Environmental Impact Assessment Systems in Latin America and the Caribbean",
+    "venue_or_publisher": "IAIA14 Conference Proceedings, 34th Annual Conference of the International Association for Impact Assessment, Viña del Mar, Chile (authors: Environment Unit, LAC Region, The World Bank)",
+    "doi_or_url": "https://conferences.iaia.org/2014/IAIA14-final-papers/Acerbi,%20Marcelo.%20%20EIA%20systems%20in%20Latin%20America%20and%20the%20Caribbean.pdf",
+    "type": "conference paper",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How the formal EIA systems of 22 Latin American and Caribbean countries differ from each other and from the US NEPA model, stage by stage (institutional lead, screening, scoping, participation, alternatives, evaluation criteria, follow-up), and what that means for whether EIA protects the environment or is just red tape.",
+  "data": "EIA laws and regulations in force in 22 LAC countries (Argentina, Belize, Bolivia, Brazil, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, Grenada, Guatemala, Guyana, Haiti, Honduras, Mexico, Nicaragua, Panama, Paraguay, Peru, El Salvador, Uruguay, Venezuela), listed in Annex 1, compared with US NEPA (40 C.F.R. 1500-1508). Based on a World Bank comparative matrix prepared in 2007 and updated to 2013. National level only.",
+  "method": "A desk comparison of legal texts. For each stage of EIA the paper records what the law requires and reports the share of countries with each feature (for example % with no explicit evaluation criteria). It then puts forward hypotheses, which it says still need testing country by country. It did not measure EIA practice or outcomes.",
+  "definitions": [
+    {
+      "term": "EIA (NEPA conception)",
+      "definition": "A process to open decision making to public scrutiny, helping officials decide on the basis of environmental consequences.",
+      "quote": "under NEPA, EIA could be described as a process to open up decision making to public scrutiny (Ortolano and others 1987).",
+      "page": 1
+    },
+    {
+      "term": "Screening (NEPA)",
+      "definition": "The steps that identify significant effects, through an EA, an EIS, a FONSI or a categorical exclusion. Significance depends on context and intensity.",
+      "quote": "The two variables that determine significance of project’s impacts are context and intensity.",
+      "page": 2
+    },
+    {
+      "term": "Screening (LAC)",
+      "definition": "Mostly list-based. Countries differ in how much discretion the agency has to expand, narrow or interpret the list.",
+      "quote": "In LAC, screening is based mostly on the use of lists that indicate which projects are subject to an EIA.",
+      "page": 2
+    },
+    {
+      "term": "Conflict of interest in EIA",
+      "definition": "The developer hires the consultant who prepares the EIA.",
+      "quote": "In Latin America, project developers are responsible for hiring the consultant who prepares the EIA, resulting in a clear conflict of interests.",
+      "page": 3
+    },
+    {
+      "term": "Role of the authority (LAC model)",
+      "definition": "The authority acts as an evaluator that checks the developer's EIA against legal requirements. It does not lead the assessment.",
+      "quote": "the environmental authority acts as an evaluator that assesses whether the proposed project satisfies the criteria for obtaining an environmental license",
+      "page": 2
+    },
+    {
+      "term": "Federal actions (NEPA)",
+      "definition": "Actions that require the approval of a federal agency (footnote 5).",
+      "quote": "Federal actions are defined as those that require the approval of a governmental agency at the federal level.",
+      "page": 1
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Quality of the EIA system / safeguards",
+      "indicator": "Share of countries whose EIA laws contain specific provisions: consultant qualifications (64%), a consultant registry (55%), cumulative impact assessment (36%), evaluation of alternatives (68%), environmental management plans (95%), no explicit evaluation criteria (41%)",
+      "quote": "64% have adopted legal provisions stating the qualifications and/or expertise that the consultant must have in order to ensure adequate preparation of EIA documents.",
+      "page": 3
+    },
+    {
+      "concept": "Meaningful public participation and transparency",
+      "indicator": "Legal provisions on participation stages, public hearings (mandatory 23%, optional 41%, absent 36%) and access to information (all information 22%, final EIS only 40%, summary only 14%, no provision 10%)",
+      "quote": "in 23% of the countries, public hearings are mandatory, at least for one category of EIA.",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Discretion in screening is linked with error, unequal treatment and opportunities for illegal influence on decisions (asserted, without a citation in the text).",
+      "quote": "the use of discretionary criteria has been found to be more closely associated with increased probability of error, unequal treatment of similar projects, and opportunities for illegally influencing the decisions taken by authorities",
+      "page": 2
+    },
+    {
+      "claim": "Developers who hire consultants have an incentive to buy minimal, approval-oriented EIAs. Rules on consultant qualifications create barriers to entry but do not change those incentives.",
+      "quote": "Developers may therefore have incentives to hire a consultant who will do the bare minimum to meet the legal requirements and instead focus on overcoming any potential objections to the project.",
+      "page": 3
+    },
+    {
+      "claim": "The decision-maker has wide discretion in every country studied. In 41% of countries there are no explicit evaluation criteria.",
+      "quote": "In all cases, the decision maker has significant discretionary powers to decide whether the EIA is valid or not, and the decision to approve the EIA is based on the official’s own interpretations or views.",
+      "page": 4
+    },
+    {
+      "claim": "In 14% of countries the proponent proposes the terms of reference and so sets the EIA's scope. Where officials draft the terms of reference, they depend on the individuals' discretion.",
+      "quote": "In 14% of the countries, the proponent submits a proposal for the ToR and thereby defines the EIA’s scope.",
+      "page": 3
+    },
+    {
+      "claim": "In Argentina, Panama and Peru, sector agencies rather than environmental agencies have a lead role in awarding environmental licences.",
+      "quote": "In some cases—such as Argentina, Panama, and Peru—other sector agencies (rather than environmental ones) have a lead role awarding environmental licenses.",
+      "page": 2
+    },
+    {
+      "claim": "Participation is legally required in all 22 countries, but it is mostly late: people are told of decisions already made, and the input may not influence the decision.",
+      "quote": "All 22 countries reviewed in this paper legally require some form of public participation during the EIA process, although in most such consultations, participants are only notified about decisions that have already been made.",
+      "page": 3
+    },
+    {
+      "claim": "Alternatives are mostly evaluated to confirm a choice already made. Most countries rarely monitor impacts after the licence is issued, mainly for lack of resources.",
+      "quote": "most countries rarely monitor the action’s impacts after the corresponding license or permit has been issued. This is due mainly to lack of resources.",
+      "page": 5
+    },
+    {
+      "claim": "Hypothesis: EIA in LAC has become a de facto substitute for conservation regulation, pollution regulation and land-use planning, which places too heavy a burden on it. The authors recommend a broader policy framework to make EIA more effective.",
+      "quote": "by focusing on the environmental impacts of specific projects, EIA has become a “de facto substitute” for biodiversity conservation regulations, pollution control regulations, and effective land-use planning.",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Only laws and regulations specific to EIA are analysed. Separate policy instruments (for example access-to-information laws) and subnational systems are excluded.",
+      "stated_by_authors": true,
+      "quote": "this analysis does not cover the subnational level for those countries having federal administrations.",
+      "page": 1
+    },
+    {
+      "point": "The results are hypotheses with preliminary support and still need testing country by country.",
+      "stated_by_authors": true,
+      "quote": "Both hypotheses should be tested through in-depth analysis at the country level.",
+      "page": 5
+    },
+    {
+      "point": "The paper reviews law on paper, not practice. The link between discretion and illegal influence is asserted without evidence or a citation in the text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The abstract says twenty countries; the body and footnote 3 say 22. Some percentage breakdowns do not sum to 100% (for example interagency consultation 60/18/18; access to information 22/40/14/10).",
+      "stated_by_authors": false,
+      "quote": "a comparative analysis of the Environmental Impact Assessment (EIA) Systems adopted by twenty Latin American countries",
+      "page": 1
+    },
+    {
+      "point": "Footnote 1: the views are the authors' and not the World Bank's.",
+      "stated_by_authors": true,
+      "quote": "do not necessarily reflect the views of the International Bank for Reconstruction and Development/The World Bank",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Comparative Matrix of Environmental Impact Assessment Systems in Latin America (Tiffer and others, 2014)",
+      "what_it_is": "World Bank poster/matrix comparing EIA systems in the region (2007, updated to 2013); the basis of the paper",
+      "page": 1
+    },
+    {
+      "name": "Annex 1 – Legislation Consulted in Preparing this Paper",
+      "what_it_is": "Country-by-country list of the EIA laws and decrees used, including Peru (Law 27446, Law 29968 creating SENACE, Legislative Decree 1078, DS 019-2009-MINAM)",
+      "page": 5
+    },
+    {
+      "name": "Espinoza and Alzina (eds.) 2001; Astorga 2006",
+      "what_it_is": "Earlier comparative studies of EIA in Latin America/Central America",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 35 of 52 passages, 3638 of 4922 words, from pages 1-6 of 6; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, captur, illegal, influenc, independ, effective, climat, emission, greenhouse, Peru, Indonesia, defin, refers to, means, indicator, limitation. As a result, read additional passages on p.1 (footnotes 2-3: basis matrix and country list), p.2 (EIA as licensing tool, NEPA institutional lead), p.3 (all blocks), p.4-5 (all body blocks and references) and Annex 1 Peru entries (p.6). No mention of corruption, regulatory capture, climate, emissions or Indonesia was found. The only Peru content is the sector-agency licensing note (p.2) and the Annex 1 legislation."
+}

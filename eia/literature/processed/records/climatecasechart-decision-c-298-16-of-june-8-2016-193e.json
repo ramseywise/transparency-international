@@ -1,0 +1,54 @@
+{
+  "id": "climatecasechart-decision-c-298-16-of-june-8-2016-193e",
+  "citation": {
+    "authors": [],
+    "year": 2016,
+    "title": "Decision C-298/16 of June 8, 2016",
+    "venue_or_publisher": "Climate Litigation Database (climatecasechart.com), case entry for Colombia",
+    "doi_or_url": "https://www.climatecasechart.com/document/decision-c-298-16-of-june-8-2016_193e",
+    "type": "web landing page (litigation database case entry); the judgment itself was not saved",
+    "peer_reviewed": "no"
+  },
+  "question": "Not stated. This is a database landing page. The metadata description says citizens challenged the constitutionality of articles 20 and 173 of Colombia's Law 1753 of 2015, which included rules allowing mining in páramo ecosystems.",
+  "data": "Not stated. This is a landing page for a court case.",
+  "method": "Not stated. This is a landing page for a court case.",
+  "definitions": [],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "Page metadata (not the body text) describes the case: citizens challenged Law 1753 of 2015 articles that allowed mining in páramos and gave the mining authority an 'indefinite' power to mark out strategic mining areas. The outcome of the case is not stated on the saved page.",
+      "quote": "A group of citizens filed a lawsuit challenging the constitutionality of (among others) articles 20 and 173 of Law 1753 of 2015.",
+      "page": "page metadata (description field)"
+    },
+    {
+      "claim": "The plaintiffs' argument (not a finding of the court) was that páramos help to mitigate climate change because they are carbon sinks and supply 70% of Colombia's water.",
+      "quote": "Plaintiffs argued that páramos play a vital role in mitigating climate change, since they are natural carbon sinks and provide 70% of Colombian water supply.",
+      "page": "page metadata (description field)"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The saved source is only a 44-word database landing page (navigation and section headings). The judgment is linked ('Decision C-298/16 of June 8, 2016 - judgment') but was not saved. The court's reasoning, its holding and anything on EIA, licensing, participation or corruption cannot be assessed from this source.",
+      "stated_by_authors": false,
+      "quote": "Each case in our database can contain one or more documents.",
+      "page": "Documents"
+    },
+    {
+      "point": "The case summary in the metadata description is cut off mid-word, so the summary is incomplete.",
+      "stated_by_authors": false,
+      "quote": "Claimants asserted that allowing mining activities in these areas will signific",
+      "page": "page metadata (description field)"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Climate Litigation Database (climatecasechart.com)",
+      "what_it_is": "Database of climate litigation cases. This entry links to the judgment document: https://www.climatecasechart.com/documents/decision-c-298-16-of-june-8-2016-judgment_adf9",
+      "page": "Documents"
+    }
+  ],
+  "relevant_to": [
+    "Q4"
+  ],
+  "pages_read": "whole source (44 words). The saved page is only a landing page: a breadcrumb plus two section headings, with no legal text. I searched the full text file for: impact, corrup, defin, consult, particip, limitation, environment. Matches were only in URLs and in the page's metadata description field. I read the description and the outbound links. There are no definitions, proxies or EIA content. To use this case, fetch the linked judgment."
+}

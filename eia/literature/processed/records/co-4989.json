@@ -1,0 +1,126 @@
+{
+  "id": "co-4989",
+  "citation": {
+    "authors": [
+      "M. Sreenivasulu"
+    ],
+    "year": null,
+    "title": "A Study on the Effectiveness of Environmental Impact Assessment (EIA) in India",
+    "venue_or_publisher": "Not stated in the text; downloaded from ajeee.co.in (AJEEE journal site)",
+    "doi_or_url": "https://ajeee.co.in/index.php/ajeee/article/download/6110/4989",
+    "type": "journal article (short qualitative review)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How effective India's EIA system is: its legal and institutional framework, how it works in practice, its main problems, and how to improve it.",
+  "data": "Secondary data only: research articles, government reports and policy documents, and case studies (Polavaram, Sardar Sarovar Dam, Vizhinjam seaport, Aravalli mining). No period or sample size is given.",
+  "method": "A qualitative analysis of secondary sources, with a SWOT analysis and illustrative case studies. No systematic criteria for effectiveness or report quality are set out.",
+  "definitions": [
+    {
+      "term": "Environmental Impact Assessment (EIA)",
+      "definition": "An environmental governance tool that identifies, predicts and evaluates the likely impacts of proposed projects before a decision is made.",
+      "quote": "Environmental Impact Assessment (EIA) is a vital environmental governance instrument used to identify, predict, and evaluate the potential environmental impacts of proposed development projects prior to decision-making.",
+      "page": 1
+    },
+    {
+      "term": "EIA stages (India)",
+      "definition": "Screening, scoping, impact assessment, public hearing, appraisal by an expert committee, decision-making and monitoring.",
+      "quote": "Screening Determines whether a project requires EIA Scoping Identifies key environmental issues Impact Assessment Predicts environmental consequences Public Hearing Gathers opinions of affected communities Appraisal Expert committee evaluates the project",
+      "page": 2
+    },
+    {
+      "term": "Monitoring (follow-up)",
+      "definition": "The stage after approval that checks the project complies.",
+      "quote": "Monitoring Ensures compliance after approval",
+      "page": 2
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Poor EIA report quality / low credibility",
+      "indicator": "Baseline data that is out of date or inaccurate; reliance on secondary data or short-term studies",
+      "quote": "investigations revealed that baseline environmental data were either outdated or inaccurately represented.",
+      "page": 4
+    },
+    {
+      "concept": "Limited public participation",
+      "indicator": "Information not shared widely enough, language barriers, procedural constraints",
+      "quote": "public participation, a key component of EIA, is frequently limited due to inadequate dissemination of information, language barriers, or procedural constraints",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Conflict of interest enters at the report-preparation stage, because the project proponent hires the consultants who write the report.",
+      "quote": "poor quality of EIA reports, often prepared by consultants hired by project proponents, leading to potential conflicts of interest.",
+      "page": 4
+    },
+    {
+      "claim": "Political and economic pressures are named as a limitation, and political interference and industrial pressure as threats, in the SWOT analysis.",
+      "quote": "Threats Technological advancements Political interference Public participation Industrial pressure",
+      "page": 3
+    },
+    {
+      "claim": "The Sardar Sarovar Dam case is presented as showing how political and development pressures can influence environmental decisions.",
+      "quote": "demonstrating how political and developmental pressures can influence environmental decision-making.",
+      "page": 4
+    },
+    {
+      "claim": "Mining in the Aravalli Range was approved despite questionable EIA reports, which raises concerns about the integrity of EIA documents.",
+      "quote": "mining projects in ecologically sensitive areas, such as those in the Aravalli Range, have often been approved despite questionable EIA reports.",
+      "page": 4
+    },
+    {
+      "claim": "Weak monitoring and enforcement after clearance turn EIA into a procedural formality.",
+      "quote": "undermines the preventive purpose of EIA and reduces it to a procedural formality rather than a substantive environmental protection tool.",
+      "page": 5
+    },
+    {
+      "claim": "Changes to the draft EIA notification are criticised for weakening public consultation and allowing clearance after a project has already started (retrospective clearance).",
+      "quote": "Critics argue that certain regulatory changes may dilute the role of public consultation and allow retrospective clearances, thereby weakening environmental safeguards.",
+      "page": 5
+    },
+    {
+      "claim": "Overall, the framework is sound but weakly carried out. The limits on effectiveness are enforcement, participation, delays, monitoring and report quality.",
+      "quote": "Research indicates that while the framework is robust, gaps in execution hinder effectiveness.",
+      "page": 3
+    },
+    {
+      "claim": "Lack of transparency in decision-making is listed as a key issue for effectiveness, next to limited expertise and inadequate baseline data.",
+      "quote": "Lack of transparency in  decision-making Limited technical expertise  Inadequate baseline data  Weak post-clearance  compliance",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Uses secondary sources and a qualitative approach only. It sets out no effectiveness criteria, no sample and no systematic evidence. The case-study claims are not cited in the text.",
+      "stated_by_authors": false,
+      "quote": "This study is based on secondary data",
+      "page": 2
+    },
+    {
+      "point": "Recommends independent review mechanisms but does not analyse how independent the appraisal body or the MoEFCC is.",
+      "stated_by_authors": false,
+      "quote": "ensuring independent review mechanisms, and enhancing public participation are essential steps",
+      "page": 5
+    },
+    {
+      "point": "Covers India only, with no Peru or Indonesia content. It does not treat climate or fossil-fuel emissions, beyond the ministry's name.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Reference list (12 items)",
+      "what_it_is": "Includes Paliwal 2006 (EIA Review), Rajvanshi 2003 (IAPA), CSE 2018 Environmental Clearance and Compliance Report, IAIA 2015 principles, and MoEFCC Draft EIA Notification 2020",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "whole source (1781 words). The chunk file covered all 22 passages and pages 1-7, so no full-text search was needed. The fields left empty (year, venue, climate treatment, Peru or Indonesia) are left empty after reading the whole text."
+}

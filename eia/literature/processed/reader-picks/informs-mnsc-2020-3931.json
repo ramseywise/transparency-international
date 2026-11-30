@@ -1,0 +1,472 @@
+{
+ "id": "informs-mnsc-2020-3931",
+ "title": "Corporate Political Connections and Favorable Environmental Regulatory Enforcement",
+ "kind": "pdf",
+ "url": "https://pubsonline.informs.org/doi/10.1287/mnsc.2020.3931",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 40,
+  "passages_total": 160,
+  "words_given": 3991,
+  "words_total": 14778,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   12,
+   14,
+   15,
+   16,
+   17,
+   19,
+   20,
+   21,
+   22
+  ],
+  "pages_total": 23,
+  "note": "selected by code: 40 of 160 passages, 3991 of 14778 words, from pages 1-6, 9, 12, 14-17, 19-22 of 23; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "opening"
+   ],
+   "text": "This article was downloaded by: [181.215.202.20] On: 11 March 2021, At: 06:40 Publisher: Institute for Operations Research and the Management Sciences (INFORMS) INFORMS is located in Maryland, USA Management Science Publication details, including instructions for authors and subscription information: http://pubsonline.informs.org Corporate Political Connections and Favorable Environmental Regulatory Enforcement Amanda Heitz, Youan Wang, Zigan Wang To cite this article: Amanda Heitz, Youan Wang, Zigan Wang (2021) Corporate Political Connections and Favorable Environmental Regulatory Enforcement. Management Science"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "lists_and_datasets",
+    "opening"
+   ],
+   "text": "Published online in Articles in Advance 10 Mar 2021 . https://doi.org/10.1287/mnsc.2020.3931 Full terms and conditions of use: https://pubsonline.informs.org/Publications/Librarians-Portal/PubsOnLine-Terms-and-Conditions This article may be used only for the purposes of research, teaching, and/or private study. Commercial use or systematic downloading (by robots or other automatic processes) is prohibited without explicit Publisher approval, unless otherwise noted. For more information, contact permissions@informs.org. The Publisher does not warrant or guarantee the article’s accuracy, completeness, merchantability, fitness for a particular purpose, or non-infringement. Descriptions of, or references to, products or publications, or inclusion of an advertisement in this article, neither constitutes nor implies a guarantee, endorsement, or support of claims made of that product, publication, or service."
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Copyright © 2021, The Author(s) Please scroll down for article—it is on subsequent pages With 12,500 members from nearly 90 countries, INFORMS is the largest international association of operations research (O.R.) and analytics professionals and students. INFORMS provides unique networking and learning opportunities for individual professionals, and organizations of all types and sizes, to better understand and use O.R. and analytics tools and methods to transform strategic visions and achieve better outcomes. For more information on INFORMS, its publications, membership, or meetings visit http://www.informs.org"
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Received: November 11, 2019 Revised: August 21, 2020 Accepted: October 30, 2020 Published Online in Articles in Advance: March 10, 2021 https://doi.org/10.1287/mnsc.2020.3931 Copyright: © 2021 The Author(s) History: Accepted by Colin Mayer for the Special Issue of Management Science: Business and Climate Change. Open Access Statement: This work is licensed under a Creative Commons Attribution 4.0 International License. You are free to copy, distribute, transmit and adapt this work, but you must attribute this work as “Management Science. Copyright © 2021 The Author(s). https://doi.org/10.1287/mnsc.2020.3931, used under a Creative Commons Attribution License: https://creativecommons.org/licenses/by/4.0/.” Supplemental Material: The data ﬁles and online appendix are available at https://doi.org/10.1287/"
+  },
+  {
+   "chunk": 7,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations"
+   ],
+   "text": "Major media also reported that the former Oklahoma Senator engaged in a favorable rent deal with the wife of an energy lobbyist, favored procorporate energy policies, and eventually, resigned amid many ethical scandals suggesting that he favored corporate interests.3 Although Pruitt left ofﬁce before he could be found guilty of any ethical violations, during his term, one of the three largest energy companies that donated to him did not pay a single dollar toward environmental penalties for the ﬁrst time in the past two decades, and a second had its ﬁnes reduce by half.4"
+  },
+  {
+   "chunk": 11,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "We focus our analysis on the regulation of the Clean Air Act (CAA). The act was ﬁrst passed in 1963 to regulate the emissions from stationary and mobile sources. As part of the CAA, the EPA sets National Ambient Air Quality Standards (NAAQS) for six pollutants, referred to as criteria gasses, considered harmful to public health and theenvironment.11 The importance of clean air is well documented and has been found to lead to a variety of health and environmental beneﬁts.12 However, the costs associated with obtaining clean air can be substantial. Policy makers must balance the negative externalities associated with pollution with their potential to create jobs, increase economic activity, and lead to positive economic spillovers (Greenstone et al. 2010)."
+  },
+  {
+   "chunk": 13,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "We focus our analysis on two different stages of the enforcement process. First, we examine EPA investigations into ﬁrms potentially violating the Clean Air Act. Next, we examine the enforcement actions and their associated penalties. Because the EPA has limited resources, cannot monitor all ﬁrms in real time, and cannot investigate all potential violations, the agency has considerable discretion over the investigations it launches and when to enforce the regulation. Depending on agency resources, its own expectation of success, and whether the particular enforcement action requested best ﬁts the agency’s overall policies, the EPA has the ability to choose whether to launch an investigation and subsequently enforce the regulation (Heckler v. Chaney, 470 U.S. 821 (1985) as discussed in detail in Section 2.1). If the EPA uniformly enforces the Clean Air Act, we would not expect to see differences in EPA investigations or enforcement between ﬁrms with and without political connections."
+  },
+  {
+   "chunk": 16,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "Even if a politician can inﬂuence the regulatory process, he may not uniformly exert his inﬂuence for all ﬁrms. We propose that ﬁrms most likely to be valuable to politicians receive preferential regulatory enforcement. Theory models of regulation show that politicians are generally assumed to maximize their probability of reelection (Stigler 1971, Peltzman 1976)"
+  },
+  {
+   "chunk": 18,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "To our knowledge, only three other studies examine selective EPA enforcement. Shive and Forster (2019) show that CAA enforcement is not uniform for public and private ﬁrms; however, they leave unexplained what drives their ﬁndings. Mixon (1995) and Gulen and Myers (2017) examine selective EPA enforcement at the state level; however, they focus on its beneﬁt to politicians rather than on regulated ﬁrms. Mixon (1995) shows that carbon emissions violations are not issued uniformly across states, and Gulen and Myers (2017) show that the EPA does not uniformly enforce the Clean Water Act in battleground states. These papers suggest that politicians encourage regulators to selectively enforce regulation to boost their chances of reelection; still, we know little about what drives this selective enforcement at the ﬁrm level or whether ﬁrms themselves can exert inﬂuence."
+  },
+  {
+   "chunk": 27,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "By designating funding, Congress directly inﬂuences agency employment, thereby directly impacting employee career prospects, as well as the resources available to enforce the regulation. The model proposed by Weingast (1984) shows that agency funding serves as a mechanism for politicians to reward (or punish) agencies for decisions that increase (or decrease) their constituencies. Finally, congressional oversight functions as a mechanism for inﬂuence. Oversight can formally occur when a committee holds a public hearing on an agency’s implementation of a federal program within the committee’s jurisdiction. However,lessformaloversightismorepervasive,which occurs when committee staff members communicate with high-ranking agency staff (Lazarus 1991)."
+  },
+  {
+   "chunk": 33,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "4. Data Sources and Variables 4.1. Variables of EPA Enforcement Actions The EPA’s Integrated Compliance Information System (ICIS) for Federal Civil Enforcement Case Data contains the data for all administrative and judicial cases starting in 1980, and we focus our analysis on those relating to the CAA. Each case’s ﬁling date signals the initiation of an EPA investigation, and we compute total the number of investigations each ﬁrm has in a given year (Action_Num). We subsequently examine whether the ﬁrm was found to be violating the law and the amount and type of penalties assessed. For each ﬁrm-year, we calculate the number of penalties that occur at the federal (Fed_Penalty_Num) and state/local levels (State_Local_Penalty_Num) and further aggregate the corresponding dollar amount of the ﬁnes. We also aggregate federal and state/local variables (Total_Penalty_Num and Total_Penalty_Amt) by ﬁrm and plant."
+  },
+  {
+   "chunk": 35,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "We augment the Enforcement and Compliance HistoryOnline (ECHO)data withplant-level ToxicsRelease Inventory (TRI) data to analyze the number of pollution-emitting facilities per ﬁrm. TRI contains information identifying industrial plants emitting toxic pollutants as well as an identiﬁer Data Universal Numbering System (DUNS) for many of the plant’s parent ﬁrms. For every ﬁrm with a DUNS number, we use Dun & Bradstreet hoover to query its trading ticker and merge to Compustat. For any ﬁrm without a DUNS number, we use the name-headquarter-state comparison with hand match the ﬁrm-plant pair. Each ﬁrm-year, we compute the number of toxic gas-emitting plants."
+  },
+  {
+   "chunk": 38,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "To construct the contribution data set, we ﬁrst download the committee-level, candidate-level, and contribution-level data sets from the FEC bulk data sets. We ﬁrst match the ﬁrm names in the contribution-level data with Compustat and obtain 1,580,770 contribution records donated by Compustat ﬁrm PACs. We then restrict our sample to candidates running for either the Senate or House of Representatives and candidate PACs that are designated as either authorized by a candidate, authorized by the principal campaign committee of a candidate, or unauthorized,19 resulting in 1,392,256 contribution records. Then, we use committee IDs to link the committee-level data to the candidate-level data. After excluding observations with missing candidate IDs, donations to candidates who are not members of the Democratic or Republican party, and candidates who are neither challengers nor incumbents,20 1,255,415 contribution records remain."
+  },
+  {
+   "chunk": 39,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "Next, we merge the contribution-level data with the election results data, which include election outcomes and voting shares. We drop observations where candidate names are unavailable and manually match each candidate name to the election data. This merge results in 984,604 contribution records, where 119,369 records pertain to Senate elections and 865,235 records pertain to House elections. We focus our analysis on “close elections,” whereby the winner’s voting share differs from that of its largest opponent by less than 5%, resulting in 90,071 contribution records."
+  },
+  {
+   "chunk": 52,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "We present our results in Table 2, and column (1) indicates that the coefﬁcient on WinRatio is not statistically different from zero, indicating that politically connected ﬁrms are no less likely to be investigated by the EPA than those without connections. However, because an investigation is just the ﬁrst step in the regulatory enforcement process, we examine if these connections are valuable in subsequent regulation enforcement, where the EPA can continue to exercise discretion."
+  },
+  {
+   "chunk": 53,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "5.2. EPA Penalties In this next stage of analysis, we examine all enforcement data pertaining to all administrative and judicial cases. Although regulations for criteria pollutants themselves are narrowly deﬁned, the enforcement process is subject to EPA discretion.23 If the EPA uniformly enforces regulation, we may not expect to see differences in the instances of penalties or associated ﬁnes. However, if discretion is not applied uniformly, we may observe differences at this stage of the enforcement process."
+  },
+  {
+   "chunk": 55,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "It is worth noting that campaign contributions are not bribes to politicians or environmental regulators. It is legal for a ﬁrm to contribute to a political candidate as long as the ﬁrm stays within campaign contribution limits. However, it is possible that politicians are more likely to advocate for ﬁrms that support their campaigns or interact with regulators on their behalf."
+  },
+  {
+   "chunk": 56,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "5.3. EPA Fines If ﬁrms with and without political connections receive equal EPA regulatory enforcement, we would not expect to see differences in the monetary amount of EPA penalties ﬁrms incur. Similar to the analysis in Section 5.2, the amount and type of ﬁne assessed may be impacted by EPA discretion. Table 2, columns (8)–(12) show that politically connected ﬁrms realize correspondingly lower total penalties for all categories. The variable WinRatio is negatively associated with total, federal, and state penalties, along with money paid out through SEPs and settlements."
+  },
+  {
+   "chunk": 58,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "method"
+   ],
+   "text": "The analysis presented in Table 2 also has a broader policy implication. As discussed in Section 2.1, the agency currently has considerable discretion over regulatory enforcement, and our analysis indicates that ﬁrm political connections are an important determinant of this discretionary enforcement. One potential way for the agency to be able to provide more uniform enforcement is to take away some of its discretionary powers, which can be done by changing the existing laws to be more explicit in terms of which types of violations lead to enforcement. Alternatively, Congress can elect to make agency funding more long term, which would shield it from political pressures of a given administration and give the agency the resources to investigate and enforce more regulation overall."
+  },
+  {
+   "chunk": 77,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions"
+   ],
+   "text": "The negative estimate of the interaction term, WinRatio × Majority_Seats, indicates that ﬁrms connected to politicians with majority representation experience favorable regulatory outcomes by means of fewer penalties and lower ﬁnes. We examine ﬁrms connected to politicians holding leadership positions in either the majority or minority party, deﬁned in a similar way. Only 3.8% of ﬁrms have connections to candidates holding leadership positions, yet the negative estimate of the interaction term, WinRatio × Leadership, indicates that ﬁrms connected to politicians with leadership are penalized less and pay smaller ﬁnes."
+  },
+  {
+   "chunk": 78,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "proxies"
+   ],
+   "text": "Next, we examine ﬁrms tied to relatively senior politicians. We deﬁne an indicator variable that takes a value of one if the ﬁrm is connected to a member of the House or Senate who has seniority in the top quarter.29 Consistent with our previous results, the interaction term WinRatio × Seniority is negative and statistically signiﬁcant at the 1% level, indicating that ﬁrms connected to more senior politicians experience fewer penalties and smaller ﬁnes."
+  },
+  {
+   "chunk": 89,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "proxies"
+   ],
+   "text": "Our next measure of ﬁrm importance follows Cohen et al. (2013), who deﬁne “interested industries” in each state as the top three industries according to sales. Echoing their measure, we create an indicator variable that equals one if the ﬁrm’s industry is one of the top three among all industries in the state-year in terms of sales (Crocial_Industry_Sales) or employment (Crucial_Industry_Emp). The interaction terms in Table 4, Panel B present evidence that ﬁrms in important local industries connected to local politicians experience fewer penalties and smaller ﬁnes."
+  },
+  {
+   "chunk": 91,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "5.6. Criteria Gas Emissions Next, we examine whether the reduction of penalties for politically connected ﬁrms is because of those ﬁrms emitting fewer criteria gasses than those without connections. Because of data limitations, we conduct this analysis at the plant level.31 Using more than 80,000 monitoring stations that take pollutant readings at either the hourly or daily frequency,32 the EPA monitors outdoor pollutants to enforce the Clean Air Act. These data are available through the EPA’s Air Quality System database.33"
+  },
+  {
+   "chunk": 92,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In order to estimate toxic emissions, we obtain factory coordinates, as well as the identity of the parent corporation for each plant, from the EPA’s TRI database. For each plant, we identify the closest air monitor location from AirData and retain the observation if the nearest air monitor is within two miles. Currie et al. (2015) show that plants’ chemical levels can be detected within two miles, although the density measure becomes noisy if the monitor is farther away from the plant.34 For each plant-year, compute the annual density of each of the criteria pollutants. Consistent with other studies examining toxic air pollutants (Currie et al. 2015, Shive and Forester 2019), we use the natural log of each of these variables in our analysis. An advantage of using the data from the air monitors is that data on toxin emissions are monitored and collected in real time and unlikely to be systematically manipulated by monitored ﬁrms."
+  },
+  {
+   "chunk": 93,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "For this analysis, our dependent variable, Depfpt+1, is measured at the plant-year level, and we include plant-level ﬁxed effects, Φp, which control for time invariant plant-level characteristics, and time ﬁxed effects, Φt. Our contribution measure, Connectionft, is at the parent-ﬁrm level, and we implement Equation (4): Depfpt+1 \u0002 α + βConnectionft + Φp + Φt + ϵfpt . (4) We present our results for each of the criteria gasses in Table 5. We ﬁnd no statistical difference in pollutant emissions between politically connected ﬁrms and those without connections for any type of criteria gas at the 5% level, although we do ﬁnd that connected ﬁrms emit more carbon monoxide at the 10% signiﬁcance level."
+  },
+  {
+   "chunk": 100,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "5.8. Politician Environmental Commitment and Campaign Contributions Next, we examine whether ﬁrms donate to reward a politician’s prior actions in a new two-stage analysis. The ﬁrst-stage regressions estimate a measure of the degree of “favoritism” each politician has for a ﬁrm. In the ﬁrst stage, we run one ﬁrm-level regression for each even-numbered (election) year. Each regression contains cycle-level observations in cycles before the even-number year, and each observation’s dependent variable is the ﬁrm’s total penalty amount in this election cycle (both in year t + 1 and t + 2). The independent variables are a list of dummy variables at the politician-cycle level. A politician’s dummy variable equals one if he is in ofﬁce in the given cycle and zero if he is not. For each ﬁrm-level regression, we control for cycle ﬁxed effects.36 The estimate of each politician dummy’s coefﬁcient on the ﬁrm-cycle total penalty measures the association between the politician and the ﬁrm’s penalty for a given cycle. Equation (5) illustrates each ﬁrm-level, f, regression"
+  },
+  {
+   "chunk": 107,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Every year, both senators and congressmen are required to ﬁle Financial Disclosure Statements, which disclose their asset valuations from the prior year. We obtain these data from OpenSecrets’ CRP, which makes PDFs of these disclosures available on their website. CRP makes transcribed data available post-2008, but pre-2008, we manually transcribe the equity asset"
+  },
+  {
+   "chunk": 111,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "Donationift \u0002 α + βFAVift + γ1FEif + γ2FEft + γ3FEit + ∈ift. ***Signiﬁcance at 10%. records from these PDFs. Next, we obtain a list of ﬁrms that have plants that emit criteria gasses from TRI. Each year, we check whether a politician holds equity in a ﬁrm with a plant that emits criteria gas and create an indicator variable that takes a value of one if he holds such a stock (Criteria_Stock)."
+  },
+  {
+   "chunk": 115,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "In order for our regression discontinuity design to provide causal inference, we need to show “local” exogenous variation and show that neither politicians nor ﬁrms can perfectly manipulate election outcomes near the cutoff threshold. To the extent that there is some randomness in the election outcomes, we can causally compare ﬁrms connected to politicians who narrowly won an election to ﬁrms connected to politicians narrowly losing. We ﬁrst create a ﬁgure that shows that the distribution of victory margins is relatively smooth around the 50% cutoff, suggesting that election outcomes cannot be easily manipulated (available in the online appendix)."
+  },
+  {
+   "chunk": 116,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "We present the RDD results in Figure 1, which allows us to visually check the relation around the cutoff. The plots present the relationship between the number (or amount) of total penalties and the margin of victory around the victory margin threshold (0%). The margin of victory is divided into equally spaced bins. In all plots displayed, ﬁrms that supported the losing (winning) candidates are to the left (right) of the 0% threshold. The dots in Figure 1 depict the average log number (or amount) of penalties by bin. The solid lines represent the ﬁtted quadratic polynomial estimate with a 95% conﬁdence interval around the ﬁtted value. Both panels show a discontinuity in the number and amount of penalties at the threshold. Speciﬁcally, within a close proximity to the threshold, the average log number and log amount of penalties drop after the victory margin crosses the 0% cutoff point. One interpretation for this observation is that ﬁrm connections to a victorious candidate negatively impact ﬁrm environmental penalties."
+  },
+  {
+   "chunk": 121,
+   "loc": "p.19",
+   "section": null,
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "Heitz, Wang, and Wang: Corporate Political Connection and Environmental Enforcement 18 Management Science, Articles in Advance, pp. 1–22, © 2021 The Author(s) Figure 1. Regression Discontinuity Plots of Penalty Number and Penalty Amount Notes. The ﬁgure presents regression discontinuity plots using a ﬁtted quadratic polynomial estimate with a 90% conﬁdence interval around the ﬁtted value. The horizontal axis is the margin, which for the winning candidates (right panels), is the difference between the share of votes cast for the winning candidate and the second-place candidate in an election and for the losing candidates (left panels), is the share of votes cast for the losing candidate and the winning candidate in an election. The outcome variables are the log number and amount of penalties in the year of the special election. (Upper panel) Number of penalty cases. (Lower panel) Penalty amount."
+  },
+  {
+   "chunk": 127,
+   "loc": "p.20",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "***Signiﬁcance at 10%. to the winning candidate and those that only contributed to the losing candidate in a close special election, we can identify the difference in the outcome variables. We report the results in Table 9 and ﬁnd no difference in EPA investigations between connected and unconnected ﬁrms, although connected ones realize fewer and smaller penalties. Although the RDD is a powerful setting that allows us to draw causal inference between ﬁrms narrowly connected to politicians and those that are not, we acknowledge that our results may have limited generalizability. Although we can causally compare public ﬁrms connected to politicians who narrowly won close elections with those without connections within our sample period, our estimates cannot speak to the effect political connections have on private ﬁrms, different types of environmental penalties, or connections made outside our time frame."
+  },
+  {
+   "chunk": 131,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Endnotes 1 Former President Nixon established the EPA through an executive order on July 9, 1970 (Nixon 1970). 2 This was reported in the New York Times (Eder and Tabuchi 2018). 3 See Eder and Tabuchi (2018). 4 Fines were calculated using penalty data from the EPA’s ECHO database EPA.gov (accessed January 21, 2019). 5 For example, Aggarwal et al. (2012), Coates (2012), and Borisov et al. (2016) ﬁnd evidence that campaign contributions are indicative"
+  },
+  {
+   "chunk": 133,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "proxies"
+   ],
+   "text": "6 See Ansolabehere et al. (2003) for a survey. 7 Kedia and Rajgopal (2011), Correia (2014), and Heese (2015) suggest Securities and Exchange Commission enforcement is not uniform, whereas Mixon (1995) and Gulen and Myers (2017) provide evidence against consistent EPA enforcement. Hunter and Nelson (1995) and Young et al. (2001) show similar results for the Internal Revenue Service, whereas Faith et al. (1982) and Weingast and Moran (1983) show consistency with the Federal Trade Commission. Brown and Huang (2020) also show that corporate executive meetings with key policy makers are associated with positive abnormal stock returns, and these ﬁrms are more likely to receive regulatory relief."
+  },
+  {
+   "chunk": 136,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings"
+   ],
+   "text": "12 See Graff Zivin and Neidell (2012) for a survey. Also, see Dockery et al. (1993), Pope et al. (2002), Chay and Greenstone (2003), Currie and Neidell (2005), and Isen et al. (2017). 13 For further details on air regulation, see https://www.epa.gov/ regulatory-information-topic/regulatory-information-topic-air#toxic. 14 Further information on regulation on each one of these criteria pollutants can be found at https://www.epa.gov/criteria-air-pollutants/ naaqs-table."
+  },
+  {
+   "chunk": 138,
+   "loc": "p.21",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "18 After 2010, we cannot clearly map Super PAC donors to recipient politicians. Our results are also robust to excluding observations of the 2010 election cycle. 19 Other than the three categories, the data set also has the other three PAC designations, including lobbyist/registrant PACs, joint fundraisers, and leadership PACs. 20 In the data, the incumbency status includes being a challenger, an incumbent, or an “open seat.” Open seats are seats where the incumbent never sought reelection."
+  },
+  {
+   "chunk": 141,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets"
+   ],
+   "text": "23 See Section 2.1 for a general discussion. Furthermore, a formal description of the EPA’s discretion in enforcing regulation can be found at https://www.epa.gov/sites/production/ﬁles/2013-10/ documents/proreq-hermn-mem.pdf. 24 We calculate this number as −0.1387 × 0.322. 25 We calculate this number as e^(−0.045) −1. 26 All results presented in Table 2 are also robust to analyzing the dependent variable at year t + 2. Because there is an election cycle every two years, a ﬁrm’s political connections are valid for two years. That is, a ﬁrm’s portfolio of political connections is in place for two years, until the next election cycle. These unreported results are available upon request."
+  },
+  {
+   "chunk": 143,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "30 House committees with EPA jurisdiction are at https:// archive.epa.gov/ocir/leglibrary/pdf/112housejuris.pdf. Senate committees with EPA jurisdiction are at https://archive.epa.gov/ocir/ leglibrary/pdf/112senatejuris.pdf. 31 Not all monitors are functioning at all times, and not all monitors track all criteria gasses. Therefore, we conduct our primary criteria gas analysis at the plant level because we do not have complete data for all criteria gas emissions pertaining to all ﬁrm plants."
+  },
+  {
+   "chunk": 144,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "32 This web page presents more information on the basics of how these monitors work: https://www.epa.gov/outdoor-air-quality -data/air-data-basic-information. 33 We do not use ﬁrm-level toxin data from the EPA’s TRI database because the data are less granular than the monitor data. The EPA’s TRI database also contains information on aggregated toxins, as opposed to individual criteria gasses. Data contained in the TRI database are self-reported, and not all ﬁrms measure or report their hazardous emissions. For a discussion on the unreliability of the TRI self-reported data, especially for large polluters, see https:// www.environmentalintegrity.org/wp-content/uploads/2017/02/ Toxic-Shell-Game.pdf."
+  },
+  {
+   "chunk": 146,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "36 Because these individual regressions are conducted at the ﬁrm level, we cannot include ﬁrm ﬁxed effects. 37 Data are available at https://scorecard.lcv.org/. 38 For details, see https://scorecard.lcv.org/methodology. 39 Following Akey (2015), we exclude the ﬁrms that donated to both competing candidates in one cycle to have the cleanest identiﬁcation because those ﬁrms could be trying to hedge risk by betting on both sides."
+  }
+ ]
+}

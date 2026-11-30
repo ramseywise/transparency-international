@@ -1,0 +1,175 @@
+{
+  "id": "elsevier-rf0085-7",
+  "citation": {
+    "authors": [
+      "Stephen Jay",
+      "Carys Jones",
+      "Paul Slinn",
+      "Christopher Wood"
+    ],
+    "year": 2007,
+    "title": "Environmental impact assessment: Retrospect and prospect",
+    "venue_or_publisher": "Environmental Impact Assessment Review 27 (2007) 287-300, Elsevier",
+    "doi_or_url": "doi:10.1016/j.eiar.2006.12.001",
+    "type": "journal article (review and argument)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether EIA is achieving its founding purposes (as set out in NEPA), how effective it has been in influencing decisions, and how it might be reformed to play a more determinative role and contribute to sustainable development.",
+  "data": "No primary data. A review of existing effectiveness studies, mainly Wood and Jones (1997: 40 UK planning cases with environmental statements, mid-1990s), Wood (2003: comparative review of seven EIA systems), Cashmore et al. (2004), Sadler (1996 international practitioner survey), plus NEPA legislative text.",
+  "method": "Narrative literature review and conceptual argument: traces EIA's legislative origins (NEPA 1969), reviews effectiveness studies (direct and indirect outcomes), then proposes illustrative reforms. Effectiveness is judged against EIA's proximate aim (influence on decision making), using Wood's (2003) decision-making criterion.",
+  "definitions": [
+    {
+      "term": "Environmental impact assessment (EIA)",
+      "definition": "Evaluation of the likely effects of a major project or action significantly affecting the environment, done before the approval decision; anticipatory and participatory.",
+      "quote": "Environmental impact assessment (EIA) is the evaluation of the effects likely to arise from a major project (or other action) significantly affecting the environment.",
+      "page": 1
+    },
+    {
+      "term": "EIA (participatory character)",
+      "definition": "Consultation and public participation are integral to the evaluation.",
+      "quote": "Consultation and public participation are integral to this evaluation. EIA is thus an anticipatory, participatory environmental management tool.",
+      "page": 2
+    },
+    {
+      "term": "EIA effectiveness",
+      "definition": "How much difference EIA makes, ideally against its underlying purposes.",
+      "quote": "Put simply, the evaluation of EIA effectiveness is intended to determine how much difference EIA is making.",
+      "page": 4
+    },
+    {
+      "term": "Proximate aim of EIA",
+      "definition": "Supplying decision-makers with an indication of likely environmental consequences so development only proceeds acceptably; distinguished from the substantive aim of contributing to sustainable development.",
+      "quote": "The most immediate purpose of EIA, arising directly from these functions, is to supply decision-makers with an indication of the likely environmental consequences of their actions.",
+      "page": 2
+    },
+    {
+      "term": "Indirect outcomes of EIA",
+      "definition": "Effects beyond individual decisions, such as environmental learning and awareness among participants and institutional change in decision-making authorities.",
+      "quote": "EIA confers other benefits, such as increasing environmental awareness and learning amongst participants (Sadler, 1996).",
+      "page": 8
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA effectiveness",
+      "indicator": "Influence of EIA on decision making about specific projects (Sadler's 'litmus test'), rather than on environmental quality outcomes",
+      "quote": "Sadler (1996) refers to the influence that the process has on decision making as the ‘litmus test’ of EIA effectiveness.",
+      "page": 4
+    },
+    {
+      "concept": "EIA effectiveness (system level)",
+      "indicator": "Wood (2003) decision-making criterion: whether the EIA report and review are a central determinant of the decision, shown in practice, not only in law",
+      "quote": "“must the findings of the EIA report and the review be a central determinant of the decision on the action?”",
+      "page": 5
+    },
+    {
+      "concept": "EIA influence on UK decisions",
+      "indicator": "Whether EIA decided the outcome of a planning application, was used by officers, played a role at committee stage, or shaped planning conditions (Wood and Jones 1997)",
+      "quote": "The only area of decision making where EIA played a consistent role was in the setting of conditions on planning permissions.",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "In 40 UK cases, EIA decided the outcome of the application in only one case; at the committee stage, environmental statements mattered in only a minority of cases.",
+      "quote": "decided the outcome of the application in only one case",
+      "page": 5
+    },
+    {
+      "claim": "Across seven EIA systems, the decision-making criterion was not fully met in any; decision-makers sometimes circumvent EIA, partly owing to regulatory weaknesses.",
+      "quote": "it was not unusual for “decision-makers to circumvent… EIA mechanisms where this is convenient” (ibid. p239). This appeared to be partly a result of regulatory weaknesses.",
+      "page": 5
+    },
+    {
+      "claim": "EIA findings are commonly marginalised in favour of non-environmental objectives and political factors (Wood 2003).",
+      "quote": "it is common for the findings of EIA to be marginalised in favour of other considerations, such as non-environmental objectives and political factors.",
+      "page": 5
+    },
+    {
+      "claim": "Especially in the later stages of decision making, EIA findings tend to give way to political considerations; decisions reflect decision-makers' interests, norms and values in a political arena.",
+      "quote": "It is particularly in the later stages of decision making that the findings of EIA are likely to give way to political considerations (Leknes, 2001).",
+      "page": 7
+    },
+    {
+      "claim": "EIA's contribution to consent decisions and project design is generally moderate, mainly modest fine tuning (Cashmore et al. 2004).",
+      "quote": "the contribution made by EIA, both to consent decisions and to project design, is generally moderate rather than substantial",
+      "page": 5
+    },
+    {
+      "claim": "EIA is structurally weak: it sets no environmental standards and places no obligation on decision-makers to weight the environmental information.",
+      "quote": "there is no obligation on them to give any specified weight to the environmental information provided.",
+      "page": 7
+    },
+    {
+      "claim": "Mechanisms that link EIA commitments to follow-up and environmental management are weak or absent in most regulatory systems.",
+      "quote": "mechanisms for ensuring their efficacy remain either weak or absent from most regulatory systems",
+      "page": 9
+    },
+    {
+      "claim": "Climate change is mentioned only as a wider impact that sustainability-based assessment could make more visible. This is the authors' recommendation, not a finding.",
+      "quote": "This could allow wider impacts, for instance on climate change and biodiversity, to be seen more clearly, and would enable the cumulative consequences of development to be tracked (Wood, 2003).",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The Wood and Jones results are limited in geographical and institutional scope, though they are said to match other studies.",
+      "stated_by_authors": true,
+      "quote": "Although these results are limited in their geographical and institutional scope, they correspond with the findings of other studies",
+      "page": 5
+    },
+    {
+      "point": "Measuring effectiveness against environmental quality or sustainability is hard: the counterfactual is hypothetical and the concepts are ill-defined.",
+      "stated_by_authors": true,
+      "quote": "Not only is this a very hypothetical comparison to make, but it is difficult to define, in a measurable way, the various aspects of environmental quality",
+      "page": 4
+    },
+    {
+      "point": "The extent of indirect outcomes is difficult to ascertain.",
+      "stated_by_authors": true,
+      "quote": "the actual extent to which EIA is achieving ‘indirect outcomes’ of this kind is difficult to ascertain",
+      "page": 8
+    },
+    {
+      "point": "The proposed reforms are illustrative only.",
+      "stated_by_authors": true,
+      "quote": "these are discussed below, though remain illustrative in nature.",
+      "page": 10
+    },
+    {
+      "point": "Not stated by the authors: there is no primary data, only a secondary review mostly of UK and developed-country evidence from the 1990s to early 2000s. The text does not discuss corruption, regulatory capture, conflict of interest or reviewing-body independence, and has no Peru or Indonesia content.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Wood (2003), Environmental impact assessment: a comparative review, 2nd ed.",
+      "what_it_is": "Comparative evaluation of seven EIA systems against criteria, including the decision-making criterion (Table 1 reproduced, p.6)",
+      "page": 5
+    },
+    {
+      "name": "Wood and Jones (1997)",
+      "what_it_is": "Study of 40 UK planning cases with environmental statements",
+      "page": 4
+    },
+    {
+      "name": "Sadler (1996), International study of the effectiveness of environmental assessment",
+      "what_it_is": "International effectiveness study and practitioner survey (CEAA/IAIA)",
+      "page": 14
+    },
+    {
+      "name": "Cashmore et al. (2004)",
+      "what_it_is": "Review of EIA effectiveness studies",
+      "page": 5
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 29 of 59 passages, 3999 of 7397 words, from pages 1-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, capture, conflict of interest, integrity, independen, political, participat, Peru, Indonesia, climate, screening, scoping, follow-up, defin, refers to, we understand, proxy, indicator, limitation, quality. Matching passages read on pages 1-12, including the unselected passages on pp.2, 3, 5, 7, 8, 9, 10 and 12. No matches for corrupt, capture, conflict of interest, integrity, independence, Peru or Indonesia. 'Political' appears only as political factors or considerations overriding EIA (pp.5, 7, 10). Screening and scoping appear only in a reference title (p.14). Relevance to Q3 and Q4 is thin: participation is part of the definition (p.2) and a recommended improvement (p.9), and climate is mentioned once (p.10)."
+}

@@ -1,0 +1,163 @@
+{
+  "id": "doi-10-3152-147154605781765490",
+  "citation": {
+    "authors": [
+      "Ross Marshall",
+      "Jos Arts",
+      "Angus Morrison-Saunders"
+    ],
+    "year": 2005,
+    "title": "Principles for EIA follow-up",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal, 23(3), pages 175-181, Beech Tree Publishing",
+    "doi_or_url": "https://doi.org/10.3152/147154605781765490",
+    "type": "journal article (principles / best-practice guidance paper)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "To set out best-practice principles for EIA follow-up (why, who, what, how), drawn from international experience, to guide practitioners and capacity building.",
+  "data": "No empirical dataset. Based on IAIA conference workshops held 1999-2005, including feedback at IAIA'04 Vancouver, and on published literature (Arts et al 2001; Morrison-Saunders and Arts 2004).",
+  "method": "Lessons from workshop discussions and published work are codified into 17 principles, each a short statement with a comment, on the model of Vanclay's (2003) principles for social impact assessment. No systematic sampling or counting.",
+  "definitions": [
+    {
+      "term": "EIA follow-up",
+      "definition": "Monitoring and evaluation of the impacts of a project or plan that has been through EIA, in order to manage and communicate about its environmental performance. Has four elements: monitoring, evaluation, management, communication.",
+      "quote": "The monitoring and evaluation of the impacts of a project or plan (that has been subject to EIA) for management of, and communication about, the environmental performance of that project or plan.",
+      "page": 2
+    },
+    {
+      "term": "Evaluation (follow-up element), also called auditing",
+      "definition": "Appraisal of whether the activity conforms to standards, predictions or expectations, by periodically comparing monitoring observations with criteria set in advance.",
+      "quote": "It involves the periodical objective examination of monitoring observations by comparing them with pre-defined criteria.",
+      "page": 2
+    },
+    {
+      "term": "Evaluation of EIA systems (macro-scale)",
+      "definition": "Examines how effective an EIA system is as a whole in a jurisdiction, e.g. how far the EIA process influences decision-making, how efficient its procedures are and how useful its products are.",
+      "quote": "This examines the effectiveness of an EIA (or SEA) system as a whole in a certain jurisdiction (for instance, the influence of the EIA process on decision-making, efficiency of EIA procedures and utility of EIA products).",
+      "page": 3
+    },
+    {
+      "term": "EIA regulator (competent authority)",
+      "definition": "The government agency, or a funding agency such as the World Bank, that administers EIA. Follow-up by the regulator is 'second party follow-up'.",
+      "quote": "EIA regulators (sometimes known as competent authorities) are a government agency (or a funding agency such as the World Bank) that is responsible for administering and implementing EIA processes.",
+      "page": 3
+    },
+    {
+      "term": "Community (third-party follow-up)",
+      "definition": "The public or other independent persons, from directly affected individuals to NGOs and academics. Being independent of both proponent and regulator, it may evaluate how both perform.",
+      "quote": "being independent of both proponents and regulators, it may have interest in evaluating the performance of both of these stakeholders in the EIA process.",
+      "page": 3
+    },
+    {
+      "term": "Implementation gap",
+      "definition": "The difference between project plans (and their EISs) and what is actually implemented. Follow-up is meant to bridge this gap.",
+      "quote": "bridging the implementation gap (Figure 1) that arises when there is a considerable difference between project plans (and their related environmental impact statements (EISs)) and their implementation",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Effectiveness of an EIA system (macro-scale)",
+      "indicator": "Influence of EIA on decision-making, efficiency of procedures, utility of EIA products. These are named as dimensions; no measurement is set out.",
+      "quote": "the influence of the EIA process on decision-making, efficiency of EIA procedures and utility of EIA products",
+      "page": 3
+    },
+    {
+      "concept": "Micro-scale EIA performance",
+      "indicator": "Accuracy of impact predictions and whether mitigation worked, judged by comparing monitoring data with predictions and standards",
+      "quote": "learning about pre-decision EIA activities (such as the accuracy of impact prediction methods)",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Internationally accepted follow-up procedures are lacking, and follow-up relies on informal arrangements.",
+      "quote": "there is a lack of internationally accepted procedures, and a reliance on informal arrangements.",
+      "page": 1
+    },
+    {
+      "claim": "Without follow-up, EIA risks being a mere formality and its outcomes remain unknown (argued as a core value, not tested).",
+      "quote": "It can, and should, occur in any EIA system to prevent EIA being just a pro forma exercise.",
+      "page": 3
+    },
+    {
+      "claim": "Where the regulator is also the proponent, its roles should be kept clearly apart to avoid conflicting interests. This is the paper's only reference to conflict of interest, and it is a recommendation.",
+      "quote": "Where the regulator is also the proponent, the competing roles of developer, funder, provider and decision-maker should be clearly distinguished to avoid conflicting interests.",
+      "page": 5
+    },
+    {
+      "claim": "Regulators should balance the interests of proponent and community and make sure the proponent complies (recommendation).",
+      "quote": "securing a balance between the interests of the proponent and the community, ensuring proponent compliance and promoting learning from experience.",
+      "page": 5
+    },
+    {
+      "claim": "Transparency, and stakeholders' right to feedback, is put forward as a core value of follow-up (recommendation).",
+      "quote": "All stakeholders have a right to feedback on the EIA process. Actions and decisions resulting from EIA follow-up should be fair, transparent and communicated directly to stakeholders.",
+      "page": 4
+    },
+    {
+      "claim": "Community scrutiny is often what drives proponents and regulators to carry out follow-up at all.",
+      "quote": "pressure arising from community scrutiny of development projects is often a driving force for proponents and regulators alike to implement EIA follow-up programmes.",
+      "page": 3
+    },
+    {
+      "claim": "Follow-up can be anything from self-regulation by the proponent to requirements imposed by the regulator. Proponents are expected to do most of it ('first party follow-up').",
+      "quote": "ranging from proponent-driven self-regulation to requirements imposed by EIA regulators or initiatives motivated by public pressure and community involvement",
+      "page": 3
+    },
+    {
+      "claim": "The evidence cited by the authors suggests that the benefits of follow-up outweigh its costs. This is an assertion relying on others' work, not tested in the paper.",
+      "quote": "Evidence provided to date suggests that the costs and effort put into EIA follow-up are justified and outweighed by the benefits accrued",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The principles are guidance, are not meant to be prescriptive, and will need revising as practice changes.",
+      "stated_by_authors": true,
+      "quote": "They are not intended to be prescriptive.",
+      "page": 2
+    },
+    {
+      "point": "Follow-up at project level cannot deal well with cumulative effects or sustainability.",
+      "stated_by_authors": true,
+      "quote": "Application of EIA follow-up at the individual project level is intrinsically limited in terms of dealing with cumulative effects of multiple developments and sustainability issues.",
+      "page": 5
+    },
+    {
+      "point": "There is no single right way to do follow-up, and the principles do not prescribe ready-made actions.",
+      "stated_by_authors": true,
+      "quote": "there is no single ‘right’ way to conduct EIA follow-up!",
+      "page": 3
+    },
+    {
+      "point": "No empirical data. The principles come from workshops and literature, and the authors are practitioners (UK Environment Agency, Rijkswaterstaat). The paper says nothing about corruption, undue influence, capture, climate or emissions, Peru or Indonesia.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Metadata error: the text file's title field reads 'Science and Public Policy... 2001' and its author 'Hilary Soper'. The article itself is Impact Assessment and Project Appraisal 23(3), 2005, by Marshall, Arts and Morrison-Saunders.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "IAIA and IEA (1999), Principles of Environmental Impact Assessment Best Practice",
+      "what_it_is": "International best-practice principles for EIA; the baseline the follow-up principles build on",
+      "page": 7
+    },
+    {
+      "name": "Morrison-Saunders and Arts (2004a), Assessing Impact: Handbook of EIA and SEA Follow-up (Earthscan)",
+      "what_it_is": "Handbook reviewing follow-up practice; the source of the definition and of the micro/macro/meta levels",
+      "page": 7
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3",
+    "Q1"
+  ],
+  "pages_read": "selected by code: 33 of 53 passages, 3221 of 4525 words, from pages 1-7 of 7; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: corrupt, undue, captur, conflict of interest, integrity, independen, Peru, Indonesia, climate, greenhouse, emission, effectiveness, defin, refers to, means, indicator, proxy, limitation, challenge, regulator, participat. Found nothing for corruption, undue influence, capture, integrity, climate, emissions, Peru or Indonesia. I then read the unselected passages on pages 1, 3 (Box 2, Box 3 regulator entry), 4 (principles 2-3), 5 (principles 5 and 8) and 6 (principle 17, future directions). Page numbers are PDF pages 1-7, which are journal pages 175-181."
+}

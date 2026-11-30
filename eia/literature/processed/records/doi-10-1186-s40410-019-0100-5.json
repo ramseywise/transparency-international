@@ -1,0 +1,189 @@
+{
+  "id": "doi-10-1186-s40410-019-0100-5",
+  "citation": {
+    "authors": [
+      "Cristian Cannaos",
+      "Giuseppe Onni"
+    ],
+    "year": 2019,
+    "title": "A methodological approach on the procedural effectiveness of EIA: the case of Sardinia",
+    "venue_or_publisher": "City, Territory and Architecture 6:1 (Springer Open)",
+    "doi_or_url": "https://doi.org/10.1186/s40410-019-0100-5",
+    "type": "journal article (research article)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "To set out a method for collecting and analysing data on regional EIA procedures in Italy, where there are no general statistics, using Sardinia as the case. A second aim is to assess the procedural effectiveness of screening and EIA there.",
+  "data": "Sardinia Regional Council deliberations that closed EIA and screening procedures between 1 Jan 2012 and 31 Dec 2016. 537 deliberations were found and 434 selected; 395 were validated and loaded (247 screening, 116 EIA, 32 time extensions). A 17-field database was built. Procedures that ended without a deliberation, or were still open, are not included.",
+  "method": "Every closing deliberation was collected and coded, so the study covers the whole population for the period rather than a sample. The authors did not assess EIS quality directly. Following Sadler (1996), procedures are split into pre-EIA, EIA and post-EIA stages. Effectiveness indicators: whether additional information was supplied, project changes, the competent authority's (CA's) judgement of EIS quality, whether there were public comments, duration against the legal time limits, and the outcome. Legal evolution is reviewed for the pre- and post-EIA stages.",
+  "definitions": [
+    {
+      "term": "EIA effectiveness (substantive vs procedural)",
+      "definition": "Substantive effectiveness is EIA's ability to reach its purpose. Procedural effectiveness is whether EIA is carried out according to established expectations.",
+      "quote": "Effectiveness can be investigated both in its substantial characteristics (that is, in its ability to reach the pre-established purpose) and in its procedural characteristics (that is, whether it is undertaken according to established expectations)",
+      "page": 2
+    },
+    {
+      "term": "proximate aims of EIA",
+      "definition": "Preventing impacts before a project is built, and acting as a decision-making tool for authorisation and for shaping project design.",
+      "quote": "The proximate aims are those that see the EIA as a system aimed to preventing possible impacts before the projects are implemented (Wood 2003), and as a decision-making tool",
+      "page": 2
+    },
+    {
+      "term": "long-term objectives of EIA",
+      "definition": "Sustainable development: a correct balance between social, economic and environmental interests.",
+      "quote": "The long-term objectives are those linked to the overall action of the EIAs, which should lead to sustainable development",
+      "page": 2
+    },
+    {
+      "term": "screening",
+      "definition": "The first stage required by the Directive, deciding whether EIA is required for Annex II (regional Annex B1) projects. In Sardinia, a project that is not sent on to EIA receives its environmental authorisation.",
+      "quote": "it is the first stage in the process required by the Directive, when a decision is made on whether or not EIA is required",
+      "page": 6
+    },
+    {
+      "term": "EIA stages (pre-EIA, EIA, post-EIA)",
+      "definition": "Sadler's three stages: whether policy is put into practice, whether practice contributes to decisions, and whether performance feeds back into policy. Here the stages are labelled pre-EIA, EIA and post-EIA.",
+      "quote": "We can call these stages pre-EIA stage, EIA stage and post-EIA stage.",
+      "page": 3
+    },
+    {
+      "term": "EIS quality (Oxford Brookes review package)",
+      "definition": "Eight categories (description of the development, environment, scoping/consultation, prediction, alternatives, mitigation/monitoring, non-technical summary, presentation), each graded 0 to 5. Reported from the literature; not applied in this study.",
+      "quote": "Each of these aspects is classified separately with grades ranging from 0 to 5",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "procedural effectiveness of EIA",
+      "indicator": "Additional information supplied, project changes, the CA's judgement of EIS quality, presence of public comments, duration, and outcome of each procedure",
+      "quote": "The paper used as indicators the provision of additional information and the project changes during the procedure, the quality of EIS as evaluated by the CA, the presence of public comments and opinions, the duration and the results",
+      "page": 14
+    },
+    {
+      "concept": "EIS quality",
+      "indicator": "The CA's own judgement recorded in the deliberation (scarce, insufficient or sufficient), used instead of a direct review",
+      "quote": "We decided do not make a direct evaluation of the quality of EIS, but analyzing the deliberation on the proposals, we find some judgements made by the CA",
+      "page": 10
+    },
+    {
+      "concept": "effectiveness in terms of time",
+      "indicator": "Days from the proponent's first request to the deliberation, compared with the legal limit (90 days for screening, 150 for EIA)",
+      "quote": "we can just measure the effectiveness with respect to the time length prescribed by the law",
+      "page": 12
+    },
+    {
+      "concept": "public participation",
+      "indicator": "Whether the deliberation records public comments or opinions",
+      "quote": "only 6% of Screening procedures registered comments or opinions by the public",
+      "page": 11
+    }
+  ],
+  "findings": [
+    {
+      "claim": "In Sardinia the final EIA decision is a political deliberation of the Regional Council, taken after the technical opinion. The authors treat this political step as a limit on effectiveness (Q1).",
+      "quote": "After, it is a political deliberation of the Regional Council that, starting from the findings of the technical analysis, assumes the final decision. This political choice is considered another limit to effectiveness of EIA.",
+      "page": 9
+    },
+    {
+      "claim": "In every deliberation analysed, the political decision matched the technical evaluation.",
+      "quote": "In the analyzed deliberations, the political choice has been always coherent with the technical evaluation.",
+      "page": 5
+    },
+    {
+      "claim": "Weak effectiveness on renewable-energy projects may come from the political nature of these decisions. EIA is only one part of a process shaped by stakeholders and power balances.",
+      "quote": "It can be related to the political nature of these decisions. The EIA is only a part of the entire decision-making process involving stakeholders, political choices and balances of power",
+      "page": 15
+    },
+    {
+      "claim": "Average durations are far above the legal limits: 257 days for screening (limit 90) and 702 days for EIA (limit 150). EIAs in Sardinia take longer than the EU average of about 11.3 months.",
+      "quote": "the average duration of EIAs is about 702 consecutive days, more than four times than expected",
+      "page": 13
+    },
+    {
+      "claim": "In 27.5% of screenings, additional information was supplied and 12% of projects were changed. 94% of EISs were judged sufficient at the end. The authors read this as evidence that screening improves proposals.",
+      "quote": "These data show that the procedure is quite effective in improving the quality of the proposals.",
+      "page": 11
+    },
+    {
+      "claim": "Public comments were recorded in 6% of screenings and about 32% of EIAs. The authors link the higher EIA share to the required public presentation. Screening participation is limited (NIMBY) and is no longer advertised in regional newspapers.",
+      "quote": "It is a signal of lack of effectiveness of the procedure, because the directives put a great emphasis on the public involvement.",
+      "page": 11
+    },
+    {
+      "claim": "80% of EIAs (93 of 116) ended positive. 19 of the 23 negatives were wind farms. 22 of 24 projects that screening sent on to EIA were then approved, which suggests many of those EIAs could have been avoided.",
+      "quote": "A great number of EIAs have a positive decision, after a previous screening procedure: 22 on 24. In these cases, EIA seems to be quite ineffective",
+      "page": 14
+    },
+    {
+      "claim": "Italy's late and incomplete transposition of the EIA Directive (infringement procedures in 1992 and 2009) and constant legal change undermined effectiveness. Screening was practically ineffective for about 15 years.",
+      "quote": "Then for 15 years EIA procedures (especially the Screening) have been practically ineffective.",
+      "page": 14
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Deliberations allow only general inferences. A deeper analysis needs each case's full documentation.",
+      "stated_by_authors": true,
+      "quote": "for a more indepth analysis, it is necessary to study all the documentation related to each case.",
+      "page": 14
+    },
+    {
+      "point": "The database excludes procedures that were still open, or that closed without a deliberation (for example, withdrawn).",
+      "stated_by_authors": true,
+      "quote": "it does not include procedures started, but not concluded, in this period",
+      "page": 5
+    },
+    {
+      "point": "Effectiveness against duration can be measured only relative to the legal limit, not against authorisation times before EIA existed.",
+      "stated_by_authors": true,
+      "quote": "Unfortunately, this is a very complex comparison to be implemented",
+      "page": 12
+    },
+    {
+      "point": "Long-term (substantive) effectiveness is not assessed; the study focuses on proximate aims and procedure.",
+      "stated_by_authors": true,
+      "quote": "this article focuses on some elements related to effectiveness of EIA in terms of proximate aims and the procedural characteristics",
+      "page": 2
+    },
+    {
+      "point": "EIS quality depends on the CA's own judgement, not an independent review, and the authors note that academic quality measures do not match evaluators' views. Nothing in the paper addresses CA independence, corruption or capture.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Sardinia EIA/screening deliberation database 2012-2016",
+      "what_it_is": "395 coded deliberations with 17 fields. The authors say it is available on request.",
+      "page": 6
+    },
+    {
+      "name": "Sardinia Regional Council EIA materials website (sardegnaambiente.it)",
+      "what_it_is": "Public portal holding project and EIS documents for each EIA",
+      "page": 5
+    },
+    {
+      "name": "Italian Ministry of Environment EIA statistics (va.minambiente.it)",
+      "what_it_is": "Data covering only EIAs of national (ministerial) competence",
+      "page": 3
+    },
+    {
+      "name": "GHK Consulting 2010 / EC 2009 reports on application of the EIA Directive",
+      "what_it_is": "EU-wide estimates of EIA numbers and durations (Italy about 1550 screenings and 2700 EIAs per year)",
+      "page": 14
+    },
+    {
+      "name": "Oxford Brookes University Review Package",
+      "what_it_is": "EIS quality review system with 8 categories and 92 criteria (cited, not used)",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 45 of 141 passages, 3996 of 12465 words, from pages 1-6, 9-15 of 17; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: corrupt, influenc, independen, politic, captur, conflict, interest, climat, emission, fossil, Peru, Indonesia, defin, we understand, refers to, limitation, indicator, proxy, participat. Read the matching blocks on pages 2-6, 9-11, 13-16 (page 16 is references). Nothing found for corruption, capture, climate, emissions, fossil fuels, Peru or Indonesia. 'Conflict' appears only as conflicts between regional and national laws (p.13). 'Independent' appears only in a quote calling screening 'a more independent regulatory instrument' (p.10). Pages 7-8 (project-category tables) not read."
+}

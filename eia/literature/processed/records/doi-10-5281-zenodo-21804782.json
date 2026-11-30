@@ -1,0 +1,45 @@
+{
+  "id": "doi-10-5281-zenodo-21804782",
+  "citation": {
+    "authors": [
+      "Kumari, Mimanshika"
+    ],
+    "year": 2026,
+    "title": "''Effectiveness of Environmental Impact Assessment [EIA] in India ;A Critical Review''",
+    "venue_or_publisher": "Zenodo (dissertation; author affiliation Indira Gandhi National Open University)",
+    "doi_or_url": "https://doi.org/10.5281/zenodo.21804782",
+    "type": "dissertation (repository landing page only)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "From the landing-page description only: the dissertation covers EIA and its role in sustainable development, including the concept and objectives of EIA, the legal framework in India, the EIA process, environmental impacts, and case studies.",
+  "data": "Per the description: selected case studies including Goa mining, Jharia coalfields, dam projects and industrial pollution. No period or sample size is stated on the landing page.",
+  "method": "Not stated on the landing page. The description says the dissertation has a 'research methodology' section but does not describe it.",
+  "definitions": [],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "The description says only that the study ends with recommendations. It reports no findings on effectiveness.",
+      "quote": "The study concludes with recommendations for improving environmental management and promoting sustainable development.",
+      "page": "Description"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The saved source is only the Zenodo landing page (about 125 words: metadata, description, keywords). The dissertation PDF ('MIMANSHIKA DISSERTATION.final copy (1).pdf', 780.4 kB) was not read. Its content, definitions, method and findings are unknown.",
+      "stated_by_authors": false,
+      "quote": "MIMANSHIKA DISSERTATION.final copy (1).pdf md5:8a3a011119a87fd9bfcab8b7af6ceb93",
+      "page": "Files (780.4 kB)"
+    },
+    {
+      "point": "This is a self-deposited dissertation on Zenodo, which suggests it has not been peer reviewed. Peer review status is not stated, so it is recorded as unknown. The title promises a critical review of effectiveness, but the description mentions no measure of effectiveness and nothing on corruption, influence, participation or independence.",
+      "stated_by_authors": false,
+      "quote": "This dissertation focuses on Environmental Impact Assessment (EIA) and its role in sustainable development.",
+      "page": "Description"
+    }
+  ],
+  "reference_lists_or_datasets": [],
+  "relevant_to": [
+    "Q2"
+  ],
+  "pages_read": "whole source (125 words). This is a landing page only: Zenodo record metadata, description and keywords. The dissertation PDF is linked but was not saved or read. Because the chunk file covered the whole page, I also read the full text file (eia/literature/processed/text/doi-10-5281-zenodo-21804782.json, all sections). I searched it with Grep for defin, proxy, indicator, limitation, corrupt, influence, participation, independen and effective. The only match was the publication date (2026-08-05), and no further passages turned up. To read the dissertation itself, fetch the PDF at https://zenodo.org/records/21804783/files/MIMANSHIKA%20DISSERTATION.final%20copy%20(1).pdf?download=1 (licence CC BY 4.0)."
+}

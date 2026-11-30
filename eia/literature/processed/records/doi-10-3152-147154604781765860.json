@@ -1,0 +1,193 @@
+{
+  "id": "doi-10-3152-147154604781765860",
+  "citation": {
+    "authors": [
+      "Matthew Cashmore",
+      "Richard Gwilliam",
+      "Richard Morgan",
+      "Dick Cobb",
+      "Alan Bond"
+    ],
+    "year": 2004,
+    "title": "The interminable issue of effectiveness: substantive purposes, outcomes and research challenges in the advancement of environmental impact assessment theory",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal, 22(4), 295-310, Beech Tree Publishing",
+    "doi_or_url": "https://doi.org/10.3152/147154604781765860",
+    "type": "journal article (literature review)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How the substantive purposes of EIA are interpreted in the literature, what empirical studies show about EIA's substantive outcomes (its influence on consent and design decisions), and what research is needed to make EIA more effective.",
+  "data": "Published literature. Table 2 brings together earlier empirical studies of EIA's contribution to decisions, mostly in the UK, plus the Netherlands and other EU states. Examples: Kobus and Lee 1993 (22 EISs reviewed, 19 questionnaires); Wood and Jones 1997 (40 UK consent decisions); ten Heuvelhof and Nauta 1997 (more than 600 telephone questionnaires, 100 Dutch projects); Gwilliam 2002 (England and Wales); Sadler 1996 (International Study of the Effectiveness of Environmental Assessment). Table 4 sets out UK institutional changes attributed to EIA (adapted from Bond 2003). There is no original data collection.",
+  "method": "Normative review of how the literature interprets EIA's purposes, along three dimensions (rationality, decision, sustainability), followed by a narrative synthesis of empirical studies of substantive outcomes. The authors state that the analysis covers only influential commentators who contribute to the literature.",
+  "definitions": [
+    {
+      "term": "EIA effectiveness (substantive vs procedural)",
+      "definition": "Effectiveness has a substantive criterion (whether EIA achieves its purposes) and a procedural criterion (whether it is carried out according to established expectations). The substantive criterion is the ultimate test.",
+      "quote": "The concept of effectiveness includes both substantive (that is, whether it achieves its purposes) and procedural (that is, whether it is undertaken according to established expectations) criteria (Sadler, 1996).",
+      "page": 2
+    },
+    {
+      "term": "Environmental impact assessment (EIA)",
+      "definition": "A decision tool for identifying and evaluating the probable environmental consequences of proposed development actions, so as to inform decisions.",
+      "quote": "a decision tool employed to identify and evaluate the probable environmental1 consequences of certain proposed development actions in order to facilitate informed decision-making and sound environmental management",
+      "page": 1
+    },
+    {
+      "term": "Effectiveness under the rationalist interpretation",
+      "definition": "EIA is effective if its key stages are carried out rigorously, data and impact predictions are quantified, and findings are presented clearly.",
+      "quote": "The effectiveness of EIA is determined, therefore, by factors such as: rigorous undertaking of the key stages in the EIA process; an emphasis on quantification of data, and in particular impact predictions",
+      "page": 4
+    },
+    {
+      "term": "Effectiveness under the political / influence interpretation",
+      "definition": "EIA is effective if it influences stakeholders' actions, makes decisions more inclusive and gives legitimacy to social, cultural and ecological values.",
+      "quote": "The effectiveness of EIA, therefore, is assessed by criteria such as: the substantive influence on the actions and attitudes of stakeholders; the inclusiveness of decision processes; and legitimisation of social, cultural and ecological values",
+      "page": 4
+    },
+    {
+      "term": "Visible / apparent / perceived effectiveness (Table 2 key)",
+      "definition": "Three ways of observing effectiveness: an impact shown in project documents (visible); an impact shown in documents and by reconstructing the case (apparent); or stakeholders' own interpretation (perceived).",
+      "quote": "Visible effectiveness — impact reflected in project documentation and related sources; Apparent effectiveness — impact evident in documentation and from reconstructing the case",
+      "page": 7
+    },
+    {
+      "term": "Indirect impact of EIA",
+      "definition": "An impact of EIA on processes other than the one it was carried out for, such as capacity development or changing value systems.",
+      "quote": "An indirect impact was defined as one where EIA had an impact on processes other than those that it was undertaken for (for instance, capacity development or changing value systems)",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Substantive effectiveness (influence on decisions)",
+      "indicator": "Stakeholders' ratings of EIA's influence on consent and design decisions in surveys and interviews ('very', 'moderately', 'marginally' influential), and the share of projects modified before or after the EIS",
+      "quote": "EIA was felt to be ‘very’ or ‘moderately’ influential in affecting project design in 56% of cases and was found to have caused design changes in 52% of plans",
+      "page": 5
+    },
+    {
+      "concept": "Influence of EIA (validity of the measure)",
+      "indicator": "Subjective proxies, because influence cannot be quantified objectively",
+      "quote": "The reliance on subjective proxies, and associated methodological and analytical complexities, might partially explain the paucity of research on the outcomes of EIA.",
+      "page": 14
+    },
+    {
+      "concept": "EIA report quality",
+      "indicator": "Lee and Colley Environmental Statement Review Package criteria, compared with planning officers' own judgements of quality",
+      "quote": "officers concluded that 70% of EIA reports were of satisfactory quality, less than a quarter (23%) of these documents were deemed satisfactory when assessed against the criteria of the Lee and Colley Environmental Statement Review Package",
+      "page": 10
+    },
+    {
+      "concept": "Feasible determinants of effectiveness by stakeholder (Table 1)",
+      "indicator": "NGOs: the level and amount of public involvement. Developer: cost, time taken, gaining consent. Politician: poll ratings for environmental issues",
+      "quote": "A tool to improve stakeholder involvement in decision-making and make decision-makers more accountable",
+      "page": 3
+    },
+    {
+      "concept": "Institutional change attributable to EIA (UK)",
+      "indicator": "Counts of EIA staff, local authorities, consultancies and courses (Table 4)",
+      "quote": "280 consultancies with specific expertise in EIA in the UK",
+      "page": 12
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIA influences consent decisions only moderately, not substantially.",
+      "quote": "while EIA does affect these decisions, the contribution typically made is moderate (that is, categories such as ‘some’, ‘important’ or ‘medium’) rather than substantial",
+      "page": 5
+    },
+    {
+      "claim": "Effectiveness looks better when measured by broad outcomes than by specific, result-oriented criteria.",
+      "quote": "Evaluations of the effectiveness of EIA, however, appear considerably more favourable when based on broad definitions of substantive outcomes",
+      "page": 5
+    },
+    {
+      "claim": "Stakeholders may overstate EIA's influence, and the data on influence are uncertain.",
+      "quote": "there is evidence that EIA stakeholders may overstate the influence of EIA when asked questions concerning its broad outcomes",
+      "page": 8
+    },
+    {
+      "claim": "EIA mostly produces 'fine tuning' of projects rather than changes to fundamentals such as location. It works more as a negotiation tool than a preventive one.",
+      "quote": "it often appears to operate more as a tool for negotiation than a preventative mechanism, in that it assists decision-makers superficially to reduce the negative consequences of development",
+      "page": 9
+    },
+    {
+      "claim": "Decision-makers distrust developer-sponsored EIA reports because of concerns about bias. They may trust consultees whom they see as independent more (relevant to Q1 and Q3).",
+      "quote": "Decision-makers possibly place greater trust in the opinions of consultees, who might be viewed as ‘independent’ and ‘expert’ in certain cases, than information contained in a report sponsored by the developer.",
+      "page": 10
+    },
+    {
+      "claim": "Decision-makers in the UK gave most weight to consultation with major interest groups and local action groups, and consultation was perceived as slightly more influential than the EIA report itself.",
+      "quote": "decision-makers have been found to place greatest emphasis on the results of consultation with major interest groups and local action groups, rather than (technical) government agencies",
+      "page": 11
+    },
+    {
+      "claim": "Political decisions may reflect power relationships and vested interests. This is the authors' summary of literature critical of rationalist EIA, not an empirical finding.",
+      "quote": "The outcomes of political decisions often are difficult to predict because they are reached through a process that involves trade-offs, compromise and stakeholder interactions, and may reflect power relationships and vested interests.",
+      "page": 4
+    },
+    {
+      "claim": "Report quality depends on the yardstick: planning officers rated 70% of reports satisfactory, but only 23% met the review-package criteria. Further information was requested in about 70% of cases.",
+      "quote": "planning officers still requested additional information in approximately 70% of cases, seemingly regardless of their perceptions concerning the adequacy of the documentation",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The empirical evidence is limited in quantity and mostly Eurocentric, and the studies use different methods, so generalising is difficult. There is no Peru or Indonesia content.",
+      "stated_by_authors": true,
+      "quote": "the limited quantity and restricted geographical spread (that is, predominantly ‘Eurocentric’) of the research",
+      "page": 5
+    },
+    {
+      "point": "Influence cannot be quantified objectively, so the accuracy of the data is uncertain.",
+      "stated_by_authors": true,
+      "quote": "the accuracy of data concerning the influence of EIA on decisions is uncertain, given that there can be no objective quantification of influence",
+      "page": 8
+    },
+    {
+      "point": "The analysis reflects only commentators who publish in the literature, not all stakeholders.",
+      "stated_by_authors": true,
+      "quote": "The discussion of interpretations is based on the published literature and so does not reflect the perceptions of all EIA stakeholders.",
+      "page": 3
+    },
+    {
+      "point": "Most evaluations do not state what they mean by effectiveness, and the definition varies among individuals.",
+      "stated_by_authors": true,
+      "quote": "Evaluations of effectiveness must therefore be based on unambiguous statements of the research teams’ interpretation of the purposes of EIA and the meaning of effectiveness, a practice which has not been undertaken in the majority of research studies.",
+      "page": 13
+    },
+    {
+      "point": "There is almost no research on EIA's contribution to sustainable development. The article does not address corruption, regulatory capture, conflict of interest, the agency's independence, or climate and emissions.",
+      "stated_by_authors": false,
+      "quote": "a paucity of research on the substantive contribution of EIA to sustainable development goals",
+      "page": 5
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 2: Contribution of EIA to decision-making",
+      "what_it_is": "A synthesis of about ten empirical studies (UK, Netherlands, Germany, Spain and others) giving each study's basis of analysis and its results on consent and design decisions",
+      "page": 6
+    },
+    {
+      "name": "Table 1: Potential interpretations of EIA by stakeholders",
+      "what_it_is": "Interpretations of EIA and feasible effectiveness criteria for local residents, NGOs, developers, politicians and economists",
+      "page": 3
+    },
+    {
+      "name": "Table 4: Discernible institutional consequences of EIA in the UK",
+      "what_it_is": "Counts of staff, authorities, consultancies and courses attributed to EIA (adapted from Bond 2003)",
+      "page": 12
+    },
+    {
+      "name": "Lee and Colley Environmental Statement Review Package",
+      "what_it_is": "A review tool for EIA report quality, cited as used in Kobus and Lee 1993",
+      "page": 10
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q1",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 42 of 131 passages, 3998 of 11722 words, from pages 1-14, 16 of 16; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: corrupt, capture, conflict of interest, independen, integrity, particip, Peru, Indonesia, climate, carbon, emission, defin, proxy/proxies, indicator, limitation, refers to, we understand, screening, scoping, follow-up, politic. There were no matches for corruption, capture, conflict of interest, integrity, Peru, Indonesia, climate, carbon or emission. As a result I read the additional passages on pages 3-5 (Table 1, the rationality dimension, the effectiveness criteria, the Eurocentric limitation), pages 9-12 (decision-process integration, report quality, stakeholder involvement and bias, institutional capacity, sustainability) and the page 7 table notes. No instructions addressed to a reader or an AI were found."
+}

@@ -1,0 +1,256 @@
+{
+  "id": "morgan-2012-eia-state-of-art",
+  "citation": {
+    "authors": [
+      "Richard K. Morgan"
+    ],
+    "year": 2012,
+    "title": "Environmental impact assessment: the state of the art",
+    "venue_or_publisher": "Impact Assessment and Project Appraisal, 30(1), 5-14 (Taylor & Francis / IAIA)",
+    "doi_or_url": "https://doi.org/10.1080/14615517.2012.661557",
+    "type": "journal article (narrative review)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Reviews 40 years of EIA, especially the last 15-20, and asks whether EIA is ready to meet future challenges: its spread worldwide, its variants, and current issues in theory, practice and effectiveness. Bears on Q1 (political influence and elite capture of EIA systems), Q2 (effectiveness and quality), Q3 (public participation) and, briefly, Q4 (climate change and greenhouse gas emissions).",
+  "data": "A narrative review of published EIA literature (mainly since Ortolano and Shepherd 1995), plus a November 2011 search of the ECOLEX database (UNEP/FAO/IUCN) for legislation and treaties that mention 'environmental impact assessment' or the Spanish and French terms, across all 193 UN member states. No primary empirical dataset.",
+  "method": "Literature review arranged under Retief's (2010) three themes, with 'practice' in place of 'quality': theory, practice (including public participation) and effectiveness. Ends with a SWOT summary (strengths, weaknesses, threats, opportunities). The global count of EIA uptake comes from ECOLEX text searches.",
+  "definitions": [
+    {
+      "term": "EIA (environmental impact assessment)",
+      "definition": "An umbrella term for the broad process that came out of NEPA: assessing proposed actions, from policies to projects, for their likely effects on all aspects of the environment before decisions are made, and developing responses.",
+      "quote": "it is used here as an umbrella term that captures the essential idea of assessing proposed actions (from policies to projects) for their likely implications for all aspects of the environment",
+      "page": 2
+    },
+    {
+      "term": "public participation",
+      "definition": "Used broadly: all groups and individuals in a community, and every form of involvement.",
+      "quote": "public participation (used here in the broad sense to include all groups and individuals in a community, and the widest range of forms of involvement)",
+      "page": 6
+    },
+    {
+      "term": "purposes of public participation (O'Faircheallaigh 2010, as cited)",
+      "definition": "Three purposes: getting public input into decisions that decision-makers take separately; some public sharing of decision-making; and changing the structures and power relationships of decision-making.",
+      "quote": "obtaining public input into decisions taken separately by decision-makers, providing some degree of public sharing of decision-making, and altering the structures and power relationships of decision-making",
+      "page": 7
+    },
+    {
+      "term": "symbolic politics model of EIA (Bartlett and Kurian 1999, as cited)",
+      "definition": "EIA used to signal agreement with certain values without actually holding to them.",
+      "quote": "the symbolic politics model – EIA used to suggest accordance with certain values, but not necessarily holding to those values",
+      "page": 5
+    },
+    {
+      "term": "political economy model of EIA (Bartlett and Kurian 1999, as cited)",
+      "definition": "EIA used by the private sector to reduce financial risk and increase financial opportunity by internalising environmental externalities.",
+      "quote": "the political economy model – EIA used by the private sector to reduce financial risk, and if possible increase financial opportunities, by internalizing environmental externalities",
+      "page": 5
+    },
+    {
+      "term": "rationalist (information processing) model",
+      "definition": "EIA as technical decision support: planners act as neutral processors of information and produce independent evaluations of alternatives for decision-makers.",
+      "quote": "with planners and other professionals acting as neutral processors of information, producing independent evaluations of the alternatives, to be provided to decision-makers",
+      "page": 5
+    },
+    {
+      "term": "procedural vs substantive effectiveness (Cashmore et al. 2004, as cited)",
+      "definition": "Most of the effectiveness literature deals with procedural issues; less of it deals with substantive outcomes. Procedural aspects are easier to study.",
+      "quote": "the bulk of that literature addresses procedural issues, with a much smaller proportion concerned with substantive issues",
+      "page": 7
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "extent of EIA adoption worldwide",
+      "indicator": "Whether a country has national legislation, or has signed an international legal instrument, that refers to EIA, found by ECOLEX text search",
+      "quote": "191 of the 193 member nations of the United Nations either have national legislation or have signed some form of international legal instrument that refers to the use of EIA",
+      "page": 3
+    },
+    {
+      "concept": "EIA quality (as a theme)",
+      "indicator": "Posed as questions rather than measured: what good practice is, how quality is judged, what guidance is given (Retief 2010)",
+      "quote": "Quality – what is good practice, how do we judge quality, what guidance do we provide?",
+      "page": 4
+    },
+    {
+      "concept": "effectiveness, from political perspectives",
+      "indicator": "Suggested questions: has the process opened opportunities for local involvement; have companies changed practice; have government bodies internalised EIA thinking; do decision-makers understand and use EIA information",
+      "quote": "Do decision-makers, and other stakeholders, understand and use the EIA information provided to them?",
+      "page": 8
+    },
+    {
+      "concept": "established effectiveness evaluation method (as critiqued by Cashmore et al. 2010)",
+      "indicator": "A small number of experts applying criteria agreed within their own group",
+      "quote": "the established methods for evaluating EIA effectiveness which usually involve a limited number of ‘experts’ using criteria agreed within the group",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Political will representing elite interests is a cause of EIA failure (Bravante and Holden 2009 on the Philippines, cited by Morgan): system shortcomings reflect a deliberate policy direction shaped by vested interests, not oversight.",
+      "quote": "the problem is not the absence of political will to implement a more meaningful EIA system; rather, the problem is the presence of political will representing elite interests",
+      "page": 7
+    },
+    {
+      "claim": "Shortcomings in the Philippine EIA system reflect a policy direction shaped by those with a vested interest in mismanaging natural resources (cited).",
+      "quote": "they reﬂect a policy direction shaped by those with a vested interest in the continued mismanagement of natural resources",
+      "page": 7
+    },
+    {
+      "claim": "In contrast, Kruopiene et al. (2009) lament the politicisation of EIA in Lithuania and call for a stronger role for experts.",
+      "quote": "who laments the politicization of EIA in Lithuania, and calls for much stronger recognition for the role of experts in the process",
+      "page": 7
+    },
+    {
+      "claim": "All aspects of EIA, including how its effectiveness is evaluated, are in essence political (Cashmore et al. 2010, cited).",
+      "quote": "They demonstrate the degree to which all aspects of EIA as a process are in essence political",
+      "page": 8
+    },
+    {
+      "claim": "NEPA's environmental impact statement was meant to keep agencies accountable to the public; this enforcing mechanism spread worldwide but the policies it served were often overlooked.",
+      "quote": "This statement was the enforcing mechanism to keep agencies accountable to the public",
+      "page": 2
+    },
+    {
+      "claim": "Effectiveness evaluation is only meaningful in national context; in Rwanda, shortcomings are attributed to weaker institutions and low local capacity (Marara et al. 2011).",
+      "quote": "any evaluation of EIA effectiveness is only meaningful when made in the socio-economic, political and cultural context of the country or countries concerned",
+      "page": 7
+    },
+    {
+      "claim": "Many countries are concerned about poor-quality impact assessment information, linked to institutional arrangements, low proponent commitment, or weak training and capacity.",
+      "quote": "There is concern in many countries over the poor quality of impact assessment information.",
+      "page": 8
+    },
+    {
+      "claim": "Sadler (1996) identified four areas for improvement, including review of EA reports; EU (2009) and UK (IEMA 2011) reports found continuing problems in screening, scoping, alternatives, monitoring, public participation and quality control.",
+      "quote": "Immediate and cost-effective measures could help improve the process in four key areas: scoping, evaluation of signiﬁcance, review of EA reports, and monitoring and follow-up.",
+      "page": 6
+    },
+    {
+      "claim": "Barriers to effective participation (Hartley and Wood 2005) include poor information, poor access to legal advice, mistrust of industry, failure to influence the decision, and regulatory constraints.",
+      "quote": "(6) Failure to inﬂuence the decision-making process. (7) Poor execution of participation methods. (8) Regulatory constraints.",
+      "page": 7
+    },
+    {
+      "claim": "The EU amended the EIA Directive to incorporate the Aarhus Convention principles, which strengthened attention to participation.",
+      "quote": "This trend has been reinforced since the European Union amended the EIA Directive to incorporate the principles of the Aarhus Convention",
+      "page": 6
+    },
+    {
+      "claim": "Power relations between participants affect who can take part equitably; rationalist processes can hinder participation.",
+      "quote": "the inherent power relations found in rationalist decision-making processes that can hinder effective participation and exacerbate environmental injustice",
+      "page": 5
+    },
+    {
+      "claim": "Cumulative effects are often not addressed or handled inadequately, partly because responsibility for them is placed on project proponents.",
+      "quote": "the fact that most jurisdictions place the responsibility of addressing cumulative effects on project proponents",
+      "page": 6
+    },
+    {
+      "claim": "Climate change impact assessment is an emerging form that will challenge EIA, as governments reconcile project decisions with global agreements to reduce greenhouse gas emissions.",
+      "quote": "as governments struggle to reconcile the national policy and project decision-making processes with global agreements to reduce greenhouse gas emissions",
+      "page": 4
+    },
+    {
+      "claim": "Threat: pressure to speed up development decisions for economic growth may weaken EIA. Example: the draft National Planning Policy Framework for England and Wales.",
+      "quote": "the fear is that the increased weight that will be given to the ﬁnancial viability of developments will further reduce the inﬂuence of EIA on development decisions",
+      "page": 9
+    },
+    {
+      "claim": "Equator Principles (launched 2003; more than 70 institutions) require an impact assessment for projects above US$10 million funded by signatory banks.",
+      "quote": "Equator Principle ﬁnance institutions must ensure that an impact assessment appropriate to the scale and nature of the project is provided by the applicant",
+      "page": 3
+    },
+    {
+      "claim": "Author's recommendation, not a finding: move EIA away from the licensing stage and into project design, and away from compliance-oriented EIA.",
+      "quote": "EIA should be integral to project development and design processes, not left to the ﬁnal legal step before project implementation",
+      "page": 9
+    }
+  ],
+  "limitations": [
+    {
+      "point": "A narrative review drawing mostly on secondary literature. The findings on corruption and elite influence are second-hand citations (Bravante and Holden 2009, via Broad 1995), not the author's own evidence.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "The ECOLEX count measures whether EIA is referred to in law or treaties, not whether it is implemented or effective. The author notes that some uses are sector-specific and that broad treaties complicate the count.",
+      "stated_by_authors": true,
+      "quote": "This complicates efforts to determine how widely EIA is now used around the world.",
+      "page": 3
+    },
+    {
+      "point": "Procedural effectiveness is easier to study than substantive effectiveness, so the literature is biased toward procedure.",
+      "stated_by_authors": true,
+      "quote": "the procedural aspects are more amenable to study and analysis, while substantive considerations raise more difﬁcult questions",
+      "page": 7
+    },
+    {
+      "point": "Views on effectiveness depend on the evaluator's view of the purpose of EIA, so evaluations are not neutral.",
+      "stated_by_authors": true,
+      "quote": "views on effectiveness depend on one’s understanding of the nature and purpose of EIA",
+      "page": 7
+    },
+    {
+      "point": "The source contains no explicit definition of corruption, capture, conflict of interest, consultant independence, review-agency independence, or scope 3 or downstream emissions. Climate is mentioned only briefly. The full-text search found nothing further.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Page numbers are PDF pages (1-11). Journal pages are 5-14: PDF page 2 = journal page 5.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "ECOLEX database",
+      "what_it_is": "Environmental law information service run jointly by UNEP, FAO and IUCN (http://www.ecolex.org), searched in November 2011 for EIA references",
+      "page": 3
+    },
+    {
+      "name": "International Study of the Effectiveness of Environmental Assessment (Sadler 1996)",
+      "what_it_is": "Final report of an international effectiveness study (Canadian Environmental Assessment Agency); an IAIA update began in 2006, report pending",
+      "page": 6
+    },
+    {
+      "name": "Commission of the European Communities 2009, COM(2009)378",
+      "what_it_is": "EU report on the application and effectiveness of the EIA Directive",
+      "page": 6
+    },
+    {
+      "name": "IEMA 2011, The state of environmental impact assessment practice in the UK",
+      "what_it_is": "UK practitioner-opinion report on EIA practice",
+      "page": 6
+    },
+    {
+      "name": "Bravante and Holden 2009",
+      "what_it_is": "Study of EIA of mining projects in the Philippines, cited for elite capture of the EIA system",
+      "page": 7
+    },
+    {
+      "name": "Cashmore et al. 2004, 2010",
+      "what_it_is": "Studies on procedural and substantive effectiveness, and on the political nature of effectiveness evaluation",
+      "page": 7
+    },
+    {
+      "name": "Hartley and Wood 2005",
+      "what_it_is": "Study of public participation in EIA and implementation of the Aarhus Convention",
+      "page": 6
+    },
+    {
+      "name": "Equator Principles",
+      "what_it_is": "Guidelines for banks on EIA for major project finance (equator-principles.com)",
+      "page": 3
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 35 of 72 passages, 4000 of 8099 words, from pages 1-11 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text (literature/eia/processed/text/morgan-2012-eia-state-of-art.json) for: defin, refers to, we understand, proxy, indicator, limitation, corrupt, independen, consultant, quality, effective, climate, greenhouse, transparen, accountab, review of, capture, lobby, bribe, conflict of interest, influence. Matches covered most of the body, so I read all body text on PDF pages 2-9 (text-file lines 36-168), including passages not in the chunk file. I did not re-read reference pages 10-11 beyond the chunk file. No matches for corrupt, bribe, lobby, conflict of interest, consultant, scope 3 or downstream."
+}

@@ -1,0 +1,205 @@
+{
+  "id": "informs-mnsc-2020-3931",
+  "citation": {
+    "authors": [
+      "Amanda Heitz",
+      "Youan Wang",
+      "Zigan Wang"
+    ],
+    "year": 2021,
+    "title": "Corporate Political Connections and Favorable Environmental Regulatory Enforcement",
+    "venue_or_publisher": "Management Science (INFORMS), Articles in Advance, pp. 1-22; Special Issue: Business and Climate Change",
+    "doi_or_url": "https://doi.org/10.1287/mnsc.2020.3931",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether the US EPA enforces the Clean Air Act equally for firms with and without political connections, and through which channels connections bring more favourable enforcement.",
+  "data": "EPA ICIS federal civil enforcement case data (administrative and judicial cases, Clean Air Act) and ECHO; Toxics Release Inventory plant data; EPA AirData / Air Quality System monitor readings (more than 80,000 stations); FEC campaign contribution bulk data matched to Compustat firms; Senate (FEC) and House (Constituency-Level Elections Archive) election results; politicians' financial disclosures (OpenSecrets/CRP); LCV scorecard. Sample restricted to 1980-2010 because Super PACs after Citizens United hide donors. 90,071 contribution records in close elections, aggregated to 6,850 firm-cycle observations; 4,805 observations in summary statistics; 773 in the special-election test.",
+  "method": "Regression discontinuity design (Lee 2008) on close US congressional elections (margin under 5%): firms whose PACs gave to candidates who narrowly won are compared with firms that gave to candidates who narrowly lost. Connection is measured by WinRatio. Firm-year OLS with firm and year fixed effects and nine financial controls; outcomes are the next year's EPA investigations, numbers of penalties, fines, SEPs and settlements. Interactions test how powerful the politician is (majority, leadership, seniority, committees) and how important the firm is to the politician (same state, crucial industry, donor size). Plant-level emissions test using air monitors within two miles of plants. Robustness checks with special elections and loss of connection.",
+  "definitions": [
+    {
+      "term": "politically connected firm",
+      "definition": "A firm whose political action committee donated to a politician (following Akey 2015).",
+      "quote": "As in Akey (2015), if a ﬁrm’s political action committee (PAC) donates to a politician, we consider the ﬁrm to be politically connected.",
+      "page": 3
+    },
+    {
+      "term": "campaign contributions vs bribery",
+      "definition": "The authors separate legal campaign contributions from bribery; the indirect influence channel is legal.",
+      "quote": "It is worth noting that campaign contributions are not bribes to politicians or environmental regulators. It is legal for a ﬁrm to contribute to a political candidate as long as the ﬁrm stays within campaign contribution limits.",
+      "page": 9
+    },
+    {
+      "term": "direct vs indirect influence on regulators",
+      "definition": "Direct influence on a bureaucrat is through illegal bribery or a past relationship. Indirect influence is through electing officials who promise a favourable regulatory environment.",
+      "quote": "In order to directly inﬂuence an individual bureaucrat, a regulated company may engage in illegal bribery8 or take advantage of a past relationship.9 The company may also indirectly inﬂuence the bureaucrat by electing ofﬁcials",
+      "page": 3
+    },
+    {
+      "term": "powerful politicians",
+      "definition": "Politicians in the majority party, in party leadership, with high seniority, or with seats on committees closely related to environmental matters and EPA funding.",
+      "quote": "we deﬁne powerful politicians as those having membership in the majority party, party leadership, high seniority, or seats on committees closely related to environmental matters and EPA funding.",
+      "page": 3
+    },
+    {
+      "term": "close elections",
+      "definition": "Elections in which the winner's vote share differs from that of the largest opponent by less than 5%.",
+      "quote": "We focus our analysis on “close elections,” whereby the winner’s voting share differs from that of its largest opponent by less than 5%",
+      "page": 6
+    },
+    {
+      "term": "regulatory discretion (EPA)",
+      "definition": "The EPA has limited resources and so has wide discretion over which investigations it launches, whether it enforces, and whether it collects assessed penalties.",
+      "quote": "the agency has considerable discretion over the investigations it launches and when to enforce the regulation.",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "political connection (strength)",
+      "indicator": "WinRatio: the share of a firm's supported close-election candidates who won (WinP/(WinP+LoseP)), counted from PAC donations in the cycle before the election",
+      "quote": "We construct the variable WinRatioft \u0002 WinPft/(WinPft + LosePft) to look at a ﬁrm’s net political connections in relation to the total number of candidates who received contributions.",
+      "page": 5
+    },
+    {
+      "concept": "favourable regulatory enforcement",
+      "indicator": "Annual counts of EPA investigations (case filing dates), numbers and dollar amounts of federal and state/local penalties, SEPs and settlements in ICIS/ECHO",
+      "quote": "Each case’s ﬁling date signals the initiation of an EPA investigation, and we compute total the number of investigations each ﬁrm has in a given year (Action_Num).",
+      "page": 5
+    },
+    {
+      "concept": "firm importance to politician",
+      "indicator": "Headquartered in the politician's state; industry in the state's top three by sales or employment; large donor ($10,000 to a winner, over 10% of a winner's donations, top 10% or top five donor)",
+      "quote": "we create an indicator variable that equals one if the ﬁrm’s industry is one of the top three among all industries in the state-year in terms of sales (Crocial_Industry_Sales) or employment (Crucial_Industry_Emp).",
+      "page": 14
+    },
+    {
+      "concept": "actual pollution (to rule out better compliance)",
+      "indicator": "Log annual density of criteria pollutants at the nearest EPA air monitor within two miles of a TRI plant",
+      "quote": "For each plant, we identify the closest air monitor location from AirData and retain the observation if the nearest air monitor is within two miles.",
+      "page": 14
+    },
+    {
+      "concept": "politician's financial conflict of interest",
+      "indicator": "Politician holds equity in a firm with a criteria-gas-emitting plant (Criteria_Stock), from financial disclosure statements",
+      "quote": "Each year, we check whether a politician holds equity in a ﬁrm with a plant that emits criteria gas and create an indicator variable that takes a value of one if he holds such a stock (Criteria_Stock).",
+      "page": 17
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Politically connected firms are no less likely to be investigated by the EPA than unconnected firms.",
+      "quote": "the coefﬁcient on WinRatio is not statistically different from zero, indicating that politically connected ﬁrms are no less likely to be investigated by the EPA than those without connections.",
+      "page": 9
+    },
+    {
+      "claim": "Connected firms receive fewer penalties and lower fines across federal, state, SEP and settlement categories, so the EPA does not enforce uniformly.",
+      "quote": "Taken together, the results in Table 2 indicate that the EPA does not uniformly enforce environmental regulation. Firms with political connections are more likely to experience selective enforcement, realizing fewer penalties and lower monetary ﬁnes.",
+      "page": 9
+    },
+    {
+      "claim": "Size of the effect: a one-standard-deviation increase in WinRatio is associated with about a 4.4% reduction in total penalties.",
+      "quote": "a one-standard deviation increase in WinRatio is associated with a reduction in log total penalties by 0.045,24 which translates to roughly a 4.4% change in total (unlogged) penalties.",
+      "page": 9
+    },
+    {
+      "claim": "Lower penalties are not explained by lower emissions: connected and unconnected plants show no difference in criteria-gas emissions at the 5% level.",
+      "quote": "We ﬁnd no statistical difference in pollutant emissions between politically connected ﬁrms and those without connections for any type of criteria gas at the 5% level",
+      "page": 14
+    },
+    {
+      "claim": "The effect is stronger for firms connected to politicians in the majority, in leadership, or with seniority.",
+      "quote": "the negative estimate of the interaction term, WinRatio × Leadership, indicates that ﬁrms connected to politicians with leadership are penalized less and pay smaller ﬁnes.",
+      "page": 12
+    },
+    {
+      "claim": "Firms that matter more to their politicians (local, crucial industry, large donors) receive more favourable enforcement.",
+      "quote": "large donors experience favorable EPA enforcement.",
+      "page": 14
+    },
+    {
+      "claim": "Results hold in close special elections, and enforcement becomes stricter after firms lose a connection (described as suggestive).",
+      "quote": "We also ﬁnd evidence that after politically connected ﬁrms lose this connection, there is more stringent environmental enforcement.",
+      "page": 20
+    },
+    {
+      "claim": "Channels of influence: politicians' oversight, funding and career incentives for agency staff (revolving door) are described as the ways influence reaches the regulator. This is background drawn from the literature, not a test.",
+      "quote": "many use jobs in regulation as a stepping stone either before or after employment with lobbying ﬁrms or congressman.15",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Limited generalisability: only public firms, the sample period and the penalty types studied; nothing on private firms.",
+      "stated_by_authors": true,
+      "quote": "our estimates cannot speak to the effect political connections have on private ﬁrms, different types of environmental penalties, or connections made outside our time frame.",
+      "page": 20
+    },
+    {
+      "point": "Sample ends in 2010 because Super PAC donors after Citizens United cannot be mapped to politicians.",
+      "stated_by_authors": true,
+      "quote": "After 2010, we cannot clearly map Super PAC donors to recipient politicians.",
+      "page": 21
+    },
+    {
+      "point": "Monitor data are incomplete, so the emissions test is plant-level only; TRI self-reported data are judged unreliable.",
+      "stated_by_authors": true,
+      "quote": "Not all monitors are functioning at all times, and not all monitors track all criteria gasses.",
+      "page": 22
+    },
+    {
+      "point": "Causal identification rests on the assumption that close-election outcomes are partly random.",
+      "stated_by_authors": true,
+      "quote": "By assuming that there is a meaningful component of randomness in the outcome of these realized close elections",
+      "page": 3
+    },
+    {
+      "point": "Reader's note: the study concerns US Clean Air Act enforcement after operation, not environmental impact assessment. It covers EIA only by analogy, to the enforcement and follow-up stage and to the regulator's discretion and independence. No Peru or Indonesia content. Climate and greenhouse gases are not analysed: the pollutants are the six criteria gases.",
+      "stated_by_authors": false,
+      "quote": "These criteria gasses are CO, NO2, O3, Pb, PM10 and PM2.5, and SO2.",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "EPA ICIS Federal Civil Enforcement Case Data / ECHO",
+      "what_it_is": "All administrative and judicial enforcement cases from 1980",
+      "page": 5
+    },
+    {
+      "name": "EPA Toxics Release Inventory (TRI)",
+      "what_it_is": "Plant locations and parent firms of toxic-emitting plants",
+      "page": 6
+    },
+    {
+      "name": "EPA AirData / Air Quality System",
+      "what_it_is": "Readings from more than 80,000 outdoor pollutant monitors",
+      "page": 14
+    },
+    {
+      "name": "FEC bulk contribution data; Constituency-Level Elections Archive",
+      "what_it_is": "PAC contributions and election results",
+      "page": 6
+    },
+    {
+      "name": "OpenSecrets CRP financial disclosures",
+      "what_it_is": "Politicians' equity holdings",
+      "page": 16
+    },
+    {
+      "name": "League of Conservation Voters scorecard",
+      "what_it_is": "Politicians' environmental voting records",
+      "page": 22
+    },
+    {
+      "name": "Online appendix and data files",
+      "what_it_is": "Supplemental material at doi 10.1287/mnsc.2020.3931",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 40 of 160 passages, 3991 of 14778 words, from pages 1-6, 9, 12, 14-17, 19-22 of 23; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: defin, we refer, refers to, proxy, capture, corrupt, limitation, caveat, environmental impact, Peru, Indonesia, climate, greenhouse, undue, conflict of interest, WinRatio, sample period, conclusion, LCV, committee, lose this connection. As a result I read further passages on pages 2-6 (abstract, introduction, background on discretion and congressional influence, WinRatio construction, 1980-2010 sample), page 9 (economic size), page 14 (donor-importance measures) and page 20 (conclusion). 'corrupt' and 'climate' match only reference titles and the special-issue name; 'environmental impact', 'Peru', 'Indonesia', 'capture', 'undue', 'conflict of interest' and 'greenhouse' found nothing."
+}

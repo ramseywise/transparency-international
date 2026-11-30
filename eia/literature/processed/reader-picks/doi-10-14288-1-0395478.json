@@ -1,0 +1,36 @@
+{
+ "id": "doi-10-14288-1-0395478",
+ "title": "Verify your browser",
+ "kind": "html",
+ "url": "https://doi.org/10.14288/1.0395478",
+ "coverage": {
+  "mode": "whole",
+  "passages_given": 2,
+  "passages_total": 2,
+  "words_given": 58,
+  "words_total": 58,
+  "pages_given": [],
+  "pages_total": null,
+  "note": "whole source (58 words)"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "para 1",
+   "section": null,
+   "why": [
+    "whole source"
+   ],
+   "text": "Before continuing, we need to confirm that your browser supports the security features required to access this UBC service."
+  },
+  {
+   "chunk": 1,
+   "loc": "paras 2-4",
+   "section": "Why am I seeing this?",
+   "why": [
+    "whole source"
+   ],
+   "text": "This check helps protect UBC systems from automated traffic and abusive requests. JavaScript and browser security features must be enabled to complete verification. If verification repeatedly fails, reload this page or contact the support team responsible for this service."
+  }
+ ]
+}

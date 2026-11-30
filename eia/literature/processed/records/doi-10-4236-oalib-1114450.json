@@ -1,0 +1,174 @@
+{
+  "id": "doi-10-4236-oalib-1114450",
+  "citation": {
+    "authors": [
+      "Grear, Jacob B.",
+      "Chen, Wang"
+    ],
+    "year": 2025,
+    "title": "Study on the Environmental Impact Assessment System under the Background of the Promulgation of China's Ecological Environmental Code",
+    "venue_or_publisher": "Open Access Library Journal, 12: e14450 (Open Access Library Inc.)",
+    "doi_or_url": "https://doi.org/10.4236/oalib.1114450",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How China's draft/2025 Ecological Environmental Code reshapes the EIA system (substance, procedure, enforcement), whether it improved EIA compliance, and what institutional obstacles remain.",
+  "data": "Statutes, implementing regulations and judicial interpretations; Ministry of Ecology and Environment annual enforcement statistics (2020-2024) plus provincial environmental-bureau reports covering 1254 EIA cases across 31 provincial jurisdictions; MEE and provincial data 2015-2024.",
+  "method": "Doctrinal legal analysis, empirical data review and comparative institutional evaluation (NEPA, EU Directive 2011/92/EU, ASEAN). Quantitative part: a 'difference-in-differences design' comparing pre-Code (2015-2019) and post-Code (2020-2024) outcomes, controlling for regional GDP growth and industrial composition.",
+  "definitions": [
+    {
+      "term": "ecological and environmental impact assessment (Article 78 of the Code, as quoted)",
+      "definition": "Methods and systems for analysing, predicting and evaluating potential impacts of plans or construction projects, proposing prevention/mitigation measures, and follow-up monitoring.",
+      "quote": "The term “ecological and environmental impact assessment” in this Law refers to the methods and systems for analyzing, predicting, and evaluating potential ecological and environmental impacts",
+      "page": 4
+    },
+    {
+      "term": "EIA compliance",
+      "definition": "Binary indicator per case: 1 = full statutory conformity; reported as the share of cases meeting all statutory criteria.",
+      "quote": "EIA compliance–defined as a binary indicator (1 = full statutory conformity). Compliance was measured as the proportion of cases that met all statutory criteria.",
+      "page": 9
+    },
+    {
+      "term": "irregularities",
+      "definition": "Documented procedural breaches per case, such as missing public hearings or falsified data.",
+      "quote": "Irregularities–counted as documented procedural breaches per case (e.g., missing public hearings, falsified data).",
+      "page": 9
+    },
+    {
+      "term": "technical oversight",
+      "definition": "Number of independent expert-panel reviews attached to each EIA report, from the national EIA database.",
+      "quote": "Technical oversight–indexed by the number of independent expert-panel reviews attached to each EIA report, drawn from the national EIA database mandated by the Code.",
+      "page": 9
+    },
+    {
+      "term": "local protectionism",
+      "definition": "Local authorities putting growth, fiscal revenue and jobs before environmental protection, seen in diluted EIA requirements, manipulated review and selective enforcement.",
+      "quote": "This local protectionism often manifests in the dilution of EIA requirements, manipulation of review processes, or selective enforcement of environmental sanctions.",
+      "page": 14
+    },
+    {
+      "term": "multiple jurisdictions",
+      "definition": "The 31 province-level units with complete EIA submission records.",
+      "quote": "“Multiple jurisdictions” refers to the 31 province-level units that provided complete records of EIA submissions.",
+      "page": 9
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "EIA effectiveness / compliance",
+      "indicator": "Share of EIA cases in full statutory conformity",
+      "quote": "Compliance was measured as the proportion of cases that met all statutory criteria.",
+      "page": 9
+    },
+    {
+      "concept": "irregularity / integrity breach in approval",
+      "indicator": "Count of documented procedural breaches per case (missing public hearings, falsified data)",
+      "quote": "Irregularities–counted as documented procedural breaches per case (e.g., missing public hearings, falsified data).",
+      "page": 9
+    },
+    {
+      "concept": "technical oversight",
+      "indicator": "Number of independent expert-panel reviews per EIA report",
+      "quote": "indexed by the number of independent expert-panel reviews attached to each EIA report",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIA compliance rose 34% and irregularities in project approvals fell 22% between 2020 and 2024.",
+      "quote": "The study reports that EIA compliance improved by 34% and irregularities in project-approval processes declined by 22% between 2020 and 2024.",
+      "page": 9
+    },
+    {
+      "claim": "Q1: Local governments' growth and revenue priorities lead to diluted requirements, manipulated review and fast-tracked approvals of high-risk projects.",
+      "quote": "provincial officials may expedite EIA approvals for large infrastructure projects deemed vital to local development plans, even when preliminary assessments indicate high ecological risk.",
+      "page": 14
+    },
+    {
+      "claim": "Q1/Q3: Delegating EIA authority to local departments (Art. 100) without supervision may make local protectionism worse.",
+      "quote": "The delegation of EIA authority under Article 100 of the Code to local departments, without adequate supervision mechanisms, may exacerbate these tendencies unless central oversight is strengthened.",
+      "page": 14
+    },
+    {
+      "claim": "Q1/Q3: The Code bars project owners from choosing the technical entity (Art. 96) to protect evaluator independence, and requires rejection of reports with false data (Art. 101), with liability for owners, consultants and officials.",
+      "quote": "The Code also prohibits the designation of specific technical entities by project owners, reinforcing the independence of evaluators (Article 96).",
+      "page": 11
+    },
+    {
+      "claim": "Q2: Local agencies lack staff, expertise and data, so performance stays variable and open to manipulation.",
+      "quote": "Without targeted investment in training and institutional development, administrative performance will remain highly variable and prone to error or manipulation.",
+      "page": 14
+    },
+    {
+      "claim": "Q2: Courts rarely suspend projects even for clear EIA violations, so litigation does little to prevent harm.",
+      "quote": "Courts rarely issue injunctive relief or project suspensions, even in cases of clear EIA violations.",
+      "page": 14
+    },
+    {
+      "claim": "Q3: Participatory procedures are filtered through the party-state; the reforms do not significantly redistribute power.",
+      "quote": "Legal norms are applied in ways that enhance administrative efficiency and control, but without significantly redistributing power or enabling rights-based environmental advocacy.",
+      "page": 13
+    },
+    {
+      "claim": "Q4: The Code requires stronger EIA of greenhouse gas emissions and widens scope to GHG, biodiversity and cumulative stressors.",
+      "quote": "The scope of EIA has been broadened to explicitly include greenhouse gas emissions, biodiversity impact, and cumulative ecosystem stressors, elements previously absent or weakly regulated",
+      "page": 10
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Self-reported provincial data may carry reporting bias, and incomplete digital records leave gaps.",
+      "stated_by_authors": true,
+      "quote": "Potential reporting bias arises from self-reported provincial data; some regions lack complete digital records, creating gaps in the longitudinal data series.",
+      "page": 9
+    },
+    {
+      "point": "A five-year window after enactment limits assessment of long-term effects.",
+      "stated_by_authors": true,
+      "quote": "The observation window spans only five years after enactment, limiting assessment of long-term impacts.",
+      "page": 9
+    },
+    {
+      "point": "Internal inconsistency (reader's observation): the Code is described as drafted or enacted in 2025, yet the 'post-Code' period is 2020-2024, and figure captions say 2024. Changes measured over 2020-2024 cannot be attributed to a 2025 Code. No untreated comparison group is described for the difference-in-differences design. The 34%/22% figures should not be relied on without checking.",
+      "stated_by_authors": false,
+      "quote": "A difference-in-differences design compared pre-Code (2015-2019) and post-Code (2020-2024) outcomes",
+      "page": 9
+    },
+    {
+      "point": "Quality concerns (reader's observation): a sentence on water quality and CO2 share is repeated on p.2 with different citations ([3] and [6]). Peer-review status of the venue is not established from the text.",
+      "stated_by_authors": false,
+      "quote": "the nation accounted for more than 30 percent of global carbon dioxide emissions [6]",
+      "page": 2
+    },
+    {
+      "point": "The authors acknowledge that administrative discretion, uneven local enforcement and weak judicial oversight persist.",
+      "stated_by_authors": true,
+      "quote": "the persistence of administrative discretion, uneven local enforcement, and limited judicial oversight underscores the gap between statutory ambition and institutional capacity.",
+      "page": 1
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "MEE annual enforcement statistics 2020-2024 + provincial bureau reports",
+      "what_it_is": "1254 EIA cases across 31 provinces used for the compliance and irregularity measures",
+      "page": 9
+    },
+    {
+      "name": "National EIA database and indicator system (mandated by the Code)",
+      "what_it_is": "Source for the technical-oversight index; also a transparency provision",
+      "page": 9
+    },
+    {
+      "name": "Table 1: Comparative overview of global EIA regimes",
+      "what_it_is": "Compares NEPA, EU Directive and ASEAN on procedural strength, enforcement and participation",
+      "page": 12
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "pages_read": "selected by code: 50 of 99 passages, 3994 of 7493 words, from pages 1-17, 19 of 20; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text Grep for: corrupt, undue, capture, conflict of interest, integrity, greenhouse, carbon, climate, lifecycle, independen, Peru, Indonesia, protectionism, collusion, manipulat, limitation. Additional passages read as a result: p.4 (GHG in Draft Code), p.9 (indicator definitions and limitations, full), p.10-11 (sections 4.1-4.3: GHG scope, Art. 96 evaluator independence, Art. 101 false data), p.14 (section 6.1 local protectionism, full), p.16 (section 7.2 independent audit bodies, full). The words corruption, undue influence, capture, conflict of interest and collusion do not appear in the text. No Peru or Indonesia content was found; ASEAN is discussed only in general terms (p.12). Recommendation (not a finding): independent EIA audit bodies, autonomous from project sponsors and local governments (p.16)."
+}

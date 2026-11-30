@@ -1,0 +1,523 @@
+{
+ "id": "morgan-2012-eia-state-of-art",
+ "title": "Environmental impact assessment: the state of the art",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1080/14615517.2012.661557",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 35,
+  "passages_total": 72,
+  "words_given": 4000,
+  "words_total": 8099,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "pages_total": 11,
+  "note": "selected by code: 35 of 72 passages, 4000 of 8099 words, from pages 1-11 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Impact Assessment and Project Appraisal ISSN: 1461-5517 (Print) 1471-5465 (Online) Journal homepage: www.tandfonline.com/journals/tiap20 Environmental impact assessment: the state of the art Richard K. Morgan To cite this article: Richard K. Morgan (2012) Environmental impact assessment: the state of the art, Impact Assessment and Project Appraisal, 30:1, 5-14, DOI: 10.1080/14615517.2012.661557 To link to this article: https://doi.org/10.1080/14615517.2012.661557 Published online: 23 Feb 2012."
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Submit your article to this journal Article views: 149989 View related articles Citing articles: 186 View citing articles Full Terms & Conditions of access and use can be found at https://www.tandfonline.com/action/journalInformation?journalCode=tiap20"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Impact Assessment and Project Appraisal Vol. 30, No. 1, March 2012, 5–14 Environmental impact assessment: the state of the art Richard K. Morgan* Department of Geography, University of Otago, Dunedin 9010, New Zealand (Received 28 October 2011; ﬁnal version received 24 January 2012) This paper reviews progress in environmental impact assessment (EIA) over the last 40 years, with particular emphasis on the last 15–20 years, and poses the question: is EIA ready to meet future challenges? The ﬁrst part of the paper brieﬂy examines the spread of EIA around the world, recent trends in the uptake of EIA, and the continuing emergence of variants of impact assessment. The second part of the paper concentrates on current issues in EIA, under three broad headings: theory and EIA, practice issues and EIA effectiveness. An important thread running through the second part of the paper is how discussions about EIA theory, a feature of the last 15 years, are affecting the different areas of EIA practice and evaluation."
+  },
+  {
+   "chunk": 8,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "assessment process into formal procedures or legislation relating to planning or to other areas of environmental decision-making. In the international arena, the institutionalization of EIA has progressed steadily over the last 15–20 years, gaining particular momentum from rising political recognition of the problems associated with climate change,lossofbiodiversity,threatstofreshwatersourcesand water quality, damage to marine areas and other forms of global environmental change. Hence, environmental impact assessment, or sometimes simply environmental assessment (EA), is recognized in a large number of international conventions, protocols and agreements, including:"
+  },
+  {
+   "chunk": 9,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "While manyinternational legal instrumentsconcern only a few countries, and usually for a narrow range of situations, some, such as those listed above, are broad and have been signed by many countries. This complicates efforts to determine how widely EIA is now used around the world. A search carried out in November 2011 on the ECOLEX database (an environmental law information service jointly operatedbyUNEP,FAO and IUCN: http://www.ecolex.org) for legislation and treaties containing text references to ‘environmental impact assessment’, or to the Spanish and French equivalent terms, across all countries, indicates that 191 of the 193 member nations of the United Nations either have national legislation or have signed some form of international legal instrument that refers to the use of EIA. The two that have no such commitments are the Democratic People’s Republic of Korea and South Sudan (the latter only gaining UN membership in July 2011). Of the 191 countries, fewer than 10 appear not to have some form of national legislation that contains a reference to EIA or an equivalent process (e.g. ‘assessment of environmental effects’ in New Zealand),althoughthe use insomecasescanbefor very speciﬁc sectors and purposes (e.g. pollution threats from marine resource development). When commitments under national legislation are combined with the commitments under the major international conventions on climate change and biological diversity, and the large number of"
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": ". the Convention on Transboundary Environmental Impact Assessment; . the Convention on Wetlands of International Importance; . the Convention on Access to Information, Public Participation in Decision-making and Access to Justice in Environmental Matters; . the United Nations Framework Convention on Climate Change; . theUnitedNationsConventionontheLaw oftheSea; . the Protocol on Environmental Protection to the Antarctic Treaty. regionally based agreements and protocols on topics such as marine pollution or water resource management, virtually all member countries of the UN have agreed in principle to use EIA withina numberofpolicy contexts.After 40years,it seems reasonable to say that EIA is now universally recognized as a key instrument for environmental management, ﬁrmly embedded in domestic and international environmental law."
+  },
+  {
+   "chunk": 14,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "These initiatives are important as they increase the proportion of major development projects being subject to EIA and related assessments. In addition, by following the IFC and World Bank guidelines they promote greater consistency in how those projects are scrutinized. Forms of impact assessment Under the umbrella of EIA a number of speciﬁc forms have developed since the 1970s, including social impact"
+  },
+  {
+   "chunk": 17,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Other forms of impact assessment that have emerged in recent years include regulatory impact assessment (RIA), human rights impact assessment, cultural impact assessment, post-disaster impact assessment and climate change impact assessment. The last-mentioned looks set to generate many new challenges for the EIA community, as governments struggle to reconcile the national policy and project decision-making processes with global agreements to reduce greenhouse gas emissions, while also dealing with the wider implications of climate change adaptation strategies."
+  },
+  {
+   "chunk": 19,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Current issues in EIA: theory, practice and effectiveness Ortolano and Shepherd (1995, p. 3) note that EIAs have had ‘far less inﬂuence than their original supporters had hoped they would’ in inﬂuencing project and plan decision-making and identify a number of broad areas of concern: the different views about the nature and purpose of EIA and especially its relationship to decision-making processes; institutional implementation issues; problems associated with practice, including limited or no public participation; and the limited substantive effect of EIA as a process."
+  },
+  {
+   "chunk": 20,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "These areas of concern are echoed by Retief (2010), who identiﬁes three broad themes based on a review of the international literature on environmental assessment: . Theoretical grounding – do we have a clear sense of the purpose of EA, and what it comprises? . Quality – what is good practice, how do we judge quality, what guidance do we provide? . Effectiveness – what are we achieving through this process?"
+  },
+  {
+   "chunk": 21,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The following discussion of issues uses these three broad themes, but replacing quality with practice as the key consideration for the second theme as it provides a rather broader perspective. Public participation is given some prominence under practice issues, as a topic which has developed substantially in the last 20 years, is critical to all forms of impact assessment, but is still the source of many problems in practical impact assessments."
+  },
+  {
+   "chunk": 25,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": ". the symbolic politics model – EIA used to suggest accordance with certain values, but not necessarily holding to those values; . the political economy model – EIA used by the private sector to reduce ﬁnancial risk, and if possible increase ﬁnancial opportunities, by internalizing environmental externalities; . the organizational politics model – changes occur in the internal politics of organizations required to use EIA; . the pluralist politics model – EIA process used to open opportunities for negotiation and compromise among different interest groups; . the institutionalist politics model – political institutions are changed signiﬁcantly by the effect of EIA on values, actions and perspectives in their policy-making processes."
+  },
+  {
+   "chunk": 27,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "As the basis of the rational comprehensive planning theory which dominated strategic and development planning in many Western countries in the 1960s and 1970s, this model has been the subject of signiﬁcant criticism (Holden 1998). A key theme has been the impossibility of recognizing all possible alternative solutions, from which to select the ‘best’ solution, so more constrained and practice-informed models of the rationalist approach emerged (such as the bounded rationality model and the incrementalist model) (Holden 1998, Wood and Becker 2005, Weston 2010). However, these variants still carry the rationalist imprint, and they too have attracted criticism for their failure to recognize the political and value-based nature of decision-making (Wilkins 2003, Richardson 2005). This has encouraged the promotion of deliberative and collaborative approaches to planning and decision-making processes, including EIA itself: bringing stakeholders and communities into the processes, emphasizing the importance of communication as a means of negotiating consensus solutions that capture the values of those participants, and moving the professional technocrats from a controlling role to a facilitating role in the decision-making process (Wilkins 2003, Elling 2009). Such collaborative and consensus-oriented models, which draw on the work of Habermas, have in turn been criticized by those inﬂuenced by Foucault for not recognizing sufﬁciently the issue of power relations between participants which inevitably affect the ability of different groups"
+  },
+  {
+   "chunk": 32,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The practice of EIA On the issue of EIA practice, the International Study of the Effectiveness of Environmental Assessment (Sadler 1996, p. iv) concluded: Despite the many methodological and administrative advances in EIA over the past two decades, recent experience in many countries conﬁrms that there is still considerable scope for strengthening the process. Immediate and cost-effective measures could help improve the process in four key areas: scoping, evaluation of signiﬁcance, review of EA reports, and monitoring and follow-up."
+  },
+  {
+   "chunk": 33,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, problems with practice persist. For example, a recent report of the state of EIA in the UK based on practitioner opinions identiﬁes problems in four key areas of practice: screening, scoping and engagement, assessment, and outcomes and outputs (IEMA 2011). An earlier European Union report (Commission of the European Communities 2009) on the application and effectiveness of the EIA Directive identiﬁed a number of areas where improvements in practice are needed, including screening, scoping, consideration of alternatives, monitoring, public participation and EIA quality control."
+  },
+  {
+   "chunk": 36,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "However, there is renewed interest in improving CEA practice. In Canada, for example, as a result of the Canadian Environmental Assessment Act 1995, ‘the past decade has witnessed a ﬂurry of attention on CEA. There have been conferences, books, guides, short courses, seminars, workshops, research projects and papers, position papers, court battles, high-proﬁle CEAs, new legal requirements and more, all demonstrating that CEA has been perhaps the single most discussed EIA issue in recent years.’ (Duinker and Greig 2006, p. 155)."
+  },
+  {
+   "chunk": 38,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Public participation The effect of the theoretical awakening of EIA in the 1990s has been seen very clearly in the area of public participation, as would be expected given the inﬂuence in that new thinking of concepts of deliberative democracy, collaborative rationality and environmental justice. Whether the aim is to temper the rationalist model, or to revise it radically, public participation (used here in the broad sense to include all groups and individuals in a community, and the widest range of forms of involvement) is now given prominence in EIA writing. This trend has been reinforced since the European Union amended the EIA Directive to incorporate the principles of the Aarhus Convention on Access to Information, Public Participation in Decision-making and Access to Justice in Environmental Matters (Hartley and Wood 2005)."
+  },
+  {
+   "chunk": 39,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Problems with public participation are not new, as the steady growth of literature on this theme from the early 1980s onwards testiﬁes (see, for example, Daneke et al. 1983). Hartley and Wood (2005, p. 333) identiﬁed the following main barriers to early and effective participation: (1) Poor public knowledge of planning, legal and waste licensing issues. (2) Poor provision of information. (3) Poor access to legal advice. (4) Mistrust of the waste disposal industry. (5) ‘Not in my back yard’ (NIMBY) syndrome."
+  },
+  {
+   "chunk": 40,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "(6) Failure to inﬂuence the decision-making process. (7) Poor execution of participation methods. (8) Regulatory constraints. Issues such as these have been found in many evaluations of public participation practice, but in line with the theoretical turn in EIA more recent research has tended to place greater emphasis on evaluating practices against the expectations of deliberative democracy or collaborative participation (see, for example, Huttunen 1999, Petts 2003, Bond et al. 2004, Wiklund 2005, Hostovsky 2006, Martin 2007, Pohjola and Tuomisto 2011, Wiklund 2011). O’Faircheallaigh (2010) suggests a three-fold classiﬁcation of the purposes of public participation in EIA – obtaining public input into decisions taken separately by decision-makers, providing some degree of public sharing of decision-making, and altering the structures and power relationships of decision-making. He is at pains to avoid the notion of static frameworks or models with rigid boundaries, preferring instead a dynamic relationship between the three forms of participation (O’Faircheallaigh 2010). And it is in that dynamic relationship between public participation, the EIA process and the decision-makers, that he sees the potential for change in the future: stakeholders, community groups, or individuals using various methods to bring inﬂuence to bear on the whole system, to increase the voice of the public and thereby alter the power relationships in existing policy-making processes, within EIA and more broadly."
+  },
+  {
+   "chunk": 41,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Case study evaluations provide rich sources of ideas for improving public participation practice. Diduck et al. (2007) evaluate practices in two large hydroelectric development projects in northern India and emphasize the development of constructive relationships between public, proponents and decision-makers, and changes in the structure and power relationships of decision-making that O’Faircheallaigh (2010) refers to in his third broad form of public participation. The conclusions from a recent evaluation of public participation in EIA in Chile (Lostarnau et al. 2011) serve to remind us that social, political and cultural settings and traditions are important determinants of the development and practice of these processes. Not only do speciﬁc approaches and methods need to reﬂect the reality of the situation on the ground – e.g. ‘the use of the Internet as the main communication tool constitutes a disadvantage for the people of rural areas that have limited or no access to this medium’ (Lostarnau et al. 2011, p. 2477) – but also that ‘a serious cultural change of all the parties involved (public institutions, project owners, and the citizens) is required in terms of understanding the real importance of public participation, and therefore to provide a framework for effectively practicing this right’ (Lostarnau et al. 2011, p. 2477). Such a cultural change can only come about by learning, and this has been"
+  },
+  {
+   "chunk": 44,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "In 2006, an update to the International Study on the Effectiveness of Environmental Assessment was initiated by the International Association for Impact Assessment (IAIA) and the ﬁnal report from that process is pending. In the meantime, though, a steady stream of evaluations of national EIA systems have been published. These take stock of practical experiences, and identify, and seek solutions for, shortcomings – but they also provide feedback on innovative practices, or new areas of application of EIA, or new challenges to be recognized and addressed. A closer inspection of a number of such national evaluations reveals two key points. First, any evaluation of EIA effectiveness is only meaningful when made in the socio-economic, political and cultural context of the country or countries concerned. This is well illustrated by the comparison of EIA in Kenya, Tanzania and Rwanda (Marara et al. 2011) in which shortcomings in the EIA system in Rwanda can be attributed to weaker institutional structures, and a comparative lack of local capacity to work with EIA. Similarly, evaluations of EIA in member states of the EU must always be interpreted within the political and institutional context of that grouping, and the overarching framework of the EIA Directive (Wood 2003). Second, views on effectiveness depend on one’s understanding of the nature and purpose of EIA, a point made"
+  },
+  {
+   "chunk": 48,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Cashmore et al. (2010) take this line of thinking further, using political theory, and especially the notion of politics as the acquisition or exercise of power, to examine effectiveness evaluation and EIA. They demonstrate the degree to which all aspects of EIA as a process are in essence political – including the established methods for evaluating EIA effectiveness which usually involve a limited number of ‘experts’ using criteria agreed within the group. If EIA is political, then there will be a plurality of views about the way the process operates and what it achieves, and that plurality must be recognized in evaluations of effectiveness. That would then allow the evaluator to examine the basis for, and implications of, the differing perspectives, which would in turn inform policy-making (Cashmore et al. 2010). As with other areas of EIA, thinking about effectiveness has moved beyond the mechanistic, process-oriented models to those informed by more recent theoretical perspectives of values, collaborative processes, power relationships, but above all a more thoughtful and considered approach."
+  },
+  {
+   "chunk": 51,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Weaknesses There is concern in many countries over the poor quality of impact assessment information. Depending on circumstance, this might reﬂect problems with institutional arrangements, low levels of commitment by proponents, or issues with the nature, extent and quality of training and capacity building in the impact assessment, or elements of all of these. Achieving signiﬁcant change in practice, to improve EIA quality, often means overcoming entrenched professional and bureaucratic perspectives, which can be very difﬁcult without radical overhaul of the institutional procedures. Therefore, there is a signiﬁcant gap between the best practice thinking represented in the research and practice literature and the application of EIA on the ground – the resulting practice inertia provides a real challenge to the EIA community as the consequences of poor practice (delays, poor decisions, increased costs to proponents etc.) tend to be blamed on the EIA process rather than on the practitioners themselves."
+  },
+  {
+   "chunk": 56,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Bond, A., Palerm, J., and Haigh, P., 2004. Public participation in EIA of nuclear power plant decommissioning projects: a case study analysis. Environmental Impact Assessment Review, 24 (6), 617–641. Bravante, M.A., and Holden, W.H., 2009. Going through the motions: the environmental impact assessment of non-ferrous metals mining projects in the Philippines. The Paciﬁc Review, 22 (4), 523–547. Caldwell, L.J., 1978. The environmental impact statement:"
+  },
+  {
+   "chunk": 57,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "a misused tool. In: R.K. Jain and B.L. Hutchings, eds. EIA – emerging issues in planning. Urbana: University of Illinois Press, 11–25. Caldwell, L.J., 1988. Environmental impact analysis (EIA): origins, evolution, and future directions. Review of Policy Research, 8 (1), 75–83. Cashmore, M., et al., 2004. The interminable issue of effectiveness: substantive purposes, outcomes and research challenges in the advancement of environmental impact assessment theory. Impact Assessment and Project Appraisal, 22 (4), 295–310. Cashmore, M., et al., 2010. Evaluating the effectiveness of impact assessment instruments: theorising the nature and implications of their political constitution. Environmental Impact Assessment Review, 30 (6), 371–379. Cloquell-Ballester, V.A., et al., 2007. Systematic comparative and sensitivity analyses of additive and outranking techniques for supporting impact signiﬁcance assessments. Environmental Impact Assessment Review, 27 (1), 62–83. Commission of the European Communities, 2009. On the application and effectiveness of the EIA Directive. COM (2009)378, ﬁnal. CEQ (Council on Environmental Quality), 2007. Collaboration in NEPA. A handbook for NEPA practitioners. Washington, DC: CEQ. Daneke, G.A., Garcia, M.W. and Priscoli, J.D., eds., 1983. Public involvement and social impact assessment. Social Impact Assessment Series No. 9, Boulder, USA: Westview Press. Department for Communities and Local Government, 2011."
+  },
+  {
+   "chunk": 58,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Draft National Planning Policy Framework. London. Diduck, A., et al., 2007. Achieving meaningful public participation in the environmental assessment of hydro development: case studies from Chamoli District, Uttarakhand, India. Impact Assessment and Project Appraisal, 25 (3), 219–231. Duinker, P.N., and Greig, L.A., 2006. The impotence of cumulative effects assessment in Canada: ailments and ideas for redeployment. Environmental Management, 37 (2), 153–161. Duinker, P.N., and Greig, L.A., 2007. Scenario analysis in environmental impact assessment: improving explorations of the future. Environmental Impact Assessment Review, 27 (3), 206–219. Elling, B., 2009. Rationality and effectiveness: does EIA/SEA treat them as synonyms? Impact Assessment and Project Appraisal, 27 (2), 121–131. Enserink, B., 2000. A quick scan for infrastructure planning:"
+  },
+  {
+   "chunk": 60,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "assessment. Environmental Impact Assessment Review, 31 (2), 154–160. Hartley, N., and Wood, C., 2005. Public participation in environmental impact assessment – implementing the Aarhus Convention. Environmental Impact Assessment Review, 25 (4), 319–340. Holden, E., 1998. Planning theory: democracy or sustainable development? – both (but don’t bother about the bread, please). Scandinavian Housing and Planning Research, 15 (4), 227–247. Hostovsky, C., 2006. The paradox of the rational comprehensive model of planning – tales from waste management planning in Ontario, Canada. Journal of Planning Education and Research, 25 (4), 382–395. Huttunen, A., 1999. The effectiveness of public participation in the environmental impact assessment process – a case study of the projected Sierila¨a¨ hydropower station at Oikarainen, northern Finland. Acta Borealia, 16 (2), 27–41. IEMA (Institute of Environmental Management and Assess-"
+  },
+  {
+   "chunk": 61,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "ment), 2011. The state of environmental impact assessment practice in the UK [online]. Lincoln, UK: IEMA. Available from: http://www.iema.net/eiareport [Accessed 3 October 2011]. Ijas, A., Kuitunen, M.T., and Jalava, K., 2010. Developing the RIAM method (rapid impact assessment matrix) in the context of impact signiﬁcance assessment. Environmental Impact Assessment Review, 30 (2), 82–89. Kruopiene, J., Zidoniene, S., and Dvarioniene, J., 2009. Current practice and shortcomings of EIA in Lithuania. Environmental Impact Assessment Review, 29 (5), 305–309. Lawrence, D.P., 1997. The need for EIA theory-building."
+  },
+  {
+   "chunk": 63,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Country Planning, 80 (10), 428–431 Lostarnau, C., et al., 2011. Stakeholder participation within the public environmental system in Chile: major gaps between theory and practice. Journal of Environmental Management, 92 (10), 2470–2478. Mandelik, Y., 2005. Issues and dilemmas in ecological scoping: scientiﬁc, procedural and economic perspectives. Impact Assessment and Project Appraisal, 23 (1), 55–63. Marara, M., et al., 2011. The importance of context in delivering effective EIA: case studies from East Africa. Environmental Impact Assessment Review, 31 (3), 286–296. Marshall, R., Arts, J., and Morrison-Saunders, A., 2005."
+  },
+  {
+   "chunk": 64,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "International principles for best practice EIA follow-up. Impact Assessment and Project Appraisal, 23 (3), 175–181. Martin, T., 2007. Muting the voice of the local in the age of the global: how communication practices compromised public participation in India’s Allain Dunhangan environmental impact assessment. Environmental Communication: A Journal of Nature and Culture, 1 (2), 171–193. Morgan, R.K., 1998. Environmental impact assessment:"
+  },
+  {
+   "chunk": 66,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "mental impact assessment: purposes, implications, and lessons for public policy making. Environmental Impact Assessment Review, 30 (1), 19–27. O’Riordan, T., and Sewell, W.R. D., 1981. From project appraisal to policy review. In: T. O’Riordan and W.R. D. Sewell, eds. Project appraisal and policy review. Chichester: Wiley, 1–28. Ortolano, L., and Shepherd, A., 1995. Environmental impact assessment: challenges and opportunities. Impact Assessment, 13 (1), 3–30. Petts, J., 2003. Barriers to deliberative participation in EIA:"
+  },
+  {
+   "chunk": 67,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "learning from waste policies, plans and projects. Journal of Environmental Assessment Policy and Management, 5 (3), 269–293. Pinho, P., McCallum, S., and Santos Cruz, S., 2010. A critical appraisal of EIA screening practice in EU Member States. Impact Assessment and Project Appraisal, 28 (2), 91–107. Pohjola, M.V., and Tuomisto, J.T., 2011. Openness in participation, assessment, and policy making upon issues of environment and environmental health: a review of literature and recent project results. Environmental Health, 10 (1), 58–70. Pope, J., Annandale, D., and Morrison-Saunders, A., 2004."
+  },
+  {
+   "chunk": 68,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Conceptualising sustainability assessment. Environmental Impact Assessment Review, 24 (6), 595–616. Rajaram, T., and Das, A., 2011. Screening for EIA in India: enhancing effectiveness through ecological carrying capacity approach. Journal of Environmental Management, 92 (1), 140–148. Retief, F., 2010. The evolution of environmental assessment debates: critical perspectives from South Africa. Journal of Environmental Assessment Policy and Management, 12 (4), 375–397. Richardson, T., 2005. Environmental assessment and planning theory: four short stories about power, multiple rationality, and ethics. Environmental Impact Assessment Review, 25 (4), 341–365. Sadler, B., 1996. Environmental assessment in a changing world:"
+  },
+  {
+   "chunk": 69,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "evaluating practice to improve performance. Final report, International Study of the Effectiveness of Environmental Assessment. Hull, Quebec: Canadian Environmental Assessment Agency. Sadler, B., et al., 2011. Taking stock of SEA. In: B. Sadler, ed. Handbook of strategic environmental assessment. London: Earthscan, 1–18. Snell, T., and Cowell, R., 2006. Scoping in environ- mental impact assessment: balancing precaution and efﬁciency? Environmental Impact Assessment Review, 26 (4), 359–376. Taylor, C.N., Bryan, C.H., and Goodrich, C.G., 2004. Social assessment: theory, process and techniques. 3rd ed. Middleton, WI: Social Ecology Press. Weston, J., 2010. EIA theories – all Chinese whispers and no critical theory. Journal of Environmental Assessment Policy and Management, 12 (4), 357–374. Weston, J., 2011. Screening for environmental impact assess-"
+  },
+  {
+   "chunk": 71,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Wiklund, H., 2011. Why high participatory ideals fail in practice: a bottom-up approach to public non-participation in EIA. Journal of Environmental Assessment Policy and Management, 13 (2), 159–178. Wilkins, H., 2003. The need for subjectivity in EIA: discourse as a tool for sustainable development. Environmental Impact Assessment Review, 23 (4), 401–414. Wood, C., 2003. Environmental impact assessment: a compara- tive review. 2nd ed. Harlow: Prentice Hall. Wood, G., and Becker, J., 2005. Discretionary judgement in local planning authority decision making: screening development proposals for environmental impact assessment. Journal of Environmental Planning and Management, 48 (3), 349–371."
+  }
+ ]
+}

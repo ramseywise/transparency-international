@@ -1,0 +1,144 @@
+{
+  "id": "doi-10-62225-2583049x-2026-6-4-6710",
+  "citation": {
+    "authors": [
+      "H Tynsong",
+      "M Dkhar"
+    ],
+    "year": 2026,
+    "title": "Environmental Impact Assessment in India: Policy Framework for Sustainable Development",
+    "venue_or_publisher": "International Journal of Advanced Multidisciplinary Research and Studies, 6(4):1133-1138",
+    "doi_or_url": "https://doi.org/10.62225/2583049X.2026.6.4.6710",
+    "type": "journal article (descriptive policy review)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "To describe India's EIA policy and legal framework (EIA Notifications 1994 and 2006), its process stages, stakeholders, clearance rules, validity, post-clearance monitoring and compliance obligations.",
+  "data": "Official Government of India documents, mainly MoEF&CC Notifications, plus some journal publications and the authors' field experience. No dataset, period or sample size is given.",
+  "method": "Descriptive review of documents. The authors say their conclusions are their own reading of the rules. No systematic identification, classification or counting.",
+  "definitions": [
+    {
+      "term": "Environmental Impact Assessment (EIA)",
+      "definition": "A systematic process for evaluating a proposed project's potential environmental, social and economic effects before a decision is made.",
+      "quote": "Environmental Impact Assessment (EIA) is a systematic process used to evaluate the potential environmental, social, and economic effects of proposed projects before decision-making.",
+      "page": 1
+    },
+    {
+      "term": "EIA (UNEP definition as cited)",
+      "definition": "A mechanism for identifying and evaluating a project's consequences before choices are finalised.",
+      "quote": "According to the United Nations Environment Programme (UNEP), Environmental Impact Assessment (EIA) serves as a mechanism to identify and evaluate a project's environmental, social, and economic consequences before choices are finalized.",
+      "page": 2
+    },
+    {
+      "term": "Screening and scoping",
+      "definition": "Screening decides whether a project needs an EIA (or, in India, statutory Environmental Clearance) based on scale, location and type. Scoping identifies the key impacts, their extent, the mitigation needed and whether monitoring is required.",
+      "quote": "Screening determines whether a project requires an EIA, while scoping identifies key environmental concerns.",
+      "page": 2
+    },
+    {
+      "term": "Decision-making stage",
+      "definition": "The Impact Assessment Authority and experts decide, after consulting the proponent and stakeholders, on the basis of the EIA findings and the Environmental Management Plan (EMP).",
+      "quote": "The Impact Assessment Authority, along with experts, consults the project in-charge and relevant stakeholders to make a final decision, considering the EIA findings and the Environmental Management Plan (EMP).",
+      "page": 3
+    },
+    {
+      "term": "Category A / B / B1 / B2 projects (EIA Notification 2006)",
+      "definition": "Category A projects are appraised at national level by the Expert Appraisal Committee (EAC) under MoEF&CC. Category B projects are appraised at state level by the State EIA Authority (SEIAA) and State Expert Appraisal Committee (SEAC). B1 projects need a full EIA. B2 projects are lower-risk and exempt from the full EIA.",
+      "quote": "Category-B2 Projects, which are considered to have lower environmental risks and are exempted from the full EIA process.",
+      "page": 3
+    },
+    {
+      "term": "Environmental consultants (stakeholder role)",
+      "definition": "Professionals or firms who prepare the EIA report on behalf of the project proponent.",
+      "quote": "These professionals or consulting firms conduct environmental studies and prepare the EIA report on behalf of the project proponents.",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Whether a project needs prior Environmental Clearance (screening)",
+      "indicator": "The project is listed in the Schedule, or an expansion, modernisation or product-mix change exceeds the Schedule's capacity thresholds",
+      "quote": "modernization of existing projects or activities that exceed the specified capacity limits for their sector, meaning those that surpass the threshold limits in the Schedule after expansion or modernization",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Consultants hired by the proponent prepare the EIA report. This is described as a role, without any discussion of a conflict of interest (relevant to Q1 only as a structural fact).",
+      "quote": "These professionals or consulting firms conduct environmental studies and prepare the EIA report on behalf of the project proponents.",
+      "page": 3
+    },
+    {
+      "claim": "The regulatory authority decides on the recommendation of the EAC or SEAC and generally follows it. If it disagrees, it must give reasons and seek reconsideration (relevant to Q3: decision body and expert committee).",
+      "quote": "Generally, the regulatory authority follows the recommendations provided by the relevant appraisal committee. However, if it disagrees, it must seek reconsideration within 45 days, providing justification",
+      "page": 4
+    },
+    {
+      "claim": "If the authority misses its deadline, the applicant may treat the clearance as granted or denied according to the committee's final recommendation (deemed clearance).",
+      "quote": "If the regulatory authority fails to respond within the given timeframe, the applicant may consider the EC either granted or denied based on the appraisal committee's final recommendation.",
+      "page": 4
+    },
+    {
+      "claim": "Withholding or misrepresenting information that is crucial to the evaluation can lead to rejection or to revocation of the clearance (the only provision in the paper that touches on integrity).",
+      "quote": "If an applicant intentionally withholds, misrepresents, or provides false information that is crucial to the evaluation process, the application may be rejected, or an already granted EC may be revoked.",
+      "page": 4
+    },
+    {
+      "claim": "The 2006 Notification moved clearance for smaller projects from the Central Government to the states, to streamline approval.",
+      "quote": "This decentralization aimed to streamline the approval process while ensuring environmental safeguards were upheld at both national and state levels.",
+      "page": 2
+    },
+    {
+      "claim": "Clearance validity periods were extended in 2022 (S.O. 1807(E)): for most sectors from 7+3 to 10+1 years. Mining keeps 30 years, with the EIA/EMP reviewed every 5 years.",
+      "quote": "the earlier EC validity of seven years with an option for a three year extension, has been updated to a ten-year validity period",
+      "page": 4
+    },
+    {
+      "claim": "Clearances can be transferred to another entity without further review by the appraisal committee.",
+      "quote": "The transfer occurs under the original terms and conditions and does not require additional review by the appraisal committee.",
+      "page": 4
+    },
+    {
+      "claim": "Compliance is followed up after clearance through six-monthly compliance reports, which are public and posted online. MoEF&CC Regional Offices monitor compliance with clearance conditions, and the State Pollution Control Boards monitor the CTE/CTO (consent to establish / consent to operate) conditions.",
+      "quote": "These reports are considered public records and must be made accessible to any requester. The latest compliance report must also be published on the regulatory authority's website.",
+      "page": 4
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The conclusions are the authors' own interpretation of the rules. There is no systematic method or empirical evaluation.",
+      "stated_by_authors": true,
+      "quote": "The conclusions presented reflect the author's interpretation and understanding of the applicable rules and legal frameworks.",
+      "page": 2
+    },
+    {
+      "point": "The corresponding author works at a MoEF&CC Regional Office, which is part of the regulator described, and publication needed the Ministry's permission. The authors declare no conflicts of interest and say the views are their own.",
+      "stated_by_authors": false,
+      "quote": "kind permission to publish this paper",
+      "page": 5
+    },
+    {
+      "point": "The paper describes the legal framework and does not assess it. A search of the full text found no discussion of corruption, undue influence, capture, the independence of reviewing bodies, how to measure effectiveness or report quality, how well public hearings work in practice, or greenhouse gas or climate assessment in EIA. 'Effective' appears only in passing, and 'emissions' only for air-quality consents.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "EIA Notification 2006, Schedule",
+      "what_it_is": "Statutory list of the project types and capacity thresholds that need prior Environmental Clearance",
+      "page": 3
+    },
+    {
+      "name": "MoEF&CC Notification S.O. 1807(E) (2022)",
+      "what_it_is": "Amendment that revised clearance validity periods",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 18 of 26 passages, 3497 of 4594 words, from pages 1-5 of 6; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text for: corrupt, influence, capture, conflict, independen, limitation, challenge, weak, criticis, effective, climate, emission, fossil, coal, Peru, Indonesia, dilut, post-facto. The matches were spread over pages 1-6, so I read pages 1-5 of the full text in full, which covers every passage the chunk file left out (including the full history section on p.2 and the conclusion on p.5). Page 6 is the reference list; I saw it only through the search matches (one coal-mining guideline title, the UNEP effectiveness study by Sadler 2013). No Peru or Indonesia content. The source is about India only. No instructions addressed to an AI were found."
+}

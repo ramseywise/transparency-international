@@ -1,0 +1,85 @@
+{
+  "id": "doi-10-1007-s12665-015-5219-4",
+  "citation": {
+    "authors": [
+      "Gwimbi, P.",
+      "Nhamo, G."
+    ],
+    "year": 2016,
+    "title": "Effectiveness of Environmental Impact Assessment follow-up as a tool for environmental management: lessons and insights from platinum mines along the Great Dyke of Zimbabwe",
+    "venue_or_publisher": "Environmental Earth Sciences 75, 561 (Springer)",
+    "doi_or_url": "https://doi.org/10.1007/s12665-015-5219-4",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Whether EIA follow-up shows that the mitigation measures put in place are effective in protecting the environment from platinum mining and processing plants along the Great Dyke of Zimbabwe, and how useful follow-up is as a tool for making mitigation more effective.",
+  "data": "Environmental impact statements, environmental management plans, environmental monitoring reports, the views of environmental managers and selected local residents, and field observations at platinum mines and processing plants on the Great Dyke of Zimbabwe. The reference list cites Zimplats environmental reports (quarterly, 2012-2013) and a 2009 waste management data sheet. Sample sizes and the study period are not given in the saved text (abstract only).",
+  "method": "A case study that compares follow-up evidence on the mitigation measures put in place with what was planned. The full method is not available: only the abstract was saved. The reference list cites Yin (2009) on case study research.",
+  "definitions": [],
+  "proxies": [
+    {
+      "concept": "effectiveness of EIA follow-up / mitigation measures",
+      "indicator": "observed adverse effects on nearby residents (sulphur dioxide, dust, noise) around the platinum smelting plant; monitoring reports and field observations",
+      "quote": "The adverse impacts of sulphur dioxide; dust and noise on local residents’ health around the platinum smeltering plant put into question the sustainability of current mitigation measures.",
+      "page": "Abstract"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EIA follow-up is carried out, but it concentrates on procedure.",
+      "quote": "The results show that EIA follow-ups are carried out with emphasis being given to procedures.",
+      "page": "Abstract"
+    },
+    {
+      "claim": "Effects of sulphur dioxide, dust and noise on the health of nearby residents call into question whether the current mitigation can be sustained.",
+      "quote": "The adverse impacts of sulphur dioxide; dust and noise on local residents’ health around the platinum smeltering plant put into question the sustainability of current mitigation measures.",
+      "page": "Abstract"
+    },
+    {
+      "claim": "(The authors' argument, not a finding) Zimbabwe's EIA follow-up falls short of international best practice on the substantive side of EIA effectiveness.",
+      "quote": "a lot more needs to be done to bridge the gap between the current state of EIA follow-up in Zimbabwe and international best practices regarding the substantive dimension of EIA effectiveness.",
+      "page": "Abstract"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors say the paper shows the limits of the current way follow-up is conceptualised. The saved text does not give the detail.",
+      "stated_by_authors": true,
+      "quote": "the paper highlights the limitations of the current approach to follow-up conceptualization and suggests ways to strengthen the overall effectiveness of EIA.",
+      "page": "Abstract"
+    },
+    {
+      "point": "The saved copy is the SpringerLink landing page: the abstract, the reference list and article details. The full article is behind a paywall, so the methods, definitions, results and the authors' limitations could not be read.",
+      "stated_by_authors": false,
+      "quote": "This is a preview of subscription content, log in via an institution to check access.",
+      "page": "Abstract"
+    },
+    {
+      "point": "Possible conflict of interest: the study was funded in part by the Exxaro Chair in Business and Climate Change (Exxaro is a mining company), and its data came from the mining company that was studied (Zimplats). The authors include a disclaimer.",
+      "stated_by_authors": false,
+      "quote": "We also wish to extend our thanks to the Zimbabwe Platinum Mines (Zimplats) for the acceptance and arrangement of visiting their mine sites and for their cooperation in providing the data",
+      "page": "Acknowledgments"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Reference list (about 45 entries)",
+      "what_it_is": "Literature on EIA follow-up and effectiveness, e.g. Sadler 1996, Cashmore et al. 2004, Marshall, Arts and Morrison-Saunders 2005, Morrison-Saunders and Arts 2004, Zhang, Kornov and Christensen 2013, Rhodes 2012 on how EIA practitioners influence decision outcomes",
+      "page": "References"
+    },
+    {
+      "name": "Zimplats Environmental Reports (2012 Q2, 2012 Q4, 2013 Q3); Zimplats Waste Management data sheet (2009)",
+      "what_it_is": "Company monitoring data used as evidence",
+      "page": "References"
+    },
+    {
+      "name": "Environmental Management Act (Chapter 20:27), No. 13/2002, Government of Zimbabwe",
+      "what_it_is": "Zimbabwe's EIA legal framework",
+      "page": "References"
+    }
+  ],
+  "relevant_to": [
+    "Q2"
+  ],
+  "pages_read": "whole source (1658 words). This is the SpringerLink landing page only: the abstract, figure labels, the reference list, the acknowledgements and the citation. The article body is paywalled. I searched the full-text JSON for defin, limitation, proxy, indicator, corrupt, influence, independen, participation, 'refers to' and 'means'. The search found only 'limitation' in the abstract and 'participation' and 'influence' in reference titles (Baker & Mclelland 2003; Rhodes 2012). It found no definitions and nothing on corruption, independence or climate. All of those passages had already been read."
+}

@@ -1,0 +1,115 @@
+{
+  "id": "iaia-best-practice-resilience",
+  "citation": {
+    "authors": [
+      "Robertson, L.",
+      "Jenkins, B.",
+      "Jones, M.",
+      "Bond, A.",
+      "Imperiale, A. J.",
+      "Dusík, J.",
+      "Ladikas, M.",
+      "Viliani, F."
+    ],
+    "year": 2021,
+    "title": "Resilience Assessment International Best Practice Principles. Special Publication Series No. 11",
+    "venue_or_publisher": "International Association for Impact Assessment (IAIA), Fargo, USA",
+    "doi_or_url": "https://iaia.org/wp-content/uploads/2025/02/BEST-PRACTICE-Resilience.pdf",
+    "type": "professional best-practice guidance (4 pages)",
+    "peer_reviewed": "no"
+  },
+  "question": "Sets out international best-practice principles for resilience assessment carried out within an impact assessment of a project, plan, program or policy.",
+  "data": null,
+  "method": "Normative guidance drafted by the authors 'under the guiding hand of the Emerging Technology Section of IAIA'. No empirical data or case analysis.",
+  "definitions": [
+    {
+      "term": "resilience",
+      "definition": "A system's ability to withstand or recover from a disturbance without significant deterioration of its structure or functions.",
+      "quote": "The resilience of any complex system is its \"ability to withstand a disturbance or recover from disturbance without signiﬁcant deterioration of its structure or functions.\"",
+      "page": 1
+    },
+    {
+      "term": "resilience assessment (within IA)",
+      "definition": "Determines how far a system has this capability, the thresholds for specific disturbances, and how far the proposed action could undermine or strengthen it.",
+      "quote": "in the context of impact assessment, the extent to which this ability of the focal system can be undermined or strengthened by the proposed action",
+      "page": 1
+    },
+    {
+      "term": "disturbance",
+      "definition": "Significant changes to the values of critical variables; in IA, often the proposed action itself.",
+      "quote": "In the context of IA, the disturbance is often the proposed action (i.e., development policy, plan, program, or project).",
+      "page": 3
+    },
+    {
+      "term": "system threshold",
+      "definition": "The point at which a focal system exposed to a disturbance experiences significant change to its structure and functions.",
+      "quote": "The point at which a focal system, when exposed to a disturbance, will experience a degree of signiﬁcant change to its structure and functions.",
+      "page": 3
+    },
+    {
+      "term": "adaptive capacity",
+      "definition": "A measure of a system's ability to respond to a disturbance.",
+      "quote": "The adaptive capacity of a system is a measure of its ability to respond to a disturbance.",
+      "page": 3
+    }
+  ],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "(Argument, not empirical finding) Conventional impact assessment looks at significance and equity but not resilience, so it could support trade-off decisions that push systems past resilience thresholds. This is the only point that bears on EIA effectiveness (Q2).",
+      "quote": "Impact Assessment processes typically examine change from the perspective of signiﬁcance and equity but not resilience.",
+      "page": 2
+    },
+    {
+      "claim": "(Argument) As a result, IA could underpin decisions that exceed resilience thresholds.",
+      "quote": "Therefore, Impact Assessment could potentially underpin trade-oﬀ decisions that ultimately lead to the exceedance of resilience thresholds of a system.",
+      "page": 2
+    },
+    {
+      "claim": "(Recommendation) The assessment should look at the proposed action together with outside factors, using global warming's effect on engineered structures as the example. This is the only climate content (Q4).",
+      "quote": "(e.g., biophysical system change caused by global warming on engineered structures)",
+      "page": 1
+    },
+    {
+      "claim": "(Recommendation) Significant assumptions should be stated explicitly, because decisions depend on them. This is a transparency and quality principle relevant to Q2.",
+      "quote": "Therefore, these need to be very clearly stated given that the decisions will diﬀer when based on a diﬀerent set of assumptions.",
+      "page": 2
+    },
+    {
+      "claim": "(Recommendation) The assessment should identify as many failure pathways as possible, not only the disturbances caused directly by the proposed action.",
+      "quote": "The aim should be to identify as many failure pathways as possible, not just disturbances directly attributed to the proposed action.",
+      "page": 3
+    },
+    {
+      "claim": "(Recommendation) The consequences of exceeding a threshold should be defined, because they may be far larger than the impacts identified in an IA.",
+      "quote": "which could be far greater than the signiﬁcance of the environmental, economic, or social impacts identiﬁed in an impact assessment",
+      "page": 3
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The authors state no limitations. The searches for 'limitation' and its variants found nothing.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "This is short normative guidance with no data, so it does not test whether IA works. It says nothing about corruption, undue influence, capture, conflicts of interest, the independence of the reviewing body or public participation (Q1, Q3). It covers climate only in passing (Q4). There is no Peru or Indonesia content.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "IAIA best practice principles series",
+      "what_it_is": "Other IAIA principles, to be used alongside these (https://www.iaia.org/best-practice.php)",
+      "page": 1
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q4"
+  ],
+  "pages_read": "whole source (1742 words); all 20 passages, pp. 1-4, read. I searched the full text for: corrupt, influence (and the ligature form inﬂuence), capture, conflict of interest, integrity, effective, independen, particip, public, stakeholder, govern, climate, warming, emission, fossil, Peru, Indonesia, limitation, proxy, indicator, defin (and the ligature form deﬁn), refers to, means, decision. The only matches were in passages already read: 'Public' appears only in 'Publication'; 'inﬂuence', 'warming', 'deﬁned' and 'decision' are covered above. Nothing on Q1 or Q3, and no Peru or Indonesia content."
+}

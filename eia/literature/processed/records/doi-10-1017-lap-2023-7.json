@@ -1,0 +1,176 @@
+{
+  "id": "doi-10-1017-lap-2023-7",
+  "citation": {
+    "authors": [
+      "Marie-Sophie Heinelt",
+      "Valesca Lima"
+    ],
+    "year": 2023,
+    "title": "Enforcing Citizen Participation Through Litigation: Analyzing the Outcomes of Anti-Dam Movements in Brazil and Chile",
+    "venue_or_publisher": "Cambridge University Press on behalf of the University of Miami (journal volume 65:3; the journal title is not given in the extracted text, the DOI prefix is 'lap')",
+    "doi_or_url": "https://doi.org/10.1017/lap.2023.7",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "What causal conditions lead to successful citizen opposition against dams, and how can litigation address gaps of citizen inclusion in EIA and licensing decisions in Brazil and Chile?",
+  "data": "Four cases of dam licensing where the project was stopped: Mediterráneo and Doña Alicia (Chile), and Tijuco Alto and São Luiz do Tapajós (Brazil). The cases span about 1989 to 2018. Sources: environmental-conflict databases (EJAtlas, Mapa de Conflitos, SEA), official sources, NGO press releases, national EIA documentation, minutes of public hearings and court statements.",
+  "method": "Within-case process tracing and a cross-case comparison of 'least likely' settings, framed by Giugni's joint effect model. The outcome (success) has two dimensions: the dam was cancelled, and participatory formats were enforced ex post. Data sources were triangulated to offset single-source bias.",
+  "definitions": [
+    {
+      "term": "litigation",
+      "definition": "Judicial strategies that enforce constitutional and human rights through lawsuits and formal EIA objections.",
+      "quote": "Litigation, in the context of this study, refers to judicial strategies enforcing constitutional and human rights via lawsuits and formal EIA objections (Hess and Satcher 2019).",
+      "page": 4
+    },
+    {
+      "term": "implementation gap",
+      "definition": "Formal channels for participation exist, but citizens rarely gain real influence in practice.",
+      "quote": "an implementation gap, meaning that despite the formal provision of channels for citizen participation in decisionmaking, substantial citizen influence is much more difficult to obtain in practice",
+      "page": 2
+    },
+    {
+      "term": "movement success (dependent variable)",
+      "definition": "Two dimensions: the dam project was stopped, and participatory formats were institutionalised and implemented as a policy routine.",
+      "quote": "Thefirst iswhether the communities’ goals wererealized; that is, ifthey could stop dam projects. The institutionalization of participatory formats and their implementation as a policy routine can be considered a second dimension of success.",
+      "page": 4
+    },
+    {
+      "term": "impact assessment study (IAS)",
+      "definition": "The study the developer submits for licensing, often carried out by consultants the developer pays.",
+      "quote": "the submission of an impact assessment study (IAS) by project developers. Specialized consultants paid by the developers often conduct these studies.",
+      "page": 3
+    },
+    {
+      "term": "RIMA (Brazil)",
+      "definition": "A plain-language public version of the IAS. The IAS itself is not discussed with communities, on grounds of industrial confidentiality.",
+      "quote": "A separate document called Report of Impacts on the Environment (Relat´orio de Impacto Ambiental, RIMA) is published in simple language, in what is supposed to be the transparent version of the IAS.",
+      "page": 7
+    },
+    {
+      "term": "Ministério Público (MP) / prosecutorial enforcement",
+      "definition": "A public prosecutor independent of the three branches of government, which can investigate, require further studies and bring charges. This differs from enforcement by the environmental agencies.",
+      "quote": "The MP operates independently of the three branches of government (legislature, executive, and judiciary)",
+      "page": 9
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "movement success",
+      "indicator": "Cancellation, suspension or archiving of the dam licence, plus ex-post granting of participatory rights (consultation, consideration of observaciones)",
+      "quote": "The study focuses on two dimensions of movement success: the implementation of participatory formats and the cancellation of dam projects.",
+      "page": 6
+    },
+    {
+      "concept": "deficient EIA/IAS quality",
+      "indicator": "Findings by courts or by the agency (IBAMA) of errors, omissions, weak methodology or a precarious anthropological study in the IAS",
+      "quote": "IBAMA rejected the study in 2015 due to information gaps, weak methodology, and therefore a lack of full consideration of the impacts of the dam",
+      "page": 15
+    }
+  ],
+  "findings": [
+    {
+      "claim": "From the literature: developer-paid consultants tend to minimise risks and to define the impact area narrowly, sometimes denying that local communities are present. This is a route for proponent influence at the scoping and study stage.",
+      "quote": "To achieve project approval, proponents often tend to minimize potential risks and requirements for impact mitigation. Frequent tactics also include defining the project’s geographic impact area narrowly",
+      "page": 3
+    },
+    {
+      "claim": "From the literature: proponents usually fund public consultations, which gives them control over participation. Their political, financial and technical resources also carry weight with decision-makers.",
+      "quote": "public consultations are usually funded by project proponents, allowing them substantial control over the extent and form of citizen participation in EIAs (O’Faircheallaigh 2017).",
+      "page": 4
+    },
+    {
+      "claim": "Vague regulations link participatory rights to discretionary decisions. In the cases studied, consultations were purposely delayed or disregarded.",
+      "quote": "regulations are frequently vague enough to allow for flexible licensing criteria. In the cases under study, public consultations, for instance, were purposely delayed or disregarded altogether.",
+      "page": 18
+    },
+    {
+      "claim": "Communities opposing Mediterráneo alleged irregularities, including influence peddling by then-president Piñera. The authors report this as the communities' allegation, citing OLCA 2014; they do not verify it. The regional SEA office approved the IAS without the required Indigenous consultation.",
+      "quote": "They criticized the process for irregularities, including influence peddling by then president Sebastián Pi˜nera (OLCA 2014).",
+      "page": 10
+    },
+    {
+      "claim": "Tapajós opponents publicly denounced government collusion with corporations. The IAS tried to get around the constitutional ban on removing Indigenous peoples by relying on military-era legislation. The collusion claim is the movement's, not the authors'.",
+      "quote": "the movement launched public statements denouncing the government’s collusion with large corporations operating in the Amazon (Mapa de conflitos 2014).",
+      "page": 15
+    },
+    {
+      "claim": "At the review stage, IBAMA's technical report ignored citizen observations and issued a favourable opinion on the Tijuco Alto IAS. The MP had already found significant errors and omissions in an earlier IAS.",
+      "quote": "In February 2008, a technical report by IBAMA ignored citizen observations and issued a favorable statement regarding Tijuco Alto’s IAS.",
+      "page": 13
+    },
+    {
+      "claim": "Courts annulled approvals because of weak IAS content: poor characterisation of the biotic environment, lack of conservation measures, precarious anthropological studies, and failure to consult Indigenous people. Errors in IAS/RIMA documents are often what makes litigation possible.",
+      "quote": "Errors and inconsistencies in IASs/RIMAs are often what support the judicialization of dam projects, as the case studies will show.",
+      "page": 8
+    },
+    {
+      "claim": "Litigation was necessary but not always sufficient. In Brazil the independent MP was a necessary ally; in Chile the authors observe relatively impartial Environmental Courts and the low-threshold recurso de protección.",
+      "quote": "litigation was both an avenue to ensure compliance with participatory frameworks and a necessary—although not always sufficient—condition for successful opposition and the cancellation of dam projects.",
+      "page": 18
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Few cases, a narrow geography, and only successful cases. Cases with gradual outcomes or where dams went ahead are not included.",
+      "stated_by_authors": true,
+      "quote": "Notwithstanding the relatively limited cases and geographic distribution, this study offers insights into how litigation can address gaps of citizen inclusion in decisionmaking.",
+      "page": 20
+    },
+    {
+      "point": "Litigation is exhausting and slow for communities, and it works only alongside other strategies.",
+      "stated_by_authors": true,
+      "quote": "litigation not only can be exhausting and timeconsuming for communities, but it also needs to be used in combination with other opposition strategies, such as public rallies.",
+      "page": 20
+    },
+    {
+      "point": "In Chile, high legal costs limit access to the Environmental Courts. The authors cite this from the OECD.",
+      "stated_by_authors": true,
+      "quote": "“[in Chile] the high cost of legal counsel often puts this access out of reach of NGOs and citizens.”",
+      "page": 8
+    },
+    {
+      "point": "The paper does not define corruption, regulatory capture or conflict of interest, and does not measure them. The influence-peddling and collusion claims are reported allegations from secondary sources. The paper does not treat climate or emissions in EIA (Q4): the only hit for 'climate' is 'a climate of protest' on p.13.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Environmental Justice Atlas (EJAtlas, EJOLT 2022)",
+      "what_it_is": "Database of environmental conflicts, used as an evidence source",
+      "page": 6
+    },
+    {
+      "name": "Mapa de Conflitos (Brazil)",
+      "what_it_is": "Brazilian environmental-conflict database, used as an evidence source",
+      "page": 6
+    },
+    {
+      "name": "SEA (Chile) records",
+      "what_it_is": "Chilean Environmental Evaluation Service database and EIA documentation",
+      "page": 6
+    },
+    {
+      "name": "Barandiarán and Rubiano-Galvis 2019",
+      "what_it_is": "Cited empirical study of EIA litigation involving energy facilities in Chile and Colombia (Environmental Impact Assessment Review 79)",
+      "page": 21
+    },
+    {
+      "name": "Jaskoski 2014",
+      "what_it_is": "Cited study of environmental licensing and conflict in Peru's mining sector (World Development 64). This and the next entry are the only Peru content.",
+      "page": 22
+    },
+    {
+      "name": "Further research suggestion (Peru)",
+      "what_it_is": "The authors suggest comparing litigation in Bolivia, Colombia and Peru, 'where remarkable participatory formats exist but ... participation remains restricted'. No Peru analysis in the paper; no Indonesia content.",
+      "page": 20
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 42 of 108 passages, 3995 of 10444 words, from pages 1-9, 11-12, 14-20, 22, 25 of 25; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Then searched the full text (literature/eia/processed/text/doi-10-1017-lap-2023-7.json) for: corrupt, undue, captur, conflict of interest, independen, defin, refers to, we understand, limitation, Peru, Indonesia, climate, emission, effectiv, quality, bias, proxy, indicator, screening, scoping, collusi, bribe, lobby. Hits led to reading the full body text of pages 2-15 and 18-20 (including pages 10 and 13, which the chunk file omits), plus the reference list on pages 21-22. No hits for corruption, capture, bribery, lobbying, emissions or Indonesia. 'Conflict of interest' appears only as the authors' declaration (p.20). Page numbers are PDF pages 1-25; the printed journal pages run from 128."
+}

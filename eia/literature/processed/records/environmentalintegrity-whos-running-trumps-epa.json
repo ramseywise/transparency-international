@@ -1,0 +1,99 @@
+{
+  "id": "environmentalintegrity-whos-running-trumps-epa",
+  "citation": {
+    "authors": [],
+    "year": null,
+    "title": "Who’s Running Trump’s EPA?",
+    "venue_or_publisher": "Environmental Integrity Project (environmentalintegrity.org), 'EPA Conflict of Interest Watch' page",
+    "doi_or_url": "https://environmentalintegrity.org/trump-watch-epa/whos-running-trumps-epa/",
+    "type": "advocacy web page (NGO watch list)",
+    "peer_reviewed": "no"
+  },
+  "question": "Which former industry lobbyists and representatives were appointed to senior posts at the US EPA under the Trump Administration, and what potential or real conflicts of interest arise from their prior industry ties.",
+  "data": "A partial list of about 14 EPA political appointees, with prior employers, lobbying clients and some salaries, linked to their financial disclosure forms. Cites secondary analyses: Center for Responsive Politics (at least 164 former lobbyists hired across the administration) and Associated Press research on EPA appointees. Publication date not stated (text says 'over the last two years' of the administration).",
+  "method": "Descriptive compilation: appointees are listed with their former industry employers or lobbying clients, drawn from financial disclosure forms and press/NGO research. No stated selection criteria beyond 'former industry lobbyists and representatives' with 'potential or real conflicts'; no systematic counting by the source itself.",
+  "definitions": [],
+  "proxies": [
+    {
+      "concept": "potential or real conflict of interest / industry influence at the regulator",
+      "indicator": "Appointee's prior employment as a registered lobbyist, lawyer or employee of firms or trade associations in industries the EPA regulates (fossil fuel, chemicals, utilities, mining), documented through financial disclosure forms",
+      "quote": "Below is a partial list of former industry lobbyists and representatives picked to run EPA by the Trump Administration that have potential or real conflicts.",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 3"
+    },
+    {
+      "concept": "strong ties to regulated industries",
+      "indicator": "Former work as registered lobbyists or lawyers for fossil fuel companies, chemical manufacturers or other corporate clients (as counted by Associated Press)",
+      "quote": "About a third of these EPA appointees – including the current acting administrator – formerly worked as registered lobbyists or lawyers for fossil fuel companies, chemical manufacturers, or other corporate clients.",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 2"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The Trump Administration hired at least 164 former lobbyists into influential federal positions (secondary figure from Center for Responsive Politics).",
+      "quote": "the Trump Administration has hired at least 164 former lobbyists in a wide variety of influential positions, according to an analysis by the nonprofit Center for Responsive Politics.",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 1"
+    },
+    {
+      "claim": "Nearly half of EPA political appointees had strong ties to regulated industries (secondary figure from Associated Press).",
+      "quote": "At the EPA, nearly half of the political appointees hired by the Trump Administration have had strong ties to industries regulated by the agency industry, according to research by the Associated Press.",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 2"
+    },
+    {
+      "claim": "The source argues the deregulatory agenda benefits the same industries the appointees came from, inverting the agency's purpose (an argument, not a measured finding).",
+      "quote": "The Administration has been pursuing a de-regulatory agenda that benefits many of these same industries by rolling back air and water pollution control regulations. This inverts the purpose of the agency",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 3"
+    },
+    {
+      "claim": "A coal company executive handed the Energy Secretary a written roadmap for rolling back coal regulations, which the source says the administration largely followed; the later acting EPA administrator, a former lobbyist for that company, attended the meeting.",
+      "quote": "the coal magnate handed Perry a written roadmap for rolling back regulations on the coal industry, which the administration has largely followed.",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 4"
+    },
+    {
+      "claim": "Appointees in enforcement, chemical safety, water, Superfund/land management, science policy and public engagement posts came from regulated industries or their lobbying firms (e.g. Murray Energy, American Chemistry Council, Koch Industries, LyondellBasell, Dow, BP, Hess, American Petroleum Institute clients).",
+      "quote": "Formerly earned $120,000 annually as a federal lobbyist for the oil company BP and $140,000 annually lobbying or the Hess Corp., an oil and gas company.",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, paras 13-14"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The list is explicitly partial, not a complete census of appointees.",
+      "stated_by_authors": true,
+      "quote": "Below is a partial list of former industry lobbyists and representatives",
+      "page": "Former Industry Lobbyists and Representatives Hired to Run Trump’s EPA, para 3"
+    },
+    {
+      "point": "Advocacy page by an NGO; no stated method or selection criteria; headline numbers are secondary (CRP, AP) and not reproduced here; no publication date or author given.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Concerns the US EPA's regulatory and deregulatory functions generally, not environmental impact assessment specifically; it does not mention EIA, NEPA or project review. Prior industry ties are treated as 'potential or real' conflicts without showing an effect on specific decisions (except the coal roadmap claim).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Center for Responsive Politics analysis of former lobbyists in the Trump Administration",
+      "what_it_is": "Secondary count (at least 164 former lobbyists) cited by the page",
+      "page": "para 1"
+    },
+    {
+      "name": "Associated Press research on EPA political appointees",
+      "what_it_is": "Secondary analysis of appointees' ties to regulated industries",
+      "page": "para 2"
+    },
+    {
+      "name": "Appointees' financial disclosure forms",
+      "what_it_is": "Government ethics filings linked from the page as source documents",
+      "page": "paras 4-16"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3"
+  ],
+  "pages_read": "whole source (896 words). The chunk file covered all 11 passages of the web page. As a check I searched the full text for defin, conflict, proxy, indicator, limitation, refers to, means, capture and environmental impact. The only extra match was the page's section heading 'EPA CONFLICT OF INTEREST WATCH', which has no paragraphs under it. Nothing else was found. The page gives no definitions and makes no reference to EIA. Individual appointees' names are left out of this record on purpose, as the study requires work at organisation level."
+}

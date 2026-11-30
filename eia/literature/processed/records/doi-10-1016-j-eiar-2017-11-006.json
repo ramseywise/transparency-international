@@ -1,0 +1,146 @@
+{
+  "id": "doi-10-1016-j-eiar-2017-11-006",
+  "citation": {
+    "authors": [
+      "Alan Bond",
+      "Jenny Pope",
+      "Francois Retief",
+      "Angus Morrison-Saunders"
+    ],
+    "year": null,
+    "title": "On legitimacy in Impact Assessment: an epistemologically-based conceptualisation",
+    "venue_or_publisher": "Environmental Impact Assessment Review (author's accepted manuscript; journal inferred from DOI prefix eiar, not named in text)",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2017.11.006",
+    "type": "journal article (conceptual / literature-based)",
+    "peer_reviewed": "yes"
+  },
+  "question": "How to conceptualise legitimacy in impact assessment (IA) so that it covers the validity of knowledge ('knowledge legitimacy') as well as process ('organisational legitimacy'), given that fake news, social media and filter bubbles can subvert knowledge.",
+  "data": "No empirical data. Two-stage literature review in Scopus (English-language academic sources), plus newspaper sources found through Google on 'fake news' and 'filter bubble'. No period or count of sources stated; authors call it a 'critical selection'.",
+  "method": "A stepwise, literature-based conceptual approach. First review: identify knowledge legitimacy issues in IA using search terms such as bias, impact statement, power, knowledge, EIA, ignorance, uncertainty, ambiguity. Second review, not restricted to IA literature: derive dimensions covering all those issues, following Pope et al. (2017). Framed by a critical realist ontology and a reliabilist virtue epistemology. Result: four dimensions (knowledge accuracy, restriction, diffusion, spectrum).",
+  "definitions": [
+    {
+      "term": "IA legitimacy (cited definition)",
+      "definition": "A legitimate IA process is one that all stakeholders agree is fair and that gives an outcome acceptable to all parties (Bond et al., 2016).",
+      "quote": "The legitimacy of an IA process has been defined recently as “one which all stakeholders agree is fair and which delivers an acceptable outcome for all parties” (Bond et al., 2016, p.188).",
+      "page": 3
+    },
+    {
+      "term": "organisational legitimacy",
+      "definition": "Legitimacy as already understood in the literature (Suchman; Cashmore and Wejs), focused on cognitive expectations of openness (deliberation) and transparency; in IA it is implicitly equated with transparency, accountability and participation, and concerns how the process is conducted.",
+      "quote": "organisational legitimacy as already understood in the literature (for example, Suchman, 1995; Cashmore and Wejs, 2014), with a particular focus on the cognitive legitimacy expectations for openness (accommodating deliberation) and transparency",
+      "page": 4
+    },
+    {
+      "term": "knowledge legitimacy",
+      "definition": "An epistemologically based understanding of legitimacy that puts knowledge at the centre. IA legitimacy needs both organisational and knowledge legitimacy.",
+      "quote": "knowledge legitimacy, which we define as an epistemologically-based understanding that places knowledge centrally. Thus IA legitimacy requires both organisational legitimacy and knowledge legitimacy.",
+      "page": 5
+    },
+    {
+      "term": "knowledge restriction",
+      "definition": "How far evidence has been selectively edited and some of it withheld (abstraction). In IA this includes scoping, which can be strategically manipulated.",
+      "quote": "This reflects the extent to which the evidence has been selectively edited and some withheld (and draws on the concept of ‘abstraction’, identified by Boisot (1998)).",
+      "page": 11
+    },
+    {
+      "term": "knowledge diffusion",
+      "definition": "How far the evidence gathered is made available to all stakeholders. Those controlling the IA can partly control access.",
+      "quote": "This reflects the extent to which the evidence gathered is made available to all stakeholders, i.e. its extent of diffusion. From a knowledge legitimacy perspective, those controlling the IA can control, to a degree, access to the evidence.",
+      "page": 12
+    },
+    {
+      "term": "bias in IA (cited, Hollick 1986)",
+      "definition": "Forms of bias or distortion in IA reports.",
+      "quote": "failing to mention or playing down certain impacts, failing to consider all phases of a project, leaving out or failing to collect certain information, making overoptimistic predictions of the effectiveness of mitigation measures",
+      "page": 10
+    }
+  ],
+  "proxies": [],
+  "findings": [
+    {
+      "claim": "Scoping can be subverted. Those with power can strategically manipulate ignorance to leave out significant issues (an entry point for undue influence, relevant to Q1).",
+      "quote": "scoping could be subverted through the strategic manipulation of ignorance to exclude issues, which would otherwise be recognised as being potentially significant.",
+      "page": 12
+    },
+    {
+      "claim": "Cited example: a developer of a Canadian tar sands pipeline deleted islands from the route map to make the project look more benign (Sinclair et al., 2017). The authors call it an isolated example.",
+      "quote": "the example of a developer of a Canadian tar sands pipeline project deleting over 1000 km2 of islands from the route map to make it look more benign than the reality.",
+      "page": 12
+    },
+    {
+      "claim": "The literature shows that the powerful shape knowledge in IA in strategic ways. Deciding which knowledge is appropriate is a matter of power relations.",
+      "quote": "In IA – this crosses over into the realms of power-relations; research is clear that knowledge is influenced by the powerful in strategic ways",
+      "page": 11
+    },
+    {
+      "claim": "Ignorance can be a deliberate strategy of stakeholders with a vested interest, and knowledge lacks virtue where it is deliberately manipulated.",
+      "quote": "ignorance can also be a strategy where particular stakeholders have a vested interest in other stakeholders being unaware of some evidence.",
+      "page": 9
+    },
+    {
+      "claim": "Access to evidence is linked to engagement strategies that the proponent and its consultants control.",
+      "quote": "Knowledge diffusion is directly linked to engagement strategies under the control of the proponent and their consultants",
+      "page": 14
+    },
+    {
+      "claim": "The authors argue that IA effectiveness depends on prediction accuracy and knowledge. Prediction accuracy can only be tested after implementation, which has led to calls for more follow-up (Q2).",
+      "quote": "Prediction accuracy is something that can only be tested after implementation of the project, plan or policy, which has led to calls for increased follow-up activities",
+      "page": 10
+    },
+    {
+      "claim": "Uncertainty is reported inadequately in IA (citing Leung et al., 2016).",
+      "quote": "As well as uncertainty, which is known to be inadequately reported in IA (Leung et al., 2016)",
+      "page": 9
+    },
+    {
+      "claim": "The authors argue that IA as described in the literature is biased towards organisational (process) legitimacy, and that process legitimacy alone can be undermined (Q3).",
+      "quote": "IA, at least as described in academic literature, has transitioned to a process that is currently biased towards the delivery of organisational legitimacy.",
+      "page": 5
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The paper is purely conceptual. It gives no tools to measure an IA's performance against the dimensions.",
+      "stated_by_authors": true,
+      "quote": "we have not provided the appropriate investigative tools to quantify the performance of an IA against each of the dimensions.",
+      "page": 13
+    },
+    {
+      "point": "The theoretical framing (critical realism, reliabilist virtue epistemology) is assumed and can be contested.",
+      "stated_by_authors": true,
+      "quote": "This assumes that a critical realist ontology and reliabilist virtue epistemology is a valid theoretical framing for IA. This assumption can be contested.",
+      "page": 14
+    },
+    {
+      "point": "The literature was a critical selection, not exhaustive, and limited to English-language academic sources in Scopus.",
+      "stated_by_authors": true,
+      "quote": "We acknowledge that there is much more literature than can be accommodated in this paper; what is presented here represents our critical selection.",
+      "page": 9
+    },
+    {
+      "point": "Manipulation of evidence is hard to prove.",
+      "stated_by_authors": true,
+      "quote": "where the evidence available is manipulated or biased, then the opportunity arises to directly affect the entire IA process and its conclusions and outcomes – albeit this is difficult to prove.",
+      "page": 14
+    },
+    {
+      "point": "Little research evaluates IA practice against its theoretical positioning.",
+      "stated_by_authors": true,
+      "quote": "we recognise there is little research that fully evaluates the practice of IA and its theoretical positioning today, and this remains an ongoing research challenge.",
+      "page": 13
+    },
+    {
+      "point": "The paper does not address corruption, regulatory capture, conflict of interest, independence of the reviewing agency, or climate or fossil-fuel emissions in EIA. Its only climate mention is about climate-denial tactics in political campaigning. It has no Peru or Indonesia content. The manipulation it discusses is framed as knowledge or epistemic, not as corruption.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 32 of 75 passages, 3983 of 9028 words, from pages 1-9, 11-14, 18 of 19; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: corrupt, captur, conflict of interest, independen, effective, we define, refers to, limitation, Peru, Indonesia, climate, vested, proponent, quality, integrity, undue, power. Read from the full text as a result: pages 2-14 in full, including the unselected passages on pp. 3, 4, 6, 8, 10, 11, 12 and 13 and all of p. 10. Matches on pp. 15-19 are in the reference list only. There were no matches for corruption, conflict of interest, integrity, undue, Peru or Indonesia; 'independen' occurs only in a philosophical sense, and 'captur' only as a general verb."
+}

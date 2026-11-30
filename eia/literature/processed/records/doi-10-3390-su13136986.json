@@ -1,0 +1,179 @@
+{
+  "id": "doi-10-3390-su13136986",
+  "citation": {
+    "authors": [
+      "Huneeus, Sebastián",
+      "Toro, Sergio",
+      "Luna, Juan Pablo",
+      "Sazo, Diego",
+      "Cruz, Andrés",
+      "Alcatruz, Daniel",
+      "Castillo, Bryan",
+      "Bertranou, Camila",
+      "Cisterna, Javier"
+    ],
+    "year": 2021,
+    "title": "Delayed and Approved: A Quantitative Study of Conflicts and the Environmental Impact Assessments of Energy Projects in Chile 2012–2017",
+    "venue_or_publisher": "Sustainability 13(13), 6986 (MDPI); copy from LSE Research Online",
+    "doi_or_url": "https://doi.org/10.3390/su13136986",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether socio-environmental conflicts (protest events) affect the review times and approval rates of energy projects assessed by Chile's EIA system (SEIA).",
+  "data": "SEIA website scraped in 2019 (25,536 projects entering 2006-2019), filtered to 380 energy-production projects that entered review 2012-2017 and were approved or rejected in that window (323 Impact Statements, 57 Impact Assessments; 13 rejected). Matched to protest events from the COES Observatory of Conflicts dataset (Harvard Dataverse), giving 10 projects with conflict.",
+  "method": "Automatic and manual matching of protest events to SEIA projects (only protests after entry and before the decision). Year fixed-effects OLS on review time and logistic regression on approval, with conflict as the main independent variable; Welch t-tests for group comparisons. A 'most similar' qualitative comparison of two run-of-river hydro projects in La Araucanía (El Rincón vs Condor), chosen by K-means clustering with Gower distance.",
+  "definitions": [
+    {
+      "term": "EIA process",
+      "definition": "Accumulation of evidence on a project's potential environmental, economic or social impacts, compared to the area's baseline conditions.",
+      "quote": "The EIA process consists of evidence accumulation of the potential environmental, economic or social impacts of projects, comparing them to the baseline conditions of the area.",
+      "page": 2
+    },
+    {
+      "term": "Conflict (protest event)",
+      "definition": "Taken from COES: an event counts as a conflict when a social movement publicly expresses a collective grievance by making demands on and applying pressure against public or private actors.",
+      "quote": "an event is counted as a conflict when a social movement publicly expresses a collective grievance by articulating demands to and applying pressure against public or private actors.",
+      "page": 7
+    },
+    {
+      "term": "Impact Statement (IS) vs Impact Assessment (IA) review tracks",
+      "definition": "The SEIA's two review tracks; IAs involve larger investments, more exhaustive feasibility studies and may require a baseline study; citizen consultation is compulsory in both.",
+      "quote": "IAs involve larger investments and, thus, require more exhaustive feasibility studies.",
+      "page": 6
+    },
+    {
+      "term": "Proactive social participation in the SEIA",
+      "definition": "The public can raise objections but cannot determine a project's viability, size or location.",
+      "quote": "the public can raise objections to the proposed enterprises, but it is not allowed to determine the viability, size or location of the projects.",
+      "page": 4
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Organized opposition / socio-environmental conflict",
+      "indicator": "Protest events in the COES media-based dataset clearly linked to a project and occurring between SEIA entry and the final decision (dummy variable)",
+      "quote": "we retained protests that occurred after a given project had entered into the SEIA and before the date of the project’s final approval decision.",
+      "page": 7
+    },
+    {
+      "concept": "Responsiveness of the EIA system to conflict",
+      "indicator": "Two outcome variables: days to approval or rejection, and a binary approved = 1",
+      "quote": "The first column captures the temporal variation, i.e., how long a project took to be either approved or rejected, and the second is a binary variable",
+      "page": 6
+    },
+    {
+      "concept": "Procedural quality of Latin American EIA systems (cited from Hochstetler [2])",
+      "indicator": "Degree of procedural effectiveness, transparency, consultation and technical capacity",
+      "quote": "With a medium degree of procedural effectiveness, transparency, consultation and technical capacity, the Chilean EIA (Sistema de Evaluación de Impacto Ambiental—SEIA) is a typical case",
+      "page": 2
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Projects facing organized opposition took on average about 239 days longer to be reviewed (p < 0.05).",
+      "quote": "Projects that face organized opposition take, on average, 239 days longer to be reviewed by the SEIA, a result that is significant at p < 0.05.",
+      "page": 9
+    },
+    {
+      "claim": "No significant association between protest and approval: conflict is associated with a 10% lower predicted probability of approval, only at p < 0.1.",
+      "quote": "Our model does not allow us to claim that protests significantly affect the approval rates of projects under revision by the SEIA.",
+      "page": 11
+    },
+    {
+      "claim": "Approval rates are very high: only 13 of 380 energy projects (3%) were rejected.",
+      "quote": "While only 3% (13 out of 380) of the projects in our dataset were rejected",
+      "page": 6
+    },
+    {
+      "claim": "Baseline studies, a contested stage, are generally funded by the proponents and done by hired professionals, which creates positive-result bias (cited from the literature [16]). Relevant to Q1.",
+      "quote": "baseline studies, generally financed by the companies and carried out by hired professionals. Baselines studies usually create the illusion that all the possible impacts can be monitored",
+      "page": 4
+    },
+    {
+      "claim": "The literature describes the SEIA as a 'market enabler' favouring business, and its litigation as tending to favour firms and the state; the system 'remained largely controlled by powerful economic interests' (all cited from earlier studies [4], [5], [17]). Relevant to Q1.",
+      "quote": "the SEIA is seen as a “market enabler” institution that favors business interest [5].",
+      "page": 3
+    },
+    {
+      "claim": "Political override at the decision stage: in the Ralco Dam case (1998), the President went around SEIA officials and approved the project against their advice. Relevant to Q1 and Q3.",
+      "quote": "President Eduardo Frei circumvented SEIA officials, approving the project contrary to their advice.",
+      "page": 5
+    },
+    {
+      "claim": "EIAs are open to political pressure from 'below' and 'above' (cited [12]), and participation has little influence on project design, location or viability; in many cases it is 'merely window dressing'.",
+      "quote": "In other words, in many cases, citizen participation is merely window dressing.",
+      "page": 4
+    },
+    {
+      "claim": "Case comparison: the opposed El Rincón project was rejected after almost five years (over 1,500 days), while the similar unopposed Condor project was approved in 827 days.",
+      "quote": "The IS, which began the SEIA review process in 2013, received an unfavorable verdict in February 2018 after spending almost five years under review.",
+      "page": 11
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The results are associations, not causal effects.",
+      "stated_by_authors": true,
+      "quote": "Although statistical association does not equal causation",
+      "page": 11
+    },
+    {
+      "point": "Limitations in the data led the authors to add a two-case qualitative comparison.",
+      "stated_by_authors": true,
+      "quote": "Because of the limitations of our data, we complemented the quantitative analysis with a “most similar” case comparison",
+      "page": 11
+    },
+    {
+      "point": "Very few cases with conflict (10 of 380) and few rejections (13). This limits statistical power.",
+      "stated_by_authors": false,
+      "quote": "this yielded a total of ten protest events directly linked to energy projects submitted to the SEIA.",
+      "page": 7
+    },
+    {
+      "point": "Only projects classified as 'approved' or 'rejected' were kept, which leaves out other SEIA outcomes such as withdrawn projects.",
+      "stated_by_authors": true,
+      "quote": "For simplicity, however, we used in our analysis only those projects classified as “approved” or “rejected.”",
+      "page": 6
+    },
+    {
+      "point": "Conflict is measured from media-based protest data, so other forms of opposition (litigation, formal objections) are not counted.",
+      "stated_by_authors": false,
+      "quote": "To identify instances of conflict, the COES Observatory systematically reviews digital and printed media.",
+      "page": 7
+    },
+    {
+      "point": "The paper does not study corruption, conflict of interest, regulatory capture, report quality or climate/emissions. Its claims about business influence come from cited literature, not from its own data.",
+      "stated_by_authors": false,
+      "quote": "the system remained largely controlled by powerful economic interests [17].",
+      "page": 4
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "SEIA project database (sea.gob.cl)",
+      "what_it_is": "Chile's public EIA project register, scraped in 2019; 25,536 projects 2006-2019",
+      "page": 6
+    },
+    {
+      "name": "COES Observatory of Conflicts — Cumulative Dataset (Harvard Dataverse, doi:10.7910/DVN/GKQXBR)",
+      "what_it_is": "Media-coded protest events dataset for Chile",
+      "page": 7
+    },
+    {
+      "name": "Table 2: energy projects facing organized opposition 2012-2017",
+      "what_it_is": "10 projects with technology, region, investment, status and days in SEIA (includes natural gas, diesel and thermoelectric plants)",
+      "page": 7
+    },
+    {
+      "name": "github.com/shuneeus/sustainability",
+      "what_it_is": "Authors' dataset and analysis code",
+      "page": 13
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 36 of 74 passages, 3942 of 7837 words, from pages 1-7, 9, 11-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: corrupt, capture, conflict of interest, influence, independen, effective, Peru, Indonesia, climate, emission, defin, we understand, refers to, proxy, indicator, limitation, screening, scoping, participat, baseline, consultant. As a result I read unselected passages on pp. 3-7 and 10-14 (the analytical framework, the Ralco and market-enabler passages, the definition of the IS/IA unit of analysis, the case studies and the conclusions). Page 8 (regression table) was not read. No hits for corrupt*, conflict of interest (except the authors' own COI statement), capture as a concept, Indonesia, climate, emission, screening or scoping. Peru appears only as a passing mention of gold-mine conflicts (p.5) and a cited title (Jaskoski 2014, World Dev., on environmental licensing and conflict in Peru's mining sector, ref 11). No Indonesia content. The record has nothing for Q4: the paper covers fossil-fuel energy projects (gas, diesel, thermoelectric) but does not discuss their emissions or climate. The source contains no instructions addressed to an AI."
+}

@@ -1,0 +1,190 @@
+{
+  "id": "doi-10-1080-21582041-2017-1393556",
+  "citation": {
+    "authors": [
+      "Kathryn Hochstetler"
+    ],
+    "year": 2017,
+    "title": "Environmental impact assessment: evidence-based policymaking in Brazil",
+    "venue_or_publisher": "Contemporary Social Science: Journal of the Academy of Social Sciences (accepted version, LSE Research Online eprints.lse.ac.uk/84861)",
+    "doi_or_url": "https://doi.org/10.1080/21582041.2017.1393556",
+    "type": "journal article (author's accepted manuscript)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether EIA procedures have been effective in Latin America after many countries returned to a form of the developmental state after 2000. The paper first compares procedural effectiveness across the region, then looks at Brazil in depth.",
+  "data": "Online legislation and regulation for the most recent national EIA process in 18 Latin American countries (Venezuela excluded), plus secondary literature. For Brazil: secondary studies (e.g. a practitioner survey by Duarte et al. 2017; a review of 131 papers), legislative proposals from 2004-2016, Ministério Público legal statements, and author interviews with Brazilian officials in Brasília (September 2014). Ibama licensing processes under review rose from 791 in 2005 to 1672 in 2013.",
+  "method": "An author-built comparative index of procedural effectiveness scored from the legal texts. Each country is scored 1-3 (1 = best, relative to the region) on four components: whether an environmental agency assesses and approves the study, transparency, consultation, and how long the system has been established (major revision since 2002). Components are weighted equally and averaged, then grouped into low, medium and high. This is followed by a qualitative Brazil case study, which sorts stakeholder critiques by Chanchitpricha and Bond's (2013) types of effectiveness.",
+  "definitions": [
+    {
+      "term": "EIA",
+      "definition": "A process that gathers and evaluates information on the likely impacts of proposed projects. Usually the firm prepares the assessment, a separate actor (usually an environmental agency) reviews it and grants or denies a licence, and there is often some consultation.",
+      "quote": "The heart of EIA is a process that accumulates and evaluates information about the likely impacts of proposed economic projects on the physical environments and local communities that host them",
+      "page": 4
+    },
+    {
+      "term": "procedural effectiveness",
+      "definition": "How closely legal texts follow expected standards and practices.",
+      "quote": "which of the regional EIA systems is the most procedurally effective – that is, how closely legal texts follow expected ‘standards and practices’ (Chanchitpricha and Bond, 2013, p.",
+      "page": 5
+    },
+    {
+      "term": "substantive effectiveness",
+      "definition": "Whether the expected objectives are achieved, usually sustainability.",
+      "quote": "Substantive effectiveness ‘shows the achievement of expected objectives’, usually sustainability (Chanchitpricha and Bond, 2013, p. 66).",
+      "page": 8
+    },
+    {
+      "term": "transactive effectiveness",
+      "definition": "Producing outcomes at low cost and quickly.",
+      "quote": "transactive effectiveness, which asks EIA to produce outcomes at low cost in an expeditious time frame",
+      "page": 8
+    },
+    {
+      "term": "normative effectiveness",
+      "definition": "Fit with broader societal and individual goals set by context or culture, such as democratic norms.",
+      "quote": "a normative lens on effectiveness considers broader societal and individual goals that are set by the context or culture (Chanchitpricha and Bond, 2013, p. 69).",
+      "page": 8
+    },
+    {
+      "term": "conflict of interest (in EIA permitting)",
+      "definition": "The sectoral ministry that promotes an activity also issues its environmental permits.",
+      "quote": "a Ministry of Mines would issue permits for mining projects it was otherwise supporting, a clear conflict of interest (Jaskoski, 2014, p.",
+      "page": 9
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "procedural effectiveness of a national EIA system",
+      "indicator": "The average of four equally weighted components scored from the regulatory text: agency, transparency, consultation and established",
+      "quote": "As a rough indicator of procedural effectiveness, the index treats all components as equally important and is focused on national-level processes.",
+      "page": 9
+    },
+    {
+      "concept": "independence of the assessing and approving body",
+      "indicator": "Whether an environmental agency, rather than a sectoral ministry, assesses and approves the impact study",
+      "quote": "The first component of the index asked whether it is an environmental agency itself that assesses and approves the environmental impact study.",
+      "page": 9
+    },
+    {
+      "concept": "transparency",
+      "indicator": "How easily an interested party can get access to the environmental impact study",
+      "quote": "A second component of the index evaluated the transparency of the process: how easily an interested party could have access to an environmental impact study.",
+      "page": 9
+    },
+    {
+      "concept": "citizen participation",
+      "indicator": "Legal requirements for consultation with affected populations, FPIC, public hearings and written comments",
+      "quote": "citizen participation is not central to EIA in most countries, the third component of the index.",
+      "page": 10
+    },
+    {
+      "concept": "state capacity and familiarity with EIA",
+      "indicator": "How long the EIA process has been in place, and whether it has had a major revision since 2002",
+      "quote": "the study considered the length of time the country’s EIA process had been in place, asking whether any major revisions have been made in EIA processes since 2002.",
+      "page": 11
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Early EIA systems often placed permitting in the sectoral ministries that promote the activity (a conflict of interest). By the latest regulations almost all countries had moved it to environmental agencies. The exceptions are Argentina, Paraguay and Peru: Peru passed a law moving EIA to its environment ministry but had not issued the implementing regulation.",
+      "quote": "Peru, which passed a law moving all EIA to its environmental ministry but has still not provided regulation for the implementation of the law (Jaskoski, 2014).",
+      "page": 9
+    },
+    {
+      "claim": "Most countries in the region struggle to do EIA well. Their procedures are recent, transparency and consultation are limited, and scientific expertise is often limited. Brazil scores 1.3 (High). Peru scores 2.5 (Low), with agency 2, transparency 2, consultation 2 and established 3.",
+      "quote": "most regional countries struggle to do EIA well: they have recently established procedures with limited transparency and consultation. Scientific expertise is also often limited.",
+      "page": 12
+    },
+    {
+      "claim": "Transparency of EIA documents is generally low across the region. Public availability is argued to encourage firms to produce better studies.",
+      "quote": "Consequently, levels of transparency around impact assessment studies are generally quite low.",
+      "page": 10
+    },
+    {
+      "claim": "The regulations are uniformly opaque on how consultation is to be done. Bolivia and Peru recently came to require free prior informed consent from indigenous peoples.",
+      "quote": "The EIA regulations are uniformly opaque on the details of how the consultation is to be done.",
+      "page": 11
+    },
+    {
+      "claim": "Industry influence on the rules (Q1): the Brazilian legislative proposals that went furthest, backed by parties based in the 'ruralist' coalition of industrial agriculture and resource extractors and supported by industrial coalitions, would exempt activities, set short deadlines, limit assessors' requests for information and minimise public input.",
+      "quote": "The heart of their economic base is the ‘ruralist’ coalition of industrial agriculture and natural resource extractors, but key industrial coalitions have also signed on to similar proposals",
+      "page": 16
+    },
+    {
+      "claim": "Inside the state, EIA pits environmental agencies against economic agencies, and the economic agencies typically win. Many policymakers would rather not have effective investigation of strategic projects.",
+      "quote": "EIA effectively pits one part of the state against another, a fight that economic agencies typically win.",
+      "page": 20
+    },
+    {
+      "claim": "In a survey of Brazilian licensing practitioners, 77% said implementation requirements were poorly executed, 77% criticised the participation of non-environmental government agencies, and 76% saw problems with public participation. Ibama grew from 3-4 permanent licensing analysts in 2003 to 400-450 a decade later.",
+      "quote": "77% thought implementation requirements were poorly executed, 77% criticised the participation of non-environmental government agencies, and 76% saw problems with public participation.",
+      "page": 14
+    },
+    {
+      "claim": "Stakeholders judge Brazilian EIA by different standards of effectiveness: economic actors by transactive effectiveness, activists by substantive effectiveness, practitioners by procedure. Consultations were found to be perfunctory.",
+      "quote": "Economic actors favour transactive effectiveness, often directly traded-off with the substantive effectiveness activist demand.",
+      "page": 19
+    }
+  ],
+  "limitations": [
+    {
+      "point": "The index scores legal texts only, not practice, because in most cases only the legislation was available.",
+      "stated_by_authors": true,
+      "quote": "Since, in most cases, only the legislation itself was available, the index stresses factors that can be identified in the text of EIA regulations.",
+      "page": 9
+    },
+    {
+      "point": "Scores are relative to the region, not to ideal practice. Components are weighted equally and only national-level processes are scored.",
+      "stated_by_authors": true,
+      "quote": "a high score means the EIA process is good for the region, but not necessarily ideal EIA practice.",
+      "page": 9
+    },
+    {
+      "point": "A fuller assessment of effectiveness would need detailed empirical work beyond the textual comparison.",
+      "stated_by_authors": true,
+      "quote": "A fuller consideration of effectiveness requires more detailed empirical investigation",
+      "page": 5
+    },
+    {
+      "point": "Internal inconsistency, noted by this reader: page 9 says four subcomponents, page 12 says 'five dimensions', and Table 1 shows four component columns.",
+      "stated_by_authors": false,
+      "quote": "These five dimensions yielded the EIA capacity measures in Table 1",
+      "page": 12
+    },
+    {
+      "point": "Venezuela is excluded.",
+      "stated_by_authors": true,
+      "quote": "Venezuela is excluded because of legal and regulatory uncertainty at the time of writing.",
+      "page": 27
+    },
+    {
+      "point": "The paper does not use the terms corruption, regulatory capture or undue influence, and does not treat climate or greenhouse-gas emissions in EIA (noted by this reader after a full-text search). It has no Indonesia content.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1. EIA ratings for Latin American countries",
+      "what_it_is": "Author's index: 18 countries scored on agency, transparency, consultation and established, with an overall score and a low, medium or high grade",
+      "page": 27
+    },
+    {
+      "name": "Duarte, Dibo, Siqueira-Gay & Sánchez (2017)",
+      "what_it_is": "Survey of Brazilian licensing practitioners, cited for the percentages above",
+      "page": 14
+    },
+    {
+      "name": "Hofmann & Araujo (2015)",
+      "what_it_is": "Chamber of Deputies background study of at least 15 licensing bills, 2004-2015",
+      "page": 15
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 40 of 74 passages, 3989 of 6331 words, from pages 1-12, 14-21, 24-25, 27 of 27; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search for: corrupt, captur, undue, conflict of interest, independen, Indonesia, climate, emission, fossil, oil, limitation, indicator, proxy, defin, refers to, means, screening, scoping, follow-up, monitor; also component/agency/Table 1/Peru. Additional passages read as a result: pp. 5-9 (full blocks, including the conflict-of-interest passage and the first and second index components), p. 13, pp. 14-18 (full blocks), and the p. 27 table rows. 'Corrupt', 'captur' (in the sense of regulatory capture), 'undue', 'independen', 'Indonesia', 'climate', 'emission', 'fossil', 'screening', 'scoping' and 'monitor' found nothing relevant. Peru content: pp. 9, 11 and 27, and the Jaskoski (2014) reference on Peru's mining sector, p. 24."
+}

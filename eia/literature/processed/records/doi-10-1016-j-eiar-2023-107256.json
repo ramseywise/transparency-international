@@ -1,0 +1,197 @@
+{
+  "id": "doi-10-1016-j-eiar-2023-107256",
+  "citation": {
+    "authors": [
+      "Ana L. Caro-Gonzalez",
+      "Andreea Nita",
+      "Javier Toro",
+      "Montserrat Zamorano"
+    ],
+    "year": 2023,
+    "title": "From procedural to transformative: A review of the evolution of effectiveness in EIA",
+    "venue_or_publisher": "Environmental Impact Assessment Review (Elsevier)",
+    "doi_or_url": "https://doi.org/10.1016/j.eiar.2023.107256",
+    "type": "journal article (systematic review / bibliometric analysis)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Where EIA-effectiveness research is done, which countries collaborate on it, and how the concept of EIA effectiveness and its dimensions has changed over time.",
+  "data": "280 Scopus records (articles, reviews, conference papers, book chapters, books) published 1997-2021, found with the searches \"EIA\" AND \"effectiveness\" and \"impact assessment\" AND \"effectiveness\" in title, abstract or keywords; 520 authors; 106 sources; 705 unique author keywords.",
+  "method": "PRISMA systematic review, then bibliometric analysis: a performance analysis (publications per year, journal and country; country-collaboration indices SCP/MCP from the bibliometrix R tool), a keyword analysis (VOSviewer co-occurrence clusters and a timeline of keywords with 2 or more occurrences), and a content analysis. In the content analysis the title, keywords, abstract and introduction of each document were coded to one effectiveness dimension (procedural, substantive, transactive, legitimacy, or multidimensional), with subcategories based on Chanchitpricha and Bond (2020) (Table 1).",
+  "definitions": [
+    {
+      "term": "procedural effectiveness",
+      "definition": "Best practice, professional standards and procedures in EIA; following processes that reflect institutional and professional standards.",
+      "quote": "This dimension represents best practices, pro­ fessional standards and procedures on EIA (Bond et al., 2015), also following appropriate processes that reflect institutional and profes­ sional standards and procedures in EIA (Pope et al., 2018).",
+      "page": 2
+    },
+    {
+      "term": "substantive effectiveness",
+      "definition": "Whether the objectives set for the EIA are achieved. Includes regulation, decision context, public participation and governance, and a rationality sub-dimension (decision-making as a rational or a political exercise).",
+      "quote": "Substantive effectiveness is related to the accomplishment of the objectives proposed in the EIA (Sadler, 1996).",
+      "page": 2
+    },
+    {
+      "term": "transactive effectiveness",
+      "definition": "Whether the objectives are met for the resources spent (staff, cost, time). Its assessment depends on the judgement of regulators and supporters of the EIA process.",
+      "quote": "Transactive effectiveness approaches the EIA process in a proficient way, looking at the achievement of objectives and the resources invested in terms of human resources, cost and time",
+      "page": 3
+    },
+    {
+      "term": "normative effectiveness",
+      "definition": "The role of regulations, and of the purposes they set, in achieving EIA objectives; linked to social acceptance of behaviours. Research on it has focused on transparency, public participation and stakeholder interaction.",
+      "quote": "focuses on the role of the regulations and the purposes established in them to achieve the objectives of the EIA.",
+      "page": 3
+    },
+    {
+      "term": "legitimacy (effectiveness dimension)",
+      "definition": "From Pope et al. (2018): the acceptance of the impact assessment's results by the actors involved. Combines knowledge and learning, pluralism and the normative dimension. In the content analysis, 'organizational legitimacy' means stakeholders' perceptions of IA practice and the EIA system.",
+      "quote": "legitimacy, understood as the acceptance of the results of the impact assessment by the actors involved in the process.",
+      "page": 4
+    },
+    {
+      "term": "pluralism",
+      "definition": "How far, and in what ways, affected and interested parties are involved in the impact assessment, and how satisfied they are with the process.",
+      "quote": "this dimension analyzes how and to what extent affected and interested parties are involved in the impact assessment and their degree of satis­ faction with the process (Pope et al., 2018).",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "effectiveness dimension of a publication",
+      "indicator": "Coding of each document's title, keywords, abstract and introduction against Table 1 subcategories (e.g. Prd2 = quality of IA reports, good practice, licensing procedures; Sbt1 = regulatory framework; Tr1/Tr2 = financial and human resources; Lg1 = stakeholder perception)",
+      "quote": "To analyze the content of the documents, the title, keywords, abstract and intro­ duction of the documents were reviewed, then the publications were",
+      "page": 4
+    },
+    {
+      "concept": "EIA report quality (in the literature reviewed)",
+      "indicator": "EIS/IA report quality is usually assessed with the review protocol of Lee et al. (1999)",
+      "quote": "the quality and evaluation of EIS and IA reports (generally evalu­ ated with the protocol developed by Lee et al. (1999))",
+      "page": 10
+    },
+    {
+      "concept": "basic elements of an adequate EIA (procedural)",
+      "indicator": "EIS quality, scoping, alternatives considered, fit-for-purpose information, public participation, transparency of the process (Wood, 2003)",
+      "quote": "including the quality of the environmental impact state­ ment (EIS) (Nita et al., 2022b), the scoping, the alternatives considered, fit-for-purpose information, public participation, and the transparency of the process (Wood, 2003).",
+      "page": 2
+    },
+    {
+      "concept": "transactive effectiveness",
+      "indicator": "Four criteria from Theophilou et al. (2010): time, financial resources, skills, role specification",
+      "quote": "can be evaluated based on four criteria, i) time, ii) financial resources, iii) skills, and iv) role specification.",
+      "page": 3
+    },
+    {
+      "concept": "a country's research productivity and collaboration",
+      "indicator": "Corresponding author's country; Multiple Country Publications index (share of articles with a co-author from another country)",
+      "quote": "This tool identifies the “Corresponding Author’s Country” for each article by considering the affiliation of the author listed as the corresponding author.",
+      "page": 4
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Procedural effectiveness dominates the literature: 175 of 280 documents (62.5%), mostly techniques and procedures (82) and policy framework, EIA reports and licensing (64).",
+      "quote": "Out of the 280 documents analyzed, 62.5% (NPD = 175) are related to procedural effectiveness.",
+      "page": 10
+    },
+    {
+      "claim": "Substantive effectiveness is rarely studied (33 documents, 11.8%) because it is hard to evaluate.",
+      "quote": "The low incidence of this dimension in the literature is due to the difficulty in evaluating it.",
+      "page": 11
+    },
+    {
+      "claim": "Multidimensional studies: 46 (16.4%); legitimacy: 22 (7.9%, 18 of them on organizational legitimacy); transactive: 4 (1.4%), mostly on cost-efficiency.",
+      "quote": "only 4 (1.4%) publications were specifically focused on this dimension, and mainly address the cost-efficiency of the process",
+      "page": 11
+    },
+    {
+      "claim": "The authors explain the procedural focus by EIA's origin as a political rather than a scientific instrument (citing Cashmore et al. 2004), and by legislation in most countries that prescribes a set procedure that must be verified.",
+      "quote": "emerged in the USA as a political element rather than a tool with a scientific approach and therefore did not have a detailed conceptual basis.",
+      "page": 10
+    },
+    {
+      "claim": "Research on EIA effectiveness has moved from a strictly procedural approach towards sustainability, stakeholder roles and legitimacy.",
+      "quote": "the concept of effectiveness has been trans­ formed from a strictly procedural approach to an analysis in which sustainability, the role of stakeholders and the legitimacy of the process become relevant.",
+      "page": 12
+    },
+    {
+      "claim": "Keyword timeline: EIA report quality, the EIA system and follow-up were the focus in 2014-2016; after 2016 the focus moved to stakeholders, cumulative effects and EIA performance.",
+      "quote": "For the period between 2014 and 2016, the discussion focuses on EIA report quality, the EIA system and the relevance of the EIA follow-up.",
+      "page": 10
+    },
+    {
+      "claim": "Keyword cluster 3 concerns public participation (local government, stakeholders, collaboration, uncertainty) and the role of the institutional and regulatory bodies that govern EIA.",
+      "quote": "Cluster 3 highlights trends related to public participation as part of the EIA analysis.",
+      "page": 8
+    },
+    {
+      "claim": "Research output is concentrated in English-speaking countries: UK 77 documents (27.5%), Australia 64 (22.9%), China and Brazil 42 each. In South America only Brazil, Colombia (8) and Chile (2) publish.",
+      "quote": "the United Kingdom being the country with the highest productivity with a total of 77 documents, representing a share of 27.5%",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Derived search terms (efficiency, success, performance) were not used, so relevant publications may be missing.",
+      "stated_by_authors": true,
+      "quote": "derived terms such as efficiency, effectiveness, success and/or performance were not considered.",
+      "page": 13
+    },
+    {
+      "point": "Grey literature (documents from agencies and authorities) and regional, country-specific journals were not included.",
+      "stated_by_authors": true,
+      "quote": "It is also necessary to include regional research from country-specific journals, which may not be included in the review that was conducted.",
+      "page": 13
+    },
+    {
+      "point": "English-language bias in the literature analysed.",
+      "stated_by_authors": true,
+      "quote": "The predominance of English-speaking countries in the academic output on the EIA effectiveness is remarkable",
+      "page": 6
+    },
+    {
+      "point": "Content coding used only the title, keywords, abstract and introduction, not full texts.",
+      "stated_by_authors": false,
+      "quote": "the title, keywords, abstract and intro­ duction of the documents were reviewed",
+      "page": 4
+    },
+    {
+      "point": "Scopus only.",
+      "stated_by_authors": false,
+      "quote": "280 papers were extracted from Scopus",
+      "page": 4
+    },
+    {
+      "point": "The paper does not discuss corruption, undue influence, capture, conflict of interest, integrity, independence of the reviewing body, or climate or greenhouse-gas treatment in EIA. A full-text search for these terms found nothing outside the methods text and the reference list.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Table 1: effectiveness dimensions and subcategories",
+      "what_it_is": "Coding frame (deductive and inductive codes) adapted from Chanchitpricha and Bond (2020)",
+      "page": 6
+    },
+    {
+      "name": "Lee et al. (1999) review protocol",
+      "what_it_is": "Protocol commonly used to assess the quality of EIS/IA reports (cited, not applied here)",
+      "page": 10
+    },
+    {
+      "name": "Kurniawan, Murayama and Nishikizawa (2021)",
+      "what_it_is": "Cited legitimacy study of affected-community perceptions of a nickel smelter EIS in Indonesia (doi 10.1016/j.exis.2020.11.015)",
+      "page": 11
+    },
+    {
+      "name": "Loomis and Dziedzic (2018); Chanchitpricha and Bond (2013, 2020); Pope et al. (2018); Sadler (1996)",
+      "what_it_is": "Key conceptual works on EIA effectiveness dimensions and how to evaluate them",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "selected by code: 30 of 90 passages, 3985 of 10838 words, from pages 1-6, 8-13 of 15; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: corrupt, capture, conflict of interest, undue, integrity, Peru, Indonesia, climate, greenhouse, independen, political influence, procedural/transactive/normative effectiveness, knowledge and learning, pluralism, defined as, refers to, understood as, limitation, report quality, quality of. As a result I also read pages 2-6 (dimension definitions, methods, Table 1, country results) and pages 10-13 (content-analysis results, conclusions, limitations), and the reference list on pages 13-15. No corruption, capture, independence or climate content was found. Peru: none. Indonesia: one cited case study (Kurniawan et al. 2021). Pages 7-9 (keyword clusters 1-2) were read only as far as the chunk file gave them."
+}
