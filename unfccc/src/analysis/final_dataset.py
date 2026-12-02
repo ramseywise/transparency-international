@@ -26,8 +26,10 @@ versions sit side by side and are labelled; they are not pooled into one figure 
 
 Writes to outputs/final/ (no names of people):
   delegates_PROVISIONAL.csv             one row per sheet row (no person names): kind_final,
-                                        sector_final, fossil_final ("unknown" = applies, not
-                                        answered; blank = not applicable, a known non-business)
+                                        sector_final, fossil_final, renewable_final ("unknown" =
+                                        applies, not answered; blank = not applicable, a known
+                                        non-business), and review_json: for each, how it was made
+                                        (rule or search, confidence, quote, evidence, reasoning)
   organisations_PROVISIONAL.csv         one row per organisation within a delegation, with the
                                         same three columns
   delegations_PROVISIONAL.csv           counts per delegation by kind and by fossil result
@@ -55,6 +57,7 @@ from analysis import parties_workbook as P
 from analysis import reference_kinds as RK
 from analysis import person_search as PS
 from analysis import role_rules as RR
+from analysis import sector as S
 from analysis import wave_progress as WP
 from cleaning.clean import person_key
 
@@ -77,11 +80,24 @@ ORG_COLS = ("delegation", "organisation", "other_spellings", "party", "overflow"
             "org_fossil_proposed_rule", "org_fossil_proposed_basis", "org_queue")
 DETAIL_COLS = ORG_COLS[-9:]
 # delegates_PROVISIONAL.csv: one row per sheet row, no names of people (rule 8)
+# what is known and what is not, side by side: the summary columns first, then the detail behind
+# them (rule 5), then the open question and who answers it. Detail joined from the organisation
+# row by case (each case has one set of values).
+CASE_COLS = (*DETAIL_COLS, "researcher_queue")
+# delegates_PROVISIONAL.csv (Ramsey, 2026-12-01): the imputed values only, one column each, and
+# one JSON per delegate (review_json) with how each was made: rule, search, evidence, reasoning,
+# confidence. The wide working table stays in memory (delegate_table) for the charts.
 DELEGATE_COLS = ("badge", "sheet_row", "delegation", "Home organization", "counted_once",
-                 "kind_final", "sector_final", "fossil_final", "kind_counted_from", "org_kind",
-                 "org_kind_rule", "label_source", "role_kind", "role_rule", "case",
-                 "codebook_version", "model")
+                 "no_org_given", "identified_by", "kind_final", "sector_final", "sector_inferred",
+                 "fossil_final", "renewable_final", "review_json")
 ROLE_OUT = ("role_kind", "role_kind_confidence", "role_rule", "role_energy_signal")
+# what an accepted person search said about a business employer (2026-12-01): leads from an
+# outside model, unverified, used for sector, fossil and renewable only where nothing else is known
+PS_OUT = ("ps_sector", "ps_sector_group", "ps_fossil", "ps_fossil_quote", "ps_fossil_url",
+          "ps_renewable", "ps_renewable_quote", "ps_renewable_url")
+FROM_TIER = "fossil search (tier found; kind inferred as business, B1, low)"
+PS_FOSSIL = "lead: fossil link named (person search, unverified)"
+PS_RENEWABLE = "renewables named (person search, unverified)"
 
 
 def _version(v: str) -> tuple:
@@ -182,8 +198,9 @@ def case_entry(wave: int, inp: dict, row: dict, rec: dict | None, ev: dict | Non
          "search_note": (ev or {}).get("status_note") or "",
          "searches_run": len((ev or {}).get("searches") or []),
          "evidence": evidence_items(ev), "classified": bool(rec)}
-    if rec:
-        a = WP.with_tier3(rec["attributes"], t3)
+    attrs_raw = WP.attrs_of(rec)
+    if rec and attrs_raw:
+        a = WP.with_tier3(attrs_raw, t3)
         res, tiers, basis = fossil(a)
         e |= {"codebook_version": rec.get("codebook_version", ""), "model": rec.get("model", ""),
               "run_date": rec.get("run_date", ""), "client": rec.get("client", ""),
@@ -312,6 +329,7 @@ def label(row: dict, e: dict | None) -> dict:
             out |= {"org_kind": ref["kind"], "org_kind_confidence": ref["confidence"],
                     "org_kind_rule": "", "org_fossil_result": "", "org_fossil_basis": "",
                     "label_source": f"reference list: {ref['source']}", "next_step": ""}
+            out |= _left_out(ref["kind"], row)
         elif (reg := _by_name(_reg(), row["delegation"], row["Home organization"])):
             # Wikidata "instance of", inferred, low (register_prepass; Ramsey, 2026-11-30)
             out |= {"org_kind": reg["kind"], "org_kind_confidence": "low", "org_kind_rule": "",
@@ -320,7 +338,16 @@ def label(row: dict, e: dict | None) -> dict:
                         "commercial_bank") else "organisation search: fossil"}
             if reg["kind"] != "business_and_commercial":
                 out |= {"org_fossil_result": "", "org_fossil_basis": ""}
+                out |= _left_out(reg["kind"], row)
     return out
+
+
+def _left_out(kind: str, row: dict) -> dict:
+    """A non-business kind from a reference list or register: left out of the sector and fossil
+    search like one from a name rule, so its fossil cell says "not searched" (never a finding)."""
+    why = P.excluded(kind, row["Home organization"], row.get("Functional title", ""))
+    return {"org_fossil_result": P.EXCLUDED, "org_fossil_basis": f"excluded: {why}",
+            "next_step": f"excluded from search: {why}"} if why else {}
 
 
 _REG: dict = {}
@@ -363,7 +390,13 @@ def build(path: Path = RAW) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, d
     lab = pd.DataFrame(labels)
     full = pd.concat([rows[["badge", "sheet_row", "delegation", "Home organization",
                             "counted_once"]], lab], axis=1)
-    full = with_status(with_roles(full, rows))
+    full = with_status(with_roles(full, rows, by_key, entries))
+    for case in full.loc[full["counted_once"], "role_rule"].str.extract(
+            r"^department search (\S+):")[0].dropna():
+        used[case] += 1
+    for case in full.loc[full["counted_once"], "role_rule"].str.extract(EMPLOYER_SEARCH)[
+            0].dropna():
+        used[case] += 1
     orgs = with_queue(with_status(with_detail(organisations(full))))
     return full, orgs, delegations(full), {c: entries[c] for c in sorted(used)}
 
@@ -385,15 +418,46 @@ def with_status(t: pd.DataFrame) -> pd.DataFrame:
     k = (t["kind_counted"] if "kind_counted" in t else t["org_kind"]).fillna("")
     k = k.where(~k.isin(["", "unknown"]), "unknown")
     t["kind_final"] = k
+    res = t["org_fossil_result"].fillna("")
+    # a body of unknown kind whose search found a fossil tier is a business (2026-12-01): only a
+    # company or a state-owned company (B1) produces, sells or carries fossil fuels. Beside
+    # org_kind, never over it (rule 5); "none found" settles nothing about kind.
+    from_tier = (k == "unknown") & (res == "tier")
+    k = k.where(~from_tier, BUSINESS)
+    t["kind_final"] = k
+    if "kind_counted" in t:
+        t.loc[from_tier, "kind_counted"] = BUSINESS
+        t.loc[from_tier, "kind_counted_from"] = FROM_TIER
     open_ = k.isin([BUSINESS, "unknown"])
     sec = t["org_business_sector"].fillna("")
+    ps_sec = t["ps_sector_group"].fillna("") if "ps_sector_group" in t else pd.Series("", t.index)
+    sec = sec.where(sec != "", ps_sec)
     t["sector_final"] = sec.where((k == BUSINESS) & (sec != ""), "unknown").where(open_)
-    res = t["org_fossil_result"].fillna("")
     known = res.isin(["tier", "none found"]) & (k == BUSINESS)
     tiers = t["org_fossil_tiers"].fillna("")
     shown = (res + ": " + tiers).where(tiers != "", res)
+    ps_f = t["ps_fossil"].fillna("") if "ps_fossil" in t else pd.Series("", t.index)
+    shown = shown.where(known, PS_FOSSIL)
+    known = known | ((k == BUSINESS) & (ps_f == "yes"))
     t["fossil_final"] = shown.where(known, "unknown").where(open_)
+    t["sector_inferred"] = sector_from_tier(t["sector_final"], res, tiers)
     return t
+
+
+SECTOR_FROM_TIER = (("tier_1", "fossil"), ("tier_2", "electricity"), ("tier_3", "finance"))
+
+
+def sector_from_tier(sector: pd.Series, res: pd.Series, tiers: pd.Series) -> pd.Series:
+    """Beside sector_final, never over it (rule 5; Ramsey 2026-12-01, PROVISIONAL, not approved):
+    where the sector is unknown or only a holding / head office code (70.1, activity not said;
+    Ramsey 2026-12-01) and the organisation fits a fossil tier, the sector group the tier
+    implies - tier 1 fossil production, tier 2 a utility (electricity), tier 3 finance. Blank
+    where the sector is known or no tier is met. A group, not a register code; low confidence."""
+    out = pd.Series(pd.NA, index=sector.index, dtype="object")
+    gap = sector.isin(["unknown", "holding"]) & (res == "tier")
+    for tier, group in reversed(SECTOR_FROM_TIER):   # tier 1 wins over tier 2 over tier 3
+        out = out.where(~(gap & tiers.str.contains(tier, regex=False)), group)
+    return out
 
 
 def no_org(full: pd.DataFrame) -> pd.Series:
@@ -401,15 +465,29 @@ def no_org(full: pd.DataFrame) -> pd.Series:
         "N-DESC-ROLE")
 
 
-def with_roles(full: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
+def with_roles(full: pd.DataFrame, rows: pd.DataFrame, by_key: dict | None = None,
+               entries: dict | None = None) -> pd.DataFrame:
     """role_* columns for rows with no organisation; blank elsewhere. org_kind is untouched."""
     full = full.copy()
-    for c in ROLE_OUT:
+    for c in (*ROLE_OUT, *PS_OUT):
         full[c] = ""
     m = no_org(full)
     if m.any():
         r = RR.infer(rows.loc[m, ["Functional title", "Department", "delegation", "Relation"]])
         full.loc[m, list(ROLE_OUT)] = r[list(ROLE_OUT)].to_numpy()
+        # organisation named in the Department column, searched and classified (wave 13,
+        # 2026-11-30); joined by delegation and name, where the title or department gave no kind
+        for i in full.index[m] if by_key and entries else []:
+            case = by_key.get((rows.at[i, "delegation"], N.norm(rows.at[i, "Department"])))
+            e = entries.get(case) if case else None
+            if not (e and e["classified"]) or full.at[i, "role_kind"]:
+                continue
+            k = e["kind"].get("label", "")
+            if k and k != "unknown":
+                full.loc[i, ["role_kind", "role_kind_confidence", "role_rule"]] = [
+                    k, e["kind"].get("confidence", ""), f"department search {case}: {k}"]
+            else:
+                full.at[i, "role_rule"] = f"department search {case}: kind unknown"
         # employer from the admitted-NGO contact list (person lookup, 2026-11-30), where the
         # title or department gave no kind; Home organization stays blank (rule 5)
         persons = _ref()["persons"]
@@ -421,7 +499,7 @@ def with_roles(full: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
                     f"person lookup: employer {ref['ngo']}, {ref['source']}"]
         # employer found by an outside web-search model, name-checked (person_search,
         # 2026-11-30); confidence low, the pages not re-opened by us
-        found = PS.results()
+        found, by_loose = PS.results(), None
         for i in full.index[m]:
             r = found.get((full.at[i, "badge"], int(full.at[i, "sheet_row"])))
             if r and not full.at[i, "role_kind"]:
@@ -429,7 +507,85 @@ def with_roles(full: pd.DataFrame, rows: pd.DataFrame) -> pd.DataFrame:
                     r["ps_kind"], "low",
                     f"person search: employer {r['employer']}, {r['employer_url']} "
                     f"({r['ps_kind_basis']}; external model, unverified)"]
+                if r["ps_kind"] == BUSINESS:
+                    full.loc[i, list(PS_OUT)] = ps_leads(r)
+                if by_key and entries:
+                    by_loose = by_loose if by_loose is not None else loose_index(by_key)
+                    employer_case(full, i, rows.at[i, "delegation"], r["employer"], by_key, by_loose,
+                                  entries)
+            elif r and full.at[i, "role_kind"] == BUSINESS and \
+                    not full.at[i, "role_rule"].startswith(("person ", "department search")):
+                # business by a title or department rule, then person-searched (2026-12-01): the
+                # kind and its confidence stay; the employer adds sector and energy leads only
+                same = r["ps_kind"] == BUSINESS
+                full.at[i, "role_rule"] += (
+                    f"; person search: employer {r['employer']}, {r['employer_url']} "
+                    + ("" if same else f"says {r['ps_kind']}, kind not changed ")
+                    + "(external model, unverified)")
+                if same:
+                    full.loc[i, list(PS_OUT)] = ps_leads(r)
+                    if by_key and entries:
+                        by_loose = by_loose if by_loose is not None else loose_index(by_key)
+                        employer_case(full, i, rows.at[i, "delegation"], r["employer"], by_key,
+                                      by_loose, entries, keep_kind=True)
     return counted_kind(full)
+
+
+EMPLOYER_SEARCH = re.compile(r"; employer search (\S+):")
+
+
+def employer_case(full: pd.DataFrame, i, d: str, employer: str, by_key: dict, by_loose: dict,
+                  entries: dict,
+                  keep_kind: bool = False) -> None:
+    """The organisation search of an employer the person search named (wave 15, 2026-12-01),
+    joined by delegation and employer name, only to cases opened from the person search. The
+    kind, sector and a fossil tier found by our own search replace the outside model's leads;
+    "none found" and failed searches carry nothing, so fossil stays unknown. The link from the
+    delegate to the employer is still the outside model's, so the confidence stays low and the
+    rule still starts with "person search". Home organization stays blank (rule 5)."""
+    case = by_key.get((d, N.norm(employer))) or by_loose.get((d, loose(employer)))
+    e = entries.get(case) if case else None
+    if not e or not str(e["_input"].get("source", "")).startswith("person search"):
+        return
+    k = e["kind"].get("label", "") if e["classified"] else ""
+    known = bool(k) and k != "unknown"
+    full.at[i, "role_rule"] += f"; employer search {case}: {k if known else 'kind unknown'}"
+    if not known or (keep_kind and k != BUSINESS):
+        return
+    full.at[i, "role_kind"] = k
+    if k != BUSINESS:
+        full.loc[i, list(PS_OUT)] = ""
+        return
+    g = e["business_sector"].get("sector_group", "")
+    if g and g != "unknown":
+        full.at[i, "ps_sector_group"] = g
+    f = e["fossil"]
+    hit = next((a for a in f["by_tier"].values() if a.get("quote") and a.get("source_url")),
+               None) if f["result"] == "tier" else None
+    if hit:
+        full.loc[i, ["ps_fossil", "ps_fossil_quote", "ps_fossil_url"]] = [
+            "yes", hit["quote"], hit["source_url"]]
+
+
+def _yes(x) -> bool:
+    return str(x or "").strip().lower() == "yes"
+
+
+def ps_leads(r: dict) -> list[str]:
+    """PS_OUT values from one accepted person-search row about a business employer. The sector
+    group is set by the same word match as for searched organisations (sector.sector) on the
+    model's sector words; words with no match leave the group blank (sector stays unknown).
+    A fossil or renewable "yes" counts only with a quote and a page."""
+    words = str(r.get("sector") or "").strip()
+    g = S.sector("", {"evidence": [{"quote": words, "source_url": r.get("employer_url", "")}]},
+                 None)["group"] if words and words.lower() != "unknown" else ""
+    fy = _yes(r.get("fossil_link")) and r.get("fossil_quote") and r.get("fossil_url")
+    ry = _yes(r.get("renewable_link")) and r.get("renewable_quote") and r.get("renewable_url")
+    return [words, "" if g == "unknown" else g,
+            "yes" if fy else "", r.get("fossil_quote", "") if fy else "",
+            r.get("fossil_url", "") if fy else "",
+            "yes" if ry else "", r.get("renewable_quote", "") if ry else "",
+            r.get("renewable_url", "") if ry else ""]
 
 
 def counted_kind(full: pd.DataFrame) -> pd.DataFrame:
@@ -450,6 +606,8 @@ def counted_kind(full: pd.DataFrame) -> pd.DataFrame:
     full.loc[looked_up, "kind_counted_from"] = "person lookup (admitted-NGO list)"
     searched = use_role & full.get("role_rule", pd.Series("", index=full.index)).fillna("").astype(str).str.startswith("person search")
     full.loc[searched, "kind_counted_from"] = "person search (external model, unverified)"
+    dept = use_role & full.get("role_rule", pd.Series("", index=full.index)).fillna("").astype(str).str.startswith("department search")
+    full.loc[dept, "kind_counted_from"] = "organisation search (department)"
     return full
 
 
@@ -594,6 +752,191 @@ def funnel(full: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(steps, columns=["step", "what", "delegates"])
 
 
+RULE_FROM = ("name rule", "role rule (title or department)", "register", "reference list",
+             "person lookup (admitted-NGO list)")
+WEB_FROM = ("organisation search", "code route", "organisation record",
+            "organisation search (department)", "person search (external model, unverified)")
+
+
+def identified_by(full: pd.DataFrame) -> pd.Series:
+    """Where each delegate stands in the countdown (Ramsey, 2026-11-30). A delegate left out of
+    the search by a service role (interpretation, security, protocol...) counts as settled by rule,
+    though its kind stays blank: the role rule decides it is not searched, not what it is."""
+    src = full["kind_counted_from"].fillna("")
+    step = full["next_step"].fillna("").astype(str)
+    rr = full["role_rule"].fillna("").astype(str)
+    out = pd.Series("", index=full.index)
+    out[src.isin(RULE_FROM)] = "1 identified by rule"
+    out[(out == "") & step.str.startswith("excluded from search")] = "1 identified by rule"
+    out[src.isin(WEB_FROM)] = "2 identified by web search"
+    rest = out == ""
+    out[rest & ((full["case"].fillna("") != "") | rr.str.contains("kind unknown"))] = \
+        "3 searched, still unknown"
+    out[(out == "") & step.str.startswith("person search") & ps_searched(full)] = \
+        "3 searched, still unknown"
+    out[(out == "") & step.str.startswith("person search")] = "5 needs person search"
+    out[out == ""] = "4 needs organisation search"
+    return out
+
+
+def ps_searched(full: pd.DataFrame) -> pd.Series:
+    """True where a person search answered the row with no accepted kind (person_search.searched)."""
+    if not {"badge", "sheet_row"} <= set(full.columns):
+        return pd.Series(False, index=full.index)
+    done = PS.searched()
+    return pd.Series([(b, int(s)) in done for b, s in zip(full["badge"], full["sheet_row"])],
+                     index=full.index)
+
+
+def countdown(full: pd.DataFrame) -> pd.DataFrame:
+    n = full[full["counted_once"]]
+    b = identified_by(n)
+    detail = n["kind_counted_from"].fillna("").where(
+        n["kind_counted_from"].fillna("") != "",
+        n["next_step"].fillna("").astype(str).str.replace(r"^excluded from search: .*",
+                                                          "left out by role", regex=True))
+    detail[(b == "3 searched, still unknown") & ps_searched(n)
+           & n["next_step"].fillna("").astype(str).str.startswith("person search")] = \
+        "person search: no employer found"
+    t = pd.DataFrame({"bucket": b, "detail": detail}).value_counts().rename("delegates")
+    return t.reset_index().sort_values(["bucket", "delegates"], ascending=[True, False])
+
+
+def delegate_table(full: pd.DataFrame, orgs: pd.DataFrame) -> pd.DataFrame:
+    """The delegate rows with identified_by, no_org_given and the case detail joined."""
+    o = orgs[orgs["case"].fillna("") != ""].drop_duplicates("case")
+    d = full.drop(columns=[c for c in CASE_COLS if c in full]).merge(
+        o[["case", *CASE_COLS]], on="case", how="left")
+    d = d.assign(identified_by=identified_by(d), no_org_given=no_org(d))
+    return d.assign(renewable_final=renewable_final(d))
+
+
+def renewable_final(d: pd.DataFrame) -> pd.Series:
+    """A renewable signal beside the fossil result (never feeding it), for business delegates:
+    "renewables named" (a 2B-S-only utility, sector D35.1R, or renewables named as fuels),
+    "renewable word in evidence" (a word only, low), "no signal in stored evidence" (searched,
+    nothing found: not a finding of no renewable activity), "unknown" (business never searched or
+    a body of unknown kind). Blank for a known non-business, as sector_final and fossil_final."""
+    s = d["org_renewable_signal"].fillna("").astype(str)
+    biz = d["kind_final"] == BUSINESS
+    searched = d["case"].fillna("") != ""
+    out = pd.Series("unknown", index=d.index)
+    out[searched & biz] = "no signal in stored evidence"
+    out[biz & s.str.startswith("renewable word")] = "renewable word in evidence"
+    out[biz & (s != "") & ~s.str.startswith("renewable word")] = "renewables named"
+    if "ps_renewable" in d:
+        out[biz & (d["ps_renewable"].fillna("") == "yes")] = PS_RENEWABLE
+    return out.where(d["kind_final"].isin([BUSINESS, "unknown"]))
+
+
+def _s(x) -> str:
+    return "" if x is None or x != x else str(x)
+
+
+def _drop_empty(x: dict) -> dict:
+    return {k: v for k, v in x.items() if v not in ("", None, [], {})}
+
+
+def review_record(r: dict, entries: dict) -> dict:
+    """How each imputed value of one delegate was made, for the expert's review.
+
+    kind, sector, fossil, renewable: value, method (rule or search), rule, confidence, and the
+    quote and page the label rests on. search, reasoning and evidence: the organisation search
+    behind them (identity, searches run, every evidence item with URL, quote, date and level),
+    shared by the labels from that search. role: the title or department rule, for a delegate
+    with no organisation. Nothing here is checked by the expert."""
+    case = _s(r.get("case"))
+    m = re.match(r"^department search (\S+):", _s(r.get("role_rule")))
+    e = entries.get(case or (m.group(1) if m else "")) or {}
+    cl = bool(e.get("classified"))
+    how = _s(r.get("kind_counted_from")) or ("left out by role" if _s(r.get("next_step")).startswith(
+        "excluded from search") else "none yet")
+    from_role = how.startswith(("role rule", "person", "organisation search (department)"))
+    kind = {"value": _s(r.get("kind_final")), "method": how,
+            "label_source": _s(r.get("label_source")),
+            "rule": _s(r.get("role_rule")) if from_role else _s(r.get("org_kind_rule")),
+            "confidence": _s(r.get("role_kind_confidence")) if from_role
+            else _s(r.get("org_kind_confidence"))}
+    if cl and not from_role:
+        kind |= {k: v for k, v in e["kind"].items() if k in ("quote", "source_url",
+                                                               "unknown_reason")}
+    biz = r.get("kind_final") == BUSINESS
+    bs = e.get("business_sector") or {}
+    sector = {"value": _s(r.get("sector_final")),
+              "method": ("not applicable: not a business" if not _s(r.get("sector_final")) else
+                         "set by code from the search evidence" if bs else
+                         "word match on the person search's sector words (unverified)"
+                         if _s(r.get("ps_sector_group")) and biz else
+                         "searched, no sector found" if cl and biz else
+                         "kind unknown" if not biz else "never searched"),
+              "group": bs.get("sector_group", ""), "basis": bs.get("sector_basis", ""),
+              "confidence": bs.get("sector_confidence", ""), "word": bs.get("sector_word", ""),
+              "source_url": bs.get("sector_source", ""),
+              "inferred": _drop_empty({"value": _s(r.get("sector_inferred")),
+                                       "method": "implied by the fossil tier (tier 1 fossil, "
+                                                 "tier 2 electricity, tier 3 finance); proposed "
+                                                 "2026-12-01, not approved; low"
+                                       if _s(r.get("sector_inferred")) else ""})}
+    f = e.get("fossil") or {}
+    step = _s(r.get("next_step"))
+    fossil = {"value": _s(r.get("fossil_final")),
+              "method": ("not applicable: not a business" if not biz and r.get(
+                  "kind_final") != "unknown" else
+                         "kind unknown" if not biz else
+                         f"left out of the search: {step.split(': ', 1)[-1]}"
+                         if step.startswith("excluded") else
+                         f"search + classifier (codebook {e.get('codebook_version', '?')})"
+                         if cl else "person search lead (external model, unverified)"
+                         if _s(r.get("ps_fossil")) else "never searched"),
+              "result": _s(r.get("org_fossil_result")), "tiers": _s(r.get("org_fossil_tiers")),
+              "basis": _s(r.get("org_fossil_basis")),
+              "link_kind": f.get("link_kind") or {}, "by_tier": f.get("by_tier") or {},
+              "public_body_fossil_role": f.get("public_body_fossil_role") or {},
+              "inferred_beside_strict": _s(r.get("org_fossil_inferred")),
+              "inferred_rule": _s(r.get("org_fossil_inferred_rule")),
+              "none_found_rests_on": _s(r.get("org_none_basis")),
+              "proposed": _drop_empty({"result": _s(r.get("org_fossil_proposed")),
+                                       "rule": _s(r.get("org_fossil_proposed_rule")),
+                                       "basis": _s(r.get("org_fossil_proposed_basis")),
+                                       "status": "rule not yet approved"
+                                       if _s(r.get("org_fossil_proposed")) else ""}),
+              "what_would_settle": _s(r.get("org_unknown_settle")),
+              "researcher_queue": _s(r.get("researcher_queue")), "next_step": step}
+    if _s(r.get("ps_sector")):
+        sector["person_search_words"] = _s(r.get("ps_sector"))
+    if _s(r.get("ps_fossil")):
+        fossil["person_search"] = {"quote": _s(r.get("ps_fossil_quote")),
+                                   "source_url": _s(r.get("ps_fossil_url")),
+                                   "status": "external model, unverified; not a tier"}
+    renewable = {"value": _s(r.get("renewable_final")),
+                 "signal": _s(r.get("org_renewable_signal")),
+                 "person_search": _drop_empty({"quote": _s(r.get("ps_renewable_quote")),
+                                               "source_url": _s(r.get("ps_renewable_url"))}),
+                 "note": "beside the fossil result, never feeding it"}
+    out = {"expert_checked": "no", "kind": _drop_empty(kind), "sector": _drop_empty(sector),
+           "fossil": _drop_empty(fossil), "renewable": _drop_empty(renewable)}
+    if r.get("no_org_given"):
+        out["role"] = _drop_empty({"kind": _s(r.get("role_kind")),
+                                   "confidence": _s(r.get("role_kind_confidence")),
+                                   "rule": _s(r.get("role_rule")),
+                                   "energy_signal": _s(r.get("role_energy_signal"))})
+    if e:
+        out["search"] = _drop_empty({k: e.get(k) for k in (
+            "case", "wave", "name_as_written", "matched_entity", "search_status", "search_note",
+            "searches_run", "classified", "record_status", "link_status", "codebook_version",
+            "model", "run_date", "client")})
+        out["reasoning"] = e.get("reasoning", "")
+        out["evidence"] = e.get("evidence") or []
+    return _drop_empty(out)
+
+
+def review_table(d: pd.DataFrame, entries: dict) -> pd.DataFrame:
+    """delegates_PROVISIONAL.csv: the imputed columns and review_json, one row per sheet row."""
+    js = [json.dumps(review_record(r, entries), ensure_ascii=False, default=str)
+          for r in d.to_dict("records")]
+    return d.assign(review_json=js)[list(DELEGATE_COLS)]
+
+
 def with_records(orgs: pd.DataFrame, entries: dict) -> pd.DataFrame:
     """Add ``record``: one JSON per organisation, the endnote for its labels.
 
@@ -622,7 +965,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     funnel(full).to_csv(OUT / "funnel_PROVISIONAL.csv", index=False)
     with_records(orgs, entries).to_csv(OUT / "organisations_PROVISIONAL.csv", index=False)
-    full[list(DELEGATE_COLS)].to_csv(OUT / "delegates_PROVISIONAL.csv", index=False)
+    full = delegate_table(full, orgs)
+    review_table(full, entries).to_csv(
+        OUT / "delegates_PROVISIONAL.csv", index=False)
+    cd = countdown(full)
+    cd.to_csv(OUT / "countdown_PROVISIONAL.csv", index=False)
+    print(cd.groupby("bucket")["delegates"].sum().to_string())
     dels.to_csv(OUT / "delegations_PROVISIONAL.csv", index=False)
     FD.table(orgs.astype({"delegates": str}).fillna(""), FD.sector_rows()).to_csv(
         OUT / "fossil_detail_PROVISIONAL.csv", index=False)

@@ -51,20 +51,23 @@ def _text(v) -> str:
     return v if isinstance(v, str) else ""
 
 
-def inputs(final: pd.DataFrame, raw: pd.DataFrame) -> list[dict]:
-    """inputs.json rows in the shape of `non_eu_waves.inputs`, with both sheets' rows."""
+def inputs(final: pd.DataFrame, raw: pd.DataFrame, q: pd.DataFrame | None = None,
+           wave: int = WAVE) -> list[dict]:
+    """inputs.json rows in the shape of `non_eu_waves.inputs`, with both sheets' rows.
+
+    `q` and `wave` let a later wave (business_gap_wave) reuse this with its own queue."""
     rows = raw[raw["sheet"].isin(SHEETS)]
     key = rows["Home organization"].map(N.norm)
     by = {}
     for k, part in rows.groupby([rows["Nominated by"], key]):
         by[k] = part
     out = []
-    for i, o in enumerate(queue(final).to_dict("records"), start=1):
+    for i, o in enumerate((queue(final) if q is None else q).to_dict("records"), start=1):
         d = o["delegation"]
         part = by.get((d, N.norm(o["organisation"])), rows.iloc[0:0])
         recs = [{c: _text(r.get(c)) for c in ("sheet", *lc.COLUMNS)} for r in part.to_dict("records")]
         out.append({
-            "case": f"W{WAVE}-{i:04d}",
+            "case": f"W{wave}-{i:04d}",
             "org_id": "",
             "batch": math.ceil(i / NE.BATCH),
             "name": o["organisation"],

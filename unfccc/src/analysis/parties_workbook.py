@@ -77,12 +77,14 @@ def excluded(kind: str, name: str, title: str) -> str:
     """Why a row is left out of the sector and fossil search, or "" if it is not.
 
     Leaving a row out is a cost choice, not a finding: its fossil cell says "not searched",
-    never "none found". A body whose name has an energy or commercial word is never left out.
+    never "none found". A non-business kind is always left out, energy word or not (Ramsey,
+    2026-12-01; before that an energy or commercial word kept it in). A row of unknown kind
+    whose name has an energy or commercial word is not left out for the delegate's role.
     """
+    if kind in NON_BUSINESS or kind == "other":  # "other" = K5, intergovernmental
+        return "non-business kind"
     if N.energy_remit(name):
         return ""
-    if kind in NON_BUSINESS:
-        return "non-business kind"
     if kind != "business_and_commercial" and N.role_excluded(title):
         return "role (interpretation, media, security, protocol, medical)"
     return ""
@@ -108,10 +110,17 @@ def label(row: dict, hit: dict | None, org: dict | None) -> dict:
     k, rid = N.kind(name, row.get("Nominated by", ""))
     out = dict.fromkeys(ADDED, "")
     # intergovernmental bodies (K5 "other") are still left out of the search, as before 0.20
-    nb = k in NON_BUSINESS or rid == "N-IGO"
+    igo = rid.startswith("N-IGO")
+    nb = k in NON_BUSINESS or igo
     # a research body (N-RES) is public or civil society: kind open, but not business
-    why = excluded("public_sector" if rid == "N-IGO" or rid == N.RESEARCH else k, name, title)
-    if k:
+    why = excluded("public_sector" if igo or rid == N.RESEARCH else k, name, title)
+    if not k and rid == N.RESEARCH:
+        # Ramsey, 2026-11-30: research bodies counted as K3 (academia and research, as the codebook
+        # says "whoever funds them"), low confidence; K1 or K3 stays open for the lead researcher
+        out.update(org_kind="civil_society_and_other_non_state", org_kind_confidence="low",
+                   label_source=f"name rule {rid}, K3 by codebook, K1 open",
+                   org_business_sector="nan", org_sector_confidence="nan")
+    elif k:
         out.update(org_kind=k, org_kind_confidence=N.confidence(rid, name),
                    label_source=f"name rule {rid}",
                    org_business_sector="nan" if nb else "",
@@ -119,8 +128,7 @@ def label(row: dict, hit: dict | None, org: dict | None) -> dict:
     else:
         out.update(label_source="no organisation given" if rid == "no organisation given"
                    else "name rule N-DESC-ROLE (job description, no organisation)"
-                   if rid == "N-DESC-ROLE" else f"name rule {rid}, kind open"
-                   if rid == N.RESEARCH else f"no rule ({rid})")
+                   if rid == "N-DESC-ROLE" else f"no rule ({rid})")
     if why:
         out.update(org_fossil_tier=EXCLUDED, org_fossil_confidence=f"excluded: {why}",
                    next_step=f"excluded from search: {why}")

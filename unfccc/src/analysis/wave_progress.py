@@ -2,10 +2,12 @@
 
 Reads data/processed/draft-codebook/wave<N>/inputs.json and the classified records beside it,
 and writes to outputs/draft-codebook/wave<N>/:
-  wave<N>_kind_PROVISIONAL.png      who the delegates represent: one row per delegation, sorted
-                                    by public-sector share; each kind split into Party badges
-                                    (solid) and overflow badges (hatched); a line at the wave's
-                                    public-sector share
+  wave<N>_kind_PROVISIONAL.png      who the delegates represent: one row per delegation, led by
+                                    public-sector share, pulled down equally by not-identified
+                                    share and business-and-commercial share, and nudged up by
+                                    civil-society share (see kind_order); each kind split into
+                                    Party badges (solid) and overflow badges (hatched); a line
+                                    at the wave's public-sector share
   wave<N>_business_PROVISIONAL.png  each business organisation: delegates by badge, the
                                     codebook's business type, state ownership where on record
   wave<N>_fossil_PROVISIONAL.png    the fossil question per delegation: "fits a tier" to the
@@ -67,12 +69,12 @@ def fossil_key(attrs: dict) -> str:
     if attrs["fossil_link_kind"]["label"] in ("none_established", "no_link"):
         return "none:established"
     inferred = [attrs[t].get("inferred") for t in TIERS + ("fossil_link_kind",)]
-    inferred = [i for i in inferred if i]
+    inferred = [i for i in inferred if isinstance(i, dict)]
     for i in inferred:
-        if i["label"] == "met":
+        if i.get("label", i.get("value")) == "met":
             return f"tier:{i['basis']}"
     for i in inferred:
-        if i["label"] in ("not_met", "none_established"):
+        if i.get("label", i.get("value")) in ("not_met", "none_established"):
             return f"none:{i['basis']}"
     return "unknown"
 
@@ -82,9 +84,22 @@ def tiers_said(attrs: dict, inferred: bool = False) -> str:
     out = []
     for t in TIERS:
         v = attrs[t].get("inferred") if inferred else attrs[t]
-        if v and v.get("label") not in (None, "unknown"):
-            out.append(f"{t}={v['label']}" + (f" ({v['basis']})" if inferred else ""))
+        if v and (not inferred or isinstance(v, dict)):
+            label = v.get("label", v.get("value")) if inferred else v.get("label")
+            if label not in (None, "unknown"):
+                out.append(f"{t}={label}" + (f" ({v['basis']})" if inferred else ""))
     return "; ".join(out)
+
+
+def attrs_of(rec: dict | None) -> dict | None:
+    """A classified record's attributes, wherever they are nested. Most records hold them
+    at the top level; a few "failed"/"abstained" records nest them instead under
+    "record", "classification_record" or "classification"."""
+    if not rec:
+        return None
+    return (rec.get("attributes") or rec.get("record", {}).get("attributes")
+            or rec.get("classification_record", {}).get("attributes")
+            or rec.get("classification", {}).get("attributes"))
 
 
 def with_tier3(attrs: dict, t3: dict | None) -> dict:
@@ -115,7 +130,8 @@ def rows(wave: int) -> list[dict]:
     for r in json.loads((folder / "inputs.json").read_text()):
         path = folder / "classified" / f"{r['case']}.json"
         rec = json.loads(path.read_text()) if path.exists() else None
-        a = with_tier3(rec["attributes"], t3_all.get(r["case"])) if rec else None
+        attrs_raw = attrs_of(rec)
+        a = with_tier3(attrs_raw, t3_all.get(r["case"])) if attrs_raw else None
         ev_path = folder / "evidence" / f"{r['case']}.json"
         ev = json.loads(ev_path.read_text()) if ev_path.exists() else {}
         activity = (ev.get("activity") or {}).get("text") or ""
@@ -123,7 +139,7 @@ def rows(wave: int) -> list[dict]:
         sec = S.columns(biz, a["business_type"]["label"] if a else "", ev,
                         S.register_record(folder, r["case"]),
                         tier_1_fuel=(a.get("tier_1_fuel") or {}).get("label", "") if a else "")
-        out.append({"case": r["case"], "name": rec["name"] if rec else "",
+        out.append({"case": r["case"], "name": rec.get("name", "") if rec else "",
                     "codebook": rec.get("codebook_version", "") if rec else "",
                     "delegation": "; ".join(r["wave_delegations"]),
                     "delegates": r["delegates"], "party": r["party"], "overflow": r["overflow"],
@@ -161,9 +177,82 @@ def share(bar: dict, keys) -> float:
     return 100 * sum(v for (k, _), v in bar.items() if k in keys) / total if total else 0.0
 
 
+CLUSTER_LABELS = ["High public sector (80% or more of delegates)",
+                  "High public sector and civil society together (80% or more)",
+                  "Mixed",
+                  "Notable business and commercial share (more than 10%)",
+                  "Largely unidentified (30% or more not identified)"]
+
+
+# Named moves the researcher asked for by hand (2026-12-01) after looking at the chart, each
+# against delegations whose share of business, or of public sector plus civil society, is not
+# an outlier against the rest of its old band: no single threshold on any share reproduces only
+# these moves without also pulling in twenty to forty unnamed delegations with similar shares
+# (checked against the full dataset), so they are kept as an explicit list rather than a formula.
+_MOVE_TO_BUSINESS = {"Libya", "Bahamas", "Qatar", "Brunei Darussalam",
+                     # added 2026-12-01: Mixed-band delegations with a confirmed fossil-tier
+                     # business delegate, even though their overall business share stays under
+                     # 10% (tried as a fossil-aware formula first; kept as named moves because
+                     # the same ambiguous middle group as below has no clean fossil threshold).
+                     "Congo", "Cuba", "South Africa", "United Kingdom", "Djibouti", "Norway",
+                     "Rwanda", "Bangladesh", "Mauritania", "Uganda", "Uzbekistan"}
+_MOVE_TO_CIVIL = {"Serbia", "Saint Lucia", "Algeria", "Liberia", "Guatemala", "Chad", "Niger",
+                  # added 2026-12-01: Mixed-band delegations with no business delegates at all.
+                  "Bhutan", "Fiji", "Gabon", "Haiti", "Madagascar", "Paraguay", "Poland",
+                  "State of Palestine", "Tonga"}
+
+
+def kind_cluster(bar: dict, delegation: str | None = None) -> int:
+    """Which of the five bands (CLUSTER_LABELS) a delegation's bar falls into, checked in this
+    order (decided 2026-12-01, replacing the single continuous score with fixed bands the
+    researcher asked for): a clear public-sector majority first, then public sector and civil
+    society together, then a delegation is pulled into the business band once its commercial
+    share passes 10% or the unidentified band once that passes 30% (business checked first, so a
+    delegation that clears both sits with the business cluster); anything left over, with no
+    strong public/civil majority and under both thresholds, is "mixed". The named moves above
+    override whichever of these a delegation would otherwise land in."""
+    if delegation in _MOVE_TO_BUSINESS:
+        return 3
+    if delegation in _MOVE_TO_CIVIL:
+        return 1
+    pub = share(bar, {"public_sector"})
+    civ = share(bar, {"civil_society_and_other_non_state"})
+    biz = share(bar, {"business_and_commercial"})
+    unk = share(bar, {"not_identified"})
+    if pub >= 80:
+        return 0
+    if pub + civ >= 80:
+        return 1
+    if biz > 10:
+        return 3
+    if unk >= 30:
+        return 4
+    return 2
+
+
 def kind_order(per: dict) -> list[str]:
-    """Largest public-sector share first; ties by size of delegation."""
-    return sorted(per, key=lambda d: (-share(per[d], {"public_sector"}), -sum(per[d].values()), d))
+    """Delegations grouped into the five bands of kind_cluster, each band in the order the
+    chart reads top to bottom. Within band 3 (business), the most-identified delegations sort to
+    the top and the least-identified sink to the bottom (asked for 2026-12-01), by ascending
+    not-identified share, then descending business share; every other band keeps the
+    public-sector-led score as before (public sector up, not-identified and business-and-
+    commercial down at full weight, civil society up at 0.3 weight). Ties by size of delegation."""
+    def score(d: str) -> float:
+        bar = per[d]
+        return (share(bar, {"public_sector"})
+                - share(bar, {"not_identified"})
+                - share(bar, {"business_and_commercial"})
+                + 0.3 * share(bar, {"civil_society_and_other_non_state"}))
+
+    def key(d: str) -> tuple:
+        bar = per[d]
+        cluster = kind_cluster(bar, d)
+        if cluster == 3:
+            return (cluster, share(bar, {"not_identified"}), -share(bar, {"business_and_commercial"}),
+                    -sum(bar.values()), d)
+        return (cluster, -score(d), 0.0, -sum(bar.values()), d)
+
+    return sorted(per, key=key)
 
 
 def fossil_order(per: dict) -> list[str]:
@@ -240,7 +329,7 @@ def _finish(fig, ax, title, note, path, handles, ncol, legend_rows):
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, 0), ncol=ncol,
               frameon=False, fontsize=7.5, labelcolor=MUTED, handlelength=1.6)
     h = fig.get_figheight()
-    note = "\n".join(textwrap.fill(line, int(fig.get_figwidth() * 24))
+    note = "\n".join(textwrap.fill(line, int(fig.get_figwidth() * 22))
                      for line in note.split("\n"))
     fig.subplots_adjust(left=0.02, right=0.98, top=1 - 0.45 / h,
                         bottom=(0.3 + 0.14 * note.count("\n") + 0.22 * legend_rows) / h)
@@ -251,14 +340,27 @@ def _finish(fig, ax, title, note, path, handles, ncol, legend_rows):
     print(path)
 
 
-def draw_kind(data: list[dict], title: str, note: str, path: Path) -> None:
+def draw_kind(data: list[dict], title: str, note: str, path: Path,
+              labels: dict | None = None) -> None:
     """One list of delegations and one average: the kind rules (codebook 3.1, K1-K5) are the
-    same in every version so far, so kind is pooled across versions (decisions.md, 2026-11-26)."""
+    same in every version so far, so kind is pooled across versions (decisions.md, 2026-11-26).
+    Delegations are grouped into the five bands of kind_cluster, each band labelled and set off
+    by a gap (decided 2026-12-01, replacing the earlier continuous-score-only ordering).
+    `labels` replaces legend labels by key."""
+    labels = labels or {}
     per = by_delegation(data, "kind")
     tag = delegation_versions(data)
-    fig, ax = _fig(len(per))
-    y, present = 0, {k for bar in per.values() for k, _ in bar}
-    for d in kind_order(per):
+    order = kind_order(per)
+    fig, ax = _fig(len(order) + len({kind_cluster(per[d], d) for d in order}))
+    y, present, last_cluster = 0, {k for bar in per.values() for k, _ in bar}, None
+    for d in order:
+        cluster = kind_cluster(per[d], d)
+        if cluster != last_cluster:
+            if last_cluster is not None:
+                y += 0.6
+            ax.text(-37, y - 0.45, CLUSTER_LABELS[cluster], ha="left", va="bottom", fontsize=7,
+                    color=MUTED, style="italic")
+            last_cluster = cluster
         bar, total, left = per[d], sum(per[d].values()), 0.0
         for key, _, colour, ink in KIND_SEG:
             for b in BADGES:
@@ -274,7 +376,8 @@ def draw_kind(data: list[dict], title: str, note: str, path: Path) -> None:
     _vline(ax, avg, -0.55, y - 0.45, f"public sector, all delegates: {avg:.0f}%")
     ax.set_xlim(-38, 101)
     ax.set_ylim(y - 0.4, -0.95)
-    handles = [Patch(facecolor=c, edgecolor=SURFACE, label=lab)
+    handles = [Patch(facecolor=c, edgecolor=GREY if k == NOT_RUN[0] else SURFACE,
+                     label=labels.get(k, lab))
                for k, lab, c, _ in KIND_SEG if k in present] + _badge_legend()
     _finish(fig, ax, title, note, path, handles, 2, (len(handles) + 1) // 2)
 
@@ -613,7 +716,9 @@ def charts(data: list[dict], scope: str, out: Path, prefix: str) -> None:
                if len(version_groups(data)) > 1 else "")
     draw_kind(data, f"{scope}: who the delegates represent, by badge ({done} of {n_org} "
               "organisations)",
-              head + " Media are counted under Other.\nSorted by public-sector share." + grouped
+              head + " Media are counted under Other.\nGrouped: high public sector, then high "
+              "public plus civil society, then mixed, then notable business, then largely "
+              "unidentified." + grouped
               + " \"European Union\" is the EU's own delegation, not an average of member states.",
               out / f"{prefix}_kind_PROVISIONAL.png")
     with_activity = sum(bool(r["activity_as_found"]) for r in biz)

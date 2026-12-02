@@ -1,6 +1,7 @@
 """Person search for delegates with no organisation and nothing to go on (Ramsey, 2026-11-30).
 
     PYTHONPATH=src uv run python -I -m analysis.person_search prompts [rows per batch]
+        [--turkiye | --non-turkiye] [--replace-unsent]
     PYTHONPATH=src uv run python -I -m analysis.person_search import <batch> <returned.csv>
     PYTHONPATH=src uv run python -I -m analysis.person_search next      # copy next prompt
 
@@ -16,7 +17,9 @@ A returned row counts only when (fixed before the results were read, rule 9):
   - the person's surname (the last word of the name, accents and case removed), or two other
     words of the name, appear in the quote or the URL (URL-decoded). This catches a row whose answer belongs to another row (pilot P30).
 The kind then comes from the employer's name by the name rules; failing that, from the model's
-own answer (is_business yes -> business; no + a government or public sector -> public sector).
+employer_type (T batches, from 2026-12-01); failing that, from is_business (yes -> business;
+no + a government or public sector -> public sector). Sector, fossil and renewable answers are
+kept in results.csv as leads for the organisation search; they do not enter the final table.
 The result is an inferred value beside the blank organisation (rule 5), confidence low: the
 pages were read by an outside model and not re-opened by us.
 """
@@ -45,18 +48,40 @@ BATCH = 50
 CONFERENCE = "COP31 (Türkiye, November 2026)"
 BUSINESS = "business_and_commercial"
 BLANK = {"-", "--", "na", "n/a", "non applicable", "not applicable", "", "nan", "none"}
-COLS = ["row_id", "employer", "employer_url", "employer_quote", "same_person_basis",
-        "is_business", "sector", "fossil_link", "fossil_quote", "fossil_url", "access_date",
-        "confidence", "notes"]
+# the first prompt's columns (P, C01-C25), still read from those raw returns
+COLS_V1 = ["row_id", "employer", "employer_url", "employer_quote", "same_person_basis",
+           "is_business", "sector", "fossil_link", "fossil_quote", "fossil_url", "access_date",
+           "confidence", "notes"]
+# from 2026-12-01 (T batches): the employer's type, for kind, and a renewable-energy link
+COLS = ["row_id", "employer", "employer_type", "employer_url", "employer_quote",
+        "same_person_basis", "is_business", "sector", "fossil_link", "fossil_quote", "fossil_url",
+        "renewable_link", "renewable_quote", "renewable_url", "access_date", "confidence", "notes"]
+# employer_type as the prompt lists it -> kind (codebook 3.1; a state-owned company is business
+# under B1; universities and research bodies are K3, as in parties_workbook, 2026-11-30)
+TYPE_KIND = {
+    "government or public body": "public_sector",
+    "state-owned company": BUSINESS,
+    "private company": BUSINESS,
+    "business or industry association": BUSINESS,
+    "ngo or civil society": "civil_society_and_other_non_state",
+    "university or research": "civil_society_and_other_non_state",
+    "media": "media",
+    "intergovernmental or un": "other",
+}
 
 PROMPT = """You are helping a Transparency International research study on who attends UN climate
 conferences. Each row below is a delegate on a national (Party) delegation at {conf} who
 gave no organisation in the official participant list. Find, from public web pages, who
-employs each person, and whether that employer is a business or has a link to fossil fuels.
-You gather evidence only. You do not make the final classification.
+employs each person, what kind of body that employer is, what it does, and whether it has a
+link to fossil fuels or to renewable energy. You gather evidence only. You do not make the
+final classification.
 
 The conference is {conf}. Pages from 2025 to 2026 that link the person to COP31, or to the
-delegation's government, are the best evidence. Türkiye is the host country.
+delegation's government, are the best evidence. Türkiye is the host country: many Türkiye
+delegates work for a ministry, a state agency, a municipality, a state-owned company, the
+COP31 organising team, a university or a company. Search Turkish pages too (Turkish
+spelling of the name with ç ğ ı İ ö ş ü; words such as "Bakanlığı", "Genel Müdürlüğü",
+"Belediyesi", "A.Ş.", "COP31 heyeti").
 
 INPUT columns: row_id | name | title | department | delegation | conference
 (title and department are often blank)
@@ -70,14 +95,23 @@ FOR EACH ROW
    If the name is common and nothing else matches, answer "unknown".
 3. If found, record the employer at the time of the conference (2026), the page that says
    so, and an exact quote that contains the person's name.
-4. Then about the employer:
-   - business: a company, business or industry association, chamber of commerce,
-     consultancy or law firm?
-   - fossil link: does it produce, process, transport or sell coal, oil or gas; is it owned
-     by or does it represent such companies; is it a bank or consultancy whose clients are
-     fossil companies? Exact quote and URL for each point.
+4. Then about the employer, each from a page about the employer:
+   - employer_type, one of: government or public body | state-owned company | private
+     company | business or industry association | ngo or civil society | university or
+     research | media | intergovernmental or un | other | unknown.
+   - is_business: a company (private or state-owned), business or industry association,
+     chamber of commerce, consultancy or law firm?
+   - sector: its main activity in a few words (for example "oil and gas", "electricity",
+     "construction", "banking", "consulting", "ministry of energy").
+   - fossil_link: does it produce, process, transport or sell coal, oil or gas, or make
+     electricity from them; is it owned by or does it represent such companies; is it a bank
+     or consultancy whose clients are fossil companies? Exact quote and URL.
+   - renewable_link: does it generate or develop renewable energy (solar, wind, hydro,
+     geothermal, biomass), make equipment for it, or invest in it? Exact quote and URL.
 5. If you cannot find something, write "unknown" and the reason (no page found, name too
-   common, pages disagree). Never guess. Not finding a fossil link is "unknown", not "no".
+   common, pages disagree). Never guess. Not finding a link is "unknown", not "no"; write
+   "no" only when a page describes the employer's activities and none is fossil (or
+   renewable).
 6. Answer each row only from pages about that row's name. Never reuse one row's answer for
    another row.
 
@@ -89,9 +123,9 @@ so in notes.
 
 OUTPUT: one CSV row per input row, same order, with a header row, comma-separated, every
 text field in double quotes, columns:
-row_id,employer,employer_url,employer_quote,same_person_basis,is_business,sector,fossil_link,fossil_quote,fossil_url,access_date,confidence,notes
-is_business and fossil_link: yes / no / unknown. access_date: YYYY-MM-DD.
-Confidence:
+{cols}
+is_business, fossil_link and renewable_link: yes / no / unknown. access_date: YYYY-MM-DD.
+Confidence (about the employer):
 - high: the employer's own site or an official list names the person.
 - medium: news or another third-party page.
 - low: one weak match.
@@ -168,11 +202,23 @@ def _write(b: str, chunk: pd.DataFrame) -> list[dict]:
         lines.append("|".join([rid, str(r["Name"]).strip(), t, d, r["delegation"], CONFERENCE]))
         out.append({"batch": b, "row_id": rid, "badge": r["badge"], "sheet_row": int(r["sheet_row"])})
     (DIR / "prompts").mkdir(parents=True, exist_ok=True)
-    (DIR / "prompts" / f"{b}.txt").write_text(PROMPT.format(conf=CONFERENCE) + "\n".join(lines) + "\n")
+    (DIR / "prompts" / f"{b}.txt").write_text(PROMPT.format(conf=CONFERENCE, cols=",".join(COLS)) + "\n".join(lines) + "\n")
     return out
 
 
-def make_prompts(size: int = BATCH, turkiye: bool | None = None) -> None:
+def retire_unsent(ids: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
+    """Drop batches never answered (no raw return, not imported) so their rows are written again
+    with the current prompt (2026-12-01: C02-C04, 500 rows each, went unsent)."""
+    gone = [b for b in dict.fromkeys(ids["batch"])
+            if b != "P" and b not in set(res["batch"]) and not (RAW / f"{b}.csv").exists()]
+    for b in gone:
+        (DIR / "prompts" / f"{b}.txt").unlink(missing_ok=True)
+    if gone:
+        print("retired unsent batches:", ", ".join(gone))
+    return ids[~ids["batch"].isin(gone)]
+
+
+def make_prompts(size: int = BATCH, turkiye: bool | None = None, replace_unsent: bool = False) -> None:
     """Prompts for every row not yet covered, `size` rows each (batches C01, C02, ...). Covered:
     a row in a batch not yet imported, or one with an answer. Requeued: a row an imported batch
     left out (the model stopped early), and a pilot row without an accepted answer (the pilot
@@ -192,6 +238,8 @@ def make_prompts(size: int = BATCH, turkiye: bool | None = None) -> None:
     answered = set(zip(res.loc[~cut, "batch"], res.loc[~cut, "row_id"])) if "notes" in res \
         else set(zip(res["batch"], res["row_id"]))
     ok = set(zip(res.loc[res["check"] == "accepted", "batch"], res.loc[res["check"] == "accepted", "row_id"]))
+    if replace_unsent:
+        ids = retire_unsent(ids, res)
     imported = set(res["batch"])
     covered = [(bt, rid) in ok if bt == "P" else (bt not in imported or (bt, rid) in answered)
                for bt, rid in zip(ids["batch"], ids["row_id"])]
@@ -200,10 +248,13 @@ def make_prompts(size: int = BATCH, turkiye: bool | None = None) -> None:
     if turkiye is not None:  # one side only (2026-11-30: non-Türkiye rows run first, by Claude)
         tr = rest["delegation"].str.casefold().str.contains("t[uü]rkiye|turkey")
         rest = rest[tr == turkiye]
-    n0 = len({b for b in ids["batch"] if b.startswith("C")})
+    pre = "T" if turkiye else "C"  # Türkiye batches apart from 2026-12-01
+    # the highest number used, not a count: retired batches leave gaps (C02-C04), and a count
+    # reused C23 and C24 on 2026-12-01
+    n0 = max((int(b[1:]) for b in ids["batch"] if re.fullmatch(pre + r"\d+", b)), default=0)
     new = []
     for i, start in enumerate(range(0, len(rest), size)):
-        new += _write(f"C{n0 + i + 1:02d}", rest.iloc[start:start + size])
+        new += _write(f"{pre}{n0 + i + 1:02d}", rest.iloc[start:start + size])
     pd.concat([ids, pd.DataFrame(new)]).to_csv(IDS, index=False)
     print(len(s), "in the group;", len(new), "rows in", len({r["batch"] for r in new}), "new batches")
 
@@ -220,9 +271,12 @@ def parse(text: str) -> pd.DataFrame:
     # only lines that start with a batch row id (P-01, C01-12, X-01): drops repeated headers and
     # anything pasted around the CSV (chat text, wrapper tags) - 2026-11-30, C01 import
     rows = [r for r in rows if r and ROW_ID.match(r[0].strip())]
+    # the old 13-column answers (P, C01-C25) have no employer_type header (2026-12-01)
+    cols = COLS if "employer_type" in text else COLS_V1
+    n = len(cols) - 1
     # a row with more fields than columns: the extras were unquoted commas in notes
-    fixed = [[c.strip() for c in r[:12]] + [",".join(r[12:]).strip()] for r in rows if r]
-    return pd.DataFrame(fixed, columns=COLS)
+    fixed = [[c.strip() for c in r[:n]] + [",".join(r[n:]).strip()] for r in rows if r]
+    return pd.DataFrame(fixed, columns=cols).reindex(columns=COLS, fill_value="")
 
 
 def assess(r: dict, name: str, delegation: str) -> dict:
@@ -242,8 +296,11 @@ def assess(r: dict, name: str, delegation: str) -> dict:
     kind, rid = N.kind(emp, delegation)
     biz = r["is_business"].strip().lower()
     sector = fold(r["sector"])
+    typ = TYPE_KIND.get(" ".join(fold(r.get("employer_type", "")).split()), "")
     if kind:
         out.update(ps_kind=kind, ps_kind_basis=f"name rule {rid} on the employer")
+    elif typ:
+        out.update(ps_kind=typ, ps_kind_basis=f"model: employer_type {r['employer_type'].strip()}")
     elif biz == "yes":
         out.update(ps_kind=BUSINESS, ps_kind_basis="model: is_business yes")
     elif biz == "no" and re.match(r"(government|public)", sector):
@@ -307,6 +364,18 @@ def results() -> dict:
     return {(b, int(s)): d for b, s, d in zip(r["badge"], r["sheet_row"], r.to_dict("records"))}
 
 
+def searched() -> set:
+    """(badge, sheet_row) of every row a person search answered without an accepted kind: no
+    employer found, or rejected by a check. A row cut short by the search limit is not counted:
+    it was not fully searched and is requeued (Ramsey, 2026-12-01: searched rows count as
+    "searched, still unknown", not "needs person search")."""
+    if not RESULTS.exists():
+        return set()
+    r = pd.read_csv(RESULTS, dtype=str).fillna("")
+    r = r[~r["notes"].str.contains("search limit") & ~((r["check"] == "accepted") & (r["ps_kind"] != ""))]
+    return {(b, int(s)) for b, s in zip(r["badge"], r["sheet_row"])}
+
+
 def next_prompt() -> None:
     ids = pd.read_csv(IDS)
     done = set(pd.read_csv(RESULTS, dtype=str)["batch"]) if RESULTS.exists() else set()
@@ -325,7 +394,8 @@ if __name__ == "__main__":
         # prompts [size] [--non-turkiye | --turkiye]
         args = [a for a in sys.argv[2:] if not a.startswith("--")]
         side = (False if "--non-turkiye" in sys.argv else True if "--turkiye" in sys.argv else None)
-        make_prompts(int(args[0]) if args else BATCH, turkiye=side)
+        make_prompts(int(args[0]) if args else BATCH, turkiye=side,
+                     replace_unsent="--replace-unsent" in sys.argv)
     elif cmd == "import":
         import_batch(sys.argv[2], Path(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "")
     elif cmd == "next":

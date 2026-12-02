@@ -175,13 +175,35 @@ WORDS = (
             r"|estrazione di carbone|extracción de carbón"),
     ("B06", r"oil and gas (exploration|production|extraction)|upstream oil|crude oil production"
             r"|natural gas production|erdöl- und erdgasförderung|extraction de (pétrole|gaz)"
-            r"|estrazione di (petrolio|gas)|extracción de (petróleo|gas)"),
-    ("B09", r"oilfield services|drilling services|support activities for petroleum"),
-    ("C19", r"\brefiner(y|ies)\b|oil refining|raffinerie|raffineria|refinería"),
+            r"|estrazione di (petrolio|gas)|extracción de (petróleo|gas)"
+            # added 2026-11-30 (decisions.md): the company describing itself as an oil or gas firm
+            r"|\b(integrated |independent )?oil and (natural )?gas (company|corporation|producer"
+            r"|operator|group)|national oil (and gas )?company"
+            r"|exploration and production (company|of oil|of (natural )?gas)|upstream (oil|gas)"
+            r"|\blng (producer|production|exporter)|liquefied natural gas (producer|production)"
+            r"|(natural )?gas (producer|production company)|crude oil (producer|exporter)"
+            r"|companhia de petróleo|petróleo e gás natural|empresa de petróleo y gas"
+            r"|société pétrolière|compagnia petrolifera|нефтегаз|нефтяная компания"
+            r"|добыч[аиу] нефти|石油天然气"
+            r"|production of (crude )?oil\b|production of natural gas|gas condensate"),
+    ("B09", r"oilfield services|drilling services|support activities for petroleum"
+            r"|oil and gas (services|drilling) (company|contractor)|offshore drilling"),
+    ("C19", r"\brefiner(y|ies)\b|oil refining|raffinerie|raffineria|refinería"
+            r"|refin(es|ing) (crude|petroleum)|petroleum products (company|producer|marketer)"
+            r"|refinaria|нефтепереработ"
+            r"|石油炼制|炼油"),
     ("D35.1", r"electricity (generation|production|supply|distribution|transmission)"
               r"|power (generation|plants?|stations?)|transmission system operator"
               r"|stromerzeugung|stromversorgung|production d'électricité"
-              r"|produzione di energia elettrica|generación eléctrica"),
+              r"|produzione di energia elettrica|generación eléctrica"
+              # added 2026-11-30 (decisions.md)
+              r"|electric(ity|al)? (power )?(utility|company|producer)|power (company|utility"
+              r"|producer)|independent power producer|generation, transmission and distribution"
+              r"|electric power (generation|supply|transmission|distribution)"
+              r"|distribuidora de energia elétrica"
+              r"|producteur d'électricité|empresa eléctrica|società elettrica"
+              r"|электроэнергетическ\w+ компани|генерирующ\w+ компани|发电|电力公司|電力会社|발전소|발전회사"
+              r"|production et (de )?la distribution d'électricité|generation of electricity"),
     # the plant or its output, not the technology: an equipment maker writes "hydropower" or
     # "wind turbines" too (Andritz Hydro, wave 1, makes turbines and is not a generator)
     ("D35.1R", r"(wind|offshore wind|onshore wind|solar|photovoltaic|pv) (farms?|parks?)|windparks?"
@@ -189,40 +211,129 @@ WORDS = (
                r"|renewable (electricity|power) (generation|production)|parcs? (éoliens?|solaires?"
                r"|photovoltaïques?)|centrales? (hydroélectriques?|solaires?)|parchi? eolici"
                r"|parco eolico|impianti? (fotovoltaici?|idroelettrici?)|parques? (eólicos?|solares?)"
-               r"|wasserkraftwerke?"),
+               r"|wasserkraftwerke?"
+               # added 2026-11-30: the company says it produces or develops renewable power
+               r"|renewable (energy|power) (company|producer|generator|developer|ipp)"
+               r"|(wind|solar) (energy|power) (company|producer|developer|operator)"
+               r"|(wind|solar) (farm|park|project) developer|produtora de energia renovável"
+               r"|producteur d'énergies? renouvelables?|productora de energ[ií]a renovable"),
     ("D35.2", r"gas (supply|distribution|transmission|grid|network|storage)\b|lng terminal"
-              r"|gasversorgung|gasnetz|distribution de gaz|distribuzione (del )?gas"),
+              r"|gasversorgung|gasnetz|distribution de gaz|distribuzione (del )?gas"
+              r"|trade of gas through mains"),
     ("D35.3", r"district heating|fernwärme|chauffage urbain|teleriscaldamento"),
     ("H49.5", r"(oil|gas) pipelines?\b|pipeline operator|oléoduc|gazoduc|gasdotto|oleodotto"
               r"|gasoducto|oleoducto"),
+    ("G46.81", r"\boil trading|trad(er|ing) of (crude )?(oil|petroleum|fuels)|fuel distribut(or|ion company)"
+               r"|wholesale of (solid, liquid and gaseous )?fuels"),
 )
 # Words for other divisions, added 2026-11-26 after the wave 1 results were seen (decisions.md).
 # Each is a body describing its own main activity, not a topic it works on: "renewable energy
 # investments" or "power engineering" place nothing. Mixed descriptions ("venture capital and
 # advisory firm", "consulting and software as a service") match nothing or several groups, and
 # stay unknown.
+# Widened 2026-11-30 after the unmatched texts of all result waves were read (decisions.md):
+# the same rule, more self-descriptions, in the languages of the lists. Coal is kept out of
+# "mining company" so that a coal miner stays B05 and does not become two groups.
 OTHER_WORDS = (
     ("64-66", r"venture capital fund|\bsicav\b|bank and securities licen[cs]es|management of state"
-              r" funds|stock exchange operator"),
+              r" funds|stock exchange operator"
+              r"|\b(commercial|investment|retail|private|universal|cooperative|savings) bank\b"
+              r"|\bbank(ing)? (group|services)\b|banking and (insurance|finance)"
+              r"|\binsurance (company|group|provider|undertaking)|\b(re)?insurer\b|reinsurance"
+              r"|asset manage(r|ment) (company|firm)|\binvestment (company|firm|manager)"
+              r"|private equity (firm|fund|investor)|pension fund|banque (commerciale|d'investissement|privée)"
+              r"|banco (comercial|de investimento|de inversión)|versicherungs(gruppe|unternehmen)"
+              r"|compagnie d'assurance|companhia de seguros|коммерческий банк"),
+    ("holding", r"\bholding company\b|investment holding|société holding|holding (group|company)"),
+    ("01-03", r"\b(agricultural|farming|forestry|fishing|aquaculture) (company|producer"
+              r"|enterprise)|plantation company"
+              r"|(pig|poultry|cattle|livestock) farming|egg production"),
+    ("07-08", r"(?<!coal )\bmining (company|group|corporation)|\b(gold|copper|iron ore|lithium"
+              r"|tungsten|nickel|bauxite|precious metals?|diamond) (mining|miner|producer)"
+              r"|mineração|minería"),
     ("10-33", r"integrated steel|steel (maker|producer)s?\b|manufactur(er|ers|ing) of (\w+ ){0,2}"
-              r"(turbines?|generators?|rail vehicles)"),
+              r"(turbines?|generators?|rail vehicles)"
+              r"|\bmanufactur(er|ers|es|ing) (company|group|firm)|\b(car|auto|vehicle)\s?makers?"
+              r"|automotive (manufacturer|company|group|supplier)|commercial vehicles? manufactur"
+              r"|electronics manufactur|(aluminium|aluminum|cement|chemicals?|petrochemicals?"
+              r"|fertili[sz]ers?|polymers?|plastics|glass|paper|textiles?|pharmaceuticals?)"
+              r" (producer|manufacturer|maker|company|group)|food (company|producer|manufacturer"
+              r"|processing company)|dairy (company|producer|cooperative)|poultry (producer"
+              r"|processor|company)|meat (processing|processor|producer)|beverage (company"
+              r"|producer)|brewer(y|ies)\b|(wind turbine|solar (panel|module)|battery)"
+              r" (manufacturer|maker|producer)|green hydrogen (producer|production)"
+              r"|food (packaging and )?processing company|protein company|food (companies|corporation)"
+              r"|manufacture and sale of|petrochemical corporation|石油化工"),
+    ("36-39", r"water (supply company|and sewerage|and wastewater|services company)"
+              r"|wastewater (treatment|services|company)|sewerage|waste (management|collection"
+              r"|disposal|treatment) (company|services|operator)|recycling (company|operator)"
+              r"|gestion des déchets"
+              r"|traitement des eaux|gestione (dei )?rifiuti|servizio idrico|gestión de residuos"
+              r"|abfallwirtschaft|wasserversorgung|abwasser"
+              r"|fornitura di acqua"),
+    ("41-43", r"construction (company|group|firm|contractor)|civil engineering (contractor"
+              r"|company)|engineering and construction|\bepc contractor|general contractor"
+              r"|building contractor|construtora|construção civil|bâtiment et travaux publics"
+              r"|\bbtp\b|impresa di costruzioni|constructora|bauunternehmen|строительн"
+              r"|建设|建筑|建設|건설"),
+    ("45-47", r"\b(wholesale|retail) (company|chain|group|trade)|\bwholesaler\b|\bretailer\b"
+              r"|trading (company|house)\b"),
+    ("49-53", r"railway (company|operator)|\brail operator|(urban|public) transport (operator"
+              r"|company)|port (management|operator|authority)|shipping (company|line|group)"
+              r"|\bairline\b|logistics (company|provider|group)|tanker (company|operator|fleet)"
+              r"|expressway (company|operator)|toll road operator"),
+    ("55-56", r"hotel (group|company|chain)|hospitality (company|group)|catering (company"
+              r"|services)"),
+    ("58-60", r"media (company|group)|publishing (house|company)|\bbroadcaster\b"
+              r"|newspaper (publisher|company)"),
     ("61-63", r"\bsoftware (company|developer|publisher)\b|transmission (and transfer )?of digital"
-              r" signals|telecommunications? operator"),
-    ("69-75", r"geotechnic(s|al studies)|engineering consultancy"),
-    ("77-82", r"\bevent services\b|organi[sz]ation of (conventions|trade shows)"),
+              r" signals|telecommunications? operator"
+              r"|\bsoftware (provider|solutions company)|\bit (services|solutions) (company"
+              r"|provider)|information technology (company|services)|cloud (computing|services)"
+              r" provider|e-commerce (company|platform)|telecom(munications)? (company|provider"
+              r"|group)|internet service provider|data cent(er|re) operator"),
+    ("68", r"real estate (company|developer|development|investment|group)|property developer"
+           r"|property (company|management company)|imobiliária|immobilière|inmobiliaria"),
+    ("69.1", r"\blaw firm\b|\blegal practice\b|cabinet d'avocats|studio legale"),
+    ("70.2", r"(management )?consult(ing|ancy) (firm|company|group)|management consultan"
+             r"|société de conseil|empresa de consultoria|consultora"),
+    ("69-75", r"geotechnic(s|al studies)|engineering consultancy"
+              r"|\b(accounting|audit(ing)?) firm|engineering (firm|company|services company)"
+              r"|architect(ure|ural) (firm|practice)|bureau d'études"
+              r"|studi d'ingegneria|engineering services\b|greenhouse gas verification|verification body"
+              r"|creative (content )?agency|(advertising|marketing( communications)?) agency"),
+    ("77-82", r"\bevent services\b|organi[sz]ation of (conventions|trade shows)"
+              r"|event (management|organi[sz]ing) company|recruitment (agency|company)"
+              r"|organi[sz](e|es|ed) trade shows"),
+    ("86-88", r"healthcare (company|provider|group)|hospital (group|operator)"),
+    ("94.1", r"business association|chamber of commerce|industry association"
+             r"|employers'? (association|federation|organi[sz]ation)|trade association"
+             r"|câmara de comércio|chambre de commerce|cámara de comercio|camera di commercio"),
 )
 
 
+# The lists are read in tiers (2026-11-30, decisions.md): a group of companies that names a fossil or
+# power activity beside others (a holding with power plants, a builder that runs gas pipelines) is
+# placed by that activity, as before the lists were widened; "holding" counts only when nothing else
+# is named. Words for several groups within one tier still give "unknown".
+TIERS = (WORDS, tuple(w for w in OTHER_WORDS if w[0] != "holding"),
+         tuple(w for w in OTHER_WORDS if w[0] == "holding"))
+
+
 def from_text(texts: list[tuple[str, str]]) -> dict | None:
-    """The group named by the stored text, as (text, source_url) pairs, from WORDS and
-    OTHER_WORDS. None where no word matches; "unknown" where words point to more than one group."""
+    """The group named by the stored text, as (text, source_url) pairs, from WORDS, then
+    OTHER_WORDS, then "holding" (TIERS). None where no word matches; "unknown" where words in the
+    first tier that matches point to more than one group."""
     hits: dict = {}
-    for text, url in texts:
-        low = (text or "").lower()
-        for key, pattern in WORDS + OTHER_WORDS:
-            m = re.search(pattern, low)
-            if m and key not in hits:
-                hits[key] = {"word": m.group(0), "quote": text, "source_url": url}
+    for tier in TIERS:
+        for text, url in texts:
+            low = (text or "").lower()
+            for key, pattern in tier:
+                m = re.search(pattern, low)
+                if m and key not in hits:
+                    hits[key] = {"word": m.group(0), "quote": text, "source_url": url}
+        if hits:
+            break
     if not hits:
         return None
     if len(hits) > 1 and set(hits) <= {"D35.1", "D35.1R"}:

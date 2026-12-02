@@ -201,3 +201,16 @@ def test_queue_routes_researcher_versus_open():
     assert F.queue("decision: 5.3 core business", {}) == "researcher: decision: 5.3 core business"
     assert F.queue("search or new rule: D35.1", {}) == "researcher: rule or search: D35.1"
     assert F.queue("search: no activity text", {}) == "open: needs a new search (no activity text)"
+
+
+@pytest.mark.parametrize("code,want", [("H49.5", "tier_1"), ("G46.81", "tier_1"),
+                                       ("D35.1F", "tier_2A"), ("D35.2", "tier_2A")])
+def test_propose_extended_code_groups(code, want):
+    p = F.propose(record(), {"sector_group": code, "sector_basis": "register code"}, "search: x")
+    assert want in p["result"] and p["confidence"] == "low"
+
+
+def test_propose_generation_needs_named_fuel():
+    s = {"sector_group": "D35.3", "sector_basis": "register code"}
+    assert F.propose(record(), s, "search: x") == {}
+    assert "tier_2A" in F.propose(record(), s | {"fuels_named": "gas"}, "search: x")["result"]

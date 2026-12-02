@@ -108,6 +108,118 @@ def test_counted_kind_uses_role_only_without_organisation():
     assert out["org_kind"].tolist() == full["org_kind"].tolist()
 
 
+def test_department_search_fills_kind_only_without_organisation(monkeypatch):
+    monkeypatch.setattr(F.RR, "infer", lambda r: pd.DataFrame(
+        {c: [""] * len(r) for c in F.ROLE_OUT}, index=r.index))
+    monkeypatch.setattr(F.PS, "results", lambda: {})
+    monkeypatch.setattr(F, "_ref", lambda: {"persons": {}})
+    full = pd.DataFrame({"badge": ["Party"] * 3, "sheet_row": [1, 2, 3],
+                         "org_kind": ["", "", "public_sector"],
+                         "label_source": ["no organisation given"] * 2 + ["name rule N-MIN"]})
+    rows = pd.DataFrame({"Functional title": [""] * 3, "Relation": [""] * 3,
+                         "delegation": ["X"] * 3, "Department": ["CONAJEC", "ABC", "CONAJEC"]})
+    entries = {"W13-1": {"classified": True, "kind": {"label": "civil_society_and_other_non_state",
+                                                      "confidence": "medium"}},
+               "W13-2": {"classified": True, "kind": {"label": "unknown"}}}
+    by_key = {("X", F.N.norm("CONAJEC")): "W13-1", ("X", F.N.norm("ABC")): "W13-2"}
+    out = F.with_roles(full, rows, by_key, entries)
+    assert out["kind_counted"].tolist() == ["civil_society_and_other_non_state", "", "public_sector"]
+    assert out["kind_counted_from"].tolist() == ["organisation search (department)", "", "name rule"]
+    assert out["role_rule"].tolist()[:2] == ["department search W13-1: civil_society_and_other_non_state",
+                                             "department search W13-2: kind unknown"]
+
+
+def test_employer_search_joins_only_cases_opened_from_the_person_search(monkeypatch):
+    monkeypatch.setattr(F.RR, "infer", lambda r: pd.DataFrame(
+        {c: [""] * len(r) for c in F.ROLE_OUT}, index=r.index))
+    monkeypatch.setattr(F, "_ref", lambda: {"persons": {}})
+    ps = {"employer_url": "https://e.example", "ps_kind": F.BUSINESS, "ps_kind_basis": "model",
+          "sector": "unknown"}
+    names = ["Acme Oil", "Beta Ltd", "Gamma Ltd", "Delta Ltd", "Epsilon Ltd"]
+    monkeypatch.setattr(F.PS, "results", lambda: {
+        ("Party", n + 1): ps | {"employer": e} for n, e in enumerate(names)})
+    full = pd.DataFrame({"badge": ["Party"] * 5, "sheet_row": [1, 2, 3, 4, 5],
+                         "org_kind": [""] * 5, "label_source": ["no organisation given"] * 5})
+    rows = pd.DataFrame({"Functional title": [""] * 5, "Relation": [""] * 5,
+                         "delegation": ["X"] * 5, "Department": [""] * 5})
+    src = {"source": "person search (external model, unverified)"}
+
+    def entry(kind, sector="", result="unknown", by_tier=None, inp=src, classified=True):
+        return {"classified": classified, "kind": {"label": kind}, "_input": inp,
+                "business_sector": {"sector_group": sector},
+                "fossil": {"result": result, "by_tier": by_tier or {}}}
+    entries = {
+        "W15-1": entry(F.BUSINESS, "fossil", "tier",
+                       {"tier_1": {"quote": "produces oil", "source_url": "https://a.example"}}),
+        "W15-2": entry("public_sector"),
+        "W15-3": entry("", classified=False),          # lookup failed: nothing carried
+        "W9-4": entry("public_sector", inp={"source": "named in the list"}),  # not from a person
+        "W15-5": entry(F.BUSINESS, "finance", "none found")}
+    by_key = {("X", F.N.norm(n)): c for n, c in zip(names, entries)}
+    out = F.with_roles(full, rows, by_key, entries)
+    assert out["role_kind"].tolist() == [F.BUSINESS, "public_sector"] + [F.BUSINESS] * 3
+    assert out["role_kind_confidence"].tolist() == ["low"] * 5
+    assert out["role_rule"].str.startswith("person search: employer").all()
+    assert out["role_rule"].str.extract(F.EMPLOYER_SEARCH)[0].fillna("").tolist() == [
+        "W15-1", "W15-2", "W15-3", "", "W15-5"]
+    assert out["role_rule"][2].endswith("employer search W15-3: kind unknown")
+    assert out["ps_sector_group"].tolist() == ["fossil", "", "", "", "finance"]
+    assert out["ps_fossil"].tolist() == ["yes", "", "", "", ""]  # none found is not carried
+    assert out.at[0, "ps_fossil_url"] == "https://a.example"
+    assert (out["kind_counted_from"] == "person search (external model, unverified)").all()
+    assert "Home organization" not in out
+
+
+def test_identified_by_puts_every_delegate_in_one_bucket():
+    full = pd.DataFrame({
+        "kind_counted_from": ["name rule", "organisation search", "", "", "", "", "",
+                              "organisation search (department)"],
+        "next_step": ["", "", "excluded from search: role (interpretation)",
+                      "organisation search: kind", "organisation search: kind",
+                      "person search: employer", "person search: employer", ""],
+        "case": ["", "W1-1", "", "W2-3", "", "", "", ""],
+        "role_rule": ["", "", "", "", "", "department search W13-2: kind unknown", "", ""]})
+    assert F.identified_by(full).str[0].tolist() == ["1", "2", "1", "3", "4", "3", "5", "2"]
+
+
+def test_person_search_adds_leads_to_a_rule_placed_business_delegate_and_keeps_the_kind(
+        monkeypatch):
+    monkeypatch.setattr(F.RR, "infer", lambda r: pd.DataFrame(
+        {"role_kind": [F.BUSINESS] * len(r), "role_kind_confidence": ["medium"] * len(r),
+         "role_rule": ["R-TITLE-BUS-CORP"] * len(r)}
+        | {c: [""] * len(r) for c in F.ROLE_OUT
+           if c not in ("role_kind", "role_kind_confidence", "role_rule")}, index=r.index))
+    monkeypatch.setattr(F, "_ref", lambda: {"persons": {}})
+    ps = {"employer_url": "https://e.example", "ps_kind_basis": "model",
+          "sector": "electricity generation", "renewable_link": "yes",
+          "renewable_quote": "wind farms", "renewable_url": "https://r.example"}
+    monkeypatch.setattr(F.PS, "results", lambda: {
+        ("Party", 1): ps | {"employer": "Acme Power", "ps_kind": F.BUSINESS},
+        ("Party", 2): ps | {"employer": "Ministry X", "ps_kind": "public_sector"}})
+    full = pd.DataFrame({"badge": ["Party"] * 3, "sheet_row": [1, 2, 3], "org_kind": [""] * 3,
+                         "label_source": ["no organisation given"] * 3})
+    rows = pd.DataFrame({"Functional title": [""] * 3, "Relation": [""] * 3,
+                         "delegation": ["X"] * 3, "Department": [""] * 3})
+    out = F.with_roles(full, rows)
+    assert out["role_kind"].tolist() == [F.BUSINESS] * 3
+    assert out["role_kind_confidence"].tolist() == ["medium"] * 3
+    assert out["role_rule"].str.startswith("R-TITLE-BUS-CORP").all()
+    assert "; person search: employer Acme Power" in out["role_rule"][0]
+    assert "says public_sector, kind not changed" in out["role_rule"][1]
+    assert out["role_rule"][2] == "R-TITLE-BUS-CORP"
+    assert out["ps_sector_group"].tolist() == ["D35.1", "", ""]
+    assert out["ps_renewable"].tolist() == ["yes", "", ""]
+
+
+def test_a_person_search_with_no_employer_counts_as_searched_still_unknown(monkeypatch):
+    # answered with no employer -> 3; never answered, or cut by the search limit -> 5
+    monkeypatch.setattr(F.PS, "searched", lambda: {("B1", 1)})
+    full = pd.DataFrame({"badge": ["B1", "B2"], "sheet_row": [1, 2], "kind_counted_from": ["", ""],
+                         "next_step": ["person search: employer"] * 2, "case": ["", ""],
+                         "role_rule": ["", ""]})
+    assert F.identified_by(full).str[0].tolist() == ["3", "5"]
+
+
 def test_link_status_follows_codebook_6_3_not_the_copied_evidence_status():
     def rec(label, status="confident", reason=None, **conf):
         a = {"fossil_link_kind": {"label": label, "confidence": conf.get("link"),
@@ -133,8 +245,10 @@ def test_label_kind_from_register_when_no_other_source(monkeypatch):
                                           "url": "https://www.wikidata.org/wiki/Q1"}})
     lab = F.label(row, None)
     assert lab["label_source"].startswith("register: Wikidata")
+    # a non-business kind from the register is left out like one from a name rule
     assert (lab["org_kind"], lab["org_kind_confidence"], lab["next_step"]) == (
-        "public_sector", "low", "")
+        "public_sector", "low", "excluded from search: non-business kind")
+    assert lab["org_fossil_result"] == "not searched"
     biz = {key: {"key": key, "kind": "business_and_commercial", "url": "u"}}
     monkeypatch.setattr(F, "_REG", biz)
     assert F.label(row, None)["next_step"] == "organisation search: fossil"
@@ -200,3 +314,109 @@ def test_with_queue_researcher_or_open_only_for_unknown():
     assert q == ["researcher: approve rule R-NF", "open: classify from stored evidence (agent run)",
                  "open: never searched (kind by name rule only)",
                  "open: kind unknown, needs a search", ""]
+
+
+def test_delegate_table_joins_case_detail_without_adding_rows():
+    full = pd.DataFrame({
+        "kind_counted_from": ["organisation search", "organisation search", ""],
+        "next_step": ["", "", "person search: employer"],
+        "case": ["W1-1", "W1-1", ""],
+        "role_rule": ["", "", ""],
+        "kind_final": [F.BUSINESS, F.BUSINESS, "unknown"],
+        "label_source": ["organisation search W1-1", "organisation search W1-1",
+                         "no organisation given"]})
+    orgs = pd.DataFrame({"case": ["W1-1", "W1-1", None],
+                         **{c: ["x", "x", "y"] for c in F.CASE_COLS}})
+    d = F.delegate_table(full, orgs)
+    assert len(d) == 3
+    assert d["researcher_queue"].tolist()[:2] == ["x", "x"]
+    assert pd.isna(d["researcher_queue"].iloc[2])  # no case: blank, never borrowed
+    assert d["no_org_given"].tolist() == [False, False, True]
+
+
+def test_renewable_final_keeps_no_signal_apart_from_unknown_and_blank():
+    d = pd.DataFrame({
+        "kind_final": [F.BUSINESS, F.BUSINESS, F.BUSINESS, F.BUSINESS, "public_sector", "unknown"],
+        "case": ["W1-1", "W1-2", "W1-3", "", "W1-4", ""],
+        "org_renewable_signal": ["2B-S only (solar)", "renewable word in evidence (wind); low",
+                                 "", "", "", ""]})
+    r = F.renewable_final(d).tolist()
+    assert r[:4] == ["renewables named", "renewable word in evidence",
+                     "no signal in stored evidence", "unknown"]
+    assert pd.isna(r[4]) and r[5] == "unknown"
+
+
+def test_unknown_kind_with_a_fossil_tier_becomes_business_beside_org_kind():
+    t = pd.DataFrame({
+        "org_kind": ["unknown", "unknown", "unknown"],
+        "kind_counted": ["", "", ""], "kind_counted_from": ["", "", ""],
+        "org_business_sector": ["", "", ""],
+        "org_fossil_result": ["tier", "none found", "unknown"],
+        "org_fossil_tiers": ["tier_2A", "", ""]})
+    s = F.with_status(t)
+    assert s["kind_final"].tolist() == [F.BUSINESS, "unknown", "unknown"]
+    assert s["kind_counted_from"][0] == F.FROM_TIER and s["org_kind"][0] == "unknown"
+    assert s["fossil_final"].tolist() == ["tier: tier_2A", "unknown", "unknown"]
+    assert s["sector_final"].tolist() == ["unknown"] * 3
+
+
+def test_person_search_leads_fill_only_open_business_cells():
+    t = pd.DataFrame({
+        "kind_counted": [F.BUSINESS, F.BUSINESS, "public_sector"],
+        "org_business_sector": ["", "", ""], "org_fossil_result": ["", "", ""],
+        "org_fossil_tiers": ["", "", ""],
+        "ps_sector_group": ["D35.1", "", "D35.1"], "ps_fossil": ["yes", "", "yes"]})
+    s = F.with_status(t)
+    assert s["sector_final"].tolist()[:2] == ["D35.1", "unknown"] and pd.isna(s["sector_final"][2])
+    assert s["fossil_final"].tolist()[:2] == [F.PS_FOSSIL, "unknown"] and pd.isna(s["fossil_final"][2])
+
+
+def test_ps_leads_needs_a_quote_and_a_page_for_yes():
+    r = {"sector": "electricity generation", "employer_url": "u", "fossil_link": "yes",
+         "fossil_quote": "", "fossil_url": "f", "renewable_link": "Yes",
+         "renewable_quote": "wind farms", "renewable_url": "r"}
+    out = dict(zip(F.PS_OUT, F.ps_leads(r)))
+    assert out["ps_sector_group"] == "D35.1" and out["ps_fossil"] == ""
+    assert out["ps_renewable"] == "yes" and out["ps_renewable_url"] == "r"
+    assert dict(zip(F.PS_OUT, F.ps_leads({"sector": "consulting"})))["ps_sector_group"] == ""
+
+
+def test_renewable_signal_never_shown_for_unknown_kind():
+    d = pd.DataFrame({"kind_final": ["unknown", F.BUSINESS], "case": ["W1-1", ""],
+                      "org_renewable_signal": ["2B-S only (solar)", ""],
+                      "ps_renewable": ["", "yes"]})
+    assert F.renewable_final(d).tolist() == ["unknown", F.PS_RENEWABLE]
+
+
+def test_review_record_carries_rule_search_evidence_and_confidence():
+    import json
+    e = {"case": "W1-1", "wave": 1, "classified": True, "codebook_version": "0.22",
+         "model": "m", "reasoning": "why", "search_status": "identified",
+         "evidence": [{"source_url": "https://x", "quote": "q", "level": "E1"}],
+         "kind": {"label": F.BUSINESS, "rule": "K2", "confidence": "high", "quote": "kq",
+                  "source_url": "https://k"},
+         "business_sector": {"sector_group": "B06", "sector_confidence": "high"},
+         "fossil": {"result": "fits a tier", "by_tier": {"tier_1": "yes"}}}
+    row = {"case": "W1-1", "kind_final": F.BUSINESS, "sector_final": "B06",
+           "fossil_final": "tier_1", "renewable_final": "no signal in stored evidence",
+           "kind_counted_from": "organisation search", "org_kind_rule": "K2",
+           "org_kind_confidence": "high", "org_fossil_result": "fits a tier",
+           "org_fossil_tiers": "tier_1", "next_step": "", "role_rule": "",
+           "no_org_given": False}
+    rec = F.review_record(row, {"W1-1": e})
+    assert rec["expert_checked"] == "no"
+    assert rec["kind"]["rule"] == "K2" and rec["kind"]["quote"] == "kq"
+    assert rec["sector"]["group"] == "B06" and rec["sector"]["confidence"] == "high"
+    assert rec["fossil"]["by_tier"] == {"tier_1": "yes"} and "codebook 0.22" in rec["fossil"]["method"]
+    assert rec["search"]["case"] == "W1-1" and rec["reasoning"] == "why"
+    assert rec["evidence"][0]["quote"] == "q"
+    assert "role" not in rec
+    json.dumps(rec)
+    # a delegate with no organisation: the role rule, and no search borrowed
+    rec = F.review_record({"case": "", "kind_final": "public_sector", "no_org_given": True,
+                           "kind_counted_from": "role rule (title or department)",
+                           "role_rule": "R-MIN title", "role_kind": "public_sector",
+                           "role_kind_confidence": "low", "sector_final": None}, {"W1-1": e})
+    assert rec["kind"]["rule"] == "R-MIN title" and rec["kind"]["confidence"] == "low"
+    assert rec["role"]["rule"] == "R-MIN title" and "search" not in rec
+    assert rec["sector"]["method"].startswith("not applicable")

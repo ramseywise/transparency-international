@@ -206,7 +206,9 @@ def test_other_words_are_self_descriptions_and_mixed_stays_unknown():
     assert S.from_text([("a regional leader in power engineering", "u")]) is None
     assert S.from_text([("targeting smaller renewable energy investments", "u")]) is None
     out = S.from_text([("a software company", "u"), ("operates a gas pipeline", "u")])
-    assert out["group"] == "unknown"                    # two groups: never a pick
+    assert out["group"] == "H49.5"                      # fossil tier first (2026-11-30)
+    out = S.from_text([("a software company", "u"), ("an airline", "u")])
+    assert out["group"] == "unknown"                    # two groups in one tier: never a pick
 
 
 def test_us_sic_is_not_read_as_nace():
@@ -218,3 +220,35 @@ def test_us_sic_is_not_read_as_nace():
     assert S.sector("company", _q("SIC 6021 National Commercial Banks"), None)["group"] == "unknown"
     naics = {"activity": {"code": {"system": "NAICS", "value": "211120", "source_url": "x"}}}
     assert S.sector("company", naics, None)["group"] == "unknown"
+
+
+def test_widened_words_place_self_descriptions():
+    g = lambda t: (S.from_text([(t, "u")]) or {}).get("group")
+    assert g("Malaysian state-owned oil and gas company") == "B06"
+    assert g("SMH is a national oil company") == "B06"
+    assert g("Chinese state-owned electric utility corporation") == "D35.1"
+    assert g("is the largest diamond mining company") == "07-08"
+    assert g("is a coal mining company") == "B05"                 # coal kept out of 07-08
+    assert g("Indonesia's largest aluminium producer") == "10-33"
+    assert g("national flag-carrier airline of Turkey") == "49-53"
+    assert g("is a chamber of commerce and industry") == "94.1"
+    assert g("its focus is oil trading") == "G46.81"
+
+
+def test_widened_words_skip_topics():
+    g = lambda t: (S.from_text([(t, "u")]) or {}).get("group")
+    assert g("reforço da produção de energia elétrica verde") is None
+    assert g("instrument engineering for water utilities") is None
+    assert g("testing and certification for civil engineering works") is None
+    assert g("funded by the World Bank") is None
+    assert g("quality assurance services") is None
+
+
+def test_tiers_fossil_words_before_others_and_holding_last():
+    out = S.from_text([("a holding company that runs power plants", "u")])
+    assert out["group"] == "D35.1"
+    assert S.from_text([("a construction group operating gas pipelines", "u")])["group"] == "H49.5"
+    assert S.from_text([("the holding company of a retail chain", "u")])["group"] == "45-47"
+    assert S.from_text([("an investment holding", "u")])["group"] == "holding"
+    # several groups within one tier stay unknown
+    assert S.from_text([("integrated oil and gas company with a refinery", "u")])["group"] == "unknown"

@@ -68,9 +68,13 @@ def test_confidence_and_energy_safeguard():
     assert N.confidence("N-PUB-CORE", "Ministry of Foreign Affairs") == "medium"
     assert N.confidence("N-PUB-CORE", "Ministry of Energy") == "low"
     assert N.confidence("N-PUB", "Department of Environment") == "low"
-    # an energy word keeps a public body in the search
-    assert excluded("public_sector", "Ministry of Petroleum", "") == ""
+    # a non-business kind is left out even with an energy word (Ramsey, 2026-12-01)
+    assert excluded("public_sector", "Ministry of Petroleum", "") == "non-business kind"
+    assert excluded("media", "Petrobras News Agency", "") == "non-business kind"
     assert excluded("public_sector", "Ministry of Foreign Affairs", "") == "non-business kind"
+    # an energy word still keeps a row of unknown kind in, whatever the delegate's role
+    assert excluded("", "Ministry of Petroleum", "Interpreter") == ""
+    assert excluded("business_and_commercial", "Acme Oil", "") == ""
 
 
 def test_role_exclusion():
@@ -246,9 +250,12 @@ def test_third_batch_2026_11_30():
     assert N.kind("Instituto Nacional de Ecologia")[0] != "civil_society_and_other_non_state"
     out = label({"Home organization": "Example Environment Institute", "Nominated by": "Italy"},
                 None, None)
-    assert out["org_kind"] == "" and out["org_fossil_tier"] == EXCLUDED
+    # counted as K3 at low confidence (Ramsey, 2026-11-30); the name rule itself leaves it open
+    assert out["org_kind"] == "civil_society_and_other_non_state"
+    assert out["org_kind_confidence"] == "low" and out["org_fossil_tier"] == EXCLUDED
+    # an energy word no longer keeps a non-business body in the search (Ramsey, 2026-12-01)
     assert label({"Home organization": "Example Energy Research Institute", "Nominated by": "Italy"},
-                 None, None)["org_fossil_tier"] != EXCLUDED
+                 None, None)["org_fossil_tier"] == EXCLUDED
     # media, in several languages; a ministry's press office is the ministry
     assert N.kind("Example Daily News")[0] == "media"
     assert N.kind("Example Media LLP")[0] == "media"
@@ -335,3 +342,24 @@ def test_fourth_batch_2026_11_30():
     assert N.kind("New Energy and Industrial Technology Development Organization")[1] != (
         "N-BUS~typo")
     assert N.kind("Congreso de la Juventud")[0] != "public_sector"
+
+
+def test_fifth_batch_rules():
+    cso, pub, bus = "civil_society_and_other_non_state", "public_sector", "business_and_commercial"
+    assert N.kind("Canadian Union of Public Employees") == (cso, "N-CSO-UNION")
+    assert N.kind("Australian Council Of Trade Unions")[0] == cso
+    assert N.kind("Movimento de Pequenos Agricultores")[0] == cso
+    assert N.kind("Canadian Medical Association") == (cso, "N-CSO-PEOPLE")
+    assert N.kind("Natural Resources Defense Council")[0] == cso
+    assert N.kind("Oromia Tourism Bureau") == (pub, "N-PUB-BUREAU")
+    assert N.kind("Tanzania Bureau of Standards")[0] == pub
+    assert N.kind("Koshi Province")[0] == pub
+    assert N.kind("SAP SE")[0] == bus
+    assert N.kind("Example & Co.")[0] == bus
+    assert N.kind("Example Energy SE & Co. KG")[0] == bus
+    # employers' bodies, youth councils, political movements, Russian NGOs: not settled this way
+    assert N.kind("Mouvement des Entreprises de France")[0] != cso
+    assert N.kind("Syndicat des Energies Renouvelables")[0] != cso
+    assert N.kind("National Youth Council")[0] == ""
+    assert N.kind("National Resistance Movement")[0] == ""
+    assert N.kind("Public Organization of the Example Autonomous Region")[0] != pub

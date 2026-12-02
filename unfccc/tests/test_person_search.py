@@ -15,7 +15,8 @@ def row(**kw):
 
 
 def test_parse_undoes_chat_escapes():
-    text = ("```csv\n" + HEAD + "\\\n"
+    # an old 13-column answer (P, C01-C25): still read, missing columns left blank
+    text = ("```csv\n" + ",".join(PS.COLS_V1) + "\\\n"
             '"X-01","Ministry","https\\://example\\.org/a","quote","basis", no,"Government",'
             '"unknown","","","2026-11-30","high","note, with comma"\\\n```')
     got = PS.parse(text)
@@ -24,6 +25,7 @@ def test_parse_undoes_chat_escapes():
     assert r["employer_url"] == "https://example.org/a"
     assert r["is_business"] == "no"
     assert r["notes"] == "note, with comma"
+    assert r["employer_type"] == "" and list(got.columns) == PS.COLS
 
 
 def test_name_check():
@@ -77,3 +79,30 @@ def test_agent_answer_reads_the_csv_from_a_transcript():
     import pytest
     with pytest.raises(ValueError):
         PS.agent_answer([msg("nothing here")])
+
+
+def test_new_columns_and_employer_type_kind():
+    """T batches (2026-12-01): employer_type gives the kind when no name rule applies; renewable
+    and fossil answers are kept as read, with a comma in notes still one field."""
+    r = row(row_id="T01-01", employer="Kaya Enerji Yatirimlari", employer_type="Private company",
+            is_business="unknown", renewable_link="yes", notes="wind, solar")
+    text = "```csv\n" + HEAD + "\n" + ",".join(f'"{v}"' for v in r.values()) + "\n```"
+    got = PS.parse(text).iloc[0]
+    assert got["renewable_link"] == "yes" and got["notes"] == "wind, solar"
+    a = PS.assess(got, "Ayse Kaya", "Türkiye")
+    assert a["ps_kind"] == PS.BUSINESS and "employer_type" in a["ps_kind_basis"]
+    uni = PS.assess(row(employer="Kaya Lab", employer_type="University or research", sector=""),
+                    "Ayse Kaya", "Türkiye")
+    assert uni["ps_kind"] == "civil_society_and_other_non_state"
+    # a name rule wins over the model's type
+    m = PS.assess(row(employer_type="Private company"), "Ayse Kaya", "Türkiye")
+    assert m["ps_kind"] == "public_sector"
+    # an unlisted type leaves the kind to is_business
+    o = PS.assess(row(employer="Kaya Initiative", employer_type="other", is_business="unknown",
+                      sector=""), "Ayse Kaya", "Türkiye")
+    assert o["ps_kind"] == ""
+
+
+def test_prompt_lists_the_new_columns():
+    text = PS.PROMPT.format(conf=PS.CONFERENCE, cols=",".join(PS.COLS))
+    assert ",".join(PS.COLS) in text and "renewable_link" in text and "{" not in text

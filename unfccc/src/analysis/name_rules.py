@@ -79,6 +79,21 @@ names, rule 9, PROVISIONAL). Kind only; never sector or fossil link.
   Spelling mistakes: when no rule matches, a word of 7 or more letters one edit away from a rule
     word (two edits from 10 letters) is read as that word, once; the rule id gets "~typo" and the
     confidence is low.
+
+Added 2026-12-01 (fifth batch, Ramsey: "go ahead with the non business rules"; made after reading
+the never-searched names of unknown kind, rule 9, PROPOSED for the lead researcher). Kind only.
+  N-CSO-UNION: unions of workers, staff or students (codebook B13), movements and campaigns; not
+    when a business word is in the name (MEDEF, Syndicat des Energies Renouvelables are K2).
+  N-CSO-PEOPLE: associations, councils and networks of students, women, doctors, lawyers,
+    scientists (members are people, not firms: K3). Youth councils left open: two classified ones
+    were public bodies.
+  N-PUB-BUREAU: "<field> Bureau", bureaux of standards, development and reform commissions,
+    autonomous regions, state committees, "<X> Province", first lady, climate envoy.
+  N-BUS: "& Co.", "Co." at the end, "Co. KG", "SE", consultoria, consultores.
+  Named international NGOs (N-CSO-INGO) and the two new CSO rules now settle a name with
+    "council" or "network" in it (Natural Resources Defense Council).
+  Agreement on the classified organisations they newly settle: 11 of 11. They settle 68 of the
+  2,923 never-searched organisations of unknown kind (57 non-business, 11 business).
 """
 import re
 import unicodedata
@@ -112,6 +127,10 @@ SECTOR_ONLY = (
 FORM = (r"(\b(plc|p\.l\.c\.?|sarl|s\.a\.r\.l\.?|sas|gmbh|pty|llc|pjsc|ojsc|cjsc|jsc|tbk|persero|berhad|ltda|s\.a\.b?\.?|"
         r"a\.s\.?|s\.?p\.?a\.?|aktiengesellschaft|sociedade anonima|sociedad anonima|"
         r"societe anonyme)(\W|$)|^pt\.? )")
+# Business words that keep a union, movement or members' body from being read as civil society.
+BUSINESS_WORDS = (r"^(?!.*\b(entreprises?|enterprises?|employers?|patronal\w*|business\w*|industr\w*|"
+                  r"companies|compagnies|energies|producteurs|producers|manufactur\w*|traders|"
+                  r"exporters|commerce|chamber)\b).*")
 # (rule id, kind, pattern). Words are matched on a lower-cased, accent-free name.
 RULES = (
     ("N-PUB-CORE", "public_sector", r"\b(ministr\w*|minist[eé]r\w*|bundesministerium|ministero|"
@@ -195,6 +214,14 @@ RULES = (
      # tax and customs services of a state (W12-0187, added 2026-11-30, rule 9 logged)
      r"(revenue|tax|taxation|customs) (service|administration|department)|"
      r"internal revenue)\b"),
+    # fifth batch (2026-12-01): bureaux, provinces, autonomous regions and committees of the state
+    # Not a Russian or Central Asian "public organisation" (an NGO) in an autonomous region.
+    ("N-PUB-BUREAU", "public_sector", r"^(?!.*\bpublic organi[sz]ation).*\b((energy|forestry|tourism|water|communications?|ecology|"
+     r"environment\w*|plan|planning|statistics|land|agriculture|finance|health|education|transport|"
+     r"registration services) bureau|bureaux? (of|for) (standards|statistics|meteorology)|"
+     r"development and reform commission|autonomous region|state committee|"
+     r"climate envoy|safety net|first lady|primera dama|premiere dame|preident'?s office)\b"
+     r"|^[a-z]+( [a-z]+)? province$|^provincia (de |del )?[a-z]+"),
     # regulators and authorities named by their field (2026-11-29)
     ("N-PUB-AUTH", "public_sector", r"\b(insurance|health|social|competition|communications|"
      r"telecommunications|financial services|financial|securities|pensions?|energy regulat\w*|"
@@ -303,6 +330,20 @@ RULES = (
     # third batch: who a body serves, not what it is. Counts only when no other rule matches
     # ("UN Women", "National Commission of Indigenous Women" and "Association of Women
     # Employers" are not civil society)
+    # fifth batch (2026-12-01): unions of workers or students (codebook B13), movements, campaigns
+    # Not when a business word is in the name: French "syndicat" and "mouvement" also name
+    # employers' bodies (MEDEF, SER), which are K2.
+    ("N-CSO-UNION", "civil_society_and_other_non_state", BUSINESS_WORDS + r"\b((trade|labou?r|workers'?|employees'?|"
+     r"staff|students'?|teachers'?|nurses'?) unions?|unions? of (public )?(and general )?"
+     r"(employees|workers|students|teachers|professionals)|council of trade unions|union of public|"
+     r"syndicats?|sindicato|sindicatos|gewerkschaft\w*|"
+     r"(?<!resistance )movement|mouvement|movimiento|movimento|campaign|campagne|campana)\b"),
+    # fifth batch: associations, councils and networks of people, not firms (codebook K3)
+    ("N-CSO-PEOPLE", "civil_society_and_other_non_state", BUSINESS_WORDS + r"\b(("
+     r"students'?|women'?s?|medical|physicians'?|doctors'?|nurses'?|lawyers'?|scientists'?|"
+     r"teachers'?|journalists'?|parliamentarians'?) (association|council|network|alliance|"
+     r"coalition|forum|society)|(association|council|network|alliance|coalition) (of|for) "
+     r"(students|women|parliamentarians|physicians|doctors|lawyers|scientists))\b"),
     ("N-CSO-WEAK", "civil_society_and_other_non_state", r"\b(indigena|indigenas|indigenous|"
      r"autochtones?|women|womens|mulheres|mujeres|femmes|frauen|children|childrens|enfants|"
      r"ninos|criancas)\b"),
@@ -320,7 +361,10 @@ RULES = (
      r"sp\. z o\.o\.|pty|pte|bhd|sdn bhd|co\.?,? ltd|holding\w*|group)\.?\s*$)|"
      r"\b(company|compagnie|companhia|compania)$|^(companhia|compania|compagnie)\b|"
      r"\b(sllc|consulting|consultants?|energy company|petroleum company|"
-     r"oil (and|&) gas)\b|" + FORM),
+     r"oil (and|&) gas)\b|" + FORM +
+     # fifth batch (2026-12-01): "& Co.", "Co." at the end, "& Co. KG", "SE"; Portuguese and
+     # Spanish consultancies
+     r"|(&|and) ?co\b|\bco\.$|\bco\.? ?kg\b|\bse$|\bconsultori\w*|\bconsultores\b"),
     # commercial banks: business, always in the fossil search (tier 3, finance). Central, public,
     # development and export banks are taken out again in kind() (third batch, 2026-11-30)
     ("N-BUS-BANK", "business_and_commercial", r"\b(bank|banks|banco|bancos|banque|banques|banca|"
@@ -371,7 +415,8 @@ PUBLIC_BANK = re.compile(r"\b(development|cassa|depositi|promotional|export|reco
 LEGAL_END = re.compile(r"\b(ltd|limited|inc|llc|llp|corp|corporation|gmbh|plc)\.?\s*$")
 # Rules that settle a name even when a members-or-owners word is in it.
 LIFTS = {"N-IGO", "N-EU", "N-PUB-CBANK", "N-BUS-ASSOC", "N-PUB-LOCAL", "N-BUS-BANK", "N-MED",
-         "N-BUS-CHAMBER"}
+         "N-BUS-CHAMBER", "N-CSO-INGO", "N-CSO-UNION",
+         "N-CSO-PEOPLE"}
 # Councils and chambers that are organs of the state, not bodies of members.
 PUBLIC_COUNCIL = re.compile(r"\b(national council|higher council|supreme council|"
                             r"sovereignty council|council of ministers|chamber of deputies|"

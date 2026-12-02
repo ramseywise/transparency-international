@@ -14,10 +14,16 @@ organisation's classified record (parties_workbook.label):
 Fossil results of different codebook versions are never added together (decisions.md,
 2026-11-26): the chart shows each delegation's version and gives no overall total.
 
+Since 2026-12-01 the table comes from the final dataset (analysis.final_dataset: every wave,
+every delegation), not from parties_kind_stages (EU waves only); table() and draw() are kept for
+that route. It uses the energy-signal segments of final_charts (tier 1, tier 2: met or proposed
+from the sector code; tier 3 scope: finance; searched; not searched; renewable signal word,
+named), one row per delegation with the codebook versions under the name.
+
 Run from unfccc/: PYTHONPATH=src uv run python -I -m analysis.parties_fossil_tiers
-Writes outputs/parties_fossil_tiers_PROVISIONAL.csv (counts of delegates and organisations
+Writes outputs/final/parties_fossil_tiers_PROVISIONAL.csv (counts of delegates and organisations
 per delegation, version and result; no names of people) and the chart
-outputs/parties_fossil_tiers_PROVISIONAL.png.
+outputs/final/parties_fossil_tiers_PROVISIONAL.png.
 """
 from pathlib import Path
 
@@ -56,68 +62,80 @@ def table(d: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
-def draw(t: pd.DataFrame, path: Path) -> None:
-    from matplotlib.patches import Patch
+def table_final(d: pd.DataFrame) -> pd.DataFrame:
+    """From final_dataset.delegate_table: business delegates counted once, by delegation,
+    codebook version of the organisation's record, and energy signal (the segments of
+    final_charts: tier 1, tier 2, tier 3, none found, undetermined, not assessed, not searched,
+    renewable word,
+    renewables named), with the both-sides count and how many have the tier met (not
+    proposed)."""
+    from analysis.final_charts import business_frame
+    b = business_frame(d)
+    b["result"] = b["energy"]
+    b["codebook"] = b["codebook_version"].fillna("").astype(str)
+    b["org"] = b["delegation"] + "|" + b["Home organization"].fillna("").astype(str)
+    g = b.groupby(["delegation", "codebook", "result"])
+    return pd.concat([g.size().rename("delegates"), g["org"].nunique().rename("organisations"),
+                      g["both"].sum().astype(int).rename("both"),
+                      g["tier_met"].sum().astype(int).rename("tier_met"),
+                      g["tier3_pending"].sum().astype(int).rename("tier3_pending")],
+                     axis=1).reset_index()
 
-    from analysis import wave_progress as WP
-    seg = (("tier 1", "Fits tier 1: fossil fuel production is the core business", "#6e2206",
-            "white"),
-           ("tier 2", "Fits tier 2: utility with fossil supply or dependence", "#ad3f14", "white"),
-           ("none found", "Searched: no fossil link found", "#3987e5", "white"),
-           ("unknown", "Searched: evidence not enough to say", "#c9c8c2", WP.INK),
-           ("not assessed", "Searched, fossil link not assessed (by a rule, or no bank table)",
-            WP.NO_EVIDENCE, WP.INK))
-    s = t[t["result"] != "not searched"]
-    w = s.pivot_table(index=["delegation", "codebook"], columns="result", values="delegates",
-                      aggfunc="sum", fill_value=0).reindex(columns=[k for k, *_ in seg],
-                                                           fill_value=0)
-    w["n"] = w.sum(axis=1)
-    found = w["tier 1"] + w["tier 2"]
-    w = w.assign(found=found).sort_values(["found", "n"], ascending=False)
-    fig, ax = WP._fig(len(w) + 1, width=8.6)
-    top = w["n"].max()
-    for y, ((dlg, book), r) in enumerate(w.iterrows()):
-        name = PK.SHORT.get(dlg, dlg.split(" (")[0])
-        ax.text(-top * 0.02, y, f"{name}  ·  {book}", ha="right", va="center", fontsize=7.5,
-                color=WP.INK)
-        left = 0
-        for key, _, colour, ink in seg:
-            n = int(r[key])
-            if n:
-                WP._seg(ax, y, left, n, colour, ink, n, False, label_min=2.5)
-                left += n
-        ax.text(left + top * 0.01, y, str(int(r["n"])), ha="left", va="center", fontsize=7,
-                color=WP.MUTED)
-    ax.text(-top * 0.02, -1.1, "delegation  ·  codebook version", ha="right", va="center",
-            fontsize=7, color=WP.MUTED)
-    ax.set_xlim(-top * 0.32, top * 1.08)
-    ax.set_ylim(len(w) - 0.4, -1.6)
-    ns = t[t["result"] == "not searched"]
-    handles = [Patch(facecolor=c, edgecolor=WP.SURFACE, label=lab) for _, lab, c, _ in seg]
-    fig.set_figheight(fig.get_figheight() + 0.3)
-    WP._finish(fig, ax, "Business delegates on Party delegations, by fossil fuel result:\n"
-                        f"the {len(w)} searched delegations with business delegates. PROVISIONAL",
-               "Bars count delegates whose organisation is business after the web search (Party "
-               "and overflow badges, a person on both counted once).\nNumber at the end = all "
-               "business delegates of that delegation.\nResults from different codebook versions "
-               "are not added together, so there is no overall total. No tier 3 (finance) result "
-               "so far.\n"
-               f"Not shown: {int(ns['delegates'].sum()):,} business delegates in "
-               f"{ns['delegation'].nunique()} delegations identified from the list's name rules "
-               "only; their organisations have not been searched for a fossil link yet. "
-               "Not checked by the expert.",
-               path, handles, 2, 3)
+
+def rows_final(t: pd.DataFrame) -> list[dict]:
+    """One row per delegation with any fossil signal (every one, not a top list), sorted by
+    fossil signals; under the name the codebook versions its records come from."""
+    from analysis.final_charts import ENERGY, FOSSIL_KEYS, SHORT
+    keys = [k for k, *_ in ENERGY]
+    w = t.pivot_table(index="delegation", columns="result", values="delegates", aggfunc="sum",
+                      fill_value=0).reindex(columns=keys, fill_value=0)
+    both = t.groupby("delegation")["both"].sum()
+    met = t.pivot_table(index="delegation", columns="result", values="tier_met",
+                        aggfunc="sum", fill_value=0).reindex(columns=FOSSIL_KEYS, fill_value=0)
+    books = t[t["codebook"] != ""].groupby("delegation")["codebook"].agg(
+        lambda s: ", ".join(sorted(set(s), key=lambda v: [int(x) for x in v.split(".")])))
+    out = []
+    for dlg, r in w.iterrows():
+        row = {"label": SHORT.get(dlg, dlg.split(" (")[0]), "n": int(r.sum()),
+               "both": int(both[dlg]), "sub": "codebook " + books.get(dlg, "none")} | \
+            {k: int(r[k]) for k in keys} | {f"{k} met": int(met.loc[dlg, k]) for k in FOSSIL_KEYS}
+        out.append(row)
+    total = {"label": f"All {len(out)} delegations", "bold": True, "n": int(w.values.sum()),
+             "both": int(both.sum())} | {k: int(w[k].sum()) for k in keys} | \
+        {f"{k} met": int(met[k].sum()) for k in FOSSIL_KEYS}
+    f = lambda r: sum(r[k] for k in FOSSIL_KEYS)
+    shown = sorted((r for r in out if f(r)), key=lambda r: (-f(r), -r["n"]))
+    if shown:
+        shown[0]["gap"] = 0.5
+    return [total] + shown, len(out) - len(shown)
+
+
+def draw_final(t: pd.DataFrame, path: Path) -> None:
+    from analysis import final_charts as FC
+    rows, rest = rows_final(t)
+    a = rows[0]
+    note = FC.energy_note(a, int(t["tier3_pending"].sum()))
+    FC.draw_energy_chart(
+        rows, path, f"Business delegates by delegation: the {len(rows) - 1} delegations with a "
+        "tier 1 or 2 fossil signal. PROVISIONAL",
+        "Same segments as business_by_delegation, every delegation with at least one tier 1 or "
+        "2 signal; under each name, the codebook versions of its records (results of different "
+        f"versions are mixed here, exploratory only). Not shown: {rest} delegations with no "
+        "tier 1 or 2 signal (in the CSV and the All row). " + note, sector=False, label_w=40,
+        width=9.5, row_h=1.3)
 
 
 def main() -> None:
-    t = table(ST.labelled())
-    out = ROOT / "outputs"
+    from analysis import final_dataset as F
+    full, orgs, _, _ = F.build()
+    t = table_final(F.delegate_table(full, orgs).replace("", pd.NA))
+    out = F.OUT
     t.to_csv(out / "parties_fossil_tiers_PROVISIONAL.csv", index=False)
     with pd.option_context("display.width", 200):
         print(t.pivot_table(index="codebook", columns="result",
                             values=["delegates", "organisations"], aggfunc="sum",
                             fill_value=0).to_string())
-    draw(t, out / "parties_fossil_tiers_PROVISIONAL.png")
+    draw_final(t, out / "parties_fossil_tiers_PROVISIONAL.png")
 
 
 if __name__ == "__main__":

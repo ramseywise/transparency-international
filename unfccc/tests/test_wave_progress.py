@@ -56,6 +56,92 @@ def test_kind_order_by_public_share_descending():
     assert W.kind_order(W.by_delegation(data, "kind")) == ["High", "Low"]
 
 
+def test_kind_order_not_identified_sinks_a_delegation():
+    """Two delegations with the same public-sector share: the one with more not-identified
+    delegates sinks below the one with more civil society instead."""
+    data = [_row("Unknowns", "public_sector", "unknown", 5, 0),
+            _row("Unknowns", "not_identified", "unknown", 5, 0),
+            _row("CivilSociety", "public_sector", "unknown", 5, 0),
+            _row("CivilSociety", "civil_society_and_other_non_state", "unknown", 5, 0)]
+    assert W.kind_order(W.by_delegation(data, "kind")) == ["CivilSociety", "Unknowns"]
+
+
+def test_kind_order_civil_society_cannot_beat_a_clear_public_sector_lead():
+    """A delegation well ahead on public sector stays first even though the other has more
+    civil society: civil society only nudges, it does not outweigh public sector."""
+    data = [_row("MorePublic", "public_sector", "unknown", 8, 0),
+            _row("MorePublic", "not_identified", "unknown", 2, 0),
+            _row("MoreCivil", "public_sector", "unknown", 4, 0),
+            _row("MoreCivil", "civil_society_and_other_non_state", "unknown", 6, 0)]
+    assert W.kind_order(W.by_delegation(data, "kind")) == ["MorePublic", "MoreCivil"]
+
+
+def test_kind_order_business_sinks_a_delegation_like_not_identified():
+    """Heavy business-and-commercial share pulls a delegation down as much as heavy
+    not-identified share does, so the two cluster together at the bottom."""
+    data = [_row("Business", "public_sector", "unknown", 5, 0),
+            _row("Business", "business_and_commercial", "unknown", 5, 0),
+            _row("Unknowns", "public_sector", "unknown", 5, 0),
+            _row("Unknowns", "not_identified", "unknown", 5, 0),
+            _row("Clean", "public_sector", "unknown", 10, 0)]
+    order = W.kind_order(W.by_delegation(data, "kind"))
+    assert order[0] == "Clean"
+    assert set(order[1:]) == {"Business", "Unknowns"}
+
+
+def test_kind_cluster_bands():
+    """Each band's threshold, checked business-before-unknown so a delegation clearing both
+    sits with business."""
+    def bar(**shares):
+        return {(k, "party"): v for k, v in shares.items()}
+    assert W.kind_cluster(bar(public_sector=85, not_identified=15)) == 0
+    assert W.kind_cluster(bar(public_sector=50, civil_society_and_other_non_state=35,
+                              not_identified=15)) == 1
+    assert W.kind_cluster(bar(public_sector=50, civil_society_and_other_non_state=20,
+                              business_and_commercial=15, not_identified=15)) == 3
+    assert W.kind_cluster(bar(public_sector=50, not_identified=40, other=10)) == 4
+    assert W.kind_cluster(bar(public_sector=50, civil_society_and_other_non_state=10,
+                              business_and_commercial=5, not_identified=10, other=25)) == 2
+    assert W.kind_cluster(bar(public_sector=20, business_and_commercial=50,
+                              not_identified=30)) == 3
+
+
+def test_kind_cluster_named_moves_override_the_thresholds():
+    """A delegation on the named-move list (2026-12-01) lands in that band regardless of its
+    own shares, because no threshold reproduces the moves the researcher asked for by name
+    without also catching many unnamed delegations."""
+    def bar(**shares):
+        return {(k, "party"): v for k, v in shares.items()}
+    high_public = bar(public_sector=85, not_identified=15)
+    assert W.kind_cluster(high_public, "Libya") == 3
+    assert W.kind_cluster(high_public) == 0                 # no override without a name
+    mixed = bar(public_sector=50, not_identified=20, other=30)
+    assert W.kind_cluster(mixed, "Serbia") == 1
+    assert W.kind_cluster(mixed) == 2
+
+
+def test_kind_order_sorts_business_band_by_identified_share():
+    """Within the business band (cluster 3), the most-identified, highest-business delegation
+    sorts to the top and the most-unknown one sinks to the bottom (asked for 2026-12-01) —
+    the opposite of the generic score, which would rank heavy business share down."""
+    data = [_row("Identified", "business_and_commercial", "unknown", 8, 0),
+            _row("Identified", "public_sector", "unknown", 2, 0),
+            _row("Unknown", "business_and_commercial", "unknown", 2, 0),
+            _row("Unknown", "not_identified", "unknown", 8, 0)]
+    assert W.kind_order(W.by_delegation(data, "kind")) == ["Identified", "Unknown"]
+
+
+def test_kind_order_groups_by_cluster_before_score():
+    """A mixed delegation with a slightly higher score still sits below a delegation with 80%
+    public plus civil society, because the band comes first."""
+    data = [_row("HighPublicCivil", "public_sector", "unknown", 5, 0),
+            _row("HighPublicCivil", "civil_society_and_other_non_state", "unknown", 4, 0),
+            _row("HighPublicCivil", "not_identified", "unknown", 1, 0),
+            _row("Mixed", "public_sector", "unknown", 6, 0),
+            _row("Mixed", "other", "unknown", 4, 0)]
+    assert W.kind_order(W.by_delegation(data, "kind")) == ["HighPublicCivil", "Mixed"]
+
+
 def test_fossil_order_definitive_then_some_evidence():
     data = [_row("Some", "public_sector", "none:limited_evidence", 10, 0),
             _row("Def", "public_sector", "none:established", 1, 0),

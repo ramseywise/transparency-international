@@ -103,11 +103,14 @@ def cell_names(members: pd.DataFrame, width: int = 30) -> str:
     return textwrap.fill(", ".join(out) + (f" + {more} more" if more > 0 else ""), width)
 
 
-def _minibars(ax, x, y, m: pd.DataFrame, width: float = 0.66) -> None:
+def _minibars(ax, x, y, m: pd.DataFrame, width: float = 0.66, unknown: bool = False) -> None:
     """Two thin 100% bars at (x, y): the members' average declared pattern (list, all
-    delegates) and average constituency (identified delegates), as in the member charts."""
+    delegates) and average constituency (identified delegates), as in the member charts.
+    unknown=True draws the second bar over all delegates instead ("now"), so the delegates
+    still not identified show as its grey part."""
     from matplotlib.patches import Rectangle
     pairs = (("list", shares(m, "list", ALL_KINDS, "delegates").mean()),
+             ("now", shares(m, "search", ALL_KINDS, "delegates").mean()) if unknown else
              ("identified", shares(m, "search", C.DECLARED, "identified_after").mean()))
     for k, (lab, s) in enumerate(pairs):
         yy = y + 0.13 * k
@@ -126,10 +129,18 @@ def _minibars(ax, x, y, m: pd.DataFrame, width: float = 0.66) -> None:
 
 def draw_matrix(t: pd.DataFrame, prof: pd.DataFrame, path: Path, names: dict | None = None,
                 title: str | None = None, method: str | None = None,
-                csv: str = "parties_clusters_PROVISIONAL.csv", margins: bool = True) -> None:
-    """names: optional {(grouping, group): header name} in place of "Declaration 1" etc.;
+                csv: str = "parties_clusters_PROVISIONAL.csv", margins: bool = True,
+                star_note: str | None = None, unknown: bool = False,
+                cell_note=None, extra=None, extra_h: float = 0.0,
+                extra_handles: list | None = None) -> None:
+    """unknown: True draws the second bar of each cell over all delegates, the not identified
+    in grey (see _minibars); cell_note: optional function(members) -> one line of text drawn
+    between the names and the bars of a cell.
+    names: optional {(grouping, group): header name} in place of "Declaration 1" etc.;
     title, method: optional replacements for the title and the first line of the note;
-    margins: False leaves out the whole-group average bars on the right and at the bottom."""
+    margins: False leaves out the whole-group average bars on the right and at the bottom;
+    extra: optional function(ax, x, y, members) drawing more bars under a cell's two, in a band
+    extra_h cells tall; extra_handles: legend entries for them."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import Patch, Rectangle
     names = names or {}
@@ -138,7 +149,8 @@ def draw_matrix(t: pd.DataFrame, prof: pd.DataFrame, path: Path, names: dict | N
     left_out = t[t["constituency_group"] == 0]
     t = t[t["constituency_group"] > 0]
     cols = sorted(t["constituency_group"].unique())
-    fig, ax = plt.subplots(figsize=(15, 2.7 * len(rows) + 3.4), dpi=200)
+    ph = 1 + extra_h   # row pitch, in cells
+    fig, ax = plt.subplots(figsize=(15, 2.7 * ph * len(rows) + 3.4), dpi=200)
     fig.patch.set_facecolor(WP.SURFACE)
     ax.set_facecolor(WP.SURFACE)
     ax.axis("off")
@@ -151,7 +163,8 @@ def draw_matrix(t: pd.DataFrame, prof: pd.DataFrame, path: Path, names: dict | N
     if margins:
         ax.text(lw + n + 0.5, -0.06, "Whole declaration\ngroup (average)", ha="center",
                 va="bottom", fontsize=8.5, color=WP.INK, weight="bold", linespacing=1.4)
-    for i, r in enumerate(rows):
+    for i0, r in enumerate(rows):
+        i = i0 * ph
         pr = p.loc[("declaration", r)]
         ax.text(lw - 0.06, i + 0.4, names.get(("declaration", r), f"Declaration {r}") + "\n" +
                 textwrap.fill(pr["profile"], 22) + f"\n{pr['delegations']} delegations",
@@ -163,7 +176,7 @@ def draw_matrix(t: pd.DataFrame, prof: pd.DataFrame, path: Path, names: dict | N
                 if len(m) and len(m) <= top:
                     fill, ink = f, k
                     break
-            ax.add_patch(Rectangle((lw + j + 0.02, i + 0.02), 0.96, 0.96, facecolor=WP.SURFACE,
+            ax.add_patch(Rectangle((lw + j + 0.02, i + 0.02), 0.96, 0.96 + extra_h, facecolor=WP.SURFACE,
                                    edgecolor="#e3e2dc", lw=0.8))
             if len(m):
                 ax.add_patch(Rectangle((lw + j + 0.02, i + 0.02), 0.96, 0.62, facecolor=fill,
@@ -173,21 +186,30 @@ def draw_matrix(t: pd.DataFrame, prof: pd.DataFrame, path: Path, names: dict | N
                         color=ink, weight="bold", va="top", linespacing=1.3)
                 ax.text(lw + j + 0.06, i + 0.25, cell_names(m), fontsize=8.5, color=ink,
                         va="top", linespacing=1.4)
-                _minibars(ax, lw + j + 0.05, i + 0.76, m)
+                if cell_note:
+                    ax.text(lw + j + 0.05, i + 0.685, cell_note(m), fontsize=6.8,
+                            color=WP.INK, va="center", ha="left")
+                _minibars(ax, lw + j + 0.05, i + 0.76, m, unknown=unknown)
+                if extra:
+                    extra(ax, lw + j + 0.05, i + 1.02, m)
         if margins:
-            _minibars(ax, lw + n + 0.05, i + 0.76, t[t["declaration_group"] == r])
-    y = len(rows)
+            _minibars(ax, lw + n + 0.05, i + 0.76, t[t["declaration_group"] == r],
+                      unknown=unknown)
+    y = len(rows) * ph
     if margins:
         ax.text(lw - 0.06, y + 0.21, "Whole constituency\ngroup (average)", ha="right",
                 va="center", fontsize=8.5, color=WP.INK, weight="bold", linespacing=1.4)
         for j, c in enumerate(cols):
-            _minibars(ax, lw + j + 0.05, y + 0.15, t[t["constituency_group"] == c])
+            _minibars(ax, lw + j + 0.05, y + 0.15, t[t["constituency_group"] == c],
+                      unknown=unknown)
     ax.set_xlim(0, lw + n + (1 if margins else 0.05))
     ax.set_ylim(y + (0.42 if margins else 0.05), -0.5)
     handles = [Patch(facecolor=f, label=lab) for (_, f, _), lab in
                zip(MATRIX_STEPS, ("cell: 1-9 delegations", "10-29", "30 or more"))]
     handles += [Patch(facecolor=c, edgecolor=WP.SURFACE,
-                      label="Not stated on the list" if k == "not_identified" else lab)
+                      label=("Not stated on the list (list) / still not identified (now)"
+                             if unknown else "Not stated on the list")
+                      if k == "not_identified" else lab)
                 for k, lab, c, _ in WP.KIND_SEG if k in ALL_KINDS]
     WP._finish(fig, ax, title or "Declaration pattern against constituency: the "
                         f"{len(t)} Party delegations in both groupings. PROVISIONAL",
@@ -197,14 +219,20 @@ def draw_matrix(t: pd.DataFrame, prof: pd.DataFrame, path: Path, names: dict | N
                "Names: the largest delegations in the cell. Bars under each cell"
                + (", and in the margins for whole groups" if margins else "") +
                ": average % per delegation, list = what the list "
-               "declares about all delegates, identified = who the identified delegates "
-               "represent.\n* = web search results included "
+               "declares about all delegates, " +
+               ("now = all delegates after rules and web search, grey = still not identified.\n"
+                if unknown else "identified = who the identified delegates represent.\n") + (star_note if star_note is not None else
+               "* = web search results included "
                "(EU 27 and the EU delegation so far); every other delegation's constituency is "
-               "the list's declared part only, so its business share is a floor.\n"
+               "the list's declared part only, so its business share is a floor.") + "\n"
                f"Full list per delegation: {csv}. "
-               f"Left out, no delegate identified yet: {', '.join(left_out['label'])}. "
+               + (f"Left out, no delegate identified yet: {', '.join(left_out['label'])}. "
+                  if len(left_out) else "") +
                "Not checked by the expert.",
-               path, handles, len(handles), 1)
+               path, handles + (extra_handles or []),
+               len(handles) if not extra_handles else 3,
+               1 if not extra_handles else -(-(len(handles) + len(extra_handles)) // 3)
+               + sum(h.get_label().count("\n") for h in extra_handles))  # wrapped labels
 
 
 # One chart per group: every member delegation as two 100% bars, exactly what each grouping saw -

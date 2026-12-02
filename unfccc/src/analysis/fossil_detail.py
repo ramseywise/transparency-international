@@ -66,7 +66,8 @@ def load(case: str, base: Path = BASE) -> tuple[dict | None, dict]:
     read = lambda p: json.loads(p.read_text()) if p.exists() else None  # noqa: E731
     rec, ev = read(f / "classified" / f"{case}.json"), read(f / "evidence" / f"{case}.json")
     t3 = (read(f / "tier3_run.json") or {}).get("results", {}).get(case)
-    return (WP.with_tier3(rec["attributes"], t3) if rec else None), (ev or {})
+    attrs = WP.attrs_of(rec)
+    return (WP.with_tier3(attrs, t3) if attrs else None), (ev or {})
 
 
 def sector_rows() -> dict:
@@ -250,9 +251,19 @@ def renewable(attrs: dict | None, srow: dict | None, ev: dict | None = None) -> 
 #         candidate. Publication-sensitive (rule 7): each to be confirmed.
 #   R-2   a generation group (D35.1) with fossil fuels named in the evidence: tier 2A candidate;
 #         with renewables only: 2B-S candidate. Each to be confirmed.
+# Added 2026-12-01 (Ramsey: the fossil signal should cover every fossil-relevant sector code;
+# decisions.md, PROVISIONAL, not approved):
+#   R-T1  also pipeline transport (H49.5) and wholesale of fuels (G46.81): F1 names transporting
+#         and wholesale trading. Open question for the lead researcher: B09 (support services to
+#         mining) is a service sold to fossil companies, which F1 does not list as tier 1.
+#   R-2   also fossil-fired generation by code (D35.1F): tier 2A candidate; gas supply (D35.2):
+#         tier 2A candidate (F3 names a gas supplier); steam and heat (D35.3): as D35.1.
 NO_FOSSIL_GROUPS = ("10-33", "36-39", "41-43", "45-47", "49-53", "58-60", "61-63", "68", "69-75",
                     "69.1", "70.2", "77-82", "94-96")
-T1_GROUPS = ("B05", "B06", "B06.1", "B06.2", "B09", "B09.1", "C19", "C19.1", "C19.2")
+T1_GROUPS = ("B05", "B06", "B06.1", "B06.2", "B09", "B09.1", "C19", "C19.1", "C19.2", "G46.81",
+             "H49.5")
+T2_CODE_GROUPS = ("D35.1F", "D35.2")   # tier 2A candidate from the code alone
+GEN_GROUPS = ("D35.1", "D35.3")        # tier 2 candidate only with the fuels named
 
 
 def propose(attrs: dict, srow: dict | None, settle_line: str) -> dict:
@@ -268,10 +279,13 @@ def propose(attrs: dict, srow: dict | None, settle_line: str) -> dict:
     if g in T1_GROUPS:
         return {"result": "tier: tier_1 (candidate)", "rule": "R-T1", "confidence": "low",
                 "basis": f"{basis} ({word})"}
-    if g == "D35.1" and fuels & {"coal", "oil", "gas", "oil or gas"}:
+    if g in T2_CODE_GROUPS:
+        return {"result": "tier: tier_2A (candidate)", "rule": "R-2", "confidence": "low",
+                "basis": f"{basis} ({word})"}
+    if g in GEN_GROUPS and fuels & {"coal", "oil", "gas", "oil or gas"}:
         return {"result": "tier: tier_2A (candidate)", "rule": "R-2", "confidence": "low",
                 "basis": f"{basis} ({word}); fuels named: {'; '.join(sorted(fuels))}"}
-    if g == "D35.1" and fuels == {"renewables"}:
+    if g in GEN_GROUPS and fuels == {"renewables"}:
         return {"result": "tier: tier_2B_S (candidate)", "rule": "R-2", "confidence": "low",
                 "basis": f"{basis} ({word}); fuels named: renewables only"}
     return {}
