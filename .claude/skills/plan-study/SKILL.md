@@ -9,7 +9,7 @@ The brief says what the researcher wants to know. This skill turns it into what 
 
 ## Steps
 
-1. **Read the brief** in `<study>/docs/` (or as pasted). If there is none, ask for the research question in one or two sentences. If the study folder does not exist yet, create it from `templates/project-template/` as `.claude/docs/new-study-guide.md` describes, never by copying another study's folder.
+1. **Read the brief** in `<study>/docs/` (or as pasted). If there is none, ask for the research question in one or two sentences. If the study folder does not exist yet, create it from `.claude/templates/project-template/` as `.claude/docs/new-study-guide.md` describes, never by copying another study's folder.
 2. **Restate each question so it can be measured.** For each: the unit counted, the population, the outcome, the comparison, and the output the researcher expects (a table, a ranking, a share).
 3. **List the terms that need a definition** before anything can be counted (for example "business", "fossil-linked"). Note what the brief already says and what it leaves open. Open items become questions for the literature review, not questions for the researcher, unless only they can answer.
 4. **Look at the data that exists.** For each dataset: where it came from, its size, and a first view of quality. If none is profiled yet, run `/profile-dataset` first or note it as a step.
@@ -23,7 +23,7 @@ The brief says what the researcher wants to know. This skill turns it into what 
    - which model does each job and why (start from the table in `CLAUDE.md`), and which stages run in parallel. The researcher is never asked to choose a model.
    - what would change or weaken the conclusion
    - what is needed from people: who approves what, and how many hours of expert checking, worked out as records times minutes per record, to be measured in the pilot
-6. **Write `<study>/docs/technical-requirements.md`**: numbered requirements grouped by stage, the research standard, the risk table, and the build steps each with a "done when". Start from the outline in `templates/project-template/docs/technical-requirements.md`. `unfccc/docs/technical-requirements.md` shows the level of detail to aim for; none of its definitions, thresholds, sample sizes or decisions carry over to another study.
+6. **Write `<study>/docs/technical-requirements.md`**: numbered requirements grouped by stage, the research standard, the risk table, and the build steps each with a "done when". Start from the outline in `.claude/templates/project-template/docs/technical-requirements.md`. `unfccc/docs/technical-requirements.md` shows the level of detail to aim for; none of its definitions, thresholds, sample sizes or decisions carry over to another study.
 7. **Ask for approval.** Summarise the plan in under 200 words and list the decisions you need. Do not build anything beyond data profiling until the plan is approved.
 8. **Record the approval** and any changes in `<study>/docs/decisions.md` with the date.
 

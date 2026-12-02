@@ -10,7 +10,7 @@ The review exists to answer the study's open questions about definitions and met
 ## Inputs
 
 - the list of questions in `<study>/docs/technical-requirements.md` (or the research plan)
-- reading records in `literature/<study>/records/`
+- reading records in `<study>/literature/processed/records/`
 - passage search (`uv run python -m rag search "<question>"`) for detail the records do not hold
 
 If fewer than five sources are read, say so and offer `/find-sources` first.

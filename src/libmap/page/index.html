@@ -1,0 +1,378 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>TI Source Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: full-height map with a header strip and a reading panel on the right (below on phones). */
+:root{
+  --bg:#f5f6f4; --panel:#ffffff; --fg:#1d2321; --muted:#5d6763; --line:#d9dedb; --edge:#8c9893;
+  --q1:#2b6cb0; --q2:#c0631c; --method:#2f8a6e; --context:#7a5aa6; --both:#a8456f; --unk:#8a908d;
+  --th1:#2b6cb0; --th2:#2f8a6e; --th3:#c0392b; --th4:#c0631c; --th5:#7a5aa6; --th6:#a8456f; --th7:#9a7b12; --thx:#5d6763; --th0:#cfd4d1;
+  --lA:#2b6cb0; --lB:#c0392b; --lC:#e08a00; --lD:#2f8a6e; --lE:#7a5aa6; --lF:#8c564b; --lG:#d4568f; --lH:#5b8c1f; --lI:#1797a8; --lJ:#4a5568; --lK:#8f9bab; --lL:#b59a00; --lX:#cfd4d1;
+  --focus:#111; --chip:#eceeec;
+  --display:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --panel:#1b211f; --fg:#e4e8e6; --muted:#9aa5a0; --line:#2c3431; --edge:#6d7a75;
+  --q1:#6ea8ea; --q2:#e59a5c; --method:#5cc4a1; --context:#b096d8; --both:#e07fa8; --unk:#7d8582;
+  --th1:#6ea8ea; --th2:#5cc4a1; --th3:#e8746a; --th4:#e59a5c; --th5:#b096d8; --th6:#e07fa8; --th7:#d4b44a; --thx:#9aa5a0; --th0:#3a4340;
+  --lA:#6ea8ea; --lB:#e8746a; --lC:#f5ad3c; --lD:#5cc4a1; --lE:#b096d8; --lF:#c49a8a; --lG:#ee8fbb; --lH:#9bcf5a; --lI:#5cc9d8; --lJ:#a3adbd; --lK:#6b7685; --lL:#e2cb4a; --lX:#3a4340;
+  --focus:#fff; --chip:#252c29; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --panel:#1b211f; --fg:#e4e8e6; --muted:#9aa5a0; --line:#2c3431; --edge:#6d7a75;
+  --q1:#6ea8ea; --q2:#e59a5c; --method:#5cc4a1; --context:#b096d8; --both:#e07fa8; --unk:#7d8582;
+  --th1:#6ea8ea; --th2:#5cc4a1; --th3:#e8746a; --th4:#e59a5c; --th5:#b096d8; --th6:#e07fa8; --th7:#d4b44a; --thx:#9aa5a0; --th0:#3a4340;
+  --lA:#6ea8ea; --lB:#e8746a; --lC:#f5ad3c; --lD:#5cc4a1; --lE:#b096d8; --lF:#c49a8a; --lG:#ee8fbb; --lH:#9bcf5a; --lI:#5cc9d8; --lJ:#a3adbd; --lK:#6b7685; --lL:#e2cb4a; --lX:#3a4340;
+  --focus:#fff; --chip:#252c29; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-family:var(--display);font-size:1.25rem;margin:0;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+input[type=search]{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:200px;max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button,.tog{font:inherit;font-size:12px;padding:6px 10px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--fg);font-weight:600}
+.tog{border:1px solid var(--line);border-radius:6px;display:inline-flex;gap:6px;align-items:center}
+.tog[aria-pressed=true]{color:var(--fg);background:var(--chip)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+main{flex:1;display:flex;min-height:0}
+#map{flex:1;position:relative;min-width:0}
+svg{width:100%;height:100%;display:block;cursor:grab}
+.legend{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:grid;gap:4px}
+.legend .row{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.legend b{color:var(--fg);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ring{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+aside{width:340px;flex:none;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px 16px}
+aside h2{font-family:var(--display);font-size:1.05rem;line-height:1.3;margin:4px 0 8px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{font-size:11px;font-family:var(--mono);padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pill.t{color:#fff}
+aside p{font-size:13px;line-height:1.55;margin:0 0 12px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+.terms{display:flex;flex-wrap:wrap;gap:4px}
+.terms span{font-size:12px;padding:2px 7px;border:1px solid var(--line);border-radius:4px}
+ul.nb{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+ul.nb button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.4;padding:3px 0;width:100%}
+ul.nb button:hover span.tt{text-decoration:underline}
+ul.nb .k{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;width:56px}
+.empty{color:var(--muted);font-size:13px;line-height:1.55}
+a{color:var(--q1)}
+.node{cursor:pointer}
+.node circle{stroke:var(--bg);stroke-width:.8}
+.node circle.newring{fill:none!important;stroke:var(--fg)!important;stroke-width:1;opacity:.6;pointer-events:none}
+.bar{cursor:pointer}
+.bar.hot{fill:var(--fg)!important}
+.gridc{fill:none;stroke:var(--line);stroke-width:1}
+.grid text{fill:var(--muted);font-family:var(--mono);paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+.hl{stroke-width:1.4;opacity:.9;pointer-events:none}
+.hl.similar{stroke-dasharray:3 3}
+.cat line{stroke-width:1}
+.tip{position:absolute;pointer-events:none;max-width:290px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:5}
+.tip b{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.tip .q{color:var(--fg)}
+.tip .m{color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:6px}
+.legend .row.pick{cursor:pointer;border-radius:4px;padding:0 3px;margin:0 -3px}
+.legend .row.pick:hover,.legend .row.pick.on{background:var(--line)}
+.node text{font-size:13px;font-weight:500;fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
+.cat path{stroke:var(--bg);stroke-width:2}
+.cat text{font-size:13px;font-weight:600;font-family:var(--sans);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.link{stroke:var(--edge);pointer-events:none}
+.link.similar{stroke-dasharray:2 3;opacity:.13}
+.link.cites{opacity:.25}
+.link.on{opacity:.75}
+.link.ghost{opacity:.03}
+.dim{opacity:.12}
+.node.sel circle{stroke:var(--focus);stroke-width:2.5}
+@media (max-width:760px){
+  body{overflow:auto}
+  main{flex-direction:column}
+  #map{height:62vh;flex:none}
+  aside{width:auto;border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))}
+  .controls{margin-left:0}
+}
+</style>
+
+<header>
+  <div>
+    <h1>TI Source Map</h1>
+    <div class="sub" id="sub">loading library…</div>
+  </div>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Find a source or term" aria-label="Find a source or term">
+    <div class="seg" role="group" aria-label="Study" id="studySeg"></div>
+    <div class="seg" role="group" aria-label="Group by">
+      <button id="cStudy" aria-pressed="false">By study</button>
+      <button id="cTopic" aria-pressed="true">By question</button>
+      <button id="cKind" aria-pressed="false">By source type</button>
+      <button id="cLib" aria-pressed="false">By library topic</button>
+    </div>
+    <button class="tog" id="tCites" aria-pressed="true">— cites</button>
+    <button class="tog" id="tSim" aria-pressed="false">┄ similar text</button>
+  </div>
+</header>
+<main>
+  <div id="map"><svg id="svg" aria-label="Network of sources"></svg><div class="legend" id="legend"></div></div>
+  <aside id="panel"><div class="empty" id="intro"></div></aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+// question groups keep one colour per key; labels come from each study's map.json via graph.json
+const QCOL={Q1:"--q1",Q2:"--q2",Q3:"--lH",Q4:"--lI","Q1+Q2":"--both",method:"--method",context:"--context",multi:"--lG",unknown:"--unk"};
+const STUDY_COL=["--q1","--q2","--method","--context","--both","--lH","--lI","--lG"];
+let pick=null,STUDY="all",ALL=null,REPAINT=()=>{},STUDIES={};
+const KINDS=["scholarly","ti","report","official","data","news","other","unknown"];
+const KIND_LBL={scholarly:"Scholarly",ti:"Transparency International",report:"NGO / think-tank report",official:"Official (UN, government)",data:"Dataset",news:"News",other:"Other web",unknown:"Unrecorded"};
+const KIND_COL=["--q1","--q2","--method","--context","--both","--unk","--edge","--lJ"];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let colourBy="study",show={cites:true,similar:false},selected=null;
+
+fetch("graph.json").then(r=>r.json()).then(boot).catch(e=>{console.error(e);document.getElementById("sub").textContent="The map could not be drawn ("+(e&&e.message||e)+")";});
+
+function boot(G){
+  ALL=G; STUDIES=G.meta.studies||{};
+  const seg=document.getElementById("studySeg"),keys=["all",...Object.keys(STUDIES)];
+  const h=decodeURIComponent(location.hash.slice(1));if(keys.includes(h))STUDY=h;
+  seg.innerHTML=keys.map(k=>`<button data-s="${k}" aria-pressed="${k===STUDY}">${k==="all"?"All studies":esc(STUDIES[k].name)}</button>`).join("");
+  seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(STUDY===b.dataset.s)return;STUDY=b.dataset.s;
+    seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>REPAINT());
+  new MutationObserver(()=>REPAINT()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  render();
+}
+// redraw the map for the chosen study (or all), from fresh copies of the graph
+function render(){
+  const inS=n=>STUDY==="all"||n.study===STUDY;
+  const nodes=ALL.nodes.filter(inS).map(n=>({...n})),ids=new Set(nodes.map(n=>n.id));
+  const edges=ALL.edges.filter(e=>ids.has(e.source)&&ids.has(e.target)).map(e=>({...e}));
+  if(STUDY!=="all"&&colourBy==="study")colourBy="topic";
+  document.getElementById("cStudy").hidden=STUDY!=="all";
+  ["cStudy","cTopic","cKind","cLib"].forEach(b=>document.getElementById(b).setAttribute("aria-pressed",b==={study:"cStudy",topic:"cTopic",kind:"cKind",lib:"cLib"}[colourBy]?"true":"false"));
+  d3.select("#svg").on(".zoom",null).selectAll("*").remove(); d3.select("#map .tip").remove();
+  selected=null;pick=null;document.getElementById("q").value="";
+  document.getElementById("panel").innerHTML='<div class="empty" id="intro"></div>';
+  init({nodes,edges,meta:ALL.meta});
+}
+
+function init(G){
+  const {nodes,edges,meta}=G;
+  const SS=[...new Set(nodes.map(n=>n.study))];
+  nodes.forEach(n=>n.isNew=n.lt_near);
+  const nm=s=>STUDIES[s]?.name||s;
+  document.getElementById("sub").textContent=`${STUDY==="all"?SS.map(nm).join(" + "):nm(STUDY)} · ${nodes.length} indexed sources · ${nodes.filter(n=>n.read).length} with a reading record · ${edges.filter(e=>e.type==="cites").length} citation links · built ${meta.built||""}`;
+  const intro=document.getElementById("intro");
+  intro.innerHTML=`<div class="lbl">How to read it</div><p>Each dot is a source in a study's library: ${SS.map(s=>`<b>${esc(nm(s))}</b> (${nodes.filter(n=>n.study===s).length})`).join(", ")}. The buttons at the top show one study or all of them. Dots are packed into one slice per group, so a slice's size shows how many sources it holds. <b>Bright</b> dots have a reading record (definitions, quotes, pages); <b>darker</b> ones are indexed for search but not yet read. Size follows the length of the text.</p><p>The <b>bars</b> round the edge are one per source, in the same order as the slice. A longer bar means more links to other sources (citations plus the ${meta.k} closest texts). The thin <b>outer arc</b> names each group and its count.</p><p><b>Hover</b> over a dot or bar to see its links and a short summary. <b>Click</b> it to read more here. Click a group's name to light it up. The other buttons re-sort the map by study, by the study's research question, by source type, or by library topic.</p><p>Library topics are the assistant's provisional groupings by text similarity, not research decisions. A thin ring round a dot marks a source added after the topics were named, placed in the nearest topic by the computer.</p><p>Citation and similarity links are drawn only within a study. To ask about any of these sources, use the research assistant (or its read-only MCP connection), which searches every study's library.</p>`;
+  const byId=new Map(nodes.map(n=>[n.id,n]));
+  const adj=new Map(nodes.map(n=>[n.id,[]]));
+  edges.forEach(e=>{adj.get(e.source).push([e.target,e]);adj.get(e.target).push([e.source,e]);});
+  nodes.forEach(n=>n.deg=adj.get(n.id).length);
+  edges.forEach(e=>{e.source=byId.get(e.source);e.target=byId.get(e.target);});
+  const mapEl=document.getElementById("map");
+  const tip=d3.select(mapEl).append("div").attr("class","tip").property("hidden",true);
+  const svg=d3.select("#svg"),g=svg.append("g");
+  let K=1;
+  const scaleText=()=>{g.selectAll(".node text").style("font-size",(13/K)+"px").style("stroke-width",(3.5/K)+"px");
+    g.selectAll(".cat text").style("font-size",(13/K)+"px").style("stroke-width",(4/K)+"px");
+    g.selectAll(".grid text").style("font-size",(10.5/K)+"px").style("stroke-width",(3/K)+"px");};
+  const zoom=d3.zoom().scaleExtent([.3,6]).on("zoom",ev=>{g.attr("transform",ev.transform);K=ev.transform.k;scaleText();paintLabels();});
+  svg.call(zoom).on("click",ev=>{if(ev.target===svg.node())select(null);});
+
+  // geometry: a disk of packed dots, then a ring of bars, then a thin named arc per group
+  const r=d=>3.5+Math.sqrt(d.passages||0)*.6;
+  const R0=Math.sqrt(d3.sum(nodes,d=>(r(d)+1.5)**2)/.68);
+  const STEP=12,LV=5,RB=R0+20,RG=RB+LV*STEP+12;
+  const BK=[3,5,8,15,Infinity],BL=["3","4–5","6–8","9–15","16+"];
+  const lvl=d=>BK.findIndex(b=>d.deg<=b)+1;
+  const TAU=2*Math.PI, wrap=a=>{a=(a+Math.PI)%TAU;if(a<0)a+=TAU;return a-Math.PI;};
+  const ang=d=>{const t=Math.atan2(d.x,-d.y);return t<0?t+TAU:t;};
+
+  const gridG=g.append("g").attr("class","grid");
+  for(let i=0;i<=LV;i++)gridG.append("circle").attr("class","gridc").attr("r",RB+i*STEP).style("opacity",i?1:.6);
+  BL.forEach((l,i)=>gridG.append("text").attr("x",3).attr("y",-(RB+(i+.5)*STEP)).attr("dy","0.35em").text(l));
+  gridG.append("text").attr("x",3).attr("y",-(RB+LV*STEP+6)).attr("dy","0.35em").text("links");
+  const barG=g.append("g"), ringG=g.append("g");
+  const link=g.append("g").selectAll("line").data(edges).join("line").attr("class",d=>"link "+d.type).attr("stroke-width",1);
+  const hovG=g.append("g");
+  const node=g.append("g").selectAll("g").data(nodes).join("g").attr("class","node").attr("tabindex",0).attr("role","button").attr("aria-label",d=>d.title)
+    .on("click",(ev,d)=>{ev.stopPropagation();select(d.id);}).on("keydown",(ev,d)=>{if(ev.key==="Enter")select(d.id);})
+    .on("mouseenter",(ev,d)=>hoverOn(ev,d)).on("mousemove",ev=>moveTip(ev)).on("mouseleave",hoverOff);
+  node.append("circle").attr("class","dotc").attr("r",r);
+  node.filter(d=>d.isNew).append("circle").attr("class","newring").attr("r",d=>r(d)+2.2);
+  const label=node.append("text").attr("dx",d=>r(d)+3).attr("dy","0.35em").text(d=>short(d.title));
+  const TOP=new Set(nodes.slice().sort((a,b)=>b.passages-a.passages).slice(0,8).map(d=>d.id));
+  let bar=barG.selectAll("path");
+
+  // one slice per group, angle in proportion to its count
+  let GS=[],GM=new Map();
+  function layoutGroups(){
+    const by=d3.group(nodes,groupOf);
+    const per=f=>SS.flatMap(s=>Object.keys(f(STUDIES[s]||{})).map(k=>STUDY==="all"?s+":"+k:k));
+    const order=colourBy==="study"?SS:colourBy==="lib"?per(x=>x.topics||{}):colourBy==="topic"?per(x=>x.questions||{}):KINDS;
+    GS=[...new Set(order)].filter(k=>by.has(k)).map(k=>({k,n:by.get(k).length}));
+    const total=d3.sum(GS,x=>x.n);let s=0;GM=new Map();
+    GS.forEach(x=>{x.s=s/total*TAU;s+=x.n;x.e=s/total*TAU;x.m=(x.s+x.e)/2;x.h=(x.e-x.s)/2;
+      const q=R0*Math.min(.62,.35+x.h*.3);x.ax=Math.sin(x.m)*q;x.ay=-Math.cos(x.m)*q;GM.set(x.k,x);});
+  }
+  const rnd=d3.randomLcg(7);
+  function seed(){nodes.forEach(d=>{const x=GM.get(groupOf(d)),a=x.s+rnd()*(x.e-x.s),q=Math.sqrt(rnd())*R0*.85+10;d.x=Math.sin(a)*q;d.y=-Math.cos(a)*q;});}
+  // keep each dot inside its slice and inside the disk
+  function fSector(){nodes.forEach(d=>{
+    const x=GM.get(groupOf(d)),rho=Math.hypot(d.x,d.y)||1,rad=r(d);
+    const lim=Math.max(0,x.h-Math.min(x.h,(rad+1.2)/rho)),dl=wrap(ang(d)-x.m);
+    if(Math.abs(dl)>lim){const t=x.m+Math.sign(dl)*lim;d.x+=(Math.sin(t)*rho-d.x)*.5;d.y+=(-Math.cos(t)*rho-d.y)*.5;}
+    const rr=Math.hypot(d.x,d.y)||1,rmax=R0-rad,rmin=Math.min(rmax*.85,Math.max(12,(rad+2)/Math.sin(Math.min(x.h,1.3))));
+    if(rr>rmax){d.x*=rmax/rr;d.y*=rmax/rr;}else if(rr<rmin){const f=1+(rmin/rr-1)*.4;d.x*=f;d.y*=f;}
+  });}
+  const sim=d3.forceSimulation(nodes).randomSource(d3.randomLcg(3))
+    .force("collide",d3.forceCollide(d=>r(d)+1.5).strength(.9).iterations(2))
+    .force("sector",fSector).stop();
+  function layout(){layoutGroups();
+    sim.force("x",d3.forceX(d=>GM.get(groupOf(d)).ax).strength(.05)).force("y",d3.forceY(d=>GM.get(groupOf(d)).ay).strength(.05));
+    seed();sim.alpha(1);for(let i=0;i<340;i++)sim.tick();nodes.forEach(d=>{d.vx=d.vy=0;});}
+
+  function draw(t){
+    const N=t?node.transition(t):node, L=t?link.transition(t):link;
+    N.attr("transform",d=>`translate(${d.x},${d.y})`);
+    L.attr("x1",d=>d.source.x).attr("y1",d=>d.source.y).attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);
+  }
+  // bars: one per source, ordered as the dots sit in the slice
+  const barArc=d3.arc();
+  function bars(){
+    const data=[];
+    GS.forEach(x=>{const ms=nodes.filter(n=>groupOf(n)===x.k).map(n=>({n,t:wrap(ang(n)-x.m)})).sort((a,b)=>a.t-b.t);
+      const pad=Math.min(.012,(x.e-x.s)*.2),s=x.s+pad,w=(x.e-x.s-2*pad)/ms.length;
+      ms.forEach((o,i)=>data.push({n:o.n,innerRadius:RB+1,outerRadius:RB+lvl(o.n)*STEP,startAngle:s+i*w,endAngle:s+(i+1)*w,padAngle:Math.min(.004,w*.3)}));});
+    bar=barG.selectAll("path").data(data,o=>o.n.id).join("path").attr("class","bar").attr("d",barArc)
+      .on("click",(ev,o)=>{ev.stopPropagation();select(o.n.id);}).on("mouseenter",(ev,o)=>hoverOn(ev,o.n)).on("mousemove",ev=>moveTip(ev)).on("mouseleave",hoverOff);
+    paintBars(); applyDim();
+  }
+  const pre=(d,k)=>STUDY==="all"?d.study+":"+k:k;
+  function groupOf(d){
+    if(colourBy==="study")return d.study;
+    if(colourBy==="lib")return pre(d,d.lt||"X");
+    if(colourBy==="topic")return pre(d,(STUDIES[d.study]?.questions||{})[d.topic]?d.topic:"unknown");
+    return KINDS.includes(d.kind)?d.kind:"unknown";}
+  const split=k=>{const i=k.indexOf(":");return i<0?[STUDY,k]:[k.slice(0,i),k.slice(i+1)];};
+  function groupLabel(k){
+    if(colourBy==="study")return nm(k);
+    if(colourBy==="kind")return KIND_LBL[k]||k;
+    const [s,b]=split(k),S=STUDIES[s]||{},p=STUDY==="all"?nm(s)+" · ":"";
+    return colourBy==="lib"?p+(b==="X"?"":b+" · ")+((S.topics||{})[b]||"Unplaced"):p+((S.questions||{})[b]||b);}
+  function gcol(k){
+    if(colourBy==="study")return css(STUDY_COL[Math.max(0,SS.indexOf(k))%STUDY_COL.length]);
+    if(colourBy==="kind")return css(KIND_COL[KINDS.indexOf(k)]||"--unk");
+    const b=split(k)[1];
+    return colourBy==="lib"?(css("--l"+b)||css("--unk")):css(QCOL[b]||"--unk");}
+  function ring(){
+    const total=d3.sum(GS,x=>x.n),arc=d3.arc().innerRadius(RG).outerRadius(RG+3.5).padAngle(.012);
+    const sel=ringG.selectAll("g.cat").data(GS,x=>x.k).join(en=>{const e=en.append("g").attr("class","cat");e.append("path");e.append("line");e.append("text");e.append("title");return e;});
+    sel.select("path").attr("d",x=>arc({startAngle:x.s,endAngle:x.e})).attr("fill",x=>gcol(x.k));
+    sel.select("line").attr("x1",x=>Math.sin(x.m)*(RG+4)).attr("y1",x=>-Math.cos(x.m)*(RG+4)).attr("x2",x=>Math.sin(x.m)*(RG+13)).attr("y2",x=>-Math.cos(x.m)*(RG+13)).attr("stroke",x=>gcol(x.k));
+    sel.select("title").text(x=>`${groupLabel(x.k)}: ${x.n} sources`);
+    sel.select("text").each(function(x){const t=d3.select(this),lr=RG+18,sx=Math.sin(x.m);
+      t.attr("x",sx*lr).attr("y",-Math.cos(x.m)*lr).attr("dy",Math.cos(x.m)>.6?"-0.1em":Math.cos(x.m)<-.6?"0.9em":"0.35em")
+       .attr("text-anchor",sx>.2?"start":sx<-.2?"end":"middle").attr("fill",gcol(x.k))
+       .text(x.n/total>.018?`${short(groupLabel(x.k))}  ${x.n}`:"");});
+    sel.style("cursor","pointer").on("click",(ev,x)=>{ev.stopPropagation();selected=null;node.classed("sel",false);highlight(new Set(nodes.filter(n=>groupOf(n)===x.k).map(n=>n.id)));});
+    scaleText();
+  }
+
+  const colour=d=>gcol(groupOf(d));
+  // read sources bright, unread a darker shade of the same colour
+  const shade=c=>d3.interpolateRgb(c,css("--bg"))(.55);
+  const fill=d=>d.read?colour(d):shade(colour(d));
+  const paintBars=()=>bar.attr("fill",o=>fill(o.n));
+
+  // highlight state: `base` is what a click, search or legend pick lit up; hover sits on top of it
+  let base=null,hover=null;
+  function applyDim(){
+    const ids=hover||base;
+    node.classed("dim",d=>ids&&!ids.has(d.id));
+    bar.classed("dim",o=>ids&&!ids.has(o.n.id)).classed("hot",o=>hover&&o.n.id===hover.id0);
+    link.classed("ghost",!!hover).classed("on",d=>!hover&&base&&base.has(d.source.id)&&base.has(d.target.id)).classed("dim",d=>!hover&&base&&!(base.has(d.source.id)&&base.has(d.target.id)));
+    paintLabels();
+  }
+  function highlight(ids){base=ids;applyDim();}
+  function paintLabels(){
+    const ids=hover||base;
+    label.attr("visibility",d=>(ids?ids.has(d.id)&&(ids.size<40||TOP.has(d.id)||d.passages>60||K>1.6):TOP.has(d.id)||(K>2.2&&d.passages>40)||(K>3.2))||d.id===selected?"visible":"hidden");
+  }
+  function hoverOn(ev,d){
+    const nb=adj.get(d.id);hover=new Set([d.id,...nb.map(x=>x[0])]);hover.id0=d.id;
+    hovG.selectAll("line").data(nb).join("line").attr("class",([,e])=>"hl "+e.type).attr("stroke",colour(d))
+      .attr("x1",d.x).attr("y1",d.y).attr("x2",([o])=>byId.get(o).x).attr("y2",([o])=>byId.get(o).y);
+    applyDim();
+    const q=d.question?esc(d.question.length>180?d.question.slice(0,178)+"…":d.question):"<i>No reading record yet</i>";
+    tip.html(`<b>${esc(d.title)}</b><div class="q">${q}</div><div class="m">${esc(groupLabel(groupOf(d)))} · ${d.deg} links${d.year?" · "+d.year:""}</div>`).property("hidden",false);
+    moveTip(ev);
+  }
+  function moveTip(ev){const [mx,my]=d3.pointer(ev,mapEl),W=mapEl.clientWidth,H=mapEl.clientHeight,tw=tip.node().offsetWidth,th=tip.node().offsetHeight;
+    tip.style("left",Math.max(8,Math.min(mx+14,W-tw-8))+"px").style("top",(my+14+th>H?Math.max(8,my-th-12):my+14)+"px");}
+  function hoverOff(){hover=null;hovG.selectAll("line").remove();tip.property("hidden",true);applyDim();}
+
+  function paint(){
+    node.select("circle.dotc").attr("fill",fill);
+    paintBars();
+    link.attr("visibility",d=>show[d.type]?"visible":"hidden");
+    const L=document.getElementById("legend");
+    const unreadRow=`<div class="row"><span class="dot" style="background:${shade(css("--fg"))}"></span>darker: not yet read</div>`;
+    const lib=colourBy==="lib";
+    L.innerHTML=(lib?`<div class="row"><b>Topic</b>&nbsp;total (placed)</div>`:"")+GS.map(x=>{const m=nodes.filter(n=>groupOf(n)===x.k);
+      return `<div class="row pick${pick===x.k?" on":""}" data-k="${esc(x.k)}" role="button" tabindex="0"><span class="dot" style="background:${gcol(x.k)}"></span><b>${esc(groupLabel(x.k))}</b> ${m.length}${lib?` (${m.filter(n=>n.isNew).length})`:""}</div>`;}).join("")
+      +`<div class="row"><span class="ring"></span>thin ring: placed by nearest topic</div>`+unreadRow;
+    L.querySelectorAll(".pick").forEach(el=>{const go=()=>{pick=pick===el.dataset.k?null:el.dataset.k;selected=null;node.classed("sel",false);highlight(pick?new Set(nodes.filter(n=>groupOf(n)===pick).map(n=>n.id)):null);paint();};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go();};});
+    ring(); paintLabels();
+  }
+  function select(id){
+    selected=id; if(id)pick=null; node.classed("sel",d=>d.id===id);
+    const P=document.getElementById("panel");
+    if(!id){highlight(null);paint();P.innerHTML="";P.append(intro);return;}
+    const d=byId.get(id), nb=adj.get(id).filter(([,e])=>show[e.type]);
+    highlight(new Set([id,...nb.map(x=>x[0])])); paint();
+    const S=STUDIES[d.study]||{},ql=(S.questions||{})[d.topic]||"No question assigned",tl=(S.topics||{})[d.lt];
+    const cites=nb.filter(([,e])=>e.type==="cites"),sims=nb.filter(([,e])=>e.type==="similar").sort((a,b)=>b[1].score-a[1].score);
+    const li=(arr,k)=>arr.map(([o,e])=>`<li><button data-id="${o}"><span class="k">${k(e,o)}</span><span class="tt">${esc(byId.get(o).title)}</span></button></li>`).join("");
+    P.innerHTML=`<div class="meta"><span class="pill">${esc(nm(d.study))}</span><span class="pill t" style="background:${css(QCOL[d.topic]||"--unk")}">${esc(ql)}</span><span class="pill">${KIND_LBL[d.kind]||d.kind}</span>${d.year?`<span class="pill">${d.year}</span>`:""}<span class="pill">${d.read?"read":"not yet read"}</span><span class="pill">${d.deg} links</span>${d.lead?`<span class="pill">from lead researcher</span>`:""}${tl&&d.lt!=="X"?`<span class="pill t" style="background:${css("--l"+d.lt)||css("--unk")}">library topic (provisional): ${esc(tl)}${d.lt_near?" · placed by nearest topic":""}</span>`:""}</div>
+      <h2>${esc(d.title)}</h2>
+      ${d.question?`<div class="lbl">What it asks</div><p>${esc(d.question)}${d.question.length>=400?"…":""}</p>`:`<p class="empty">No reading record yet. The text is indexed (${d.passages} passages) and can be searched.</p>`}
+      ${d.terms.length?`<div class="lbl">Terms it defines</div><div class="terms">${d.terms.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+      ${d.url?`<div class="lbl">Source</div><p><a href="${encodeURI(d.url)}" target="_blank" rel="noopener">${esc(d.url.replace(/^https?:\/\//,"").slice(0,60))}</a></p>`:""}
+      ${cites.length?`<div class="lbl">Citation links (${cites.length})</div><ul class="nb">${li(cites,(e,o)=>e.source.id===id?"links to":"linked by")}</ul>`:""}
+      ${sims.length?`<div class="lbl">Closest text (${sims.length})</div><ul class="nb">${li(sims,e=>"sim "+e.score.toFixed(2))}</ul>`:""}
+      ${!show.cites&&!show.similar?`<p class="empty">Turn on “cites” or “similar text” at the top to list its links.</p>`:""}
+      <p class="sub" style="margin-top:16px">${esc(d.id)}</p>`;
+    P.querySelectorAll("ul.nb button").forEach(b=>b.onclick=()=>select(b.dataset.id));
+    P.scrollTop=0;
+  }
+
+  layout(); draw(); bars();
+  const fit=()=>{const b=g.node().getBBox(),W=svg.node().clientWidth,H=svg.node().clientHeight,k=Math.min(W/(b.width+40),H/(b.height+40),1.6);
+    svg.call(zoom.transform,d3.zoomIdentity.translate(W/2-k*(b.x+b.width/2),H/2-k*(b.y+b.height/2)).scale(k));};
+
+  document.getElementById("q").oninput=ev=>{
+    const q=ev.target.value.trim().toLowerCase();
+    if(!q){if(selected)select(selected);else highlight(null);return;}
+    highlight(new Set(nodes.filter(n=>(n.title+" "+n.terms.join(" ")+" "+(n.question||"")).toLowerCase().includes(q)).map(n=>n.id)));
+  };
+  const seg3=(on,val)=>document.getElementById(on).onclick=()=>{
+    if(colourBy===val)return; colourBy=val; pick=null;
+    ["cStudy","cTopic","cKind","cLib"].forEach(b=>document.getElementById(b).setAttribute("aria-pressed",b===on?"true":"false"));
+    layout(); draw(d3.transition().duration(900).ease(d3.easeCubicInOut)); bars(); paint();
+    if(selected)select(selected);else highlight(null);
+  };
+  seg3("cStudy","study");seg3("cTopic","topic");seg3("cKind","kind");seg3("cLib","lib");
+  const tog=(id,k)=>{const b=document.getElementById(id);b.onclick=()=>{show[k]=!show[k];b.setAttribute("aria-pressed",show[k]);paint();if(selected)select(selected);};};
+  tog("tCites","cites");tog("tSim","similar");
+  REPAINT=paint;
+  paint(); fit(); window.onresize=fit;
+}
+function short(t){t=t||"";return t.length>34?t.slice(0,32)+"…":t;}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+</script>
+
+</body></html>

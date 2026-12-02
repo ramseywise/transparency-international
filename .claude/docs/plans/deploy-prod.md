@@ -4,9 +4,9 @@ Status: draft, 2026-11-25. Not approved. Hosting is Ramsey's "access over the in
 
 ## Where we are
 
-- The server (`mcp_server/src/research_mcp/`) has seven read-only tools and runs only over stdio (`server.py`, `main()`), started by Claude Desktop on the same machine.
+- The server (`src/research_mcp/`) has seven read-only tools and runs only over stdio (`server.py`, `main()`), started by Claude Desktop on the same machine.
 - The workspace root comes from `TI_RESEARCH_ROOT`, otherwise from the folder holding the code (`workspace.py`).
-- Search needs `literature/unfccc/data/processed/index/` (26 MB) and `literature/unfccc/data/processed/text/` (17 MB). Both were committed locally on 2026-11-25 (commit "add knowledge base", not yet pushed), together with the downloaded PDFs and saved pages in `literature/unfccc/data/raw/`. If that commit is pushed, the image can be built from git alone and step 3 (R2) is not needed; if the PDFs, pages and text are taken out of git for licence reasons (see "Before anything is built", item 2), step 3 stays.
+- Search needs `unfccc/literature/processed/index/` (26 MB) and `unfccc/literature/processed/text/` (17 MB). Both were committed locally on 2026-11-25 (commit "add knowledge base", not yet pushed), together with the downloaded PDFs and saved pages in `unfccc/literature/raw/`. If that commit is pushed, the image can be built from git alone and step 3 (R2) is not needed; if the PDFs, pages and text are taken out of git for licence reasons (see "Before anything is built", item 2), step 3 stays.
 - The embedding model is fastembed (ONNX) with numpy and pandas. That rules out a plain Cloudflare Worker, including Python Workers, so the server runs in a Cloudflare Container.
 - The repo `ramseywise/transparency-international` is public, and `main` is pushed up to the commit before "add knowledge base".
 
@@ -38,7 +38,7 @@ claude.ai / Desktop ──HTTPS──▶ Worker (sign-in, routing)  ──▶ Co
 - **Errors.** `NotAvailable` already reaches the client as a tool error with its message, so rule 4 holds. Add one wrapper for everything else: bad arguments say what is wrong; any other exception gives a generic "could not complete this call", so paths and stack traces never leak.
 - **Teaching the client.** The instructions sent on connect are not shown by every client. Offer the same text as an MCP prompt as well as the `research://guide` resource. Each tool description names the neighbouring tool to use instead (for example, `search_research` for decisions, `search_literature` for sources).
 - **Measure the cost.** Record the token count of `tools/list` plus the instructions in `client-setup.md`, so growth shows.
-- Tests in `mcp_server/tests/`:
+- Tests in `tests/`:
   - the exact list of tool names, so that a tool added or removed is noticed;
   - a table of example inputs that covers every tool, and fails if a tool has no row or a row names no tool;
   - the same checks with the SDK client against the running HTTP server, not only the in-process call;
@@ -48,14 +48,14 @@ claude.ai / Desktop ──HTTPS──▶ Worker (sign-in, routing)  ──▶ Co
 
 ### 2. The container image (local)
 
-`mcp_server/Dockerfile`:
+`Dockerfile`:
 
 - Python slim with a pinned `uv` version, `uv sync --frozen --no-dev`, in two stages so build tools are not in the final image.
 - Runs as a non-root user. A `HEALTHCHECK` on `/health` with a start period long enough for the model to load.
 - `.dockerignore` excludes `.git`, `.env*`, tests, every `data/` folder, and the PDFs and saved pages.
 - The embedding model is downloaded at build time, so there is no network fetch at start-up.
 - The repo is copied in at build time, giving one image per commit, so a running server always matches one commit.
-- At start, `literature/unfccc/data/processed/index/` and `literature/unfccc/data/processed/text/` are pulled from R2, then the server starts with `TI_RESEARCH_ROOT=/app`.
+- At start, `unfccc/literature/processed/index/` and `unfccc/literature/processed/text/` are pulled from R2, then the server starts with `TI_RESEARCH_ROOT=/app`.
 - Test locally with `docker run -p 8080:8080` and MCP Inspector (`npx @modelcontextprotocol/inspector`) against `http://localhost:8080/mcp`.
 
 ### 3. Private storage (Cloudflare, by Ramsey)
@@ -66,7 +66,7 @@ claude.ai / Desktop ──HTTPS──▶ Worker (sign-in, routing)  ──▶ Co
 
 ### 4. The Worker with sign-in
 
-`mcp_server/cloudflare/` with `wrangler.jsonc`, following Cloudflare's remote-MCP template with GitHub OAuth (`workers-oauth-provider`):
+`cloudflare/` with `wrangler.jsonc`, following Cloudflare's remote-MCP template with GitHub OAuth (`workers-oauth-provider`):
 
 - **GitHub OAuth app.** Callback `https://<host>/callback`. The client ID and secret are Worker secrets set with `wrangler secret put` and never committed.
 - **Discovery.** Clients such as claude.ai find the sign-in by themselves: an unsigned request to `/mcp` gets `401` with `WWW-Authenticate: Bearer resource_metadata=…`, and `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` describe the rest. Check that `workers-oauth-provider` serves all three, and test them before the first sign-in.
@@ -81,7 +81,7 @@ claude.ai / Desktop ──HTTPS──▶ Worker (sign-in, routing)  ──▶ Co
 ### 5. Deploy and check (Ramsey runs; the assistant prepares)
 
 1. Record the decision row: host, who may sign in, what is served, what is not.
-2. Upload the library to R2 with the sync script, then run `wrangler deploy` from `mcp_server/cloudflare/`.
+2. Upload the library to R2 with the sync script, then run `wrangler deploy` from `cloudflare/`.
 3. Check the deployment:
    - `/health` shows the expected commit and index;
    - an account not on the list is refused;

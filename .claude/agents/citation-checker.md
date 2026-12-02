@@ -11,8 +11,8 @@ You check claims against their sources. You are given a file and the location of
 
 For every statement that cites a source:
 
-1. Find the source in `literature/<study>/ledger.jsonl`. If it is missing, its status is not `in`, or it has no reading record in `literature/<study>/records/`: **fail, not in library**. (A source counts as read when it has a reading record; the ledger has no separate "read" status.)
-2. Open the reading record in `literature/<study>/records/`, and the source itself at the cited page or section: its extracted text in `literature/<study>/data/processed/text/`, or the file in `literature/<study>/data/raw/pdfs/` or `literature/<study>/data/raw/pages/`.
+1. Find the source in `<study>/literature/ledger.jsonl`. If it is missing, its status is not `in`, or it has no reading record in `<study>/literature/processed/records/`: **fail, not in library**. (A source counts as read when it has a reading record; the ledger has no separate "read" status.)
+2. Open the reading record in `<study>/literature/processed/records/`, and the source itself at the cited page or section: its extracted text in `<study>/literature/processed/text/`, or the file in `<study>/literature/raw/pdfs/` or `<study>/literature/raw/pages/`.
 3. Decide: **supported** (the source says this), **overstated** (the source says something weaker or narrower), **not found** (not on that page or nearby), **contradicted**.
 4. Also list factual statements that carry no citation but need one.
 

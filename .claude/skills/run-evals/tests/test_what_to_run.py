@@ -59,7 +59,7 @@ def test_changed_cases_run_everything_three_times():
 def test_skill_and_prompt_and_chunks_map_to_their_agents():
     assert w.cases_for(".claude/skills/classify/SKILL.md") == ["evidence-finder", "org-classifier"]
     assert w.cases_for(f"{w.PROMPTS}/classify.md") == ["evidence-finder", "org-classifier"]
-    assert w.cases_for("literature/src/rag/chunks.py") == ["source-reader"]
+    assert w.cases_for("src/rag/chunks.py") == ["source-reader"]
     assert w.cases_for(".claude/skills/house-style/SKILL.md") == []
 
 

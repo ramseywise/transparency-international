@@ -317,7 +317,7 @@ def test_citation_case_library_is_what_expected_json_says():
         "halden-2030-registers",
     }
     assert ledger["ostrava-2029-survey"]["status"] == "candidate"
-    for path in (lib / "records").glob("*.json"):
+    for path in (lib / "processed" / "records").glob("*.json"):
         record = json.loads(path.read_text())
         text = score.split_pages((lib / "text" / f"{record['id']}.md").read_text())
         for items in (record.get("findings", []), record.get("limitations", [])):

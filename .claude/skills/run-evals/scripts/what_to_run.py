@@ -47,7 +47,7 @@ SKILL_CASES = {
     "check-work": ["citation-checker", "numbers-checker", "methods-reviewer"],
 }
 EXTRA = {
-    "literature/src/rag/chunks.py": ["source-reader"],
+    "src/rag/chunks.py": ["source-reader"],
 }
 PROMPTS = "unfccc/src/lookup/prompts"
 

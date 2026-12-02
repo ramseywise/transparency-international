@@ -57,7 +57,7 @@ All seven only read. None can write, delete, download or run code.
 | `get_study` | the list of a study's documents, or the text of one (the brief, technical requirements, decision log, proposal, report, generated tables) |
 | `get_decisions` | a study's decision log: dated decisions with who decided, and the open items |
 | `search_research` | paragraphs in study documents that contain every word searched for |
-| `search_literature` | passages from the sources in a study's library, with source id and page (takes the study's name once there is more than one library) |
+| `search_literature` | passages from the sources in a study's library, with source id and page (searches every study's library, merged, each passage tagged with its study and any library that could not be searched named; give the study's name to search one) |
 | `get_evidence` | one source: its ledger entry and, if it was read, its reading record with quotes and pages |
 
 Every search answer lists what was searched, so that an empty result is not read as "does not exist".
@@ -76,6 +76,6 @@ Two tests show the workspace is portable:
 1. A fresh Claude Desktop session, with only the MCP server, answers questions about the COP31 study and says where each answer came from and what it could not check.
 2. A separate Claude Code session creates a new study from the template without carrying over any definition, threshold or classification from the COP31 study.
 
-For the first test, use the questions in `mcp_server/demo-questions.json`. Each has a known answer, what a good reply does, the documents it should cite and what it must not do; compare the Desktop replies with those (layer 2). That the server returns the text each answer rests on, and refuses the delegate data, is checked automatically (layer 1).
+For the first test, use the questions in `tests/fixtures/demo-questions.json`. Each has a known answer, what a good reply does, the documents it should cite and what it must not do; compare the Desktop replies with those (layer 2). That the server returns the text each answer rests on, and refuses the delegate data, is checked automatically (layer 1).
 
 The server's own checks run with the rest: `uv run pytest -q`.

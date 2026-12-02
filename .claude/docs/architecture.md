@@ -4,11 +4,12 @@ What is in the workspace and what each part is for.
 
 ```
 CLAUDE.md               the entry point: the rules for every task
-<study>/                one folder per study (today: unfccc/)
-literature/             the source library and its tools, shared by all studies
-templates/              the clean starting point for a new study
-mcp_server/             read-only access for clients other than Claude Code
-.claude/                skills, agents, the raw-file safeguard, scripts/ (shared helpers such as
+<study>/                one folder per study (today: unfccc/, eia/), with its own source library in literature/
+src/                    the shared tools: rag/ (builds and searches the libraries), web/ (web search and page fetch),
+                        research_mcp/ (read-only access for clients other than Claude Code),
+                        libmap/ (the source map of every library)
+tests/                  the checks for everything in src/
+.claude/                skills, agents, the raw-file safeguard, templates/ (the clean starting point for a new study), scripts/ (shared helpers such as
                         doc_length.py), skills/run-evals/ (tests of the assistant itself), and docs/: the assistant's own guidance (governance, evidence
                         standards, new-study guide, client setup, this file) and the house
                         style guide
@@ -22,12 +23,12 @@ The line between the two is the most important thing in the layout.
 
 | Shared: one copy, used by every study | Study-specific: lives in `<study>/` |
 |---|---|
-| `literature/` (library, ledger, reading records, tools) | the brief, plan, technical requirements, codebook |
+| `src/rag/`, `src/web/`, `src/research_mcp/`, `src/libmap/`, `tests/` (the shared tools) | the brief, plan, technical requirements, codebook |
 | `.claude/skills/`, `.claude/agents/` | the decision log |
 | `.claude/skills/run-evals/` | raw and derived data |
-| `templates/` | code for this study's data |
-| `mcp_server/` | outputs, proposal, report |
-| `.claude/docs/` and `CLAUDE.md` | |
+| `.claude/templates/` | code for this study's data |
+| `.claude/docs/` and `CLAUDE.md` | outputs, proposal, report |
+| | the source library (`literature/`: ledger, raw files, text, index, reading records) |
 
 A change on the left affects every study: it needs tests and a logged reason (`CLAUDE.md` rule 14). Definitions, thresholds, classifications and conclusions live only on the right, and do not move between studies without review and approval (rule 13).
 
@@ -51,7 +52,11 @@ A change on the left affects every study: it needs tests and a logged reason (`C
 
 ## The literature library
 
-`literature/` holds the shared tools (`src/rag/`, `tests/`) and one library per study, for example `literature/unfccc/`. A library is that study's knowledge base: its screening decisions and topics are not inherited by another study (rule 13). Each library holds a ledger of every source considered (`ledger.jsonl`), the record of every download (`fetch-log.jsonl`), a reading record per source that was read (`records/`), and working reports in `data/private/reports/` (not in git). Downloaded files are in `data/raw/pdfs/<topic>/` and `data/raw/pages/<topic>/` (read-only; real files in one folder per topic of the study); what is made from them is in `data/processed/`, in the order it is made: `text/`, then `chunks/` (the text cut into passages), then `index/` (one vector per passage). Every source screened in is cut into passages and indexed, so all of it can be searched by keyword and by meaning; a reading record, with checked quotes and pages, is made only for a source that is cited. `data/private/reports/catalogue.md` lists every source screened in by topic and by read, to read or no file yet; `rag export` rebuilds it and moves each new download into its topic folder. Every path is defined once, in `literature/src/rag/paths.py`; `literature/README.md` has the layout and what is kept in git. The tools are run as `uv run python -I -m rag <command>`. Sources found in references become candidates; they are ranked and screened before anything is downloaded.
+Each study has its own library in `<study>/literature/`, for example `unfccc/literature/`; the tools that build it are shared, in `src/rag/` (checks in `tests/`). A library is that study's knowledge base: its screening decisions and topics are not inherited by another study (rule 13). Each library holds a ledger of every source considered (`ledger.jsonl`), the record of every download (`fetch-log.jsonl`), downloaded files in `raw/pdfs/<topic>/` and `raw/pages/<topic>/` (read-only; one folder per topic of the study), and everything made from them in `processed/`: `text/`, then `chunks/` (the text cut into passages), then `index/` (one vector per passage), plus a reading record per source that was read (`records/`). Every source screened in is cut into passages and indexed, so all of it can be searched by keyword and by meaning; a reading record, with checked quotes and pages, is made only for a source that is cited. `processed/catalogue.md` lists every source screened in by topic and by read, to read or no file yet; `rag export` rebuilds it and moves each new download into its topic folder. Every path is defined once, in `src/rag/paths.py`. Chunks and index are kept per study, not in one shared database, so a study's search never returns another study's sources and a study can be removed whole. The tools are run as `uv run python -I -m rag <command>`. Sources found in references become candidates; they are ranked and screened before anything is downloaded.
+
+## The source map
+
+`src/libmap/` draws one picture of every study's library, published as a claude.ai artifact (the "TI Source Map") for the lead researchers. Each dot is an indexed source; lines are citation links (from the ledger's `found_via`) and each source's 3 closest texts, always within one study. The page can show all studies or one, grouped by study, research question, source type or library topic. A study adds its name, question labels and named library topics in `<study>/literature/map.json`; library topics are the assistant's provisional groupings by text similarity, not research decisions, and a source indexed after they were named is placed in the nearest topic and marked. `uv run python -I -m libmap build --out <folder>` writes `graph.json` and `index.html`, which are published together to the same artifact link; `libmap topics <study>` drafts clusters to name a new study's topics. The first UNFCCC map's scripts are kept in `src/libmap/original/`.
 
 ## The assistant's own parts
 
@@ -65,7 +70,7 @@ These work in Claude Code only.
 
 ## The MCP server
 
-`mcp_server/src/research_mcp/` has two files that matter:
+`src/research_mcp/` has two files that matter:
 
 - `workspace.py`: plain functions that read the workspace. The limits are here: only text documents in a study's `docs/`, `report/` and `outputs/` folders; never `data/`; nothing that writes.
 - `server.py`: the seven tools a client sees, each marked read-only, and the short instructions sent to a client when it connects.

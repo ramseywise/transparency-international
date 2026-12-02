@@ -83,7 +83,7 @@ def test_skills_name_only_agents_and_skills_that_exist():
 
 
 def paths_named(text: str) -> set[str]:
-    tops = r"literature|style|evals|unfccc|templates|mcp_server|\.claude"
+    tops = r"literature|style|evals|unfccc|eia|src|tests|\.claude"
     found = re.findall(rf"`((?:{tops})/[^`\s]*)`", text)
     return {p.rstrip(".,;:") for p in found if not re.search(r"[<>*|{}$]|\.\.\.", p)}
 
@@ -134,9 +134,9 @@ def make(path: Path) -> Path:
     "rel",
     [
         "unfccc/data/raw/list.xlsx",
-        "literature/unfccc/data/raw/pdfs/a.pdf",
-        "literature/unfccc/data/raw/pages/a.html",
-        "literature/other/data/raw/pdfs/deep/er/a.pdf",
+        "unfccc/literature/raw/pdfs/a.pdf",
+        "unfccc/literature/raw/pages/a.html",
+        "other/literature/raw/pdfs/deep/er/a.pdf",
         "otherstudy/data/raw/deep/er/file.csv",
     ],
 )
@@ -154,10 +154,11 @@ def test_guard_blocks_notebook_edits_too(tmp_path):
     "rel",
     [
         "unfccc/data/processed/table.csv",
-        "literature/unfccc/data/processed/text/a.json",
-        "literature/unfccc/data/processed/index/meta.json",
-        "literature/unfccc/reports/search-log.md",
-        "literature/unfccc/records/a.json",
+        "unfccc/literature/processed/text/a.json",
+        "unfccc/literature/processed/index/meta.json",
+        "unfccc/docs/archived/search-log.md",
+        "unfccc/literature/processed/catalogue.md",
+        "unfccc/literature/processed/records/a.json",
         "unfccc/docs/raw-notes.md",
     ],
 )
@@ -166,7 +167,7 @@ def test_guard_allows_everything_else(tmp_path, rel):
 
 
 def test_guard_allows_a_new_download(tmp_path):
-    assert run_hook(tmp_path / "literature/unfccc/data/raw/pdfs/not-there-yet.pdf").returncode == 0
+    assert run_hook(tmp_path / "unfccc/literature/raw/pdfs/not-there-yet.pdf").returncode == 0
 
 
 def test_guard_is_switched_on_in_the_settings():
