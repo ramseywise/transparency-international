@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="en" class="wow-animation"><head>
+    <!-- Site Title-->
+    <title>Accueil</title>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <!-- Stylesheets-->
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Montserrat:400,700%7CLibre+Baskerville:300,400,400i,700,700i%7CLato:400,400i,700,900">
+    <link rel="stylesheet" href="https://cciama-td.com/assets/pages/css/style.css">
+		<!--[if lt IE 10]>
+    <div style="background: #212121; padding: 10px 0; box-shadow: 3px 3px 5px 0 rgba(0,0,0,.3); clear: both; text-align:center; position: relative; z-index:1;"><a href="https://windows.microsoft.com/en-US/internet-explorer/"><img src="images/ie8-panel/warning_bar_0000_us.jpg" border="0" height="42" width="820" alt="You are using an outdated browser. For a faster, safer browsing experience, upgrade for free today."></a></div>
+    <script src="js/html5shiv.min.js"></script>
+		<![endif]-->
+  </head>
+    <style>
+    .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel:not(.rd-navbar--is-stuck) .rd-navbar-bottom-panel {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding: 10px 40px;
+    }
+    .rd-navbar-top-panel.rd-navbar-static .rd-navbar-inner, .rd-navbar-top-panel.rd-navbar-fullwidth .rd-navbar-inner {
+        padding: 0 0px 0px;
+    }
+    .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-top-panel {
+      background: #0d1a5e;
+    }
+    .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-top-panel:after, .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-top-panel:before {
+      background: #0d1a5e;
+    }
+    .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-nav > li.focus > a, .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-nav > li.active > a, .rd-navbar-top-panel.rd-navbar-fullwidth.rd-navbar-with-panel .rd-navbar-nav > li.focus > a, .rd-navbar-top-panel.rd-navbar-fullwidth.rd-navbar-with-panel .rd-navbar-nav > li.active > a {
+      color: #0d1a5e;
+    }
+    @media (max-width: 991px) {
+      .d-sm-none {
+        display: none !important;
+      }
+    }
+    .btn-secondary-outline {
+      background-color: #fdcb04;
+      border-color: #fdcb04;
+    }
+    .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-top-panel {
+      padding: 0px 33px;
+    }
+    @media (min-width: 992px) {
+      .section-md-bottom-120 {
+          padding-bottom: 30px;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .section-md-top-111 {
+          padding-top: 30px;
+      }
+    }
+    .section-90 {
+      padding-top: 30px;
+    }
+    @media (min-width: 1200px) {
+      .breadcrumb-modern .list-inline {
+        margin-top: 30px;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .breadcrumb-modern .list-inline {
+        margin-top: 30px;
+      }
+    }
+    @media (min-width: 1500px) {
+      .shell-fluid {
+          padding-left: 128px;
+          padding-right: 128px;
+      }
+    }
+    .icon-gray-light {
+      color: rgb(255, 255, 255);
+      background: #0d1a5e;
+      border-color: #0d1a5e;
+    }
+    .page-footer:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0b2266;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background-color: #d60d26;
+      border-color: #d60d26;
+    }
+    .rd-navbar-default.rd-navbar-static .rd-navbar-dropdown li, .rd-navbar-default.rd-navbar-fullwidth .rd-navbar-dropdown li, .rd-navbar-top-panel.rd-navbar-static .rd-navbar-dropdown li, .rd-navbar-top-panel.rd-navbar-fullwidth .rd-navbar-dropdown li, .rd-navbar-default.rd-navbar-static .rd-navbar-megamenu li, .rd-navbar-default.rd-navbar-fullwidth .rd-navbar-megamenu li, .rd-navbar-top-panel.rd-navbar-static .rd-navbar-megamenu li, .rd-navbar-top-panel.rd-navbar-fullwidth .rd-navbar-megamenu li {
+        border-bottom: 1px solid #eee !important;
+    }
+
+    @media (min-width: 1800px) {
+        .rd-navbar-top-panel.rd-navbar-fullwidth, .rd-navbar-top-panel.rd-navbar-static, .rd-navbar-top-panel.rd-navbar-static.rd-navbar--is-stuck, .rd-navbar-top-panel.rd-navbar-fullwidth.rd-navbar--is-stuck {
+            padding-left: 60px;
+            padding-right: 90px;
+            z-index: 1;
+        }
+    }
+
+    .swal2-toast h2:where(.swal2-title) {
+        margin: .5em 1em;
+        padding: 0;
+        font-size: 1em;
+        text-align: initial;
+        font-family: sans-serif;
+        font-size: 14px !important;
+    }
+    @media (min-width: 480px) {
+        .rd-navbar-top-panel.rd-navbar-fixed .rd-navbar-brand {
+            display: none;
+        }
+       .center{
+        text-align:center;
+       }
+    }
+
+    .range-xs-center{
+      text-align:justify;
+    }
+
+
+    @media (max-width: 992px) {
+       .center{
+        text-align:center;
+       }
+    }
+
+    .skiptranslate{
+      display: none;
+    }
+
+    .skiptranslate.goog-te-gadget{
+      background: white;
+      padding: 10px;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .goog-te-gadget .goog-te-combo {
+      margin: 4px 0;
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+
+    body{
+      top:0px !important
+    }
+
+  </style>
+  <body>
+    <div id="google_translate_element" style="position: fixed; bottom: 30px; right: 10px; z-index: 9999;"></div>
+    <!-- Page-->
+    <div class="page text-center">
+      <!-- Page Head-->
+      <style>
+  .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel .rd-navbar-nav > li > a, .rd-navbar-top-panel.rd-navbar-fullwidth.rd-navbar-with-panel .rd-navbar-nav > li > a {
+      font-size: 11px;
+  }
+  .rd-navbar-top-panel.rd-navbar-static.rd-navbar-with-panel:not(.rd-navbar--is-stuck) .rd-navbar-bottom-panel {
+    padding: 0px 40px;
+  }
+</style>
+<header class="page-header">
+  <!-- RD Navbar Transparent-->
+  <div class="rd-navbar-wrap" >
+    <nav class="rd-navbar rd-navbar-top-panel rd-navbar-default rd-navbar-with-panel" data-layout="rd-navbar-fixed" data-sm-layout="rd-navbar-fixed" data-md-layout="rd-navbar-fullwidth" data-md-device-layout="rd-navbar-fixed" data-lg-device-layout="rd-navbar-fixed" data-lg-layout="rd-navbar-static" data-sm-stick-up="true" data-md-stick-up="true" data-lg-stick-up="true" data-md-stick-up-offset="75px" data-lg-stick-up-offset="105px" data-lg-auto-height="true" data-auto-height="false">
+      <div class="rd-navbar-inner">
+        <!-- RD Navbar Top Panel-->
+        <div class="rd-navbar-top-panel">
+          <div class="left-side">
+            <!-- Contact Info-->
+            <address class="contact-info text-left">
+              <div class="reveal-inline-block">
+                <div class="unit unit-middle unit-horizontal unit-spacing-xs unit-xs-top">
+                  <div class="unit-left"><span class="icon icon-sm-size-1 text-white mdi mdi-phone"></span></div>
+                  <div class="unit-body">
+                    <div class="p"><a href="callto:+235 66 28 07 63" class="text-alto">+235 66 28 07 63</a></div>
+                  </div>
+                </div>
+              </div>
+              <div class="reveal-inline-block">
+                <div class="unit unit-middle unit-horizontal unit-spacing-xs unit-xs-top">
+                  <div class="unit-left"><span class="icon icon-sm-size-1 text-white mdi mdi-map-marker"></span></div>
+                  <div class="unit-body">
+                    <div class="p"><a class="text-alto">Avenue Karim Nassour N’Djamena Tchad BP : 458</a></div>
+                  </div>
+                </div>
+              </div>
+              <div class="reveal-inline-block">
+                <div class="unit unit-middle unit-horizontal unit-spacing-xs unit-xs-top">
+                  <div class="unit-left"><span class="icon icon-sm-size-1 text-white mdi mdi-email-outline"></span></div>
+                  <div class="unit-body">
+                    <div class="p"><a href="mailto:info.cciama@gmail.com" class="text-alto">info.cciama@gmail.com</a></div>
+                  </div>
+                </div>
+              </div>
+            </address>
+          </div>
+          <div class="right-side">
+            <ul class="list-inline list-inline-sm">
+              <li><a href="" target="_blank" class="icon fa fa-facebook icon-silver"></a></li>
+              <li><a href="" target="_blank" class="icon fa fa-twitter icon-silver"></a></li>
+              <li><a href="" target="_blank" class="icon fa fa-linkedin icon-silver"></a></li>
+              <li><a href="" target="_blank" class="icon fa fa-instagram icon-silver"></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="rd-navbar-bottom-panel">
+          <!-- RD Navbar Panel-->
+          <div class="rd-navbar-panel">
+            <!-- RD Navbar Toggle-->
+            <button data-rd-navbar-toggle=".rd-navbar, .rd-navbar-nav-wrap" class="rd-navbar-toggle"><span></span></button>
+            <!-- RD Navbar Top Panel Toggle-->
+            <button data-rd-navbar-toggle=".rd-navbar, .rd-navbar-top-panel" class="rd-navbar-top-panel-toggle"><span></span></button>
+            <!-- Navbar Brand-->
+            <div class="rd-navbar-brand d-none d-sm-none"><a href="https://cciama-td.com"><img src="assets/logo.png" alt="" width="350"></a></div>
+          </div>
+          <div class="rd-navbar-menu-wrap">
+            <div class="rd-navbar-nav-wrap">
+              <div class="rd-navbar-mobile-scroll">
+                <!-- RD Navbar Nav-->
+
+
+                <ul class="rd-navbar-nav">
+                  <li><a href="https://cciama-td.com"><span>Accueil</span></a>
+                  </li>
+                  <li class="rd-navbar--has-megamenu rd-navbar-submenu"><a href="#"><span>CCIAMA</span></a><span class="rd-navbar-submenu-toggle"></span>
+                    <div class="rd-navbar-megamenu">
+                      <div class="row">
+                        <ul class="col-md-4">
+                          <li><a href="https://cciama-td.com/presentation"><span class="text-middle">Présentation</span></a></li>
+                          <li><a href="https://cciama-td.com/assemble-generale"><span class="text-middle">Assemblé Générale</span></a></li>
+                        </ul>
+                        <ul class="col-md-4">
+                          <li><a><span><b>Bureau Exécutif</b></span></a></li>
+                          <li><a href="https://cciama-td.com/role-assemble-generale"><span class="text-middle">Rôle</span></a></li>
+                          <li><a href="https://cciama-td.com/organigramme-assemble-generale"><span class="text-middle">Organigramme du Bureau Exécutif</span></a></li>
+                        </ul>
+                        <ul class="col-md-4">
+                          <li><a><span class="text-middle"><b>Direction Generale</b></span></a></li>
+                          <li><a href="https://cciama-td.com/role-direction-generale"><span class="text-middle">Rôle</span></a></li>
+                          <li><a href="https://cciama-td.com/organigramme-direction-generale"><span class="text-middle">Organigramme</span></a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li><a href="#"><span>Projets</span></a>
+                    <ul class="rd-navbar-dropdown">
+                      <li><a href="https://cciama-td.com/projets-regionaux"><span class="text-middle">Régionaux</span></a></li>
+                      <li><a href="https://cciama-td.com/projets-nationaux"><span class="text-middle">Nationaux</span></a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#"><span>Formation</span></a>
+                    <ul class="rd-navbar-dropdown">
+                      <li><a href="https://cciama-td.com/cfpp"><span class="text-middle">CFPP</span></a></li>
+                      <li><a href="https://cciama-td.com/ecole-pratique-d-agriculture"><span class="text-middle">École pratique d'agriculture</span></a></li>
+                      <li><a href="https://cciama-td.com/formalites-des-entreprises"><span class="text-middle">Formalités des entreprises</span></a></li>
+                      <li><a href="https://cciama-td.com/dispositifs-d-appui-aux-entreprises"><span class="text-middle">Dispositifs d'appui aux entreprises</span></a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li><a href="https://cciama-td.com/actualites"><span>Actualités</span></a></li>
+                  <li><a href="https://cciama-td.com/contatcts"><span>Contacts</span></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>          <style>
+        /* .bg-image-home-5 {
+            background-image: url(/storage/file/dwXEbOZBrJtn6zufVi1ySWN7wOWBlaM8XLITGiDc.png);
+            background-position: 40% 50%;
+        } */
+
+        @media (min-width: 992px) {
+            .bg-image-home-5 {
+                background-image: url(/storage/file/dwXEbOZBrJtn6zufVi1ySWN7wOWBlaM8XLITGiDc.png);
+                background-position: 40% 50%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .bg-image-home-5 {
+                background-image: linear-gradient(rgb(0 0 0 / 54%), rgb(0 0 0 / 57%)), url(/storage/file/dwXEbOZBrJtn6zufVi1ySWN7wOWBlaM8XLITGiDc.png);
+                background-position: 40% 50%;
+            }
+            .white{
+                color:white !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            /* .white{
+                color:white !important;
+            } */
+        }
+        .cell-md-4{
+            margin-bottom:15px
+        }
+    </style>
+
+    <section class="section-60 section-lg-143 section-lg-bottom-155 bg-image-center bg-image-home-5">
+        <div class="shell-fluid">
+            <div class="range range-xs-center range-md-left range-lg-left text-md-left center" >
+            <div class="cell-sm-10 cell-md-8 cell-lg-7 cell-md-middle">
+                <h2 style="font-size:22px" class="white">La Chambre de Commerce d’Industrie d’Agriculture<br>des Mines et de l’Artisanat du Tchad</h2>
+                <h1 class="header-preffix text-bold offset-top-10 white">CCIAMA</h1>
+                <div class="offset-top-45">
+                <div class="veil reveal-sm-block">
+                    <h6 class="text-gray-light white" style="color:black">Cette institution consulaire qui représente et défend les intérêts du secteur<br>privé et joue le rôle d’interface entre les pouvoirs publics et le secteur privé</h6>
+                </div>
+                <div class="offset-top-30 offset-xl-top-55">
+                    <div class="group-xl">
+                    <div><a href="https://cciama-td.com/presentation" class="btn btn-secondary-outline">Présentation</a></div>
+                    <div><a href="https://cciama-td.com/assemble-generale" class="btn btn-primary">Assemblé générale</a></div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Icon boxes-->
+    <section class="bg-qua-haze " style="padding-top:40px;padding-bottom:40px;">
+        <div class="shell-fluid">
+            <div class="range range-xs-center range-md-left text-md-left">
+            <div class="cell-xs-12 cell-sm-12 cell-md-4">
+                <div class="">
+                <h4 class="text-bold">Formalités des entreprises </h4>
+                <p style="text-align: justify;">Ce sont les démarches administratives nécessaires à la création, à la modification ou à la cessation d'une entreprise. Elles incluent l'immatriculation, l’obtention des autorisations, la déclaration fiscale et sociale, et la publication légale</p>
+                </div>
+            </div>
+            <div class="cell-xs-12 cell-sm-12 cell-md-4 ">
+                <div class="">
+                <h4 class="text-bold">Bulletin d'information Economique </h4>
+                <p style="text-align: justify;">C’est une publication périodique qui fournit des analyses, des statistiques et des actualités sur la conjoncture économique, les marchés, les politiques publiques, et les opportunités pour les entreprises</p>
+                </div>
+            </div>
+            <div class="cell-xs-12 cell-sm-12 cell-md-4 ">
+                <div class="">
+                <h4 class="text-bold">Dispositif d'appui aux entreprises</h4>
+                <p style="text-align: justify;">Il s'agit d'un ensemble de services, aides financières, conseils techniques ou accompagnement proposés par l’État ou des partenaires pour soutenir la création, la croissance et la résilience des entreprises.</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Icon boxes-->
+    <section class="bg-qua-haze " style="padding: 30px 0px;background: #052767;">
+        <div class="shell-fluid">
+            <div class="range range-xs-center range-md-left text-md-left">
+                <div class="cell-xs-12 cell-sm-12 cell-md-4">
+                    <img src="/storage/file/my7mQnh1lT0BUAGy0lTQRsUd7QrDn0HHvjmxEkfb.jpg" style="width:100%" alt="">
+                </div>
+                <div class="cell-xs-12 cell-sm-12 cell-md-8">
+                    <br><br>
+                    <h3 class="text-bold" style="color:white">Table Ronde Tchad Connexion 2030</h3>
+                        <br>
+                        <p style="color:white;text-align: justify;">Tchad Connexion 2030 incarne une vision audacieuse de développement du Tchad, carrefour stratégique
+                        au cœur de l'Afrique. Ce Plan de Développement ambitieux repose sur un concept central : la CONNEXION.
+                        Connexion avec sa géographie, intérieure et extérieure, physiquement et numériquement ; connexion
+                        avec son héritage de berceau de l’humanité et connexion avec son potentiel pour bâtir une économie
+                        diversifiée et inclusive. Avec un volant d’investissements sans précédent, privés et publics, d’origine
+                        nationale et extérieure, d’environ 30 milliards USD, soit 18 000 milliards FCFA réparti en 268 projets et
+                        réformes stratégiques de développement. Il vise à augmenter le PIB du pays de 60%, à sortir 2,5 millions
+                        de Tchadiens de la pauvreté, et à faire du Tchad un modèle de développement en Afrique. Alliant ambition
+                        et pragmatisme, Tchad Connexion 2030 trace la voie d'une véritable mutation économique et sociale.</p>
+                        <br>
+                        <img src="https://cciama-td.com/assets/logo-cone.png" style="width:350px;background: #fff;border-radius: 5px;" alt="">
+                        <br><br>
+                        <div>
+                            <a href="https://cciama-td.com/tchad-connection-2030" class="btn btn-primary">S'inscrire maintenant <i class="fa fa-chevron-right"></i></a></div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <br>
+    </section>
+    <!-- Upcoming Events-->
+    <section class="section-fullwidth-events" >
+        <div class="shell-fluid">
+            <div class="range range-xs-center range-lg-left text-lg-left">
+            <div class="cell-xs-12 cell-sm-12 cell-lg-3 section-60 section-lg-120">
+                <h2 class="text-bold">Actualités</h2>
+                <div class="offset-top-40">
+                <p>Découvrez les dernières actualités et événements marquants de notre organisation. Restez informé sur nos initiatives, projets en cours et moments forts.</p>
+                </div>
+                <div class="offset-top-20 offset-md-top-40"><a href="https://cciama-td.com/actualites" class="btn btn-secondary">Voir plus</a></div>
+            </div>
+            <div class="cell-xs-12 cell-sm-12 cell-lg-9">
+                <div class="inset-lg-left-20 inset-xl-left-110 events fill-height">
+                <div class="range range-condensed">
+                                            <div class="cell-sm-6">
+                            <article class="post post-event post-event-fullwidth">
+                                <!-- <div class="post-image-wrap">
+                                    <img src="/storage/projet/aVtV5DYvyaQ0XVgDe7ujOlsBaacVFScojpe6Daze.png" width="640" height="370" alt="" class="img-responsive">
+                                </div> -->
+                                
+                                <div class="post-image-wrap">
+                                                                            
+                                        <img src="/storage/projet/aVtV5DYvyaQ0XVgDe7ujOlsBaacVFScojpe6Daze.png" width="640" height="370" alt="media" class="img-responsive">
+                                    
+                                                                    </div>
+
+                                <div class="post-body">
+                                    <h4 class="text-bold"><a href="https://cciama-td.com/actualite/4fd4ae8c-cfab-4cd9-86a7-dc34f22fd765">Election de la Chambre Panafricaine de Commerce et d’Industrie «PACCI»</a></h4>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="cell-sm-6">
+                            <article class="post post-event post-event-fullwidth">
+                                <!-- <div class="post-image-wrap">
+                                    <img src="/storage/projet/veiL2fFc3Y1GETCJ3ggvZ2MMBZjVfdOz5cj3bfvu.jpg" width="640" height="370" alt="" class="img-responsive">
+                                </div> -->
+                                
+                                <div class="post-image-wrap">
+                                                                            
+                                        <img src="/storage/projet/veiL2fFc3Y1GETCJ3ggvZ2MMBZjVfdOz5cj3bfvu.jpg" width="640" height="370" alt="media" class="img-responsive">
+                                    
+                                                                    </div>
+
+                                <div class="post-body">
+                                    <h4 class="text-bold"><a href="https://cciama-td.com/actualite/764f891a-66ad-4597-a81a-5820069e9653">Participation à la 5e Conférence des Nations Unies pour les pays les moins Avancés à Doha au Qatar</a></h4>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="cell-sm-6">
+                            <article class="post post-event post-event-fullwidth">
+                                <!-- <div class="post-image-wrap">
+                                    <img src="/storage/projet/video.mp4" width="640" height="370" alt="" class="img-responsive">
+                                </div> -->
+                                
+                                <div class="post-image-wrap">
+                                                                            
+                                        <video width="640" height="370" controls style="border-radius:10px;">
+                                            <source src="/storage/projet/video.mp4" type="video/mp4">
+                                            Votre navigateur ne supporte pas la lecture de vidéo.
+                                        </video>
+
+                                                                    </div>
+
+                                <div class="post-body">
+                                    <h4 class="text-bold"><a href="https://cciama-td.com/actualite/7a2c8d2b-17ab-46f7-b6fb-d4900e2780e6">SEMICA TCHAD 2026 : Découvrez le Plan de Masse des Expositions et les Options de Sponsoring</a></h4>
+                                </div>
+                            </article>
+                        </div>
+                                            <div class="cell-sm-6">
+                            <article class="post post-event post-event-fullwidth">
+                                <!-- <div class="post-image-wrap">
+                                    <img src="/storage/projet/GR4hILUt0UzDZGKz0PfW4sQIvbU8Aw3Xw4ShKvH6.png" width="640" height="370" alt="" class="img-responsive">
+                                </div> -->
+                                
+                                <div class="post-image-wrap">
+                                                                            
+                                        <img src="/storage/projet/GR4hILUt0UzDZGKz0PfW4sQIvbU8Aw3Xw4ShKvH6.png" width="640" height="370" alt="media" class="img-responsive">
+                                    
+                                                                    </div>
+
+                                <div class="post-body">
+                                    <h4 class="text-bold"><a href="https://cciama-td.com/actualite/7e92ecc7-3409-4b8d-9ce0-4af74a38e051">Election de l’Union des Chambres de Commerce et d’Industrie des Pays du G5 Sahel</a></h4>
+                                </div>
+                            </article>
+                        </div>
+                                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    <!--What People Say-->
+    <br>
+    <section class="to-front" style="background: #f2f2f2;padding: 30px 20px;">
+        <div class="shell-fluid text-md-left">
+            <div class="range range-xs-center">
+            <div class="cell-md-4 veil reveal-md-block">
+                <img src="/storage/file/C44KpijBaEx5C3MbI6DcWYdRc6Gt3x72X5u7RDQo.png" style="width:100%" alt="">
+            </div>
+            <div class="cell-md-8 cell-md-middle offset-top-0" style="padding-top:30px">
+                <div class="inset-md-left-55 inset-lg-left-36 inset-xl-left-110 inset-xl-right-55">
+                <h2 class="text-bold" style="margin-bottom:10px">Mot du Président</h2>
+                <div class="offset-top offset-lg-top">
+                    <div class="text-italic offset-top-15 h5">
+
+                    <section>
+                        <p><strong>Chers entrepreneurs, investisseurs et partenaires,</strong></p>
+
+                        <p>
+                            La Chambre de Commerce, d’Industrie, d’Agriculture, des Mines et de l’Artisanat (CCIAMA) du Tchad s’engage pleinement à soutenir et à accélérer la transformation économique de notre pays. Le Plan National de Développement « Tchad Connexion 2030 » constitue notre feuille de route pour bâtir une économie moderne, diversifiée, compétitive et connectée aux opportunités régionales et internationales.
+                        </p>
+
+                        <p>
+                            Dans cette perspective, la CCIAMA se mobilise pour créer un environnement des affaires attractif, transparent et favorable à l’investissement. Nous plaçons l’accompagnement des entrepreneurs, le développement des filières stratégiques, l’intégration des PME/PMI et la promotion des jeunes et des femmes au cœur de nos actions.
+                        </p>
+
+                        <p>
+                            Nous appelons également l’ensemble de nos partenaires institutionnels et consulaires à unir leurs efforts à cette ambition nationale. Nous pensons ici à la Chambre Islamique de Commerce et du Développement, à la Fédération Mondiale des Chambres de Commerce, à la Conférence Permanente des Chambres de Commerce Africaines et Francophones, à la Chambre Panafricaine de Commerce et d’Industrie, à la Fédération des Chambres de Commerce du Royaume d’Arabie Saoudite, à la Fédération des Chambres de Commerce de l’Afrique Centrale, ainsi qu’à bien d’autres organisations et réseaux stratégiques.
+                        </p>
+
+                        <p>
+                            Ensemble, à travers des partenariats solides et des échanges fructueux, nous pouvons transformer le potentiel économique du Tchad en croissance réelle et durable, au bénéfice de nos populations et des générations futures.
+                        </p>
+
+                        <p>
+                            Faisons de « Tchad Connexion 2030 » une réalité commune.
+                        </p>
+                        </section>
+
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <!--A Few Words About Joseph Parker-->
+    <section style="background-image: url(/storage/file/kIcgP92R6GUy2v4m1OVQvinTrm41XYHIv73rtNee.jpg)" class="bg-image bg-fixed context-dark">
+    <div class="shell-fluid text-sm-left">
+        <div class="range">
+        <div class="cell-sm-6 cell-md-5 cell-lg-4 section-60 section-lg-155 section-lg-bottom-160 cell-lg-preffix-1">
+            <h2 class="bigger text-bold">CCIAMA</h2>
+            <div class="offset-top-30">
+            <p>La CCIAMA œuvre pour le développement économique durable à travers le soutien aux secteurs clés tels que le commerce, l’agriculture, l’artisanat et les industries extractives. Elle accompagne les entrepreneurs, promeut l’innovation locale et défend les intérêts des acteurs économiques de la région.</p>
+            <a href="https://cciama-td.com/direction-generale" class="btn btn-white-outline offset-top-55">Voir les membres du bureau</a>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+    <!-- Books-->
+      <!-- Page Footer-->
+      <footer class="page-footer" style="background: #0b2266;padding:30px 20px">
+        <div class="shell-fluid" style="background: #0b2266;">
+          <div class="text-left section-90 context-dark" style="padding-bottom: 30px;">
+            <div class="range">
+              <div class="cell-xs-10 cell-sm-8 cell-md-8 cell-lg-4">
+                <div class="inset-md-right-36"><a href="https://cciama-td.com" class="brand">CCIAMA</a>
+                  <p>La Direction Générale l’organe technique en charge du fonctionnement de l’administration et de la gestion du personnel. Elle assure par ailleurs, la transmission et la mise en œuvre du programme politique d’une mandature dirigée par le Bureau Exécutif de la CCIAMA</p>
+                </div>
+                <br>
+                &copy;2026 Chambre de Commerce d'industrie d'agriculture des mines et d'artisanat du Tchad - propulsé par <a href="https://www.reindostechnologies.com/" style="color:white" target="_blank"> <b>Reindos Technologies</b></a>
+              </div>
+              <div class="cell-xs-10 cell-sm-8 cell-md-8 cell-lg-4">
+                  <h6 class="text-bold">Newsletter</h6>
+                  <hr class="divider">
+                  <p>Inscrivez-vous à la newsletter de Joseph Parker et soyez le premier informé des dernières nouvelles, offres spéciales et événements.</p>
+                    <form data-form-output="form-output-global" data-form-type="subscribe" method="post" action="bat/rd-mailform.php" class="rd-mailform">
+                        <div class="form-group">
+                        <div class="input-group input-group-sm">
+                            <input placeholder="Entrez votre e-mail" type="email" data-constraints="" name="email" class="form-control text-gray-darker"><span class="input-group-btn">
+                            <button type="submit" class="btn btn-sm btn-secondary">S'abonner</button></span>
+                        </div>
+                        </div>
+                    </form>
+                </div>
+              <div class="cell-xs-10 cell-sm-8 cell-md-8 cell-lg-4 offset-top-70 offset-lg-top-0">
+                <div class="inset-lg-left-30 inset-lg-right-30">
+                  <h6 class="text-bold">Informations</h6>
+                  <hr class="divider">
+                  <div class="unit unit-middle unit-horizontal unit-spacing-xs unit-xs-top">
+                    <div class="unit-left"><span class="icon icon-sm-size-1 mdi mdi-phone"></span></div>
+                    <div class="unit-body">
+                      <div class="text-bold">Contacts</div>
+                      <div class="p offset-top-5"><a href="tel:+235 66 28 07 63"  style="color:white" class="text-alto">+235 66 28 07 63</a><span></span></div>
+                    </div>
+                  </div>
+                  <div class="unit unit-middle unit-horizontal unit-spacing-xs unit-xs-top offset-top-20">
+                    <div class="unit-left"><span class="icon icon-sm-size-1 mdi mdi-map-marker"></span></div>
+                    <div class="unit-body">
+                      <div class="text-bold">Local</div>
+                      <div class="p offset-top-5"><a  class="text-alto" style="color:white" >Avenue Karim Nassour N’Djamena Tchad BP : 458</a></div>
+                    </div>
+                  </div>
+                  <div class="unit unit-middle unit-horizontal unit-spacing-xs unit-xs-top offset-top-30">
+                    <div class="unit-left"><span class="icon icon-sm-size-1 mdi mdi-email-outline"></span></div>
+                    <div class="unit-body">
+                      <div class="text-bold">E-mail</div>
+                      <div class="p offset-top-5"><a href="mailto:info.cciama@gmail.com" style="color:white" class="text-secondary reveal-block">info.cciama@gmail.com</a></div>
+                    </div>
+                  </div>
+                  <div class="offset-top-35">
+                    <ul class="list-inline">
+                        <li><a href="" class="icon fa fa-facebook icon-circle icon-gray-light"></a></li>
+                        <li><a href="" class="icon fa fa-twitter icon-circle icon-gray-light"></a></li>
+                        <li><a href="" class="icon fa fa-instagram icon-circle icon-gray-light"></a></li>
+                        <li><a href="" class="icon fa fa-linkedin icon-circle icon-gray-light"></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+          <div class="range range-xs-center offset-top-0">
+            <div class="cell-sm-10 cell-md-10 cell-lg-12">
+              <hr>
+            </div>
+          </div>
+        </div>
+      </footer>    </div>
+    <!-- Global Mailform Output-->
+    <div id="form-output-global" class="snackbars"></div>
+    <!-- PhotoSwipe Gallery-->
+    <div tabindex="-1" role="dialog" aria-hidden="true" class="pswp">
+      <div class="pswp__bg"></div>
+      <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+          <div class="pswp__item"></div>
+          <div class="pswp__item"></div>
+          <div class="pswp__item"></div>
+        </div>
+        <div class="pswp__ui pswp__ui--hidden">
+          <div class="pswp__top-bar">
+            <div class="pswp__counter"></div>
+            <button title="Close (Esc)" class="pswp__button pswp__button--close"></button>
+            <button title="Share" class="pswp__button pswp__button--share"></button>
+            <button title="Toggle fullscreen" class="pswp__button pswp__button--fs"></button>
+            <button title="Zoom in/out" class="pswp__button pswp__button--zoom"></button>
+            <div class="pswp__preloader">
+              <div class="pswp__preloader__icn">
+                <div class="pswp__preloader__cut">
+                  <div class="pswp__preloader__donut"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+            <div class="pswp__share-tooltip"></div>
+          </div>
+          <button title="Previous (arrow left)" class="pswp__button pswp__button--arrow--left"></button>
+          <button title="Next (arrow right)" class="pswp__button pswp__button--arrow--right"></button>
+          <div class="pswp__caption">
+            <div class="pswp__caption__cent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Java script-->
+    <script src="https://cciama-td.com/assets/pages/js/core.min.js"></script>
+    <script src="https://cciama-td.com/assets/pages/js/script.js"></script>
+    <script type="text/javascript">
+      var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-7078796-5']);
+        _gaq.push(['_trackPageview']);
+        (function() {
+          var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+          ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'https://www') + '.google-analytics.com/ga.js';
+          var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: 'fr',
+            includedLanguages: 'fr,en,ar',
+          }, // langue par défaut de ton site
+          'google_translate_element'
+        );
+      }
+    </script>
+    <script type="text/javascript" 
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+      </body>
+</html>
