@@ -51,8 +51,13 @@ from pathlib import Path
 import pandas as pd
 
 from analysis import all_progress as A
+from analysis import external_findings as X
 from analysis import fossil_detail as FD
+from analysis import gap_fill as GF
 from analysis import name_rules as N
+from analysis import not_a_body as NB
+from analysis import one_pass as OP
+from analysis import outside_kinds as OK
 from analysis import parties_workbook as P
 from analysis import reference_kinds as RK
 from analysis import person_search as PS
@@ -64,6 +69,12 @@ from cleaning.clean import person_key
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw" / "unfcc-full-2026.csv"
 BASE = ROOT / "data" / "processed" / "draft-codebook"
+# Wave cases named after a place, not an organisation (decisions.md, 2026-12-02): early waves
+# (W6, W12) built these cases straight from a "Home organization" value that was actually a
+# city/country name for Saudi Arabia delegates, blocking the real Department-column match.
+PLACE_NAME_CASES = {
+    "W6-002", "W6-020", "W12-0068", "W12-0323", "W12-0578", "W12-0579", "W12-0580",
+}
 # The EU waves (1-5) were built on the EU cleaning's org_ids, so they are joined on that file.
 # The all-country delegates.parquet gives one org_id to a generic name across countries
 # ("Presidency of the Republic"), which would carry an EU record to another country's body.
@@ -74,7 +85,8 @@ STATUS = "PROVISIONAL: automatic checks only, nothing checked by the expert yet"
 ORG_COLS = ("delegation", "organisation", "other_spellings", "party", "overflow", "delegates",
             "org_kind", "org_kind_confidence", "org_kind_rule", "org_business_sector",
             "org_fossil_result", "org_fossil_tiers", "org_fossil_basis", "label_source", "case",
-            "codebook_version", "model", "run_date", "next_step",
+            "codebook_version", "model", "run_date", "next_step", *OK.COLS, *NB.COLS,
+            *GF.KIND_COLS,
             "org_fossil_inferred", "org_fossil_inferred_rule", "org_none_basis",
             "org_unknown_settle", "org_renewable_signal", "org_fossil_proposed",
             "org_fossil_proposed_rule", "org_fossil_proposed_basis", "org_queue")
@@ -98,6 +110,14 @@ PS_OUT = ("ps_sector", "ps_sector_group", "ps_fossil", "ps_fossil_quote", "ps_fo
 FROM_TIER = "fossil search (tier found; kind inferred as business, B1, low)"
 PS_FOSSIL = "lead: fossil link named (person search, unverified)"
 PS_RENEWABLE = "renewables named (person search, unverified)"
+# an outside model's finding whose page a checker re-opened (analysis.external_findings; Ramsey,
+# 2026-12-03). Not a codebook tier: the value says so, and org_fossil_result keeps our own answer.
+X_FOSSIL = "outside model: "
+X_RENEWABLE = "renewables named (outside model, unverified)"
+# the single lookup per organisation (analysis.one_pass; Ramsey, 2026-12-03): fills a gap only,
+# and only where code found the quote on the page. Not expert-checked.
+OP_FOSSIL = "one pass: "
+OP_RENEWABLE = "renewables named (one pass, quote on page)"
 
 
 def _version(v: str) -> tuple:
@@ -217,10 +237,36 @@ def case_entry(wave: int, inp: dict, row: dict, rec: dict | None, ev: dict | Non
     return e
 
 
-def searches() -> dict:
-    """case -> entry, for every wave input with an evidence or classified record."""
+def _snapshot_entries() -> dict:
+    """case -> entry, from organisation_searches_PROVISIONAL.json, for waves whose folder on
+    disk is gone (data/processed/draft-codebook/wave1-5,7,9,12,15 deleted 2026-12-02, see
+    decisions.md). The snapshot keeps the identity, evidence, reasoning, kind and fossil result
+    for every case, so none of that work is lost - but it was written with ``_input`` stripped
+    out, so this rebuilds a best-effort stand-in for it: ``nominated_by`` becomes the snapshot's
+    ``delegations`` (the same list in practice), and ``org_id``/``source`` are left blank, which
+    only means case_index falls back to matching by delegation and name rather than org_id, and
+    employer_case's person-search join (line ~564) skips these cases rather than matching them."""
+    data = _load(OUT / "organisation_searches_PROVISIONAL.json")
+    if not data:
+        return {}
     out = {}
-    for n in A.waves():
+    for e in data.get("organisations", []):
+        e = dict(e)
+        e["_input"] = {"case": e["case"], "org_id": "", "name": e["name_as_written"],
+                       "other_spellings": e.get("other_spellings") or [],
+                       "nominated_by": e["delegations"], "wave_delegations": e["delegations"],
+                       "source": ""}
+        out[e["case"]] = e
+    return out
+
+
+def searches() -> dict:
+    """case -> entry, for every wave input with an evidence or classified record. Waves no
+    longer on disk fall back to the consolidated snapshot (_snapshot_entries), so deleting a
+    wave folder never drops its organisations from the live pipeline."""
+    out = {}
+    on_disk = set(A.waves())
+    for n in on_disk:
         f = BASE / f"wave{n}"
         t3 = (_load(f / "tier3_run.json") or {}).get("results", {})
         rows = {r["case"]: r for r in WP.rows(n)}
@@ -230,6 +276,9 @@ def searches() -> dict:
             if rec or ev:
                 out[inp["case"]] = case_entry(n, inp, rows[inp["case"]], rec, ev,
                                               t3.get(inp["case"])) | {"_input": inp}
+    for case, e in _snapshot_entries().items():
+        if e.get("wave") not in on_disk:
+            out.setdefault(case, e)
     return out
 
 
@@ -379,10 +428,33 @@ def build(path: Path = RAW) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, d
     eu = pd.read_parquet(DELEGATES, columns=["badge_type", "sheet_row", "org_id"])
     org_of = {(b, int(s)): o for b, s, o in eu.itertuples(index=False) if o}
     labels, used = [], Counter()
-    for r in rows.to_dict("records"):
-        case = by_org.get(org_of.get((r["badge"], r["sheet_row"]), "")) or by_key.get(
-            (r["delegation"], N.norm(r["Home organization"]))) or by_loose.get(
-            (r["delegation"], loose(r["Home organization"])))
+    records, cases, fixed = rows.to_dict("records"), [], []
+    for r in records:
+        # "Department" fallback (2026-12-02, decisions.md): a few Saudi Arabia wave cases
+        # (W6/W12) were created from a Home organization value that is a place name, not an
+        # organisation ("Riyadh", "Dammam", ...), which otherwise matches before the real
+        # organisation recorded in Department is ever tried. Skip only those known place-name
+        # cases, then fall back to a Department-column match.
+        home_case = (by_key.get((r["delegation"], N.norm(r["Home organization"])))
+                     or by_loose.get((r["delegation"], loose(r["Home organization"]))))
+        if home_case in PLACE_NAME_CASES:
+            home_case = None
+        home_case = NB.department_case(
+            r["Home organization"], home_case,
+            by_key.get((r["delegation"], N.norm(r["Department"])))
+            or by_loose.get((r["delegation"], loose(r["Department"]))), entries)
+        by_id = by_org.get(org_of.get((r["badge"], r["sheet_row"]), ""))
+        case = (by_id
+                or home_case
+                or by_key.get((r["delegation"], N.norm(r["Department"])))
+                or by_loose.get((r["delegation"], loose(r["Department"]))))
+        cases.append(case)
+        fixed.append(bool(by_id))
+    cases = GF.spelling_cases(
+        [r["delegation"] for r in records], [r["Home organization"] for r in records], cases,
+        [label(r, entries.get(c) if c else None)["org_kind"] for r, c in zip(records, cases)],
+        fixed, entries, _rank)
+    for r, case in zip(records, cases):
         e = entries.get(case) if case else None
         labels.append(label(r, e))
         if e and r["counted_once"]:
@@ -390,14 +462,17 @@ def build(path: Path = RAW) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, d
     lab = pd.DataFrame(labels)
     full = pd.concat([rows[["badge", "sheet_row", "delegation", "Home organization",
                             "counted_once"]], lab], axis=1)
-    full = with_status(with_roles(full, rows, by_key, entries))
+    full = OK.apply(with_roles(full, rows, by_key, entries), rows)
+    full = with_status(GF.held_kinds(
+        NB.route(NB.infer(full), rows, by_key, by_loose, loose), rows, entries))
     for case in full.loc[full["counted_once"], "role_rule"].str.extract(
             r"^department search (\S+):")[0].dropna():
         used[case] += 1
     for case in full.loc[full["counted_once"], "role_rule"].str.extract(EMPLOYER_SEARCH)[
             0].dropna():
         used[case] += 1
-    orgs = with_queue(with_status(with_detail(organisations(full))))
+    orgs = with_queue(GF.sectors(with_one_pass(OP.columns(with_external(X.columns(
+        with_status(with_detail(organisations(full)))))))))
     return full, orgs, delegations(full), {c: entries[c] for c in sorted(used)}
 
 
@@ -416,9 +491,21 @@ def with_status(t: pd.DataFrame) -> pd.DataFrame:
     "unknown" never means "no": it means the question applies and is not answered."""
     t = t.copy()
     k = (t["kind_counted"] if "kind_counted" in t else t["org_kind"]).fillna("")
+    if "kind_counted" not in t and "kind_outside" in t:   # organisation rows: as on the delegates
+        k = k.where(~k.isin(["", "unknown"]) | (t["kind_outside"].fillna("") == ""),
+                    t["kind_outside"])
+    inferred = t["kind_inferred"].fillna("") if "kind_inferred" in t else pd.Series("", t.index)
+    if "kind_counted" not in t:
+        k = k.where(~k.isin(["", "unknown"]) | (inferred == ""), inferred)
+    held = t["kind_held"].fillna("") if "kind_held" in t else pd.Series("", t.index)
+    if "kind_counted" not in t:
+        k = k.where(~k.isin(["", "unknown"]) | (held == ""), held)
     k = k.where(~k.isin(["", "unknown"]), "unknown")
-    t["kind_final"] = k
-    res = t["org_fossil_result"].fillna("")
+    # a kind written out in words by a search ("Business and commercial", "civil society and
+    # other non-state") is the same kind: one spelling in kind_final, the original stays in its
+    # own column
+    k = k.map(lambda v: v.strip().lower().replace("-", "_").replace(" ", "_"))
+    res =t["org_fossil_result"].fillna("")
     # a body of unknown kind whose search found a fossil tier is a business (2026-12-01): only a
     # company or a state-owned company (B1) produces, sells or carries fossil fuels. Beside
     # org_kind, never over it (rule 5); "none found" settles nothing about kind.
@@ -433,7 +520,8 @@ def with_status(t: pd.DataFrame) -> pd.DataFrame:
     ps_sec = t["ps_sector_group"].fillna("") if "ps_sector_group" in t else pd.Series("", t.index)
     sec = sec.where(sec != "", ps_sec)
     t["sector_final"] = sec.where((k == BUSINESS) & (sec != ""), "unknown").where(open_)
-    known = res.isin(["tier", "none found"]) & (k == BUSINESS)
+    # a kind read from the name of a body never identified cannot carry a "none found"
+    known = res.isin(["tier", "none found"]) & (k == BUSINESS) & (inferred == "") & (held == "")
     tiers = t["org_fossil_tiers"].fillna("")
     shown = (res + ": " + tiers).where(tiers != "", res)
     ps_f = t["ps_fossil"].fillna("") if "ps_fossil" in t else pd.Series("", t.index)
@@ -441,6 +529,20 @@ def with_status(t: pd.DataFrame) -> pd.DataFrame:
     known = known | ((k == BUSINESS) & (ps_f == "yes"))
     t["fossil_final"] = shown.where(known, "unknown").where(open_)
     t["sector_inferred"] = sector_from_tier(t["sector_final"], res, tiers)
+    return t
+
+
+def with_external(t: pd.DataFrame) -> pd.DataFrame:
+    """fossil_final from an outside model's finding (X.COLS) where our own search set no tier:
+    "outside model: tier_1 (unverified)". Only for a business or a body of unknown kind; our own
+    tier stays; org_fossil_result is not touched (rule 5)."""
+    if not {"org_fossil_external", "fossil_final", "kind_final"} <= set(t.columns):
+        return t
+    t = t.copy()
+    x = t["org_fossil_external"].fillna("")
+    ours = t["fossil_final"].fillna("").str.startswith("tier")
+    use = (x != "") & t["kind_final"].isin([BUSINESS, "unknown"]) & ~ours
+    t.loc[use, "fossil_final"] = x[use].str.replace("fossil link: ", X_FOSSIL) + " (unverified)"
     return t
 
 
@@ -621,9 +723,13 @@ def with_detail(orgs: pd.DataFrame, srows: dict | None = None) -> pd.DataFrame:
     for i in orgs.index[b]:
         row = orgs.loc[i].to_dict()
         attrs, ev = FD.load(row["case"])
+        srow = srows.get(row["case"])
+        if attrs is None:   # wave folder gone: read back from the consolidated search file
+            attrs, ev, srow = FD.snapshot_load(row["case"])
         if attrs is None:
+            orgs.loc[i, "org_renewable_signal"] = FD.snapshot_renewable(row["case"])
             continue
-        d = FD.detail(attrs, ev, srows.get(row["case"]), row)
+        d = FD.detail(attrs, ev, srow, row)
         inf = d.get("inferred") or {}
         nb = d.get("none") or {}
         orgs.loc[i, list(DETAIL_COLS)] = [
@@ -657,7 +763,8 @@ def with_queue(orgs: pd.DataFrame) -> pd.DataFrame:
 
 def organisations(full: pd.DataFrame) -> pd.DataFrame:
     d = full[full["counted_once"]].copy()
-    d["_key"] = d["case"].where(d["case"] != "", d["Home organization"].map(N.norm))
+    d["_key"] = d["case"].where(d["case"] != "", d["Home organization"].map(GF.key))
+    looked_up = set(OP.load())
     d["party"] = (d["badge"] == "Party").astype(int)
     d["overflow"] = 1 - d["party"]
     lab = [c for c in ORG_COLS if c not in ("delegation", "organisation", "other_spellings",
@@ -667,10 +774,16 @@ def organisations(full: pd.DataFrame) -> pd.DataFrame:
     # kind and fossil totals here equal those at the delegate level (review N-S3, 2026-11-29).
     d[lab] = d[lab].fillna("")
     g = d.groupby(["delegation", "_key", *lab], sort=True)
-    o = g.agg(organisation=("Home organization", lambda s: s.mode().iloc[0]),
-              other_spellings=("Home organization", lambda s: len(set(s)) - 1),
+    names = {}   # the spelling a single look-up was made for, else the commonest
+    for k, part in g:
+        s = part["Home organization"]
+        had = [x for x in [*s.mode(), *sorted(set(s))] if OP.key(k[0], x) in looked_up]
+        names[k] = had[0] if had else s.mode().iloc[0]
+    o = g.agg(other_spellings=("Home organization", lambda s: len(set(s)) - 1),
               party=("party", "sum"), overflow=("overflow", "sum")
-              ).reset_index().drop(columns="_key")
+              )
+    o.insert(0, "organisation", pd.Series(names).reindex(o.index))
+    o = o.reset_index().drop(columns="_key")
     o["delegates"] = o["party"] + o["overflow"]
     return o[[c for c in ORG_COLS if c in o]].sort_values(["delegation", "delegates"], ascending=[True, False])
 
@@ -741,6 +854,14 @@ def funnel(full: pd.DataFrame) -> pd.DataFrame:
          int((n["kind_counted_from"] == "person lookup (admitted-NGO list)").sum())),
         ("2", "kind as counted: from a person search (external model, unverified)",
          int((n["kind_counted_from"] == "person search (external model, unverified)").sum())),
+        *[("2", f"kind as counted: from an {s}", int((n["kind_counted_from"] == s).sum()))
+          for s in (OK.LOOKED_UP, OK.OUTSIDE)],
+        ("2", f"kind as counted: from a {NB.NAME_RULE}",
+         int((n["kind_counted_from"] == NB.NAME_RULE).sum())),
+        ("2", f"kind as counted: from a {OK.RULING}",
+         int((n["kind_counted_from"] == OK.RULING).sum())),
+        *[("2", f"kind as counted: from {s}", int((n["kind_counted_from"] == s).sum()))
+          for s in (*GF.RULE_METHODS, GF.M_QUOTE)],
         ("2", "kind as counted: none yet", int((n["kind_counted"] == "").sum())),
         ("4", "business by title or department, no organisation (fossil: cannot be searched)",
          int((n["kind_counted_from"].eq("role rule (title or department)")
@@ -752,10 +873,11 @@ def funnel(full: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(steps, columns=["step", "what", "delegates"])
 
 
-RULE_FROM = ("name rule", "role rule (title or department)", "register", "reference list",
-             "person lookup (admitted-NGO list)")
+RULE_FROM = (OK.RULING, "name rule", "role rule (title or department)", "register", "reference list",
+             "person lookup (admitted-NGO list)", NB.NAME_RULE, *GF.RULE_METHODS)
 WEB_FROM = ("organisation search", "code route", "organisation record",
-            "organisation search (department)", "person search (external model, unverified)")
+            "organisation search (department)", "person search (external model, unverified)",
+            OK.LOOKED_UP, OK.OUTSIDE, GF.M_QUOTE)
 
 
 def identified_by(full: pd.DataFrame) -> pd.Series:
@@ -769,8 +891,11 @@ def identified_by(full: pd.DataFrame) -> pd.Series:
     out[src.isin(RULE_FROM)] = "1 identified by rule"
     out[(out == "") & step.str.startswith("excluded from search")] = "1 identified by rule"
     out[src.isin(WEB_FROM)] = "2 identified by web search"
-    rest = out == ""
-    out[rest & ((full["case"].fillna("") != "") | rr.str.contains("kind unknown"))] = \
+    # a searched name that is no organisation: the search still to do is another one
+    redo = (step == NB.DEPT_STEP) | ((step == NB.PERSON_STEP) & (full["case"].fillna("") != ""))
+    rest = (out == "") & ~redo
+    out[rest & ((full["case"].fillna("") != "") | rr.str.contains("kind unknown")
+                | step.eq(OK.NOT_FOUND_STEP))] = \
         "3 searched, still unknown"
     out[(out == "") & step.str.startswith("person search") & ps_searched(full)] = \
         "3 searched, still unknown"
@@ -808,7 +933,39 @@ def delegate_table(full: pd.DataFrame, orgs: pd.DataFrame) -> pd.DataFrame:
     d = full.drop(columns=[c for c in CASE_COLS if c in full]).merge(
         o[["case", *CASE_COLS]], on="case", how="left")
     d = d.assign(identified_by=identified_by(d), no_org_given=no_org(d))
+    d = GF.sectors(with_one_pass(external_cols(with_external(external_cols(d, orgs)), orgs, OP.COLS)))
     return d.assign(renewable_final=renewable_final(d))
+
+
+def with_one_pass(t: pd.DataFrame) -> pd.DataFrame:
+    """Fill the gaps from the single lookup (Ramsey, 2026-12-03: the latest codebook's rules
+    first, then any evidence held): fossil_final only where it is still "unknown" for a business,
+    and only from a record whose quote code found on its page. The lookup's own answer stays in
+    org_onepass_fossil, and nothing of ours is replaced (rule 5)."""
+    if not {"org_onepass_fossil", "fossil_final", "kind_final"} <= set(t.columns):
+        return t
+    t = t.copy()
+    x = t["org_onepass_fossil"].fillna("")
+    use = x.isin(["tier_1", "tier_2", "tier_3", "none_found"]) & (t["kind_final"] == BUSINESS) \
+        & (t["fossil_final"] == "unknown")
+    t.loc[use, "fossil_final"] = OP_FOSSIL + x[use].str.replace("none_found", "none found")
+    return t
+
+
+def external_cols(d: pd.DataFrame, orgs: pd.DataFrame, cols=X.COLS) -> pd.DataFrame:
+    """cols (X.COLS, or OP.COLS) on the delegate rows, from the organisation row: by case, or by delegation and
+    the organisation's normalised name where it was never searched."""
+    cols = list(cols)
+    d = d.drop(columns=[c for c in cols if c in d])
+    if not set(cols) <= set(orgs.columns):
+        return d.assign(**{c: "" for c in cols})
+    o = orgs[(orgs[cols].fillna("") != "").any(axis=1)].fillna("")
+    by = {(r["delegation"], r["case"] or GF.key(r["organisation"])): [r[c] for c in cols]
+          for r in o.to_dict("records")}
+    keys = zip(d["delegation"], d["case"].fillna(""), d["Home organization"].fillna(""))
+    vals = [by.get((g, c or GF.key(h)), [""] * len(cols)) for g, c, h in keys]
+    return d.assign(**dict(zip(cols, zip(*vals)))) if len(d) else d.assign(
+        **{c: "" for c in cols})
 
 
 def renewable_final(d: pd.DataFrame) -> pd.Series:
@@ -821,11 +978,21 @@ def renewable_final(d: pd.DataFrame) -> pd.Series:
     biz = d["kind_final"] == BUSINESS
     searched = d["case"].fillna("") != ""
     out = pd.Series("unknown", index=d.index)
+    if "kind_inferred" in d:   # searched, but the body was never identified
+        searched &= d["kind_inferred"].fillna("") == ""
+    if "kind_held" in d:
+        searched &= d["kind_held"].fillna("") == ""
     out[searched & biz] = "no signal in stored evidence"
     out[biz & s.str.startswith("renewable word")] = "renewable word in evidence"
     out[biz & (s != "") & ~s.str.startswith("renewable word")] = "renewables named"
     if "ps_renewable" in d:
         out[biz & (d["ps_renewable"].fillna("") == "yes")] = PS_RENEWABLE
+    if "org_renewable_external" in d:   # ours, where we named renewables, stays
+        out[biz & (d["org_renewable_external"].fillna("") != "") & (out != "renewables named")] = \
+            X_RENEWABLE
+    if "org_onepass_renewable" in d:   # fills a gap only
+        out[biz & (d["org_onepass_renewable"].fillna("") == "yes")
+            & out.isin(["unknown", "no signal in stored evidence"])] = OP_RENEWABLE
     return out.where(d["kind_final"].isin([BUSINESS, "unknown"]))
 
 
@@ -860,10 +1027,25 @@ def review_record(r: dict, entries: dict) -> dict:
     if cl and not from_role:
         kind |= {k: v for k, v in e["kind"].items() if k in ("quote", "source_url",
                                                                "unknown_reason")}
+    if how in (OK.LOOKED_UP, OK.OUTSIDE):
+        kind |= {"quote": _s(r.get("kind_outside_quote")),
+                 "source_url": _s(r.get("kind_outside_url")), "rule": "", "confidence": "low"}
+    if how == NB.NAME_RULE:
+        kind |= {"rule": _s(r.get("kind_inferred_rule")), "quote": "", "source_url": "",
+                 "confidence": _s(r.get("kind_inferred_confidence")),
+                 "stored_search_result": _s(r.get("org_kind"))}
+    if how.startswith(GF.PREFIX):
+        kind |= _drop_empty({"taken_from": _s(r.get("kind_held_taken_from"))}) | {
+            "rule": _s(r.get("kind_held_rule")), "quote": _s(r.get("kind_held_quote")),
+            "source_url": _s(r.get("kind_held_url")),
+            "confidence": _s(r.get("kind_held_confidence")),
+            "stored_search_result": _s(r.get("org_kind"))}
+        kind.pop("unknown_reason", None)
     biz = r.get("kind_final") == BUSINESS
     bs = e.get("business_sector") or {}
     sector = {"value": _s(r.get("sector_final")),
               "method": ("not applicable: not a business" if not _s(r.get("sector_final")) else
+                         _s(r.get("sector_final_from")) if _s(r.get("sector_final_from")) else
                          "set by code from the search evidence" if bs else
                          "word match on the person search's sector words (unverified)"
                          if _s(r.get("ps_sector_group")) and biz else
@@ -873,7 +1055,9 @@ def review_record(r: dict, entries: dict) -> dict:
               "confidence": bs.get("sector_confidence", ""), "word": bs.get("sector_word", ""),
               "source_url": bs.get("sector_source", ""),
               "inferred": _drop_empty({"value": _s(r.get("sector_inferred")),
-                                       "method": "implied by the fossil tier (tier 1 fossil, "
+                                       "method": _s(r.get("sector_inferred_from"))
+                                       if _s(r.get("sector_inferred_from")) else
+                                       "implied by the fossil tier (tier 1 fossil, "
                                                  "tier 2 electricity, tier 3 finance); proposed "
                                                  "2026-12-01, not approved; low"
                                        if _s(r.get("sector_inferred")) else ""})}
@@ -885,6 +1069,12 @@ def review_record(r: dict, entries: dict) -> dict:
                          "kind unknown" if not biz else
                          f"left out of the search: {step.split(': ', 1)[-1]}"
                          if step.startswith("excluded") else
+                         "outside model's finding, page re-opened by a checker; not a codebook "
+                         "tier, not expert-checked" if _s(r.get("fossil_final")).startswith(X_FOSSIL)
+                         else
+                         "single lookup (org-lookup), quote found on the page by code; not "
+                         "expert-checked" if _s(r.get("fossil_final")).startswith(OP_FOSSIL)
+                         else
                          f"search + classifier (codebook {e.get('codebook_version', '?')})"
                          if cl else "person search lead (external model, unverified)"
                          if _s(r.get("ps_fossil")) else "never searched"),
@@ -913,6 +1103,20 @@ def review_record(r: dict, entries: dict) -> dict:
                  "person_search": _drop_empty({"quote": _s(r.get("ps_renewable_quote")),
                                                "source_url": _s(r.get("ps_renewable_url"))}),
                  "note": "beside the fossil result, never feeding it"}
+    ext = _drop_empty({"quote": _s(r.get("org_external_quote")),
+                       "source_url": _s(r.get("org_external_url")),
+                       "page_check": _s(r.get("org_external_check")),
+                       "source": _s(r.get("org_external_source"))})
+    if _s(r.get("org_fossil_external")):
+        fossil["outside_model"] = {"finding": _s(r.get("org_fossil_external"))} | ext
+    if _s(r.get("org_renewable_external")):
+        renewable["outside_model"] = {"finding": _s(r.get("org_renewable_external"))} | ext
+    if _s(r.get("org_onepass_check")):
+        fossil["one_pass"] = _drop_empty({
+            "finding": _s(r.get("org_onepass_fossil")), "sector": _s(r.get("org_onepass_sector")),
+            "renewable": _s(r.get("org_onepass_renewable")),
+            "quote": _s(r.get("org_onepass_quote")), "source_url": _s(r.get("org_onepass_url")),
+            "page_check": _s(r.get("org_onepass_check"))})
     out = {"expert_checked": "no", "kind": _drop_empty(kind), "sector": _drop_empty(sector),
            "fossil": _drop_empty(fossil), "renewable": _drop_empty(renewable)}
     if r.get("no_org_given"):
@@ -972,9 +1176,15 @@ def main() -> None:
     cd.to_csv(OUT / "countdown_PROVISIONAL.csv", index=False)
     print(cd.groupby("bucket")["delegates"].sum().to_string())
     dels.to_csv(OUT / "delegations_PROVISIONAL.csv", index=False)
+    X.write(orgs)
     FD.table(orgs.astype({"delegates": str}).fillna(""), FD.sector_rows()).to_csv(
         OUT / "fossil_detail_PROVISIONAL.csv", index=False)
-    clean = [{k: v for k, v in e.items() if k != "_input"} for e in entries.values()]
+    # every case with a classified or evidence record, not only the ones build() kept because
+    # a delegate row resolved to them - a case a wave's own place-name handling (e.g. "Riyadh")
+    # routes delegates away from is still real work, and once its wave folder is deleted this
+    # file is the only place it survives (_snapshot_entries; decisions.md 2026-12-02).
+    all_entries = searches()
+    clean = [{k: v for k, v in e.items() if k != "_input"} for e in all_entries.values()]
     (OUT / "organisation_searches_PROVISIONAL.json").write_text(json.dumps({
         "status": STATUS,
         "counts": {"organisations": len(clean),

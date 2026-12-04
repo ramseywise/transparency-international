@@ -54,6 +54,55 @@ def test_case_index_prefers_classified_then_latest_version():
     assert by_key[("X", F.N.norm("Oil Company"))] == "b"
 
 
+def named_entry(case, name, nominated_by=("Saudi Arabia",), wave=6):
+    return {"case": case, "classified": True, "codebook_version": "0.17", "wave": wave,
+            "model": "m",
+            "_input": {"org_id": "", "nominated_by": list(nominated_by), "name": name,
+                       "other_spellings": []}}
+
+
+def test_place_name_case_falls_back_to_department_match():
+    """Regression for the Saudi Arabia bug (decisions.md, 2026-12-02): a Home organization
+    value that is a place name ("Riyadh") must not win over the real organisation named in
+    Department ("MEWA") once its case is listed in PLACE_NAME_CASES."""
+    e = {"W6-002": named_entry("W6-002", "Riyadh"), "mewa_case": named_entry("mewa_case", "MEWA")}
+    by_org, by_key = F.case_index(e)
+    by_loose = F.loose_index(by_key)
+    row = {"delegation": "Saudi Arabia", "Home organization": "Riyadh", "Department": "MEWA",
+           "badge": "Party", "sheet_row": 1}
+    org_of = {}
+
+    home_case = (by_key.get((row["delegation"], F.N.norm(row["Home organization"])))
+                 or by_loose.get((row["delegation"], F.loose(row["Home organization"]))))
+    assert home_case == "W6-002"  # the place name would otherwise win
+    if home_case in F.PLACE_NAME_CASES:
+        home_case = None
+    case = (by_org.get(org_of.get((row["badge"], row["sheet_row"]), ""))
+            or home_case
+            or by_key.get((row["delegation"], F.N.norm(row["Department"])))
+            or by_loose.get((row["delegation"], F.loose(row["Department"]))))
+    assert case == "mewa_case"
+
+
+def test_non_place_name_case_still_wins_on_home_organization():
+    e = {"oil_case": named_entry("oil_case", "Oil Co", wave=9)}
+    by_org, by_key = F.case_index(e)
+    by_loose = F.loose_index(by_key)
+    row = {"delegation": "Saudi Arabia", "Home organization": "Oil Co", "Department": "",
+           "badge": "Party", "sheet_row": 1}
+    org_of = {}
+
+    home_case = (by_key.get((row["delegation"], F.N.norm(row["Home organization"])))
+                 or by_loose.get((row["delegation"], F.loose(row["Home organization"]))))
+    if home_case in F.PLACE_NAME_CASES:
+        home_case = None
+    case = (by_org.get(org_of.get((row["badge"], row["sheet_row"]), ""))
+            or home_case
+            or by_key.get((row["delegation"], F.N.norm(row["Department"])))
+            or by_loose.get((row["delegation"], F.loose(row["Department"]))))
+    assert case == "oil_case"
+
+
 def test_label_from_record_carries_version_and_model():
     row = {"Home organization": "Oil Co", "Functional title": "", "Nominated by": "X"}
     e = {"case": "W6-1", "classified": True, "codebook_version": "0.21", "model": "sonnet",
@@ -420,3 +469,45 @@ def test_review_record_carries_rule_search_evidence_and_confidence():
     assert rec["kind"]["rule"] == "R-MIN title" and rec["kind"]["confidence"] == "low"
     assert rec["role"]["rule"] == "R-MIN title" and "search" not in rec
     assert rec["sector"]["method"].startswith("not applicable")
+
+
+# ---------- findings of an outside model (2026-12-03) ----------
+
+def test_with_external_fills_only_business_or_unknown_without_our_own_tier():
+    t = pd.DataFrame({
+        "org_fossil_external": ["fossil link: tier_1", "fossil link: tier_1",
+                                "fossil link: tier_2A", "fossil link: tier not assigned", ""],
+        "fossil_final": ["none found", "tier: tier_2A", pd.NA, "unknown", "unknown"],
+        "kind_final": [F.BUSINESS, F.BUSINESS, "public_sector", "unknown", F.BUSINESS],
+        "org_fossil_result": ["none found", "tier", "", "", ""]})
+    s = F.with_external(t)
+    assert s["fossil_final"].tolist()[:2] == ["outside model: tier_1 (unverified)", "tier: tier_2A"]
+    assert pd.isna(s["fossil_final"][2])               # a ministry: no fossil question
+    assert s["fossil_final"][3] == "outside model: tier not assigned (unverified)"
+    assert s["fossil_final"][4] == "unknown"
+    assert s["org_fossil_result"].tolist() == t["org_fossil_result"].tolist()   # rule 5
+    assert F.with_external(t.drop(columns="org_fossil_external")).equals(
+        t.drop(columns="org_fossil_external"))
+
+
+def test_renewable_final_outside_finding_never_replaces_our_own():
+    d = pd.DataFrame({
+        "kind_final": [F.BUSINESS, F.BUSINESS, "public_sector"], "case": ["W1-1", "", ""],
+        "org_renewable_signal": ["2B-S only (solar)", "", ""],
+        "org_renewable_external": ["renewables named"] * 3})
+    r = F.renewable_final(d).tolist()
+    assert r[:2] == ["renewables named", F.X_RENEWABLE] and pd.isna(r[2])
+
+
+def test_external_cols_joins_by_case_or_by_delegation_and_name():
+    from analysis import external_findings as X
+    orgs = pd.DataFrame({"delegation": ["A", "A", "B"], "organisation": ["Gas Co", "Wind Co", "Gas Co"],
+                         "case": ["W1-1", "", ""]} | {c: ["", "", ""] for c in X.COLS})
+    orgs.loc[0, "org_fossil_external"] = "fossil link: tier_1"
+    orgs.loc[1, "org_renewable_external"] = "renewables named"
+    d = pd.DataFrame({"delegation": ["A", "A", "B", "A"], "case": ["W1-1", "", "", ""],
+                      "Home organization": ["Gas Company", "Wind Co", "Gas Co", "Other"]})
+    out = F.external_cols(d, orgs)
+    assert out["org_fossil_external"].tolist() == ["fossil link: tier_1", "", "", ""]
+    assert out["org_renewable_external"].tolist() == ["", "renewables named", "", ""]
+    assert len(out) == len(d)

@@ -349,16 +349,73 @@ ENERGY_NOTE = (
     "codebook ({met:,}), or proposed from the sector code or the classified record ({prop:,}; "
     "R-T1 / R-2, not approved, publication-sensitive; separate columns in the CSV). Generic "
     "electricity (35.1, no fuel named) sets no tier. Tier 3 scope: every finance or insurance "
-    "business; none meets tier 3 yet ({tier3} wait on the bank-table decision). Grey joins "
-    "\"no fossil link found\" ({none:,}, mostly the P1 register proxy, not yet approved) and "
-    "\"evidence not enough\" ({und:,}). Sand: searched but not assessed by rule ({na:,}); "
-    "white: not searched yet ({ns:,}).\n"
+    "business; none meets tier 3 yet ({tier3} wait on the bank-table decision). {open}\n"
     "Renewable signal: words in the stored evidence, low confidence, not a codebook category. "
     "{both:,} delegates with a tier also show a renewable signal; they are counted on the tier "
     "side only.\n"
-    "Mixes codebook versions 0.13-0.22 (decisions.md 2026-11-26: exploratory only). Not checked "
+    "Latest codebook rules first, gaps filled from evidence of any version (decisions.md "
+    "2026-12-03). Not checked "
     "by the expert.")
-RENEW_KEY = {"renewables named": "renewables named", "renewable word in evidence": "renewable word"}
+RENEW_KEY = {"renewables named": "renewables named", "renewable word in evidence": "renewable word",
+             F.X_RENEWABLE: "renewables named"}
+# The business charts split the part of the bar with no tier and no renewable signal by the
+# sector of the organisation (Ramsey, 2026-12-03, a chart convention, PROVISIONAL): the codebook's
+# tiers apply to fossil, electricity and finance businesses, so an open case there is a different
+# thing from an open case at a law firm or a media company. The CSVs keep the ENERGY keys too.
+OPEN_FROM = ("none found", "undetermined", "not assessed", "not searched")
+OPEN = (  # (key, legend label, colour, ink)
+    ("open: energy sector", "Fossil, electricity or finance business, no tier shown yet: "
+     "searched without enough evidence, or not searched (the open cases that matter most)",
+     "#e0915f", INK),
+    ("open: other sector", "Other known sector (associations, industry, trade, consultancy, law, "
+     "media, IT): no tier 1 or 2 shown; the tiers are not written for these sectors",
+     "#7a6fd6", "white"),
+    ("open: sector not known", "Sector not known or only a head office, searched: no tier shown",
+     GREY, INK),
+    ("open: not searched", "Sector not known, not searched yet", SURFACE, MUTED))
+OPEN_ENERGY, OPEN_OTHER = ("fossil", "electricity", "finance"), ("associations", "industry",
+                                                               "services")
+# validated with the dataviz validator (light): #ad3f14, #3987e5, #e0915f, #7a6fd6, #1baf7a in bar
+# order pass every check (adjacent CVD dE >= 20, normal >= 26); grey and white are neutrals
+ENERGY_SPLIT = (
+    *((k, *ENERGY[i][1:], (k,)) for i, k in enumerate(TIER_KEYS)),
+    *((k, lab, c, ink, (k,)) for k, lab, c, ink in OPEN),
+    *((k, *ENERGY[i][1:], (k,)) for i, k in ((7, "renewable word"), (8, "renewables named"))))
+SPLIT_NOTE = (
+    "The part of the bar with no tier and no renewable signal is split by the organisation's "
+    "sector: orange = fossil, electricity or finance business with no tier shown yet "
+    "({energy:,}); violet = another known sector ({other:,}; not a finding of \"no fossil "
+    "link\"); grey = sector not known, searched ({unknown:,}); white = sector not known, not "
+    "searched ({ns:,}). {outside:,} delegates sit on a tier from an outside model's finding with "
+    "a checked web page (unverified, not counted as met). ")
+
+
+def open_cat(energy: str, sg: str) -> str:
+    """The OPEN key of a delegate whose energy category is none of a tier or a renewable signal
+    (else ""), from the sector group."""
+    if energy not in OPEN_FROM:
+        return ""
+    if sg in OPEN_ENERGY:
+        return "open: energy sector"
+    if sg in OPEN_OTHER:
+        return "open: other sector"
+    return "open: not searched" if energy == "not searched" else "open: sector not known"
+
+
+def outside_cat(fc: str, final) -> str:
+    """fossil_cat after an outside model's finding with a checked page (fossil_final starts with
+    F.X_FOSSIL): tier 1 and tier 2A are shown as tier 1 and tier 2; a tier 2B or a link with no
+    tier is not placed on a tier and reads as evidence not enough. Our own tier always stays."""
+    final = final if isinstance(final, str) else ""
+    if fc in FOSSIL_KEYS:
+        return fc
+    if final.startswith(F.OP_FOSSIL):   # the single lookup, quote found on the page
+        return "tier 1" if "tier_1" in final else "tier 2" if "tier_2" in final else \
+            "none found" if "none found" in final else fc
+    if not final.startswith(F.X_FOSSIL):
+        return fc
+    return "tier 1" if "tier_1" in final else "tier 2" if "tier_2A" in final else \
+        "evidence not enough"
 # validated with the dataviz validator (light; adjacent CVD dE >= 17, normal >= 19)
 SECTOR_SEG = (("fossil", "Fossil-relevant: extraction, refining, pipelines, fuel wholesale, gas "
                "supply, fossil generation", "#ad3f14"),
@@ -428,16 +485,32 @@ def business_frame(d):
     where the sector is unknown, flagged in sg_from_tier), the energy category, whether a tier
     is met, the both-sides flag and whether the case waits on the tier 3 decision."""
     b = d[d["counted_once"] & (d["kind_final"] == BUSINESS_KIND)].copy()
-    fc = [fossil_cat(*x) for x in zip(b["org_fossil_result"], b["org_fossil_tiers"],
-                                      b["org_unknown_settle"])]
+    res = b["org_fossil_result"]
+    for col in ("kind_inferred", "kind_held"):   # business by name only: no "none found"
+        if col in b:
+            res = res.mask((b[col].fillna("") != "") & (res == "none found"), "unknown")
+    own = [fossil_cat(*x) for x in zip(res, b["org_fossil_tiers"],
+                                       b["org_unknown_settle"])]
+    final = b["fossil_final"] if "fossil_final" in b else [None] * len(b)
+    fc = [outside_cat(f, x) for f, x in zip(own, final)]
     b["sg"] = b["sector_final"].map(sector_group)
     inf = b["sector_inferred"] if "sector_inferred" in b else pd.Series(pd.NA, index=b.index)
-    b["sg_from_tier"] = b["sg"].isin(["unknown", "holding"]) & inf.notna()
-    b["sg"] = b["sg"].where(~b["sg_from_tier"], inf)
-    sig = [code_signal(c, p) for c, p in zip(b["sector_final"], b["org_fossil_proposed"])]
-    b["energy"] = [energy_cat(f, r, g, s == "finance")
-                   for f, r, g, s in zip(fc, b["renewable_final"], sig, b["sg"])]
-    b["tier_met"] = [f in FOSSIL_KEYS for f in fc]
+    blank = pd.Series("", index=b.index)
+    named = b.get("sector_inferred_from", blank).fillna("") != ""
+    inf = inf.mask(named, inf[named].map(sector_group))   # from a name: a code, not a group
+    filled = b["sg"].isin(["unknown", "holding"]) & inf.notna()
+    b["sg"] = b["sg"].where(~filled, inf)
+    b["sg_from_tier"] = filled & ~named
+    # a sector from held look-up wording or from the name never moves a fossil category
+    text = b.get("sector_final_from", blank).fillna("") != ""
+    new = text | (filled & named)
+    sig = [code_signal(c, p) for c, p in zip(b["sector_final"].mask(text, "unknown"),
+                                             b["org_fossil_proposed"])]
+    b["energy"] = [energy_cat(f, r, g, s == "finance" and not n)
+                   for f, r, g, s, n in zip(fc, b["renewable_final"], sig, b["sg"], new)]
+    b["open"] = [open_cat(e, s) for e, s in zip(b["energy"], b["sg"])]
+    b["tier_met"] = [f in FOSSIL_KEYS for f in own]
+    b["tier_outside"] = [f in FOSSIL_KEYS and o not in FOSSIL_KEYS for f, o in zip(fc, own)]
     b["both"] = [e in TIER_KEYS and r in RENEW_KEY for e, r in zip(b["energy"],
                                                                    b["renewable_final"])]
     b["tier3_pending"] = b["org_unknown_settle"].fillna("").astype(str).str.startswith(
@@ -449,7 +522,10 @@ def energy_counts(g) -> dict:
     r = {"n": len(g)} | {k: int((g["energy"] == k).sum()) for k, *_ in ENERGY}
     assert sum(r[k] for k, *_ in ENERGY) == len(g)
     met = {f"{k} met": int(((g["energy"] == k) & g["tier_met"]).sum()) for k in FOSSIL_KEYS}
-    return r | met | {"both": int(g["both"].sum())}
+    op = {k: int((g["open"] == k).sum()) for k, *_ in OPEN}
+    assert sum(op.values()) == sum(r[k] for k in OPEN_FROM)
+    return r | met | op | {"both": int(g["both"].sum()),
+                           "tier outside": int(g["tier_outside"].sum())}
 
 
 def sector_counts(g) -> dict:
@@ -561,9 +637,9 @@ def sector_handles(w: int = 62) -> list:
     return [Patch(facecolor=c, edgecolor=GREY, label=_wrap(lab, w)) for _, lab, c in SECTOR_SEG]
 
 
-def energy_handles(w: int = 62) -> list:
+def energy_handles(w: int = 62, drawn=None) -> list:
     return [Patch(facecolor=c, edgecolor=GREY, label=_wrap(lab, w))
-            for k, lab, c, _, _ in ENERGY_DRAWN]
+            for k, lab, c, _, _ in drawn or ENERGY_SPLIT]
 
 
 def bar_parts(ax, x0, y, r, parts, width, height, labels: bool = True, min_w: float = 8):
@@ -588,8 +664,8 @@ def bar_parts(ax, x0, y, r, parts, width, height, labels: bool = True, min_w: fl
         left += w
 
 
-def energy_parts():
-    return [(keys, c, ink, None) for k, _, c, ink, keys in ENERGY_DRAWN]
+def energy_parts(drawn=None):
+    return [(keys, c, ink, None) for k, _, c, ink, keys in drawn or ENERGY_SPLIT]
 
 
 def sector_parts():
@@ -597,19 +673,22 @@ def sector_parts():
 
 
 def draw_energy_chart(rows, path: Path, title: str, note: str, sector: bool = True,
-                      label_w: float = 50, width: float = 11.5, row_h: float = 1.0) -> None:
+                      label_w: float = 50, width: float = 11.5, row_h: float = 1.0,
+                      drawn=None) -> None:
     """One row per entry of `rows`: a 100% bar of sector groups, then the energy-signal bar
     (100% of the row's business delegates) with the counts beside it (tier 1 · tier 2
-    · tier 3 on the left, renewable word · named on the right, then both)."""
+    · tier 3 on the left, renewable word · named on the right, then both). `drawn`: the
+    segments of the energy bar (ENERGY_SPLIT; ENERGY_DRAWN for rows without the OPEN keys)."""
     import textwrap
+    drawn = drawn or ENERGY_SPLIT
     ys, y = [], 0.0
     for r in rows:
         y += r.get("gap", 0)
         ys.append(y)
         y += row_h
-    leg_rows = 2 * max(len(ENERGY_DRAWN), len(SECTOR_SEG) if sector else 0)  # wrapped lines
+    leg_rows = 2 * max(len(drawn), len(SECTOR_SEG) if sector else 0)  # wrapped lines
     fig, ax = _frame(y + 4 + 0.45 * leg_rows, width=width)
-    e0 = 122 if sector else 14          # left edge of the energy bar, in % units
+    e0 = 128 if sector else 14         # left edge of the energy bar, in % units
     for yy, r in zip(ys, rows):
         bold = "bold" if r.get("bold") or r.get("fossil_relevant") else "normal"
         ax.text(-2, yy, f"{r['label']}  ({r['n']:,})", ha="right",
@@ -625,7 +704,7 @@ def draw_energy_chart(rows, path: Path, title: str, note: str, sector: bool = Tr
             continue
         if sector:
             bar_parts(ax, 0, yy, r, sector_parts(), 100, 0.66, min_w=9)
-        bar_parts(ax, e0, yy, r, energy_parts(), 100, 0.66)
+        bar_parts(ax, e0, yy, r, energy_parts(drawn), 100, 0.66)
         f = sum(r[k] for k in TIER_KEYS)
         ax.text(e0 - 1.5, yy, " · ".join(f"{r[k]:,}" for k in TIER_KEYS) if f else "–",
                 ha="right", va="center", fontsize=6.8, color=INK if f else MUTED)
@@ -637,7 +716,11 @@ def draw_energy_chart(rows, path: Path, title: str, note: str, sector: bool = Tr
     hy = -0.75
     head = dict(fontsize=7, color=MUTED, va="bottom", linespacing=1.25)
     ax.text(e0 - 1.5, hy, "tier\n1 · 2 · 3", ha="right", **head)
-    ax.text(e0 + 50, hy, "grey: searched · sand: not assessed by rule\nwhite: not searched", ha="center", **head)
+    ax.text(e0 + 50, hy, "tier or renewable signal, else by sector:\norange · violet · grey · "
+            "white (legend below)"
+            if drawn is ENERGY_SPLIT else
+            "grey: searched · sand: not assessed by rule\nwhite: not searched",
+            ha="center", **head)
     ax.text(e0 + 101.5, hy, "renewable signal\nword · named", ha="left", **head)
     ax.text(e0 + 141, hy, "both", ha="right", **head)
     ax.text(e0 + 50, hy - 1.15, "ENERGY SIGNAL (share of the row's business delegates)",
@@ -657,7 +740,7 @@ def draw_energy_chart(rows, path: Path, title: str, note: str, sector: bool = Tr
                handlelength=1.6, borderaxespad=0.2)
     if sector:
         ax.add_artist(ax.legend(handles=sector_handles(), bbox_to_anchor=(frac(0), 0), **leg))
-    ax.legend(handles=energy_handles(), bbox_to_anchor=(frac(e0), 0), **leg)
+    ax.legend(handles=energy_handles(drawn=drawn), bbox_to_anchor=(frac(e0), 0), **leg)
     _finish_two(fig, title, note, path, leg_rows)
 
 
@@ -673,12 +756,31 @@ def _finish_two(fig, title, note, path, legend_rows) -> None:
     print(path)
 
 
-def energy_note(r: dict, tier3: int) -> str:
+OPEN_JOINED = (
+    "Grey joins \"no fossil link found\" ({none:,}, mostly the P1 register proxy, not yet "
+    "approved) and \"evidence not enough\" ({und:,}). Sand: searched but not assessed by rule "
+    "({na:,}); white: not searched yet ({ns:,}).")
+OPEN_BY_SECTOR = (
+    "By fossil result, the same orange, violet, grey and white part is: \"no fossil link found\" "
+    "({none:,}, mostly the P1 register proxy, not yet approved), \"evidence not enough\" "
+    "({und:,}), searched but not assessed by rule ({na:,}), not searched yet ({ns:,}; a few of "
+    "these have a known sector, so white is smaller).")
+
+
+def energy_note(r: dict, tier3: int, split: bool = False) -> str:
+    """The footnote under an energy chart; split=True for the bar drawn with ENERGY_SPLIT."""
     met = r["tier 1 met"] + r["tier 2 met"]
-    return ENERGY_NOTE.format(met=met, prop=r["tier 1"] + r["tier 2"] - met,
-                              none=r["none found"], und=r["undetermined"], both=r["both"],
-                              na=r["not assessed"], ns=r["not searched"],
-                              tier3=f"{tier3:,}")
+    n = dict(none=r["none found"], und=r["undetermined"], na=r["not assessed"],
+             ns=r["not searched"])
+    return ENERGY_NOTE.format(met=met, prop=r["tier 1"] + r["tier 2"] - met, both=r["both"],
+                              tier3=f"{tier3:,}",
+                              open=(OPEN_BY_SECTOR if split else OPEN_JOINED).format(**n))
+
+
+def split_note(r: dict) -> str:
+    return SPLIT_NOTE.format(energy=r["open: energy sector"], other=r["open: other sector"],
+                             unknown=r["open: sector not known"], ns=r["open: not searched"],
+                             outside=r["tier outside"])
 
 
 def sector_note_text(r: dict) -> str:
@@ -761,7 +863,7 @@ def main() -> None:
     WP.draw_kind(r, f"All {nd} Party delegations: who the {n:,} delegates represent. "
                     "PROVISIONAL",
                  "Kind from a classified record (web evidence + classifier) where one exists,\n"
-                 "otherwise from the name rules (name only) or, with no organisation, the title\n"
+                 "otherwise (also where a search did not settle it) from the name rules (name only) or, with no organisation, the title\n"
                  "or department (role rules); inferred kinds are not checked. Not identified = no "
                  "kind yet. Hatched = Party "
                  "overflow badge.\nA person on both badges is counted once. Grouped: high public "
@@ -797,11 +899,11 @@ def main() -> None:
     dr = delegation_rows(b)
     sr = sector_rows(b)
     gr = group_rows(b, t)
-    keys = ["n", "both", "tier 1 met", "tier 2 met"] + [k for k, *_ in ENERGY] + \
-        _sector_keys()
+    keys = ["n", "both", "tier 1 met", "tier 2 met", "tier outside"] + \
+        [k for k, *_ in ENERGY + OPEN] + _sector_keys()
     for rows in (sr, gr):   # the same delegates, so the All rows agree
         assert all(rows[0][k] == dr[0][k] for k in keys), (rows[0], dr[0])
-    note = energy_note(dr[0], tier3)
+    note = split_note(dr[0]) + energy_note(dr[0], tier3, split=True)
     sector_note = sector_note_text(dr[0])
     drop(dr).to_csv(OUT / "business_by_delegation_PROVISIONAL.csv", index=False)
     draw_energy_chart(

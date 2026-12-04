@@ -75,6 +75,54 @@ def sector_rows() -> dict:
     return {r["case"]: r for w in A.waves() for r in WP.rows(w)}
 
 
+SNAPSHOT = OUT / "organisation_searches_PROVISIONAL.json"
+_SNAP: dict = {}
+
+
+def snapshot(path: Path = SNAPSHOT) -> dict:
+    """case -> entry of the consolidated search file, read once per path."""
+    if path not in _SNAP:
+        data = json.loads(path.read_text()) if path.exists() else {}
+        _SNAP[path] = {e["case"]: e for e in data.get("organisations", [])}
+    return _SNAP[path]
+
+
+def snapshot_renewable(case: str, path: Path = SNAPSHOT) -> str:
+    """The renewable signal of a case whose wave folder is no longer on disk, from the evidence
+    and sector kept in the consolidated search file. Added 2026-12-03: after the wave folders
+    were deleted (decisions.md) the signal was computed for the waves on disk only, so it went
+    blank for every other searched business. Same words and rules as renewable(); the snapshot
+    has no activity text and no tier 1 fuel, so a signal that rested on those alone is not
+    recovered. '' when the case is not in the file or was not classified."""
+    e = snapshot(path).get(case)
+    if not e or not e.get("classified"):
+        return ""
+    by_tier = (e.get("fossil") or {}).get("by_tier") or {}
+    attrs = {t: {"label": (by_tier.get(t) or {}).get("label", "unknown")} for t in TIERS}
+    return renewable(attrs, S.columns_from_snapshot(e), {"evidence": e.get("evidence") or []})
+
+
+def snapshot_load(case: str, path: Path = SNAPSHOT) -> tuple[dict | None, dict, dict]:
+    """(attributes, evidence, sector row) of a case whose wave folder is no longer on disk, from
+    the consolidated search file, so that an unknown keeps its reason and what could settle it.
+    Added 2026-12-03. The file kept the link kind, the five tiers and what code had inferred
+    beside them; it did not keep 'tier 1, any activity', the utility flag, the activity text or
+    the parent, so those read 'unknown' here and settle() cannot take the branches that rest on
+    them. (None, {}, {}) when the case is not in the file or was not classified."""
+    e = snapshot(path).get(case)
+    f = (e or {}).get("fossil") or {}
+    if not e or not e.get("classified") or not f.get("by_tier"):
+        return None, {}, {}
+    blank = {"label": "unknown"}
+    attrs = {t: f["by_tier"].get(t) or dict(blank) for t in TIERS}
+    attrs |= {"fossil_link_kind": f.get("link_kind") or dict(blank),
+              "tier_1_any_activity": dict(blank), "utility": dict(blank)}
+    kept = f.get("inferred_beside_strict")
+    if isinstance(kept, dict) and kept:
+        attrs["kept_inferred"] = kept
+    return attrs, {"evidence": e.get("evidence") or []}, S.columns_from_snapshot(e)
+
+
 # ---------- question 1: tiers ----------
 
 def met(attrs: dict) -> list[str]:
@@ -315,6 +363,8 @@ def infer(attrs: dict, version: str = "") -> dict:
     is unknown and that carry no inferred value are filled. Tier 1 is never touched: utility
     "no" says nothing about it, so the overall result stays unknown.
     """
+    if attrs.get("kept_inferred"):  # a record read back from the search file (snapshot_load)
+        return attrs["kept_inferred"]
     u = attrs.get("utility") or {}
     ui = u.get("inferred") or {}
     if u.get("label") == "no" and version != "0.16":  # 0.16 allowed a register code for "no"
@@ -367,7 +417,12 @@ def table(orgs: pd.DataFrame, srows: dict | None = None, base: Path = BASE) -> p
     for row in business(orgs).to_dict("records"):
         case = row.get("case") or ""
         attrs, ev = load(case, base) if case else (None, {})
-        d = detail(attrs, ev, srows.get(case), row)
+        srow = srows.get(case)
+        if attrs is None and case and base == BASE:
+            attrs, ev, srow = snapshot_load(case)
+        d = detail(attrs, ev, srow, row)
+        if attrs is None and case and base == BASE:
+            d["renewable"] = snapshot_renewable(case)
         cats = [("result", row.get("org_fossil_result") or "not yet assessed")]
         for t in d.get("tiers", []):
             cats.append(("tier, overlapping", SHORT[t]))

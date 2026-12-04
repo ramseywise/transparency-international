@@ -80,11 +80,52 @@ def test_row(country: str, row: dict, run: str, ev: dict | None = None) -> dict:
             "activity_as_found": "", "run": run}
 
 
+def deleted_country_test_rows(country: str) -> list[dict]:
+    """A country-test folder (germany-test, luxembourg-test, saudi-arabia-test) deleted from disk
+    (2026-12-03): unlike a deleted wave folder, these never had an entry in
+    organisation_searches_PROVISIONAL.json (that snapshot's `wave` field is never a country-test
+    folder), so there is nothing to rebuild the per-case evidence or tiers from. The published
+    organisation table (outputs/final/organisations_PROVISIONAL.csv) is the only surviving source,
+    and only for its own two columns: kind_final and fossil_final. Per rule 3 everything else
+    (tiers, business_type, state_ownership, utility, sector) is left unknown rather than guessed.
+    """
+    if not ORG_TABLE.exists():
+        return []
+    out = []
+    with open(ORG_TABLE, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("delegation") != country:
+                continue
+            kind = _KIND_MAP.get((r.get("kind_final") or "").lower().replace(" ", "_"),
+                                  "not_identified")
+            fossil_final = (r.get("fossil_final") or "").strip()
+            fossil = "tier:established" if fossil_final == "tier" else (
+                "none:established" if fossil_final in ("none", "none found") else "unknown")
+            out.append({"case": r.get("case", ""), "name": r.get("organisation", ""),
+                        "codebook": r.get("codebook_version", ""), "delegation": country,
+                        "delegates": int(r["delegates"]) if (r.get("delegates") or "").isdigit() else 0,
+                        "party": int(r["party"]) if (r.get("party") or "").isdigit() else 0,
+                        "overflow": int(r["overflow"]) if (r.get("overflow") or "").isdigit() else 0,
+                        "kind": kind, "fossil": fossil, "tiers_strict": "", "tiers_inferred": "",
+                        "fossil_unknown_reason": "deleted country-test folder: not reconstructed"
+                                                 " from the published table",
+                        "tier3_unknown_reason": "deleted country-test folder: not reconstructed"
+                                                 " from the published table",
+                        "tier3_set_by_code": "", "business_type": "", "state_ownership": "",
+                        "utility": "", "activity_as_found": "",
+                        "run": f"{country} (deleted country-test folder, published table only)"}
+                       | dict.fromkeys(S.COLUMNS, ""))
+    return out
+
+
 def country_test_rows() -> list[dict]:
     run = f"Country tests · codebook {TEST_VERSION}"
     out = []
     for country, folder, stem in COUNTRY_TESTS:
         path = BASE / folder / f"{stem}_by_organisation_with_lookups_{TEST_VERSION}_PROVISIONAL.csv"
+        if not path.exists():
+            out += deleted_country_test_rows(country)
+            continue
         with open(path, newline="") as fh:
             out += [test_row(country, r, run, _evidence(folder, r)) for r in csv.DictReader(fh)]
     return out
@@ -98,6 +139,78 @@ def waves() -> list[int]:
     return sorted(found)
 
 
+SNAPSHOT = W.ROOT / "outputs" / "final" / "organisation_searches_PROVISIONAL.json"
+ORG_TABLE = W.ROOT / "outputs" / "final" / "organisations_PROVISIONAL.csv"
+_KIND_MAP = {"business_and_commercial": "business_and_commercial",
+            "public_sector": "public_sector",
+            "civil_society_and_other_non_state": "civil_society_and_other_non_state",
+            "other": "other", "media": "other"}
+
+
+def _org_counts() -> dict:
+    """{case: (delegates, party, overflow)} from the published organisation table. A secondary
+    join, used only to recover these three counts for a deleted wave's cases: the snapshot's own
+    `_input` reconstruction (analysis.final_dataset._snapshot_entries) leaves them out."""
+    if not ORG_TABLE.exists():
+        return {}
+    with open(ORG_TABLE, newline="", encoding="utf-8") as f:
+        return {r["case"]: (r.get("delegates", ""), r.get("party", ""), r.get("overflow", ""))
+                for r in csv.DictReader(f) if r.get("case")}
+
+
+def deleted_wave_rows() -> list[dict]:
+    """Organisations of a wave folder deleted from disk (2026-12-02 incident, decisions.md
+    row 347), rebuilt from outputs/final/organisation_searches_PROVISIONAL.json -- the same
+    snapshot analysis.final_dataset._snapshot_entries() already falls back to for searches().
+
+    `kind`, the fossil result and (from 2026-12-03) the sector columns stored in the snapshot are
+    reused here, with the fuels read again from the stored evidence quotes
+    (sector.columns_from_snapshot). Tiers (strict and inferred), business_type, state_ownership,
+    utility and the activity text are not in the snapshot and are left "unknown" rather than
+    guessed (rule 3) -- a deleted-wave organisation can still be counted by kind and by fossil
+    result on the "all" charts, but drops out of any chart keyed on those other columns.
+    Delegate/party/overflow counts are recovered by the join above where the case appears in the
+    published table; a case missing from it is left at zero rather than guessed.
+    """
+    if not SNAPSHOT.exists():
+        return []
+    on_disk = set(waves())
+    counts = _org_counts()
+    out = []
+    for e in json.loads(SNAPSHOT.read_text()).get("organisations", []):
+        wave = e.get("wave")
+        if wave is None or wave in on_disk or wave >= 90:
+            continue
+        kind = _KIND_MAP.get(str((e.get("kind") or {}).get("label") or "").lower()
+                              .replace(" ", "_").replace("-", "_"), "not_identified")
+        result = (e.get("fossil") or {}).get("result")
+        if result == "tier":
+            fossil = "tier:established"
+        elif result == "none found":
+            fossil = "none:established"
+        else:
+            fossil = "unknown"
+        d, p, o = counts.get(e.get("case", ""), ("", "", ""))
+        out.append({"case": e.get("case", ""),
+                    "name": e.get("matched_entity") or e.get("name_as_written", ""),
+                    "codebook": e.get("codebook_version", ""),
+                    "delegation": "; ".join(e.get("delegations") or []),
+                    "delegates": int(d) if str(d).isdigit() else 0,
+                    "party": int(p) if str(p).isdigit() else 0,
+                    "overflow": int(o) if str(o).isdigit() else 0,
+                    "kind": kind, "fossil": fossil, "tiers_strict": "", "tiers_inferred": "",
+                    "fossil_unknown_reason": "deleted wave folder: not reconstructed from"
+                                             " the snapshot",
+                    "tier3_unknown_reason": "deleted wave folder: not reconstructed from"
+                                            " the snapshot",
+                    "tier3_set_by_code": "", "business_type": "", "state_ownership": "",
+                    "utility": "", "activity_as_found": "",
+                    "run": f"Wave {wave} (deleted folder, snapshot only)"}
+                   | (S.columns_from_snapshot(e) if kind == "business_and_commercial"
+                      else dict.fromkeys(S.COLUMNS, "")))
+    return out
+
+
 def all_rows() -> list[dict]:
     """Every classified organisation. Organisations of a wave still being run ("not_run") are left
     out: the wave charts show progress, this view only results, so they are never a denominator."""
@@ -107,6 +220,7 @@ def all_rows() -> list[dict]:
         if wave:
             label = W.run_label(n, wave)
             data += [r | {"run": label} for r in wave]
+    data += deleted_wave_rows()
     return data
 
 

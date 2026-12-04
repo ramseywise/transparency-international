@@ -214,3 +214,68 @@ def test_propose_generation_needs_named_fuel():
     s = {"sector_group": "D35.3", "sector_basis": "register code"}
     assert F.propose(record(), s, "search: x") == {}
     assert "tier_2A" in F.propose(record(), s | {"fuels_named": "gas"}, "search: x")["result"]
+
+
+# ---------- wave folder gone: the signal from the consolidated search file (2026-12-03) ----------
+
+def _snap(tmp_path, **entry):
+    import json
+    base = {"case": "W3-0001", "wave": 3, "classified": True,
+            "evidence": [{"quote": "Advises on renewable energy policy", "source_url": "https://x"}],
+            "business_sector": {"sector_group": "41-43", "sector_basis": "word match"},
+            "fossil": {"by_tier": {}}}
+    p = tmp_path / "searches.json"
+    p.write_text(json.dumps({"organisations": [base | entry]}))
+    return p
+
+
+def test_snapshot_renewable_reads_stored_evidence(tmp_path):
+    got = F.snapshot_renewable("W3-0001", _snap(tmp_path))
+    assert got.startswith("renewable word in evidence (renewabl), fossil open")
+    assert F.snapshot_renewable("W3-9999", _snap(tmp_path)) == ""
+
+
+def test_snapshot_renewable_keeps_tier_met_and_sector_group(tmp_path):
+    p = _snap(tmp_path, fossil={"by_tier": {"tier_1": {"label": "met"}}})
+    assert "also a tier met" in F.snapshot_renewable("W3-0001", p)
+    (tmp_path / "b").mkdir()
+    q = _snap(tmp_path / "b", business_sector={"sector_group": "D35.1R"})
+    assert F.snapshot_renewable("W3-0001", q).startswith("sector group D35.1R")
+
+
+def test_snapshot_renewable_blank_without_words_or_classification(tmp_path):
+    p = _snap(tmp_path, evidence=[{"quote": "A law firm in Paris", "source_url": "https://x"}])
+    assert F.snapshot_renewable("W3-0001", p) == ""
+    (tmp_path / "b").mkdir()
+    q = _snap(tmp_path / "b", classified=False)
+    assert F.snapshot_renewable("W3-0001", q) == ""
+
+
+def test_columns_from_snapshot_no_word_fuel_for_business_type_sector():
+    from analysis import sector as S
+    ev = [{"quote": "It finances gas-fired power plants.", "source_url": "https://x"}]
+    fin = S.columns_from_snapshot({"evidence": ev, "business_sector": {
+        "sector_group": "64-66", "sector_basis": "business type (C4)"}})
+    own = S.columns_from_snapshot({"evidence": ev, "business_sector": {
+        "sector_group": "D35.1", "sector_basis": "word match"}})
+    assert fin["fuels_named"] == "" and own["fuels_named"] == "gas"
+    assert S.columns_from_snapshot({})["sector_group"] == ""
+
+
+def test_snapshot_load_keeps_link_kind_tiers_and_what_code_inferred(tmp_path):
+    p = _snap(tmp_path, fossil={
+        "by_tier": {"tier_1": {"label": "not_met"}},
+        "link_kind": {"label": "unknown", "unknown_reason": "evidence_insufficient"},
+        "inferred_beside_strict": {"result": "tier_2A", "confidence": "low"}})
+    attrs, ev, _ = F.snapshot_load("W3-0001", p)
+    assert attrs["tier_1"]["label"] == "not_met" and attrs["tier_2A"]["label"] == "unknown"
+    assert attrs["fossil_link_kind"]["unknown_reason"] == "evidence_insufficient"
+    assert attrs["utility"] == {"label": "unknown"}   # not kept in the file: unknown, never guessed
+    assert attrs["kept_inferred"]["result"] == "tier_2A" and len(ev["evidence"]) == 1
+
+
+def test_snapshot_load_nothing_for_a_missing_or_unclassified_case(tmp_path):
+    assert F.snapshot_load("W3-9999", _snap(tmp_path))[0] is None      # also: no tiers stored
+    (tmp_path / "b").mkdir()
+    p = _snap(tmp_path / "b", classified=False, fossil={"by_tier": {"tier_1": {"label": "met"}}})
+    assert F.snapshot_load("W3-0001", p) == (None, {}, {})

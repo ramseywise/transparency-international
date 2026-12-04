@@ -11,8 +11,8 @@ organisation's classified record (parties_workbook.label):
                  "not assessed": left out by a rule, or not covered by the bank table)
   not searched   business from the name rules only; no organisation search yet (every
                  delegation outside the EU 27 and the EU delegation, so far)
-Fossil results of different codebook versions are never added together (decisions.md,
-2026-11-26): the chart shows each delegation's version and gives no overall total.
+The latest codebook's rules come first and gaps are filled from evidence of any version
+(decisions.md, 2026-12-03, replacing 2026-11-26); the chart still shows each delegation's versions.
 
 Since 2026-12-01 the table comes from the final dataset (analysis.final_dataset: every wave,
 every delegation), not from parties_kind_stages (EU waves only); table() and draw() are kept for
@@ -119,10 +119,10 @@ def draw_final(t: pd.DataFrame, path: Path) -> None:
         rows, path, f"Business delegates by delegation: the {len(rows) - 1} delegations with a "
         "tier 1 or 2 fossil signal. PROVISIONAL",
         "Same segments as business_by_delegation, every delegation with at least one tier 1 or "
-        "2 signal; under each name, the codebook versions of its records (results of different "
-        f"versions are mixed here, exploratory only). Not shown: {rest} delegations with no "
+        "2 signal; under each name, the codebook versions of its records (latest rules first, "
+        f"gaps filled from any version). Not shown: {rest} delegations with no "
         "tier 1 or 2 signal (in the CSV and the All row). " + note, sector=False, label_w=40,
-        width=9.5, row_h=1.3)
+        width=9.5, row_h=1.3, drawn=FC.ENERGY_DRAWN)
 
 
 def main() -> None:

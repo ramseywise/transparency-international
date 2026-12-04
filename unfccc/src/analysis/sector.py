@@ -570,6 +570,30 @@ def columns(is_business: bool, business_type: str, ev: dict, register: dict | No
             "fuels_source": " | ".join(f["source_url"] for f in fs if f["source_url"])}
 
 
+def columns_from_snapshot(entry: dict) -> dict:
+    """The sector and fuel columns for an organisation whose wave folder is gone, from its entry
+    in outputs/final/organisation_searches_PROVISIONAL.json. The sector columns are the ones
+    stored there when the wave was on disk; the fuels are read again from the stored evidence
+    quotes with the same words (the snapshot never kept them). Two things the snapshot does not
+    hold are left out rather than guessed: the activity text, and the classifier's tier 1 fuel.
+    Where the sector came from the business type (finance, consultancy, law firm ...), no fuel is
+    read from words, as in fuels(): those texts describe clients, not own operations."""
+    bs = entry.get("business_sector") or {}
+    out = dict.fromkeys(COLUMNS, "") | {k: v for k, v in bs.items() if k in COLUMNS}
+    if not bs:
+        return out
+    ev = {"evidence": entry.get("evidence") or []}
+    basis = out["sector_basis"]
+    not_own = next(iter(NOT_OWN)) if basis.startswith("business type") else ""
+    fs = fuels(not_own, ev, out["sector_group"], "",
+               {"basis": basis or "register code", "word": out["sector_word"],
+                "source_url": out["sector_source"]})
+    return out | {"fuels_named": "; ".join(f["fuel"] for f in fs),
+                  "fuels_basis": "; ".join(f"{f['fuel']}: {f['basis']} ({f['word']})" for f in fs),
+                  "fuels_quote": " | ".join(f["quote"] for f in fs if f["quote"]),
+                  "fuels_source": " | ".join(f["source_url"] for f in fs if f["source_url"])}
+
+
 # ---- the French register --------------------------------------------------------------------
 
 API = "https://recherche-entreprises.api.gouv.fr/search"
