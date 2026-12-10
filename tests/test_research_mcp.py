@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from mcp import server
-from mcp import workspace as ws
+from research_mcp import server
+from research_mcp import workspace as ws
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -134,6 +134,21 @@ def test_decisions_are_parsed_with_open_items_kept_apart(root):
     assert out["open"] == ["The codebook: not yet approved."]
     only = ws.get_decisions(root, "demo", contains="codebook")
     assert only["decisions"] == [] and len(only["open"]) == 1
+
+
+def test_the_full_log_is_searched_only_when_a_term_is_given_and_kept_apart(root):
+    (root / "demo" / "docs" / "decisions-full-log.md").write_text(
+        "# Decisions\n\n| Date | Decision | Decided by |\n|---|---|---|\n"
+        "| 2026-01-02 | Older ruling on the widget threshold. | Lead researcher |\n\n"
+        "## Open\n\n- The widget year limit is not agreed.\n"
+    )
+    plain = ws.get_decisions(root, "demo")
+    assert "decisions" not in plain["full_log"] and plain["searched"] == ["demo/docs/decisions.md"]
+    found = ws.get_decisions(root, "demo", contains="widget")
+    assert [d["date"] for d in found["full_log"]["decisions"]] == ["2026-01-02"]
+    assert found["full_log"]["open_when_written"] == ["The widget year limit is not agreed."]
+    assert "widget" not in json.dumps(found["decisions"]) + json.dumps(found["open"])
+    assert found["searched"] == ["demo/docs/decisions.md", "demo/docs/decisions-full-log.md"]
 
 
 def test_search_finds_paragraphs_with_every_word_and_says_what_it_searched(root):
@@ -308,6 +323,85 @@ def test_this_workspace_serves_its_guide_and_no_data_file():
             first = doc["document"].split("/")[0]
             assert first in ws.SERVED_FOLDERS, doc
             assert not doc["document"].endswith(".parquet"), doc
+
+
+def test_a_table_of_people_is_not_served_whatever_its_file_is_called(tmp_path):
+    study = tmp_path / "s"
+    (study / "docs").mkdir(parents=True)
+    (study / "outputs").mkdir()
+    (study / "docs" / "decisions.md").write_text("# Decisions\n")
+    (study / "outputs" / "1_review_list.csv").write_text("delegation,Name,functional title\nX,A Person,Adviser\n")
+    (study / "outputs" / "counts.csv").write_text("organisation,delegates\nX,3\n")
+    names = [d["document"] for d in ws.get_study(tmp_path, "s")["documents"]]
+    assert "outputs/counts.csv" in names
+    assert "outputs/1_review_list.csv" not in names
+
+
+def test_a_document_only_the_older_log_lists_takes_its_status_from_there(tmp_path):
+    docs = tmp_path / "s" / "docs"
+    docs.mkdir(parents=True)
+    head = "\n## Document status\n\n| Document | Status | Version | Recorded in |\n|---|---|---|---|\n"
+    (docs / "decisions.md").write_text("# Decisions\n" + head + "| `docs/a.md` | draft | v2 | here |\n")
+    (docs / "decisions-full-log.md").write_text(
+        "# Decisions\n" + head + "| `docs/a.md` | approved | v1 | then |\n| `docs/old.md` | superseded | v1 | then |\n"
+    )
+    got = ws.document_status(tmp_path / "s")
+    assert got["docs/a.md"]["status"] == "draft" and "log" not in got["docs/a.md"]
+    assert got["docs/old.md"] == {
+        "status": "superseded", "version": "v1", "recorded": "then", "log": "docs/decisions-full-log.md",
+    }
+
+
+def _topic_study(tmp_path):
+    """A study in two parts: each part's documents in docs/<topic>/, the log with the first."""
+    docs = tmp_path / "s" / "docs"
+    (docs / "delegates").mkdir(parents=True)
+    (docs / "proceedings").mkdir()
+    (docs / "archived").mkdir()
+    head = "\n## Document status\n\n| Document | Status | Version | Recorded in |\n|---|---|---|---|\n"
+    (docs / "delegates" / "decisions.md").write_text(
+        "# Decisions\n\n| Date | Decision | By |\n|---|---|---|\n| 2026-12-01 | Tier rule kept | lead |\n"
+        + head
+        + "| `docs/codebook.md` | approved | v1 | here |\n"
+        + "| `docs/proceedings/brief.md` | sent | v1 | here |\n"
+        + "\n## Open\n\n- Threshold for part two\n"
+    )
+    (docs / "delegates" / "codebook.md").write_text("Rules.\n")
+    (docs / "proceedings" / "brief.md").write_text("Brief.\n")
+    (docs / "archived" / "decisions.md").write_text("# Decisions\n\n| 2020-01-01 | Old | x |\n")
+    return tmp_path
+
+
+def test_a_study_may_keep_its_log_in_a_topic_folder(tmp_path):
+    root = _topic_study(tmp_path)
+    assert [s["study"] for s in ws.list_studies(root)] == ["s"]
+    got = ws.get_decisions(root, "s")
+    assert got["searched"] == ["s/docs/delegates/decisions.md"]
+    assert got["decisions"] == [{
+        "date": "2026-12-01", "decision": "Tier rule kept", "decided_by": "lead",
+        "log": "docs/delegates/decisions.md",
+    }]
+    assert got["open"] == ["Threshold for part two"]
+
+
+def test_a_log_row_written_before_the_move_finds_the_document_beside_the_log(tmp_path):
+    root = _topic_study(tmp_path)
+    listed = {d["document"]: d["status"] for d in ws.get_study(root, "s")["documents"]}
+    assert listed["docs/delegates/codebook.md"] == "approved"
+    assert listed["docs/proceedings/brief.md"] == "sent"
+    assert listed["docs/delegates/decisions.md"] == "record"
+    assert ws.get_study(root, "s", "docs/delegates/codebook.md")["status"]["status"] == "approved"
+
+
+def test_an_archived_folder_with_a_log_does_not_make_a_study(tmp_path):
+    docs = tmp_path / "s" / "docs" / "archived"
+    docs.mkdir(parents=True)
+    (docs / "decisions.md").write_text("# Decisions\n")
+    assert ws.list_studies(tmp_path) == []
+
+
+def test_this_workspace_serves_both_studies():
+    assert {"eia", "unfccc"} <= {s["study"] for s in ws.list_studies(REPO)}
 
 
 def test_every_proposal_and_report_in_this_workspace_has_a_recorded_status():

@@ -10,7 +10,7 @@ from __future__ import annotations
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from mcp import workspace as ws
+from research_mcp import workspace as ws
 
 INSTRUCTIONS = """\
 Read-only access to a Transparency International research workspace: its studies, \
@@ -22,7 +22,7 @@ The rules that matter most here:
 against an outside source, or is your own assumption.
 - A search that finds nothing does not show that something does not exist. Report \
 what was searched.
-- A document in a study may be a draft. Only docs/decisions.md says what is approved.
+- A document in a study may be a draft. Only the study's decision log (docs/decisions.md, or docs/<topic>/decisions.md) says what is approved.
 - Cite a source by its source_id and page or section, with the quote.
 - This server cannot change anything. Creating a study or running a check is done \
 in Claude Code, on the user's explicit request.
@@ -97,6 +97,8 @@ def get_decisions(study: str, contains: str | None = None) -> dict:
 
     Use this to find out whether a definition, threshold, document or method is
     approved. `contains` keeps only entries that mention that text.
+    With `contains`, a study's older full record is searched too and returned apart
+    under `full_log`; say which log an answer comes from.
     """
     return ws.get_decisions(ws.workspace_root(), study, contains)
 

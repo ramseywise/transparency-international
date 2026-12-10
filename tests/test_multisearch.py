@@ -9,7 +9,7 @@ import pytest
 
 from rag import cli, multisearch, paths
 from rag.index import build
-from mcp import workspace as ws
+from research_mcp import workspace as ws
 
 
 def _doc(id_, text, title=None):

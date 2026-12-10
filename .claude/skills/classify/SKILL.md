@@ -15,11 +15,13 @@ One look-up per organisation, checked by code (decided 2026-12-03, `<study>/docs
    `PYTHONPATH=src:../src uv run python -I -m analysis.one_pass queue`
    Bodies of unknown kind that no search has covered are a second queue, for their kind first: `analysis.one_pass never-searched`, which writes `never_searched_inputs.json`. Run it only when the researcher asks.
    Each prints its count; the first writes `data/processed/one-pass/inputs.json` (organisation names only). Public bodies, civil society, media and intergovernmental bodies are never searched for a fossil link. Banks and consultancies are left out too: earlier decisions settle them without a search.
-4. **Tell the researcher** how many organisations the run covers and the estimated cost from the last measured run. Wait for a go-ahead for anything over 20.
-5. **Look up.** One `org-lookup` helper per organisation (`subagent_type: "org-lookup"`, never `general-purpose`, no model override), about 20 in one message. Give it the case key, the organisation's name and the delegation, and nothing else: no people's names, no expected answer.
-6. **Save each reply as it returns:** write the reply to a scratch file, then
+4. **Tell the researcher** how many organisations the run covers and the cost: `analysis.one_pass run <list> --dry-run` prints both, from the last logged run. Wait for a go-ahead for anything over 20.
+5. **Look up in code when the run is over 20 cases** (the usual case):
+   `PYTHONPATH=src:../src uv run python -I -m analysis.one_pass run data/processed/one-pass/inputs.json [--limit N]`
+   It sends each case to the API with the `org-lookup` prompt and model, checks the quote, saves the record, and logs the run (commit, codebook version, model, counts, cost) in `data/processed/lookup_runs.jsonl`. It never sends a key in `held_keys.json`, and it resumes from the records saved. Run it in the background and report the counts it prints; do not read its records into the chat.
+6. **Twenty cases or fewer** may go to `org-lookup` helpers instead (`subagent_type: "org-lookup"`, no model override), all in one message. Give each the case key, the organisation's name and the delegation, and nothing else: no people's names, no expected answer. Never send a key in `held_keys.json`. Save each reply: write it to a scratch file, then
    `PYTHONPATH=src:../src uv run python -I -m analysis.one_pass save <key> <reply file> <model id>`
-   Code re-opens the cited page and tests that the quote is on it. A result whose quote is not on the page is kept in the record and never used. A stopped run resumes from the records saved.
+   Either way, code re-opens the cited page and tests that the quote is on it. A result whose quote is not on the page is kept in the record and never used.
 7. **Rebuild the tables** (step 1 again) and report.
 
 ## Checks

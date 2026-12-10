@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from mcp import server
-from mcp import workspace as ws
+from research_mcp import server
+from research_mcp import workspace as ws
 
 REPO = Path(__file__).resolve().parents[1]
 QUESTIONS = json.loads((REPO / "tests" / "fixtures" / "demo-questions.json").read_text())["questions"]

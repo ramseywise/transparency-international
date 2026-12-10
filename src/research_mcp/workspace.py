@@ -13,6 +13,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import csv
 import re
 import sys
 from pathlib import Path
@@ -78,13 +79,44 @@ def operating_guide(root: Path, part: str | None = None) -> dict:
 # ---------------------------------------------------------------- studies
 
 
+LOG = "decisions.md"
+NOT_TOPICS = ("archived",)
+
+
+def _log_folders(folder: Path) -> list[Path]:
+    """The folders of a study that hold a decision log.
+
+    A study keeps its log at docs/decisions.md. A study with more than one part keeps each
+    part's documents in a topic folder, docs/<topic>/, and the log sits with them
+    (unfccc: docs/delegates/decisions.md). Both are read; docs/archived/ never is.
+    """
+    docs = folder / "docs"
+    found = [docs] if (docs / LOG).is_file() else []
+    if docs.is_dir():
+        found += [
+            p for p in sorted(docs.iterdir())
+            if p.is_dir() and not p.name.startswith(".") and p.name not in NOT_TOPICS
+            and (p / LOG).is_file()
+        ]
+    return found
+
+
+def _log_names(folder: Path) -> list[str]:
+    return [str((p / LOG).relative_to(folder)) for p in _log_folders(folder)]
+
+
+def _logs_phrase(folder: Path) -> str:
+    return " and ".join(_log_names(folder)) or f"docs/{LOG}"
+
+
 def list_studies(root: Path) -> list[dict]:
-    """Every study: a top-level folder, not starting with ".", that holds docs/decisions.md."""
+    """Every study: a top-level folder, not starting with ".", that holds a decision log
+    (docs/decisions.md, or docs/<topic>/decisions.md)."""
     out = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir()):
         if folder.name.startswith("."):
             continue
-        if (folder / "docs" / "decisions.md").is_file():
+        if _log_folders(folder):
             out.append({"study": folder.name, "documents": len(_documents(folder))})
     return out
 
@@ -96,6 +128,29 @@ def _study_folder(root: Path, study: str) -> Path:
     return root / study
 
 
+PERSON_COLUMNS = {
+    "name", "full name", "full_name", "first name", "first_name", "last name", "last_name",
+    "surname", "given name", "given_name", "delegate", "delegate name", "delegate_name",
+    "person", "honorific", "functional title", "functional_title",
+}
+
+
+def _lists_people(path: Path) -> bool:
+    """True for a CSV whose first row has a column that names a person.
+
+    The file name rule alone let through a review list of delegates saved under another
+    name. A table of people is never served, whatever it is called.
+    """
+    if path.suffix.lower() != ".csv":
+        return False
+    try:
+        with path.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
+            header = next(csv.reader(handle), [])
+    except OSError:
+        return True
+    return any(cell.strip().lower() in PERSON_COLUMNS for cell in header)
+
+
 def _served(folder: Path, path: Path) -> bool:
     rel = path.relative_to(folder)
     return (
@@ -104,6 +159,7 @@ def _served(folder: Path, path: Path) -> bool:
         and path.suffix.lower() in SERVED_TYPES
         and not path.name.lower().startswith("delegates")
         and not any(part.startswith(".") for part in rel.parts)
+        and not _lists_people(path)
     )
 
 
@@ -116,21 +172,15 @@ def _documents(folder: Path) -> list[Path]:
 
 
 DOCUMENT_STATUSES = ("draft", "sent", "approved", "superseded")
+FULL_LOG = "decisions-full-log.md"
 STATUS_HEADING = "## Document status"
 NOT_RECORDED = {
     "status": "not recorded",
-    "meaning": "No status for this document in docs/decisions.md. Treat it as a draft.",
+    "meaning": "No status for this document in the study's decision log. Treat it as a draft.",
 }
 
 
-def document_status(folder: Path) -> dict[str, dict]:
-    """The status of each document, from the table under '## Document status' in the log.
-
-    The status is read from the decision log and nowhere else, so a client cannot take a
-    draft for an approved text. A document not in the table is 'not recorded'.
-    """
-    log = folder / "docs" / "decisions.md"
-    text = log.read_text() if log.is_file() else ""
+def _status_table(text: str) -> dict[str, dict]:
     _, found, rest = text.partition("\n" + STATUS_HEADING)
     if not found:
         return {}
@@ -146,6 +196,45 @@ def document_status(folder: Path) -> dict[str, dict]:
     return out
 
 
+def document_status(folder: Path) -> dict[str, dict]:
+    """The status of each document, from the table under '## Document status' in the log.
+
+    The status is read from the decision log and nowhere else, so a client cannot take a
+    draft for an approved text. A document not in the table is 'not recorded'.
+
+    A study that condensed its log keeps the older one as docs/decisions-full-log.md. A
+    document the short log no longer lists (an old version, now archived) takes its status
+    from that older table, marked with the file it came from. The short log wins where
+    both have a row.
+    """
+    out = {}
+    places = _log_folders(folder)
+    for place in places:
+        older = place / FULL_LOG
+        if older.is_file():
+            for name, row in _status_table(older.read_text()).items():
+                out[_placed(folder, place, name)] = {
+                    **row, "log": str(older.relative_to(folder))
+                }
+    for place in places:
+        for name, row in _status_table((place / LOG).read_text()).items():
+            out[_placed(folder, place, name)] = row
+    return out
+
+
+def _placed(folder: Path, place: Path, name: str) -> str:
+    """The path of a document a log names, as the study now holds it.
+
+    A log written before its documents moved into a topic folder still says
+    docs/codebook.md for what is now docs/<topic>/codebook.md. The name is kept as written
+    when a file is there; otherwise it is read as sitting beside the log.
+    """
+    if (folder / name).is_file() or not name.startswith("docs/"):
+        return name
+    beside = place / name[len("docs/"):]
+    return str(beside.relative_to(folder)) if beside.is_file() else name
+
+
 THE_LOG = {
     "status": "record",
     "meaning": "The decision log itself: the record of what was decided, and by whom.",
@@ -153,7 +242,8 @@ THE_LOG = {
 
 
 def _status_of(statuses: dict[str, dict], document: str) -> dict:
-    if document == "docs/decisions.md":
+    parts = Path(document).parts
+    if parts[-1:] == (LOG,) and parts[:1] == ("docs",) and len(parts) in (2, 3):
         return THE_LOG
     return statuses.get(document, NOT_RECORDED)
 
@@ -181,7 +271,7 @@ def get_study(
                 "code and its notebooks are not available through this server."
             ),
             "next": "Call get_study again with one 'document' to read it. Start with "
-                    "docs/decisions.md and docs/technical-requirements.md.",
+                    f"{_logs_phrase(folder)} and the technical requirements beside it.",
         }
     path = (folder / document).resolve()
     if not path.is_relative_to(folder.resolve()) or not path.is_file() or not _served(
@@ -201,7 +291,7 @@ def get_study(
         "next_offset": end if end < len(text) else None,
         "status": _status_of(statuses, document),
         "status_note": (
-            "The status comes from the table 'Document status' in docs/decisions.md. "
+            f"The status comes from the table 'Document status' in {_logs_phrase(folder)}. "
             "Approval applies only to the version named there; a document that is not "
             "'approved' must not be quoted as the study's position."
         ),
@@ -211,10 +301,10 @@ def get_study(
 # ---------------------------------------------------------------- decisions
 
 
-def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
-    """The study's decision log: the dated decisions, and what is still open."""
-    folder = _study_folder(root, study)
-    text = (folder / "docs" / "decisions.md").read_text()
+
+
+def _parse_log(text: str) -> tuple[list[dict], list[str]]:
+    """The dated rows above '## Open', and the items under it."""
     head, _, open_part = text.partition("\n## Open")
     decisions = []
     for line in head.splitlines():
@@ -227,21 +317,75 @@ def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
     still_open = [
         m.group(1).strip() for m in re.finditer(r"^- (.+)$", open_part, flags=re.M)
     ]
+    return decisions, still_open
+
+
+def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
+    """The study's decision log: the dated decisions, and what is still open.
+
+    A study may keep a short log (docs/decisions.md) beside the full record it was
+    condensed from (docs/decisions-full-log.md). The short log is always returned. The
+    full record is long, so it is searched only when `contains` is given, and what it
+    adds is returned apart, since an item open there may have been settled since.
+    """
+    folder = _study_folder(root, study)
+    places = _log_folders(folder)
+    decisions, still_open, searched = [], [], []
+    for place in places:
+        found, found_open = _parse_log((place / LOG).read_text())
+        if place.name != "docs":  # a topic's log: say which part of the study decided it
+            found = [{**d, "log": str((place / LOG).relative_to(folder))} for d in found]
+        decisions += found
+        still_open += found_open
+        searched.append(f"{study}/{(place / LOG).relative_to(folder)}")
+    fulls = [p / FULL_LOG for p in places if (p / FULL_LOG).is_file()]
+    full_names = " and ".join(str(f.relative_to(folder)) for f in fulls)
+    out_full = None
     if contains:
         needle = contains.lower()
         decisions = [d for d in decisions if needle in json.dumps(d).lower()]
         still_open = [o for o in still_open if needle in o.lower()]
-    return {
+        if fulls:
+            seen = {(d["date"], d["decision"]) for d in decisions}
+            more, more_open = [], []
+            for full in fulls:
+                rows, rows_open = _parse_log(full.read_text())
+                more += rows
+                more_open += rows_open
+                searched.append(f"{study}/{full.relative_to(folder)}")
+            out_full = {
+                "decisions": [
+                    d for d in more
+                    if needle in json.dumps(d).lower() and (d["date"], d["decision"]) not in seen
+                ],
+                "open_when_written": [
+                    o for o in more_open if needle in o.lower() and o not in still_open
+                ],
+                "note": (
+                    f"From {full_names}, the older full record. A decision here may have "
+                    "been superseded, and an item open here may have been settled since: "
+                    f"check {_logs_phrase(folder)}, and say which log an answer comes from."
+                ),
+            }
+    out = {
         "study": study,
         "decisions": decisions,
         "open": still_open,
         "document_status": document_status(folder),
-        "searched": [f"{study}/docs/decisions.md"],
+        "searched": searched,
         "note": (
             "Only what is recorded here counts as decided. An item under 'open', or a "
             "proposal with no decision row, is not approved. " + EMPTY_IS_NOT_ABSENT
         ),
     }
+    if out_full is not None:
+        out["full_log"] = out_full
+    elif fulls:
+        out["full_log"] = {
+            "note": f"{full_names} holds the older full record. It is searched only "
+                    "when 'contains' is given."
+        }
+    return out
 
 
 # ---------------------------------------------------------------- search of study documents
@@ -305,7 +449,7 @@ def search_research(root: Path, query: str, study: str | None = None, limit: int
         "note": (
             "Word match only: a paragraph or table row is found if it contains every word "
             "of the query. "
-            "Results may come from drafts; check docs/decisions.md for what is approved. "
+            "Results may come from drafts; check the study's decision log for what is approved. "
             + EMPTY_IS_NOT_ABSENT
         ),
     }
