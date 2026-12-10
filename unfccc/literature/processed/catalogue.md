@@ -8,10 +8,11 @@ Every source screened in, by topic and by how far it has got. Rebuilt from `ledg
 
 | Topic | Read | To read | No file yet |
 |---|---|---|---|
-| Q1 | 55 | 0 | 24 |
-| Q2 | 103 | 3 | 26 |
-| context | 126 | 0 | 54 |
-| method | 98 | 0 | 42 |
+| Q1 | 55 | 2 | 26 |
+| Q2 | 108 | 9 | 28 |
+| Q3 | 10 | 4 | 2 |
+| context | 131 | 4 | 54 |
+| method | 102 | 2 | 46 |
 | unsorted | 5 | 1 | 0 |
 
 ## Kind of source read
@@ -21,9 +22,10 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | Topic | Read | Scholarly | TI publication | Other report (NGO, think tank) | Official | Data | News | Other | Not recorded | Peer reviewed: yes / no / not recorded |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Q1 | 55 | 20 | 5 | 1 | 2 | 0 | 5 | 4 | 18 | 0 / 0 / 55 |
-| Q2 | 103 | 26 | 7 | 12 | 1 | 3 | 3 | 4 | 47 | 0 / 0 / 103 |
-| context | 126 | 34 | 14 | 4 | 5 | 2 | 2 | 7 | 58 | 0 / 0 / 126 |
-| method | 98 | 33 | 2 | 5 | 2 | 5 | 1 | 10 | 40 | 0 / 0 / 98 |
+| Q2 | 108 | 26 | 7 | 12 | 1 | 3 | 3 | 4 | 52 | 0 / 0 / 108 |
+| Q3 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 / 0 / 10 |
+| context | 131 | 34 | 14 | 4 | 5 | 2 | 2 | 7 | 63 | 0 / 0 / 131 |
+| method | 102 | 33 | 2 | 5 | 2 | 5 | 1 | 10 | 44 | 0 / 0 / 102 |
 | unsorted | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 / 0 / 5 |
 
 ## Q1
@@ -88,12 +90,20 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Which Countries Send More Delegates to Climate Change Conferences? Analysis of UNFCCC COPs, 1995-2015](https://doi.org/10.1093/fpa/orz031) | 2020 | [doi-10-1093-fpa-orz031](records/doi-10-1093-fpa-orz031.json) |
 | [World's worst climate denial groups, climate policy obstructors, and fossil fuel PR firms granted access to COP28](https://www.desmog.com/2023/12/01/mapped-big-ags-routes-to-influence-at-cop28/) | 2023 | [desmog-mapped-big-ags-routes-to-influence-at-cop28](records/desmog-mapped-big-ags-routes-to-influence-at-cop28.json) |
 
-### No file yet (24)
+### To read (2)
+
+| Source | Year | Id |
+|---|---|---|
+| [Negotiating climate change: positioning behavior, cooperation and bargaining success](https://doi.org/10.3929/ethz-a-007600536) | 2012 | doi-10-3929-ethz-a-007600536 |
+| [Reported contestation and the disposition of draft text in UN climate negotiations, 1995–2021: evidence from the Earth Negotiations Bulletin](https://osf.io/undhc) | 2026 | osf-undhc |
+
+### No file yet (26)
 
 | Source | Year | Id |
 |---|---|---|
 | [Accountability and representation: non-state actors in UN climate diplomacy](https://dx.doi.org/10.1162/GLEP_a_00350) |  | doi-10-1162-glep-a-00350 |
 | [Agrarianizing climate accords & discord: food, agriculture & agrarian movements at UNFCCC Conference of the Parties](https://doi.org/10.1080/17565529.2024.2347372) | 2024 | doi-10-1080-17565529-2024-2347372 |
+| [Capabilities or Strategy: Exploring the Determinants of National Success at the International Climate Negotiations](https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID2224843_code1660770.pdf?abstractid=2224843&mirid=1) | 2012 | ssrn-ssrn-id2224843-code1660770-13e51b |
 | [Climate Changing Civil Society? - Norwegian non-state actors channels, strategies, and influence in the UNFCCC negotiations](https://hdl.handle.net/10852/45353) | 2015 | handle-45353 |
 | [Decision influence and the link to internal modalities of delegations to conferences of the parties](http://eprints.nottingham.ac.uk/51218/1/EJ%20Goodwin%20JEL%20Article.pdf) | 2018 | ac-ej-20goodwin-20jel-20article |
 | [doi-10-1080-17565529-2023-2298780](http://dx.doi.org/10.1080/17565529.2023.2298780) |  | doi-10-1080-17565529-2023-2298780 |
@@ -113,13 +123,14 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Promoting Environmental Democracy in Multilateral Forums Through International Law : Civil Society Participation and Representation in the U](http://urn.fi/URN:ISBN:978-952-61-6104-4) | 2026 | urn-urn-isbn-978-952-61-6104-4 |
 | [State Delegations and the Influence of COP Decisions](https://doi.org/10.1093/jel/eqz007) | 2019 | doi-10-1093-jel-eqz007 |
 | [The democratic legitimacy of orchestration: the UNFCCC, non-state actors, and transnational climate governance](https://doi.org/10.1080/09644016.2017.1323579) | 2017 | doi-10-1080-09644016-2017-1323579 |
+| [The Institutionalization of a Cleavage: How Differential Treatment Affects State Behavior in the Climate Negotiations](https://doi.org/10.1093/isq/sqab045) | 2021 | doi-10-1093-isq-sqab045 |
 | [unfccc-cop28-20flop-20on-site-xlsx](https://unfccc.int/sites/default/files/resource/COP28%20FLOP%20On-site.xlsx) |  | unfccc-cop28-20flop-20on-site-xlsx |
 | [unfccc-cop29-flop-on-site-xlsx](https://unfccc.int/sites/default/files/resource/COP29_FLOP_On-site.xlsx) |  | unfccc-cop29-flop-on-site-xlsx |
 | [unfccc-how-to-cop-2020](https://unfccc.int/sites/default/files/resource/How-to-COP_2020.pdf) |  | unfccc-how-to-cop-2020 |
 
 ## Q2
 
-### Read (103)
+### Read (108)
 
 | Source | Year | Id |
 |---|---|---|
@@ -142,6 +153,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Clearing the Air: Avoiding Conflicts of Interest Within the United Nations Framework Convention on Climate Change](https://doi.org/10.1093/jel/eqz015) | 2020 | [doi-10-1093-jel-eqz015](records/doi-10-1093-jel-eqz015.json) |
 | [Climate Change and the Oil Industry: Common Problems, Different Strategies](https://doi.org/10.1162/152638001317146372) | 2001 | [doi-10-1162-152638001317146372](records/doi-10-1162-152638001317146372.json) |
 | Climate Negotiations Under Scrutiny: Is UNFCCC Decision-Making Up to the Challenge? | 2025 | [petri-karlas-2025-climate-negotiations-under-scrutiny](records/petri-karlas-2025-climate-negotiations-under-scrutiny.json) |
+| [Climate Obstruction](https://cssn.org/wp-content/uploads/2025/11/10.-Obstruction-in-the-United-Nations-Framework-Convention-on-Climate-Change-and-the-Intergovernmental-Panel-on-Climate-Change.pdf) | 2025 | [cssn-10-obstruction-in-the-united-nations-framework-convention-on-clim](records/cssn-10-obstruction-in-the-united-nations-framework-convention-on-clim.json) |
 | [Climate Obstruction across Europe](https://doi.org/10.1093/oso/9780197762042.001.0001) | 2024 | [doi-10-1093-oso-9780197762042-001-0001](records/doi-10-1093-oso-9780197762042-001-0001.json) |
 | [Climate Obstruction in the European Union: Business Coalitions and the Technocracy of Delay](https://doi.org/10.1093/oso/9780197762042.003.0013) | 2024 | [doi-10-1093-oso-9780197762042-003-0013](records/doi-10-1093-oso-9780197762042-003-0013.json) |
 | [Climate Obstruction: A Global Assessment](https://doi.org/10.1093/oso/9780197787144.001.0001) | 2025 | [doi-10-1093-oso-9780197787144-001-0001](records/doi-10-1093-oso-9780197787144-001-0001.json) |
@@ -151,6 +163,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [COP Co-opted? How Corruption and Undue Influence Threaten Multilateral Climate Action](https://www.transparency.org/en/publications/cop-co-opted-how-corruption-and-undue-influence-threaten-multilateral-climate-action) | 2024 | [transparency-cop-co-opted-how-corruption-and-undue-influence-threaten](records/transparency-cop-co-opted-how-corruption-and-undue-influence-threaten.json) |
 | COP Co-opted? How Corruption and Undue Influence Threaten Multilateral Climate Action | 2024 | [goddard-2024-cop-co-opted](records/goddard-2024-cop-co-opted.json) |
 | [COP26 and the dynamics of anti‐fossil fuel norms](https://doi.org/10.1002/wcc.816) | 2022 | [doi-10-1002-wcc-816](records/doi-10-1002-wcc-816.json) |
+| [COP28: Loss and damage, fossil fuels and the limits of climate diplomacy](https://journals.plos.org/climate/article/file?id=10.1371%2Fjournal.pclm.0000351&type=printable) | 2024 | [plos-file-dbabef](records/plos-file-dbabef.json) |
 | [COP29 is for oil deals](https://globalwitness.org/en/campaigns/fossil-fuels/cop29-is-for-oil-deals/) |  | [globalwitness-cop29-is-for-oil-deals](records/globalwitness-cop29-is-for-oil-deals.json) |
 | [COP30 talks at risk: Transparency International calls for global pledge to block fossil fuel influence](https://www.transparency.org/en/press/cop30-talks-at-risk-transparency-international-calls-for-global-pledge-to-block-fossil-fuel-influence) | 2025 | [transparency-cop30-talks-at-risk-transparency-international-calls-for](records/transparency-cop30-talks-at-risk-transparency-international-calls-for.json) |
 | Corporate Capture and the UN International Civil Aviation Organization: How corporate interests influence global climate policy at the UN ag | 2022 | [influencemap-2022-corporate-capture-un-international](records/influencemap-2022-corporate-capture-un-international.json) |
@@ -160,6 +173,8 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Corporate funding and ideological polarization about climate change](https://doi.org/10.1073/pnas.1509433112) | 2016 | [doi-10-1073-pnas-1509433112](records/doi-10-1073-pnas-1509433112.json) |
 | [Corporate lobbying and multilateral environmental agreements: Examples from the climate change and biosecurity sectors](https://doi.org/10.3917/rfsp.612.0231) | 2011 | [orsini-2012-corporate-lobbying-multilateral-environmental](records/orsini-2012-corporate-lobbying-multilateral-environmental.json) |
 | [Corporate promotion and climate change: an analysis of key variables affecting advertising spending by major oil corporations, 1986–2015](https://link.springer.com/article/10.1007/s10584-019-02582-8) | 2019 | [springer-s10584-019-02582-8](records/springer-s10584-019-02582-8.json) |
+| [CSSN POLICY BRIEF- FINAL DRAFT - Google Docs](https://cssn.org/wp-content/uploads/2025/10/CSSN-POLICY-BRIEF-FINAL-DRAFT-Google-Docs.pdf) | 2025 | [cssn-cssn-policy-brief-final-draft-google-docs](records/cssn-cssn-policy-brief-final-draft-google-docs.json) |
+| [Deadlock at INC-5.2: Understanding the blocked progress of the Global Plastics Treaty negotiations](https://doi.org/10.1017/plc.2026.10044) | 2026 | [doi-10-1017-plc-2026-10044](records/doi-10-1017-plc-2026-10044.json) |
 | Decades of Systematic Obstructionism: Saudi Arabia's Role in Slowing Progress in UN Climate Negotiations (CSSN Issue Paper 2023:1) | 2023 | [depledge-2023-decades-of-systematic-obstructionism](records/depledge-2023-decades-of-systematic-obstructionism.json) |
 | Deny, Deceive, Delay (Vol 2): Exposing New Trends in Climate Mis- and Disinformation at COP27 | 2023 | [caad-2023-deny-deceive-delay-vol](records/caad-2023-deny-deceive-delay-vol.json) |
 | [Deny, Deceive, Delay: Documenting and Responding to Climate Disinformation at COP26 and Beyond](https://www.isdglobal.org/wp-content/uploads/2022/06/Summative-Report-COP26.pdf) | 2022 | [isdglobal-summative-report-cop26](records/isdglobal-summative-report-cop26.json) |
@@ -173,6 +188,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Exploring astroturf lobbying in the EU: The case of responsible energy citizen coalition](https://doi.org/10.1002/epa2.1086) | 2020 | [doi-10-1002-epa2-1086](records/doi-10-1002-epa2-1086.json) |
 | Extreme Weather, Extreme Content: How Big Tech Enables Climate Disinformation In a World on the Brink | 2024 | [caad-2024-extreme-weather-extreme-content](records/caad-2024-extreme-weather-extreme-content.json) |
 | [Fossil Fuel Emitters and Climate Change: Unpacking the Governance Activities of Large Oil and Gas Companies](https://doi.org/10.1080/09644016.2017.1320832) | 2017 | [doi-10-1080-09644016-2017-1320832](records/doi-10-1080-09644016-2017-1320832.json) |
+| [Fossil fuel feuds and the ICJ Advisory Opinion on Climate Change](https://doi.org/10.1111/reel.70053) | 2026 | [doi-10-1111-reel-70053](records/doi-10-1111-reel-70053.json) |
 | [Fossil fuel-linked entities across three tiers](https://images.transparencycdn.org/images/Fossil-Fuel-Linked-entities.pdf) | 2026 | [transparencycdn-fossil-fuel-linked-entities](records/transparencycdn-fossil-fuel-linked-entities.json) |
 | Heads They Win, Tails We Lose: How Corporations Corrupt Science at the Public's Expense | 2012 | [ucs-2012-heads-they-win-tails-we-lose](records/ucs-2012-heads-they-win-tails-we-lose.json) |
 | [How corruption undermines global climate efforts](https://www.transparency.org/en/news/how-corruption-undermines-global-climate-efforts) | 2025 | [ti-2025-corruption-undermines-climate](records/ti-2025-corruption-undermines-climate.json) |
@@ -227,15 +243,21 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [World's worst climate denial groups, climate policy obstructors, and fossil fuel PR firms granted access to COP28](https://www.desmog.com/2023/12/01/mapped-big-ags-routes-to-influence-at-cop28/) | 2023 | [desmog-mapped-big-ags-routes-to-influence-at-cop28](records/desmog-mapped-big-ags-routes-to-influence-at-cop28.json) |
 | [“Carbon Bombs” - Mapping key fossil fuel projects](https://doi.org/10.1016/j.enpol.2022.112950) | 2022 | [doi-10-1016-j-enpol-2022-112950](records/doi-10-1016-j-enpol-2022-112950.json) |
 
-### To read (3)
+### To read (9)
 
 | Source | Year | Id |
 |---|---|---|
+| [Competing axes of power in the global plastics treaty: Understanding the politics of progress and setbacks in negotiating a high-ambition ag](https://doi.org/10.1016/j.marpol.2025.106820) | 2025 | doi-10-1016-j-marpol-2025-106820 |
+| [COP28: Loss and damage, fossil fuels and the limits of climate diplomacy](https://doi.org/10.1371/journal.pclm.0000351) | 2024 | doi-10-1371-journal-pclm-0000351 |
 | [Defeating Kyoto: the conservative movement's impact on US policy](https://doi.org/10.1525/sp.2003.50.3.348) |  | doi-10-1525-sp-2003-50-3-348 |
+| [Fossil fuel phaseout, renewable energy, and just transition discourse at COP26 and COP28: A discourse network analysis of Instagram posts](https://doi.org/10.1016/j.erss.2026.104724) | 2026 | doi-10-1016-j-erss-2026-104724 |
+| [History of Climate Change Negotiations and the Arab Countries The Case of Egypt](http://hdl.handle.net/10938/21143) | 2018 | handle-21143 |
 | [InfluenceMap: Big Oil's agenda on climate change 2022](https://influencemap.org/report/Big-Oil-s-Agenda-on-Climate-Change-2022-19585) |  | influencemap-big-oil-s-agenda-on-climate-change-2022-19585 |
 | [Strategic responses to climate change: multinationals in the oil industry](https://doi.org/10.2202/1469-3569.1042) | 2002 | doi-10-2202-1469-3569-1042 |
+| [The oil endgame: Strategies of oil exporters in a carbon-constrained world](https://doi.org/10.1016/j.envsci.2015.08.004) | 2015 | doi-10-1016-j-envsci-2015-08-004 |
+| [Where You Stand Depends on What You Sell – Saudi Arabia’s Obstructionism in the UNFCCC 2012-2018](https://hdl.handle.net/11250/2611866) | 2019 | handle-2611866 |
 
-### No file yet (26)
+### No file yet (28)
 
 | Source | Year | Id |
 |---|---|---|
@@ -243,10 +265,12 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [cbc-oilsands-executives-cop-28-carbon-capture-1-7044163](https://www.cbc.ca/news/canada/calgary/oilsands-executives-cop-28-carbon-capture-1.7044163) |  | cbc-oilsands-executives-cop-28-carbon-capture-1-7044163 |
 | [CDP: Carbon Majors report (100 companies)](https://www.cdp.net/en/articles/media/new-report-shows-just-100-companies-are-source-of-over-70-of-emissions) |  | cdp-new-report-shows-just-100-companies-are-source-of-over-70-of-emiss |
 | [Climate change and the oil industry: common problem different strategies](https://doi.org/10.7228/manchester/9780719065583.001.0001) |  | doi-10-7228-manchester-9780719065583-001-0001 |
+| [Climate Obstruction Across the Global South](https://doi.org/10.1093/oso/9780197787144.003.0008) | 2025 | doi-10-1093-oso-9780197787144-003-0008 |
 | [climate-lobbying-2022-global-standard-responsible-climate-lobbying-app](https://climate-lobbying.com/wp-content/uploads/2022/03/2022_global-standard-responsible-climate-lobbying_APPENDIX.pdf) |  | climate-lobbying-2022-global-standard-responsible-climate-lobbying-app |
 | [climate-lobbying-home](https://climate-lobbying.com/) |  | climate-lobbying-home |
 | [Do banks fuel climate change?](https://doi.org/10.1016/j.jfs.2022.101049) | 2022 | doi-10-1016-j-jfs-2022-101049 |
 | [documentcloud-4407192-global-climate-coalition-meeting-2001](https://www.documentcloud.org/documents/4407192-Global-Climate-Coalition-Meeting-2001) |  | documentcloud-4407192-global-climate-coalition-meeting-2001 |
+| [European Union Leadership on Phasing Out Fossil Fuels: Prospects and Perils](https://doi.org/10.1111/1758-5899.70270) | 2026 | doi-10-1111-1758-5899-70270 |
 | [google-edit-322e50](https://docs.google.com/spreadsheets/d/1irVXQGiYuiDjHm4tQjrMl0AFauuoyo1KW6jYiHW8i0I/edit?pli=1) |  | google-edit-322e50 |
 | [google-scholar-lookup-12d900](http://scholar.google.com/scholar_lookup?title=Electric+utilities+and+American+climate+policy%3A+Lobbying+by+expected+winners+and+losers&journal=Journal+of+Public+Policy&doi=10.1017%2FS0143814X15000033&volume=36&issue=2&pages=251-275&publication_year=2015&author=Kim%2CSE&author=Urpelainen%2CJ&author=Yang%2CJ) |  | google-scholar-lookup-12d900 |
 | [google-scholar-lookup-63eb6c](http://scholar.google.com/scholar_lookup?title=Disaggregating+and+explaining+corporate+political+activity%3A+domestic+and+foreign+corporations+in+national+politics&journal=Am+Polit+Sci+Rev&doi=10.2307%2F2586214&volume=94&pages=891-903&publication_year=2000&author=Hansen%2CWL&author=Mitchell%2CNJ) |  | google-scholar-lookup-63eb6c |
@@ -266,9 +290,42 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [priceofoil-big-oil-reality-check-2023](https://priceofoil.org/2023/05/25/big-oil-reality-check-2023/) |  | priceofoil-big-oil-reality-check-2023 |
 | [unpri-investor-expectations-on-corporate-climate-lobbying-en-gb](https://www.unpri.org/Uploads/i/k/t/Investor-Expectations-on-Corporate-Climate-Lobbying_en-GB.pdf) |  | unpri-investor-expectations-on-corporate-climate-lobbying-en-gb |
 
+## Q3
+
+### Read (10)
+
+| Source | Year | Id |
+|---|---|---|
+| [Adaptation in the UNFCCC: how the G77 & China shaped the agenda](https://doi.org/10.1007/s10784-025-09681-1) | 2025 | [doi-10-1007-s10784-025-09681-1](records/doi-10-1007-s10784-025-09681-1.json) |
+| [AOSIS in the UNFCCC negotiations: from unity to fragmentation?](https://doi.org/10.1080/14693062.2012.692205) | 2012 | [doi-10-1080-14693062-2012-692205](records/doi-10-1080-14693062-2012-692205.json) |
+| [Coalitions in the Climate Change Negotiations](https://sciencespo.hal.science/hal-03409340v1/file/LIEPP-PB-55-Klock.pdf) | 2026 | [hal-liepp-pb-55-klock](records/hal-liepp-pb-55-klock.json) |
+| [Establishing a Pacific Voice in the Climate Change Negotiations](https://doi.org/10.22459/npd.12.2015.17) | 2015 | [doi-10-22459-npd-12-2015-17](records/doi-10-22459-npd-12-2015-17.json) |
+| [In search of common ground: Exploring value networks at the UNFCCC climate change talks](https://doi.org/10.1017/nws.2026.10027) | 2026 | [doi-10-1017-nws-2026-10027](records/doi-10-1017-nws-2026-10027.json) |
+| [Institutional roots of international alliances: Party groupings and position similarity at global climate negotiations](https://doi.org/10.1007/s11558-022-09470-4) | 2022 | [doi-10-1007-s11558-022-09470-4](records/doi-10-1007-s11558-022-09470-4.json) |
+| [International climate framework in the making: the role of the BASIC countries in the negotiations towards the Paris Agreement](http://repositorio.ual.pt/bitstream/11144/2787/3/en_vol7_n2_art8.pdf) | 2016 | [ual-en-vol7-n2-art8](records/ual-en-vol7-n2-art8.json) |
+| [Membership-linked issue specialization within the G77 in UN climate negotiations](https://doi.org/10.1007/s44274-026-01095-3) | 2026 | [doi-10-1007-s44274-026-01095-3](records/doi-10-1007-s44274-026-01095-3.json) |
+| [Negotiating solidarity? The G77 through the prism of climate change negotiations](https://doi.org/10.1080/14781158.2011.601853) | 2011 | [doi-10-1080-14781158-2011-601853](records/doi-10-1080-14781158-2011-601853.json) |
+| [Strange Bedfellows: What Really Defines Coalitions in International Climate Change Negotiations?](https://doi.org/10.30958/ajss.2-2-4) | 2015 | [doi-10-30958-ajss-2-2-4](records/doi-10-30958-ajss-2-2-4.json) |
+
+### To read (4)
+
+| Source | Year | Id |
+|---|---|---|
+| [Coalitions in the Climate Change Negotiations (LIEPP Policy Brief, n°55)](https://doi.org/10.25647/liepp.pb.55) | 2021 | doi-10-25647-liepp-pb-55 |
+| [The construction of the South: developing countries, coalition formation and the UN climate change negotiations, 1988-2012](https://doi.org/10.5287/ora-ero6e0oo6) | 2013 | doi-10-5287-ora-ero6e0oo6 |
+| [The elephant in the room: The rise and role of India in the climate change negotiations](http://hdl.handle.net/11427/20287) | 2016 | handle-20287 |
+| [The narrative position of the Like-Minded Developing Countries in global climate negotiations](https://doi.org/10.4324/9780429316258-9) | 2020 | doi-10-4324-9780429316258-9 |
+
+### No file yet (2)
+
+| Source | Year | Id |
+|---|---|---|
+| [National interests and coalition positions on climate change: A text-based analysis](https://doi.org/10.1177/0192512120953530) | 2020 | doi-10-1177-0192512120953530 |
+| [“Special Circumstances” and the Politics of Climate Vulnerability: African Agency in the UN Climate Change Negotiations](https://doi.org/10.1177/0002039721991151) | 2021 | doi-10-1177-0002039721991151 |
+
 ## context
 
-### Read (126)
+### Read (131)
 
 | Source | Year | Id |
 |---|---|---|
@@ -292,12 +349,14 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Brokering Climate Action: The UNFCCC Secretariat between Parties and Non-Party Stakeholders](https://doi.org/10.1162/glep_a_00556) |  | [doi-10-1162-glep-a-00556](records/doi-10-1162-glep-a-00556.json) |
 | Brussels Lobby Planet: The Corporate Europe Observatory guide to the murky world of EU lobbying | 2017 | [ceo-2017-lobby-planet](records/ceo-2017-lobby-planet.json) |
 | [Brussels/Cologne, 15 July 2024 High time to act on enforcing lobbying rules Dear Commission President von der Leyen, Democracy at the heart ](https://transparency.eu/wp-content/uploads/2024/10/Open-letter-to-von-der-Leyen_final.pdf) | 2024 | [transparency-open-letter-to-von-der-leyen-final](records/transparency-open-letter-to-von-der-leyen-final.json) |
+| [Building Consensus in the UNFCCC](http://cdkn.org/wp-content/uploads/2013/06/Background-Paper-Tony-La-Vina-Consensus-building-in-the-UNFCCC.pdf) | 2013 | [cdkn-background-paper-tony-la-vina-consensus-building-in-the-unfccc](records/cdkn-background-paper-tony-la-vina-consensus-building-in-the-unfccc.json) |
 | [By invitation only: new TI EU report reveals EU courted US and select business interests in sustainability law deregulation](https://transparency.eu/by-invitation-only-policy-capture-and-the-eu-omnibus-i/) | 2026 | [transparency-by-invitation-only-policy-capture-and-the-eu-omnibus-i](records/transparency-by-invitation-only-policy-capture-and-the-eu-omnibus-i.json) |
 | [Challenging Climate Change: The Denial Countermovement (Chapter 10 in Climate Change and Society: Sociological Perspectives, eds. Riley E. D](https://doi.org/10.1093/acprof:oso/9780199356102.001.0001) | 2015 | [dunlap-2015-challenging-climate-change-denial](records/dunlap-2015-challenging-climate-change-denial.json) |
 | [Clearing the Air: Avoiding Conflicts of Interest Within the United Nations Framework Convention on Climate Change](https://doi.org/10.1093/jel/eqz015) | 2020 | [doi-10-1093-jel-eqz015](records/doi-10-1093-jel-eqz015.json) |
 | [Climate Action Network Position on Conflicts-of-interest and polluting industry obstruction of climate policy in the UNFCCC Process April 20](https://climatenetwork.org/wp-content/uploads/2020/11/can_position_on_conflicts_of_interest-2.pdf) | 2020 | [climatenetwork-can-position-on-conflicts-of-interest-2](records/climatenetwork-can-position-on-conflicts-of-interest-2.json) |
 | [Climate Change and the Oil Industry: Common Problems, Different Strategies](https://doi.org/10.1162/152638001317146372) | 2001 | [doi-10-1162-152638001317146372](records/doi-10-1162-152638001317146372.json) |
 | [Climate clubs: politically feasible and desirable?](https://doi.org/10.1080/14693062.2021.1967717) | 2021 | [falkner-2021-climate-clubs](records/falkner-2021-climate-clubs.json) |
+| [Climate Negotiations Under Scrutiny: Are UNFCCC COPs Up To the Challenge?](https://doi.org/10.1111/1758-5899.70172) | 2026 | [doi-10-1111-1758-5899-70172](records/doi-10-1111-1758-5899-70172.json) |
 | Climate Negotiations Under Scrutiny: Is UNFCCC Decision-Making Up to the Challenge? | 2025 | [petri-karlas-2025-climate-negotiations-under-scrutiny](records/petri-karlas-2025-climate-negotiations-under-scrutiny.json) |
 | [Climate Obstruction in Germany: Hidden in Plain Sight?](https://doi.org/10.1093/oso/9780197762042.003.0006) | 2024 | [doi-10-1093-oso-9780197762042-003-0006](records/doi-10-1093-oso-9780197762042-003-0006.json) |
 | [Climate obstruction in the Global South: Future research trajectories](https://doi.org/10.1371/journal.pclm.0000241) | 2023 | [doi-10-1371-journal-pclm-0000241](records/doi-10-1371-journal-pclm-0000241.json) |
@@ -327,6 +386,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Exchanging access goods for access: A comparative study of business lobbying in the European Union institutions](https://doi.org/10.1111/j.1475-6765.2004.00157.x) | 2004 | [doi-10-1111-j-1475-6765-2004-00157-x](records/doi-10-1111-j-1475-6765-2004-00157-x.json) |
 | [Exploring astroturf lobbying in the EU: The case of responsible energy citizen coalition](https://doi.org/10.1002/epa2.1086) | 2020 | [doi-10-1002-epa2-1086](records/doi-10-1002-epa2-1086.json) |
 | [February 28, 2017 Joint civil society submission regarding the Arrangements for Intergovernmental Meetings in-session workshop on opportunit](https://unfccc.int/files/parties_and_observers/application/pdf/855rev.pdf) | 2017 | [unfccc-855rev](records/unfccc-855rev.json) |
+| [Fertiliser, Big Meat and Biofuels Industry Among 260 Food Sector Lobbyists at COP31](https://www.desmog.com/2026/11/17/fertiliser-big-meat-and-biofuels-industry-among-260-food-sector-lobbyists-at-cop31/) | 2026 | [desmog-2026-food-lobbyists-cop31](records/desmog-2026-food-lobbyists-cop31.json) |
 | [Following the money: trade associations, political activity and climate change](https://doi.org/10.1007/s10584-022-03466-0) | 2022 | [doi-10-s10584-022-03466-0](records/doi-10-s10584-022-03466-0.json) |
 | [From collaboration to contestation? Perceptions of legitimacy and effectiveness in post-Paris climate governance](https://doi.org/10.1016/j.esg.2021.100115) | 2021 | [backstrand-2021-from-collaboration](records/backstrand-2021-from-collaboration.json) |
 | [From Power Elites to Influence Elites: Resetting Elite Studies for the 21st Century](https://doi.org/10.1177/0263276417715311) | 2017 | [wedel-2017-from-power-elites-influence](records/wedel-2017-from-power-elites-influence.json) |
@@ -367,6 +427,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | Reforming money politics to reduce environmental harm | 2025 | [williams-2025-reforming-money-politics-reduce](records/williams-2025-reforming-money-politics-reduce.json) |
 | [Regulating lobbying activities in the European Union: A voluntary club perspective](https://doi.org/10.1111/rego.12200) | 2018 | [doi-10-1111-rego-12200](records/doi-10-1111-rego-12200.json) |
 | [Regulatory capture's third face of power](https://doi.org/10.1093/ser/mwad002) | 2023 | [doi-10-1093-ser-mwad002](records/doi-10-1093-ser-mwad002.json) |
+| [RELEASE: Big Polluters at the COP31 climate talks / Kick Big Polluters Out](https://kickbigpollutersout.org/Big-Polluters-COP31) | 2026 | [kbpo-2026-big-polluters-cop31](records/kbpo-2026-big-polluters-cop31.json) |
 | [Rhetoric and frame analysis of ExxonMobil's climate change communications](https://doi.org/10.1016/j.oneear.2021.04.014) | 2021 | [doi-10-1016-j-oneear-2021-04-014](records/doi-10-1016-j-oneear-2021-04-014.json) |
 | Shell and corporate lobbying in the Rio+20 process | 2012 | [slob-2012-shell-corporate-lobbying-rio](records/slob-2012-shell-corporate-lobbying-rio.json) |
 | [Sources and Amplifiers of Climate Change Denial](https://doi.org/10.4337/9781789900408.00013) | 2020 | [dunlap-brulle-2020-sources-amplifiers-denial](records/dunlap-brulle-2020-sources-amplifiers-denial.json) |
@@ -374,6 +435,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Striving for No: Saudi Arabia in the Climate Change Regime](https://doi.org/10.1162/glep.2008.8.4.9) | 2008 | [doi-10-1162-glep-2008-8-4-9](records/doi-10-1162-glep-2008-8-4-9.json) |
 | [Swimming upstream: addressing fossil fuel supply under the UNFCCC](https://doi.org/10.1080/14693062.2018.1494535) | 2018 | [doi-10-1080-14693062-2018-1494535](records/doi-10-1080-14693062-2018-1494535.json) |
 | [Tactical Opposition: Obstructing Loss and Damage Finance in the United Nations Climate Negotiations](https://doi.org/10.1162/glep_a_00722) | 2023 | [doi-10-1162-glep-a-00722](records/doi-10-1162-glep-a-00722.json) |
+| [The Big Banks at the UNFCCC financing the climate crisis & violence / Kick Big Polluters Out](https://kickbigpollutersout.org/Big-Banks-COP30) |  | [kickbigpollutersout-big-banks-cop30](records/kickbigpollutersout-big-banks-cop30.json) |
 | The Big Con: How Big Polluters are advancing a "net zero" climate agenda to delay, deceive, and deny | 2021 | [corporate-accountability-2021-big-con](records/corporate-accountability-2021-big-con.json) |
 | [The Climate Establishment and the Structural Constraints of the Paris Partnerships Jessica Green (  jf.green@utoronto.ca ) University of To](https://link.springer.com/doi/10.1007/s10584-024-03730-5) | 2023 | [springer-s10584-024-03730-5](records/springer-s10584-024-03730-5.json) |
 | The COP That Was and Wasn't. A Legal Biography of COP 25 in Chile | 2024 | [madariaga-phd-thesis](records/madariaga-phd-thesis.json) |
@@ -398,6 +460,15 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Why do climate change negotiations stall? Scientific evidence and solutions for some structural problems](https://doi.org/10.1332/204378921X16431423735159) | 2023 | [frey-2023-why-do-climate-change](records/frey-2023-why-do-climate-change.json) |
 | [Why Do Only Some Chairs Act as Successful Mediators? Trust in Chairs of Global Climate Negotiations](https://doi.org/10.1093/isq/sqaa018) | 2020 | [doi-10-1093-isq-sqaa018](records/doi-10-1093-isq-sqaa018.json) |
 | [World's worst climate denial groups, climate policy obstructors, and fossil fuel PR firms granted access to COP28](https://www.desmog.com/2023/12/01/mapped-big-ags-routes-to-influence-at-cop28/) | 2023 | [desmog-mapped-big-ags-routes-to-influence-at-cop28](records/desmog-mapped-big-ags-routes-to-influence-at-cop28.json) |
+
+### To read (4)
+
+| Source | Year | Id |
+|---|---|---|
+| [COP28:A Consensus not an Agreement](http://hdl.handle.net/10938/24537) | 2024 | handle-24537 |
+| [Strengthening Global Climate Change Negotiations - Improving the Efficiency of the UNFCCC Process](https://doi.org/10.6027/an2012-902) | 2012 | doi-10-6027-an2012-902 |
+| [The Limits to Consensus-Based Decision-Making](https://digitalcommons.law.umaryland.edu/gelc/2012/july4_6A/4) | 2012 | umaryland-4 |
+| [The Problem with Consensus in the U.N. Framework Convention on Climate Change](http://journals.gmu.edu/PPPQ/article/viewFile/556/411) | 2014 | gmu-411 |
 
 ### No file yet (54)
 
@@ -460,7 +531,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 
 ## method
 
-### Read (98)
+### Read (102)
 
 | Source | Year | Id |
 |---|---|---|
@@ -470,6 +541,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Ad hoc coalitions in the U.S. energy sector: Case studies in the gas, oil, and coal industries](https://doi.org/10.1017/bap.2018.18) | 2018 | [doi-10-1017-bap-2018-18](records/doi-10-1017-bap-2018-18.json) |
 | [Advancing the Empirical Research on Lobbying](https://doi.org/10.3386/w19698) | 2013 | [doi-10-3386-w19698](records/doi-10-3386-w19698.json) |
 | [Advocating inaction: a historical analysis of the Global Climate Coalition](https://doi.org/10.1080/09644016.2022.2058815) | 2023 | [doi-10-1080-09644016-2022-2058815](records/doi-10-1080-09644016-2022-2058815.json) |
+| [An NLP-based novel approach for assessing national influence in clause dissemination across bilateral investment treaties](https://doi.org/10.1371/journal.pone.0298380) | 2024 | [doi-10-1371-journal-pone-0298380](records/doi-10-1371-journal-pone-0298380.json) |
 | [APSR Submission Template APSR Submission Template APSR Submission Template APSR Submission Template APSR Submission Template APSR Submission](http://journals.sagepub.com/doi/10.1177/00491241221122317) | 2022 | [sagepub-00491241221122317](records/sagepub-00491241221122317.json) |
 | [Augmenting the Italian Third Sector registry using non-profit organisations’ websites](https://doi.org/10.4995/carma2024.2024.17830) | 2024 | [doi-10-4995-carma2024-2024-17830](records/doi-10-4995-carma2024-2024-17830.json) |
 | [Automated Annotation with Generative AI Requires Validation Nicholas Pangakis∗, Samuel Wolken†, and Neil Fasching‡ arXiv:2306.00176v1 [cs.CL](http://arxiv.org/pdf/2306.00176) | 2023 | [arxiv-2306-00176-2](records/arxiv-2306-00176-2.json) |
@@ -516,6 +588,7 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Methodology FAQ_Banking on Climate Chaos 2026](https://www.bankingonclimatechaos.org/methodology-2026) |  | [bankingonclimatechaos-methodology-2026](records/bankingonclimatechaos-methodology-2026.json) |
 | [Microsoft Word - Augmented_SMR_final_preprint.docx](http://journals.sagepub.com/doi/10.1177/00491241221134526) | 2022 | [sagepub-00491241221134526](records/sagepub-00491241221134526.json) |
 | [Modeling Legal Reasoning: LM Annotation at the Edge of Human Agreement Rosamond Thalken 1 Edward H. Stiglitz 2 David Mimno 1 Matthew Wilkens](https://dx.doi.org/10.18653/v1/2023.emnlp-main.575) | 2023 | [doi-10-18653-v1-2023-emnlp-main-575](records/doi-10-18653-v1-2023-emnlp-main-575.json) |
+| [More than Word Cooccurrence: Exploring Support and Opposition in International Climate Negotiations with Semantic Parsing](https://hal.archives-ouvertes.fr/hal-01326692/file/636_Paper.pdf) | 2026 | [archives-ouvertes-636-paper](records/archives-ouvertes-636-paper.json) |
 | [MRR 9.1 Apr14](https://climateaccountability.org/wp-content/uploads/2020/12/MRR-9.1-Apr14R.pdf) | 2014 | [climateaccountability-mrr-9-1-apr14r](records/climateaccountability-mrr-9-1-apr14r.json) |
 | [NACE Rev. 2.1 - Statistical classification of economic activities in the European Union](https://ec.europa.eu/eurostat/documents/3859598/21633320/KS-GQ-24-007-EN-N.pdf) | 2025 | [europa-ks-gq-24-007-en-n](records/europa-ks-gq-24-007-en-n.json) |
 | [Navigating climate policy: The influence of lobbying trends and narratives in Europe](https://doi.org/10.1016/j.envsci.2024.103974) | 2025 | [errichiello-2025-navigating-climate-policy-influence](records/errichiello-2025-navigating-climate-policy-influence.json) |
@@ -529,8 +602,10 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [Open-source LLMs for text annotation: a practical guide for model setting and fine-tuning](https://doi.org/10.1007/s42001-024-00345-9) | 2024 | [doi-10-1007-s42001-024-00345-9](records/doi-10-1007-s42001-024-00345-9.json) |
 | [Our methodology for the COP27 fossil fuel lobbyists analysis](https://globalwitness.org/en/campaigns/fossil-fuels/our-methodology-for-the-cop27-fossil-fuel-lobbyists-analysis/) |  | [globalwitness-our-methodology-for-the-cop27-fossil-fuel-lobbyists-anal](records/globalwitness-our-methodology-for-the-cop27-fossil-fuel-lobbyists-anal.json) |
 | [Overview](https://ec.europa.eu/eurostat/web/nace/overview) |  | [europa-overview-2](records/europa-overview-2.json) |
+| [Participation, Cooperation and Conflict in UN Climate Negotiations](https://doi.org/10.1038/s41597-025-06262-4) | 2025 | [doi-10-1038-s41597-025-06262-4](records/doi-10-1038-s41597-025-06262-4.json) |
 | [Partners for the climate? How and why EU Delegations engage with civil society organisations in climate diplomacy](https://doi.org/10.1080/07036337.2025.2532423) | 2025 | [doi-10-1080-07036337-2025-2532423](records/doi-10-1080-07036337-2025-2532423.json) |
 | Power Politics: Emerging insights into climate lobbying in Scotland | 2025 | [ti-uk-2025-scottish-climate-lobbying](records/ti-uk-2025-scottish-climate-lobbying.json) |
+| [Progress on climate action: a multilingual machine learning analysis of the global stocktake](https://link.springer.com/content/pdf/10.1007/s10584-023-03649-3.pdf) | 2024 | [springer-s10584-023-03649-3](records/springer-s10584-023-03649-3.json) |
 | Quo Vadis COP? Future Arrangements for Intergovernmental Meetings under the UNFCCC – Settled and Fit for Purpose | 2021 | [muller-2021-quo-vadis-cop](records/muller-2021-quo-vadis-cop.json) |
 | [Record number of fossil fuel lobbyists get access to Cop28 climate talks](https://www.theguardian.com/environment/2023/dec/05/record-number-of-fossil-fuel-lobbyists-get-access-to-cop28-climate-talks) | 2023 | [theguardian-record-number-of-fossil-fuel-lobbyists-get-access-to-cop28](records/theguardian-record-number-of-fossil-fuel-lobbyists-get-access-to-cop28.json) |
 | [response to fossil fuel lobbyist queries](https://kickbigpollutersout.org/sites/default/files/2025-11/KBPO%E2%80%99s%20fossil%20fuel%20lobbyist%20research-%20Method%20and%20FAQ%E2%80%99s.pdf) | 2025 | [kbpo-2025-lobbyist-method-faq](records/kbpo-2025-lobbyist-method-faq.json) |
@@ -563,7 +638,14 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [When Better Codebooks Are Not Enough: Predictive Performance and Behavioral Reliability in LLM Political Event Coding](https://doi.org/10.48550/arxiv.2606.06781) | 2026 | [doi-10-48550-arxiv-2606-06781](records/doi-10-48550-arxiv-2606-06781.json) |
 | When Diversity Works: The Effects of Coalition Composition on the Success of Lobbying Coalitions | 2019 | [junk-2019-when-diversity-works](records/junk-2019-when-diversity-works.json) |
 
-### No file yet (42)
+### To read (2)
+
+| Source | Year | Id |
+|---|---|---|
+| [Inside and outside the climate negotiations: Contrasting networks of conference diplomacy reporting and media perception](https://doi.org/10.7892/boris.141802) | 2019 | doi-10-7892-boris-141802 |
+| [It is Not as Bad as it Looks: Comparing Countries' Cooperation on Climate Change Inside and Outside the UNFCCC Negotiations](https://doi.org/10.7892/boris.141801) | 2019 | doi-10-7892-boris-141801 |
+
+### No file yet (46)
 
 | Source | Year | Id |
 |---|---|---|
@@ -604,11 +686,15 @@ The read sources of each topic by kind, as recorded in the ledger (`source_type`
 | [KBPO’s fossil fuel lobbyist research: Method and FAQ’s / Kick Big Polluters Out](https://kickbigpollutersout.org/Method-FAQs) |  | kickbigpollutersout-method-faqs |
 | [Large Language Models Outperform Expert Coders and Supervised Classifiers at Annotating Political Social Media Messages](https://doi.org/10.1177/08944393241286471) | 2024 | doi-10-1177-08944393241286471 |
 | [lobbymap-ch1](https://lobbymap.org/briefing/CH1) |  | lobbymap-ch1 |
+| [Main Act or Side Show? Model Agreements by International Institutions and Their Reuse in Investment Treaty Texts](https://doi.org/10.1093/jiel/jgac044) | 2022 | doi-10-1093-jiel-jgac044 |
 | [nih-37463210-2](https://www.ncbi.nlm.nih.gov/pubmed/37463210) |  | nih-37463210-2 |
 | [nih-38177494](https://www.ncbi.nlm.nih.gov/pubmed/38177494) |  | nih-38177494 |
 | [nih-843571](https://www.ncbi.nlm.nih.gov/pubmed/843571) |  | nih-843571 |
 | [opensecrets-summary-3aa013](https://www.opensecrets.org/federal-lobbying/industries/summary?cycle=2022&id=E01) |  | opensecrets-summary-3aa013 |
+| [Sense and similarity: automating legal text comparison](https://doi.org/10.4337/9781788977456.00006) | 2020 | doi-10-4337-9781788977456-00006 |
 | The Carbon Majors Database: 2023 Data Update | 2025 | influencemap-2025-carbon-majors-2023-update |
+| [The Future in the Past? The Replication of Existing Treaty Language in the Making of the ILC’s Draft Articles on Crimes against Humanity](https://doi.org/10.1093/ejil/chad024) | 2023 | doi-10-1093-ejil-chad024 |
+| [Treaty influencers: a computational analysis of the development of international investment law](https://doi.org/10.1093/jiel/jgad029) | 2023 | doi-10-1093-jiel-jgad029 |
 
 ## unsorted
 

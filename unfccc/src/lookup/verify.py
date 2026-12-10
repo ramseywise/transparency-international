@@ -7,7 +7,7 @@ label, rule and reason against the codebook's list. It changes no record. It wri
 it found to `verify.json` beside the records, for a person to read.
 
     uv run python -I -m lookup.verify --evidence <folder> [--classified <folder>]
-                                      [--codebook unfccc/docs/codebook.md]
+                                      [--codebook unfccc/docs/delegates/codebook.md]
 
 A record is one JSON file per organisation, the same file name in both folders.
 """
@@ -23,7 +23,7 @@ import httpx
 from web import pages
 from web.pages import normalise
 
-from . import checks, codebook, registries
+from . import checks, codebook, page_cache, registries
 
 # Labels that state no fact about the organisation, so need no source of their own.
 NO_SOURCE_NEEDED = {"unknown", "not_applicable", "none"}
@@ -219,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     cb = codebook.load(a.codebook, draft=True) if a.codebook else None
     with registries.client() as http:
         result = verify(a.evidence, a.classified if cb else None, cb, http,
-                        cache=a.evidence.parent / "pages")
+                        cache=page_cache.choose(a.evidence.parent))
     out = a.evidence.parent / "verify.json"
     out.write_text(json.dumps({"checked": pages.today(), "records": result}, indent=1,
                               ensure_ascii=False))

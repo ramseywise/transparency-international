@@ -1,0 +1,222 @@
+{
+ "id": "doi-10-1093-isq-sqab045",
+ "citation": {
+  "authors": [
+   "Paula Castro",
+   "Marlene Kammerer"
+  ],
+  "year": 2021,
+  "title": "The institutionalization of a cleavage: How differential treatment affects state behavior in the climate negotiations",
+  "venue_or_publisher": "International Studies Quarterly 65(3), September 2021. The PDF held is the accepted (author manuscript) version with supplementary information appended (63 pages), not the published layout. Page numbers below are those of this manuscript.",
+  "doi_or_url": "https://doi.org/10.1093/isq/sqab045",
+  "type": "journal article (accepted manuscript)",
+  "peer_reviewed": "yes"
+ },
+ "question": "Whether the Annex I / non-Annex I split under the UNFCCC polarized the climate negotiations, and through which mechanism: socialization through material incentives, or formation of a group identity (the 'constructed peer group' hypothesis).",
+ "data": "An original dataset of pairwise cooperative and conflictual interactions between countries and coalitions, hand-coded from the IISD Earth Negotiation Bulletin (ENB) summaries of all UNFCCC negotiations from 1995 to 2013. The regression sample is 58,461 negotiation events (Table A6 lists 62,097 observations before missing values). Country-level controls come from the World Bank, US EIA, UN and other sources. The dataset is on Harvard Dataverse (Castro 2017).",
+ "method": "Four coders coded ENB summaries by hand. Cooperative behaviour was speaking on behalf of, supporting or agreeing with another party. Conflictual behaviour was delaying, opposing or criticizing. Topics were coded too. Intercoder reliability (Cohen's kappa) was 0.90 to 0.98. The authors fitted a Relational Events Model (Lerner et al. 2013) with a type model (cooperative or conflictual), logit and linear probability, and a rate model. Network statistics (reciprocity, transitivity, degree, similarity) and country and dyad controls were included. Robustness checks include sensitivity analysis for omitted variable bias (Cinelli and Hazlett).",
+ "definitions": [
+  {
+   "term": "Annex I / non-Annex I",
+   "definition": "The Convention's two groups: Annex I countries have binding greenhouse gas reduction and reporting commitments, and non-Annex I countries have none. Annex I lists the countries expected to lead, mostly OECD members and economies in transition.",
+   "quote": "The Annex I of the Convention listed the countries expected to take the lead in addressing climate change, including most of the OECD member states and the economies in transition.",
+   "page": 3
+  },
+  {
+   "term": "Differential treatment as classification",
+   "definition": "Differential treatment is conceptualised as a classification of countries into roles, which shapes relations between them.",
+   "quote": "Differential treatment can be conceptualized as such a classification that, in turn, shapes relations between countries.",
+   "page": 5
+  },
+  {
+   "term": "Relational event",
+   "definition": "An event is a tuple of sender, target, event type and time. Senders and targets are countries and coalitions. The type is cooperative (1) or conflictual (0).",
+   "quote": "In our dataset, senders and targets are the countries and coalitions involved in the UNFCCC climate negotiations.",
+   "page": 10
+  },
+  {
+   "term": "Friends / enemies (network)",
+   "definition": "Two countries are 'friends' when they share a cooperative negotiation event, whichever direction it runs. 'Enemies' are involved in conflictual events.",
+   "quote": "two countries are defined as friends when they engage in a common cooperative negotiation event regardless of the direction of the interaction.",
+   "page": 13
+  },
+  {
+   "term": "Network ties (figures)",
+   "definition": "A cooperative tie means at least 50 cooperative interactions between two actors in 1995-2013. A conflictual tie means at least 15 conflictual interactions.",
+   "quote": "A tie means that two actors had at least 15 conflictual interactions in all negotiations from 1995-2013.",
+   "page": 17
+  },
+  {
+   "term": "Socialization",
+   "definition": "Quoted from the literature: the process by which states internalize norms arising elsewhere in the international system.",
+   "quote": "process by which states internalize norms arising elsewhere in the international system",
+   "page": 5
+  },
+  {
+   "term": "Coalition membership (coding)",
+   "definition": "'Coalition member' marks interactions between a coalition and one of its members. 'Same coalition' marks two members of the same coalition. The G77 is excluded from this control because it overlaps strongly with non-Annex I. The example uses AOSIS.",
+   "quote": "Note that we exclude the G77 from this control given the strong overlap between G77 and non-Annex I.",
+   "page": 15
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "Cooperation and conflict between parties (position alignment)",
+   "indicator": "ENB-reported statements coded as cooperative (speaking on behalf of, supporting, agreeing) or conflictual (delaying, opposing, criticizing).",
+   "quote": "we distinguished between cooperative behavior (speaking on behalf of, supporting, or agreeing with one another) and conflictual behavior (delaying, opposing or criticizing positions or statements).",
+   "page": 9
+  },
+  {
+   "concept": "Fossil fuel interests of a state",
+   "indicator": "Fossil fuel rents as a control variable (rents from coal, oil and natural gas production, % of GDP). Sources are World Bank, US EIA, REEEP, NREL and Ross and Mahdavi 2015. The paper uses it as one 'issue-specific material interest'.",
+   "quote": "Rents from coal, oil and natural gas production in sender country (% of GDP).",
+   "page": 38
+  },
+  {
+   "concept": "Issue-specific material interests",
+   "indicator": "Climate vulnerability (ND-Gain), forest area and fossil fuel-related rents.",
+   "quote": "To reflect issue-specific material interests we also include an indicator of vulnerability to climate change (the ND-Gain index), a measure of a country’s forest area (given that forests can be used to sequester carbon), and a measure of fossil fuel-related rents.",
+   "page": 15
+  },
+  {
+   "concept": "Negotiation power",
+   "indicator": "Logged population.",
+   "quote": "country size (logged population) is used to capture the role of country power resources in influencing the negotiations",
+   "page": 15
+  },
+  {
+   "concept": "Negotiating skill of delegation",
+   "indicator": "Dummy for English as national or official language.",
+   "quote": "Dummy variables indicating whether the country’s national or official language is English are included to model the delegation’s negotiation skills",
+   "page": 15
+  },
+  {
+   "concept": "Coalition-level attributes",
+   "indicator": "Country-level variables averaged across coalition members (population summed).",
+   "quote": "Since country coalitions are included as additional actors, we generate values for the respective variables by calculating the averages across their members.",
+   "page": 15
+  },
+  {
+   "concept": "Socialization over time",
+   "indicator": "Reciprocity and transitivity (closed cooperative triads) within and between groups, used as proxies for social capital and socialization.",
+   "quote": "reciprocity and transitivity (measured as the closing of cooperative triads) evolve by group membership.",
+   "page": 45
+  },
+  {
+   "concept": "Group identity / peer group",
+   "indicator": "Both countries in the same annex (dummy 'group membership'). The base category is different annexes.",
+   "quote": "the variable group membership is used to test Hypothesis 1. The variable is set up so that its base category indicates that both countries in the dyad are members of different annexes",
+   "page": 18
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Countries are substantively more likely to cooperate with a country in the same Annex group than with one in the other group (constructed peer group hypothesis supported).",
+   "quote": "countries are substantively more likely to cooperate with a country from the same group than with one from the other group.",
+   "page": 4
+  },
+  {
+   "claim": "Predicted probability of cooperation rises by 7 to 27 per cent for same-Annex pairs, depending on group and topic.",
+   "quote": "the predicted probability of cooperation increases by seven to 27 per cent for members of the same",
+   "page": 18
+  },
+  {
+   "claim": "In the cooperative network, only the EU and the US act as brokers between Annex I and non-Annex I (with the G77/China and AOSIS). Conflict arises most often across the divide.",
+   "quote": "From Annex I, only the European Union and the United States act as brokers and interact cooperatively with key members of the non-Annex I group",
+   "page": 16
+  },
+  {
+   "claim": "Non-Annex I cooperation is more likely on mitigation topics, so shared privilege binds a heterogeneous group. For Annex I, mitigation is not the main incentive.",
+   "quote": "in the non-Annex I group, which is the net beneficiary of privileges, cooperation is more likely when discussions concern mitigation.",
+   "page": 23
+  },
+  {
+   "claim": "The evidence does not strongly support socialization as the driver. Group effects show no systematic trend over time, and reciprocity and transitivity rise both within and between groups.",
+   "quote": "the evolution of reciprocity and transitivity in the climate negotiations network does not lend strong support for the hypothesis that socialization is an important mechanism driving the peer group effect.",
+   "page": 45
+  },
+  {
+   "claim": "Annex I countries are more homogeneous than non-Annex I countries on structural characteristics including fossil fuel rents. Fossil rents have a negative coefficient on cooperation in the reported models (sender and target).",
+   "quote": "Annex I countries are more homogeneous than non-Annex I countries with respect to several structural characteristics, including CO2 emissions, democracy, vulnerability, forest area, and fossil fuel rents",
+   "page": 24,
+   "quote_check": "found on a different page; check the page against the PDF before use"
+  },
+  {
+   "claim": "The results hold under a sensitivity analysis: a confounder five times as strong as same-coalition membership would not change the Annex I effect.",
+   "quote": "a confounder that is five times as strong as this covariate would not affect the estimated effect of being together in Annex I on cooperative negotiation behavior",
+   "page": 53
+  }
+ ],
+ "limitations": [
+  {
+   "point": "ENB gives only summarised discussions, so it is hard to know what was not reported.",
+   "stated_by_authors": true,
+   "quote": "they simply present a summarized version of the discussions, and it is difficult to establish what was not reported.",
+   "page": 9
+  },
+  {
+   "point": "ENB generally covers only meetings open to observers. Closed-meeting statements are not attributed to any party.",
+   "stated_by_authors": true,
+   "quote": "whenever they cover closed meetings, the statements are not attributed to any particular party.",
+   "page": 9
+  },
+  {
+   "point": "No counterfactual (no groups) is observable, so the causal claim rests on controls. Unobserved confounders are possible, tested with a sensitivity analysis.",
+   "stated_by_authors": true,
+   "quote": "there might still be unobserved confounders that are correlated with both annex membership and cooperative behavior.",
+   "page": 52
+  },
+  {
+   "point": "The process is open to outside influence, including NGOs and lobby groups in delegations. This is context for the authors' scope and is not modelled.",
+   "stated_by_authors": true,
+   "quote": "NGOs and lobby groups have access to the negotiations both as observers and in national delegations",
+   "page": 24
+  },
+  {
+   "point": "The study covers 1995 to 2013 only, so it does not reach later negotiations after the 2015 Paris Agreement's self-differentiation. The period is a scope fact from the data description, not a stated limitation.",
+   "stated_by_authors": false,
+   "quote": "coded from negotiation summaries between 1995 and 2013",
+   "page": 1
+  },
+  {
+   "point": "The outcome is cooperative versus conflictual interaction between parties, not whether a party's position appears in a decision text. It does not measure bargaining success, obstruction or consensus-blocking. This is the reader's note, not the authors' statement.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Castro 2017 dataset, Harvard Dataverse",
+   "what_it_is": "The authors' public hand-coded dataset of cooperative and conflictual interactions between countries and coalitions, coded from ENB 1995-2013.",
+   "page": 32
+  },
+  {
+   "name": "IISD Earth Negotiation Bulletin 1995-2013",
+   "what_it_is": "The source of the coding: daily reports of UNFCCC negotiations.",
+   "page": 9
+  },
+  {
+   "name": "Table A7 (supplementary information)",
+   "what_it_is": "Membership lists of Annex I and non-Annex I (not in the pages read).",
+   "page": 3
+  },
+  {
+   "name": "Fossil rents variable sources",
+   "what_it_is": "World Bank 2016, US EIA 2018, REEEP 2013, NREL 2016, Ross and Mahdavi 2015 via Teorell et al. 2018. These supply the fossil fuel rents (% of GDP) indicator.",
+   "page": 38
+  }
+ ],
+ "relevant_to": [
+  "Q2",
+  "Q3",
+  "method: coding observer reports (ENB)"
+ ],
+ "pages_read": "Chunk file coverage.note: \"selected by code: 39 of 267 passages, 3998 of 22920 words, from pages 1, 3-5, 8-10, 13, 15-18, 21, 23-25, 32-33, 37, 45, 48, 52-53, 58, 62-63 of 63; chosen for definitions, indicators, method, findings and limitations; the rest was not read\". Full-text searches: fossil, consensus, obstruct, limitation, defin, we define, defined as, coalition, G77, OPEC, Umbrella, LMDC, rents, caveat, generaliz, polariz, self-differentiation. I read the matching passages on pp. 9, 15-16 (coalition coding, footnotes 9-11, network ties), 24 (Annex I homogeneity, fossil rents), and 38 (fossil rents variable definition and sources). The terms obstruct, OPEC, Umbrella and LMDC returned no matches. The word consensus appears once, as a literature comment that tit-for-tat exchanges raise the likelihood of reaching a consensus; the consensus rule is not discussed. The paper has no discussion of bargaining success, text reuse, brackets or draft texts, and no section headed limitations beyond the ENB data caveat on p. 9.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

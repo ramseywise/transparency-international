@@ -1,0 +1,409 @@
+{
+ "id": "doi-10-1093-jiel-jgad029",
+ "title": "Journal of International Economic Law, 2023, 26, 500–524 DOI: https://doi.org/10.1093/jiel/jgad029 Advance Access Publication Date: 6 September 2023 Original Article Treaty influencers: a computationa",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1093/jiel/jgad029",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 35,
+  "passages_total": 105,
+  "words_given": 3999,
+  "words_total": 11523,
+  "pages_given": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   16,
+   17,
+   22,
+   23,
+   25
+  ],
+  "pages_total": 25,
+  "note": "selected by code: 35 of 105 passages, 3999 of 11523 words, from pages 1-3, 5-6, 8-12, 14, 16-17, 22-23, 25 of 25; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "opening"
+   ],
+   "text": "Journal of International Economic Law, 2023, 26, 500–524 DOI: https://doi.org/10.1093/jiel/jgad029 Advance Access Publication Date: 6 September 2023 Original Article Treaty influencers: a computational analysis of the development of international investment law Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 Runar Hilleren Lie* ABSTR ACT This article uses computational methods to analyse the development of the international investment law regime, seeking to understand how, when, and by whom change in treaty language occurs. The study uses a novel computational method to explore the influence of different states on the language of international investment treaties and the spread of language patterns. The analysis reveals a hegemony of Western European, rather than North American influence, and further highlights a clear early mover advantage for obtaining language spread. The article discusses the implications of these findings for the investment treaty system, particularly the limited impact of hard negotiating power compared to early entrance and convincing legal language."
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "opening"
+   ],
+   "text": "INTRODUCTION With more than 3000 treaties and tens of thousands of treaty provisions, international investment agreements present a fascinating puzzle. From a distance, they appear relatively homogenous, however up close, treaties exhibit considerable heterogeneity. While recent computational research shows significant reproduction, recycling, and reuse of old treaty provisions in subsequent treaties,1 the corpus of newer treaties is not without innovation or evolution.2 The basic principles remain the same, yet the balance between states’ regulatory autonomy and investor protection is constantly under (re)negotiation,3 as underscored by the ongoing debates on legal"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "findings",
+    "opening"
+   ],
+   "text": "* Post-Doctoral Research Fellow, Department of Public and International Law, Faculty of Law, University of Oslo, Oslo, Norway. For helpful comments, I thank Wolfgang Alschner, Michael Waibel, Malcolm Langford, Carl Henrik Knudsen, the anonymous reviewers, and the Editorial board. This work was partly supported by the Research Council of Norway through its Centres of Excellence funding scheme, project number 223274 and the Responses to the legitimacy crisis of international investment law (LEGINVEST) Project Grant Number 276009. See, e.g. Wolfgang Alschner and Dmitriy Skougarevskiy, ‘Mapping the Universe of International Investment Agreements’ 1 (2016) 19 Journal of International Economic Law, 561."
+  },
+  {
+   "chunk": 4,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "lists_and_datasets"
+   ],
+   "text": "© The Author(s) 2023. Published by Oxford University Press. This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial License (https://creativecommons.org/licenses/by-nc/4.0/), which permits non-commercial re-use, distribution, and reproduction in any medium, provided the original work is properly cited. For commercial re-use, please contact journals.permissions@oup.com"
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Treaty Influencers: a Computational Analysis of the Development of International Investment Law • 501 and policy reform processes in the shadow of the so-called legitimacy crisis.4 Moreover, and central to this article, there is an ongoing scholarly debate as to which states have shaped hegemonically the current regime and to what extent treaties reflect existing power asymmetries or the results of open negotiations.5"
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "The purpose of this paper is to analyse the evolution in the legal instruments that make up the international investment law (IIL) regime, in order to understand how, when, and, especially, through whom change occurs. Using a detailed full-text analysis of 70,000 clauses across 3000 investment treaties, I use computational methods, especially machine learning, topic modelling, network analysis, and deep learning, to analyse the nature of states’ influence on the language of international investment treaty law (ITL). The study extends and challenges existing empirical research on treaty development by tracing the development and dispersion of language itself. By temporally tracing the language at a granular level back to its originators, we can better understand how influence ebbs and flows through the system. The article relies on data from the Electronic Database of Investment Treaties (EDIT) project6 and incorporated into the PluriCourts Investment Treaty Arbitration Database.7"
+  },
+  {
+   "chunk": 10,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "5 See overview in the Literature review section. 6 Wolfgang Alschner, Manfred Elsig, and Rodrigo Polanco, ‘Introducing the Electronic Database of Investment Treaties (EDIT): The Genesis of a New Database and Its Use’ (2021) 20 World Trade Review 73. 7 Daniel Behn and others, PluriCourts Investment Treaty and Arbitration Database (PITAD) (Pluricourts Centre of Excellence, University of Oslo, 2019). 8 Gus Van Harten, ‘Arbitrator Behaviour in Asymmetrical Adjudication (Part Two): An Examination of Hypotheses of Bias in Investment Treaty Arbitration’ (2015) 53 Osgoode Hall L J 540; Sergio Puig, ‘Social capital in the arbitration market’ (2014) 25 European Journal of International Law 387; Malcolm Langford, Daniel Behn, and Runar Hilleren Lie, ‘The Revolving Door in International Investment Arbitration’ (2017) 20 Journal of International Economic Law 301; Runar Hilleren Lie, ‘The Influence of Law Firms in ISDS’, in Ole Kristian Fauchald, Daniel Behn and Malcolm Langford (eds), The Legitimacy of Investment Arbitration: Empirical Perspectives (Cambridge University Press, Cambridge 2022)."
+  },
+  {
+   "chunk": 14,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "limitations",
+    "proxies"
+   ],
+   "text": "Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 emerged once the cost of treaties (i.e. actual litigation) became clear.13 However, the primary focus in this article is not the general explanation as to why states sign treaties, but rather which states shape the development and diffusion of treaty text. Moreover, the motivations of states for negotiating and signing treaties are only one indicator of the likely influence on the content of the actual treaties. Other explanations can include the contagiousness or attractiveness of rules, the role of economic and military power, and diplomats’ individual competences and incentives.14 Beyond the issues of influence and power, understanding how language spreads may provide insights into two strands of ongoing debate in"
+  },
+  {
+   "chunk": 23,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "From a methodological perspective, scholarship on the textual development can be placed in four categories. The first branch focuses on the development and structure of the legal texts themselves, through a doctrinal and history-oriented approach. This research is characterized by its close reading and analysis of legal provisions, but the scope of material reviewed is often limited. Beechy and Crockett provide an excellent example of this field of research. They analyse whether new generation treaties (post-2004 US Model BIT according to their definition) are diverging, converging, or neither of the above and particularly as a result of discussions related to the renegotiations of the North American Free Trade Agreement (NAFTA).28 They find that states diverge, to a degree, from previous practice in key areas, often to address issues that have come up in dispute settlement. They also find that the traditional West European capital exporters such as the UK, France, Germany, the Netherlands, and Switzerland appear to be less inclined than the USA and Canada to radically reform their treaties. Looking further back, Alvarez pinpoints the specific role of the USA. Focusing on the rise of expansive FET and MFN clauses in BITs, he claimed:29"
+  },
+  {
+   "chunk": 27,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "These findings are augmented in a second body of research that is quantitative and based on coding of different legal features found in the treaties. While this research addresses a wider scope of material, albeit with a higher level of abstraction, it is primarily focused on the legal functions expressed in treaty text. In 2014, using regression analysis, Allee and Peinhardt provide support for the hypothesis that capital-exporting states use their bargaining power to create strong investor protections and ensure that this language is enforceable.31 Likewise, in 2009, they found that dispute settlement clauses are shaped by the political sentiment in countries that primarily engage in outward investment, rather than the interests of the states that host the investments.32 In addition, Allee and Lugg found that the largest actors have a significant asymmetric influence in such negotiations, with 75% of the BITs concluded precisely reflecting the model BITs of capital-exporting states. In situations where the asymmetry of power between states was high, they identified direct reproduction of up to 95%.33"
+  },
+  {
+   "chunk": 29,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "Due to the vast corpus size of the International Investment Agreements (IIAs), and entangled interactions between them, large-scale studies of treaty content using computational methods have emerged gradually. This final body of research expands both the scope and the depth of analysis to shed further light on the intricacies of the investment universe. As these studies often take an inductive approach to the study of investment law, they have the ability both to empirically evaluate existing hypotheses and to allow the patterns of the data revealing new insights.40"
+  },
+  {
+   "chunk": 38,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Treaty Influencers: a Computational Analysis of the Development of International Investment Law • 507 he states ‘Let the treaties speak for themselves’.51 He further argues that this method of finding patterns in the text-as-data corpus, and then subsequently creating models of explanation, provides researchers with a better pathway towards describing and analysing such a complex system.52 Finally, Alschner provides in-depth empirical support for Alvarez’s claim of US influence.53 Through a computational full-text study of treaties, he argues that the treaty structure and features from American model treaties have become increasingly influential in ITL over the last decades, leading to an ‘Americanization’ of ITL. Alschner finds that the USA has used its models and treaties to increase contractual completeness by adding more features to their agreements.54 He further finds evidence that these structural changes appear to permeate throughout the ITL system.55"
+  },
+  {
+   "chunk": 39,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 Drawing these studies together, one can garner two preliminary conclusions. The first is that capital-exporting states appear to play a key role in developing and diffusing text, but the extent of their influence and which states are most influential remain unclear, although some scholars point decisively the direction of the USA. The second is that it is possible to doctrinally, quantitatively, and computationally trace selected clauses, but it has so far been constrained to a small subset of provisions or a specific element of development."
+  },
+  {
+   "chunk": 41,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "METHODOLOGY The core idea of this paper is simple: identify treaty provisions that are similar, place these on a timeline, use the available metadata on their parent treaties to connect them, and then quantify the connections between them. In other words, the aim is to construct and analyse an evolutionary family tree of treaty clauses. A sophisticated pipeline was therefore created and applied to extract structured information from the treaties. For a full description of the methodology applied and technical details, see the 2023 companion article that describes the underlying dataset, infrastructure, and methodology for analysis.56"
+  },
+  {
+   "chunk": 42,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "The data used for this analysis come from the World Trade Instititue EDIT dataset. At the time of writing, it contains 3617 treaties of which 3239 are BITs57 and is currently the most complete collection of BITs. While neither authoritative nor entirely complete (it is missing 143 treaties),58 it is the most comprehensive collection of treaties currently available. To ensure that the comparison is not skewed, I do not include model treaties in the sample. While these models are excellent examples of states intents, they have no direct legal effect and are not universally available across states."
+  },
+  {
+   "chunk": 43,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Using this dataset, I subsequently processed the text, analysed the full corpus, and categorized each clause into groups of similarly worded subclauses (Fig. 1). The clauses are first placed into their legally relevant categories, such as conflict resolution or expropriation. From each of these categories, a machine learning–based topic model that uses a text similarity algorithm assigns each subclause to a variant group. Variations in these groups range from as few as two variations"
+  },
+  {
+   "chunk": 44,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "51 ibid 12. 52 See n 50, above. 53 See n 49, above, 81–120. 54 ibid. 55 ibid. 56 Runar Lie, A Computational Approach and Dataset for Analysing International Investment Treaties (2023). 57 See n 7, above, Introducing the EDIT. 58 ibid Table 1."
+  },
+  {
+   "chunk": 45,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "method",
+    "proxies"
+   ],
+   "text": "508 • Treaty Influencers: a Computational Analysis of the Development of International Investment Law up to 250 for a given clause category.59 The computational analysis is subsequently validated by a manual review of the groupings. This manual review was used to fine tune the threshold values for considering clauses as part of the same group. The final threshold was set to a level that allows for some variations but retain clauses that have a similar structure and wording in the same groups. While this means that some minor linguistic changes that may represent larger legal innovations are lost, it ensures that the influence of each treaty is accurately tracked."
+  },
+  {
+   "chunk": 46,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "The next step in the process was to identify all instances of each subclause and place them on a timeline. This provides a useful overview on a temporal scale as to when the clause variant has been used. Afterwards, this timeline was branched based on the parties of the treaties obtained from the treaty metadata. This will allow us to track which treaties are likely to have inherited their provision from a previous treaty by one of the treaty parties. It further highlights orphans, i.e. provisions that have no clear inheritance."
+  },
+  {
+   "chunk": 49,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "method",
+    "proxies"
+   ],
+   "text": "Finally, using the data generated from the previous techniques, I calculated scores and indicators to quantify developments in the system. By aggregating these scores based on the State and region, I provided total scores on the influence of each state and region. This was done on a temporal scale and provides information on which countries are influential and how such an influence changes over time."
+  },
+  {
+   "chunk": 51,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "59 Dimo Angelov, ‘Top2Vec: Distributed Representations of Topics’ (2020) arXiv:200809470 [cs, stat]. 60 When this article speaks of innovation, it is in a neutral form, i.e. that something new, that did not exist in treaty language prior to this has been created. I put no further value into the term, and as such, an innovation can be good, bad, sensible, or complete non-sense."
+  },
+  {
+   "chunk": 52,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Treaty Influencers: a Computational Analysis of the Development of International Investment Law • 509 Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 Figure 2. Illustration of how the language in the MFN clause from the Great Britain–Egypt 1975 treaty has spread. Each circle is a treaty, and the vertical axis represents time. the impact of language itself. Finally, the scoring is bound by the completeness of the underlying dataset. If there are missing treaties, or the wording originates from a treaty outside of ITL, treaty points may be misattributed to the first identified author, rather than the true author of the clause language."
+  },
+  {
+   "chunk": 53,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "proxies"
+   ],
+   "text": "To accomplish this, a simplified scoring system, as illustrated in Fig. 3, was created. In this system, each State is rewarded one point for every treaty that has influenced another treaty. To score one point, the same variant of one of the 45 categories needs to be present in both treaties. A point is also awarded to the State if further treaties in the hierarchy below the initial treaty use the same variant in the same category. If a treaty affects another treaty through more than the category of clauses, the originating treaty will still only receive one point. As such, the maximum points a single treaty can generate for a State is equal to the number of treaties. However, as we wish to measure the influence each State has, the influence for each treaty is added together for the given originator."
+  },
+  {
+   "chunk": 57,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "As such, the State’s influence is divided, analysed, and grouped by Tiers 1 to n. The first tier is as such where the State itself is a party to the treaty. The subsequent tiers are where the non-originator has taken the language into their own treaties with other parties. The largest number of tiers found for any actor is 7. For readability, when analysing and presenting the results, I divided the tiers up into two subgroups. The first (Tier 1) represents a State’s direct influence on the treaties. The second (Tiers 2–7) shows how a State’s language is spread outside its direct influence. This analysis is further divided up by decade and compounded by continent."
+  },
+  {
+   "chunk": 60,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "Treaty Influencers: a Computational Analysis of the Development of International Investment Law • 511 Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 Figure 4. The number of new variations introduced per year, as well as the average lifespan of the variations from their date of introduction. Introduction of new language Within the 45 categories mapped, one can observe that all new variants were first crafted between 1958 and 2008. The variations on language generally have surprisingly long lifetimes, averaging at 89% remaining until 2020. The data show that once a variant of treaty language has occurred, it rarely falls completely out of use."
+  },
+  {
+   "chunk": 61,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations"
+   ],
+   "text": "The number of innovations varies year-to-year, gradually increasing from the 1960s until the mid-1980s. The peak of introduction of new variants coincides with the start of the vast expansion of the international investment system in the 1990s and continuing until the middle of the decade. After the turn of the millennium, the introduction of new variants slows significantly and completely stops after 2009. Two caveats should be noted here: first, this does not mean that no new language is introduced, simply that the change in language is not significant enough, or that the spread of this language is wide enough, for the analytical system to distinguish it as a separate class. This caveat is relevant with regard to the ‘new generation BITs’ authored in the last 15 years; while they do add new language, it does not appear to spread significantly beyond the single treaty that the language originates from. Second, as the system is restricted to the 45 pre-defined categories, any new category types will not be considered sufficient enough to be picked up. Even with these caveats in mind, the results point towards a situation where it appears that the system as a whole appears largely settled and that the gravitation towards status-qou is sufficiently strong to significantly hinder new innovations or late arriving actors to gain significant"
+  },
+  {
+   "chunk": 62,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings"
+   ],
+   "text": "influence. In a parallel study, I have found that the number of variations and the rate of innovation vary significantly between the various legal categories.62 In the study, I further find that the diffusion of clauses varies similarly across the different categories.63 This provides some indications 62 ibid. 63 ibid."
+  },
+  {
+   "chunk": 68,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "Treaty Influencers: a Computational Analysis of the Development of International Investment Law • 513 Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 Figure 6. The cumulative number of new language variation across all categories by state. The graph shows the seven countries that have introduced the most cumulative variations. Figure 7. The cumulative number of new language variation across all categories by continent and decade."
+  },
+  {
+   "chunk": 69,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "how many variations each state employs in their treaties, divided by the number of treaties that they are a party to. The average across all states is subsequently calculated and presented in Fig. 9. The resulting data provide an insight into which category states on average vary their language the most. If a state has a sparse number of variations, this would indicate that they are successful at negotiating their preferences into a large variety of agreements. States that are less successful at negotiating, however, will have a higher number of variations as they will have to incorporate language from different parties. While the results analysed in the Global influence—states section provide absolute measures of influence, largely affected by the number of treaties a state is party to, the variation of clauses presenter here shows how states and regions are able to exert their influence within their given treaty networks."
+  },
+  {
+   "chunk": 77,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "68 See Appendix II for a list of the 50 most influential states. 69 See n 28, above, locked in language."
+  },
+  {
+   "chunk": 80,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "China’s discrepancy here is illustrative of the difference in the mechanisms of influence. While China is highly successful in getting its language into agreements of which it is a party, this language does not appear similarly appealing for the other party to bring forward in their agreements with other states. If we look closer at the distribution between the various tiers of influence for each state in Figs 16 and 17, the contrast between Great Britain and China gains further prominence. While 70% of China’s influence is direct, Great Britain settles in at 40%. In the second tier, China exhibits only a little more than 20% of its influence, while Tiers 3 and 4 are just shy of 10% of its total influence on language. In contrast, Great Britain obtains 33% of influence score from the second tier, 20% from the third, and a little less than 10% from Tiers 4 to 6. In effect, this means that the indirect influence of Great Britain’s language is significantly higher than that of China. That being said, neither China nor Great Britain is unique in this sense. China is well in line with countries like South Korea, France, and Germany. Similarly, the broad ability to spread language beyond their direct influence is mirrored by a varied set of states, such as Senegal, the USA, and Morocco. However, in terms of influence, the impact of these states on the system as a whole is far less impactful."
+  },
+  {
+   "chunk": 93,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "The system’s reduced dynamism has two significant consequences: First, at its face, the system’s instruments are remarkably similar; however, they are not without diversity. While there is a significant amount of similar language, some categories of clauses see hundreds of variants. There are both minor and major variations, yet hundreds of treaties share both language and structure. The second consequence also serves as a possible explanation for why the system is less dynamic than one would expect. It appears from the data that the effects of path dependency"
+  },
+  {
+   "chunk": 95,
+   "loc": "p.23",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "impact the development and limits the effects and spread of new language variants.75 In particular, the hegemony of Western Europe is apparent and there is a clear early mover advantage to obtaining language spread. European states—not the USA as assumed by Alvarez—are by far the most efficient at ensuring that their language is spread, both directly and indirectly, with Europe providing almost twice the language of the other continents combined. While this can partly be explained by the larger number of states, closer geography, and a larger number of treaty pairs within Europe compared to North America, countries such as the UK, Switzerland, and Germany individually each show seven to eight times the influence on language of the USA. Being early authors of treaties appears to have significant impacts on how future treaty language is spread. The early but lasting impacts of such language may serve as an explanation to the observations of Beechy and Crockett that West European states seem less inclined to make major changes to their model treaties compared to that of the USA and Canada.76 While Asia and Latin America do increase their influence over time, there is still a significant disparity between the continents. This result is rather surprising considering the argumentation by Alvarez and the empirical findings of Alschner, which argue for the USA"
+  },
+  {
+   "chunk": 104,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "524 • Treaty Influencers: a Computational Analysis of the Development of International Investment Law Table A1. (Continued) Number of innovations Number of innovations State 1950–2010 State 1950–2010 EGY 38 HTI 16 MYS 36 SWE 15 APPENDIX II Table A2. List of top 50 influential states Downloaded from academic.oup.com/jiel/article/26/3/500/7261449 by guest on 09 December 2026 Direct influence score Indirect influence score Total"
+  },
+  {
+   "chunk": 105,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "Direct influence score Indirect influence score Total Country code Country code GBR 629 933 1562 ROU 190 208 398 CHE 871 517 1388 EGY 309 66 375 CHN 1009 338 1347 ARE 309 46 355 CZE 727 589 1316 MAR 194 150 344 DEU 912 191 1103 GRC 243 100 343 KOR 654 405 1059 JPN 286 33 319 DNK 583 425 1008 POL 180 137 317 FIN 599 336 935 TUR 251 33 284 NLD 654 221 875 BLR 244 39 283 BLEU 639 225 864 AUS 187 71 258 FRA 698 132 830 BOL 190 68 258 ARG 547 270 817 RUS 147 85 232 HUN 482 268 750 PRT 144 75 219 BGR 530 174 704 SEN 61 157 218 ESP 513 131 644 IRN 197 8 205 AUT 418 145 563 SGP 159 37 196 CHL 450 112 562 SVK 133 63 196 ITA 419 116 535 CUB 161 33 194 CAN 392 142 534 ISR 130 64 194 SWE 272 229 501 HRV 142 51 193 MYS 301 197 498 UKR 138 51 189 LKA 187 284 471 BIH 149 33 182 KWT 235 226 461 ALB 139 32 171 IND 372 72 444 BRA 142 23 165 IDN 379 60 439 USA 95 52 147"
+  }
+ ]
+}

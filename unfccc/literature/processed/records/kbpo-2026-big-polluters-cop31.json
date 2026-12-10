@@ -1,0 +1,201 @@
+{
+  "id": "kbpo-2026-big-polluters-cop31",
+  "citation": {
+    "authors": [
+      "Kick Big Polluters Out (KBPO) coalition"
+    ],
+    "year": 2026,
+    "title": "RELEASE: Big Polluters at the COP31 climate talks",
+    "venue_or_publisher": "Kick Big Polluters Out (web press release; contacts at demandclimatejustice.org)",
+    "doi_or_url": "https://kickbigpollutersout.org/Big-Polluters-COP31",
+    "type": "NGO / advocacy coalition press release (dated 13 November 2026)",
+    "peer_reviewed": "no"
+  },
+  "question": "How many 'Big Polluter' corporations and industry associations (fossil fuel, industrial agriculture/food, Big Tech, cross-sector, and fossil-fuel-financing banks) with obstructive lobbying records have delegations at COP31 (Antalya, 9-20 Nov 2026), through which access routes, and how much fossil fuel finance do the banks present represent.",
+  "data": "UNFCCC provisional list of participants for COP31, published 10 Nov 2026 (para 58 says 'COP30' but this appears to be a slip for COP31; the source's own wording is 'COP30 on 10 November 2026'). InfluenceMap LobbyMap Performance Band scores as of 1 Nov 2026. Banking on Climate Chaos 2026 (BoCC)+ database, updated 2 Nov 2026, top 100 banks, fossil fuel finance 2021-2025. No total number of participants or delegates screened is given.",
+  "method": "Manual cross-referencing of the provisional list of participants (delegation through which a person attends, plus any affiliation the delegate declared) against two criteria: (1) a prominent corporation or industry association in fossil fuel (incl. relevant mining, energy, utilities), industrial agriculture, tech, cross-sector, or a bank financing fossil fuels; and (2) listed in LobbyMap with Performance Band C or below as of 1 Nov 2026. Separate bank analysis: top 100 banks in BoCC+ matched to delegations and disclosed affiliations, then their fossil fuel finance tallied. Authors say they used 'exclusively manual classification methods' and 'No AI tools were intentionally used'. No inter-coder check or validation is described.",
+  "definitions": [
+    {
+      "term": "Big Polluters with most egregious records of blocking climate action (KBPO classification rule, part 1)",
+      "definition": "A delegation counts if its official delegation and/or publicly declared affiliated organization in UNFCCC data is a prominent corporation or industry association from fossil fuel (incl. relevant mining, energy, utilities), industrial agriculture or tech industries (or cross-sector combination), or a bank that finances fossil fuels.",
+      "quote": "The official delegation and/or publicly declared affiliated organization according to UNFCCC data is a prominent corporation or industry association from the fossil fuel (including relevant mining, energy and utility companies), industrial agriculture, or tech industries",
+      "page": "paras 46-48"
+    },
+    {
+      "term": "Big Polluters (part 2: LobbyMap criterion)",
+      "definition": "The affiliated organization must also be in InfluenceMap's LobbyMap with a Performance Band of C or below as of 1 Nov 2026. A delegation meeting both is treated as a formal representative, 'whether intended or not', of that actor.",
+      "quote": "AND the affiliated corporation or organization is included in InfluenceMap's LobbyMap and received a Performance Band score of C or below as of November 1 2026.",
+      "page": "paras 49-51"
+    },
+    {
+      "term": "LobbyMap Performance Band score",
+      "definition": "Quoted from the LobbyMap methodology: a full measure of a company's climate policy engagement including its industry associations. C or below is read by KBPO as misalignment and increasingly obstructive lobbying.",
+      "quote": "a full measure of a company's climate policy engagement, accounting for both its own engagement and that of its industry associations.",
+      "page": "paras 49-51"
+    },
+    {
+      "term": "Delegation types / routes of access (as registered)",
+      "definition": "Participants declare their organization, relationship to it, role and delegation. Delegation can be an official party (country) delegation or party overflow, a UN body, an intergovernmental organization, an NGO, or a media institution.",
+      "quote": "The latter can be an official party (country) delegation (or party overflow), a UN body, an intergovernmental organization, a non-government organization, or a media institution.",
+      "page": "paras 56-57"
+    },
+    {
+      "term": "Fossil fuel financiers (bank analysis)",
+      "definition": "Banks among the top 100 in the BoCC+ database that appear among the COP31 delegations or disclosed affiliations. No separate LobbyMap test is stated for this analysis.",
+      "quote": "The top 100 banks in this database were cross-checked with the delegations and disclosed affiliations listed in the COP31 provisional list of participants",
+      "page": "paras 59-60"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Obstructive / misaligned climate lobbying by an organization",
+      "indicator": "InfluenceMap LobbyMap Performance Band of C or below on 1 Nov 2026",
+      "quote": "received a Performance Band score of C or below as of November 1 2026",
+      "page": "paras 49-51"
+    },
+    {
+      "concept": "A delegate represents a Big Polluter",
+      "indicator": "The delegation through which they attend COP, plus any affiliation the delegate declared in the UNFCCC provisional list; undeclared or implied affiliations excluded",
+      "quote": "specifically the delegation through which a delegate is attending COP, and any further affiliation the delegate disclosed.",
+      "page": "para 55"
+    },
+    {
+      "concept": "Fossil-fuel financier present at COP",
+      "indicator": "Top-100 bank in Banking on Climate Chaos+ (updated 2 Nov 2026) matched to a COP31 delegation or declared affiliation; fossil fuel finance 2021-2025 tallied from BoCC",
+      "quote": "the number of fossil fuel financiers from BoCC+ that were present at COP31 was determined, and the respective amounts of fossil fuel finance tallied.",
+      "page": "paras 59-60"
+    },
+    {
+      "concept": "Route of access to COP31",
+      "indicator": "Badge/delegation category on the provisional list: Party overflow, NGO, host-country (Türkiye) guest, official country negotiating delegation",
+      "quote": "222 delegates hosted on Party overflow badges with 203 on non-governmental organizations.",
+      "page": "para 15"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "More than 100 Big Polluter corporations and industry associations have delegations at COP31, all with LobbyMap scores indicating misalignment; the exact count is 103 groups.",
+      "quote": "In total, 103 Big Polluter groups were admitted to COP31 despite all having particularly egregious obstructive lobbying track records",
+      "page": "paras 5, 8-10"
+    },
+    {
+      "claim": "These Big Polluter delegations outnumber some climate-vulnerable countries' delegations.",
+      "quote": "they outnumber Saint Vincent and the Grenadines 100 to 1, Niger 25 to 1, Philippines 8 to 1, and Nepal 6 to 1.",
+      "page": "paras 8-10"
+    },
+    {
+      "claim": "Breakdown of the groups by sector: 60 fossil fuel industry, 16 fossil fuel financiers, 6 industrial agriculture/food, 3 Big Tech, 20 cross-sector. (These sum to 105, not 103; the source does not explain the difference.)",
+      "quote": "60 fossil fuel industry groups; 16 major fossil fuel financiers; 6 industrial agriculture and food products groups; 3 Big Tech groups; and 20 cross-sector groups.",
+      "page": "paras 11-13"
+    },
+    {
+      "claim": "Largest delegations: IETA 29, BNP Paribas 22, HSBC 19, Amazon 12. Largest among the most obstructive LobbyMap scorers: BDI 23, ExxonMobil 13, BusinessEurope 11, JBS 7, TotalEnergies 5, Cargill 5, BlackRock 5.",
+      "quote": "Among the largest delegations are International Emissions Trading Association (IETA) (29), BNP Paribas (22), HSBC (19), and Amazon (12).",
+      "page": "paras 11-13"
+    },
+    {
+      "claim": "Routes of access: 222 delegates on Party overflow badges, 203 on NGO, 45 as guests of host country Türkiye, 31 on official country negotiating delegations. The source does not say whether the categories are mutually exclusive or give a total number of delegates.",
+      "quote": "A total of 45 delegates were guests of the COP31 host country Türkiye, whereas 31 delegates were even on the official negotiating delegations of countries.",
+      "page": "para 15"
+    },
+    {
+      "claim": "30 of the top 100 fossil-fuel-funding banks are at COP31, representing over $2.2 trillion fossil fuel financing 2021-2025, nearly 40% of the global total, per BoCC+.",
+      "quote": "30 of the top 100 banks that fund fossil fuels are also at COP31, collectively representing more than $2.2 trillion in fossil fuel financing from 2021-2025",
+      "page": "para 5"
+    },
+    {
+      "claim": "Bank financing is rising: the 30 banks financed nearly $95 billion more in fossil fuels in 2025 than in 2023. The text also says 'the 10 top banks we found from the largest 100 financed 30% percent more' (wording unclear).",
+      "quote": "In 2025, these 30 banks financed nearly $95 billion more in fossil fuels than what they had financed in 2023.",
+      "page": "paras 18-20"
+    },
+    {
+      "claim": "Largest banks present by fossil fuel finance: JPMorgan Chase $248.77bn, Citigroup $207.19bn, Mitsubishi UFJ $207.06bn, Bank of America $205.60bn, Mizuho $205.06bn, Barclays $138.58bn, CIBC $106.72bn, CITIC $99.37bn, Bank of China $82.91bn, HSBC $78.11bn.",
+      "quote": "Among the largest banks at COP31 are JPMorgan Chase ($248.77 billion), Citigroup ($207.19 billion)",
+      "page": "paras 18-20"
+    },
+    {
+      "claim": "Context claim (not a finding of this count): KBPO's earlier analyses reported COP30 as the largest analysed concentration of fossil fuel lobbyists and COP29 as having more than 1,770.",
+      "quote": "COP30 in 2025 had the largest analyzed concentration of fossil fuel lobbyists to-date, with COP29 the year before having more than 1,770 fossil fuel lobbyists.",
+      "page": "para 45"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Not comparable with earlier years' KBPO counts of fossil fuel lobbyists: this year targets only the most egregious actors across several sectors, not all actors in one sector.",
+      "stated_by_authors": true,
+      "quote": "the numbers cannot accurately be used in comparison as they focus on the most known egregious lobbying actors across a variety of sectors, not all actors in one sector.",
+      "page": "para 45"
+    },
+    {
+      "point": "Restated: the count is 'in no way a direct comparison' to previous research; figures are conservative and nearer a minimum than a maximum.",
+      "stated_by_authors": true,
+      "quote": "the figures should be looked at as quite conservative, and are likely closer to a minimum number than a maximum.",
+      "page": "para 52"
+    },
+    {
+      "point": "Organizations without a LobbyMap score are excluded, even if obstructive.",
+      "stated_by_authors": true,
+      "quote": "Not all obstructive corporations or industry associations have a LobbyMap score. This excluded them from this analysis.",
+      "page": "para 53"
+    },
+    {
+      "point": "LobbyMap covers only visible lobbying; private meetings and undisclosed donations are untracked, which can distort Performance Bands.",
+      "stated_by_authors": true,
+      "quote": "LobbyMap scores only analyze the visual part of lobbying. Much of lobbying cannot be tracked and traced",
+      "page": "paras 53-54"
+    },
+    {
+      "point": "Only declared delegation and declared affiliation are used; delegates who do not state an affiliation, or whose affiliation is only implied elsewhere in official data, are missed.",
+      "stated_by_authors": true,
+      "quote": "If a delegate did not choose to explicitly or transparently state an affiliation, or there were implied affiliations in official data outside of these two categories, they were not included",
+      "page": "para 55"
+    },
+    {
+      "point": "Analysis not exhaustive; done as a rapid analysis on a tight timeline using manual classification, on a provisional (not final) participant list.",
+      "stated_by_authors": true,
+      "quote": "The analysis was not exhaustive.",
+      "page": "paras 56-58"
+    },
+    {
+      "point": "Reader-noted internal inconsistencies, not flagged by the authors: sector counts sum to 105 against a stated 103; para 58 refers to the 'COP30' list of 10 Nov 2026; the route numbers (222, 203, 45, 31) are not tied to a stated total or stated to be exclusive; the bank figure of 30 banks (BoCC+ top 100) and the 16 'fossil fuel financiers' in the Big Polluter count use different criteria and are not reconciled; no list of the 103 groups or 30 banks is in the release; 'delegates' and 'groups' are counted separately and sometimes mixed.",
+      "stated_by_authors": false,
+      "quote": "The UNFCCC published a provisional list of the participants at COP30 on 10 November 2026.",
+      "page": "para 58"
+    },
+    {
+      "point": "Source is an advocacy press release (a coalition campaigning for exclusion of polluters) with member quotes; the method is summarised only, no codebook, no validation or error rate.",
+      "stated_by_authors": false,
+      "quote": "Kick Big Polluters Out is a coalition of more than 450 organizations across the globe united in demanding an end to the ability of Big Polluters to write the rules of climate action.",
+      "page": "para 24"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC provisional list of participants, COP31 (published 10 Nov 2026)",
+      "what_it_is": "Official list of registered participants with delegation type and declared affiliation; the base dataset.",
+      "page": "paras 55-58"
+    },
+    {
+      "name": "InfluenceMap LobbyMap",
+      "what_it_is": "Scores corporate and industry-association climate policy engagement; Performance Band (C or below used as threshold, as of 1 Nov 2026).",
+      "page": "paras 49-51"
+    },
+    {
+      "name": "Banking on Climate Chaos 2026 (BoCC)+ database",
+      "what_it_is": "Fossil fuel finance by bank; full reference: RAN, Reclaim Finance, Urgewald, BankTrack, Indigenous Environmental Network, Oil Change International, Sierra Club, CEED, 'Banking on Climate Chaos: Fossil Fuel Finance Report 2026', June 2026. Database version updated 2 Nov 2026 and shared with KBPO.",
+      "page": "paras 59-61"
+    },
+    {
+      "name": "KBPO earlier line-by-line analyses of COP29 and COP30 participants",
+      "what_it_is": "Previous KBPO counts of fossil fuel lobbyists (COP29: more than 1,770), cited but not reproduced; stated not to be comparable.",
+      "page": "para 45"
+    }
+  ],
+  "relevant_to": [
+    "who attends and via which badge/route (Party, Party overflow, NGO, host guests)",
+    "how to identify business and fossil-fuel-linked delegates (affiliation plus external lobbying score)",
+    "comparability across COP years",
+    "financial-sector presence"
+  ],
+  "pages_read": "Coverage note: whole source (3333 words); all 39 passages (paras 1-61) read, so no full-text search was needed. Web page, so locations are paragraph numbers from the chunk file (sections: 'Summit attendees also include financiers...', 'Additional quotes from Kick Big Polluters Out members', 'Notes on methodology'). The page contained no instructions addressed to a reader or AI."
+}

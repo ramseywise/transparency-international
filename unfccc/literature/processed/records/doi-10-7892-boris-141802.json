@@ -1,0 +1,245 @@
+{
+ "id": "doi-10-7892-boris-141802",
+ "citation": {
+  "authors": [
+   "Paula Castro",
+   "Marlene Kammerer"
+  ],
+  "year": 2019,
+  "title": "Inside and outside the climate negotiations: Contrasting networks of conference diplomacy reporting and media perception",
+  "venue_or_publisher": "Paper prepared for the WTI Brown Bag Seminar, 22 October 2019 (preliminary manuscript; University of Zurich / University of Bern)",
+  "doi_or_url": "https://doi.org/10.7892/boris.141802",
+  "type": "working paper / seminar manuscript",
+  "peer_reviewed": "no"
+ },
+ "question": "How do cooperative and conflictive diplomatic interactions between countries inside the UNFCCC negotiations (as reported in ENB) compare with those outside them (as reported by the press), and do the two networks influence each other. Tests three hypotheses: H1 press focuses on large key actors while vulnerable countries are active inside; H2 coalitions drive inside cooperation but not outside; H3 outside cooperation paves the way for more cooperative negotiations.",
+ "data": "Two event datasets. (1) ENB dataset: hand-coded from Earth Negotiations Bulletin summaries (IISD), 1995-2013, all COP, subsidiary body and ad-hoc body meetings, 51625 negotiation interactions between 188 countries and the EU over 427 negotiation days. (2) POLCLIMATE: automated (TABARI) coding of Agence France Presse lead sentences, 1995-2015. Detailed network models cover 2007-2009. Covariates from World Development Indicators (GDP, CO2 per capita), ND-GAIN (vulnerability), Annex membership and coalition membership (from Castro 2017).",
+ "method": "ENB: four coders coded by hand each pair (dyad) of countries as cooperative or conflictive, by type and topic. Kappa 0.90-0.98 on double-coded portions. POLCLIMATE: CAMEO scheme adapted for climate and aggregated into twelve event categories. Networks were aggregated (ENB directed, POLCLIMATE treated as undirected, both dichotomized) and analysed descriptively (1995-2013) and with stochastic actor-oriented models (RSiena) for 2007-2009. Covariates: GDP, CO2 per capita, vulnerability, same annex, common coalitions, plus cross-network effects.",
+ "definitions": [
+  {
+   "term": "cooperative dyadic interactions",
+   "definition": "Dyads of countries joining forces to reach their own common goals on climate change, inside or outside the negotiations. Agnostic about whether this means more ambitious climate policy.",
+   "quote": "we understand cooperative dyadic interactions as dyads of countries joining forces with the aim of reaching their own common goals with respect to climate change, either inside or outside the negotiation process.",
+   "page": 4
+  },
+  {
+   "term": "cooperation (ENB coding)",
+   "definition": "Means two parties share a similar position, support each other or coordinate positions, not that they pursue the UNFCCC's goals.",
+   "quote": "It just means that two parties share a similar position, or are supportive of each other in the negotiations, or coordinate positions.",
+   "page": 9
+  },
+  {
+   "term": "political event",
+   "definition": "An incident at a single time involving a set of actors, usually a dyad (source, target, event type, time).",
+   "quote": "We define a political event as an incident that can be located at a single time, for example a day, and a set of actors, usually a dyad.",
+   "page": 7
+  },
+  {
+   "term": "On behalf of (strongly cooperative)",
+   "definition": "One country speaks for a group that is not an established coalition; presupposes active coordination; undirected tie.",
+   "quote": "On behalf of: when one country speaks for a group of countries that is not an established coalition. Presupposes active coordination of common positions.",
+   "page": 8
+  },
+  {
+   "term": "Support (strongly cooperative)",
+   "definition": "Text explicitly says one country supports another; directed tie.",
+   "quote": "Support: when the text explicitly indicates that one country supports another one.",
+   "page": 8
+  },
+  {
+   "term": "Agreement (mildly cooperative)",
+   "definition": "Several countries hold the same position on an issue; undirected tie.",
+   "quote": "Agreement: when several countries hold the same position on an issue.",
+   "page": 8
+  },
+  {
+   "term": "Delaying proposal (mildly conflictive)",
+   "definition": "A country asks that another's proposal be discussed later; directed tie.",
+   "quote": "Delaying proposal: when a country asks that someone else’s proposal be discussed at a later time.",
+   "page": 8
+  },
+  {
+   "term": "Opposition (mildly conflictive)",
+   "definition": "Two countries have opposing positions, or one is reported to oppose the other.",
+   "quote": "Opposition: when two countries have opposing positions, or when one is reported to oppose the other one.",
+   "page": 8
+  },
+  {
+   "term": "Criticism (strongly conflictive)",
+   "definition": "One country explicitly criticizes another's position or statement; directed tie.",
+   "quote": "Criticism: when one country explicitly criticizes another country’s position or statement.",
+   "page": 8
+  },
+  {
+   "term": "coalitions / negotiating groups (role)",
+   "definition": "Countries form coalitions to pool bargaining resources; small countries negotiate mainly through them. No formal definition or description of group leadership is given.",
+   "quote": "countries tend to join forces and form coalitions and alliances. This allows them to pool bargaining resources and discuss more effectively.",
+   "page": 18,
+   "quote_check": "found on a different page; check the page against the PDF before use"
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "cooperation or conflict between parties in negotiations",
+   "indicator": "Hand-coded statements in ENB daily summaries: on behalf of, support, agreement, delaying proposal, opposition, criticism, each as a dyad with topic and date. Coders also coded agreements not signalled by verbs, using topic knowledge.",
+   "quote": "The dataset relies on these summaries to identify how countries interact with each other orally in the negotiations, distinguishing between cooperative and conflictive behavior.",
+   "page": 7
+  },
+  {
+   "concept": "positional closeness between parties",
+   "indicator": "Each oral statement in ENB is treated as a signal of a country's position.",
+   "quote": "each statement provides a signal to all other parties about a country’s position in the negotiation, and can thus be used to ascertain positional closeness between parties.",
+   "page": 9
+  },
+  {
+   "concept": "power",
+   "indicator": "Logged total GDP (World Development Indicators)",
+   "quote": "We use a logged version of total GDP (obtained from the World Development Indicators3) as our measure of economic power.",
+   "page": 16
+  },
+  {
+   "concept": "responsibility for climate change",
+   "indicator": "CO2 emissions per capita (World Development Indicators)",
+   "quote": "We use a country’s level of CO2 emissions per capita (also obtained from the World Development Indicators) as our measure of responsibility for climate change",
+   "page": 16,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "vulnerability",
+   "indicator": "ND-GAIN Index",
+   "quote": "We use the ND-Gain Index developed by the Notre Dame Global Adaptation Initiative to reflect countries’ level of climate vulnerability and resilience.",
+   "page": 18,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "coalition membership",
+   "indicator": "Count of common coalition memberships per dyad (data from Castro 2017)",
+   "quote": "that counts the number of common coalition memberships that each dyad has. The data was obtained from (Castro 2017).",
+   "page": 18,
+   "quote_check": "found on a different page; check the page against the PDF before use"
+  },
+  {
+   "concept": "Annex I / non-Annex I grouping",
+   "indicator": "Same-annex homophily dummy",
+   "quote": "we include a homophily (same annex) variable in both models to test whether countries within the same annex tend to be more often involved in cooperative diplomatic interactions.",
+   "page": 18
+  },
+  {
+   "concept": "cooperation and conflict in press reporting",
+   "indicator": "AFP lead sentences coded automatically with TABARI using an adapted CAMEO scheme, aggregated into twelve event categories",
+   "quote": "We also adjusted and aggregated the CAMEO sub-categories into twelve main event categories, ranging from positive statements to substantial cooperation on the cooperative side, and ranging from negative statements to substantial conflict on the conflict side",
+   "page": 11
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Press-reported (outside) cooperation centres on great powers, while inside the ENB network small and vulnerable countries are also central (2007-2009).",
+   "quote": "while large and powerful actors such as the US, EU and China are among the most central actors, also small developing countries including Tuvalu (a vulnerable small island state), Costa Rica, Colombia or Panama seem to be very active.",
+   "page": 23
+  },
+  {
+   "claim": "H1 gets partial support. Vulnerability*outdegree is negative and significant in the outside network, never significant inside.",
+   "quote": "we do not find support for the idea that vulnerable countries tend to be particularly active in the inside network, we find support for the idea that they tend to be less active in the outside network.",
+   "page": 25
+  },
+  {
+   "claim": "H2 supported. Common coalition membership and same annex drive inside cooperation (not robust across all models); neither does so in the outside network.",
+   "quote": "The positive and strongly significant effect of common coalitions in the inside network in Model 5, as well as the positive and significant effect of same annex in the inside network in Models 2 and 4 support the first part of this hypothesis.",
+   "page": 25
+  },
+  {
+   "claim": "H3 not supported. The inside and outside networks do not influence each other in 2007-2009.",
+   "quote": "The multilevel dependencies that we used to test for such between-network effects in models 4 and 5 were never significant.",
+   "page": 26
+  },
+  {
+   "claim": "Outside network falls after Copenhagen 2009 as press attention drops.",
+   "quote": "After the failure of the Copenhagen talks in 2009, press attention to climate change decreased substantially.",
+   "page": 22
+  },
+  {
+   "claim": "Many small countries speak through coalitions rather than individually, so few of the 197 parties are active individually.",
+   "quote": "many small countries do not engage individually in the discussions, but only through the coalitions they are members of, which have been excluded from this analysis.",
+   "page": 19
+  }
+ ],
+ "limitations": [
+  {
+   "point": "ENB gives only summaries; omissions are hard to detect; statements are attributed to parties only in meetings open to observers.",
+   "stated_by_authors": true,
+   "quote": "They present just a summarized version of the discussions, and it is very difficult to ascertain what is not reported. They only attribute statements to specific parties when they report on meetings that are open to observers.",
+   "page": 9
+  },
+  {
+   "point": "Coded interactions are oral statements, which are strategic and may change, so each is just 'talk'. The authors argue they still matter because decisions are by consensus.",
+   "stated_by_authors": true,
+   "quote": "each interaction by itself is likely just “talk”: positions and statements are strategic, they may change and be adjusted over time.",
+   "page": 9
+  },
+  {
+   "point": "Press event data is selective and overreports events around climate summits, and reflects public attention.",
+   "stated_by_authors": true,
+   "quote": "Media releases are selective towards specific events that receive high attention, e.g. around the yearly climate summits.",
+   "page": 12
+  },
+  {
+   "point": "Coalitions such as G77 and China, LDCs and AOSIS are excluded from this version's analysis, except the EU. This limits what it can say about group-level behaviour.",
+   "stated_by_authors": true,
+   "quote": "for this version of the paper we have decided to exclude them, so that we have a comparable set of actors for the interactions outside and inside the negotiations.",
+   "page": 7
+  },
+  {
+   "point": "Preliminary version, not for quotation, not peer reviewed; goodness-of-fit statistics not yet included.",
+   "stated_by_authors": true,
+   "quote": "Preliminary version, please do not quote without permission.",
+   "page": 1
+  },
+  {
+   "point": "Press reporting is biased toward key actors (the paper's own premise).",
+   "stated_by_authors": true,
+   "quote": "press reporting delivers a biased picture of the negotiations to the international public.",
+   "page": 5
+  },
+  {
+   "point": "The paper measures cooperation and conflict between countries, not who prevails in decision text, and does not identify fossil fuel interests or obstruction. Neither bargaining success nor fossil-fuel interest appears in the matched passages or the term search.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "ENB dataset (Castro 2017)",
+   "what_it_is": "Hand-coded cooperative and conflictive dyadic interactions from Earth Negotiations Bulletins, 1995-2013, 51625 interactions, with topic and date. Also holds coalition data (G77 and China, LDCs, AOSIS).",
+   "page": 7
+  },
+  {
+   "name": "POLCLIMATE",
+   "what_it_is": "Event dataset from AFP lead sentences coded with TABARI and adapted CAMEO, 1995-2015 (Hirschi 2008).",
+   "page": 9
+  },
+  {
+   "name": "ND-GAIN Index",
+   "what_it_is": "Notre Dame Global Adaptation Initiative vulnerability and resilience index.",
+   "page": 18
+  },
+  {
+   "name": "World Development Indicators",
+   "what_it_is": "Source for GDP and CO2 per capita.",
+   "page": 16
+  }
+ ],
+ "relevant_to": [
+  "Q3",
+  "method: coding ENB",
+  "context: consensus rule",
+  "Q2 (weak, only as a measure of positional closeness)"
+ ],
+ "pages_read": "Chunk coverage.note: selected by code: 42 of 138 passages, 4000 of 11725 words, from pages 1, 3-5, 7-13, 15-19, 22-25 of 33; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text searches: coalition, negotiating group, consensus, fossil, limitation, Table 1, defin, G77, bargain, leader, AOSIS, BASIC, Hypothesis 2/3, future research. Pages read from them: 1, 7-9 (full Table 1, footnote 2), 18 (coalition covariate), 25-26 (H2/H3 results). The search found no mention of fossil fuel interests and no discussion of group leadership or bargaining success. The consensus rule appears once (p. 9).",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

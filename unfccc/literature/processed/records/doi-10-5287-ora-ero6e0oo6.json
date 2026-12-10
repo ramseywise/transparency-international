@@ -1,0 +1,279 @@
+{
+ "id": "doi-10-5287-ora-ero6e0oo6",
+ "citation": {
+  "authors": [
+   "Nicholas Chan"
+  ],
+  "year": 2013,
+  "title": "The construction of the South: developing countries, coalition formation and the UN climate change negotiations, 1988-2012",
+  "venue_or_publisher": "DPhil thesis in International Relations, University of Oxford (St Antony's College); deposited in ORA (the text file gives a publication date of 2016-07-06)",
+  "doi_or_url": "https://doi.org/10.5287/ora-ero6e0oo6",
+  "type": "doctoral thesis",
+  "peer_reviewed": "no"
+ },
+ "question": "How have developing countries formed negotiating groups over two decades of the UN climate negotiations, and what explains the origins, timing and membership of those groups? It argues for collective identity and 'appropriate association' over shared material interest.",
+ "data": "Primary and secondary sources on UNFCCC sessions 1988-2012. These are the formal UNFCCC records, daily Earth Negotiations Bulletin (ENB) reports and ECO (digitised archives only from 1999), submissions and group statements. The thesis also uses interviews with long-experienced delegates (list in Appendix II) and participant-observation at COP17 (Durban, 2011) and COP18 (Doha, 2012) as an accredited adviser to one delegation. The Buys et al. 2009 country dataset (a 2007 snapshot) is used for the interest-based comparison; 106 of 130 G77 members are covered.",
+ "method": "Qualitative historical case studies of each group's formation, using process-tracing (testing 'evidence that should be found if the account is true') and historical institutionalism (critical junctures, path dependence). Coalitions are identified by a formal criterion: the group publicly self-identifies and speaks as a group in opening and closing plenaries. Material-interest explanations are tested with the Sprinz and Vaahtoranta two-variable model (ecological vulnerability by abatement cost: pushers, draggers, bystanders, intermediates), populated with Buys et al. indices. The thesis does not code ENB reports quantitatively or trace text between drafts, and it does not measure bargaining success.",
+ "definitions": [
+  {
+   "term": "negotiating group / coalition (the thesis's operational definition)",
+   "definition": "Self-defining groups of countries that publicly identify as a unified negotiating group and speak as a group in the opening and closing plenaries. Groups speaking in plenary have precedence over countries speaking individually.",
+   "quote": "the coalitions examined in this thesis are groups of countries that publicly identify themselves acting as a unified negotiating group, and which speak as a group during the opening and closing plenary sessions",
+   "page": 18
+  },
+  {
+   "term": "OPEC / oil-exporting countries (treatment as a group)",
+   "definition": "OPEC is excluded as a negotiating group because it does not speak in plenary. Oil-exporting countries are treated as an informal subgroup of the G77 with shared interests, not as 'OPEC'.",
+   "quote": "OPEC does not speak during the plenary sessions that mark the formal, self-identifying criterion of this thesis.",
+   "page": 21
+  },
+  {
+   "term": "Arab Group",
+   "definition": "The 22 members of the Arab League. Its UNFCCC activity dates from the first post-Copenhagen meeting in 2010.",
+   "quote": "The Arab Group consists of the 22 members of the Arab League",
+   "page": 233
+  },
+  {
+   "term": "Like-Minded Developing Countries (LMDC)",
+   "definition": "A 24-member group that first announced itself at the Bangkok session in August-September 2012. It has no institutional underpinning and is formed around shared concerns about the negotiating agenda. Membership varies from one statement to the next.",
+   "quote": "the choice to form a new negotiating group with a particular name constitutes an attempt at forging a new group identity in being 'like-minded' on the importance of a certain set of principles.",
+   "page": 271
+  },
+  {
+   "term": "LMDC position",
+   "definition": "Characterised as defending a traditional reading of the Convention's common but differentiated responsibilities (CBDR) principle and the Annex I / non-Annex I distinction.",
+   "quote": "the need for a firm distinction between Annex I countries and the others, with the former still needing to implement their existing commitments before introducing new commitments for the latter.",
+   "page": 272
+  },
+  {
+   "term": "pushers / draggers / bystanders / intermediates (state interest in climate regulation)",
+   "definition": "Two-variable classification of a state's expected support for regulation, by ecological vulnerability and abatement costs (Sprinz and Vaahtoranta 1994). It is extended to coalition preferences. Buys et al. measure abatement cost with carbon intensity, fossil fuel dependence, renewable potential and sequestration potential.",
+   "quote": "carbon intensity, fossil fuel dependence, renewable energy potential and carbon sequestration potential cumulatively capture the cost of abatement",
+   "page": 55
+  },
+  {
+   "term": "obstructionist negotiating position (as applied to Arab oil exporters)",
+   "definition": "The thesis links an obstructionist position to material vulnerability: economic exposure to falling oil and gas demand leads to a position defending the status quo. It cites other authors for this and gives no operational test.",
+   "quote": "This material vulnerability, following theoretical expectations, leads to an obstructionist negotiating position and the objective to defend the status quo in global energy demand",
+   "page": 235
+  },
+  {
+   "term": "Least Developed Countries (LDC) group membership",
+   "definition": "Membership is set by an institutional classification, using thresholds on per capita income, a Human Assets index and an Economic Vulnerability index, plus political decisions and UN General Assembly approval.",
+   "quote": "LDC classification – in terms of both entry and exit – depends on whether they fall below a certain threshold on three core indicators",
+   "page": 202
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "existence and membership of a negotiating group / coalition",
+   "indicator": "The group speaks as a group in the opening and closing plenaries. The date of its first such session counts as its formation. Lists of associated countries read out with plenary statements give membership (for the LMDC, the 'maximum' observed membership).",
+   "quote": "The coalitions that are considered in this thesis are those that speak as a group during these plenary sessions.",
+   "page": 18
+  },
+  {
+   "concept": "limit of the plenary-speaking proxy",
+   "indicator": "The authors state that the formal criterion misses informal activity, such as a few countries heavily active on one issue, and processes inside coalitions.",
+   "quote": "This formal criterion admittedly does not capture the informal fluidity of the negotiating process, where often just a handful of countries may be heavily active on a particular issue.",
+   "page": 18
+  },
+  {
+   "concept": "state interest in climate regulation, including fossil fuel dependence",
+   "indicator": "Composite indices from Buys et al. (2009). Impact vulnerability uses agricultural impacts, sea-level rise and extreme weather. Source vulnerability (abatement cost) uses carbon intensity, fossil fuel dependence, renewable potential and sequestration potential. Countries are placed in a 3x3 grid, with Saudi Arabia in 'High' abatement cost and 'Medium' ecological vulnerability.",
+   "quote": "One attempt, for example, uses potential agricultural impacts, sea-level rise and the future propensity of extreme weather events to capture the vulnerability of a country to climate change",
+   "page": 55
+  },
+  {
+   "concept": "oil-exporting countries' (fossil fuel) interests",
+   "indicator": "Observed behaviour in sessions. Examples are blocking conclusions at subsidiary bodies, demanding a compensation mechanism ('response measures'), refusing a G77 commitments position and being left out of a 43-member draft group. These come from ENB and secondary accounts, not a coding scheme.",
+   "quote": "oil-exporting countries had successfully blocked agreement on conclusions at the subsidiary bodies meeting earlier in 1996",
+   "page": 155
+  },
+  {
+   "concept": "which Arab Group members drive the group's position",
+   "indicator": "Who delivers the group's plenary statements, and who staffs the technical committee. The author calls the first indicator 'far from conclusive'.",
+   "quote": "the Group's statements at UNCCC plenaries have been exclusively delivered by either Egypt or Saudi Arabia, providing one indication (although far from conclusive) of the balance of influence within the group.",
+   "page": 236
+  },
+  {
+   "concept": "influence of oil exporters inside the Arab Group",
+   "indicator": "The group's technical committee on the UNFCCC process is made up mainly of OAPEC experts.",
+   "quote": "one comprised mainly of Organisation of Arab Oil-Exporting Countries (OAPEC) experts focused on the UNFCCC process itself",
+   "page": 234
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Developing-country groups (Arab Group, ALBA, SICA, African Group, AILAC) form along existing regional or institutional identities, not shared material interest. The G77 remains the constitutive institution of 'Southern' identity.",
+   "quote": "this pattern points to the social origins of coalition formation – how the norms of appropriate association linked to specific identities affect the shape of the new groups",
+   "page": 277
+  },
+  {
+   "claim": "The Arab Group's positions are essentially those of OAPEC, with Saudi Arabia heavily influential. The oil monarchies' interests prevail over those of the resource-weak Arab states, which include six LDCs. The group's main distinct activity is on response measures.",
+   "quote": "The coalition that forms is not a reproduction of OAPEC, even if its positions are essentially those of OAPEC",
+   "page": 236
+  },
+  {
+   "claim": "Saudi Arabia is described as demanding special treatment for fossil fuel exporters on response measures.",
+   "quote": "Saudi Arabia in particular has an established record of demanding special treatment for the economic vulnerabilities of fossil fuel-exporting countries",
+   "page": 236
+  },
+  {
+   "claim": "In the early INC sessions, Saudi Arabia and Kuwait wanted only loose commitments. At INC4 a 43-member draft, essentially the G77 draft once coordination broke down, excluded them.",
+   "quote": "Saudi Arabia and Kuwait sought only loose commitments for all countries, and the absence of targets and timetables for emissions reductions, including industrialised ones.",
+   "page": 145
+  },
+  {
+   "claim": "The G77's attempt at a common position failed at INC4. The failure produced separate AOSIS and 43-member drafts, and the oil exporters were diplomatically isolated.",
+   "quote": "Their preference for an even more minimal set of proposals meant that this 43-member submission, which had been essentially the G77 draft when attempts at coordination broke down, resulted in their diplomatic isolation.",
+   "page": 147
+  },
+  {
+   "claim": "Oil-exporting developing countries blocked subsidiary-body conclusions in 1996. At COP2 the US, by then a supporter of the IPCC Second Assessment Report, helped adopt the Geneva Declaration over their protests. This also showed that parties would act without consensus.",
+   "quote": "made it clear that parties were willing to act in the absence of consensus, despite not having fully agreed rules of procedure",
+   "page": 156
+  },
+  {
+   "claim": "Within the G77 the oil exporters were pressed by the G77 chair to drop their resistance to a common position in 1997. The result was a logrolled trade-off: the G77 agreed to numbers on emission cuts for industrialised countries, and in return a compensation mechanism for response measures was included. The developed countries then removed the compensation mechanism at Kyoto.",
+   "quote": "The G77 position that evolved over the final AGBM meetings and Kyoto was a logrolled position – the two wings of the G77 each getting their main aim incorporated into the group position",
+   "page": 160
+  },
+  {
+   "claim": "The G77 chair acted as an internal broker. One former chair is quoted as saying that oil exporters had been 'accused of blocking the negotiations process and the unity of the Group of 77 and China'. The chair would not accept a split in the group.",
+   "quote": "some oil-exporting developing countries were accused of blocking the negotiations process and the unity of the Group of 77 and China",
+   "page": 156
+  },
+  {
+   "claim": "The G77's organisational objective of one common position on all areas of negotiation constrains and slows group positions. Oil exporters, AOSIS and India/China were among those holding opposed positions.",
+   "quote": "the G77's organisational objective to agree a common position on all areas of negotiation",
+   "page": 156
+  },
+  {
+   "claim": "Group membership does not imply a shared negotiating position. Identity-based membership means the degree of a common position cannot be assumed. The G77 and the African Group both contain oil exporters alongside other members.",
+   "quote": "shared membership in a coalition may be based on shared identity, not material interests, and thus the degree and strength of any common negotiating position cannot be assumed.",
+   "page": 285
+  },
+  {
+   "claim": "The LMDC includes Saudi Arabia, Kuwait, Iraq, Iran, Egypt and Algeria alongside China and India, so it overlaps the Arab Group, African Group, ALBA and BASIC. It is read as a counterweight to AOSIS and the LDCs inside the G77, and it was formed to defend a traditional reading of CBDR.",
+   "quote": "The LMDC may be read as being a response and counterweight to the other developing country groups that have more forcefully expressed opinions on the need for all countries to take on emission reduction commitments",
+   "page": 273
+  },
+  {
+   "claim": "The chair of the G77 at the General Assembly also chaired the G77 within the INC, because the climate talks ran through the General Assembly. G77 chapters in different UN centres have different chairs.",
+   "quote": "the coalition's chairperson was the same country that held the G77 chair at the General Assembly",
+   "page": 136
+  },
+  {
+   "claim": "Some small groups form around a single issue and speak on one item only (for example the Coalition for Rainforest Nations on REDD+). Groups with formal membership may carry little weight in the back-and-forth of negotiation. A small secretariat or a few members may dominate a group's voice.",
+   "quote": "a coalition that exists formally, with a clearly defined membership, but is of questionable significance during the back-and-forth of the negotiation process itself",
+   "page": 251
+  },
+  {
+   "claim": "The thesis notes that the 'obstructive' label for Venezuela and Bolivia at Copenhagen is a speculative explanation. It suggests the label may have made other ALBA members drop out of ALBA statements.",
+   "quote": "the strident opposition of Venezuela and Bolivia to the Copenhagen Accord and a view that they were being overly obstructive is what may have discouraged the continued association of these three members with ALBA",
+   "page": 232
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Group identification relies on plenary statements and misses informal coalitions and the processes inside groups.",
+   "stated_by_authors": true,
+   "quote": "This formal criterion admittedly does not capture the informal fluidity of the negotiating process",
+   "page": 18
+  },
+  {
+   "point": "The Buys et al. interest data is a single snapshot from 2007-2009, and the author says a longitudinal comparison is needed. Data for the early 1990s, especially for developing countries, is not available. Few attempts have been made to operationalise the Sprinz and Vaahtoranta model for climate.",
+   "stated_by_authors": true,
+   "quote": "the Buys dataset, assembled in 2007, is a more recent snapshot of country interests",
+   "page": 59
+  },
+  {
+   "point": "A single aggregated index does not capture how states rank issues. States work with bounded rationality and incomplete information, so attributing positions to vulnerability or cost may be wrong.",
+   "stated_by_authors": true,
+   "quote": "aggregating these domestic variables into a single index value does not address the relative priority of issues to different countries",
+   "page": 60
+  },
+  {
+   "point": "Not all G77 members are in the Buys dataset. 24 of the 130 are missing, 22 of them AOSIS members.",
+   "stated_by_authors": true,
+   "quote": "not all G77 and China countries were included in the Buys dataset. Of the 24 G77 and China members not included, 22 are also AOSIS members.",
+   "page": 56,
+   "quote_check": "found on a different page; check the page against the PDF before use"
+  },
+  {
+   "point": "The thesis ends in 2012 and treats the LMDC and AILAC briefly because they are new. It excludes OPEC and CACAM and the Environmental Integrity Group by design. Its evidence on Saudi and Arab Group behaviour comes from secondary authors, with no systematic coding of observer reports.",
+   "stated_by_authors": true,
+   "quote": "the newness of these groups has meant that only a handful of public statements have been made, limiting the available record on which to base arguments.",
+   "page": 270
+  },
+  {
+   "point": "Access to the negotiating room was limited to two conferences of participant-observation. The author calls the process 'effectively a black box for scholars'. ECO archives before 1999 could not be accessed.",
+   "stated_by_authors": true,
+   "quote": "This firsthand experience, while only a two-conference snapshot",
+   "page": 37
+  },
+  {
+   "point": "The Arab Group conclusions about Saudi dominance rest on one indicator the author calls 'far from conclusive' and on other authors' accounts. The reasons for varying LMDC membership between statements are described as unclear.",
+   "stated_by_authors": true,
+   "quote": "The reasons for these variations are not entirely clear as yet",
+   "page": 271
+  },
+  {
+   "point": "The source is not about bargaining success, text tracing or the consensus rule as a decision procedure. It mentions consensus only in passing, in the 'absence of consensus' action at COP2 and in 'consensus' within the G77. Q1 and the consensus rule are therefore only weakly covered.",
+   "stated_by_authors": false,
+   "quote": "parties were willing to act in the absence of consensus, despite not having fully agreed rules of procedure",
+   "page": 156
+  },
+  {
+   "point": "No instructions addressed to a reader or an AI were found in the passages read."
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Buys et al. 2007/2009 climate vulnerability and abatement-cost indices",
+   "what_it_is": "Composite country indices of impact vulnerability and source (abatement-cost) vulnerability, used to classify countries as pushers, draggers, bystanders or intermediates (Tables 3, 4, 11, 12, 13). The thesis cites it but does not reproduce it.",
+   "page": 55
+  },
+  {
+   "name": "Table 1 and Illustration 1: list of negotiating groups with first plenary session",
+   "what_it_is": "The thesis's list of developing-country coalitions and the date each first spoke as a group.",
+   "page": 18
+  },
+  {
+   "name": "Table 12: classification of Arab Group members by anticipated support for regulation",
+   "what_it_is": "Places Saudi Arabia in High abatement cost and Medium ecological vulnerability. Bahrain, Kuwait, Qatar, UAE and Palestine are classed as draggers (as shown in the table).",
+   "page": 235
+  },
+  {
+   "name": "Table 16: 24-member LMDC group, 2012",
+   "what_it_is": "Membership list by region, including Saudi Arabia, Kuwait, Iraq, Iran, Egypt, Algeria, China and India.",
+   "page": 272
+  },
+  {
+   "name": "Earth Negotiations Bulletin and ECO",
+   "what_it_is": "ENB (daily reports by IISD) and ECO (NGO newsletter, digitised from 1999) used as primary sources. They are described in a footnote.",
+   "page": 35
+  },
+  {
+   "name": "Appendix I (chronology of key UNFCCC sessions) and Appendix II (list of interviewees)",
+   "what_it_is": "Chronology and interviewee list. The interviewee list names individuals, so it should not be reproduced.",
+   "page": 298
+  },
+  {
+   "name": "Bibliography",
+   "what_it_is": "Reference list, including Depledge 2008 'Striving for No: Saudi Arabia in the Climate Change Regime', Luomi 2011 on Gulf states, Mwandosya 1999 on the G77, and Oberthur's ENB-based session analyses.",
+   "page": 305
+  }
+ ],
+ "relevant_to": [
+  "Q2",
+  "Q3"
+ ],
+ "pages_read": "Chunk file coverage.note: 'selected by code: 38 of 1221 passages, 3998 of 109632 words, from pages 1-2, 6, 18, 20, 29, 34-35, 37, 43, 54-55, 59-60, 62, 71, 94, 103, 137, 156, 166, 202, 204, 225, 231, 235, 246, 251, 256-257, 260, 280, 285, 298, 305, 318 of 338; chosen for definitions, indicators, method, findings and limitations; the rest was not read'. Full-text searches (Grep on unfccc/literature/processed/text/doi-10-5287-ora-ero6e0oo6.json) for: Arab Group, OPEC, Saudi, LMDC, Like-Minded, oil-exporting, consensus, consensus rule, rules of procedure, veto, block, obstruct, Buys, chair/chairmanship/spokes. Additional pages read as a result: 21-22, 55-56, 136, 145-147, 155-160, 232-237, 270-277. Only these matched passages were read, and the rest of the thesis was not. The search for 'consensus rule', 'veto' and 'obstruct' found no discussion of the consensus rule as a decision procedure. The terms 'bargaining success' and 'fossil fuel interests' were not searched as phrases; Q1 content (bargaining success measurement) was not found in any passage read.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

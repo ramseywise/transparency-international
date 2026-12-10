@@ -1,0 +1,175 @@
+{
+  "id": "doi-10-30958-ajss-2-2-4",
+  "citation": {
+    "authors": [
+      "Bryndís Arndal Woods",
+      "Daði Már Kristófersson"
+    ],
+    "year": null,
+    "title": "Strange Bedfellows: What Really Defines Coalitions in International Climate Change Negotiations?",
+    "venue_or_publisher": "Athens Journal of Social Sciences, Volume 2, Issue 2, pp. 125-138",
+    "doi_or_url": "https://doi.org/10.30958/ajss.2-2-4",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "What the structure and internal coherence of negotiation groups at COP 17 (Durban, 2011) are, and which coalitions emerge 'naturally' from countries' emphasis on negotiation issues, compared with existing groups.",
+  "data": "137 country opening statements from the UNFCCC website, COP 17 Durban (2011). Coded against a rubric of 52 negotiation issues; the rubric is not printed (available from the authors on request). Existing groups analysed: 14 (G77, AOSIS, LDCs, EU, Umbrella, BASIC, EIG, OPEC, CACAM, CRN, ALBA, LMDC, AILAC, CVF).",
+  "method": "Mixed method. Discourse analysis codes each opening statement for references to issues (count of mentions per issue and number of issues). Principal component analysis was used only to understand the data structure and is not reported. Cluster analysis (semi-partial R-squared) was run first on issues and then on countries. It gave 7 'natural' clusters. Cohesion was compared with 5 classifications of existing groups using average distance from cluster centroid, average Euclidean distance, R-squared of emphasis on issues, explained distance, and the percentage correctly classified in discriminant analysis. An issue counts as 'stressed' when a cluster's average mentions are 1.5 or more.",
+  "definitions": [
+    {
+      "term": "'natural' coalitions",
+      "definition": "Country clusters that emerge from cluster analysis of countries' emphasis on negotiation issues in opening statements, as opposed to 'existing' formal negotiation groups.",
+      "quote": "identify which negotiation groups emerge ‘naturally’ from the data",
+      "page": 1
+    },
+    {
+      "term": "country preference / position (revealed preference)",
+      "definition": "True preferences cannot be observed. Only revealed preferences, in the form of formal negotiation positions such as opening statements, can be.",
+      "quote": "we can only observe „revealed preferences‟ in terms of formal negotiation positions, e.g. country‟s opening statements.",
+      "page": 2
+    },
+    {
+      "term": "coalition (as a strategy)",
+      "definition": "Economic theory: countries join the coalition they expect to give the highest payoff. A coalition with interests close to the country's preference is more likely to be joined, and more homogeneous coalitions are more robust.",
+      "quote": "A country is therefore more likely to join a coalition with common interests close to the country‟s preference.",
+      "page": 2
+    },
+    {
+      "term": "issue emphasis / stressed issue",
+      "definition": "A cluster 'stresses' an issue when its members' average number of mentions is 1.5 or more.",
+      "quote": "where issues stressed (X ≥ 1.5) by each Cluster in Bold",
+      "page": 8
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "country's true preference / negotiating position",
+      "indicator": "Opening statements coded for number of mentions of each of 52 negotiation issues. The authors acknowledge tactical concealment and treat the statements as a proxy.",
+      "quote": "we chose to treat countries‟ opening statements as a proxy for their true preferences.",
+      "page": 4
+    },
+    {
+      "concept": "coalition cohesion / internal coherence",
+      "indicator": "Average distance of members from cluster centroid; average Euclidean distance within clusters; R-squared explained variation and explained distance; percent correctly classified by discriminant analysis.",
+      "quote": "the quality of the groupings in explaining emphasis on issues is verified using the percentage of correct classifications in discriminant analysis.",
+      "page": 6
+    },
+    {
+      "concept": "indifference / status quo preference",
+      "indicator": "Emphasising few or no issues in the opening statement. The authors note this may have other causes, for example stressing national climate impacts.",
+      "quote": "indifference and a desire to maintain the status quo is not only common, but that it is what holds some of our clusters together.",
+      "page": 12
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Existing negotiation groups are less cohesive than the 'natural' clusters. The 'natural' clusters explain about 49-53% of distance or variance, against 12%, 21% or 22% for the existing classifications.",
+      "quote": "Approximately 50% of the distance over all issues (taken together) is explained by the „natural‟ clusters, whereas the existing negotiation groups‟ classifications explain only 12%, 21% or 22%",
+      "page": 10
+    },
+    {
+      "claim": "Cluster analysis gave seven 'natural' coalitions. They do not follow regions, except one cluster made up only of European countries.",
+      "quote": "The cluster analysis produced seven „natural‟ coalitions total (Table 1). What is immediately apparent is that clusters are not consistent by region",
+      "page": 6
+    },
+    {
+      "claim": "Discriminant analysis classified 93% of the 137 countries correctly into the natural clusters.",
+      "quote": "„Natural‟ 137 7 93%",
+      "page": 10
+    },
+    {
+      "claim": "Few issues drive the differences between countries: 36 of 52 issues did not help to distinguish countries.",
+      "quote": "36 of the 52 issues included in the analysis did not help at all to distinguish countries from one another.",
+      "page": 11
+    },
+    {
+      "claim": "The EU is the clearest overlap between natural and existing groups. It is the only cluster to stress a new, legally binding protocol.",
+      "quote": "The EU stands out as the most easily distinguishable and exceptional cluster among both the existing and „natural‟ clusters.",
+      "page": 11
+    },
+    {
+      "claim": "Cluster 1 groups China, Middle Eastern countries such as Iran and least developed countries such as Botswana, and stresses finance and the Kyoto Protocol. Most other natural clusters have no counterpart among existing groups, except BASIC.",
+      "quote": "Cluster 1 – comprised of big developing countries like China, Middle Eastern countries like Iran, and least developed countries like Botswana – emphasized finance and the Kyoto Protocol.",
+      "page": 12
+    },
+    {
+      "claim": "ALBA, AILAC and the two largest natural clusters stress no issues. The primary distinguishing characteristic between clusters is the degree to which they emphasise issues.",
+      "quote": "ALBA and AILAC, relatively small coalitions with 7 and 4 countries respectively, emphasize nothing.",
+      "page": 11
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Opening statements may reflect tactical behaviour rather than true preferences. The authors argue they come before negotiations begin.",
+      "stated_by_authors": true,
+      "quote": "The official negotiation positions of players may be influenced by tactical behavior whereby players conceal their true preference",
+      "page": 4
+    },
+    {
+      "point": "Coding is subjective, and the results may change with a different coding system, with closing statements, or in a different negotiation round.",
+      "stated_by_authors": true,
+      "quote": "our procedures are somewhat subjective and that a change in the data used ... might yield different results.",
+      "page": 12
+    },
+    {
+      "point": "Opening statements are not standardised, so results may be unstable over time. The study covers one round, COP 17, and the authors suggest repeating it across rounds.",
+      "stated_by_authors": true,
+      "quote": "The opening statement format is not standardized, which means that our results may be unstable over time",
+      "page": 13,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "point": "Emphasising few issues may be read as indifference when it is not, for example when a country stresses its own climate impacts.",
+      "stated_by_authors": true,
+      "quote": "such opening statements would appear to be “indifferent” though they are not.",
+      "page": 12
+    },
+    {
+      "point": "The list of existing groups is a snapshot. Membership overlaps and some opening statements are missing, so five alternative classifications were built. Membership lists are available only on request, and the coding rubric is not printed.",
+      "stated_by_authors": true,
+      "quote": "this list serves as a snapshot in time, and that negotiation groups continue to emerge, evolve, and dissolve.",
+      "page": 6
+    },
+    {
+      "point": "Coverage is opening statements at one COP (2011). The paper does not address consensus, objection or blocking, or bargaining success or influence on decision text. It does not code fossil interests of states, although OPEC is one of the groups compared.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC COP 17 opening statements (137)",
+      "what_it_is": "Country and group opening statements from unfccc.int, used as the coded corpus.",
+      "page": 3
+    },
+    {
+      "name": "List of 14 existing negotiation groups and five classifications",
+      "what_it_is": "G77, AOSIS, LDCs, EU, Umbrella, BASIC, EIG, OPEC, CACAM, CRN, ALBA, LMDC, AILAC, CVF, grouped into Classifications 1-5 to handle overlap. OPEC has 7 (6) countries in the analysis.",
+      "page": 6
+    },
+    {
+      "name": "Shortest issue list (9)",
+      "what_it_is": "Finance, KP, Equity, CLR, Cancun Operationalization, New Protocol, Technology, Legal Outcome, Ambition.",
+      "page": 5
+    },
+    {
+      "name": "Costantini et al. 2007",
+      "what_it_is": "Earlier cluster analysis of coalitions in WTO agricultural negotiations; the methodological precedent.",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3",
+    "method"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 35 of 52 passages, 3996 of 5503 words, from pages 1-14 of 14; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: defin, coalition is, proxy, limitation, oil, OPEC, consensus, lead. I read page 12 and 13 in full (conclusions and limitations) and the OPEC matches (Table 1/2/3 and classifications, pp. 6-9). The search found no match for oil, consensus or blocking in connection with fossil interests; 'lead' matched only the conclusions. Publication year is not stated in the text, and the 'Accessed 18 May 2014' references suggest about 2014 (inference only).",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

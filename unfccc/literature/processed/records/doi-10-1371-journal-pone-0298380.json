@@ -1,0 +1,131 @@
+{
+  "id": "doi-10-1371-journal-pone-0298380",
+  "citation": {
+    "authors": [
+      "Uddin S",
+      "Lu H",
+      "Alschner W",
+      "Patay D",
+      "Frank N",
+      "Gomes FS",
+      "et al."
+    ],
+    "year": 2024,
+    "title": "An NLP-based novel approach for assessing national influence in clause dissemination across bilateral investment treaties",
+    "venue_or_publisher": "PLoS ONE 19(3): e0298380",
+    "doi_or_url": "https://doi.org/10.1371/journal.pone.0298380",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How can a country's influence in spreading treaty clauses (here health safeguards in bilateral investment treaties) be quantified from text similarity? Not about the UNFCCC; relevant only as a text-reuse method for measuring influence.",
+  "data": "Electronic Database of Investment Treaties (EDIT): 3298 BITs mentioning 'health'; 584 with health mentions; 555 used after excluding 27 uncategorised and 2 multi-party BITs. Classes: 419 defensive, 263 neutral, 22 offensive (151 BITs counted in more than one class). Period 1959-2021.",
+  "method": "Four-step 'Influence' (INF) metric. (1) TF-IDF vectors with cosine similarity between all BIT clause pairs. (2) Keep pairs with similarity at or above a threshold t. (3) Count how often each distinct BIT appears among the retained pairs and normalise by 2M. (4) A country's INF is the sum of the weights of the BITs it is party to. Threshold set retrospectively from the similarity distribution (a value above about 95% of scores: 0.90 defensive, 0.70 neutral, 0.90 offensive). Validated by comparing the top countries with the existing literature. BERT and Word2Vec were tried (data not shown) and gave similar values.",
+  "definitions": [
+    {
+      "term": "Influence (INF)",
+      "definition": "Score from 0 to 1 for a country's role in disseminating clauses; higher means more impact in transferring BIT clauses.",
+      "quote": "The INF value represents influence: a higher value indicates a more significant impact held by a particular country/state in transferring BIT clauses",
+      "page": "para 22, Introduction"
+    },
+    {
+      "term": "Defensive / neutral / offensive health clauses",
+      "definition": "Defensive: preserve existing health policy space. Offensive: proactively advance health policy and investor health responsibilities. Neutral: uphold existing norms, neither. Taken from Thow et al.",
+      "quote": "Defensive clauses focus on maintaining the integrity of existing health-related policies.",
+      "page": "para 18, Introduction"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "A country's influence over treaty text (bargaining power, leading the spread of clauses)",
+      "indicator": "High text similarity (TF-IDF cosine at or above a threshold) between that country's treaties and other treaties; the country appears in the BITs that recur most among highly similar pairs",
+      "quote": "a country plays a significant role in disseminating clauses if the clauses of its BITs show high similarity with other BITs",
+      "page": "para 23, Section 2"
+    },
+    {
+      "concept": "Threshold for 'high similarity'",
+      "indicator": "A value above 80-95% of all similarity scores, chosen from the score distribution",
+      "quote": "picking up a value as the threshold more elevated than most similarity values, such as 80%, 85%, 90% and 95% of all scores",
+      "page": "para 75, Selection of the threshold value"
+    },
+    {
+      "concept": "Validity of the metric",
+      "indicator": "Agreement of top INF countries (Germany, Canada, Brazil) with the literature on pathfinders",
+      "quote": "the proposed INF measure is consistent with the existing literature regarding the countries identified as influential",
+      "page": "para 83, Evaluation of the INF measure"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Germany ranks first for defensive, Canada for neutral and Brazil for offensive health clauses",
+      "quote": "Germany, Canada, and Brazil emerged as the most influential players in defensive, neutral, and offensive health mentions, respectively.",
+      "page": "Abstract"
+    },
+    {
+      "claim": "INF scores rise with the threshold, so scores are not comparable across thresholds",
+      "quote": "the threshold value is proportional to the final INF scores for each country",
+      "page": "paras 50-53"
+    },
+    {
+      "claim": "The authors link high INF to bargaining power, but this is asserted from the literature, not tested separately",
+      "quote": "These countries wield substantial bargaining power in international investment law and policy",
+      "page": "para 87, Discussion"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "TF-IDF ignores word order and meaning, which matter in legal text, and is sensitive to document length",
+      "stated_by_authors": true,
+      "quote": "TF-IDF does not account for the semantic meaning of words, which is crucial in legal documents",
+      "page": "para 86, Discussion"
+    },
+    {
+      "point": "The threshold ceiling has no settled rule; results depend on it and a high threshold gives many countries a score of 0",
+      "stated_by_authors": true,
+      "quote": "there is still an open-ended question–which ceiling score should we consider for a given set of BITs?",
+      "page": "para 85, Discussion"
+    },
+    {
+      "point": "Text similarity shows reuse, not who caused it or the political context. Authors call for qualitative work on policy processes and geopolitics.",
+      "stated_by_authors": true,
+      "quote": "opportunity for qualitative research to explore further the policy processes and political economy dynamics",
+      "page": "para 88, Discussion"
+    },
+    {
+      "point": "Validation is only a comparison with literature; the alternative-method check is not shown ('data not shown')",
+      "stated_by_authors": true,
+      "quote": "(data not shown)",
+      "page": "para 86, Discussion"
+    },
+    {
+      "point": "Bilateral treaties, two parties per text. Not tested on multilateral negotiated drafts such as UNFCCC decisions (my observation, not stated by the authors).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Electronic Database of Investment Treaties (EDIT)",
+      "what_it_is": "Public BIT text database at edit.wti.org; source of the treaty data",
+      "page": "para 55 and Data Availability"
+    },
+    {
+      "name": "INF tool",
+      "what_it_is": "Python/PowerBI software for computing INF, at inftool.com",
+      "page": "para 81"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 31 of 57 passages, 3994 of 6577 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: defin, limitation, we understand, refers to, climate, UNFCCC, negotiat, Influence, Step. Read as a result: Introduction paras 17-24 and Steps 2-4 (paras 39-43). Search found no UNFCCC or climate-negotiation content; 'climate' appears only as a suggested future application and in a TF-IDF example.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings",
+    "note": "quote escaping in the returned record repaired by code"
+  }
+}

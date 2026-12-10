@@ -1,0 +1,305 @@
+{
+ "id": "handle-2611866",
+ "citation": {
+  "authors": [
+   "Morten Kaldhussæter Flisnes"
+  ],
+  "year": 2019,
+  "title": "Where You Stand Depends on What You Sell: Saudi Arabia's obstructionism in the UNFCCC 2012-2018",
+  "venue_or_publisher": "CICERO Center for International Climate Research, Oslo (report dated 29 August 2019)",
+  "doi_or_url": "https://hdl.handle.net/11250/2611866",
+  "type": "Research report hosted by CICERO. The Norwegian abstract calls it an 'avhandling' (thesis), so it is most likely a master's thesis. The text itself says 'this thesis'.",
+  "peer_reviewed": "no (not stated in the source. It is a thesis or report with no journal or review statement. Treat as not peer reviewed unless the caller finds otherwise.)"
+ },
+ "question": "How did Saudi Arabia obstruct progress in the negotiations on climate change from 2012 to 2018? Sub-aims: how often it obstructed, whether this changed over time, on which agenda items, and whether a theory of state behaviour in prolonged negotiations (immature and mature games) holds. The author also tests whether Saudi Arabia has changed from its traditional role as a systematic obstructionist.",
+ "data": "171 daily reports from the Earth Negotiations Bulletin (ENB), covering 21 negotiation sessions on the Paris Agreement from 2012 to 2018. These are all annual sessions plus the additional ADP (before 2015) and APA (after 2015) working-group sessions. Reports are from the public ENB archive. Closed or informal sessions were not coded. Result: 45 coded observations of Saudi obstruction (22 in 2012-2015, 23 in 2016-2018). All 45 are listed in an appendix (p.49 onward) with date, session, tactic and a short description. 35 of the 45 were grouped into four agenda items. The other 10 were procedural and could not be tied to an agenda.",
+ "method": "Single-case study with content analysis of ENB reports, using a categorization schema built in advance (a priori). Dimension 1 is seven obstructionist tactics, taken from an earlier 2008 study of Saudi behaviour and used as indicators. Dimension 2 is time (2012-2018), split into a 'bargaining phase' (2012-2015) and an 'implementation phase' (2016-2018). The recording unit is an intervention that contains a Saudi obstruction. Each candidate was judged by its storyline and chronology across sessions, not by keywords. The text names three extra considerations: how the chair and other parties responded, whether Saudi Arabia breached negotiation procedures or manners, and how constructive the objection was. Tactics were not mutually exclusive, so events were re-labelled once later developments were known. Counts are by tactic and year (Table 2, p.27). Obstructions were then grouped by agenda item (Table 3, p.32). The results were used to test three expectations from a theory of prolonged negotiations. Reliability measures: the coding is explained in the text, all observations are listed in the appendix, and all ENB reports are public.",
+ "definitions": [
+  {
+   "term": "obstructionism (general)",
+   "definition": "A strategy of delaying progress or avoiding agreement by using obscured tactics. It is hard to diagnose because it is disguised as constructive bargaining.",
+   "quote": "obstructionism is understood as the strategy for delaying progress or to avoid agreement by employing obscured tactics.",
+   "page": 16
+  },
+  {
+   "term": "obstructionism (legislative analogy)",
+   "definition": "Borrowed from filibustering: legislative behaviour to delay a collective decision for strategic gain, using legitimate procedures.",
+   "quote": "legislative behavior intended to delay a collective decision for strategic gain",
+   "page": 16
+  },
+  {
+   "term": "avoidance of bargaining",
+   "definition": "Using negotiation in order to avoid agreement. It has two forms: 'demand avoidance' (party prefers the status quo but takes part because of external normative demands) and 'opportunistic avoidance' (party takes part to vent emotions, divert attention and buy time, but agreement is not ruled out).",
+   "quote": "the use of negotiation for the purpose of avoiding agreement",
+   "page": 16
+  },
+  {
+   "term": "systematic obstructionist",
+   "definition": "A state that uses obstructionist tactics in a sustained and aggressive way over time, aimed at the general thrust of the negotiations. Sustained use over time is what separates a systematic obstructionist from an occasional one.",
+   "quote": "Systematic obstructionist was characterized as the sustained and aggressive use of obstructionist tactics over time, targeted at the general thrust of the negotiations process",
+   "page": 17
+  },
+  {
+   "term": "conditions of disproportionate veto power",
+   "definition": "Systematic obstructionists have large veto power when domestic accountability is lacking, the regime decides by consensus, and effective measures need wide participation.",
+   "quote": "systematic obstructionists enjoy disproportionally large veto power when (i) domestic accountability is lacking, (ii) regime at hand entails consensus decision-making, and (iii) sufficient measures presupposes wide participation by actors.",
+   "page": 17
+  },
+  {
+   "term": "consensus and the 'least ambitious program'",
+   "definition": "In the UNFCCC, decisions are adopted by consensus. Collective action is therefore limited to what the least enthusiastic party accepts (an effect called 'the Law of the Least Ambitious Program').",
+   "quote": "In the UNFCCC, wide participation is the norm where decisions are adopted by consensus.",
+   "page": 17
+  },
+  {
+   "term": "tactic: parallel progress",
+   "definition": "Blocking or delaying progress on items the party cares less about, to gain leverage on items it cares more about.",
+   "quote": "Parallel progress refers to how obstructionists may block or delay progress on items they care less about in order to gain leverage on more important items",
+   "page": 23
+  },
+  {
+   "term": "tactic: repetition and propagation",
+   "definition": "Continually raising an issue of importance, including calling again and again for new agenda items, to raise its salience. Harmless in isolation but delaying when frequent.",
+   "quote": "when frequently used, it delays progress and consumes energy at the expense of the goodwill by other parties",
+   "page": 23
+  },
+  {
+   "term": "tactic: postponement and delay",
+   "definition": "Demanding postponement or delayed adoption, usually framed constructively as a call for more information. It needs a broader look at earlier sessions to identify.",
+   "quote": "these postponements and delays are usually framed constructively, meaning that the argument of postponing process rests upon calls for more information",
+   "page": 23
+  },
+  {
+   "term": "tactic: refusal to negotiate",
+   "definition": "Refusing to consider items and ending talks before they start, on procedural excuses, often insufficient time to consider text proposals.",
+   "quote": "the intention is to stop talks or refuse to consider items on the grounds of procedural excuses",
+   "page": 23
+  },
+  {
+   "term": "tactic: holding out",
+   "definition": "Refusing to join consensus for as long as possible, rarely with a procedural justification. It includes holding out in plenary after consensus was reached informally, which breaches the norm that agreed text is not reopened in plenary.",
+   "quote": "the Saudi delegation simply refuses to join the consensus for as long as possible",
+   "page": 24
+  },
+  {
+   "term": "tactic: exploiting alliances (renamed from 'exploiting the position of G-77 coordinator')",
+   "definition": "Claiming a common group position where none exists, or failing to attend, comment or update the group. Renamed to cover new groupings such as the Arab Group and the LMDC, in which Saudi Arabia is active.",
+   "quote": "this tactic will be labeled “exploiting alliances” in order to improve its applicability in relation to new developments in the dynamics of party groupings",
+   "page": 24
+  },
+  {
+   "term": "tactic: procedural blockage",
+   "definition": "Using procedural objections (interpretation and translation demands, ending meetings exactly on schedule, objecting to smaller groups) to frustrate progress. The line between good-faith concerns and obstruction is blurred.",
+   "quote": "procedural blockage was justified by raising demands of interpretation and translation, insisting to end meetings exactly on schedule and objections to convening in to smaller groups",
+   "page": 24
+  },
+  {
+   "term": "objection in good faith vs obstruction",
+   "definition": "The coder has to separate objections that are obstruction from objections raised in good faith. The tactics give only limited guidance, so extra judgement cues were used (see proxies).",
+   "quote": "There is a need for disclosing and separate objections that occur as obstructions from objections raised in good faith.",
+   "page": 22
+  },
+  {
+   "term": "content analysis",
+   "definition": "The author adopts Krippendorff's definition.",
+   "quote": "a research technique for making replicative and valid inferences from texts (or other meaningful matter) to the contexts of their use",
+   "page": 21
+  },
+  {
+   "term": "bargaining phase / implementation phase",
+   "definition": "Bargaining phase = 2012-2015, from the first session of the ad hoc working group to the Paris Agreement. Implementation phase = 2016-2018, the rulebook talks. The author renames the source theory's 'ratification phase' because parties could no longer use ratification as a bargaining chip.",
+   "quote": "the bargaining phase is considered to start at the 18th conference of the parties (COP18) in Qatar 2012",
+   "page": 24
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "obstruction by a state (coding unit)",
+   "indicator": "An ENB-reported intervention by the named party (Saudi Arabia) that fits one of seven tactics: parallel progress, repetition and propagation, postponement and delay, refusal to negotiate, holding out, procedural blockage, exploiting alliances. Each is judged in its context and over time.",
+   "quote": "Depledge (2008) offered seven obstructionist tactics in this respect, which were applied as indicators to identify obstructions during negotiations from 2012 to 2018.",
+   "page": 26
+  },
+  {
+   "concept": "obstruction (extra judgement cues beyond the tactics)",
+   "indicator": "How the chair and other parties responded, whether the state breached negotiation procedures or manners, and how far its objections were constructive for the meeting's objective. Chronology was used to separate cause and effect.",
+   "quote": "how the chair and other parties responded, whether or not Saudi Arabia breached negotiation procedures or manners, and to what extent objections were constructive in relation to the objective of the meeting",
+   "page": 26
+  },
+  {
+   "concept": "obstruction (data source and why ENB)",
+   "indicator": "ENB daily reports. They name parties in plenary and open contact groups, are described as consistent and neutral in language, and are public. Reports of closed sessions carry no party names and were not coded.",
+   "quote": "the daily reports from ENB are constructed in a consistent manner, with a neutral language to avoid party discrimination.",
+   "page": 22
+  },
+  {
+   "concept": "systematic (vs occasional) obstructionism",
+   "indicator": "Sustained, repeated use of the tactics over the seven years, shown as counts by tactic and year. Single constructive acts do not change the classification.",
+   "quote": "single occasions of constructive behavior do not acquit the kingdom from the role as a systematic obstructionist.",
+   "page": 46
+  },
+  {
+   "concept": "fossil fuel interest of a state",
+   "indicator": "Oil-export dependence stated at country level: oil is about 50 percent of GDP and 70 percent of earnings from fossil fuel export. The delegation is led by the energy and mineral resources ministry. Obstructions are then mapped to four agenda items that protect oil revenue or demand: adverse effects of response measures, scientific foundation and guidance, bunker fuels, and adaptation vs mitigation. The 10 procedural observations were not mapped to an agenda.",
+   "quote": "all obstructions identified in the analysis appear to maintain Saudi Arabia’s oil interests.",
+   "page": 47
+  },
+  {
+   "concept": "obstruction tied to a fossil fuel interest (agenda mapping)",
+   "indicator": "Each observation was assigned to an agenda item by reading the surrounding process. The four agendas capture 35 of 45 observations. Response measures and bunker fuels are permanent UNFCCC items. The other two were created by the author to group observations.",
+   "quote": "the proposed agendas capture 35 out of 45 observations of obstructionism found in this study.",
+   "page": 32
+  },
+  {
+   "concept": "bunker fuels as an oil-revenue issue",
+   "indicator": "Agenda item reasoned as threatening fossil-exporter revenues. Exclusion or undermining of the item is identified as obstruction.",
+   "quote": "Countries dependent on fossil fuels export would thereby loose important revenues as a consequence of facilitating mitigation efforts specifically directed to these large sectors.",
+   "page": 36
+  },
+  {
+   "concept": "group-level behaviour (Arab Group)",
+   "indicator": "Saudi Arabia speaking on behalf of the Arab Group while another member's head of state stated a different position, read as exploiting the group's bargaining power.",
+   "quote": "Saudi Arabia often opposed 1.5 degrees thresholds and science while speaking on behalf of the Arab Group.",
+   "page": 35
+  }
+ ],
+ "findings": [
+  {
+   "claim": "45 observations of Saudi obstruction were found in the ENB reports, 22 in the bargaining phase and 23 in the implementation phase. All seven tactics were observed.",
+   "quote": "45 observations of obstructionism by Saudi Arabia were identified in the ENB reports, with minor changes between each phase of the negotiations.",
+   "page": 27
+  },
+  {
+   "claim": "Counts by tactic (Table 2): parallel progress 11, postponement and delay 10, repetition and propagation 8, procedural blockage 8, holding out 5, exploiting alliances 2, refusal to negotiate 1. The text calls parallel progress the most used and refusal to negotiate and exploiting alliances the least. Year-by-tactic cells are garbled in the extracted text, so use the tactic totals only.",
+   "quote": "The tactic labeled “parallel progress” was the one most frequently used all together",
+   "page": 27
+  },
+  {
+   "claim": "Obstruction rose slightly each year and rose towards the high-profile COPs of 2015 and 2018. Dips in 2013 and 2017 are read as a possible 'balancing act' to avoid reputational cost. This is the author's interpretation, and the text itself says it is hard to say for certain.",
+   "quote": "the amount of obstructions slightly increases per year during the timeframe reviewed",
+   "page": 29
+  },
+  {
+   "claim": "Obstructions fell on four agendas (Table 3): adverse effects of response measures 9, scientific foundation and guidance 11, bunker fuels 5, adaptation vs mitigation 10. Together these make 35 of 45. Ten procedural observations remained unassigned.",
+   "quote": "four overarching agendas appeared consistently in the observations, and together consisted of 35 out of 45 obstructions identified.",
+   "page": 38
+  },
+  {
+   "claim": "Saudi positions stayed consistent and tied to oil interests over 2012-2018. There was no sign of a changed posture, and the study judged the state a systematic obstructionist in recent years.",
+   "quote": "Saudi Arabia’s preferences appears to be consistent and pre-determined by their national interests in oil.",
+   "page": 43
+  },
+  {
+   "claim": "The three expectations drawn from the theory of prolonged negotiations were not supported (declining trend after the agreement, more obstruction in the bargaining phase, fluid preferences).",
+   "quote": "no expectations enjoyed support in this study.",
+   "page": 44
+  },
+  {
+   "claim": "The Paris Agreement and its rulebook were agreed within their deadlines. The author reads this as consistent with a state avoiding an agreement that harms its interests, not preventing any agreement. This is an interpretation of the findings.",
+   "quote": "If Saudi Arabia preferred no agreement, it suggests that they failed with their obstructionist campaign.",
+   "page": 42
+  },
+  {
+   "claim": "Under consensus decision-making every party has large bargaining power. The author notes that Saudi Arabia has opposed a voting rule (rule 42) and that this strengthens obstructionist influence.",
+   "quote": "This left the convention to adopt every decision by consensus, which grants large bargaining power to each and every party to the convention, and especially strengthens the influence of obstructionist behavior",
+   "page": 29
+  },
+  {
+   "claim": "A key finding on the 'objection' problem: the literature offered no guidance on how to determine obstructionism except observing behaviour over time, and the concept is ambiguous and depends on the researcher's perspective.",
+   "quote": "the literature did not provide any guidelines in how to determine obstructionism, except for utilizing temporality in order to assess behavior over time",
+   "page": 45
+  },
+  {
+   "claim": "Context on a coalition: the Arab Group and the LMDC are named as groupings in which Saudi Arabia is active. Positions of Saudi Arabia and the LMDC were aligned on several issues (differentiation, bifurcation, adaptation).",
+   "quote": "LMDC and Saudi Arabia aligned their position on several issues, especially concerning bifurcation and adaptation.",
+   "page": 40
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Only open-session ENB accounts with party names were coded. Closed and informal sessions were excluded, so the count is likely an undercount.",
+   "stated_by_authors": true,
+   "quote": "as no informal sessions or closed meetings are considered, the amount of obstructions can therefore be expected to be higher.",
+   "page": 39
+  },
+  {
+   "point": "The coding follows one state only. Coalitions (LMDC, G77/China) were not coded, so group-level obstruction and alliance dynamics are not captured.",
+   "stated_by_authors": true,
+   "quote": "the analysis focuses on Saudi Arabia, and do not consider party coalitions such as the LMDC or the G77/China, where Saudi Arabia is a member.",
+   "page": 40
+  },
+  {
+   "point": "Coding needed interpretation. The tactics are not mutually exclusive, labels depended on context and later events, and some ambiguity could not be resolved. The author says this weakens reliability because it depends on the observer. No inter-coder check is reported in the passages read.",
+   "stated_by_authors": true,
+   "quote": "some degree of interpretation was necessary in cases where the ambiguity could not be resolved by considerations of contextual chronology.",
+   "page": 40
+  },
+  {
+   "point": "Reliability is reduced by observer-dependent interpretation, which the author tries to offset with transparency, an appendix listing all observations, and public sources.",
+   "stated_by_authors": true,
+   "quote": "This weakens the reliability of the thesis as interpretations relies upon the observer.",
+   "page": 26
+  },
+  {
+   "point": "Single case study. No generalisation to other states, and no comparison group (no other state was coded, so the method has not been shown to tell obstruction from ordinary defence of interests).",
+   "stated_by_authors": true,
+   "quote": "it does not strive to infer from this sample to a population, nor is it possible to do so from a single case study.",
+   "page": 25
+  },
+  {
+   "point": "The number of obstructions may not represent the actual extent of obstruction, and 10 of the 45 could not be linked to a substantive agenda.",
+   "stated_by_authors": true,
+   "quote": "to what extent the number of obstructions represents the actual issue is hard to say for certain.",
+   "page": 39
+  },
+  {
+   "point": "The concept is contested. The author notes that all states defend their interests, that it is questionable whether a state doing so counts as an obstructionist, and that some scholars defend the Saudi position on normative grounds.",
+   "stated_by_authors": true,
+   "quote": "This begs the question if Saudi Arabia can be considered as an obstructionist at all, since their main concern is to defend their national interests.",
+   "page": 45
+  },
+  {
+   "point": "Not in the source: no peer review statement, no second coder, and the Table 2 year-by-tactic cells are unreadable in the extracted text. Reader note, not from the authors.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Earth Negotiations Bulletin (ENB) daily reports, 171 reports, 21 sessions, 2012-2018",
+   "what_it_is": "Primary coded corpus. Reference list on pp.58-59 gives the ENB report URLs actually cited. Archive at enb.iisd.org.",
+   "page": 22
+  },
+  {
+   "name": "Appendix: chronological overview of observations",
+   "what_it_is": "All 45 coded observations with date, session, tactic indicator and short description, starting p.49. Each can be traced to an ENB report by year and date. Useful as a worked coding example.",
+   "page": 49
+  },
+  {
+   "name": "Table 1 and Table 2: categorization schema and results",
+   "what_it_is": "The a priori schema (tactic by year, bargaining vs implementation phase) and the filled version with counts.",
+   "page": 27
+  },
+  {
+   "name": "Table 3: items where obstructions most frequently occurred",
+   "what_it_is": "Obstruction counts by agenda item and year, labelled with dates.",
+   "page": 32
+  },
+  {
+   "name": "Seven-tactic list from a 2008 study of Saudi obstruction (cited as Depledge, 2008)",
+   "what_it_is": "The indicator set the coding is built on. It is a cited source, not part of this study's data, and should be traced to the original for the study's own purposes.",
+   "page": 23
+  }
+ ],
+ "relevant_to": [
+  "Q2",
+  "Q3"
+ ],
+ "pages_read": "Chunk-file coverage note: \"selected by code: 29 of 246 passages, 3990 of 30254 words, from pages 1-4, 12, 19, 21-22, 25-28, 31, 34-36, 38-39, 45-46, 49, 58-60 of 63; chosen for definitions, indicators, method, findings and limitations; the rest was not read\". I read all 29 chunk passages. I then searched the full text for obstruct, tactic, categor, code and coding, reliab, defin, recording unit, ENB, Arab Group and LMDC, using the page index. As a result I read in full pages 5-9 (introduction, case context), 14-18 (theory, obstructionism definition, method overview), 20-26 (case design, content analysis, tactics, categorization schema, validity and reliability), 27-33 (results, Tables 2-3), 39-48 (limitations, discussion, conclusion), and the first lines of the appendix on p.49. I did not read pages 10-13 (theory of prolonged negotiations in detail), 34-38 (item-by-item narrative of agendas, except pp.34-36 and 38 seen in the chunk), the rest of the appendix (pp.49-57) or the reference list beyond pp.58-60. Table 2 in the source text is garbled, so only the tactic totals and the phase totals are reported. This record keeps individual names out, other than the author.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "id": "doi-10-1093-jiel-jgac044",
+ "citation": {
+  "authors": [
+   "Wolfgang Alschner",
+   "Manfred Elsig",
+   "Simon Wüthrich"
+  ],
+  "year": 2022,
+  "title": "Main Act or Side Show? Model Agreements by International Institutions and Their Reuse in Investment Treaty Texts",
+  "venue_or_publisher": "Journal of International Economic Law (advance article, Oxford University Press)",
+  "doi_or_url": "https://doi.org/10.1093/jiel/jgac044",
+  "type": "journal article",
+  "peer_reviewed": "yes"
+ },
+ "question": "Whether model treaty texts published by international institutions (IIs) shape the text of negotiated international investment agreements (IIAs), and how much. Claimed as the first quantitative comparison of the imprint of II models.",
+ "data": "Electronic Database of Investment Treaties (EDIT), described as 96% of all known BITs in force, translated to English and stored as XML so that articles can be compared. 3,112 BITs signed 1959-2020, plus 175 other IIAs 1950-2020 (FCN treaties, plurilateral treaties such as the Energy Charter Treaty, PTAs; investment chapters only). More than 50,000 individual IIA articles. Six II templates: OECD 1967 Draft Convention, AALC models (1984/85; Models A, B, C), ICSID model clauses, World Bank Guidelines 1992, CUTS, IISD 2006 (set from abstract and the coverage given; the full list of six was not read in the passages).",
+ "method": "Text reuse as a proxy for influence. Texts are tokenised into words and compared by word-based Jaccard distance, i.e. the share of words two documents have in common; reported as similarity (mean inverse Jaccard distance). Three levels: (1) full model text against full IIA texts, averaged per year of signature after the model's publication; (2) each model article against every IIA article signed after the model, keeping only the highest-similarity match per model article (boxplots); (3) salient snippets, checked by exact string match, with the first and last year each string appears (Table 2, OECD 1967 Art. 1a). High-similarity tail provisions (60% or more) were reviewed by hand for salient features. Smith-Waterman local alignment (R package 'Text Alignment') was tried as a check and 'mirrored' the article-based results; it was useful for spotting selective verbatim copying inside larger articles but is computationally intensive. Benchmarks: the tax-treaty regime (OECD/UN models, 50-70% annual similarity) and the average similarity of all BITs in EDIT (32%). Contextual evidence is added where possible to separate influence from similarity.",
+ "definitions": [
+  {
+   "term": "International institutions (IIs)",
+   "definition": "Includes both intergovernmental organisations and international NGOs.",
+   "quote": "our definition of IIs includes both intergovernmental organizations (IGOs) (multilateral, regional or functional) as well as international non-governmental organizations (INGOs).",
+   "page": 1
+  },
+  {
+   "term": "Text reuse / textual overlap as influence",
+   "definition": "Longer verbatim passages are assumed not to occur by chance, so overlap signals that a later text was influenced by an earlier one, directly or through other texts.",
+   "quote": "Our analysis assumes that longer verbatim passages are unlikely to occur randomly. Textual overlap therefore signals that a later IIA text was influenced by an earlier model text, either directly or via other texts.",
+   "page": 5
+  },
+  {
+   "term": "Text similarity (the measure)",
+   "definition": "The share of words two documents have in common (word-based Jaccard distance).",
+   "quote": "We calculate the share of words two documents have in common, which is also known as word-based Jaccard distance.",
+   "page": 9
+  },
+  {
+   "term": "Templating",
+   "definition": "Influence through a model text that leaves a detectable trace. The authors separate it from indirect pathways (meetings, research reports) that leave no explicit textual trace.",
+   "quote": "IIs’ templating, if successful, leaves a detectable trace through a comparison of IIA texts with II proposed model texts.",
+   "page": 5
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "Influence of a model text on a negotiated text",
+   "indicator": "Word-based Jaccard similarity of full texts, of articles (best match per model article) and of exact-match snippets; verbatim reproduction treated as the strongest indicator",
+   "quote": "high similarity and, in particular, verbatim text reproduction are persuasive indicators of intentional copying, which is why text similarity and reuse have been used to measure influence over policy documents.",
+   "page": 10
+  },
+  {
+   "concept": "Origin of wording (who wrote it first)",
+   "indicator": "First and last year a perfectly matched string appears in the corpus, which shows whether wording originated in a model",
+   "quote": "We can thus detect when specific word choices were first used in the IIA universe.",
+   "page": 10
+  },
+  {
+   "concept": "Success of a model beyond text similarity",
+   "indicator": "Count of IIAs referring to ICSID arbitration; the model's clauses were little copied, but references to the institution spread",
+   "quote": "In our corpus, 2373 IIAs refer to ICSID ISDS.",
+   "page": 14
+  },
+  {
+   "concept": "Influence of an indirect, non-template document",
+   "indicator": "Not measurable by text reuse; the authors say the impact of the UNCTAD framework is hard to measure empirically because of its vagueness and breadth of options",
+   "quote": "given the document’s vagueness and breadth of options from pro-investor to pro-state, the impact is difficult to measure empirically.",
+   "page": 18
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Overall imprint of II models is low. No IIA was copied wholesale, and annual similarity is below 40%.",
+   "quote": "No international investment agreement in our dataset was copied from an international institution’s model wholesale.",
+   "page": 1
+  },
+  {
+   "claim": "Average similarity of models with annually concluded IIAs ranges from 22% (CUTS) to 37% (AALC Model A), overall average 30%, below the 32% average similarity of all BITs. This is well below the tax regime (50-70%).",
+   "quote": "The average similarity of II models with concluded IIAs ranges from a high of 37% similarity (AALC Model A) to a low of 22% similarity (CUTS), with an overall average of 30%.",
+   "page": 10,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "claim": "The most similar full IIA to any model is 55% (ECOWAS Supplementary Act, IISD model).",
+   "quote": "The overall most similar IIA text to a model is the ECOWAS Supplementary Act on Investments (2008), which is 55% similar to the IISD model.",
+   "page": 11
+  },
+  {
+   "claim": "At article level the median best-match similarity stays below 60%, but some articles were copied at 60% or more, reaching verbatim.",
+   "quote": "The median similarity consistently remains below 60%.",
+   "page": 13
+  },
+  {
+   "claim": "Specific salient clauses were copied. OECD 1967 core protection wording is in hundreds of IIAs, and IISD 2006 investor-responsibility clauses were copied verbatim.",
+   "quote": "the text of key investment protection clauses in the 1967 Draft Convention of the Organization of Economic Cooperation and Development was reproduced in hundreds of international investment agreements",
+   "page": 1
+  },
+  {
+   "claim": "The AALC Model B (New International Economic Order language) left no discernible mark; its exclusive-domestic-courts clause was not taken up, and 'appropriate compensation' changed meaning to full market value.",
+   "quote": "Importantly, these efforts in Model B to displace dominant language were unsuccessful.",
+   "page": 15
+  },
+  {
+   "claim": "Higher similarity of a model to earlier IIAs shows a model that reflected existing practice (AALC), so high match scores do not show greater impact.",
+   "quote": "This does not mean that the impact of the AALC draft is larger than that of other models.",
+   "page": 12
+  },
+  {
+   "claim": "Intergovernmental models have become less similar to new IIAs in the last decade, while NGO models (CUTS, IISD) have become more similar, which the authors read as NGO drafts foreshadowing and perhaps influencing reform.",
+   "quote": "intergovernmental models have become less similar to negotiated IIAs (OECD Draft, AALC, and World Bank Guidelines), while non-governmental II models (CUTS and IISD) have become more similar to contemporary treaty practice.",
+   "page": 11
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Similarity does not show influence. Some overlap arises by chance because models and treaties cover the same issues.",
+   "stated_by_authors": true,
+   "quote": "The similarity of two texts does not mean that one text influenced the other. Some similarity may occur randomly given that models and negotiated IIAs address the same issues.",
+   "page": 10,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "point": "Reuse does not show that negotiators copied from the model. A third text may be the source, so the path of diffusion stays open.",
+   "stated_by_authors": true,
+   "quote": "text reuse still does not mean that negotiators, in fact, copied from a model text. The text similarity could result from the influence of a third text",
+   "page": 10
+  },
+  {
+   "point": "Distance measures are sensitive to document length. A treaty combining two models would look dissimilar to both. Article-level and snippet comparison are used to compensate.",
+   "stated_by_authors": true,
+   "quote": "distance measures are sensitive to document length.",
+   "page": 9
+  },
+  {
+   "point": "Only the best-matching article is reported, so a high score for a model article does not mean the model resembles all treaties.",
+   "stated_by_authors": true,
+   "quote": "scoring high in Figure 3 does not mean that a model has high similarity with all BITs (as displayed in Figure 2); only the most similar article is identified and outputted.",
+   "page": 12
+  },
+  {
+   "point": "Indirect influence (meetings, research reports) leaves no textual trace and is outside the method; it needs interviews or archives and is restricted to single cases.",
+   "stated_by_authors": true,
+   "quote": "indirect means of II influence, such as through meetings or research reports, rarely leave explicit textual traces and can only be revealed through interview- or archival-based analyses",
+   "page": 5
+  },
+  {
+   "point": "Simplest measure chosen (word Jaccard), partly for comparability with prior tax-treaty work. Alignment was only tried as a check, with results not reported in detail. No formal validation against a hand-coded sample is reported in the passages read or found by search.",
+   "stated_by_authors": true,
+   "quote": "For that reason and to make our results comparable with prior work on tax treaties, we focus on distance measures",
+   "page": 9
+  },
+  {
+   "point": "ICSID clauses were left out of the full-text comparison as not meaningful, and only the investor-friendly AALC Model A and state-friendly Model B are plotted in Fig. 2.",
+   "stated_by_authors": true,
+   "quote": "We omitted ICSID model clauses, since a comparison with full IIA texts would not be meaningful",
+   "page": 10
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Electronic Database of Investment Treaties (EDIT)",
+   "what_it_is": "Full-text database of investment treaties (3,112 BITs 1959-2020 and 175 other IIAs used), XML with article structure, English translations; Alschner, Elsig and Polanco 2021, World Trade Review",
+   "page": 8
+  },
+  {
+   "name": "Prior text-reuse studies cited",
+   "what_it_is": "Ash and Marian (tax treaties, cosine similarity of word vectors); Allee, Elsig and Lugg (WTO and PTAs, text reuse); Alschner and Skougarevskiy (BIT universe, Jaccard on character-grams); Burgess and others, Legislative Influence Detector (text alignment); Allee and Elsig, and Peacock, Milewicz and Snidal (boilerplate in trade agreements)",
+   "page": 9
+  }
+ ],
+ "relevant_to": [
+  "Q1",
+  "method: tracing text between drafts"
+ ],
+ "pages_read": "Chunk file coverage.note: selected by code: 35 of 101 passages, 3992 of 10976 words, from pages 1-6, 8-10, 12-19 of 19; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I then searched the full text for: Jaccard, threshold, validat, identical, similarity score, similarity is/of, future research, limits, tax regime, Allee. I read in full pages 9, 10, 11 and 12 (page 11 and parts of 9 to 10 and 12 were not in the chunk file). The search found no threshold for 'reuse' and no validation step against hand-coded data; the only cut-off is the authors' review of tail provisions at 60% or more similarity. Pages 7, 16 to 17 (snippet detail) and 19 were read only as given in the chunk file.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

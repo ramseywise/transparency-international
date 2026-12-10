@@ -1,0 +1,129 @@
+{
+  "id": "doi-10-1017-nws-2026-10027",
+  "citation": {
+    "authors": [],
+    "year": 2026,
+    "title": "In search of common ground: Exploring value networks at the UNFCCC climate change talks",
+    "venue_or_publisher": "Network Science (Cambridge University Press), published online 13 April 2026 (journal name inferred from the DOI prefix nws; authors not shown in the passages read)",
+    "doi_or_url": "https://doi.org/10.1017/nws.2026.10027",
+    "type": "journal article",
+    "peer_reviewed": "unknown"
+  },
+  "question": "How can countries' core climate values be recovered from COP High-Level Segment speeches, and what do the resulting value networks show about structure and change at the UNFCCC across COPs 16-28?",
+  "data": "All publicly available High-Level Segment (HLS) speeches from COPs 16-28 (2010-2023), scraped from COP web pages. 1,513 speeches; 71 to 154 countries per HLS (mean 116, median 122). Missing speeches are treated as missing at random. Data are on Harvard Dataverse (doi 10.7910/DVN/AAK1FU).",
+  "method": "A keyword-assisted topic model (KeyATM) with 5-7 hand-chosen keywords for each of 10 values, taken from Rosales (2008) and from two coauthors' reading of all speeches. Per-speech topic proportions feed bipartite country-value networks for each year. These are analysed with centrality (eigenvector) and clustering (BIC, Gap and Silhouette, giving K=2). It uses speeches, not Earth Negotiations Bulletin (ENB) records, decision text or text reuse.",
+  "definitions": [
+    {
+      "term": "values (national, in negotiation context)",
+      "definition": "General, transcendent, abstract beliefs that shape countries' interests and incentives. They are relatively stable but can evolve and reorder interests.",
+      "quote": "we define values in our international negotiation context as a set of general, transcendent, and abstract beliefs that shape countries’ interests and incentives.",
+      "page": "Footnote 2"
+    },
+    {
+      "term": "countries (sample units)",
+      "definition": "Formal UNFCCC Parties and similar entities such as Observer states that gave HLS speeches.",
+      "quote": "all available HLS speeches made by formal UNFCCC Parties and similar entities such as Observer states (hereafter ‘countries’)",
+      "page": "4. Text-as-data sample"
+    },
+    {
+      "term": "high eigenvector centrality",
+      "definition": "A country is highly central if it is connected to other highly central countries. The paper reads this as connectedness over the most popular values.",
+      "quote": "we interpret high eigenvector centrality as a measure of connectedness over the most popular values in our network",
+      "page": "7.1.1 Centrality measures",
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "country values (underlying interests)",
+      "indicator": "Share of each HLS speech attributed to each of 10 KeyATM value topics (theta proportions, 0.0001-0.6533).",
+      "quote": "This provides us with a proportion-based measure of the share of each annual speech that can be attributed to each of our 10 value-based topics.",
+      "page": "5.1 Keyword assisted topic model"
+    },
+    {
+      "concept": "value-topic keywords",
+      "indicator": "5-7 keywords per value, chosen from Rosales (2008) and from two coauthors' independent reading of all 1,513 speeches.",
+      "quote": "two coauthors of this paper qualitatively and independently read all 1,513 speeches in our corpus to identify other candidate keywords",
+      "page": "5.1 Keyword assisted topic model"
+    },
+    {
+      "concept": "influence or prominence of a value or country",
+      "indicator": "Eigenvector centrality in the country-value network, by year.",
+      "quote": "a country has high eigenvector centrality if it is connected to other highly central countries",
+      "page": "7.1.1 Centrality measures"
+    },
+    {
+      "concept": "negotiating bloc cohesion (cited from prior work, not measured here)",
+      "indicator": "Shared principle of common vulnerability, cited as making AOSIS cohesive (Betzold et al. 2012).",
+      "quote": "the principle of common vulnerability made the Alliance of Small Island States (AOSIS) a cohesive and powerful negotiating bloc",
+      "page": "2. Theoretical motivation"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Fairness and Power were initially central; Environment and Achievement have increasingly replaced them. The authors read this as a shift from common but differentiated responsibilities towards consensus on urgency.",
+      "quote": "initially central values of “Fairness” and “Power” have increasingly given way to values associated with the “Environment” and “Achievement.”",
+      "page": "Abstract"
+    },
+    {
+      "claim": "The EU and affiliated European countries dominate eigenvector centrality, with Conformity, Responsibility and Achievement as central values. China and some North African countries appear early, centred on Power and Fairness.",
+      "quote": "the European Union and closely affiliated European countries (specifically, Belgium, Ireland, Romania, and Austria) dominate",
+      "page": "7.1.1 Centrality measures"
+    },
+    {
+      "claim": "Many influential countries and informal blocs emphasise distinct top-level values, and a diverse range of values remains active.",
+      "quote": "many of the most influential countries and informal bargaining blocs at the UNFCCC tend to emphasize distinct top-level values",
+      "page": "8. Discussion"
+    },
+    {
+      "claim": "The clustering metrics select a low-cluster solution (K=2).",
+      "quote": "we select $K=2$ as the final number of clusters",
+      "page": "6.3 Network clustering"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Speeches from COPs before 16 are not archived systematically and so are excluded. Some speakers' transcripts are missing, and the authors assume this is random. They support the assumption with prior research on missingness (Bagozzi 2015).",
+      "stated_by_authors": true,
+      "quote": "Speeches made during earlier COPs are not systematically available on similar webpages and were thus not included in our sample.",
+      "page": "4. Text-as-data sample"
+    },
+    {
+      "point": "Evidence is public High-Level Segment speeches, not closed negotiation text or decisions. The paper does not measure bargaining success, objection or blocking, nor fossil interests. This is my observation, not an author statement.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Other scholarship (cited) says the predominance of fairness over self-interested values is open to debate.",
+      "stated_by_authors": true,
+      "quote": "the question of its predominance is open for debate",
+      "page": "2. Theoretical motivation"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "HLS speech corpus, COPs 16-28",
+      "what_it_is": "1,513 scraped High-Level Segment speeches; Harvard Dataverse doi 10.7910/DVN/AAK1FU; source URLs in Supplemental Appendix Table 5 (Appendix A).",
+      "page": "Data availability statement; Appendix A"
+    },
+    {
+      "name": "Rosales (2008) value list",
+      "what_it_is": "The 10 values and their illustrative terms used to seed keywords (Schwartz-type values).",
+      "page": "5.1"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3",
+    "method"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 24 of 114 passages, 3990 of 19925 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search (Grep) for: consensus, bloc, coalition, LMDC, limitation, caveat, fossil, oil, defin, proxy, G77, AOSIS, Arab. The only matches outside the chunk file were in section 2 (paras 42-45), which I read. Nothing on fossil interests, LMDC, G77, Arab Group or objection/blocking turned up in the matched lines. I did not read the remaining sections (for example the network methods and results text) beyond what the chunk file gave. Authors are not in the passages read, so the author list is empty.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

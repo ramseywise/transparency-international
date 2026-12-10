@@ -1,0 +1,172 @@
+{
+  "id": "desmog-2026-food-lobbyists-cop31",
+  "citation": {
+    "authors": [
+      "DeSmog (no named lead author in the text; 'Additional research by Brigitte Wear and Rachel Sherrington')"
+    ],
+    "year": 2026,
+    "title": "Fertiliser, Big Meat and Biofuels Industry Among 260 Food Sector Lobbyists at COP31",
+    "venue_or_publisher": "DeSmog (online news article; the text says versions were also published by franceinfo and Consenso)",
+    "doi_or_url": "https://www.desmog.com/2026/11/17/fertiliser-big-meat-and-biofuels-industry-among-260-food-sector-lobbyists-at-cop31/",
+    "type": "news article, advocacy-journalism outlet",
+    "peer_reviewed": "no"
+  },
+  "question": "How many lobbyists from polluting food and agriculture companies and trade groups are at COP31 (Antalya, 9-20 November 2026), which sectors they come from, and how many came inside country (Party) delegations. Compared with COP30 and COP27.",
+  "data": "The provisional UNFCCC list of 68,374 in-person delegates for COP31. Compared year on year with COP30 and COP27 (five years earlier); the article does not say what lists or versions were used for those years. Result: 260 food-sector lobbyists. Also uses quotes from NGO sources, company statements and DeSmog's own observation of side events.",
+  "method": "DeSmog analysed the provisional delegate list 'with assistance from a large language model' (para 57). The list was checked for the largest corporations in major food sectors, plus global and regional trade groups, national farmer unions and institutes with corporate affiliations or a lobbying record aligned with industry. Large national companies were included only if known to be high-emitting and/or with a record of lobbying against environmental and climate policy. The article does not describe the prompt, which model, the matching rules, human checking, or any accuracy test. Country-badge shares are reported, but the article does not say how badge type was read from the list.",
+  "definitions": [
+    {
+      "term": "food-sector lobbyist (DeSmog's operational scope)",
+      "definition": "A delegate from the largest corporations in major food sectors that wield significant control in a concentrated food chain and account for most trade. Sectors: meat and dairy, pesticide and fertiliser firms, food processors, commodity and seed traders, (agricultural) bioenergy, grocery retail, commodity trader and shipping, food packaging. Large national companies are included only if known high emitters and/or with a record of lobbying against environmental and climate policy.",
+      "quote": "The list was checked for the largest corporations in major food sectors which wield significant control in a highly concentrated food chain, and account for the majority of trade",
+      "page": "para 57"
+    },
+    {
+      "term": "food-sector lobbyist (trade groups and unions included)",
+      "definition": "Global and regional industry trade groups, some with their own delegations, and national farmer unions and institutes that have corporate affiliations and/or a history of lobbying aligned with industry demands, are also counted.",
+      "quote": "DeSmog also included global and regional industry trade groups, some of which brought their own delegations to Antalya, along with national farmer unions and institutes that have corporate affiliations",
+      "page": "para 58"
+    },
+    {
+      "term": "bioeconomy (critics' characterisation, not DeSmog's coding rule)",
+      "definition": "Critics say the term now operates as a byword for biofuels, i.e. liquid fuels made from organic materials.",
+      "quote": "It now operates as a byword for controversial “biofuels” – liquid fuels produced from organic materials, such as corn-based ethanol or biodiesel made from soybean oil",
+      "page": "para 48"
+    },
+    {
+      "term": "country badge / party badge",
+      "definition": "Not defined. The article treats delegates 'participating as part of their country governments' / 'inside their country delegations' as 'country badges' and 'party badges' interchangeably. It does not mention Party-overflow badges.",
+      "quote": "More than 44 percent of food and agriculture delegates travelled on country badges, up from 5 percent at COP27 five years ago.",
+      "page": "para 6"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "food-sector lobbyist / corporate or industry-linked delegate",
+      "indicator": "Affiliation on the UNFCCC provisional delegate list matched (with LLM assistance) to the largest corporations in listed food sectors, to industry trade groups, and to farmer unions or institutes with corporate ties or an industry-aligned lobbying history.",
+      "quote": "DeSmog analysed the provisional list of UNFCCC COP31 delegates, with assistance from a large language model.",
+      "page": "para 57"
+    },
+    {
+      "concept": "'polluting' or high-emitting firm (inclusion test for large national companies)",
+      "indicator": "Known to be a high-emitting firm and/or to have a track record of lobbying against environmental and climate policy. The article does not say what source or threshold was used.",
+      "quote": "Large national companies were included only when they are known to be high-emitting firms and/or have a track record of lobbying against environmental and climate policy.",
+      "page": "para 57"
+    },
+    {
+      "concept": "privileged access / government-embedded lobbying",
+      "indicator": "Industry delegates listed within a country (Party) delegation, called 'country badges' or 'party badges'. The article does not say how this was read from the list.",
+      "quote": "more than a hundred lobbyists participating as part of their country governments, lending them privileged access to negotiations.",
+      "page": "para 6"
+    },
+    {
+      "concept": "link to sanctioned individuals (Russian fertiliser firms)",
+      "indicator": "Companies part-owned by their founders or families, who are sanctioned by the EU and UK. The article does not say how ownership was checked.",
+      "quote": "Both companies are part-owned by their respective founders Andrey Gurvey and Dmitry Mazepin or their families, billionaire Russians who have been sanctioned by the European Union and the UK.",
+      "page": "para 25"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "260 food and agriculture lobbyists at COP31; meat and dairy is the largest sector (71 delegates).",
+      "quote": "a total of 260 lobbyists on the ground in Turkey’s southern city of Antalya, new analysis shows. The meat and dairy sector ... brought 71 delegates",
+      "page": "para 1"
+    },
+    {
+      "claim": "Share of food-sector delegates on country (Party) badges: more than 44 percent, up from 5 percent at COP27. For fertiliser firms the share is 90 percent. Text elsewhere says 40 of 45 fertiliser delegates (about 89 percent) were inside country delegations.",
+      "quote": "More than 44 percent of food and agriculture delegates travelled on country badges, up from 5 percent at COP27 five years ago. For fertiliser firms, the share of delegates on party badges rises to 90 percent.",
+      "page": "para 6"
+    },
+    {
+      "claim": "More than a hundred of the food lobbyists were on country delegations.",
+      "quote": "more than a hundred lobbyists participating as part of their country governments",
+      "page": "para 6"
+    },
+    {
+      "claim": "Total number of delegates analysed: 68,374 on the provisional in-person list.",
+      "quote": "DeSmog analysed the provisional list of 68,374 in-person delegates published by the United Nations Framework Convention on Climate Change (UNFCCC)",
+      "page": "para 15"
+    },
+    {
+      "claim": "Year-on-year trend: food lobbyists are down 18 percent from COP30 and up 40 percent from COP27.",
+      "quote": "The number of food lobbyists has dropped by 18 percent year-on-year compared to COP30, but they stand 40 percent higher than COP27",
+      "page": "para 15"
+    },
+    {
+      "claim": "Fertiliser lobbyists: 45 delegates, up 45 percent year on year and three-fold since COP27. 40 of 45 inside country delegations; the International Fertiliser Association brought four.",
+      "quote": "Nearly all fertiliser representatives (40 of 45) travelled inside their country delegations",
+      "page": "para 17"
+    },
+    {
+      "claim": "Examples of company delegates placed in country delegations: Russia (PhosAgro 11, Uralchem 1), Oman and Morocco (10 from Oman India Fertiliser Company and OCP Group), Brazil (7 from JBS incl. its CEO), China (7 from Yili and Mengniu), France (4 from Danone), Netherlands (1 from FrieslandCampina), Australia (National Farmers Federation and Dairy Australia, funded by the government).",
+      "quote": "Russia bringing 11 representatives from PhosAgro and one from Uralchem.",
+      "page": "para 24"
+    },
+    {
+      "claim": "Bioenergy sent 30 representatives; US and Brazil companies and trade groups brought over a third of them.",
+      "quote": "Companies and trade groups from the U.S. and Brazil, the world’s top two biofuels producers, brought over a third of the bioenergy representatives to COP31.",
+      "page": "para 49"
+    },
+    {
+      "claim": "Reported lobbying conduct (from DeSmog observation and NGO sources, not from the count): meat groups pushing alternative methane metrics such as GWP*, and trade-group pressure that led Australia not to sign the Global Methane Pledge Ministerial Declaration.",
+      "quote": "DeSmog has witnessed meat industry groups lobbying to weaken the accounting metrics for methane at side events",
+      "page": "para 10"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Only a single methodology note (3 short paragraphs) is given. No accuracy check, no error rate and no list of included or excluded entities is stated. The article does not say how the language model was used, which model, or whether a human checked its matches. These are gaps, not limitations the authors state.",
+      "stated_by_authors": false,
+      "quote": "DeSmog analysed the provisional list of UNFCCC COP31 delegates, with assistance from a large language model.",
+      "page": "para 57"
+    },
+    {
+      "point": "The source list is provisional, which the article states but does not discuss as a limitation. No comparison list or version is described for COP27 or COP30.",
+      "stated_by_authors": false,
+      "quote": "DeSmog analysed the provisional list of 68,374 in-person delegates",
+      "page": "para 15"
+    },
+    {
+      "point": "The inclusion rule is judgement-based ('known to be high-emitting', 'history of lobbying aligned with industry') and includes farmer unions and institutes. This makes the 260 count dependent on DeSmog's own criteria. The article does not acknowledge this as a limitation. A state-funded farmer union or trade body is counted as a lobbyist.",
+      "stated_by_authors": false,
+      "quote": "national farmer unions and institutes that have corporate affiliations and/or a history of lobbying aligned with industry demands",
+      "page": "para 58"
+    },
+    {
+      "point": "Scope is food and agriculture only. The article does not state a badge-type breakdown (Party versus Party-overflow versus others), does not define 'country badge' or 'party badge', and the fertiliser share is given as 90 percent in para 6 but 40 of 45 (about 89 percent) in para 17. No denominator is given for the 44 percent beyond 'food and agriculture delegates' (260 implied).",
+      "stated_by_authors": false,
+      "quote": "the share of delegates on party badges rises to 90 percent",
+      "page": "para 6"
+    },
+    {
+      "point": "Advocacy-journalism outlet, not peer reviewed. Contains campaigner opinions and company responses. The text contained no instructions addressed to a reader or an AI (only 'Subscribe Donate' page furniture).",
+      "stated_by_authors": false,
+      "quote": "All companies and countries named in this article were contacted for comment.",
+      "page": "para 54"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC provisional list of participants, COP31 (68,374 in-person delegates)",
+      "what_it_is": "Official delegate list used as the sole data source for the count",
+      "page": "para 15"
+    },
+    {
+      "name": "COP30 and COP27 delegate lists (implied)",
+      "what_it_is": "Used for year-on-year comparison; not named or described in the article",
+      "page": "para 15"
+    },
+    {
+      "name": "InfluenceMap",
+      "what_it_is": "Mentioned only in Nestlé's reply, which says it was recognised as a leader in responsible climate lobbying. Not used by DeSmog as a data source.",
+      "page": "para 44"
+    }
+  ],
+  "relevant_to": [
+    "business and fossil-fuel-linked delegate identification",
+    "share of industry delegates on Party badges",
+    "use of a language model to classify delegates",
+    "comparison with earlier COPs (COP27, COP30)"
+  ],
+  "pages_read": "whole source (2882 words), as the chunk file coverage.note says: 'whole source (2882 words)'. All 34 passages (paras 1-60) read. No full-text search was needed because the chunk file is the whole text. Web article, so paragraph numbers (from the chunk file's loc fields) are used in place of pages."
+}

@@ -1,0 +1,183 @@
+{
+  "id": "kickbigpollutersout-big-banks-cop30",
+  "citation": {
+    "authors": [
+      "Kick Big Polluters Out (KBPO) coalition (no individual author named on the page; photo credit David Tong, Oil Change International)"
+    ],
+    "year": null,
+    "title": "The Big Banks at the UNFCCC financing the climate crisis & violence",
+    "venue_or_publisher": "Kick Big Polluters Out (web page)",
+    "doi_or_url": "https://kickbigpollutersout.org/Big-Banks-COP30",
+    "type": "advocacy coalition web page",
+    "peer_reviewed": "no"
+  },
+  "question": "Which big banks that attended COP30 (Belem) finance fossil fuels, how much did they finance in 2024, and how much of that went to oil and gas companies that were also at COP30. The page uses this to argue that fossil fuel financiers should be kept out of the climate talks.",
+  "data": "KBPO Fossil Fuel Lobbyist data (the COP26-COP30 attendee analysis; the page does not describe how it was built) matched with Banking on Climate Chaos (BOCC) fossil fuel financing data for 2024, released 2025. BOCC covers the 65 largest banks. 20 of them were matched to COP30 attendance. Attendee period is COP26 to COP30 (2021-2025). The page gives no delegate counts for banks.",
+  "method": "KBPO matched its fossil fuel lobbyist attendee data with BOCC 2024 financing data. Subsidiaries were fuzzy-matched and grouped under parent companies within the BOCC data (note 2). Subsidiaries with entirely different names from their parent were not grouped. The page does not say how a bank was judged to have 'attended' COP30 or how bank names were matched to the attendee list. The only related wording is that banks were 'granted access'. Most of the page (paras 12-28) is outside the study: case studies of banks financing LNG in the Philippines, Amazon oil, the GTA LNG project and Arctic oil, plus financing of war, Israeli settlements and arms.",
+  "definitions": [
+    {
+      "term": "fossil fuel financing (BOCC scope, as used by KBPO)",
+      "definition": "Transactions such as corporate financing, project financing and merger and acquisition financing. It excludes investments made through asset management arms.",
+      "quote": "financing only covers transactions such as lending, bonds, and share issuances. It does not include fossil fuel investments, which many of these banks also make through their asset management arms.",
+      "page": "para 8 (see also para 6)"
+    },
+    {
+      "term": "BOCC bank universe (which banks count as 'big')",
+      "definition": "The 65 biggest relevant banks by assets, using the S&P Global Market Intelligence ranking of April 2024. Banks with under $150 million league credit in Bloomberg economy-wide financing were treated as irrelevant.",
+      "quote": "BOCC covers the world’s 65 biggest relevant banks by assets, according to the S&P Global Market Intelligence ranking from April 2024.",
+      "page": "para 29-32, note [1]"
+    },
+    {
+      "term": "fossil fuel lobbyist (KBPO)",
+      "definition": "Not defined on this page. The page uses the term for people 'granted access' to COPs and for the KBPO Fossil Fuel Lobbyist data, with no criteria for who counts.",
+      "quote": "More than 1600 fossil fuel lobbyists were granted access to the COP30 climate talks in Belém",
+      "page": "para 1"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "bank is a fossil fuel financier",
+      "indicator": "The bank is among the 65 banks in BOCC 2024 data with fossil fuel financing (corporate, project and M&A financing). Under note [1], banks below $150 million league credit were dropped.",
+      "quote": "the world’s 65 largest banks have financed $868.75 billion worth of fossil fuel transactions",
+      "page": "para 6 and note [1]"
+    },
+    {
+      "concept": "bank attended COP30 (presence at the talks)",
+      "indicator": "Match of BOCC bank names to the KBPO attendee data. The page says 'granted access' and gives no badge type or delegate numbers.",
+      "quote": "KBPO matched the KBPO Fossil Fuel Lobbyist data with Banking on Climate Chaos’ (BOCC) fossil fuel financing data for 2024",
+      "page": "paras 4-5"
+    },
+    {
+      "concept": "bank and oil and gas company linked, both at COP30",
+      "indicator": "BOCC 2024 financing to oil and gas companies that were themselves at COP30. The page covers 2021-2024 and 18 of the 20 banks. Subsidiaries are grouped to parents by fuzzy name matching.",
+      "quote": "Between 2021 and 2024 18 of the 20 banks pumped a combined $180.7 billion into oil and gas companies that were themselves also at COP30.",
+      "page": "heading above para 9; note [2]"
+    },
+    {
+      "concept": "subsidiary-to-parent grouping",
+      "indicator": "Fuzzy name matching within BOCC data. Example: Saudi Arabian Oil Company, Saudi Aramco Base Oil and Saudi Aramco Total Refining and Petrochemical are grouped as Saudi Aramco. For merger names, the first company name is the parent.",
+      "quote": "KBPO fuzzy matched and grouped subsidiaries with parent companies within the BOCC data.",
+      "page": "para 29-32, note [2]"
+    },
+    {
+      "concept": "fossil fuel company (oil and gas corporation) at COPs",
+      "indicator": "Presence in KBPO lobbyist data. The page does not give the classification rule. A 'Just 90 of those corporations' figure is tied to a share of 2024 global oil and gas production, but the data source for that is not named.",
+      "quote": "including representatives from 180 oil and gas corporations. Just 90 of those corporations were responsible for nearly 60% of global oil and gas production in 2024.",
+      "page": "para 1"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Twenty of the world's biggest banks that attended COP30 financed $409 billion in fossil fuels in 2024, nearly half of big-bank fossil financing (the claim is in the page's section heading; the BOCC total is $868.75 billion).",
+      "quote": "Twenty of the world’s biggest banks that attended COP30 in Belém financed $409 billion in fossil fuels in 2024, nearly half of the world’s total fossil fuel financing by big banks.",
+      "page": "section heading (paras 1-2)"
+    },
+    {
+      "claim": "Over 1600 fossil fuel lobbyists were granted access to COP30, the most since KBPO began its analysis. More than 5,350 attended COP26-COP29, representing 180 oil and gas corporations.",
+      "quote": "This was the largest concentration of fossil fuel lobbyists at any COP since Kick Big Polluters Out (KBPO) began analysing conference attendees.",
+      "page": "para 1"
+    },
+    {
+      "claim": "Of the 20 banks at COP30, all but four were headquartered in Europe or North America.",
+      "quote": "Of the 20 major fossil fuel financiers that attended COP30, all but four were headquartered in Europe or North America.",
+      "page": "para 10"
+    },
+    {
+      "claim": "18 of the 20 banks financed $180.7 billion (2021-2024) to oil and gas companies that were also at COP30.",
+      "quote": "Between 2021 and 2024 18 of the 20 banks pumped a combined $180.7 billion into oil and gas companies that were themselves also at COP30.",
+      "page": "heading above para 9"
+    },
+    {
+      "claim": "Bank representatives host and attend UNFCCC side events and panels. This is asserted, with no evidence or counts given on the page.",
+      "quote": "These bank representatives host and attend UNFCCC side events and panels, and influence climate negotiations in a way that maximises their profit model",
+      "page": "para 7"
+    },
+    {
+      "claim": "Per-bank financing examples for 2024: JPMorgan Chase financed nearly 750 fossil fuel companies ($53.44 billion, worst financier). Bank of America financed over 350, Barclays over 200 and HSBC over 130.",
+      "quote": "JPMorgan Chase financed nearly 750 different fossil fuel companies, totalling $53.44 billion, and ranked as the worst fossil fuel financier.",
+      "page": "para 7"
+    },
+    {
+      "claim": "On average 44% of the financing went to fossil fuel expansion (stated in a section heading, with no definition of 'expansion' on the page).",
+      "quote": "On average, 44% of this financing went to fossil fuel expansion, such as new oil and gas exploration",
+      "page": "section heading (para 7)"
+    },
+    {
+      "claim": "The page names these banks as COP30 attendees, but does not list all 20: JPMorgan Chase, Mizuho, ING Group, HSBC, Santander, Deutsche Bank, UBS, Bank of America, Mitsubishi UFJ Financial, SMBC Group, Barclays, BNP Paribas, Credit Agricole, Standard Chartered, Citigroup, and (in the settlements paragraph) BBVA. These are 16 names; BBVA's attendance is implied only by the phrase 'Several other COP30-attending banks'.",
+      "quote": "Barclays, along with BNP Paribas, Crédit Agricole, and Standard Chartered were all granted access to COP30",
+      "page": "para 19"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Subsidiaries with entirely different names from their parent were not grouped, so financing to parent companies is likely understated.",
+      "stated_by_authors": true,
+      "quote": "subsidiaries that may appear in BOCC data but contain entirely separate names than their parent company were not grouped under that parent company.",
+      "page": "para 29-32, note [2]"
+    },
+    {
+      "point": "BOCC financing excludes investments made through asset management arms, so total support is likely understated.",
+      "stated_by_authors": true,
+      "quote": "The overall support from these banks for the fossil fuel sector is likely much larger",
+      "page": "para 8"
+    },
+    {
+      "point": "The universe is limited to 65 banks, and banks under $150 million league credit were dropped.",
+      "stated_by_authors": true,
+      "quote": "Banks with less than $150 million league credit reported in Bloomberg LP for economy-wide financing were deemed irrelevant.",
+      "page": "para 29-32, note [1]"
+    },
+    {
+      "point": "The page does not list all 20 banks, give delegate counts per bank, or name badge types (Party, Party overflow, observer or other). It does not explain how 'attended' or 'granted access' was determined, and does not describe how the KBPO Fossil Fuel Lobbyist data were built. The bank-to-attendee match therefore cannot be reproduced from this page. No search of the full text was needed: the whole source was supplied.",
+      "stated_by_authors": false,
+      "quote": "KBPO matched the KBPO Fossil Fuel Lobbyist data with Banking on Climate Chaos’ (BOCC) fossil fuel financing data for 2024",
+      "page": "paras 4-5"
+    },
+    {
+      "point": "The page has no author, publication date or explicit year. 'Six months ago' for COP30 (Nov 2025) implies a 2026 posting, but the page does not say so. It is an advocacy publication, not peer reviewed, with an openly normative aim ('weed out the influence of Big Polluters and their enablers'). Fuzzy matching had no stated accuracy check, and the parent-name rule for mergers is arbitrary.",
+      "stated_by_authors": false,
+      "quote": "It’s time to weed out the influence of Big Polluters and their enablers.",
+      "page": "final section heading"
+    },
+    {
+      "point": "No instructions to a reader or AI were found in the page text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": ""
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Banking on Climate Chaos (BOCC) 2025 report data (2024 financing)",
+      "what_it_is": "Public dataset of fossil fuel financing by the 65 largest banks. It distinguishes parent and subsidiary financing. Total $868.75 billion in 2024.",
+      "page": "para 6; note [1], [2]"
+    },
+    {
+      "name": "KBPO Fossil Fuel Lobbyist data",
+      "what_it_is": "KBPO's analysis of fossil fuel lobbyists registered at COP26-COP30. Not published or described on this page.",
+      "page": "paras 1, 4-5"
+    },
+    {
+      "name": "S&P Global Market Intelligence bank ranking, April 2024",
+      "what_it_is": "Ranking of banks by assets used by BOCC to choose its 65 banks.",
+      "page": "note [1]"
+    },
+    {
+      "name": "Bloomberg LP league credit data",
+      "what_it_is": "Source for the $150 million economy-wide financing threshold used by BOCC.",
+      "page": "note [1]"
+    },
+    {
+      "name": "Don't Buy into Occupation IV; Profundo/BankTrack/PAX war bonds investigation; PSC/CAAT/War on Want arms report (May 2024)",
+      "what_it_is": "Third-party reports cited for bank links to Israeli settlements and arms. Outside the study scope.",
+      "page": "paras 24-27"
+    }
+  ],
+  "relevant_to": [
+    "identifying business and fossil-fuel-linked delegates",
+    "finance-sector (bank) attendance at UNFCCC",
+    "use of KBPO data as a reference list",
+    "fuzzy matching of subsidiaries to parents"
+  ],
+  "pages_read": "Whole source (chunk file coverage.note: 'whole source (1870 words)'), all 22 passages, paras 1-32 including notes [1] and [2]. Because the chunk file was the whole source, no extra full-text search was run. Page-number field uses paragraph numbers or section headings, since this is a web page. Paragraph numbers 29-32 correspond to the notes block."
+}

@@ -1,0 +1,423 @@
+{
+ "id": "doi-10-1038-s41597-025-06262-4",
+ "title": "Participation, Cooperation and Conflict in UN Climate Negotiations",
+ "kind": "html",
+ "url": "https://doi.org/10.1038/s41597-025-06262-4",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 34,
+  "passages_total": 81,
+  "words_given": 3995,
+  "words_total": 8395,
+  "pages_given": [],
+  "pages_total": null,
+  "note": "selected by code: 34 of 81 passages, 3995 of 8395 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "para 1",
+   "section": "Abstract",
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "This paper describes a coding algorithm and corresponding dataset of negotiation interventions and negotiation interactions by country parties and groupings in the multilateral negotiations under the United Nations Framework Convention on Climate Change (UNFCCC). The data is obtained by scraping and automatically coding the negotiation summaries published in the Earth Negotiations Bulletins (ENBs) between 1995 and 2023. The data is validated by comparing it with a hand-coded dataset of negotiation interactions under the UNFCCC. One limitation discovered upon validation is that our automated procedure finds significantly fewer opposition interactions than the hand-coding procedure. The main reason for this is that the algorithm identifies negotiation interactions on the basis of individual sentences, while the hand coding is able to identify them across sentences and even paragraphs. However, the distribution of opposition interactions seems to be representative of the larger dataset and therefore not substantively biased. We describe possible uses of this data in research, and provide the algorithm, which can be adapted for application to other negotiations covered by the ENBs."
+  },
+  {
+   "chunk": 2,
+   "loc": "para 4",
+   "section": "Background & Summary",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "opening"
+   ],
+   "text": "Climate change is one of the defining global challenges of our time. Understanding when, why, and which countries – and other stakeholders – decide to cooperate in addressing this challenge is therefore a key goal of environmental governance research. This article aims to help addressing this goal by offering an up-to-date dataset of countries’ oral interventions and exchanges during the meetings of the United Nations Framework Convention on Climate Change (UNFCCC)."
+  },
+  {
+   "chunk": 3,
+   "loc": "paras 5-6",
+   "section": "Background & Summary",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "opening",
+    "proxies"
+   ],
+   "text": "The UNFCCC is the main multilateral body under which its 198 parties (197 countries plus the European Union) regularly meet to discuss and agree actions for addressing climate change. This includes, for example, the 1997 Kyoto Protocol and the 2015 Paris Agreement, and all decisions implementing the provisions in those agreements. Meetings of the UNFCCC Conference of the Parties (COP) or its permanent subsidiary bodies – the Subsidiary Body for Implementation (SBI) and the Subsidiary Body for Scientific and Technological Advice (SBSTA) – have taken place at least every six months since the Convention entered into force in 1995, while other ad-hoc subsidiary bodies might meet more frequently when new agreements are being negotiated. During these meetings, delegates from each party and from admitted observer organizations (such as environmental NGOs, civil society groups, business associations, or intergovernmental organizations) get together during one or two weeks to exchange views on the implementation of existing agreements, discuss the need to establish new bodies, and negotiate new mitigation or adaptation measures. These discussions typically start with open plenaries in which the agenda is agreed, and which are open to observers. They then progress to specialized contact groups and other informal settings in which technical discussions on specific agenda items are held, or to drafting groups in which the text of new agreements is drafted1,2. Such informal meetings may or may not be open to observers, depending on how contentious the issues under discussion are. For the most intractable and final issues, facilitators conduct bilateral meetings with individual parties or party groups, trying to identify parties’ real bottom lines and potential areas of compromise. Secrecy and confidentiality are key components of these bilateral consultations3,4. Periodically, the progress of work under contact and informal groups and in bilateral discussions is reported back to and discussed in the plenary."
+  },
+  {
+   "chunk": 5,
+   "loc": "para 8",
+   "section": "Background & Summary",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "As in many other multilateral bodies, including the Council of the European Union6,7, the World Trade Organization8, and even the UN General Assembly9, decisions under the UNFCCC are traditionally taken by consensus10. This means that the agreement of all parties – or at least a lack of open dissent – is needed for any decision to be taken. It also means that there are no records of role-call votes that can provide information about which parties support which decisions. In such a context, the discussions during the negotiation phase become crucial for understanding the decision-making process. However, there is hardly any systematic data available on consensus decision-making processes, despite how widespread they are (but see7,9,11 for some notable exceptions)."
+  },
+  {
+   "chunk": 6,
+   "loc": "paras 9-10",
+   "section": "Background & Summary",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "So far, such negotiations have therefore been analysed mostly through qualitative case studies of individual negotiation rounds4,12,13. While such in-depth analyses are very valuable due to their high level of detail and their frequent use of insider information, more systematic data can help gaining a comparative understanding of negotiation processes over time, or across issue areas. While there are no official transcripts of the discussions in the UNFCCC meetings, since 1995 the International Institute for Sustainable Development (IISD) has published daily summaries of the negotiations in its Earth Negotiations Bulletins (ENBs). IISD publishes such summaries not only for the climate change negotiations, but also for around 50 other sustainable development or environment-related intergovernmental bodies and agreements (for an overview, see https://enb.iisd.org/negotiations). The ENBs thus represent a crucial historical record of environmental negotiations, which can be used to understand not only their substance and progress, but also how active the various parties have been over time, and how they interact with each other. The ENBs are written by experienced academics who are specifically trained to write independent, concise and objective reports14. As a result, the bulletins are clearly structured, and use clear, objective, and consistent language that is ideal for automatic coding."
+  },
+  {
+   "chunk": 9,
+   "loc": "paras 13-15",
+   "section": "Background & Summary",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "which country parties or groupings (more generally called entities in the following sections) speak in the negotiations and when (interventions); in which cooperative or conflictual ways do parties and groupings interact with each other through their statements in the negotiations (cooperative and conflictual interactions). For each intervention and interaction, the dataset records the intervening actors, the negotiation date, an identifier for the respective ENB issue, the sentence within that ENB issue from which the information was obtained, as well as the corresponding headings and subheadings within the ENB issue. These headings and subheadings are then used to classify the interventions and interactions in terms of the negotiation body as well as the agenda item or issue area within the negotiations to which they relate. The data can be used, for example, to analyse which parties and groupings are active in the negotiations overall, at specific points in time, or with respect to specific issue areas. As an example, Fig. 1 illustrates how active all countries around the world have been in participating orally in the negotiations across the whole period covered by the dataset. Given that the EU usually speaks as one entity, all of its member states have been assigned the EU’s number of interventions. Otherwise, interventions by other groupings are not included in this illustration. Clearly, while Global North countries have been the most active individual countries so far, emerging economies including China, Brazil, India and several Latin-American countries have been very active as well."
+  },
+  {
+   "chunk": 10,
+   "loc": "paras 16-18",
+   "section": "Background & Summary",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fig. 1 Oral interventions in UNFCCC negotiations in the period 1995–2023, as reported in the ENBs. Only interventions by individual country parties are displayed in the map. The dataset can also be used to explore which countries raise their own voice, and which ones rely on the groupings (coalitions and ad-hoc groups) they are member to in order to make their positions known. Social network analysis methods can be applied to the data to investigate who agrees or disagrees with whom at what points in time during the negotiations. Figure 2, for example, shows the network of cooperative negotiation interactions during the year 2015, in which the Paris Agreement was adopted. Nodes are classified according to whether the entity involved is an individual country or a country grouping. While many individual countries were active in the negotiations, groupings clearly take a central role."
+  },
+  {
+   "chunk": 12,
+   "loc": "paras 22-24",
+   "section": "Background & Summary",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fig. 3 Network of cooperative negotiation interactions by issue area in the year 2015. Annex I parties displayed in brown, non-Annex I parties in green. The goal of the dataset is therefore to provide a resource to other scholars for advancing research on the climate change negotiations, but also to offer an automatic coding algorithm that can easily be applied to other environmental negotiations reported in the ENBs. Both the dataset for the climate negotiations and the Python code for obtaining the data are available open source."
+  },
+  {
+   "chunk": 16,
+   "loc": "para 31",
+   "section": "Data Collection & Pre-processing",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "The ENB reports provide an overview of all negotiations, while maintaining the confidentiality of sensitive discussions. This means that they explicitly mention which actors (country parties, country groupings, and observer organizations) make a statement or support which view only when reporting on meetings that are open to observers. However, when reporting on closed meetings, the reports just summarize the positions and proposals being discussed, but without attribution. The decision about when to close meetings to observers is taken by the parties on an individual basis. While the overall policy is to maintain transparency as far as possible, when discussions turn very sensitive they may be closed. This happens, in particular, towards the end of a negotiation, when the main sticking points need to be decided upon at a political level. Usually, the progress and results of closed discussions are periodically reported and discussed upon in plenary meetings that are open to observers, and therefore covered in our dataset. For this reason, we are confident that the dataset reflects discussions across all issue areas addressed in the negotiations, even if it only covers those discussions that are reported in full."
+  },
+  {
+   "chunk": 18,
+   "loc": "para 33",
+   "section": "Data Collection & Pre-processing",
+   "why": [
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Finally, we split the text into sentences from which we will extract the interventions and interactions data. While doing this, the headings and subheadings preceding each sentence, as well as a paragraph counter, are concatenated into a variable “heading”. Because the data is split into individual sentences, the algorithm is unable to identify relational references across multiple sentences. The implications of this limitation are analyzed in the Section Technical Validation."
+  },
+  {
+   "chunk": 19,
+   "loc": "para 34",
+   "section": "Multi-Word Tokenization",
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "To identify parties and party groupings (together referred to as “entities”) in sentences, we define a list of parties and groupings with their aliases (i.e., all variations of an entity name, including typos). For example, the grouping “G77/China” appears under several spellings: “Group of 77 and China”, “G77-China”, and “G-77/China”. We provide this list together with the code. It includes 201 parties and 43 groupings. Groupings are identified based on their appearance in the ENB themselves, on official listings in the UNFCCC website (https://unfccc.int/process-and-meetings/parties-non-party-stakeholders/parties/party-groupings), and on the literature5."
+  },
+  {
+   "chunk": 20,
+   "loc": "para 35",
+   "section": "Multi-Word Tokenization",
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The sentences in our dataset are then split into multi-words tokens derived from the list of entities. For example, “USA”, “the US”, and “United States of America” form three different tokens derived from the canonical “US” entity."
+  },
+  {
+   "chunk": 21,
+   "loc": "para 36",
+   "section": "Part-of-Speech Tagging",
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "To identify interactions in sentences, we use part-of-speech tagging with custom tags to mark up tokens. We tag party tokens with a <PAR> tag and grouping tokens with a <GRP> tag. We tag on behalf, support, and opposition interactions, marked for example with “on behalf of”, “opposed by”, and “supported by”, with <OBH>, <SUPP>, and <OPP> tags, respectively. We also tag agreement interactions, i.e., lists of parties and groups that are assumed to state the same negotiation position, with the <AGR> tag. It might happen that parties are listed for other reasons than sharing the same position, e.g., when the ENB lists the authors of various amendment proposals. This will be captured as an agreement by our algorithm, hence making it a false positive. We note, however, that this occurs very rarely. We report in Table 1 the full list of interactions and their markers."
+  },
+  {
+   "chunk": 29,
+   "loc": "para 49",
+   "section": "Headings, Negotiation Bodies, and Issue Areas",
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "Issue areas reflect the substantive topics under negotiation. These include central aspects of addressing climate change, such as mitigation, adaptation, or the provision of financial support to developing countries. But also more specific and technical issues such as forestry and land use change, agriculture, reporting, compliance, or the science-policy interface. Discussions may also deal with the organization of the negotiations themselves, or with institutional arrangements. We classify issue areas using keywords selected with the purpose of identifying the various agenda items discussed under the UNFCCC. For selecting appropriate keywords, we rely on the classification of agenda items by Allan and Bhandary19, but expand their classification to include some more detailed sub-issues, in particular within the overall area of mitigation (such as, e.g., market mechanisms, forestry, or emissions from aviation and maritime transport). Issue areas may partly overlap (for example, when dealing with reporting about mitigation actions). We allow for such overlaps by creating individual dummy variables for each issue area. Overall, the classification of issue areas covers 65.3% of the interventions and 63.4% of the interactions. Missing data on issue areas is due to the fact that the ENB headings and subheadings may at times not include information on issue areas, but just on negotiation bodies. This is particularly the case when discussions take place in plenaries that may cover many issue areas at the same time, or in ad-hoc bodies negotiating various aspects of a new agreement."
+  },
+  {
+   "chunk": 30,
+   "loc": "para 50",
+   "section": "Headings, Negotiation Bodies, and Issue Areas",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "For more complete coding of issue areas, researchers using this dataset can apply natural language processing methods to the sentences themselves to find out further details on the topics or issue areas addressed in negotiation interventions and interactions. We refrain from offering that type of classification within our algorithm because our aim is to offer a dataset that mirrors the structure of the negotiations, as reflected in the ENBs, as closely as possible. Applying NLP methods to the sentences adds a further layer of interpretation and subjectivity that each researcher should decide upon for themselves."
+  },
+  {
+   "chunk": 31,
+   "loc": "paras 51-52",
+   "section": "Data Records",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The dataset comprises three main data files. All of them are available in csv format for ease of access and use, and can be obtained from the SWISSUBase data repository20. The data file “2719_UN_ClimateNegotiations_Data_Interventions_v1.0.csv” records every time each party or grouping (i.e., each identified entity) is mentioned in the text of each ENB issue (following the coding rules above, and importantly, after excluding irrelevant sections such as the brief analysis of the meeting, news from the corridors, or the outlook to future meetings). It includes six variables, as shown in Table 2. A second version of the interventions data, including the classification of negotiation bodies and of issue areas, can be found in the file “2719_UN_ClimateNegotiations_Data_Interventions_with_issue_areas_v1.0.csv”."
+  },
+  {
+   "chunk": 32,
+   "loc": "paras 53-54",
+   "section": "Data Records",
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "Table 2 Variables covered in the three data files. The data file “2719_UN_ClimateNegotiations_Data_Interactions_v1.0.csv” records, for each ENB issue, which parties or groupings interacted with each other during the negotiations, and in what way. There are three types of cooperative interactions (agreeing with, supporting, or speaking on behalf of another entity), as well as one type of conflictual interaction (opposing another entity). A second version of the interactions data, including the classification of negotiation bodies and of issue areas, can be found in the file “2719_UN_ClimateNegotiations_Data_Interactions_with_issue_areas_v1.0.csv”."
+  },
+  {
+   "chunk": 34,
+   "loc": "paras 57-58",
+   "section": "Data Records",
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Two additional text files are provided. They list the parties and the party groupings that have been identified as being active in the negotiations, as well as their aliases, and were created manually. These lists were used as input for the algorithm to identify interventions and interactions. The file “2719_UN_ClimateNegotiations_Data_Parties_v1.0.txt” lists all identified parties with a canonical name and, optionally, with further aliases (other ways in which the same party is mentioned in the ENBs). In addition, it lists, for each party, the groupings to which it is a member."
+  },
+  {
+   "chunk": 36,
+   "loc": "para 61",
+   "section": "Technical Validation",
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "To validate the above described dataset, we compared it to a previously hand-coded dataset11,18, which was set up in a very similar way. The hand-coded dataset uses the daily ENB issues about the UNFCCC negotiations to gather systematic information on the participation of parties (i.e., countries that are parties to the UNFCCC) and groupings (i.e., country alliances and coalitions) and their cooperative and conflictual negotiation behavior. The hand-coded dataset was collected between 2012 and 2015 by a group of researchers at the University of Zurich and covers the negotiations during the years 1995-2013. The coding procedure of this hand-coded dataset served as blueprint to develop the above presented algorithm."
+  },
+  {
+   "chunk": 39,
+   "loc": "para 64",
+   "section": "Technical Validation",
+   "why": [
+    "definitions",
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "The similarity of the coding procedure – particularly in terms of the substantial interaction categories identified – for both datasets suggests that a comparison between them is an appropriate tool to assess the validity of the machine-coded data. Hence, in this technical validation, we present a number of simple statistics that illustrate that the two data collection strategies yield similar results. Specifically, we compare the distribution of interaction categories and their development over time, the similarity of parties and party groupings identified, i.e. the overlap of identified parties and party groupings, as well as the distribution of their frequencies in both datasets."
+  },
+  {
+   "chunk": 41,
+   "loc": "para 66",
+   "section": "Technical Validation",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Furthermore, the human coders were also able to code instances of agreement or opposition when the content of the text (rather than its grammatical form) suggested this (e.g., “Party A supported option 1. Parties B and C preferred option 2. Party D also supported option 1.”). Overall, this resulted in a larger number of interactions identified in the hand-coded dataset, which is particularly noticeable for opposition interactions, as we will see below. These differences in the unit of analysis used in both coding procedures prevent us from applying conventional performance metrics such as precision or recall statistics."
+  },
+  {
+   "chunk": 44,
+   "loc": "para 69",
+   "section": "Data Cleaning",
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Before comparison, some key data cleaning steps had to be done. As explained above, the machine-coded dataset includes all types of ENB reports, including not only the daily issues, but also the curtain raisers and the summaries. As the curtain raisers only provide context but do not report on the actual negotiations, and the summary reports repeat to a large extent the content of the daily issues for the same meeting, these were not included in the collection of the hand-coded dataset to avoid doublets and save time. To ensure comparability, we exclude them also from the machine-coded dataset. Only for the few meetings in which – due to budgetary limitations – no daily ENB issues were produced, both the hand-coded and the machine-coded datasets include the corresponding summaries."
+  },
+  {
+   "chunk": 45,
+   "loc": "paras 70-71",
+   "section": "Data Cleaning",
+   "why": [
+    "definitions",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Further, the machine-coded dataset contains an “others” party category. The algorithm identified this category in sentences like the following: “CANADA, supported by AUSTRALIA, and others ...”. The hand-coded dataset does not contain such an actor category, hence we remove it from the machine-coded dataset. Finally, we ensure that all parties and groupings are named in the same way. To do so, we transform the names of country parties to ISO codes, and create consistent abbreviations for the country groupings."
+  },
+  {
+   "chunk": 49,
+   "loc": "para 78",
+   "section": "Comparison across Interaction Categories over Time",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The results are shown in Table 4. Clearly, the vast majority of opposition interactions not identified by our algorithm were identified by the human coders across separate sentences. While some of them (around 17% of all opposition interactions) could potentially be found on the basis of words denoting opposition (markers such as “cautioned against”, “expressed concern”, “objected”, “opposed”, “preferred” or similar), most of them (around 61%) were coded by humans as opposition due to their substantive content. Modifying the algorithm to identify interactions across sentences would, however, imply a wholly different approach. Adding further markers to the current algorithm (such as “but”, “objected”, “disagreed”, “rejected”, “questioned”, “opposing”) would allow us to identify only up to 1.7% additional opposition interactions, while adding more complexity and risking false positives. We therefore refrain from modifying the algorithm despite these findings, but bear in mind that opposition may be underrepresented in the machine-coded dataset."
+  },
+  {
+   "chunk": 50,
+   "loc": "paras 79-80",
+   "section": "Comparison across Interaction Categories over Time",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Table 4 Opposition interactions: reasons for large discrepancy. Figure 5 visualizes the distribution of the four different interaction types over time. Clearly, both datasets reveal similar patterns of interaction. Even though the hand-coded dataset contains overall a greater number of interactions, the machine-coded dataset reflects the valleys and peaks of the time series very well. Again, the exception is the opposition category, where the machine-coded and hand-coded dataset deviate more strongly."
+  },
+  {
+   "chunk": 56,
+   "loc": "para 90",
+   "section": "Investigating Activity and Popularity of Parties and Groupings",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "First, we identify parties and groupings with the highest total number of mentions as senders or targets in both datasets (full time coverage), respectively, and compare if the respective subsets are comprised of the same parties and groupings. Specifically, we investigate the top 10, 20, and 30 senders and targets. For the top 10 senders and targets, we also look at potential differences between cooperative and conflictual interactions. The analysis shows that the two datasets are similar with regards to the most important senders and targets, also for the conflictual interactions (see Table 6 and Figs. 7, 8 and 9). The maximum deviation is to be found among the top 30 senders, with three parties or groupings being unique to the respective dataset. The share of deviation does not surpass 10% across all subsets, at least when looking together at cooperative and conflictual interactions."
+  },
+  {
+   "chunk": 58,
+   "loc": "paras 97-99",
+   "section": "Investigating Activity and Popularity of Parties and Groupings",
+   "why": [
+    "definitions",
+    "findings",
+    "proxies"
+   ],
+   "text": "Fig. 9 Top 10 sender and target countries, only conflictual interactions. Second, we study whether the two datasets yield a similar pattern of interactions, i.e. whether the same pairs of negotiation partners are dominant in the negotiations. Our results show that also in terms of negotiation partners the two datasets yield similar results. Specifically, we investigate this for the top 20 pairs and separately for cooperative and conflictual interactions, see Figs. 10 and 11. Substantively, these figures show that both datasets consistently identify pairs of developed countries, such as USA – EU, USA – Australia, or EU – Japan as being among the most cooperative ones, while the conflictual interactions are dominated by pairs of developed and developing countries or groupings, including the EU – G77, USA – G77, or EU – Saudi Arabia."
+  },
+  {
+   "chunk": 60,
+   "loc": "para 105",
+   "section": "Summary of Findings of Technical Validation",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Although we can observe differences between the hand-coded and the machine-coded datasets, particularly in terms of the number of negotiation interactions identified, the similarities in terms of distribution of those interactions across interaction types, single actors and actor pairs dominate. The largest differences are related to the number of opposition interactions. These differences, however, disappear mostly when looking at the top 10 to top 30 parties and groupings and negotiation pairs. We conclude, therefore, that the overwhelming similarities should allow researchers to reach the same general conclusions when using the one or the other dataset."
+  },
+  {
+   "chunk": 61,
+   "loc": "para 106",
+   "section": "Usage Notes",
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "To produce the dataset, a Python package called “enb-mining” has been created. It is available in the following GitHub repository: https://github.com/victorkristof/enb-mining). Setup instructions for running the package are detailed in the readme file included in the repository. Importantly, two lists of entities need to be created in order for the package to work: A list of parties with their aliases and, optionally, the groupings that they belong to, and a list of groupings with their aliases. These lists are provided for the case of the UNFCCC negotiations. In addition, the classification of headings into negotiation bodies and issue areas relies on keywords that are specific to the climate change negotiations."
+  },
+  {
+   "chunk": 62,
+   "loc": "para 107",
+   "section": "Usage Notes",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "To adapt the algorithm to collect information from other environmental negotiations covered by the ENBs, several small amendments to the scripts need to be made. First, the specific negotiation to be coded and the path to it within the ENB website need to be specified in the script client.py. Second, in the script 1-list-issues.py, the list of missing meetings needs to be adapted (in case some relevant ENB issues – for example from the old archives – exist but are not listed in the current ENB website structure) or turned to empty. Also in this script, the negotiation to be coded needs to be specified in accordance to how it is defined in client.py, and the number of website pages updated. Third, the lists of parties and especially of groupings need to be adapted to include those entities that are relevant to the negotiation being recorded. Fourth, the lists of negotiation bodies and issue areas and their respective keywords, defined in the script “5-classify-headings.py”, need to be adapted."
+  },
+  {
+   "chunk": 63,
+   "loc": "para 108",
+   "section": "Data availability",
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "The dataset has been deposited to the SWISSUBase data repository and is available under https://doi.org/10.48573/8vqm-7z9820."
+  },
+  {
+   "chunk": 64,
+   "loc": "para 109",
+   "section": "Code availability",
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "As described above under usage notes, the code for creating the dataset is available in the following GitHub repository: https://github.com/victorkristof/enb-mining. The code and data for the technical validation are available as a subdirectory in the same repository."
+  },
+  {
+   "chunk": 80,
+   "loc": "para 157",
+   "section": "Additional information",
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations."
+  },
+  {
+   "chunk": 83,
+   "loc": "paras 160-166",
+   "section": "Cite this article",
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Castro, P., Kristof, V., Kammerer, M. et al. Participation, Cooperation and Conflict in UN Climate Negotiations. Sci Data 12, 2011 (2025). https://doi.org/10.1038/s41597-025-06262-4 Download citation Received: 09 January 2025 Accepted: 05 November 2025 Published: 16 December 2025 Version of record: 29 December 2025 DOI: https://doi.org/10.1038/s41597-025-06262-4"
+  }
+ ]
+}

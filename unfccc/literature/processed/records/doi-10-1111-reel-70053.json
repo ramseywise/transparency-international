@@ -1,0 +1,153 @@
+{
+  "id": "doi-10-1111-reel-70053",
+  "citation": {
+    "authors": [
+      "Harro van Asselt",
+      "Tejas Rao"
+    ],
+    "year": 2026,
+    "title": "Fossil fuel feuds and the ICJ Advisory Opinion on Climate Change",
+    "venue_or_publisher": "Review of European, Comparative & International Environmental Law (RECIEL) 2026, 35(2) (Symposium on the ICJ Advisory Opinion on Climate Change), Wiley",
+    "doi_or_url": "https://doi.org/10.1111/reel.70053",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How fossil fuel production, licensing and subsidies were argued in the ICJ advisory proceedings on climate change, what the Court found, and what follows for fossil fuel governance. It is about the ICJ, not UNFCCC negotiations.",
+  "data": "221 coded entries, one per document: all written statements (March 2024), written comments (August 2024), written replies to Judge Cleveland's question (December 2024) and the oral proceedings before the ICJ. The ICJ Advisory Opinion of 23 July 2025 was analysed alongside. The dataset is held by the authors and available on reasonable request.",
+  "method": "Structured qualitative coding of every submission, with a framework covering production versus consumption, legal characterisation of fossil fuel activities, bodies of law invoked, differentiation arguments and temporal dimensions. Verbatim quotations were extracted to keep positions tied to the text. Positions that shifted across rounds were noted. The authors present the coding as an organisational tool, not a quantitative measure. The participants were then sorted into three camps.",
+  "definitions": [
+    {
+      "term": "position (coded legal position on fossil fuels)",
+      "definition": "Positions are legal positions on fossil fuel production versus consumption, the legal character of fossil fuel activities, the bodies of law invoked, differentiation and timing. They are not static: they are tracked as they changed across the three rounds.",
+      "quote": "We employed structured coding as an organisational tool to identify and classify the legal positions advanced by different participants.",
+      "page": 4
+    },
+    {
+      "term": "'no specific obligations' camp (fossil fuel-producing states)",
+      "definition": "A camp of major producers (Saudi Arabia and other OPEC members, Canada, China, India, the US) that read climate treaties as governing emissions, not production, and relied on permanent sovereignty over natural resources.",
+      "quote": "Several major fossil fuel-producing States, including Saudi Arabia and other members of the Organization of the Petroleum Exporting Countries (OPEC), as well as Canada, China, India and the United States",
+      "page": 5,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "term": "'urgent phase-out' camp",
+      "definition": "Small island developing states and several African states demanding immediate phase-out, with the African Union, Vanuatu and Tuvalu named.",
+      "quote": "small island developing States (SIDS) and several African nations articulated a maximalist position demanding an immediate fossil fuel phase-out",
+      "page": 5
+    },
+    {
+      "term": "'managed transition' camp",
+      "definition": "The EU member states, Norway and several Latin American countries; the exact wording of the definition was not read (the heading and one line only).",
+      "quote": "European Union Member States, Norway and several Latin American countries—advocated for what might be termed a 'managed transition'.",
+      "page": 5
+    },
+    {
+      "term": "differentiation",
+      "definition": "Named as the central fault line between the camps, with capacity-based and development-needs arguments.",
+      "quote": "Differentiation emerged as the central fault line, with all camps grappling with how obligations should vary across States.",
+      "page": 9,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil interest of a state / oil exporter",
+      "indicator": "Being a major fossil fuel producer or an OPEC member, together with arguing sovereignty over production and no specific production obligations, and invoking Article 4(8) UNFCCC response-measure vulnerability (Saudi Arabia, Kuwait). No separate quantitative indicator is given.",
+      "quote": "fossil fuel-producing States clustered around sovereignty-based arguments or that climate-vulnerable States converged on human rights and urgency-based framings.",
+      "page": 4,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "concept": "group position",
+      "indicator": "Group submissions are treated as positions (African Union, AOSIS members, Melanesian Spearhead Group, OACPS, OPEC members). The camps are built from the content of the submissions.",
+      "quote": "Vanuatu and AOSIS members advanced the most forceful breach arguments",
+      "page": 8
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Three camps of argument were put to the Court. Fossil fuel focus intensified across the rounds, driven by Vanuatu and the Melanesian Spearhead Group.",
+      "quote": "Three distinct camps of argumentation were placed before the Court: sovereignty-focused resisters, urgent phase-out advocates and managed transition proponents.",
+      "page": 9
+    },
+    {
+      "claim": "The authors say the positions echo negotiation dynamics but are forced into legal doctrine.",
+      "quote": "While these positions echo familiar negotiation dynamics, the ICJ proceedings forced participants to ground political claims in specific legal doctrines.",
+      "page": 9
+    },
+    {
+      "claim": "Producers invoked sovereignty and argued that COP decisions (Decision 1/CMA.5) are political aspirations, not binding obligations. They also said others must minimise the effects of response measures on fossil-dependent economies.",
+      "quote": "constitute political aspirations rather than legally binding obligations",
+      "page": 5
+    },
+    {
+      "claim": "The ICJ rejected the narrow emissions-only reading and said fossil fuel production, licensing and subsidies may be internationally wrongful acts.",
+      "quote": "obligations pertaining to the protection of the climate system do not rest exclusively with consumers and end users, but also include activities such as ongoing production, licensing and subsidizing of fossil fuels",
+      "page": 10,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "claim": "The Decision 1/CMA.5 fossil fuel language is hortatory and caveated. Several fossil fuel-producing states argued it creates no clear obligation. The ICJ treated some COP decisions as possible subsequent agreement but gave no guidance on what 'agreement in substance' means.",
+      "quote": "This call is couched in hortatory language and includes several caveats, which makes it hard to infer a clear legal obligation from it, an argument also made by several fossil fuel-producing States.",
+      "page": 11,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "claim": "Limited-membership coalitions of first movers and vulnerable states (Powering Past Coal Alliance, Beyond Oil and Gas Alliance and others) may be reinforced by the opinion. The authors say fossil fuel feuds will continue in conference halls.",
+      "quote": "allowing 'first-mover' countries with phase-out policies in place and climate-vulnerable countries to cooperate in groups with limited membership.",
+      "page": 17,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Coding was limited by searchability, and positions were often not stated explicitly, especially in written comments.",
+      "stated_by_authors": true,
+      "quote": "was limited by searchability issues",
+      "page": 4
+    },
+    {
+      "point": "Positions shifted between rounds, so the analysis does not give one static position per state.",
+      "stated_by_authors": true,
+      "quote": "our analysis captures not static positions but positions as they evolved through the proceedings.",
+      "page": 4,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "point": "The method is qualitative. The authors warn against overstating empirical determinism. The dataset is not public.",
+      "stated_by_authors": true,
+      "quote": "demonstrates the value of qualitative methods for showcasing how, from a range of possible interpretations, legal doctrines can crystallise in practice without overstating empirical determinism.",
+      "page": 17
+    },
+    {
+      "point": "The source covers legal argument before the ICJ, not UNFCCC negotiation records. It has no measures of bargaining success, influence on text, consensus, objection or blocking, and no ENB coding or text reuse. One author contributed to the IUCN submissions to the ICJ (disclosed).",
+      "stated_by_authors": false,
+      "quote": "He contributed to the International Union for the Conservation of Nature (IUCN) written submissions to the ICJ.",
+      "page": 17
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Authors' coded dataset of ICJ submissions",
+      "what_it_is": "221 coded entries covering the written statements, written comments, replies to Judge Cleveland and oral proceedings. Available from the authors on request.",
+      "page": 4
+    },
+    {
+      "name": "OECD Inventory of Support Measures for Fossil Fuels 2024; IMF Fossil Fuel Subsidies Data 2023 update",
+      "what_it_is": "Cited subsidy estimates (OECD 2024; IMF USD 7 trillion in 2022 including implicit subsidies).",
+      "page": 3
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 53 of 230 passages, 3996 of 16885 words, from pages 1-8, 10-17 of 17; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text searches: consensus, coalition, LMDC, Like-Minded, Arab Group, AOSIS, G77, negotiat, oil-producing, fossil fuel-producing States, sovereignty-focused, managed transition, limited membership, Fossil Fuel Non-Proliferation. Pages read as a result: 5 (camps 3.2.1-3.2.3, the managed transition definition was read only as a heading and one line), 8-9 (breach arguments, interim conclusions), 11 (Decision 1/CMA.5 text), 13 (consensus mention is only scientific consensus), 17 (coalitions). The full-text search for consensus, LMDC, Arab Group and G77 found nothing about UNFCCC decision consensus, and no LMDC, Arab Group or G77 mentions.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

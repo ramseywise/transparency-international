@@ -1,0 +1,220 @@
+{
+  "id": "doi-10-1111-1758-5899-70172",
+  "citation": {
+    "authors": [
+      "Franziska Petri",
+      "Jan Karlas"
+    ],
+    "year": 2026,
+    "title": "Climate Negotiations Under Scrutiny: Are UNFCCC COPs Up To the Challenge?",
+    "venue_or_publisher": "Global Policy (special issue Global Governance Transformation), 2026; 0:1-11",
+    "doi_or_url": "https://doi.org/10.1111/1758-5899.70172",
+    "type": "journal article (open access)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Integrative assessment of reform options for the UNFCCC COP in terms of democracy and effectiveness, and how feasible they are given the positions of parties and groups.",
+  "data": "109 Earth Negotiations Bulletin (ENB) reports, COP21 (2015) to COP29 (2024); 22 party/group submissions on the 'arrangements for intergovernmental meetings' (AIM) agenda item ahead of SBI60 and SBI62; 7 UNFCCC Secretariat technical papers, reports and notes; 5 interviews; one informal stakeholder event (Brussels, Feb 2025); participant observation at SB62 (Bonn, June 2025).",
+  "method": "Qualitative content analysis in NVivo, guided by a deductive codebook built on dimensions of effectiveness and democracy (Choi et al. 2024; Petri and Karlas 2025). The authors review the literature for four challenges, then code party and group positions on reform options. This is not a quantitative measure of influence, and no coding of fossil interests is reported.",
+  "definitions": [
+    {
+      "term": "consensus (UNFCCC)",
+      "definition": "The authors say the UNFCCC has no formal definition of consensus, so chairs have wide discretion. They note a chair can declare a decision adopted despite a few objecting states, and that a broader reading would accept a decision when some parties abstain.",
+      "quote": "as no formal definition of consensus exists within the UNFCCC, this gives chairs of negotiations significant discretion",
+      "page": 7
+    },
+    {
+      "term": "gavelling through (decision adopted despite objection)",
+      "definition": "A chair declares a decision adopted although a few states object.",
+      "quote": "chairs have 'gavelled through a limited amount of opposition' (Vihma 2015), essentially declaring a decision adopted even when a few states objected",
+      "page": 7
+    },
+    {
+      "term": "Rule 16 (deferral)",
+      "definition": "Agenda items not completed at a session are automatically carried to the next COP agenda unless decided otherwise.",
+      "quote": "Under the so-called Rule 16, items not completed at a session are automatically added to the agenda of the next COP, unless decided otherwise",
+      "page": "3-4"
+    },
+    {
+      "term": "blocking (party right)",
+      "definition": "Each party can speak and work towards or block consensus. The authors also state that critics see consensus as empowering individual states or small groups to block.",
+      "quote": "Each party has the right to speak and to work towards or block consensus within the UNFCCC.",
+      "page": 3
+    },
+    {
+      "term": "effectiveness (as used)",
+      "definition": "Policy output perspective, covering quantity, responsiveness and ambition of COP decisions, plus a process view focused on agenda management.",
+      "quote": "we follow a standard policy output perspective (Sommerer et al. 2022), with particular attention to the quantity, responsiveness and ambition of COP decisions",
+      "page": 2
+    },
+    {
+      "term": "democracy (as used)",
+      "definition": "Participation is taken as the central dimension, examined separately for states and nonparty stakeholders.",
+      "quote": "we focus on participation as the central dimension of democracy of international institutions (Choi et al. 2024)",
+      "page": 2
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "party position on a reform option",
+      "indicator": "Statements by a party or group in AIM submissions and SBI60/SBI62 interventions, and ENB reports, coded qualitatively and attributed to the party or group (e.g. 'SBI60, Arab Group').",
+      "quote": "22 party/group submissions on the 'arrangements for intergovernmental meetings' (AIM) agenda item ahead of SBI60 and SBI62",
+      "page": 2
+    },
+    {
+      "concept": "bargaining power of a party",
+      "indicator": "Share of global GHG emissions (China and the US as top two emitters) and delegation size.",
+      "quote": "One source of bargaining power is individual parties' greenhouse gas (GHG) emission responsibilities.",
+      "page": 3
+    },
+    {
+      "concept": "fossil-dependent interest of a state (a characterisation, not a measure)",
+      "indicator": "The authors label China, India and the Arab Group 'major emitters and fossil fuel-dependent economies' with no stated indicator. They cite Li et al. 2024 and Wunderlich 2020.",
+      "quote": "This reflects the interests of current major emitters and fossil fuel–dependent economies (such as China, India or the Arab Group)",
+      "page": 4
+    },
+    {
+      "concept": "blocking by a group or state",
+      "indicator": "Reported opposition to a reform proposal in the cited literature and in ENB/submission statements (LMDCs led by China and India; Saudi Arabia).",
+      "quote": "other actors have notably blocked certain reforms, such as the Group of Like-minded Developing Countries (LMDCs) led by China and India (Obergassel et al. 2024), as well as Saudi Arabia (Depledge et al. 2023)",
+      "page": 4
+    },
+    {
+      "concept": "decision ambition",
+      "indicator": "Whether outcomes repeat earlier decisions and use weak wording without concrete actions (illustrative, not coded systematically).",
+      "quote": "COP outcomes frequently reiterating previous decisions without introducing new goals or commitments and employing weak wording",
+      "page": 4
+    },
+    {
+      "concept": "decision output",
+      "indicator": "Count of decisions adopted per year (about 50 on average over 10 years, from the UNFCCC document portal).",
+      "quote": "the annual COP sessions have adopted approximately 50 decisions per year",
+      "page": 3
+    },
+    {
+      "concept": "lead state / group lead",
+      "indicator": "Attributed from literature (LMDCs 'led by China and India'; China as rigid defender of its own interests, not a leader). No coding rule is given.",
+      "quote": "LMDCs led by China and India (Obergassel et al. 2024)",
+      "page": 4,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Consensus decision-making is the biggest stumbling block for reform. Far-reaching reform needs all parties, and some benefit from the status quo.",
+      "quote": "The primary stumbling block is the voting procedure: Far-reaching reforms would require consensus among all parties",
+      "page": 8
+    },
+    {
+      "claim": "The LMDCs and Arab Group oppose closing dormant agenda items, citing CBDR and the Kyoto Protocol as a 'living instrument'. They also oppose clustering and merging items. Saudi Arabia opposes giving agenda decisions to certain bodies and opposed encouraging observer interventions at SB62.",
+      "quote": "LMDCs and the Arab Group strongly oppose this, using CBDR narratives",
+      "page": 6
+    },
+    {
+      "claim": "On majority voting, the US fears being overridden by G77-type coalitions. China and India support consensus long term. Saudi Arabia strongly opposes majority voting. AOSIS had no common position in 2011.",
+      "quote": "actors such as Saudi Arabia strongly oppose majority voting (Depledge et al. 2023)",
+      "page": 7
+    },
+    {
+      "claim": "In the 2015-2024 ENB corpus there were only very few references to voting rules. Consensus was invoked mainly to end discussion on an aspect a party opposed or to advance on a thin layer of consensus.",
+      "quote": "we found only very few references to voting rules, and these usually occur when parties insist that 'all outcomes be agreed by consensus'",
+      "page": 7
+    },
+    {
+      "claim": "Decisions often reflect only minimal consensus. Limited ambition and slow adoption are linked to consensus, and items stay open through Rule 16.",
+      "quote": "decisions of a limited ambition, reflecting only the minimal consensus achievable among participants",
+      "page": 8
+    },
+    {
+      "claim": "A proposed 500 cap on Party overflow badges at SB62 did not find consensus. Draft conclusions only invite Parties to consider the implications of their overflow registrations.",
+      "quote": "a numerical cap of party overflow badges of 500 was debated yet did not find consensus",
+      "page": 5
+    },
+    {
+      "claim": "Bargaining power is asymmetric. China and the US are the top two emitters, with over 40% of global emissions. Delegation sizes range from 2 to about 2000.",
+      "quote": "China and the United States are the top two emitters, responsible for more than 40% of global emissions",
+      "page": 3
+    },
+    {
+      "claim": "The authors note concern about fossil fuel industry observers influencing negotiations and delaying action (citing Nasiritousi et al. 2024). They also note concern about presidencies promoting specific interests (citing Transparency International 2024). Both are literature references, not findings of this study.",
+      "quote": "concerns about certain groups, such as the fossil fuel industry, influencing negotiations and delaying parties' actions",
+      "page": 3,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "claim": "Three cleavages shape positions: responsibility (CBDR-RC), vulnerability and capability, and leadership and domestic ambition.",
+      "quote": "many debates within the UNFCCC are shaped by three fundamental differences among states' positions",
+      "page": 4
+    },
+    {
+      "claim": "The developed-country call to reform agenda-item addition is met with Arab Group resistance to new items 'not agreed upon by all parties'. The EIG proposed a threshold of 30 countries from at least 2 regional groups.",
+      "quote": "at least 30 countries coming from at least 2 regional groups",
+      "page": 6
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Only 5 interviews and a qualitative, deductive coding. Party positions are drawn largely from one agenda item (AIM) at SBI60/SBI62 plus ENB, so positions may not generalise to substantive decisions. This is my reading of the method, not a limitation the authors state.",
+      "stated_by_authors": false,
+      "quote": "We analysed the data using qualitative content analysis in NVivo",
+      "page": 2
+    },
+    {
+      "point": "The authors say their four challenges are a selection and that more exist.",
+      "stated_by_authors": true,
+      "quote": "we acknowledge the interrelated nature of democracy and effectiveness challenges and that further challenges within each exist",
+      "page": 3
+    },
+    {
+      "point": "The authors say previous work rarely analysed actors' positions systematically. Their treatment of group positions is qualitative and does not quantify influence or bargaining success. Fossil-fuel dependence of states is asserted, not operationalised. These are my observations.",
+      "stated_by_authors": false,
+      "quote": "they have rarely undertaken a systematic analysis of them",
+      "page": 2
+    },
+    {
+      "point": "The findings on consensus rest on ENB mentions and a few interviews. The authors acknowledge that the legitimacy of gavelling through is contested.",
+      "stated_by_authors": true,
+      "quote": "Although such steps may make decision-making more effective, their legitimacy can be questioned.",
+      "page": 7
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "ENB reports COP21-COP29",
+      "what_it_is": "109 Earth Negotiations Bulletin reports (2015-2024) used as the main record of positions (cited as e.g. 'ENB, COP29#8', 'ENB, SBI60#Summary'). The set is not itself published.",
+      "page": 2
+    },
+    {
+      "name": "AIM submissions SBI60 and SBI62",
+      "what_it_is": "22 party/group submissions on arrangements for intergovernmental meetings.",
+      "page": 2
+    },
+    {
+      "name": "UNFCCC document portal",
+      "what_it_is": "Source for the decision counts (about 50 decisions per year).",
+      "page": 3
+    },
+    {
+      "name": "Petri and Karlas 2025 (ENSURED project report)",
+      "what_it_is": "Earlier project report with the data collection and codebook. It may hold the codebook and is worth retrieving.",
+      "page": 8
+    },
+    {
+      "name": "Cited leads on positions and blocking",
+      "what_it_is": "Depledge 2023/2024, Depledge et al. 2023, Rietig et al. 2023 (reinterpreting consensus), Vihma 2015, Kemp 2016, Obergassel et al. 2022/2024, Nasiritousi et al. 2024/2025.",
+      "page": "7-11"
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3",
+    "context"
+  ],
+  "pages_read": "Chunk coverage.note: selected by code: 32 of 86 passages, 4000 of 9667 words, from pages 1-11 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I read all chunk passages. I then searched the full text (Grep and reading around the hits) for: Rule 16, fossil, oil, LMDC, Arab Group, Saudi, cleavage, limitation, defin, consensus, object, block, proxy, Nasiritousi, Obergassel 2024. I read the unread full-text passages on pages 2-8 (introduction, sections 2-4 and the conclusion), including section 4.3 and 4.4 text. I did not read the reference list pages 9-11 beyond the chunk entries. Page numbers on section 4.3 passages are given as the nearest chunk page; the full-text file shows them on pages 6-7.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

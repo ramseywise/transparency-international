@@ -1,0 +1,241 @@
+{
+ "id": "doi-10-1016-j-marpol-2025-106820",
+ "citation": {
+  "authors": [
+   "Peter Dauvergne",
+   "Jen Iris Allan",
+   "Simon Beaudoin",
+   "Bethanie Carney Almroth",
+   "Jennifer Clapp",
+   "Emily Cowan",
+   "Babet de Groot",
+   "Trisia Farrelly",
+   "Natalia de Miranda Grilli",
+   "Alice Mah",
+   "Elizabeth Mendenhall",
+   "Rosetta Paik",
+   "Rob Ralston",
+   "Peter Stoett",
+   "Aleke Stöfen-O'Brien",
+   "Jack Taggart",
+   "Rachel Tiller",
+   "Patricia Villarrubia-Gómez",
+   "Joanna Vince"
+  ],
+  "year": 2025,
+  "title": "Competing axes of power in the global plastics treaty: Understanding the politics of progress and setbacks in negotiating a high-ambition agreement",
+  "venue_or_publisher": "Marine Policy 181, 106820",
+  "doi_or_url": "https://doi.org/10.1016/j.marpol.2025.106820",
+  "type": "journal article (commentary/perspective, open access CC BY)",
+  "peer_reviewed": "yes"
+ },
+ "question": "To evaluate the outcome of the fifth plastics treaty negotiating session (INC-5, Busan, Nov-Dec 2024), explain progress and setbacks, and identify lessons for a high-ambition treaty by examining the clash between high-ambition and pro-plastics 'axes of power' (petrostates and industry).",
+ "data": "No systematic dataset. Authors' collective knowledge of policy documents, advocacy material and scientific publications; Earth Negotiations Bulletin summaries of the Busan talks; UN Web TV plenary recordings; 'participants' observations' (19 scholars, 9 attended in person; some were in the Scientists' Coalition; some did 'event ethnography'). Single session (INC-5, Busan). No sample size or coding scheme given.",
+ "method": "Qualitative, participatory and ethnographic. Authors consulted ENB summaries, re-watched plenary speeches to confirm quotes, shared notes, and reconciled differences in interpretation 'through shared online drafts'. No coding of ENB reports and no text tracing between drafts. Claims about who obstructed rest mostly on unsystematic 'participants' observations'.",
+ "definitions": [
+  {
+   "term": "bracketed text / bracketed draft",
+   "definition": "A draft that is bracketed in its entirety is still fully open for discussion; brackets mark unagreed text. The Chair's text is described as effectively bracketed throughout.",
+   "quote": "Although this draft remains bracketed in its entirety, meaning it is still fully open for discussion",
+   "page": 2
+  },
+  {
+   "term": "pro-plastics axes of power (petrostate axis, industry axis)",
+   "definition": "Loose alliances of petrostates, oil and gas companies, chemical producers, plastics manufacturers and supporting actors that aim to retain or increase production and profits and delay or weaken the treaty. The authors give no operational test for membership.",
+   "quote": "These axes comprise aligned petrostates, oil and gas companies, chemical producers, and plastics manufacturers seeking to shape discourse, limit strong regulation, and retain or increase production output",
+   "page": 3
+  },
+  {
+   "term": "like-minded group (negotiating group)",
+   "definition": "A group of mostly petrostates that formed at INC-3 and speaks through a single delegate (Kuwait). Its membership is unclear and was not listed in its statement.",
+   "quote": "a group whose full membership is unclear but includes countries such as Bahrain, Egypt, Kazakhstan, Kuwait, Russia, and Saudi Arabia",
+   "page": 2
+  },
+  {
+   "term": "high-ambition / vulnerable developing countries",
+   "definition": "Majority of states backing legally binding, life-cycle obligations; operationally shown by joint statements delivered on behalf of 84 (Rwanda) and 94 (Mexico) countries.",
+   "quote": "Developing countries with high vulnerability to the harms of plastic pollution (so-called “vulnerable developing countries”)",
+   "page": 2,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "term": "'nothing is agreed until everything is agreed'",
+   "definition": "Negotiation adage cited to explain that, with extensive bracketing, nothing in the Chair's text is settled.",
+   "quote": "“nothing is agreed until everything is agreed,” as the common negotiation adage goes",
+   "page": 5
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "obstruction / delay by states with fossil fuel interests",
+   "indicator": "Observed behaviours by like-minded and petrostate delegates: reopening rules of procedure, blocking definitions and principles, challenging the Chair's text as a basis, bracketing production, chemicals and problematic plastics text, bloating the draft, sidetracking agendas",
+   "quote": "delegates from the like-minded group of states reopened discussions about the rules of procedure, blocked the setting of definitions and principles, and challenged the appropriateness of the Chair’s text",
+   "page": 4,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "fossil fuel interests of states",
+   "indicator": "Authors label states (Russia, Iran, Saudi Arabia) 'petrostates' and as advancing fossil fuel and chemical industry interests. The label rests on the authors' judgement and participants' observations, with no stated criterion.",
+   "quote": "authoritarian petrostates – such as Russia, Iran, and Saudi Arabia – strove to advance the interests of the fossil fuel and chemical industries",
+   "page": 4
+  },
+  {
+   "concept": "bracketing as obstruction",
+   "indicator": "Delegates insisting on brackets around high-ambition text",
+   "quote": "they insisted on bracketing text addressing production and supply, chemicals of concern, and problematic plastic products",
+   "page": 5,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "industry presence/influence on delegations",
+   "indicator": "Count of registered industry lobbyists (CIEL analysis of the participants list) and industry representatives on state delegations",
+   "quote": "At least 220 industry lobbyists registered to attend the Busan talks, more than even the host country of South Korea with 140 representatives.",
+   "page": 4,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "high-ambition support / coalition size",
+   "indicator": "Number of countries on behalf of which a group spokesperson spoke in the closing plenary",
+   "quote": "Mexico (on behalf of 94 countries) called for a “legally binding obligation to phase out the most harmful plastic products and chemicals of concern in plastics”",
+   "page": 2,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "positions on financing (coalition alignment)",
+   "indicator": "Which groups championed each competing proposal, with the number of supporters at the end of the week",
+   "quote": "by the end of the week, it had the support of over 120 countries (including Arab states)",
+   "page": 5
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Petrostates and industry obstructed, delayed and sidetracked the talks, and petrostates demanded consensus decision-making.",
+   "quote": "obstructed, delayed, and sidetracked negotiations",
+   "page": 2
+  },
+  {
+   "claim": "Petrostates demanded a consensus process, described as highly problematic when geopolitics dominates multilateral environmental negotiations, with climate COPs given as an example.",
+   "quote": "demanded a consensus decision-making process, which has proven highly problematic when geopolitics dominates multilateral environmental negotiations",
+   "page": 2,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "claim": "The like-minded group used consensus and inclusivity language in its closing statement (Kuwait) to resist 'unrealistic targets'. Its stated red line was keeping extraction and production out of scope.",
+   "quote": "He stressed the necessity of consensus and inclusivity, avoiding “unrealistic targets,”",
+   "page": 5,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "claim": "Delay was the core strategy of the petrostate axis, and the two pro-plastics axes (petrostates, industry) aligned.",
+   "quote": "Delay was a core strategy.",
+   "page": 4
+  },
+  {
+   "claim": "A majority of states backed high ambition, but the Chair's text stayed bracketed in its entirety. The draft was less bracketed than the INC-4 text, which had thousands of brackets.",
+   "quote": "it is less unwieldy and replete with gaps and brackets than the text arising from INC-4 in Ottawa, Canada, in April, 2024 (which contained thousands of brackets)",
+   "page": 2,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "claim": "Financing split along developed/developing lines, as in climate talks. Two competing proposals were reflected in a mixed, heavily bracketed Article 11.",
+   "quote": "the main divide was between “developing” and “developed” countries, as in climate and biodiversity negotiations",
+   "page": 5
+  },
+  {
+   "claim": "Contact Group chairs and the shift to closed sessions are said to have let petrostates sidetrack agendas and to have reduced the participation of smaller delegations and civil society.",
+   "quote": "Chairs of the Contact Groups allowed petrostate representatives to sidetrack agendas and let discussions meander",
+   "page": 6,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "claim": "Authors suggest voting, proceeding without petrostates, may be needed (a recommendation, not a finding).",
+   "quote": "it may be necessary to resort to voting and proceed without authoritarian petrostates that are negotiating in bad faith",
+   "page": 6
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Authors' possible bias: they support a legally binding, science-based treaty, and all are affiliated with institutions in developed countries.",
+   "stated_by_authors": true,
+   "quote": "There are potential biases arising from our collective support for a legally-binding treaty anchored in scientific evidence",
+   "page": 3
+  },
+  {
+   "point": "No access to closed-door or informal sessions. The authors recommend confidential interviews in future work.",
+   "stated_by_authors": true,
+   "quote": "we were not privy to formal closed-door sessions or informal behind-the-scenes discussions among negotiators and lobbyists",
+   "page": 3,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "point": "Evidence is mostly 'participants' observations': not systematically coded or reproducible, and no explicit criteria for labelling states as petrostates or obstructive. Inferred from the text, not stated by the authors.",
+   "stated_by_authors": false,
+   "quote": "we describe our collective participatory and ethnographic observations during plastics treaty negotiations as “participants’ observations.”",
+   "page": 3,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "point": "Group membership is unclear (like-minded group), so group-level attribution is uncertain.",
+   "stated_by_authors": true,
+   "quote": "a group whose full membership is unclear",
+   "page": 2
+  },
+  {
+   "point": "Several authors held leadership roles in the Scientists' Coalition, which gave advice on the Chair's text (disclosed involvement).",
+   "stated_by_authors": true,
+   "quote": "Four of the authors were elected to leadership roles in the Scientists’ Coalition for an Effective Plastics Treaty for the 2024–25 term.",
+   "page": 3
+  },
+  {
+   "point": "Plastics treaty (INC process) rather than UNFCCC, and a single session, so transfer to COP31 is by analogy only.",
+   "stated_by_authors": false,
+   "quote": "No agreement was reached at the fifth Intergovernmental Negotiating Committee (INC-5) meeting",
+   "page": 2
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Earth Negotiations Bulletin summary of INC-5",
+   "what_it_is": "Observer report consulted for proceedings (cited as [27])",
+   "page": 3
+  },
+  {
+   "name": "UN Web TV recordings of INC-5 plenary",
+   "what_it_is": "Video used to confirm quotations ([62,63])",
+   "page": 3
+  },
+  {
+   "name": "Cowan 2025, event ethnography dataset from INC-1",
+   "what_it_is": "Dataset of notes on statements, speakers, delegates, lobbyists (gender, content and length of interventions, regional representation, participation rates) from the first session ([18])",
+   "page": 7
+  },
+  {
+   "name": "CIEL 2024 fossil fuel lobbyist analysis for INC-5",
+   "what_it_is": "Press-room analysis of lobbyists at INC-5 (source of the 220 lobbyist figure)",
+   "page": 7
+  },
+  {
+   "name": "INC-5 List of participants UNEP/PP/INC.5/INF/12",
+   "what_it_is": "Official participants list",
+   "page": 8
+  },
+  {
+   "name": "Bridge to Busan and Beyond / Stand Up for Ambition statement",
+   "what_it_is": "Joint high-ambition statement (Rwanda, 85/84 countries) used as a coalition indicator",
+   "page": 8
+  }
+ ],
+ "relevant_to": [
+  "Q2",
+  "Q3",
+  "consensus rule context",
+  "method: coding observer reports (ENB)"
+ ],
+ "pages_read": "Chunk file coverage note: 'selected by code: 32 of 79 passages, 3942 of 9371 words, from pages 1-9 of 9; chosen for definitions, indicators, method, findings and limitations; the rest was not read'. Searched the full text for: consensus, bracket(ed/ing), voting, obstruct, rules of procedure, like-minded, coalition, defin, proxy, indicator, objection, veto. Read as a result the full-text passages on pp. 2 (introduction, closing paragraphs), 4-6 (sections 5-7: petrostate tactics, financing, exclusion). Search found no use of 'bargaining success', 'text reuse', or 'objection' as a technical term, and no systematic coding of ENB or tracing of text between drafts. Page numbers for the full-text passages are inferred from the file's page blocks (page 5 block holds the text read at lines 95-101, page 4 holds line 88, p.6 holds the Contact Group sentence).",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

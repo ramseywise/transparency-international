@@ -1,0 +1,163 @@
+{
+  "id": "doi-10-1017-plc-2026-10044",
+  "citation": {
+    "authors": [
+      "G.E.D. (initials only in text; first author)",
+      "T.R.W."
+    ],
+    "year": 2026,
+    "title": "Deadlock at INC-5.2: Understanding the blocked progress of the Global Plastics Treaty negotiations",
+    "venue_or_publisher": "Cambridge University Press (journal with DOI prefix plc; published online 2 March 2026)",
+    "doi_or_url": "https://doi.org/10.1017/plc.2026.10044",
+    "type": "perspective / opinion article (reviewers call it an opinion piece), with open peer review",
+    "peer_reviewed": "yes"
+  },
+  "question": "Why the Global Plastics Treaty talks reached no agreement at INC-5.2 (Geneva, 5-15 Aug 2025): geopolitical and economic divisions, petrochemical influence, limits of consensus decision-making, and ways forward.",
+  "data": "No dataset. Narrative argument from secondary literature, media reports and public statements; no sample or period defined. Reviewers say it lacks country-statement evidence.",
+  "method": "None stated. Author contributions list 'formal analysis' only. The authors name four aspects examined: positions, petrochemical influence, procedural limits of consensus, options for the intersessional period. Reviewers asked for more evidence and a 'sophisticated analysis of country and bloc dynamics', which remains lacking.",
+  "definitions": [
+    {
+      "term": "Like-Minded group (plastics treaty)",
+      "definition": "A minority coalition of countries, described as primarily fossil fuel producers, that obstruct, delay and derail the process, especially over definitions in the Chair's draft text.",
+      "quote": "A minority of countries, called the “Like-Minded group” (a coalition of countries, primarily fossil fuel producers fuelled by lobbyists from petrostates and industry)",
+      "page": "Context, para 30"
+    },
+    {
+      "term": "consensus (decision-making)",
+      "definition": "No Member State formally objects to an agreement progressing; can let a few states stall when economic or strategic interests are at stake.",
+      "quote": "consensus-based decision-making, used widely across the UN environment, requires that no Member State formally objects to an agreement to progress.",
+      "page": "The underlying reasons for the deadlock, para 36"
+    },
+    {
+      "term": "obstruction (as used by authors)",
+      "definition": "Exploiting gaps in rules of procedure and violating the spirit of consensus; no operational definition given.",
+      "quote": "exploiting gaps in the rules of procedure and violating the spirit of consensus that is supposed to underpin these consensus-driven negotiations",
+      "page": "Context, para 30"
+    },
+    {
+      "term": "High-Ambition Coalition (plastics)",
+      "definition": "Group favouring upstream measures: production caps, limits on virgin plastic, phase-out of hazardous additives. Membership given as over 100 in one place and over 70 (Sept 2025) in another.",
+      "quote": "The High-Ambition Coalition, comprising over 70 members as of September 2025, advocated for legally binding caps on plastic production",
+      "page": "para 32"
+    },
+    {
+      "term": "blocked vs failed/collapsed",
+      "definition": "A peer reviewer argued negotiations were 'blocked' or countries 'failed to agree', not collapsed.",
+      "quote": "It is more accurate to say that negotiations were blocked",
+      "page": "Comments, para 89 (reviewer)"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "fossil interest of a state / oil exporter",
+      "indicator": "Membership of the Like-Minded group, and being named as an oil-producing state (Saudi Arabia, Russia, Kuwait) that opposed upstream measures. No measured indicator such as export share.",
+      "quote": "oil-producing states, such as Saudi Arabia, Russia and Kuwait, insisted that the treaty should focus on downstream waste management and recycling",
+      "page": "para 32"
+    },
+    {
+      "concept": "influence of industry on state positions",
+      "indicator": "Media-reported US letters to countries before INC-5.2 and 'observable shifts' in some delegations' positions between INC-4 and INC-5.2; no systematic measure.",
+      "quote": "Such interventions contributed to observable shifts in some delegations’ positions between INC-4 and INC-5.2",
+      "page": "para 33"
+    },
+    {
+      "concept": "blocking",
+      "indicator": "Opposition by a few petrochemical economies despite more than 100 countries backing binding production measures; judged from the outcome (no consensus).",
+      "quote": "More than 100 countries supported strong, legally binding measures on plastic production, but the opposition of a few petrochemical economies blocked the progress",
+      "page": "para 36"
+    },
+    {
+      "concept": "group position",
+      "indicator": "Positions are attributed to groups (HAC upstream; Like-Minded downstream) without coding.",
+      "quote": "most countries in the High-Ambition Coalition supported upstream interventions",
+      "page": "Abstract"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Central fault line was the treaty's scope: upstream (production caps) versus downstream (waste, recycling); not a simple Global North-South split.",
+      "quote": "The central fault line in the negotiations lay in divergent visions of the treaty’s scope.",
+      "page": "para 32"
+    },
+    {
+      "claim": "Authors argue the consensus rule is the most important factor, since it lets a small number of states stall.",
+      "quote": "consensus can empower a small number of states to stall negotiations, particularly when economic or strategic interests are at stake",
+      "page": "para 36"
+    },
+    {
+      "claim": "The US aligned with oil-producing states against production caps, said to reflect domestic petrochemical influence.",
+      "quote": "the United States aligned with oil-producing states by opposing production restrictions and favouring voluntary, non-binding approaches",
+      "page": "para 33"
+    },
+    {
+      "claim": "Comparison: the BBNJ agreement succeeded under consensus partly because reservations are permitted and delegations compromised.",
+      "quote": "the treaty permits reservations in certain circumstances, enabling states to join without fully endorsing all provisions",
+      "page": "para 36"
+    },
+    {
+      "claim": "Authors link UNFCCC early talks to the same consensus problem (single citation, Tangri 2025).",
+      "quote": "early climate talks under the United Nations Framework Convention on Climate Change (UNFCCC), where consensus requirements slowed progress for decades",
+      "page": "para 36"
+    },
+    {
+      "claim": "Procedural factors (rules of procedure disputes since INC-1, co-chair roles, timing of Chair's texts) shaped the outcome.",
+      "quote": "The roles of co-chairs in contact groups and informal discussions, the structuring of drafting processes and the distribution and timing of the Chair’s texts all materially influenced the Geneva outcomes.",
+      "page": "para 42"
+    },
+    {
+      "claim": "Authors propose reforming non-consensus procedures, UNGA route, use of existing MEAs, or an Ottawa-style plurilateral deal (recommendation, not finding).",
+      "quote": "reforms to INC decision-making procedures, the elevation of negotiations to the UN General Assembly, the use of existing multilateral environmental agreements",
+      "page": "para 40"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Opinion/perspective piece; reviewers say it lacks robust evidence and literature, and that country statements (public on UNEP site) were not used.",
+      "stated_by_authors": false,
+      "quote": "lack support from robust evidence/citations (including evidence from country statements which are all publicly available on the UNEP website)",
+      "page": "Comments, paras 101-103 (reviewer)"
+    },
+    {
+      "point": "Reviewer: sophisticated analysis of country and bloc dynamics is lacking; swings by some countries (Rwanda, China, Norway, some SIDS) not examined.",
+      "stated_by_authors": false,
+      "quote": "a sophisticated analysis of country and bloc dynamics remains lacking",
+      "page": "Comments, paras 101-103 (reviewer)"
+    },
+    {
+      "point": "Reviewer: consensus procedure not explained and the account suggests only producers were a roadblock; it is more complex.",
+      "stated_by_authors": false,
+      "quote": "your piece suggests that it was just the plastics producers that posed a roadblock but it is more complex than that",
+      "page": "Comments, para 79 (reviewer)"
+    },
+    {
+      "point": "Authors state few analyses integrate geopolitics, lobbying and procedure; no statement of their own method limits. Source concerns the plastics treaty (UNEP INC), not the UNFCCC, so only indirectly relevant.",
+      "stated_by_authors": false,
+      "quote": "few analyses focus specifically on the dynamics that shaped INC-5.2",
+      "page": "Context, para 31"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "High Ambition Coalition to End Plastic Pollution (2024) statements",
+      "what_it_is": "Source cited for HAC membership and support for binding measures; not a dataset the authors used.",
+      "page": "paras 30, 36"
+    },
+    {
+      "name": "Dauvergne et al. 2025a, 2025b; Kiessling et al. 2025; Tangri 2025",
+      "what_it_is": "Cited secondary works on Like-Minded obstruction, consensus and INC-5.2; possible leads for Q2/Q3 comparison.",
+      "page": "paras 30-36"
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 29 of 48 passages, 3944 of 5943 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched (Grep) for: defin, consensus, Like-Minded, proxy, indicator, limitation, method, we define, refers to, means, rules of procedure, vote. Read as a result: paras 29-31 and 41-42 of the full text (para 31 gives the article's aims; paras 41-42 give national-measures and procedural remarks). Nothing else new on definitions, proxies or method was found. Page numbers are paragraph numbers, as the source is an HTML page.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

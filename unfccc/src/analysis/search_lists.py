@@ -31,8 +31,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "outputs" / "final" / "delegates_with_names_PROVISIONAL.csv"
 OUT = ROOT / "outputs" / "search-lists"
 QUEUE = ROOT / "data" / "processed" / "unknown-kinds" / "fossil_queue.json"
-# never send these look-ups (data/processed/one-pass/save_replies.py holds the same four)
-HELD = {"a5d2392ca826", "e8242b044f28", "3cb12289fd78", "751715317e4f"}
+# never send these look-ups: one list for every route (data/processed/one-pass/held_keys.json)
+HELD = OP.held_keys()
 BANK = re.compile(r"(?i)\b(bank|banque|banco)\b")   # tier from the bank table (2026-11-30)
 KEY = ["badge", "sheet_row"]
 ORIGINAL = ["Nominated by", "Name", "Functional title", "Department", "Home organization",

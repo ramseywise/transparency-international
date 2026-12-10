@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 
 from analysis.wave_inputs import BASE
 from analysis.wave_save import AGGREGATORS
-from lookup import registries
+from lookup import page_cache, registries
 from web import pages
 
 COPY_REASON = "page from a site that copies register data, not a source"
@@ -110,7 +110,7 @@ def urls_of(rec: dict) -> set[str]:
 def main() -> None:
     wave, cases = int(sys.argv[1]), sys.argv[2:]
     folder = BASE / f"wave{wave}"
-    cache = folder / "pages"
+    cache = page_cache.choose(folder)      # an old wave keeps its own copy
     with registries.client() as http:
         for case in cases:
             path = folder / "evidence" / f"{case}.json"

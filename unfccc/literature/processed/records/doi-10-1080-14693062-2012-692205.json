@@ -1,0 +1,181 @@
+{
+  "id": "doi-10-1080-14693062-2012-692205",
+  "citation": {
+    "authors": [
+      "Carola Betzold",
+      "Paula Castro",
+      "Florian Weiler"
+    ],
+    "year": 2012,
+    "title": "AOSIS in the UNFCCC negotiations: from unity to fragmentation?",
+    "venue_or_publisher": "Climate Policy 12(5), 591-613 (Kent Academic Repository, author's accepted manuscript)",
+    "doi_or_url": "https://doi.org/10.1080/14693062.2012.692205",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "How the cohesion and positions of the Alliance of Small Island States (AOSIS) changed in the UNFCCC negotiations across three periods (1995-2000, 2001-2005, 2006-2011), as the agenda grew and more country groups formed: unity or fragmentation.",
+  "data": "Public data for 1995-2011: all AOSIS and AOSIS-member submissions to the UNFCCC (176 submissions since 1995), hand-coded for author, co-authors, topic and keyword counts; lists of participants for selected key meetings (COP1 to COP16), coded by delegate affiliation and sector; Earth Negotiations Bulletin summaries of open sessions, Dec 2007 to Dec 2009 (COP13 to COP15), hand-coded for interventions per country and topic; interviews with AOSIS delegates (2009-2010).",
+  "method": "Comparison of three periods. Manual coding of submissions (author, topic, word counts of keywords in Table 1); coding of delegation composition by sector (Appendix A coding rules); hand-coded counts of country interventions per topic from ENB summaries. Positions of members compared with the group position, with interviews as back-up. Theory: coalition cohesion under growing agenda (heterogeneity vs issue linkage).",
+  "definitions": [
+    {
+      "term": "coalition (function)",
+      "definition": "Groups form in multilateral negotiations to increase members' negotiating power; the coalition position is a compromise, so cost is higher when a member's ideal position is far from it and coalitions are easier among homogeneous members.",
+      "quote": "The main purpose of such groups is to increase the individual members’ negotiating power and thus their potential gains",
+      "page": 7
+    },
+    {
+      "term": "AOSIS (negotiating group)",
+      "definition": "Trans-regional, informal coalition of small island developing states, formed 1990 with 24 members, now 39 full members, working by consultation and coordination.",
+      "quote": "formed AOSIS in 1990 as a trans-regional, informal coalition in the negotiations for the UNFCCC",
+      "page": 5
+    },
+    {
+      "term": "group submission versus member submission",
+      "definition": "Group submissions are made by the AOSIS Chair on behalf of AOSIS and counted as AOSIS, not as the chair's country; joint submissions by several members are counted more than once.",
+      "quote": "Group submissions are typically submitted by the Chair of the Alliance on behalf of AOSIS and were hence counted as a submission by AOSIS",
+      "page": 22
+    },
+    {
+      "term": "cohesion / fragmentation (operational)",
+      "definition": "Read from whether positions are put forward jointly by the group or by individual members: individual submissions that diverge signal fragmentation; those that reiterate group positions reinforce unity. No formal definition of cohesion is given.",
+      "quote": "many of the individual contributions reiterate and reinforce group positions",
+      "page": 20
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "issue priority / interest of a member or group",
+      "indicator": "Share of submissions by topic and keyword counts (e.g. adapt, mitig, forest, market) per author, coded from submissions",
+      "quote": "manually coded in terms of their author(s), possible co-authors, as well as content based on the general topic and word counts of specific markers",
+      "page": 9
+    },
+    {
+      "concept": "diverging position within a group",
+      "indicator": "Individual (non-group) submissions, and divergent statements by named members on an issue (e.g. Copenhagen Accord, REDD markets, LULUCF)",
+      "quote": "The number of individual submissions indicates disagreement and fragmentation, rather than serving to strengthen a common position",
+      "page": 20
+    },
+    {
+      "concept": "party activity / behaviour in negotiations",
+      "indicator": "Count of oral interventions per country per topic from ENB summaries of open sessions; ENB treated as a proxy for overall negotiation behaviour",
+      "quote": "Our coding thus assumes that the positions and behaviour revealed in these open sessions are good proxies for the overall negotiation behaviour of parties.",
+      "page": 22
+    },
+    {
+      "concept": "interests represented in a delegation",
+      "indicator": "Sector/ministry of delegates coded from participant lists; finance ministry reps may indicate financing concerns, other sectors or business other interests; energy sector reps noted for Singapore",
+      "quote": "Representatives from other governmental sectors or from business may indicate the existence of other interests.",
+      "page": 13
+    },
+    {
+      "concept": "bargaining resources",
+      "indicator": "Delegation size (size of AOSIS delegations), with the caveat that it is not a good indicator of bargaining resources",
+      "quote": "the size of the delegation is by itself not a good indicator of bargaining resources of the party",
+      "page": 22
+    }
+  ],
+  "findings": [
+    {
+      "claim": "AOSIS has remained a tightly coordinated, cohesive coalition despite growing agenda and more groups; group activity declined in relative terms and individual members act more on their own.",
+      "quote": "AOSIS remains a tightly coordinated negotiation coalition in the climate change process.",
+      "page": 20
+    },
+    {
+      "claim": "Divergence is strongest on forestry (LULUCF, REDD): no AOSIS group submission on REDD; Tuvalu opposes market REDD while several others favour it.",
+      "quote": "No group AOSIS submission exists on REDD.",
+      "page": 19
+    },
+    {
+      "claim": "Members disagreed on using the Copenhagen Accord as a basis for later negotiation (Cuba and Tuvalu against; Barbados, Belize, Maldives, Marshall Islands, Singapore for).",
+      "quote": "Submissions by individual SIDS in 2010 evidence strong disagreements on whether the text of the Copenhagen Accord should be used",
+      "page": 17
+    },
+    {
+      "claim": "Of 176 submissions since 1995, 17% are on mitigation and 11% on adaptation.",
+      "quote": "Of a total of 176 submissions produced by the group or its members since 1995, 17% are dedicated to mitigation, and 11% to adaptation.",
+      "page": 15
+    },
+    {
+      "claim": "Delegations have grown; Singapore alone includes energy-sector delegates (since 2001) and focuses on aviation/maritime transport and energy, Papua New Guinea on forestry and carbon markets, showing differing priorities.",
+      "quote": "Singapore is the only country in the sample that includes representatives of the energy sector (since 2001)",
+      "page": 14
+    },
+    {
+      "claim": "In Durban AOSIS joined other vulnerable and progressive countries and obtained many goals on adaptation, finance and technology, but mitigation fell short; real action must come from larger countries.",
+      "quote": "these cuts need to come from larger countries that are reluctant to pay heed to the warnings of AOSIS",
+      "page": 21
+    },
+    {
+      "claim": "Skilled leadership and outside expertise in delegations help small states' influence (Tuvalu, PNG, Micronesia examples).",
+      "quote": "skilled leadership and outside expertise play an important role for small island states in the climate change negotiations",
+      "page": 22
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Cannot tell whether differences in delegation sectors reflect diverging interests or a strategy of specialisation.",
+      "stated_by_authors": true,
+      "quote": "this analysis still cannot show whether these observations reflect a divergence in interests, or a strategy of specialization between them",
+      "page": 14
+    },
+    {
+      "point": "Submission counts may not show whether mitigation or adaptation matters more to AOSIS; submissions are called on technical or difficult topics so cross-topic comparison may be biased.",
+      "stated_by_authors": true,
+      "quote": "submissions are often called for on technical issues or where progress is difficult to obtain, so that comparisons across topics may be biased",
+      "page": 22
+    },
+    {
+      "point": "ENB reports only open sessions; coding assumes open-session behaviour represents all negotiation behaviour.",
+      "stated_by_authors": true,
+      "quote": "The ENB can only report on negotiation sessions open to observers.",
+      "page": 22
+    },
+    {
+      "point": "Delegation size is a weak indicator of resources because some countries include NGO or civil society members.",
+      "stated_by_authors": true,
+      "quote": "the size of the delegation is by itself not a good indicator of bargaining resources of the party",
+      "page": 22
+    },
+    {
+      "point": "ENB intervention coding covers only Dec 2007 to Dec 2009; some data and analysis not shown for space.",
+      "stated_by_authors": false,
+      "quote": "The data and detailed analysis are not shown due to space reasons, but are available from the authors on request.",
+      "page": 22
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC submissions by AOSIS and members (FCCC/AWGLCA/... MISC documents)",
+      "what_it_is": "Official party submissions, 1995-2011, hand-coded by topic and keywords (Table 1)",
+      "page": 9
+    },
+    {
+      "name": "UNFCCC lists of participants",
+      "what_it_is": "Delegate lists for selected meetings (Table 2), coded by affiliation and sector (Appendix A); unfccc.int/documentation/documents/items/3595.php",
+      "page": 22
+    },
+    {
+      "name": "Earth Negotiations Bulletin (IISD, 2007-2009)",
+      "what_it_is": "Summaries of open negotiation sessions COP13 to COP15, hand-coded for interventions per country and topic (Table 3)",
+      "page": 9
+    },
+    {
+      "name": "Castro et al. (2011) Figure 1 of country groups",
+      "what_it_is": "Overview of overlapping country groups in the climate negotiations",
+      "page": 24
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3",
+    "method"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 45 of 112 passages, 3970 of 9916 words, from pages 1-10, 12-15, 17-18, 22-29, 31 of 31; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: consensus, blocking, block, obstruct, OPEC, oil, fossil, defin, proxy, indicator, influence, success, limitation, cohesi, lead, Earth Negotiations; pages read as a result: 7, 9, 13, 19-21 (plus the chunk passages). No definition of consensus, objection, blocking, obstruction, or the fossil interest of states was found; the source does not address Q2 beyond one mention of consensus orientation of small island diplomacy (p.4-5, Slade 2003). Pages 11, 16, 30 were not read.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

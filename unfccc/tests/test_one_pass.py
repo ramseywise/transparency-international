@@ -77,3 +77,85 @@ def test_renewable_and_chart_category_from_one_pass():
     assert FC.outside_cat("evidence not enough", "one pass: tier_2") == "tier 2"
     assert FC.outside_cat("evidence not enough", "one pass: none found") == "none found"
     assert FC.outside_cat("tier 1", "one pass: none found") == "tier 1"
+
+
+def test_held_for_review():
+    from analysis.one_pass import held_for_review
+    done = {"a": {"fossil": "tier_2"}, "b": {"fossil": "tier_2"}, "c": {"fossil": "tier_1"}}
+    out = held_for_review(done, {"a": "all", "b": "fossil"})
+    assert out == {"b": {"fossil": "unknown"}, "c": {"fossil": "tier_1"}}
+
+
+class _Msg:
+    def __init__(self, text, stop="end_turn"):
+        self.content = [type("B", (), {"type": "text", "text": text})()]
+        self.stop_reason, self.usage = stop, None
+
+
+class _Api:
+    """A fake Anthropic client: records each request and answers from a table by case key."""
+    def __init__(self, answers):
+        self.answers, self.sent = answers, []
+        self.messages = self
+
+    def create(self, **params):
+        self.sent.append(params)
+        k = params["messages"][0]["content"].split("\n")[0].split()[-1]
+        a = self.answers[k]
+        return a if isinstance(a, _Msg) else _Msg(json.dumps(a))
+
+
+def test_run_saves_checked_records_and_never_sends_a_held_or_saved_key(tmp_path, monkeypatch):
+    from lookup import llm
+    from web import pages
+    monkeypatch.setattr(pages, "fetch", lambda url, client, cache=None: {
+        "ok": True, "text": "We produce oil and gas."})
+    rows = [{"key": k, "delegation": "A", "organisation": k} for k in ("k1", "k2", "k3", "k4")]
+    (tmp_path / "k3.json").write_text("{}")                                   # already saved
+    api = _Api({"k1": {"identified": "yes", "fossil": "tier_1", "renewable": "no",
+                       "url": "https://x.org", "quote": "produce oil and gas", "kind": F.BUSINESS},
+                "k4": _Msg("", "refusal")})
+    out = OP.run(rows, api, None, llm.Usage(), "claude-sonnet-5-5", "0.22", tmp_path, None,
+                 held={"k2"}, workers=1)
+    sent = [p["messages"][0]["content"] for p in api.sent]
+    assert [s.split("\n")[0] for s in sent] == ["case: k1", "case: k4"]      # not k2, not k3
+    assert out[0]["check"] == OP.ON_PAGE and out[0]["client"] == "Anthropic API"
+    assert out[1]["identified"] == "no" and "refused" in out[1]["note"]
+    assert api.sent[0]["tools"] == OP.API_TOOLS and api.sent[0]["model"] == "claude-sonnet-5-5"
+    assert "Never search for or return a person's name" in api.sent[0]["system"][0]["text"]
+
+
+def test_run_saves_nothing_when_the_api_fails(tmp_path):
+    from lookup import llm
+
+    class Down:
+        messages = property(lambda self: self)
+        def create(self, **params):
+            raise RuntimeError("overloaded")
+
+    out = OP.run([{"key": "k1", "delegation": "A", "organisation": "X"}], Down(), None,
+                 llm.Usage(), "m", "0.22", tmp_path, None, held=set(), workers=1)
+    assert "error" in out[0] and not (tmp_path / "k1.json").exists()      # retried next run
+
+
+def test_plan_sorts_keys_and_the_held_file_holds_block_7():
+    o = orgs()
+    k = [OP.key(d, n) for d, n in zip(o["delegation"], o["organisation"])]
+    p = OP.plan([k[0], {"key": k[1]}, "nokey0000000", k[0]], o, OP.RECORDS / "none", {k[1]})
+    assert [r["organisation"] for r in p["todo"]] == ["Gas Co"]
+    assert p["held"] == [k[1]] and p["missing"] == ["nokey0000000"]
+    held = OP.held_keys()
+    assert {"a5d2392ca826", "c3d57364d597"} <= held
+    assert set(json.loads((OP.DIR / "blocks" / "block7.json").read_text())) <= held
+
+
+def test_save_still_says_claude_code_by_default(tmp_path):
+    rec = OP.save({"key": "k", "delegation": "A", "organisation": "X"}, {}, "m", "0.22", None,
+                  tmp_path, None, "2026-12-07")
+    assert rec["client"] == "Claude Code"
+
+
+def test_one_pass_uses_the_study_wide_page_cache():
+    from lookup import page_cache
+    assert OP.PAGES == page_cache.STUDY / "data" / "processed" / "pages"
+    assert OP.PAGES == OP.ROOT / "data" / "processed" / "pages"

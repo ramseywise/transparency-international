@@ -1,0 +1,239 @@
+{
+ "id": "doi-10-1080-09644016-2014-904068",
+ "citation": {
+  "authors": [
+   "Federica Genovese"
+  ],
+  "year": 2014,
+  "title": "States' interests at international climate negotiations: new measures of bargaining positions",
+  "venue_or_publisher": "Environmental Politics (Taylor & Francis)",
+  "doi_or_url": "https://doi.org/10.1080/09644016.2014.904068",
+  "type": "journal article. The file is the published version: it carries the journal header 'Environmental Politics, 2014', the DOI and '© 2014 Taylor & Francis', is typeset with page numbers 1-22, and thanks the editor and two anonymous referees (p.18). It is not a manuscript.",
+  "peer_reviewed": "yes"
+ },
+ "question": "Introduces new data on national positions (ideal points), agreements and issue dimensions at the UNFCCC negotiations, to fill a gap in empirical, spatial measurement of bargaining. It prepares later analysis of success and agreement; it does not itself test who wins.",
+ "data": "More than 90 countries, two periods: pre-Kyoto Protocol enforcement (2001-2004, Bonn mid-2001/COP6 to COP10) and post-Kyoto (2008-2011, Poznan COP14 to Durban COP17). Two text types: (1) decision-level texts (COP agreement texts; COP6 and COP14 texts are the status quo, COP10 and COP17 texts the outcome); (2) country-level texts, namely National Communications (NCs) from Annex I and Non-Annex I Parties. Of 192 member countries, 89 submitted NCs in the first period (NC3 Annex I, NC1 Non-Annex I) and 84 in the second (NC5 Annex I, NC2 Non-Annex I). The Wordfish subsample is English-language NCs only: 65 (2001-2004) and 63 (2008-2011). The paper says the data and an online appendix are at the author's website; the appendix is not in the file.",
+ "method": "Spatial bargaining framework: each country's ideal position (x) and salience (s), the agreement (O) and the status quo/reference point (d). (a) Issue identification: 22 issues in period 1, 23 in period 2 (Table 1), found by an inductive 'topic' approach (ENB web archives, Google Scholar citations, expert knowledge) and a word-based approach (key words from newspapers and academic publications). (b) Manual coding: texts cleaned and split into 'natural sentences'; keywords from an issue dictionary scan the NCs (up to 100,000 words) for relevant subtexts; these are coded with classical content analysis. Units are assigned to one issue only (mutually exclusive, as in the Comparative Manifesto Project). (c) Each coded unit gets a positional value on a deductive scale per issue (binary, ordinal or continuous). Scale end-points and mid-points are taken from academic publications and ENB summaries. (d) Dimensionality: Quinn (2004) Bayesian mixed factor analysis for ordinal and continuous indicators, run with MCMCpack in R. (e) Automated check: Wordfish scaling on the NCs, cross-validated against the human-coded Factor 1 scores.",
+ "definitions": [
+  {
+   "term": "decision-level texts",
+   "definition": "Resolutions adopted at different points in time; an earlier document is the status quo and a later one the agreement.",
+   "quote": "First, I collect 'decision-level texts', which represent the resolutions that the international community agrees upon at different points in time (i.e. an earlier document for the status quo, and a later document for the agreement).",
+   "page": 4
+  },
+  {
+   "term": "country-level texts",
+   "definition": "Texts that carry information on countries' positions and saliences on the negotiated issues.",
+   "quote": "Second, I identify 'country-level texts', which carry information on countries' positions (and saliences) on the negotiated issues.",
+   "page": 4
+  },
+  {
+   "term": "National Communications (NCs)",
+   "definition": "Reports each member country must submit to the COP; used as codable national texts.",
+   "quote": "I identify the National Reports to the UNFCCC (or National Communications, from here on NCs) as codable national texts.",
+   "page": 6
+  },
+  {
+   "term": "salience",
+   "definition": "The importance an actor attaches to the negotiation, used to weight positions.",
+   "quote": "The latter can be additionally weighted by the importance (salience, s) that each actor attaches to the negotiation.",
+   "page": 2
+  },
+  {
+   "term": "issues",
+   "definition": "'Areas' where nations have specific preferences; used interchangeably with topics (agenda points) and not the same as 'dimensions'.",
+   "quote": "I refer to issues as 'areas' where nations have specific preferences (Hix and Crombez 2005).",
+   "page": 19,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "term": "Factor 1 (main dimension)",
+   "definition": "Conflict over policy commitment and redistribution; 'strong' countries use the negotiations to discuss targets and leadership, 'weak' countries focus on responsibility, sovereignty and compensation.",
+   "quote": "So, generally, Factor 1 reveals conflict over policy commitment and redistribution at the UNFCCC.",
+   "page": 14
+  },
+  {
+   "term": "consensus rule (as described)",
+   "definition": "The UNFCCC voting rule is consensus; a provision for failed consensus exists but is never used.",
+   "quote": "A UNFCCC provision for failed consensus exists, but countries never actually use it.",
+   "page": 19
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "national bargaining position / ideal point",
+   "indicator": "Text units in each country's National Communication that match an issue-dictionary keyword, coded to an issue and given a positional value on a binary, ordinal or continuous scale.",
+   "quote": "I rely on the assumption that political preferences can be found in 'content originated within an environment of collective associative memory'",
+   "page": 4
+  },
+  {
+   "concept": "status quo and outcome (agreement)",
+   "indicator": "Earlier and later COP decision texts: COP6 and COP14 are status quos; COP10 and COP17 are final outcomes.",
+   "quote": "The COP06 and COP14 agreement texts represent the status quos for the two bargaining periods.",
+   "page": 19
+  },
+  {
+   "concept": "position scale end-points",
+   "indicator": "Taken from academic publications and ENB summaries. Example for 'assignment of abatement units': low for Australia, Japan and Canada; higher for the EU, G77/China and Samoa; intermediate for Switzerland.",
+   "quote": "The criteria for defining the extreme and intermediate positional values are drawn from the sources used to identify the issues, i.e. the academic publications and the ENB summaries.",
+   "page": 10
+  },
+  {
+   "concept": "salience (in the author's own data)",
+   "indicator": "Amount of coded text per issue. The paper reports about 300 text units per issue in period 1 and 600 in period 2, and says emission trading and funding were mentioned twice as much in the later NCs. It does not say explicitly that coded text volume is the salience measure.",
+   "quote": "for period 1 the data set reports an average of about 300 text units per issue, for period 2 the coding produces an average of 600 units per issue.",
+   "page": 10
+  },
+  {
+   "concept": "salience (in the comparison data set, Negotiating Climate Change)",
+   "indicator": "Fraction of country statements on the selected issues as reported by the ENB; positions come from delegate expert surveys plus coded Ad Hoc Working Group documents.",
+   "quote": "salience values, which are the fraction of countries' statements on the selected issues as reported by the UNFCCC watchdog, the Earth Negotiation Bulletin (ENB).",
+   "page": 3
+  },
+  {
+   "concept": "latent preference dimension (automated)",
+   "indicator": "Wordfish document positions on NCs (word frequencies, Poisson model), cross-checked with the human-coded Factor 1 scores.",
+   "quote": "word frequencies provide information about the position of each document with respect to others",
+   "page": 15
+  },
+  {
+   "concept": "fossil fuel / OPEC interests",
+   "indicator": "Not measured as a category. The only mention is that smaller states and OPEC countries sit at the lower bound of the Wordfish scale. Issues with energy relevance in Table 1 are nuclear energy use, CCS adoption and international bunkers.",
+   "quote": "By contrast, smaller states and OPEC countries (e.g. Madagascar and Nigeria) are located on the lower bound of the distribution.",
+   "page": 17
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Most issue positions load on one main factor (political significance: emission trading, differentiated responsibility, international accountability). Three factors explain a little under a third of the variance (0.32 in period 1, 0.30 in period 2).",
+   "quote": "most positions in the data sets load on the first estimated factor. These are positions on issues such as emission trading, differentiated responsibility, and international accountability",
+   "page": 13
+  },
+  {
+   "claim": "Developed countries sit at one end of Factor 1 and least developed countries at the other. Brazil, China and India fall near zero, which the author reads as 'dynamic brokers' rather than blockers.",
+   "quote": "emerging powers have moderate preferences over the climate change issues.",
+   "page": 14
+  },
+  {
+   "claim": "Wordfish positions correlate strongly with the human-coded factor scores, so the two measures validate each other.",
+   "quote": "The result is a high positive correlation, where the Pearson coefficients are 0.79 for both periods.",
+   "page": 17
+  },
+  {
+   "claim": "Main conflict is developed versus developing countries, over sovereignty and leadership.",
+   "quote": "show the conflict between developed and developing countries, where sovereignty and leadership concerns constitute the main political struggles.",
+   "page": 18
+  },
+  {
+   "claim": "The data are meant for later studies of success and agreement, which the paper does not itself do.",
+   "quote": "The estimates lend themselves to further investigations of success and agreements at these negotiations.",
+   "page": 18
+  },
+  {
+   "claim": "The paper notes that how far an agreement lies from the status quo, and how close a country pulls it to its position, can be calculated from spatial measures. It gives no formula or result for this.",
+   "quote": "how successful a country is in pulling the agreement close to its position",
+   "page": 3
+  }
+ ],
+ "limitations": [
+  {
+   "point": "NCs are not position papers; technical content may neutralise the political content. The author argues NCs come from environment ministries and so carry political content, and accepts they are 'noisy indicators'.",
+   "stated_by_authors": true,
+   "quote": "NCs in fact agglomerate different types of information, from scientific forecasts to economic scenarios.",
+   "page": 7
+  },
+  {
+   "point": "NC contents and submission timetables differ for Annex I and Non-Annex I Parties, which may affect comparability. The author judges the risk low from the reporting guidelines and submission dates.",
+   "stated_by_authors": true,
+   "quote": "the required contents of National Communications and the timetable for their submission are different for Annex I and Non-Annex I Parties",
+   "page": 7
+  },
+  {
+   "point": "Assumes national documents state positions sincerely. Some NCs may be copied across countries, and bargaining may happen in coalition meetings before the observed rounds.",
+   "stated_by_authors": true,
+   "quote": "I follow the general bargaining literature and assume that positions in national documents are sincere",
+   "page": 19
+  },
+  {
+   "point": "Manual coding is costly and the qualitative data assume that issues are separate and ideal positions are self-evident.",
+   "stated_by_authors": true,
+   "quote": "besides requiring a costly amount of time spent on coding, the qualitative data are based on the assumption that issues are separate, and ideal positions are self-evident.",
+   "page": 14
+  },
+  {
+   "point": "No intercoder reliability test appears in the file. Footnote 10 says the keyword-based coding means coders' priors do not affect quality and values are i.i.d. The coding appears to be by the author alone. Details may be in the online appendix, which is not in the file.",
+   "stated_by_authors": true,
+   "quote": "This implies that coders' priors do not affect the quality of the coding, and the generated values are independent and identically distributed (i.i.d.)",
+   "page": 19
+  },
+  {
+   "point": "Russian-language NCs (Russia, Ukraine) were excluded from the data. Wordfish used English NCs only, dropping French and Spanish ones. Randomly missing observations were filled by linear imputation.",
+   "stated_by_authors": true,
+   "quote": "Ukraine and Russia submitted NCs in 2010 only in Russian. Since I do not have access to Russian-speaking assistants, I have not included them.",
+   "page": 19
+  },
+  {
+   "point": "Issues differ between the two periods, so they are not strictly comparable. Sparse loadings (offset projects, LUCF eligibility, CCS) are put down to less conflictive or technical issues, or to the mitigation/adaptation divide.",
+   "stated_by_authors": true,
+   "quote": "it justifies separating the two bargaining windows, as not all issues are strictly comparable.",
+   "page": 12
+  },
+  {
+   "point": "The three factors explain only about 30% of the variance.",
+   "stated_by_authors": false,
+   "quote": "the three factors explain more than one third of the variance of the positions in both periods",
+   "page": 12
+  },
+  {
+   "point": "Positions come from written reports, not negotiation behaviour. The paper does not record who blocks or obstructs in sessions and has no category for fossil fuel interests. This is my observation, not the author's.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  },
+  {
+   "point": "The paper critiques Weiler's data set: unexplained selection of 56 countries, positions and saliences from different sources, and issue selection by expert knowledge without testing dimensionality.",
+   "stated_by_authors": true,
+   "quote": "It is left unexplained why the negotiations should be proxied by an interaction between the selected 56 countries, and why these are representative.",
+   "page": 3
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Genovese UNFCCC position data sets (2001-2004 and 2008-2011)",
+   "what_it_is": "The author's new data: coded national positions and agreement values on 22/23 issues for more than 90 countries; online at the author's website (www.federica-genovese.com, per p.19), with an appendix that is not in the file.",
+   "page": 1
+  },
+  {
+   "name": "Negotiating Climate Change data set (ETH Zurich / University of Zurich; Castro et al. 2011, Michaelowa and Michaelowa 2012, Weiler 2012)",
+   "what_it_is": "Expert survey at UNFCCC conferences plus coded Ad Hoc Working Group documents; 56 national positions on eight issues, 2009-2010; ENB-based salience. The comparison data set. Weiler 2012 is 'Determinants of bargaining success in the climate change negotiations', Climate Policy 12(5), 552-574, in the reference list on p.22.",
+   "page": 3
+  },
+  {
+   "name": "UNFCCC National Reports (NCs) and Submissions from parties",
+   "what_it_is": "Primary text sources, with URLs on p.22 (unfccc.int national_reports and submissions_from_parties pages, last accessed 1 March 2014).",
+   "page": 22
+  },
+  {
+   "name": "Earth Negotiations Bulletin (ENB) archives",
+   "what_it_is": "Used to identify issues and set position scales, with Google Scholar and expert knowledge.",
+   "page": 9
+  },
+  {
+   "name": "Comparative Manifesto Project (Budge et al. 2001)",
+   "what_it_is": "Model for the coding approach (assigning units of text to issue categories).",
+   "page": 9
+  }
+ ],
+ "relevant_to": [
+  "Q1",
+  "Q2",
+  "method: coding observer reports (ENB) and tracing text between drafts"
+ ],
+ "pages_read": "Chunk file coverage.note: 'selected by code: 38 of 89 passages, 3991 of 8544 words, from pages 1-13, 15, 17, 19-22 of 22; chosen for definitions, indicators, method, findings and limitations; the rest was not read'. I then read the full text file (unfccc/literature/processed/text/doi-10-1080-09644016-2014-904068.json), all 22 pages, because the paper is short. Targeted searches (reliability, intercoder, validation, appendix, limitation, fossil, oil, OPEC, consensus, salience, Wordfish, caveat) were answered from that read, including the pages not in the chunk file (3, 14, 16, 18). Not found anywhere in the text: an intercoder reliability statistic, a codebook, a definition of 'fossil fuel interests', and any measure of obstruction or negotiating groups beyond a mention of G77/China and the EU in a scaling example. The online appendix is not in the file.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}
