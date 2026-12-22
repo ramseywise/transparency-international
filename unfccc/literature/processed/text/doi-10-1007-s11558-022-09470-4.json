@@ -1,0 +1,1397 @@
+{
+ "id": "doi-10-1007-s11558-022-09470-4",
+ "kind": "pdf",
+ "url": "https://doi.org/10.1007/s11558-022-09470-4",
+ "file": "unfccc/literature/raw/pdfs/doi-10-1007-s11558-022-09470-4.pdf",
+ "title": "Institutional roots of international alliances: Party groupings and position similarity at global climate negotiations",
+ "authors": [
+  " Federica Genovese"
+ ],
+ "published": "2022-07-28",
+ "modified": "2022-08-01",
+ "page_count": 31,
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    "The Review of International Organizations https://doi.org/10.1007/s11558-022-09470-4",
+    "Institutional roots of international alliances: Party groupings and position similarity at global climate negotiations",
+    "Federica Genovese1 · Richard J. McAlexander2 · Johannes Urpelainen3",
+    "Accepted: 2 June 2022 © The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature 2022",
+    "Abstract A large literature in international relations explores the domestic origin of national positions at international organizations (IOs). Less researched is the institutional assembling within IOs, and how alliances formed around negotiation groups affect countries’ positions. We explore this question in the context of the United Nations Framework Convention on Climate Change (UNFCCC), focusing on the role that institutional coalitions have on members’ statement similarity. Our baseline expectation is that similar economic development is the main determinant of coalition-building, so more common preferences emerge among members of economically similar negotiation groups. At the same time, and in line with other institutionalist views, we hold that some coalitions reflect alternative cross-cutting dimensions of interdependence and that this may increase the position similarity of their members. In the case of climate cooperation, we suggest that a high level of shared environmental vulnerability in a group may also cluster countries’ positions. We interrogate our expectations with new text-as-data measures that estimate associations of countries’ statements at the UNFCCC between 2010 and 2016. We find that states in more economically homogenous negotiation blocs share more similar national statements. Additionally, similar themes emerge among more vulnerable countries, although these are only amplified in small and uniform negotiation groups. Our evidence has implications for global cooperation based on a North–South dialogue and for the effectiveness of institutionalized coalitions at international organizations.",
+    "Keywords Climate change politics · United Nations · Institutions · Negotiation groups · Coalitions · Text analysis",
+    "Responsible editor: Axel Dreher",
+    "* Richard J. McAlexander richardmcalexander@gmail.com",
+    "Extended author information available on the last page of the article",
+    "Vol.:(0123456789)"
+   ],
+   "tables": []
+  },
+  {
+   "page": 2,
+   "blocks": [
+    "1 Introduction",
+    "International Relations (IR) scholars often argue that sustainable solutions to global problems require international organizations (IOs). This belief is based on the assumption that countries project national interests on IOs’ agendas and achieve international cooperation through global institutions whilst addressing home audiences (Drezner, 2009; Keohane, 1984; Keohane & Victor, 2016; Milner & Tingley, 2011; Pevehouse, 2002). This view stresses the domestic roots of political stands at IOs, but leaves behind other complementary drivers of positions at international negotiations. In particular, it discounts the role played by negotiation groups, institutional alliances and other formal divisions – also referred to as coalitions – that exist within IOs.",
+    "Tackling this research theme, this paper empirically investigates the similarities between countries’ positions as a function of coalitions inside IOs.1 Mapping coalitions and exploring their effect on members’ behavior are important to the study of IR because they can shed important light on the meaning of international meetings. Evidently, countries’ a priori interests are the primary reason for why states select themselves into coalitions. However, coalitions – just like IO missions – can evolve (Gray, 2018). Tracing if countries retain cohesiveness with coalition members is useful to understand how influential these groups are across time, and why other groups may form in an IO. Additionally, research on coalitions has important implications for how we understand IOs’ effectiveness. It helps assess if and when international negotiations require coalitions with genuine cross-country affinity to reach cooperation (Baccini & Urpelainen, 2014; Dreher & Voigt, 2011). It can also suggest whether countries’ positions converge on collective decisions or if only certain groups can settle negotiations (Nielson & Tierney, 2003; Zurn, 2004). Yet, to date, the role that¨ coalitions have on national positions and associations in IOs is still largely a matter of debate.",
+    "How do coalitions within IOs affect the elaboration of national interests? Does membership to a negotiation group systematically imply that in-members share similar positions, and why? According to classical IR theory, countries form alliances based on similar structural characteristics in order to address common concerns about the global anarchic order (Mearsheimer, 1994).",
+    "Countries with similar economic profiles, for example, care about similar outcomes that justify, or protect, their level of growth and development. Consequently, countries with similar economic structures form a coalition to raise similar issues and retain common economic goals (Keohane & Nye, 1973). This long-standing view, however, is questioned by recent empirical studies. Some research suggests that coalitions may not always foster position affinity among members. Similar countries in the same negotiation group may refer to different issues because they happen to grow apart, or because they purposefully want to direct attention to a broad set of topics (Hage, 2013).¨ Alternately, negotiation groups may create a way",
+    "1 We refer here to coalitions as groups of countries that share some similar preferences and thus voluntarily ally in order to enhance their interests in a multilateral negotiation."
+   ],
+   "tables": []
+  },
+  {
+   "page": 3,
+   "blocks": [
+    "for countries with non-obvious similarities to come together (Keohane & Martin, 1995). Hence, coalitions may give opportunities for diverse countries to push for an alternative political agenda (Bailer & Weiler, 2015; Panke et al., 2015).",
+    "We investigate the validity of these different arguments focusing on the effect of coalition groups in one specific IO: the United Nations Framework Convention on Climate Change (UNFCCC). Since the 1990s the UNFCCC has become one of the largest global forums, engaging thousands of participants and representing all UN parties (Blaxekjaer & Nielsen, 2015). For our purposes, the UNFCCC is an ideal case to evaluate the link between coalition composition and position similarity for a number of reasons. First, the UNFCCC features a large number of official groups where an analysis of coalitions can draw from. Importantly, since the late 2000s some specific groups have emerged within this IO, partly to subset older coalitions but also to bring attention to new salient issues (Klock et al., 2021). Second, the study of national positions at the UNFCCC is increasingly¨ of interest because it is assisted by the national statements presented at each annual meeting. A growing stream of empirical research has sought to capture the constellation of states’ positions at the UNFCCC negotiations based on these texts (see, e.g., Castro et al., 2014; Genovese, 2014; Bagozzi, 2015).2 Building on this work, we leverage seven years of recent statements to empirically assess why and how groups within the UNFCCC influence governments’ take on climate cooperation. In particular, we ask under what circumstances they may drive the affinity of national positions, captured by statements’ similarity.",
+    "We first investigate a baseline hypothesis linked to classical IR theory, namely that UNFCCC position affinity is more likely among members of economically homogenous negotiation blocs. This hypothesis is simple but not obvious. According to some scholars, UNFCCC groups with ‘hybrid’ (i.e. developed and developing) parties should have more consolidated positions, because these need to effectively find commonalities before negotiating with the rest of the international community (Nordhaus, 2015; Stern, 2015). We think this view ignores that economically heterogenous groups face difficult political coordination (Falkner, 2016; Underdal, 2017). In the attempt to address many different domestic audiences, heterogenous groups may in fact be less likely to present a unified position or common themes. So, membership in these groups may not effectively streamline national positions, while structural homogeneity enables the presentation of a unified agenda. Along these lines, we conjecture that members of economically homogenous UNFCCC groups are more likely to retain a (long-term) common focus, and have more similar national statements than more economically heterogenous groups.3",
+    "2 Other complementing scholarship has studied ‘club’ approaches to global climate governance. See, for example, Hale et al. (2013); Hovi et al. (2017). 3 By similar statements we intend statements that touch on more similar topics, and therefore are more likely to suggest similar positions. Evidently, governments may choose to talk about the same topics in different veins, hence possibly indicating different positions. However, with the exception of extreme positions, it is often likely that supportive positions and salience are correlated (Veen, 2011). This correlation has been also documented at the UNFCCC (Bailer and Weiler, 2015; Genovese, 2014). Later in the paper, we come back to when and how our empirical measures of positions may be more likely to capture common salience rather than exact preferences."
+   ],
+   "tables": []
+  },
+  {
+   "page": 4,
+   "blocks": [
+    "But besides exploring economic structures as a source of coalition coherence, we also investigate the possibility that some negotiation groups could highlight common topics that cross economically diverse countries, and that could then increase position similarity. At the UNFCCC, one alternative dimension of cross-national economic concerns is climate vulnerability. Notably, the risk of being exposed to similar climate change-induced disasters is a relatively conventional source of synergies in international climate politics (Sprinz & Vaahtoranta, 1994). Recent research shows that climate vulnerability has indeed united diverse UNFCCC parties on a similar front (Genovese, 2020; Johnson & Urpelainen, 2019). So, while we argue that economic development remains a dominant group-level factor for why countries take similar positions, we also conjecture that UNFCCC subgroups that include many vulnerable countries may converge on similar issues and highlight common priorities. Thus, our second hypothesis is that, conditional on some level of structural economic homogeneity, vulnerability-focused groups may also present relatively similar statements.4",
+    "To test our two hypotheses, we collect the 2010–2016 UNFCCC high-level segment statements and use text-as-data methods to estimate the patterns of similarities in these documents (Grimmer & Stewart, 2013; Le & Mikolov, 2014).5 Specifically, we employ the unsupervised text-as-data approach of ‘word embeddings’ in order to map the relative positioning of countries’ statements. The machine learning algorithm generates dyadic similarity scores for all UNFCCC countries. We statistically interrogate these scores to evaluate if and how countries are clustered by institutional demarcations embedded at the UNFCCC, from the original Annex 1 separation to more refined formal groupings with different characteristics.",
+    "Our analyses yield results in line with our argument. First, we find that the foundational division of developed and developing countries in the Annex of the UNFCCC is heavily reflected in the way states discuss issues in the years under scrutiny. Annex 1 (industrialized countries) and Non-Annex 1 (developing countries) consistently speak about different themes. Notably, and in line with our first hypothesis, we observe that the statements of the developed countries’ group tend to be more similar to each other than the statements of the developing countries in the non-Annex 1 group, which are more sparse. At the same time, and consistent with our second hypothesis, we observe that highly vulnerable countries’ coalitions also present more consistent, overlapping national statements; however, this holds only for small developing countries’ groups. We find no evidence that shared levels of vulnerability increase the likelihood of similar statements in developed countries-only or in mixed",
+    "4 Note that we intend vulnerability as the tendency to be damaged by climate change and climate-related events, and thus not simply being exposed to potential climate risks. Resilience is the opposite of vulnerability, as it is the ability to resist or recover from damage. 5 Evidently, we make assumptions about the data generating process behind the official statements at the heart of this paper. We assume that these statements reveal genuine information on the issues that are more pressing to the governments’ domestic audiences. So, they are not purely strategic, nor that they are pure posturing. This intuition is rooted in a growing literature that makes a similar assumption (Genovese, 2014, 2019; Tobin et al., 2018)."
+   ],
+   "tables": []
+  },
+  {
+   "page": 5,
+   "blocks": [
+    "(developed-developing country) groups. Hence, there is no evidence that groups that attempt North–South alliances present congruent position statements.",
+    "The findings have implications for global climate policy as well as broader IR debates. While the data indicate that institutional divisions historically embedded on economic development are sticky and potentially damaging to a constructive debate of policy issues at the UNFCCC, conflicts also take subtle forms and emerge within and across other official negotiation groups. Because of the strong affinity of their positions, developed countries are still the credible agenda setters of the post-Copenhagen climate regime (Victor, 2011). At the same time, countries with mixed economic profiles but interlinked climate change sensitivity exist and operate in relevant subgroups. Their cross-cutting interests — clustered, as we suggest, on issues of risk, environmental vulnerability and climate adaptation — should become a central focus of institutional attention if the international community seeks to bridge persistent global divides.",
+    "More broadly, our study informs the role of formal coalitions in international politics. On the one hand, our paper confirms the continued relevance of North–South politics at global negotiations (Hurrell & Sengupta, 2012; Miller, 1995) and the difficulties of rich-poor alliances in finding a unified voice (Narlikar, 2003). On the other hand, it adds new insights into the prospects of smaller, more coherent and possibly more strategic groupings. Altogether, the findings suggest that scholars need to take the North–South divide as a serious and problematic institutional legacy that will continue constraining international cooperation (March & Olsen, 1998; Pierson, 2000). At the same time, by revealing the unifying role of topics around vulnerability, our study indicates the importance of unveiling non-obvious similarities based on alternative dimensions of cross-country affinity.",
+    "2 \u0007Theoretical background",
+    "2.1 \u0007Institutional Roots of National Positions at IOs",
+    "The determinants of national preferences at IOs are a central piece of international relations scholarship. Much of this research focuses on the domestic determinants of these positions, which are universally assumed to be influential according to the seminal two-level game of international negotiations (Putnam, 1988). More controversial is the role that external forces play on national positions (Walt, 1987). On this front, several contemporary scholars have concentrated on the effect of transnational actors such as multinational firms or non-governmental civil groups, which are largely expected to shape positions through lobbying and other informal transactions (Betsill et al., 2015; Green, 2013; Meckling et al., 2015). Still, nation states constitute the center of international regimes, and so do their alliances. So how do coalitions within IOs influence national positions?",
+    "Do they consistently tighten countries on closer positions, and if not, why? A number of scholars have attempted to answer these questions, but the debate is still ongoing. Some have argued that organizational subdivisions can streamline national positions because the ‘market of clubs’ requires that countries interested"
+   ],
+   "tables": []
+  },
+  {
+   "page": 6,
+   "blocks": [
+    "in coalition membership overcome preference dissimilarities (Davis & Wilf, 2017). Accordingly, negotiation groups reinforce the path to a common outcome (Jupille et al., 2013). Others have been more skeptical about the utility of negotiation groups on levelling national stands and forging international unity. Some view the proliferation of bargaining divisions as a form of ‘organized hypocrisy’ (Drezner, 2009; Hurrell & Sengupta, 2012) that allows major powers to continue attracting the average policy position and dominate international affairs. Importantly, this side of the scholarship suggests that formal groupings tend to fractionalize the global order, give advantages to powerful countries, and leave other parties scattered and disharmonized (Ikenberry, 2011; Tierney, 2014).",
+    "Our theoretical framework builds on this distributional argument, and specifically the intuition that membership in formal negotiation groupings shapes national positions at IOs, but that coalition groups do not equally influence all member countries and not in the same way. Our argument is two-fold. First, in line with classical views (Abbott & Snidal, 1998; Mearsheimer, 1994), we maintain that the distributional politics of international negotiations tend to favour countries that organize following common structural characteristics, in particular similar economic profiles. As classical institutionalists suggest, economic homogeneity is one of the primary reasons countries have historically aggregated. Accordingly, common economic metrics remain a fundamental reason for common positions in a coalition. Similar levels of development and wealth suggest that countries agree on certain political priorities (e.g. mitigation over adaptation, or vice versa). So, longstanding groups whose members share basic economic interests may facilitate the identification of common political grounds, and may increase the likelihood that members also draft common negotiation points together. Empirically, this implies that, the more homogeneous the negotiation group, the more similar the positions of the member states.",
+    "At the same time, some negotiation groups may serve the very goal of bridging otherwise distant countries towards common policies (Keohane & Martin, 1995). In the climate change regime, economic concerns are vital: levels of development have determined the origin of several coalition groups (Bailer & Weiler, 2015; Bhandary, 2017), and many of the older groups have formed around economic homogeneity. However, since the early 2000s a number of specific coalitions have emerged, sometimes with the intent to unite separate but geo-physically similar countries (e.g. small islands) or regional countries (Castro & Klock, 2021). Groups with these countries could better influence¨ the similarity of their members’ positions on alternative topics that do not just fall under economic issues. On this, the transnational politics literature indicates that in recent years the growth of intergovernmental organizations on common trade and shared borders has slowed down, but more creative clubs based on ‘unconventional’ themes have burgeoned (Andonova, 2017). Consequently, ‘heterogeneous’ negotiation groups may still be purposeful in that they give a common voice to states on alternative yet salient issues. Empirically, this implies that in groups whose members are only partially homogenous, positions may actually be similar if alternative characteristics are taken into account.",
+    "To better contextualize these two propositions, we discuss formal divisions and the role of negotiation groups on national stands at the UNFCCC. The UNFCCC is a useful case for the study of coalition effects on position similarity because it is"
+   ],
+   "tables": []
+  },
+  {
+   "page": 7,
+   "blocks": [
+    "highly participatory but also features abundant institutional cleavages embodied by several official coalitions. Our discussion starts with describing the relevance of coalitions at the global climate negotiations since the 1990s, and then zooms in on the post-2010 negotiations where our empirical investigation concentrates.",
+    "2.2 \u0007UNFCCC divisions, party groupings, and their effect on position similarity at global climate negotiations",
+    "The literature on international climate governance has frequently highlighted the many divisions at the UNFCCC. Here we focus specifically on two types of groupings: 1) the historical separation of developed and developing countries embedded in the Annex 1 of the Convention; and 2) the smaller coalitions that progressively formed after the enforcement of the Kyoto Protocol. In what follows we concentrate on how these divisions and groups may have affected connections across national positions. We focus in particular on the effects of their internal composition on the similarity of national statements that may (or may not) have lingered in recent UNFCCC negotiations.",
+    "The institutional divide between developed and developing countries is enshrined in the Annex 1 of the UNFCCC. At the first Conference of the Parties (COP) to the UNFCCC in 1995, the so-called Berlin Mandate specified that only industrialized countries would commit to quantitative emission reduction targets in what was meant to be the 1997 Kyoto Protocol. Many observers agree that this division between the Annex 1 (i.e. the industrialized countries bound to greenhouse gas targets) and the Non-Annex 1 (i.e. non-industrialized countries excluded from targets) turned out to be critical for the politics of the organization, not least because they are based on structural characteristics that delineate fundamental differences of international order (Russett et al., 1998). Accordingly, countries have consistently anchored their positions around either side of this division. On the non-Annex 1 side, developing countries have regularly insisted on retaining this distinction and opposed any commitments (Castro et al., 2014; Kasa et al., 2008; Najam, 2005). Similarly but with regards to the Annex 1, the vague¨ terms of enforcement of the emission targets for these countries made the industrialized group a ‘privileged club’ (Castro et al., 2014; Gupta, 2014). Belonging to the Annex 1¨ could have made member countries less likely to associate themselves to issues raised by Non-Annex 1 countries (Torstad & Saelen, 2018), and vice versa.6",
+    "As a consequence of this Annex separation, we assume that the statements of the members of each side of the Annex would presumably touch on similar topics and share relatively similar political visions. But also in line with our group composition argument, we recognize that these two groups are made up of different kinds of states. The Annex 1 is not only smaller but also more uniform, for it includes all countries with substantive levels of greenhouse gases as of 1995, hence with certain economic structures that tipped them over a certain threshold of industrialization",
+    "6 In a similar vein, Tobin et al. (2018) make inference on Paris pledge ambition based on manually selected clusters of member states that generally conform with Annex divisions."
+   ],
+   "tables": []
+  },
+  {
+   "page": 8,
+   "blocks": [
+    "(Roberts & Parks, 2007). By contrast, the non-Annex 1 encompasses the ‘residual’ countries, in some sense the ‘issue-takers’ of the UNFCCC (Victor, 2011), making it a much more heterogenous division. So, we expect Annex 1 countries to be more consistent to each other in formulating their positions, and thus to present more uniform statements than non-Annex 1 countries.",
+    "Besides the Annex binary division, we focus on the effect of other coalition groups within the Annexes. As we mentioned before, historically coalitions at the UNFCCC have emerged from various considerations to pursue multifarious interests (Narlikar & Odell, 2006). At the UNFCCC, some groups reflect long-lasting economic similarities, while other coalitions encompass economically heterogenous states, suggesting alternative common interests. How similar are the statements of these groups?",
+    "To answer this question, we consider specialized UNFCCC negotiation groups that formed following the adoption of the Kyoto Protocol. As mentioned, some of these groups are more economically uniform than others. For example, the Umbrella Group, formed in 1997, is one of the most mixed groupings, comprising of a loose bunch of non-EU developed countries that include Australia, Canada, Japan, Russia and the USA. Around the same time, 43 low-lying island nations in the Caribbean, Indian and Pacific ocean formed the equally diverse Alliance of Small Island States. The Environmental Integrity Group formed in 2000 comprises of Liechtenstein, Mexico, Monaco, South Korea and Switzerland. Poor countries collided as well: the Least Developed Countries (LDCs) was founded to include the most vulnerable countries in the world, largely overlapping with the African Group. Other smaller groups formed from 2010 onwards.7",
+    "According to several commentators, these groupings have deeply influenced UNFCCC politics. Many of these negotiating groupings emerged as sub-coalitions of Non-Annex 1 countries or mixed groups following a demand for more coordination points.8 Furthermore, much like in other IOs (Hafner-Burton & Montgomery, 2006), these negotiation groups appeared to be a solution to an increasing fragmentation of the climate regime (Betzold et al., 2012; Tobin et al., 2018). At the 2015 Conference of the Parties (COP21), global climate change governance tried to turn away from the Annex division of the Kyoto regime in favor of these new coalitions (Bernstein & Hoffmann, 2018; Bhandary, 2017), and the Paris Agreement encourages new groups to come forward to foster more synergies between the global North and global South.9 Consistent with these views, we anticipate that these UNFCCC",
+    "7 These are: the Independent Alliance of Latin America and the Caribbean (AILAC) that includes Colombia, Costa Rica, Chile, Peru, Guatemala and Panama; the Bolivarian Alliance for the Peoples of our America (ALBA), which is made up of Venezuela, Ecuador, Bolivia, Nicaragua and Cuba; the Like-Minded Groups that represents China, India, Saudi Arabia, Malaysia and Iran; the Central Asia and the Caucuses, Albania and Moldova (CACAM); the Organization of the Petroleum Exporting Countries (OPEC) and the BASIC, which brings together the major emerging economies: Brazil, China, India and South Africa.",
+    "8 For example, some negotiating groups have been critical to creating momentum for some issues, pushing to unexpected informal alliances, such as the small islands (AOSIS)-EU bloc. 9 Carbon Brief. 2015. `The UNFCCC negotiating alliances’. https://​www.​carbo​nbrief.​org/​inter​active-​the-​ negot​iating-​allia​nces-​at-​the-​paris-​clima​te-​confe​rence. Last accessed: May 31 2022."
+   ],
+   "tables": []
+  },
+  {
+   "page": 9,
+   "blocks": [
+    "party groups also explain the consistency of national positions of their members, although we keep with the distinction that some groups may be more effective at fostering position similarity than others. Following our first hypothesis, we expect that the more economically homogenous the set of countries that are part of a negotiation group, the more cohesive the set of shared issues of that group.10",
+    "We have discussed how structural similarity in members of the compositionally uniform (e.g. economically homogeneous) groups at the UNFCCC would make countries form similar positions, while diversity may undermine consistency at the cost of dissimilar national positions (Castro, 2020; Narlikar, 2003). However, we also acknowledge that structural characteristics across countries can take other forms, and that alternate dimensions may also make national positions converge. The scholarship on international interdependence has long indicated that similar positions can emerge in subtle ways that are only transversally or indirectly related to economic links (Andonova, 2017; Hale et al., 2013). While countries may unite in groups with other economically similar countries, similar fears of externalities and risks may also provide robust incentives for collision (Keohane, 1990).",
+    "Here, we focus specifically on climate vulnerability as an important dimension that, we argue, connects countries in certain IO groups. As some research has shown, climate risk links states with similar survival concerns (Betzold et al., 2012; Roger & Belliethathan, 2016; Watts & Depledge, 2018) and generates incentives to concentrate on the topic of vulnerability (Genovese, 2020; Torstad & Saelen, 2018). Accordingly, climate risk may not only be a relevant topic that is tangential to a wide array of different countries but – importantly for our investigation – it may also be a source of position clustering in groups that would otherwise seem inconsistent in terms of economic interests and alignment. This may be one explanation, for example, for the strong unity of the Like Minded-Group of Developing Countries.",
+    "Following this logic, our second hypothesis focuses on position similarity conditional on climate risk. We expect that, while UNFCCC groups made up by structurally (economically) similar countries are more likely to have convergent positions, similar levels of environmental vulnerability reflect shared concerns and responsibilities (Blaxekjaer & Nielsen, 2015). For example, sealevel rise and soil-based issues related to climate change have developed strong synergies in some UNFCCC groups (Bhandary, 2017). If similar levels of vulnerability generate similar rhetorics around climate politics, they may well explain similarity in national UNFCCC speeches.",
+    "Consequently, we expect climate vulnerability to explain the similarity of some of the least climate-resilient countries, which naturally tend to belong to the NonAnnex 1 group. At the same time, and in line with our main theory, we expect uniformity to still play an important role. Thus, we suspect that the more homogenous",
+    "10 This is supported by various anecdotes. For example, in the Umbrella Group, a coalition with only Annex 1 countries, Canada and Australia have had an easy time convincing coalition members on how to frame issues for the group based on similar policy demands. See https://​libra​ry.​fes.​de/​pdf-​files/​iez/​12689.​ pdf."
+   ],
+   "tables": []
+  },
+  {
+   "page": 10,
+   "blocks": [
+    "of the party groupings within the non-Annex 1 will concentrate on common climate vulnerability challenges and will more forcefully make this a convergent issue.11",
+    "3 \u0007Research design",
+    "We now report how we proceeded with the operationalization and data gathering in order to test our expectations. To measure UNFCCC national positions, we first identified relevant national highlevel statements that are presented at each annual Conference of the Parties (COP) and posted on the UNFCCC website. While a country’s true position on global climate issues cannot be discerned purely from official statements, analyzing these texts confers a number of advantages. For one, they are in a standard format, ensuring relevant comparisons across countries. Moreover, as others have shown (Genovese, 2014; Blaxekjaer & Nielsen, 2015; Tobin et al., 2018), they are highly visible and give a wide latitude for states to discuss what they want to discuss.12 Last but not least, these texts are useful for our purposes because it is known that their release usually follows coalition meetings, so if these were to be meaningful the national statements would be adjusted accordingly.",
+    "The extraction of UNFCCC national positions and the identification of similarity was done with quantitative text-as-data methods. Applying text-as-data practices to the numerical measurement of national positions at the UNFCCC is increasingly popular (Weisser, 2014). A major advantage of this approach is the automatization of the mapping of large numbers of texts. These applications also allow for an efficient, unbiased and comprehensive overview of representative documents, and have been used to provide indicators of relative positions of countries at the UNFCCC negotiations (see, e.g., Bagozzi, 2015). However, little systematic work has been proposed to explore similarities across countries’ positions.13 Furthermore, despite the interest in post-Copenhagen international climate politics, few studies have used these methods to document cross-national positions after the 2009 negotiations. This is what we propose in our measurement exercise, which we describe below.",
+    "11 Evidently, we acknowledge that every country is out to further their own domestic interests based on a range of incentives that may not be captured by the institutional variables. It is thus reasonable to expect that conflicts at the climate negotiations extend to other broader concerns in international politics (Hovi et al., 2017). In the analyses we also incorporate covariates of speech similarity that may be systematically related to other international connections and constructions that are only indirectly feeding in the UNFCCC agenda. Shared geography (Weidmann et al. 2010) and common historical patterns (Hochstetler and Viola, 2012; Vihma, 2011) could represent sources of common interest that materialize in speech similarity. 12 While some scholars have shed some doubt of the usefulness of the high-level statements to study political patterns at the UNFCCC, it is still the case that these statements embody a political vision, even if partial, and are potentially more useful than the many other technical papers countries share at each COP. As the United Nations indicate, the high-level statements “provide a reasonable bell weather of the priorities of different states.”. 13 Various empirical research relies on texts to code similar positions at the UNFCCC, such as Castro et al. (2014); Tobin et al. (2018). However, many of these works deductively hand code positions from texts (see, e.g., Blaxekjaer & Nielsen, 2015). Those that are more automatized (e.g. Castro, 2020) often focus on case studies that do not comprehend a universal sample of countries."
+   ],
+   "tables": []
+  },
+  {
+   "page": 11,
+   "blocks": [
+    "3.1 \u0007Data on UNFCCC national statements",
+    "We collected all the official high-level segment speeches at the seven annual UNFCCC conferences between 2010 (the earliest conference for which all countries’ national statements are reported in readable format on the UNFCCC website) and 2016. We converted all the statements into English-language machine-readable texts, handling them as a corpus following common text-asdata practices (see Appendix for technical details). The result is 959 statements for 169 countries. Noticeably, this sample is representative of the whole community of UNFCCC members.14",
+    "A common computational way to handle this type of textual data is via extraction and classification strategies. These involve measuring and scaling known words from a vocabulary – the so-called bag-of-word approach.15 While we engage with the family of bag-of-word methods for baseline identification and alternate descriptions reported in the Appendix, we concentrate our main investigation on a second approach, called word embeddings (Mikolov et al., 2013). In contrast to the parametric and constrained strategies of many bag-of-words approaches, word embeddings use neural nets to create a numeric representation for each word in a corpus, and in effect they encode semantic relationships among words. Put simply, this algorithm learns the meaning of each word by their context.16 Because our central motivation is to learn about relative positioning across UNFCCC members, we concentrate on the differences in these embeddings across countries to explore semantic distances in national statements.",
+    "A preliminary description of the collected statements provides some initial but relevant observations. On average, the national statements at the High-Level Segment of the UNFCCC are short (844 average words in length) but vary substantially (with a standard deviation of 360). A large majority of the UNFCCC member states present at least one statement in the course of the seven meeting identified in our study, but not all propose a statement every year. The countries with more frequent speeches (i.e. with more than 5 national statements out of 7 conferences) are 73, of which 39 are developed countries (Annex 1).",
+    "Substantively, the texts cover a large range of topics. A simple topic model analysis (Blei et al., 2003) indicates that these include issues of development (with top words such as ‘growth’, ‘economic support’), cooperation (‘commitment’,",
+    "14 All statements were retrieved from the UNFCCC website at https://​unfccc.​int/​submi​ssions_​and_​state​ ments.",
+    "15 An example of a bag-of-word estimation processes is the Wordfish algorithm, which represents each text as a vector of word counts and then estimates document and word parameters by a Poisson process. This algorithm compares texts efficiently, but works well only under certain conditions – including a sufficient (but unknown) number of documents and unique words. Another simple type of bag-as-word approach is the Naive Bayes algorithm. For an application of these methods to UNFCCC documents (specifically, the National Communications), see Genovese (2014). 16 For example, a properly trained set of word vectors can produce a representation of words where the distance between ‘man’ and ‘king’ is the same as the distance between ‘woman’ and ‘queen’. For a more detailed description of the steps undertaken by the word embedding algorithm, see the Appendix."
+   ],
+   "tables": []
+  },
+  {
+   "page": 12,
+   "blocks": [
+    "‘agreement’), as well as specific concerns, e.g. ‘land’ and ‘technology’.17 Importantly, there are slightly different patterns of topics if we split the texts following the institutional dividing lines at the UNFCCC. For example, the dominant topics in the Annex 1 countries’ texts are related to mitigation captured by top words such as ‘carbon emissions’ and ‘finance’. Vice versa, the topic models based on the non-Annex 1 texts show that these countries are more concerned with ‘adaptation’ and—importantly for our second hypothesis—‘damage’ and ‘vulnerability’ – issues that we expect to be relevant for those coherent, low-income groups focused on loss and damage. These patterns may be interpreted as prima facie evidence of the ‘eco chamber’ phenomenon within developed and developing countries groups, and the important role of some salient issues (e.g. climate vulnerability) within some groups, to which we come back to later in the paper.",
+    "It is also noteworthy that the texts, which vary substantively across countries, do not vary much across time. For example, we find that several key terms (e.g. ‘insurance’, ‘solidarity’, ‘ambition’) are relatively steady and do not deviate from the average mentions across the years. More systematic analyses based on forecasting algorithms are reported in the Appendix further and show that the texts are ‘sticky’ on the time dimension.18 This is interesting because it suggests that, despite occasional country-specific idiosyncratic speeches, for the most part countries focus on topics that are structurally pre-determined. In light of this, we collapse all the speeches from our yearly series into cross-sectional observations.19",
+    "3.2 \u0007Outcome variable: Similarity of UNFCCC statements",
+    "The central outcome analyzed in this study is a score of similarity across all the countries presenting national statements at the High-Level Segment of the UNFCCC negotiations. To generate this score, we treated each country’s statement for the entire time period as a single document, because—as indicated earlier—the texts vary little across time. For our main analyses we include countries that participated in 5 or more meetings to limit the estimates to countries that are regularly involved in the negotiations while also including country texts that may not appear in all meetings, although the results do not vary qualitatively if we extend this threshold to countries that speak at 3 or 4 meetings (see Appendix).",
+    "17 This model, which is based on a Latent Dirichlet Allocation, is reported in the Appendix. The identified topics in large part replicate the results already shown in other studies, e.g. Bagozzi (2015); Castro (2020). 18 Namely, we used a set of training texts in earlier years to predict a test set of held-out texts in later years, and find that older texts have high forecasting capacity especially if the institutional variables central to our paper are included in the algorithm. 19 Evidently, as we mentioned before, coalitions just like IOs themselves can evolve over time and sometimes die or become ‘zombie’ (Gray, 2018). However, we think that in our case pooling the data over time is warranted by the fact that our time period (2010–2016) is not long, and also few coalitions discontinued their operations. We come back to this empirically below."
+   ],
+   "tables": []
+  },
+  {
+   "page": 13,
+   "blocks": [
+    "Our word embedding algorithm operates on each country’s collapsed texts, which are represented numerically in one long vector (Le & Mikolov, 2014).20 The model finds the corresponding vector for a document by maximizing the likelihood of the predicted words in the text. This way we calculate the measure Similarity, which captures the cosine similarity between each pair of countryvectors. Higher similarity scores indicate more vectors that point in the same direction, and thus represent more similar UNFCCC statements. By calculation, our similarity scores represent dyadic measures.21",
+    "Figure 1 shows the distribution of these similarity scores after de-meaning the values and dividing them by their standard deviation (this transformation aids interpretation and is used in all the analyses in the paper). Overall there are several pairs of countries’ cumulative statements that have very little in common with each other. At the same time, there are some substantive connections across the texts. For example, there seems to be a more noticeable similarity among the texts of Annex 1 countries (red bars, with higher values) than Non-Annex 1 countries (green bars). An analogous descriptive conclusion is drawn from Fig. 2, which illustrates the similarity scores in a heatmap format, along with the country name and lines indicating the division between Annex 1 and Non-Annex 1 countries. This figure suggests that Annex 1 and Non-Annex 1 countries are divided into two clusters, which are identified by the red dots grouping on the upper right triangle (i.e. the scores for dyads where both countries are in the Annex 1) and the lower left triangle (the scores for dyads where both countries are not in the Annex 1). Some ‘mixed pairs’ (mix of Annex 1/Non-Annex 1 countries) have similar statements, as shown by some red spots in the otherwise whiter square in the graph.22 At the same time and importantly for the first part of our argument, the plot shows that the speeches of the Annex 1 countries are overall more similar than the Non-Annex 1 countries, suggesting a more cohesive group of similarly minded countries.",
+    "In light of these patterns, our question persists: are countries’ positions at the UNFCCC systematically more similar based on broad institutional divisions (e.g. the Annex 1) and the other negotiating groups? Does the composition of these coalitions matter for position similarity? We investigate these questions with the following analysis.",
+    "3.3 \u0007Explanatory variables and estimation model",
+    "We analyze the country-pair similarity scores in a regression framework. Following our first hypothesis, we expect that Annex 1 states, which are mostly economically",
+    "20 We use the doc2vec algorithm to generate these vectors. 21 See the Appendix for more technical notes on cosine similarity. 22 On the Annex 1 side, these pairs involve smaller European countries such as Czech Republic, Latvia and Cyprus. On the Non-Annex 1 side, the countries whose statements ‘cross border’ are richer ones such as Israel and Saudi Arabia but also emerging economies such India and the Philippines. For example, according to our estimates India’s statements are as similar to statements by Singapore and Namibia as to the speeches by Denmark and Switzerland."
+   ],
+   "tables": []
+  },
+  {
+   "page": 14,
+   "blocks": [
+    "industrialized countries, hence more homogenous, have more similar scores. By contrast, the Non-Annex 1 includes a variety of states with different emission histories and development trajectories. Hence, we expect their statements to be on average less similar compared to the Annex 1 countries. For this test, our regression models include binary indicators for whether states in the dyad are both Annex 1, both Non-Annex 1, or whether the states are on separate sides of the Annex.",
+    "In a similar vein, we also expect UNFCCC party groupings to capture relevant variations in the statement data, especially among the more economically homogenous groups. To investigate this, we selected several of the main party groups represented at the UNFCCC in our time window, which are listed in Table 1. Our selection seeks to cover as many coalition groups as possible that are separate from the Annex 1 and Non-Annex 1 divide. For our purposes, we exclude some groups covered in other research (Klock et al., 2021), for example the G77/China group (which almost¨ perfectly overlaps with most Non-Annex 1 countries) and the Arab and African Groups (which largely overlap with the OPEC and the LDC group, respectively).23 We also exclude the Central Asia, Caucasus, Albania and Moldova Group (CACAM) group, which had become inactive by 2010, and the Cartagena Dialogue group, which only had an informal membership to the UNFCCC in the years of our time framework. Additional analyses show that introducing CACAM and Cartagena Dialogue as a homogenous group and a heterogenous group, respectively, does not change the broad meaning of our findings (the analysis, reported in the Appendix, indicate that (ex) CACAM countries have more similar statements, contrarily to the mixed Cartagena Dialogue members).",
+    "Table 1 describes the relevant characteristics of the ten coalition blocks chosen for our study. To denote the relative economic homogeneity of these groups, we highlight which groups share Annex 1 and Non-Annex 1 members as well as which have high- and low-income countries as measured via per capita World Bank GNI. We choose standard income metrics to distinguish these groups as income levels are one of the main determinants of climate preferences, and are also closely correlated with greenhouse gas emissions.",
+    "Five of the ten listed UNFCCC groupings include Non-Annex 1-only low-income nations, while the rest includes countries with more ‘mixed’ economic profiles. We create binary indicators that take the value of 1 if both states in a dyad are part of any of these specific UNFCCC groups, and 0 otherwise. We expect the countries sharing the membership of more homogenous groups to focus on more common themes and therefore have more similar statements, everything else constant.24 We",
+    "23 We realize the overlapping of members across these groups could be interesting to explore the complementarity and consistency of behavior across coalitions. However, including these groups in the fashion of dummy variables in a regression framework would induce collinearity. Exchanging these groups for the aforementioned ones does not qualitatively change our empirical results. 24 Our classification of ‘homogenous’ and ‘mixed’ groups is based on the listed metrics, but other studies have considered some of these official groupings in slightly different ways. For example, Castro (2020) investigates the Like Minded Group (i.e. the Like-Minded Developing Countries coalition) as a heterogenous group, for it brings together emerging economics, oil-dependent monarchies and poor developing countries. In our coding we keep this as ‘homogenous’ because it includes only Non-Annex 1/developing countries compared to other groups, which Castro (2020) does not investigate. Other"
+   ],
+   "tables": []
+  },
+  {
+   "page": 15,
+   "blocks": [
+    "Annex_Status",
+    "Both Annex1",
+    "Both Non−Annex1",
+    "Mixed",
+    "−2 0 2 4 Value",
+    "Fig. 1 The histograms show the distribution of the standardized similarity scores computed from document vectors for each country’s statement (for all countries that presented at at least 5 UNFCCC meetings). We report the similarities by Annex 1 dyads, Non-Annex 1 dyads, and mixed dyads rely here on the party groupings as listed on the UNFCCC website.25 We refrain from using more regional groups because, as the UNFCCC states, “these groups are not usually used to present the substantive interests of Parties and several other groupings are more important for climate negotiations.” Our list of active groups also has some peculiarities to the coalitions listed in other UNFCCC studies, e.g. Castro and Klock (2021). As we said earlier, it does not cover some more¨ transversal informal groups, e.g. the Cartagena Dialogue. We also refrain from accounting for the European Union, which fosters members’ common negotiating positions but also itself is a Party to the Convention (in robustness checks we show that excluding the EU as a ‘party’ does not affect our estimates).",
+    "The dummy variables above capture the essence of our argument of structural conformity of negotiation groups. At the same time, it is evident that national positions may also converge on the basis of other factors that matter at the UNFCCC. Therefore, we consider other variables that may capture these dimensions. To start, and following our second hypothesis, we are interested in tracing the (conditional) effect of climate risk and vulnerability. Here we use the Climate Risk Index (CRI) (Kreft et al., 2013). This estimates each country’s vulnerability in terms of deaths and income losses to weather-related events (e.g. storms, floods, and heat waves).",
+    "Footnote 24 (continued)",
+    "groups are however interpreted consistently to other literature, see for example the discussion about AILAC in Blaxekjaer and Nielsen (2015); Watts and Depledge (2018).",
+    "25 https://​unfccc.​int/​proce​ss-​and-​meeti​ngs/​parti​es-​non-​party-​stake​holde​rs/​parti​es/​party-​group​ings. (last checked: 26 September 2020)."
+   ],
+   "tables": []
+  },
+  {
+   "page": 16,
+   "blocks": [
+    "Fig. 2 This heatmap shows the similarity scores (where a higher text similarity between two countries translates in higher values in the similarity score). Pairs of more similar statements are indicated by red, while less similar statements are indicated by white. The L-shaped lines demarcates the border between Annex 1 and Non-Annex 1 dyads. Dyads between Annex 1 and Non-Annex 1 countries are in the upper left square, and show lower similarity scores. The upper right triangle shows scores for dyads where both countries are in the Annex 1, and the lower left triangle shows scores for dyads where both countries are not in the Annex 1",
+    "Due to the dyadic nature of our dataframe, we calculate the CRI Difference across the dyads of our dataset. This corresponds to the value of the difference between each country’s CRI score, standardized on a scale between -1 and 3. Choosing alternative measures of climate vulnerability, such as the the ND-GAIN index, does not affect the substantive inference of our findings (as we report in the Appendix).",
+    "To improve our statistical estimates we also include other control variables, which capture other sources of international positions relevant in international climate politics. First is the similarity of ideology across incumbent governments, because one may expect countries that vote more similarly on generic international issues to also take more similar positions at specific IOs such as the UNFCCC. To capture"
+   ],
+   "tables": []
+  },
+  {
+   "page": 17,
+   "blocks": [
+    "CCC website. We exclude the African group because it is de facto included in the Like-Minded Group. Also, we exlude the Arab Group because it is overlapping with",
+    "Table 1 The table describes the main party groupings investigated in this paper. Information on the countries listed under each party grouping are available at the UNF-",
+    "Below mean world Above mean world Non-Annex I Annex I UNFCCC Negotiation Groups income members income members members members yes yes yes yes Environmental Integrity Group (EIG)",
+    "yes yes no yes Umbrella Group",
+    "OPEC. “Mean world income’’ refers to 2015 (nominal) per capita GNI from the World Bank",
+    "Mixed groups:",
+    "yes yes yes no Alliance of Small Island States (AOSIS)",
+    "yes yes yes no Organization for the Petroleum Exporting Countries (OPEC)",
+    "yes yes yes no Bolivarian Alliance for the Peoples of America (ALBA)",
+    "yes no yes no Least Developed Countries (LDC)",
+    "yes no yes no Brazil, South Africa, India and China (BASIC)",
+    "yes no yes no Coalition for Rainforest Nations (Rainforest)",
+    "yes no yes no Independent Association of Latin America & Caribbean (AILAC)",
+    "yes no yes no Like Minded Group (LMG)",
+    "Homogenous groups:"
+   ],
+   "tables": []
+  },
+  {
+   "page": 18,
+   "blocks": [
+    "this affinity, we use national votes in the essential UN decision-making chamber, the General Assembly. Specifically, we construct the variable UN Ideal Point Difference, which is the absolute value of the difference in the ideal points estimated from voting patterns at the United Nations General Assembly (Bailey et al., 2017). Second, we control for the Geographic Distance among countries. Geographically proximate countries inhabit similar environments, so we expect them to also have more similar UNFCCC speeches. To capture geographic distance, we include the log of distance between capital cities (Weidmann et al., 2010). Third, to parse the true effect of climate-specific concerns from general security concerns, we include a measure of national security interests as proxied by shared security alliances.",
+    "To measure security alliances (including defense commitments and military treaties), we use the Correlates of War formal alliance dataset (Gibler & Sarkees, 2004). Our Common Treaty variable is a crude proxy of shared security interests and takes on a 1 if the two countries had any formal treaty during the entire time period. We also operationalize the GDP per capita Difference using metrics of GDP per capita from the World Bank Indicators. This variable proxies the difference in the economic development of each country, because we expect pairs of countries with more similarly developed economies to hold more similar positions at the UNFCCC. Finally, we control for whether the two countries in the dyad use different languages (for example, one country’s text was in English and the other had to be translated from Spanish), since the similarity scores may be driven these differences.",
+    "Following the discussion of our indicators, we collapse the time dimension and take the average of all non-missing values to produce a cross-section where the unit of analysis is the dyad. Both the similarity measures and the difference scores are standardized to aid interpretation. For our analyses, we use OLS to estimate normal dyadic linear models with dyadic standard errors (i.e., errors calculated with a non-parametric robust variance estimator, as per Aronow et al., 2015).",
+    "4 \u0007Results",
+    "4.1 \u0007The composition of negotiation groups drives countries’ position similarity",
+    "In our first set of regressions we start by correlating the dummies of common Annex 1/Non-Annex 1 memberships with the similarity scores. The results of our estimations are in Table 2, where we present both a naive specification (Model 1) and the full specification with covariates (Model 2).",
+    "Our first model highlights the importance of connections embedded in the old Annex divisions. We find that two countries belonging to the same group are significantly more likely to cover more similar topics and, thus, to have more similar speeches. Evidently, long-standing institutional separations made in the early 1990s have a strong effect on the international politics of climate change today. Our second model however shows that when controlling for alternate sources of position affinity the coefficient of the Non-Annex 1 countries loses precision. In other words, Annex 1 states seem to be on average more similar to each other than Non-Annex 1 states. These correlations corroborate the descriptive evidence"
+   ],
+   "tables": []
+  },
+  {
+   "page": 19,
+   "blocks": [
+    "highlighted earlier in the paper and are in line with our first hypothesis. In particular, this finding suggests that nations in the more coherent institutional group(s) coordinate their statements with regards to their in-group members – rather than seeking to bridge with more distant groups.",
+    "But recall that our argument does not apply only to the Annex 1 division. We expect that the effect of group composition on position statements extends to other negotiation coalitions. According to our theory, countries would also anchor their positions to these groups too. Consequently, we also run regressions where we investigate the effect that these more refined party groupings have on the similarity of countries’ national statements at the UNFCCC.",
+    "Table 3 reports these estimations. In line with our expectations, we find that the statements of countries from more homogeneous groups – i.e., the parties that include either only Annex 1/high-income countries or Non-Annex 1/low-income countries – are consistently more similar. In fact, the coefficient of all 5 of these ‘more homogenous’ groups are positively and statistically significantly correlated with more similarity among countries that belong to them. Notably, mixed groups such as AOSIS (which includes all sorts of low-lying islands, from Singapore to Haiti) or the Environmental Integrity Group (which includes a range of countries from Switzerland to Georgia) do not accurately capture variation in the similarity scores. The same is true for OPEC, which the literature has long identified as a limited and somewhat dysfunctional group (Colgan, 2014). These results are particularly stable if we include the dummies for Annex 1/Non-Annex 1 countries and our other covariates.",
+    "In sum, both the Kyoto Protocol-era Annex and the post-Kyoto UNFCCC negotiating groups seem to influence the way countries converge on common issues. In particular, developed countries – in terms of Annex 1 members – and nations in relatively homogeneous groups have the most similar and consistent position statements. These are intuitive yet theoretically important findings. The fact that the institutionalized divisions at the UNFCCC are strongly correlated with national positions clarifies that international disenfranchisement, at least in this IO, is hardly happening. Furthermore, the results confirm that global discussions at the UNFCCC are centered on interests and issues of countries that do not overlap much. This implies that an organization like the UNFCCC may suffer from ‘silo effects’ rather than representing a forum for fluid cross-group conversations. Groups within the UNFCCC seem relevant at coordinating national statements, but only if they are composed by similar states.",
+    "The quantitative results are corroborated by a qualitative review of the statements, which gives more credibility to our assumption that coalitions can influence positions (and not necessarily the other way around). The coordination power of homogenous coalitions is highlighted, for example, by issue convergence among BASIC countries at the 2013–2016 COPs, when all four members systematically called for developed countries to demonstrate more ambition. The Like-Minded Group also showed influence of association: as Iran’s representative mentioned in their brief speech at the Polish COP in 2013,“first and foremost, I would like to associate myself with the statements made on behalf of G77 and China as well as the positions delivered by the Like-Minded developing"
+   ],
+   "tables": []
+  },
+  {
+   "page": 20,
+   "blocks": [
+    "Table 2 This table shows the results of OLS models where the dependent variable is the similarity score for each dyad. All continuous variables, including the dependent variable, are standardized. Dyadic standard errors are used",
+    "Dependent variable:",
+    "Similar Scores (Scaled)",
+    "(1) (2)",
+    "Both Annex 1 0.623*** 0.351***",
+    "Both non-Annex 1 0.130** 0.058",
+    "CRI Difference —0.016",
+    "UN Ideal Point Difference —0.051**",
+    "Geographic Distance —0.227***",
+    "GDP Per Capita Difference 0.004",
+    "Treaty Indicator 0.015",
+    "Both Arabic 1.427***",
+    "Both French —0.149",
+    "Both Spanish 1.162***",
+    "Observations 9,180 9,180",
+    "R2 0.024 0.077",
+    "Adjusted ­R2 0.024 0.076",
+    "Note:*p<0.1;**p<0.05; ***p<0.01",
+    "countries.” And most evidently, there is strong coordination among the developed (Annex 1) members.",
+    "In our time window, Canada and Australia – two members also of the ‘mixed’ Umbrella Group – systematically propose similar positions.26 This similarity does not translate to other Umbrella Group members; for example, the statements of Australia and Canada have little similarity with the statements of Belarus and Ukraine.",
+    "26 In Durban (2011), Canada said “our position has long been clear: we support a new international climate change agreement that includes commitments from all major emitters. That is the only way we are going to achieve real reductions and real results. We must be fair if we are to be effective.” Along the same lines, Australia said: “[our] position remains unchanged—we will be part of a second commitment period only if it is a part of a wider agreement covering all major emitters. We have this approach because we are committed to an environmentally effective outcome. The reality is that a second commitment period of the Kyoto Protocol may only cover 15 percent of global emissions. A more comprehensive agreement is fundamental for environmental effectiveness.”."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      167.2,
+      62.5,
+      387.9,
+      386.7
+     ],
+     "rows": [
+      [
+       "",
+       "Dependentvariable:",
+       ""
+      ],
+      [
+       "",
+       "SimilarScores(Scaled)",
+       ""
+      ],
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "BothAnnex1",
+       "0623*** .",
+       "0351*** ."
+      ],
+      [
+       "",
+       "(0090) .",
+       "(0106) ."
+      ],
+      [
+       "Both non-Annex 1",
+       "0130** .",
+       "0058 ."
+      ],
+      [
+       "",
+       "(0051) .",
+       "(0055) ."
+      ],
+      [
+       "CRIDiff erence",
+       "",
+       "0016 — ."
+      ],
+      [
+       "",
+       "",
+       "(0019) ."
+      ],
+      [
+       "UNIdealPointDiff erence",
+       "",
+       "0051** — ."
+      ],
+      [
+       "",
+       "",
+       "(0023) ."
+      ],
+      [
+       "GeographicDistance",
+       "",
+       "0227*** — ."
+      ],
+      [
+       "",
+       "",
+       "(0033) ."
+      ],
+      [
+       "GDPPerCapitaDiff erence",
+       "",
+       "0004 ."
+      ],
+      [
+       "",
+       "",
+       "(0017) ."
+      ],
+      [
+       "TreatyIndicator",
+       "",
+       "0015 ."
+      ],
+      [
+       "",
+       "",
+       "(0120) ."
+      ],
+      [
+       "BothArabic",
+       "",
+       "1427*** ."
+      ],
+      [
+       "",
+       "",
+       "(0302) ."
+      ],
+      [
+       "BothFrench",
+       "",
+       "0149 — ."
+      ],
+      [
+       "",
+       "",
+       "(0128) ."
+      ],
+      [
+       "BothSpanish",
+       "",
+       "1162*** ."
+      ],
+      [
+       "",
+       "",
+       "(0393) ."
+      ],
+      [
+       "Observations",
+       "9180 ,",
+       "9180 ,"
+      ],
+      [
+       "R2",
+       "0024 .",
+       "0077 ."
+      ],
+      [
+       "AdjustedR2 ­",
+       "0024 .",
+       "0076 ."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "blocks": [
+    "Table 3 This table shows the result of OLS models where the dependent variable is the similarity score for each dyad. Dyadic standard errors are used",
+    "Dependent variable",
+    "Similarity Scores (Scaled)",
+    "(1) (2) (3)",
+    "Mixed groups",
+    "EIG 0.692*** 0.646** 0.925",
+    "Umbrella Group 0.613*** 0.181 0.385*",
+    "AOSIS 0.268** 0.276** -0.024",
+    "OPEC 0.163 0.171 0.019",
+    "ALBA 0.184 0.188 -0.209",
+    "Homogenous groups",
+    "LDC 0.341*** 0.350*** 0.387***",
+    "BASIC 0.677*** 0.684*** 0.675***",
+    "Rainforest 0.101 0.110 0.153*",
+    "AILAC 1.416*** 1.423*** 1.084***",
+    "LMG 0.353*** 0.361*** 0.344***",
+    "Both Annex 1 0.625*** 0.306***",
+    "Both non-Annex 1 0.058 0.067",
+    "CR1 Difference -0.021",
+    "UN Ideal Point Difference -0.040*",
+    "Geographic Distance -0.230***",
+    "Common Treaty 0.132",
+    "GDP Per Capita Difference 0.023",
+    "Different Language -0.122**",
+    "Observations 13,366 13,366 9,591",
+    "R2 0.015 0.034 0.079",
+    "Adjusted ­R2 0.015 0.034 0.077",
+    "Note: * p<0.01; **p<0.05; ***p<0.01"
+   ],
+   "tables": [
+    {
+     "bbox": [
+      167.2,
+      62.5,
+      385.8,
+      605.2
+     ],
+     "rows": [
+      [
+       "",
+       "Dependentvariable",
+       "",
+       ""
+      ],
+      [
+       "",
+       "SimilarityScores(Scaled)",
+       "",
+       ""
+      ],
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)"
+      ],
+      [
+       "Mixedgroups",
+       "",
+       "",
+       ""
+      ],
+      [
+       "EIG",
+       "0692*** .",
+       "0646** .",
+       "0925 ."
+      ],
+      [
+       "",
+       "(0255) .",
+       "(0273) .",
+       "(0566) ."
+      ],
+      [
+       "UmbrellaGroup",
+       "0613*** .",
+       "0181 .",
+       "0385* ."
+      ],
+      [
+       "",
+       "(0213) .",
+       "(0188) .",
+       "(0220) ."
+      ],
+      [
+       "AOSIS",
+       "0268** .",
+       "0276** .",
+       "0024 - ."
+      ],
+      [
+       "",
+       "(0111) .",
+       "(0113) .",
+       "(0140) ."
+      ],
+      [
+       "OPEC",
+       "0163 .",
+       "0171 .",
+       "0019 ."
+      ],
+      [
+       "",
+       "(0207) .",
+       "(0207) .",
+       "(0149) ."
+      ],
+      [
+       "ALBA",
+       "0184 .",
+       "0188 .",
+       "0209 - ."
+      ],
+      [
+       "Homogenousgroups",
+       "(0191) .",
+       "(0192) .",
+       "(0236) ."
+      ],
+      [
+       "LDC",
+       "0341*** .",
+       "0350*** .",
+       "0387*** ."
+      ],
+      [
+       "",
+       "(0114) .",
+       "(0114) .",
+       "(0129) ."
+      ],
+      [
+       "BASIC",
+       "0677*** .",
+       "0684*** .",
+       "0675*** ."
+      ],
+      [
+       "",
+       "(0137) .",
+       "(0139) .",
+       "(0181) ."
+      ],
+      [
+       "Rainforest",
+       "0101 .",
+       "0110 .",
+       "0153* ."
+      ],
+      [
+       "",
+       "(0083) .",
+       "(0082) .",
+       "(0091) ."
+      ],
+      [
+       "AILAC",
+       "1416*** .",
+       "1423*** .",
+       "1084*** ."
+      ],
+      [
+       "",
+       "(0373) .",
+       "(0374) .",
+       "(0377) ."
+      ],
+      [
+       "LMG",
+       "0353*** .",
+       "0361*** .",
+       "0344*** ."
+      ],
+      [
+       "",
+       "(0110) .",
+       "(0110) .",
+       "(0120) ."
+      ],
+      [
+       "BothAnnex1",
+       "",
+       "0625*** .",
+       "0306*** ."
+      ],
+      [
+       "",
+       "",
+       "(0091) .",
+       "(0102) ."
+      ],
+      [
+       "Both non-Annex 1",
+       "",
+       "0058 .",
+       "0067 ."
+      ],
+      [
+       "",
+       "",
+       "(0043) .",
+       "(0056) ."
+      ],
+      [
+       "CR1Diff erence",
+       "",
+       "",
+       "0021 - ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "(0018) ."
+      ],
+      [
+       "UNIdealPointDiff erence",
+       "",
+       "",
+       "0040* - ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "(0022) ."
+      ],
+      [
+       "GeographicDistance",
+       "",
+       "",
+       "0230*** - ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "(0034) ."
+      ],
+      [
+       "CommonTreaty",
+       "",
+       "",
+       "0132 ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "(0116) ."
+      ],
+      [
+       "GDPPerCapitaDiff erence",
+       "",
+       "",
+       "0023 ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "(0018) ."
+      ],
+      [
+       "Diff erentLanguage",
+       "",
+       "",
+       "0122** - ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "(0054) ."
+      ],
+      [
+       "Observations",
+       "13366 ,",
+       "13366 ,",
+       "9591 ,"
+      ],
+      [
+       "R2",
+       "0015 .",
+       "0034 .",
+       "0079 ."
+      ],
+      [
+       "AdjustedR2 ­",
+       "0015 .",
+       "0034 .",
+       "0077 ."
+      ],
+      [
+       "Note: * p<0 .01; **p<0 .05;",
+       "***p<0 .01",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "blocks": [
+    "4.2 \u0007The conditional impact of climate vulnerability on negotiation group effects",
+    "Our previous analysis focused on the link between co-membership in a UNFCCC coalitions and the similarity between two states’ national statements. However, other dimensions of group affinity may drive similarity of speeches, especially among some developing countries’ groups that we identified to speak more cohesively than others.",
+    "Once again, we posited that some types of developing countries tend to converge on some coherent topics, in particular on issues of risk and sensitivity to climate change (Castro, 2020; Genovese, 2020). Along these lines, environmental vulnerability could be an especially relevant moderator of the effect of groups on similar positions. In order to systematically explore this hypothesis, we further operationalized the CRI Difference between pairs of countries to test if this has conditional effects for Annex 1 and non-Annex 1 dyads. We do so by interacting the CRI Difference variable with the dummy variable indicating if the dyad contains both Annex 1 countries or both non-Annex 1 countries. Our main expectation is that the interaction between the NonAnnex 1 dummy and CRI Difference will be more negative and meaningful than the equivalent interaction with the Annex 1 dummy, given the higher political salience that vulnerability plays in developing countries. Furthermore, we expect the interaction to be more significant for the more homogenous developing country-only subgroups.",
+    "The results from this other set of regressions are presented in Table 4. Model 1 shows that for Annex 1 dyads, there is no heterogeneous effect of the CRI Difference variable. In other words, two rich countries’ positions do not present more similar statements as a function of whether they share more similar levels of climate vulnerability. By contrast, Model 2 shows that the effect of CRI Difference on the similarity scores is statistically smaller when both countries in the dyad are non-Annex 1 states, at least at the 10 percent statistical level. These results can be visualized in the plots in Fig. 3. Here the Annex 1 plot shows that the interaction effects are all estimated above the zero line, while the Non-Annex 1 plot shows that the statement similarity is higher with smaller dyadic differences in climate risk.27",
+    "The finding here is that vulnerability to climate change only drives the similarity in speeches for non-Annex 1 dyads, but has no effect on speeches for Annex 1 dyads. This is likely because vulnerable countries in the Non-Annex 1 more similarly tend to speak about resilience and disasters.28 What about the role of institutional conformity in smaller groups? If the homogenous composition of institutional groups really matters, we would expect more structurally homogenous groups made up of developing (Non-Annex 1) countries to have more similar speeches, especially at low differences of climate vulnerability. In simpler words, the interaction term",
+    "27 The p-value for the interaction between CRI Difference and non-Annex 1 dyad is 0.6 and suggests that there is a somewhat substantive relationship. Note also that confidence intervals in Fig. 3 stop overlapping if calculated at that p < .10 significance threshold. 28 A strong clustering of adaptation and climate risk issues is also consistent with what separate topic models suggest (see Appendix)."
+   ],
+   "tables": []
+  },
+  {
+   "page": 23,
+   "blocks": [
+    "with CRI Difference should be negative and significant for the more homogenous UNFCCC groupings identified in the previous part of the paper.",
+    "To investigate this final question, we estimate how party grouping predict position similarity as the difference between the CRI scores in a dyad changes. The results are in Table 5, which presents models where the main independent variables are interaction terms between the dyadic difference in climate risk and each binary indicator for the UNFCCC party groupings.29 We find that the interaction term for CRI Difference and the dummy indicators for the heterogeneous party groups is generally positive, but not statistically significant. In contrast, the coefficients of the interaction between the dyadic climate risk difference and the party indicators for the homogeneous groups are for the most part negative. In the second model that includes the covariates, this interaction is also statistically significant for some of the mixed groups. Importantly, the interaction is significant for the two groups that have most forcefully championed adaptation and resilience issues: the Like Minded Group and the Coalition for Rainforest Nations (Blaxekjaer & Nielsen, 2015).",
+    "The additional results suggest that shared vulnerability connects the statements of some countries, but mostly developing countries in coherent and economically homogenous groups. This finding matches a qualitative analysis of the high-level statements. In the Annex 1 camp, countries sporadically mention vulnerability and their level of climate risk does not affect their focal topics much. As for the developing countries, some nations consistently refer to their common climate risks (e.g. ‘cyclones’ are mentioned several times in the statements of LDC parties), but others do not. On this end, particularly relevant is the case of AOSIS members, which include nations such as Singapore, Tuvalu, and the Marshall Islands. According to our similarity measure, Singapore’s dyadic score with Tuvalu and the Marshall Islands is consistently below zero. Interestingly, across all the analyzed COPs Singapore never mentions the word ‘vulnerable’ (or ‘vulnerability’). By contrast, Tuvalu mentions ‘vulnerability’ 12 times. So, despite co-membership, these islands do not harmonize their statements on similar topics (e.g. climate risks).",
+    "In sum, our data points to two broad findings. On the one hand, we uncover the role of long-lived structural and economic divisions and the development-based politics in UNFCCC statements. Accordingly, the North–South separation seems to continue shaping the way countries at the UNFCCC choose and discuss topics. On the other hand, the data also suggest the influence of other sources of interdependence, and especially the role of discussions pivoted around vulnerability in recent years. Altogether, this evidence indicates that institutional alliances have major long-term implications for international organizations, but that bottom-up groups (which tend to be more homogenous and focused) can foster more cooperation and position harmonization, hence potentially bridging some IO divisions.",
+    "29 Models where we estimate each single interaction for each party grouping at a time do not change the qualitative inference of the results, as reported in the Appendix."
+   ],
+   "tables": []
+  },
+  {
+   "page": 24,
+   "blocks": [
+    "Table 4 This table shows the result of OLS models where the dependent variable is the similarity score for each dyad. The CRI Difference variable is interacted with a variable indicating if both countries non-Annex 1 for model (1), and if both countries are in Annex 1 for model (2). All continuous variables, including the dependent variable, are standardized. Dyadic standard errors are used",
+    "Dependent variables",
+    "Similarity Scores (Scaled)",
+    "(1) (2)",
+    "Both Annex 1 0.058 0.052",
+    "Both non-Annex 1 0.363*** 0.348***",
+    "CRI Difference -0.021 0.019",
+    "UN Ideal Point Difference -0.053** -0.055**",
+    "Geographic Distance -0.229*** -0.229**’",
+    "GDP Per Capita Difference 0.004 0.004",
+    "Treaty Indicator 0.012 0.010",
+    "Both Arabic 1.422*** 1.416***",
+    "Both French -0.149 -0.138",
+    "Both Spanish 1.158*** 1.155***",
+    "CRI Difference * Both Annex 1 0.087",
+    "CRI Difference * Both non-Annex 1 -0.060*",
+    "Observations 9,180 9,180",
+    "R2 0.077 0.078",
+    "Adjusted ­R2 0.076 0.077",
+    "Note: *p<0.1; **p<0.05; ***p<0.01",
+    "5 \u0007Conclusion",
+    "It is often assumed that predicting conflict and agreements in IR requires a minute understanding of the domestic politics of national parties. However, we argue that investigating cooperation at IOs should equally pay attention to the institutional roots of national positions, which can be often found in the divisions and groups formed in the life of many IOs. In line with more classical views of international institutions, we argue that the group composition established in these divisions is critical to explain why their members may share interests and show similar positions. At the same time, we conjecture that these groups sometimes provide opportunities for"
+   ],
+   "tables": [
+    {
+     "bbox": [
+      167.2,
+      62.5,
+      387.8,
+      435.1
+     ],
+     "rows": [
+      [
+       "",
+       "Dependentvariables"
+      ],
+      [
+       "",
+       "SimilarityScores(Scaled)"
+      ],
+      [
+       "",
+       "(1) (2)"
+      ],
+      [
+       "BothAnnex1",
+       "0058 0052 . ."
+      ],
+      [
+       "",
+       "(0055) (0054) . ."
+      ],
+      [
+       "Both non-Annex 1",
+       "0363*** 0348*** . ."
+      ],
+      [
+       "",
+       "(0105) (0105) . ."
+      ],
+      [
+       "CRIDiff erence",
+       "0021 0019 - . ."
+      ],
+      [
+       "",
+       "(0019) (0026) . ."
+      ],
+      [
+       "UNIdealPointDiff erence",
+       "0053** 0055** - . - ."
+      ],
+      [
+       "",
+       "(0023) (0023) . ."
+      ],
+      [
+       "GeographicDistance",
+       "0229*** 0229**’ - . - ."
+      ],
+      [
+       "",
+       "(0033) (0033) . ."
+      ],
+      [
+       "GDPPerCapitaDiff erence",
+       "0004 0004 . ."
+      ],
+      [
+       "",
+       "(0017) (0017) . ."
+      ],
+      [
+       "TreatyIndicator",
+       "0012 0010 . ."
+      ],
+      [
+       "",
+       "(0119) (0119) . ."
+      ],
+      [
+       "BothArabic",
+       "1422*** 1416*** . ."
+      ],
+      [
+       "",
+       "(0302) (0303) . ."
+      ],
+      [
+       "BothFrench",
+       "0149 0138 - . - ."
+      ],
+      [
+       "",
+       "(0128) (0128) . ."
+      ],
+      [
+       "BothSpanish",
+       "1158*** 1155*** . ."
+      ],
+      [
+       "",
+       "(0393) (0394) . ."
+      ],
+      [
+       "CRIDiff erence*BothAnnex1",
+       "0087 ."
+      ],
+      [
+       "",
+       "(0076) ."
+      ],
+      [
+       "CRI Diff erence * Both non-Annex 1",
+       "0060* - ."
+      ],
+      [
+       "",
+       "(0033) ."
+      ],
+      [
+       "Observations",
+       "9180 9180 , ,"
+      ],
+      [
+       "R2",
+       "0077 0078 . ."
+      ],
+      [
+       "AdjustedR2 ­",
+       "0076 0077 . ."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "blocks": [
+    "Marginal Effects",
+    "Marginal Effects",
+    "Marginal Effect of Both non−Annex 1 on Similarity",
+    "Marginal Effect of Both Annex 1 on Similarity",
+    "−0.2",
+    "−1 0123",
+    "−1 0123",
+    "Moderator: CRI Difference",
+    "Moderator: CRI Difference",
+    "Fig. 3 The effect of sharing Annex 1 (left) and Non-Annex 1 (right) groups on countries’ position similarity as the climate risk difference increases. The models include all the covariates and are based on the estimates in Table 4. The grey bands indicate 95% confidence intervals linkages among otherwise dissimilar countries. We focused on the case of global climate cooperation to sharpen the expectations of our argument.",
+    "Understanding how climate cooperation positions are related and to what extent they overlap or diverge is critical to tackle the paramount issue of climate change. With the use of new text-as-data methods, we present new indicators of the similarity of national positions at the UNFCCC that allow us to investigate these patterns in years following the 2009 Copenhagen meeting. Our data confirms the strong power of group uniformity. Specifically, we show that the Annex 1/Non-Annex 1 categories strongly predict differences in national statements. At the same time, our empirical results also present subtle features of national positions that go beyond this old division, and are conditional on tangential themes of climate politics. In our case of climate negotiations, we focus specifically on the alternative patterns of similarity generated by climate vulnerability.",
+    "To the climate literature, our study suggests that past cross-national conflicts will continue to matter. The Annex 1 and Non-Annex 1 division continues to play a major role, as national positions reflect the traditional North–South divide over international climate policy. However, we also observe variation within and across these two groups that could lead the future of international climate cooperation in different directions. Furthermore, negotiation groups vary in their coherence, with the most vulnerable countries and negotiation groups exhibiting higher within-group similarities than in other negotiation groups. Importantly, North–South negotiation groups have failed to achieve a high degree of similarity in their statements.",
+    "Future creative forms of the international climate regime will have to confront—and possibly exploit—this variation for the sake of reaching effective policies for decarbonization (Eckersley, 2012). For example, it may be worth focusing on specific countries whose positions are themselves mixed but have relatively high"
+   ],
+   "tables": []
+  },
+  {
+   "page": 26,
+   "blocks": [
+    "Table 5 This table shows the result of OLS models where the dependent variable is the similarity score for each dyad. The CRI difference variable is interacted with variable indicating which negotiation groups countries belong to. All continuous variables, including the dependent variable, are standardized. Dyadic standard errors are used",
+    "Dependent variable:",
+    "Similarity (Scaled)",
+    "(1) (2)",
+    "CRI difference –0.042*** –0.014",
+    "Mixed groups",
+    "EIG 1.241* l.365**",
+    "Umbrella 0.603*** 0.398***",
+    "OPEC 0.138 0.021",
+    "Alba 0.250 –0.258",
+    "ElG * CRI Difference 1.681 1.700*",
+    "Umbrella * CRI Difference 0.035 0.052",
+    "OPEC * CRI Difference 0.288 0.117",
+    "ALBA * CRI Difference 0.235 0.387",
+    "Homogenous groups",
+    "LDC 0.489*** 0.408***",
+    "Rainforest 0.111*** 0.138***",
+    "AILAC * CRI Difference 1.325*** 0.954***",
+    "LMG 0.370*** 0.326***",
+    "LDC * CRI Difference 0.010 0.027",
+    "Rainforest * CRI Difference –0.050 –0.074*",
+    "AlLAC * CRI Difference –0.087 –0.188",
+    "LMG * CRI Difference –0.076 –0.104"
+   ],
+   "tables": [
+    {
+     "bbox": [
+      51.0,
+      103.6,
+      266.7,
+      591.3
+     ],
+     "rows": [
+      [
+       "",
+       "Dependentvariable:",
+       ""
+      ],
+      [
+       "",
+       "Similarity(Scaled)",
+       ""
+      ],
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "CRIdiff erence",
+       "0042*** – .",
+       "0014 – ."
+      ],
+      [
+       "Mixedgroups",
+       "(0011) .",
+       "(0011) ."
+      ],
+      [
+       "EIG",
+       "1241* .",
+       "l365** ."
+      ],
+      [
+       "",
+       "(0635) .",
+       "(0617) ."
+      ],
+      [
+       "Umbrella",
+       "0603*** .",
+       "0398*** ."
+      ],
+      [
+       "",
+       "(0146) .",
+       "(0145) ."
+      ],
+      [
+       "OPEC",
+       "0138 .",
+       "0021 ."
+      ],
+      [
+       "",
+       "(0160) .",
+       "(0156) ."
+      ],
+      [
+       "Alba",
+       "0250 .",
+       "0258 – ."
+      ],
+      [
+       "",
+       "(0315) .",
+       "(0307) ."
+      ],
+      [
+       "ElG*CRIDiff erence",
+       "1681 .",
+       "1700* ."
+      ],
+      [
+       "",
+       "(1029) .",
+       "(0999) ."
+      ],
+      [
+       "Umbrella*CRIDiff erence",
+       "0035 .",
+       "0052 ."
+      ],
+      [
+       "",
+       "(0162) .",
+       "(0157) ."
+      ],
+      [
+       "OPEC*CRIDiff erence",
+       "0288 .",
+       "0117 ."
+      ],
+      [
+       "",
+       "(0212) .",
+       "(0206) ."
+      ],
+      [
+       "ALBA*CRIDiff erence",
+       "0235 .",
+       "0387 ."
+      ],
+      [
+       "Homogenousgroups",
+       "(0329) .",
+       "(0320) ."
+      ],
+      [
+       "LDC",
+       "0489*** .",
+       "0408*** ."
+      ],
+      [
+       "",
+       "(0069) .",
+       "(0070) ."
+      ],
+      [
+       "Rainforest",
+       "0111*** .",
+       "0138*** ."
+      ],
+      [
+       "",
+       "(0038) .",
+       "(0038) ."
+      ],
+      [
+       "AILAC*CRIDiff erence",
+       "1325*** .",
+       "0954*** ."
+      ],
+      [
+       "",
+       "(0249) .",
+       "(0243) ."
+      ],
+      [
+       "LMG",
+       "0370*** .",
+       "0326*** ."
+      ],
+      [
+       "",
+       "(0078) .",
+       "(0076) ."
+      ],
+      [
+       "LDC*CRIDiff erence",
+       "0010 .",
+       "0027 ."
+      ],
+      [
+       "",
+       "(0077) .",
+       "(0074) ."
+      ],
+      [
+       "Rainforest*CRIDiff erence",
+       "0050 – .",
+       "0074* – ."
+      ],
+      [
+       "",
+       "(0040) .",
+       "(0039) ."
+      ],
+      [
+       "AlLAC*CRIDiff erence",
+       "0087 – .",
+       "0188 – ."
+      ],
+      [
+       "",
+       "(0310) .",
+       "(0301) ."
+      ],
+      [
+       "LMG*CRIDiff erence",
+       "0076 – .",
+       "0104 – ."
+      ],
+      [
+       "",
+       "(0073) .",
+       "(0071) ."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "blocks": [
+    "Table 5 (Continued)",
+    "Dependent variable:",
+    "Similarity (Scaled)",
+    "(1) (2)",
+    "Both Annex I 0.316***",
+    "Both non-Annex I 0.048*",
+    "Covariates √",
+    "Observations 9,591 9,591",
+    "R2 0.020 0.077",
+    "Adjusted ­R2 0.018 0.075",
+    "Note: *p < 0.1; **p < 0.05; ***p < 0.01 similarity scores across the spectrum of countries. These countries have the potential to act as bridges and connectors to reduce conflict and disagreement at global negotiations. To leverage the mixed positions of these countries for the common good, it will be critical to look into their domestic preferences, their internal economic structures, and assess how these could be catalyzed for global climate policy (Kammerer & Namhata, 2018).",
+    "To the IO literature, our paper sheds light on the depth of institutional roots of national positions and reinforces old arguments on the long-lasting implications of party groupings (March & Olsen, 1998; Pierson, 2000). More generally, our research contributes to a growing and productive research agenda for IR scholars interested in understanding how endogenous structures and institutions modify the coherence of international blocs and alliances in global negotiations (Baccini & Urpelainen, 2014; Hage, 2013; Tierney, 2014). By linking variation in domestic conditions to¨ the behavior of international coalitions, future scholars can shed new light on complex yet relevant domestic-international interactions.",
+    "Supplementary Information The online version contains supplementary material available at https://​doi.​ org/​10.​1007/​s11558-​022-​09470-4.",
+    "Acknowledgements We thank Liam Beiser-McGrath, Patrick Bayer, Amanda Kennard, Vally Koubi, Charles Roger, Sam Rowan, Detlef Sprinz, Vegard Torstad, participants at the 2019 PEIO conference and the 2021 EPG Online workshop for useful feedback. We also thank Raghav Anand and Chetan Hebbale for research assistance, and Axel Dreher and three anonymous reviewers for constructive criticism and comments.",
+    "Author contribution Research design and conceptualization: F.G. (50%) R.M. (25%), J.U. (25%); statistical analysis: F.G. (25%), R.M. (75%); writing: F.G. (75%), R.M. (25%); The order of authors reflects the significance of the authors’ contributions.",
+    "Data availability The data that support the findings of this study are available from the corresponding author upon request and the Review of International Organizations’ webpage."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      51.0,
+      74.6,
+      266.7,
+      216.8
+     ],
+     "rows": [
+      [
+       "",
+       "Dependentvariable:",
+       ""
+      ],
+      [
+       "",
+       "Similarity(Scaled)",
+       ""
+      ],
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "BothAnnexI",
+       "",
+       "0316*** ."
+      ],
+      [
+       "",
+       "",
+       "(0045) ."
+      ],
+      [
+       "Both non-Annex I",
+       "",
+       "0048* ."
+      ],
+      [
+       "",
+       "",
+       "(0026) ."
+      ],
+      [
+       "Covariates",
+       "",
+       "√"
+      ],
+      [
+       "Observations",
+       "9591 ,",
+       "9591 ,"
+      ],
+      [
+       "R2",
+       "0020 .",
+       "0077 ."
+      ],
+      [
+       "AdjustedR2 ­",
+       "0018 .",
+       "0075 ."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "blocks": [
+    "Declarations",
+    "Competing interests None of the authors have any competing interests.",
+    "References",
+    "Abbott, K. W., & Snidal, D. (1998). Why states act through formal international organizations. The Jour-",
+    "nal of Conflict Resolution, 42(1), 3–32. Andonova, Liliana B. (2017). Governance entrepreneurs: International organizations and the rise of global public-private partnerships. Cambridge University Press. Aronow, P. M., Samii, C., & Assenova, V. A. (2015). Cluster-robust variance estimation for dyadic data.",
+    "Political Analysis, 23(4), 564–577. Baccini, Leonardo, & Urpelainen, Johannes. (2014). Cutting the Gordian Knot of economic reform. When and how international institutions help. Oxford University Press. Bagozzi, B. E. (2015). The multifaceted nature of global climate change negotiations. Review of Interna-",
+    "tional Organizations, 10(4), 439–464. Bailer, S., & Weiler, F. (2015). A political economy of positions in climate change negotiations: Economic, structural, domestic, and strategic explanations. Review of International Organizations, 10(1), 43–66. Bailey, M. A., Strezhnev, A., & Voeten, E. (2017). Estimating dynamic state preferences from United",
+    "Nations voting data. Journal of Conflict Resolution, 61(2), 430–456. Bernstein, S., & Hoffmann, M. (2018). The politics of decarbonization and the catalytic impact of subna-",
+    "tional climate experiments. Policy Sciences, 51(2), 189–211. Betsill, M., Dubash, N., Paterson, M., van Asselt, H., Vihma, A., & Winkler, H. (2015). Building produc-",
+    "tive links between the UNFCCC and the broader climate governance landscape. Global Environmental Politics, 15(2), 1–10. Betzold, C., Castro, P., & Weiler, F. (2012). AOSIS in the UNFCCC negotiations: From unity to fragmen-",
+    "tation? Climate Policy, 12(5), 591–613. Bhandary, R. R. (2017). Coalition Strategies in the Climate Negotiations: An analysis of mountain-related coalitions. International Environmental Agreements: Politics, Law and Economics, 17(2), 173–190. Blaxekjaer, L. O., & Nielsen, T. D. (2015). Mapping the narrative positions of new political groups under the UNFCCC. Climate Policy, 15(6), 751–766. Blei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent Dirichlet allocation. Journal of Machine Learning",
+    "Research, 3, 993–1022. Castro, P., Hornlein, L., & Michaelowa, K. (2014). Constructed peer groups and path dependence in international organizations: The case of the international climate change negotiations. Global Environmental Change, 25, 109–120. Castro, P., & Klock, C. (2021) Coalitions in the Climate Change Negotiations. Routledge chapter Frag-",
+    "mentation in the climate change negotiations. Castro, P. (2020). National Interests and Coalition Positions on Climate Change: A Text-based Analysis.",
+    "International Political Science Review Forthcoming. Colgan, J. (2014). The emperor has no clothes: The limits of OPEC in the global oil market. International",
+    "Organization, 68(3). Davis, C. L., & Wilf, M. (2017). Joining the club: Accession to the GATT/WTO. The Journal of Politics, 79(3). Dreher, A., & Voigt, S. (2011). Does membership in international organizations increase governments’",
+    "credibility? A test on the effects of delegating powers. Journal of Comparative Economics, 39(3), 326–348. Drezner, D. (2009). The power and peril of international regime complexity. Perspectives on Politics,",
+    "7(1). Eckersley, R. (2012). Moving forward in the climate negotiations: Multilateralism or minilateralism?",
+    "Global Environmental Politics, 12(2), 24–42. Falkner, R. (2016). A minilateral solution for global climate change? On bargaining efficiency, club ben-",
+    "efits, and international legitimacy. Perspectives on Politics, 14(1), 87–101. Genovese, F. (2014). States’ interests at international climate negotiations: New measures of bargaining positions. Environmental Politics, 23(4), 610–631."
+   ],
+   "tables": []
+  },
+  {
+   "page": 29,
+   "blocks": [
+    "Genovese, F. (2019). Sectors, pollution, and trade: How industrial interests shape domestic positions on global climate agreements. International Studies Quarterly, 63(4), 819–836. Genovese, F. (2020). Weak States at Global Climate Negotiations. Elements Cambridge University Press. Gibler, D. M., & Sarkees, M. R. (2004). Measuring alliances: The correlates of war formal interstate alli-",
+    "ance dataset, 1816–2000. Journal of Peace Research, 41(2), 211–222. Gray, J. (2018). Life, death, or zombie? The vitality of international organizations. International Studies",
+    "Quarterly, 62(1), 1–13. Green, J. (2013). Rethinking private authority: agents and entrepreneurs in global environmental govern-",
+    "ance. Princeton University Press. Grimmer, J., & Stewart, B. M. (2013). Text as data: The promise and pitfalls of automatic content analy-",
+    "sis methods for political texts. Political Analysis, 21(3), 267–297. Gupta, J. (2014). The history of global climate governance. Cambridge University Press. Hafner-Burton, E. M., & Montgomery, A. H. (2006). Power positions: International organizations, social networks, and conflict. Journal of Conflict Resolution, 50(1). Hage, F. M. (2013). Coalition building and consensus in the Council of the European Union. British",
+    "Journal of Political Science, 481–504. Hale, T., Held, D., & Young, K. (2013). Gridlock: Why global cooperation is failing when we need it most. Polity. Hochstetler, K., & Viola, E. (2012). Brazil and the politics of climate change: Beyond the global com-",
+    "mons. Environmental Politics, 21(5), 753–771. Hovi, J., Sprinz, D. F., Saelen, H., Underdal, A. (2017). The club approach: A gateway to effective cli-",
+    "mate co-operation? British Journal of Political Science, 49(3). Hurrell, A., & Sengupta, S. (2012). Emerging powers, north-south relations and global climate politics.",
+    "International Affairs, 88(3), 463–484. Ikenberry, G. J. (2011). The future of the liberal world order: Internationalism after America. Foreign",
+    "Affairs, 90(3), 56–68. Johnson, T., & Urpelainen, J. (2019). The more things change, the more they stay the same: Developing coun-",
+    "tries’ unity at the nexus of trade and environmental policy. Review of International Organizations, 1–29. Jupille, J., Mattli, W., & Snidal, D. (2013). Institutional choice and global commerce. Oxford University Press. Kammerer, M., & Namhata, C. (2018). What drives the adoption of climate change mitigation policy? A dynamic network approach to policy diffusion. Policy Sciences Forthcoming. Kasa, S., Gullberg, A. T., & Heggelund, G. (2008). The Group of 77 in the international climate negotia-",
+    "tions: Recent developments and future directions. International Environmental Agreements: Politics, Law and Economics, 8, 113–127. Keohane, R. O. (1984). After Hegemony. Princeton University Press. Keohane, R. (1990). Multilateralism: An agenda for research. International Journal, 45(4), 731–764. Keohane, R., & Martin, L. L. (1995). The promise of institutionalist theory. International Security, 20(1),",
+    "39–51. Keohane, R. O., & Nye, J. S. (1973). Power and interdependence. Survival, 15(4), 158–165. Keohane, R. O., & Victor, D. G. (2016). Cooperation and discord in global climate policy. Nature Cli-",
+    "mate Change, 2016(6), 570–575. Klock, C., Castro, P., Weiler, F., & Blaxekjaer, L. O. (2021). Coalitions in the climate change negotia-",
+    "tions. Routledge. Kreft, S., Eckstein, D., Junghans, L., Kerestan, C., & Hagen U. (2013). Global climate risk index 2014.",
+    "Who suffers most from extreme weather events (pp. 1–31). Le, Quoc, and Tomas Mikolov. 2014. Distributed Representations of Sentences and Documents. In Pro-",
+    "ceedings of the 31st International Conference on International Conference on Machine Learning - Volume 32. ICML’14 JMLR.org pp. II–1188–II–1196. March, J. G., & Olsen, J. P. (1998). The institutional dynamics of international political orders. Interna-",
+    "tional Organization, 52(4), 943–969. Mearsheimer, J. J. (1994). The false promise of international institutions. International Security, 19(3). Meckling, J., Kelsey, N., Biber, E., & Zysman, J. (2015). Winning coalitions for climate policy. Science,",
+    "349(6253), 1170–1172. Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J. (2013). Distributed representations of",
+    "words and phrases and their compositionality. In C. J. C. Burges, L. Bottou, M. Welling, Z. Ghahramani, & K. Q. Weinberger (Eds.), Advances in neural information processing systems 26 (pp. 3111–3119). Curran Associates, Inc. Miller, M. A. (1995). The third world in global environmental politics. Lynne Rienner."
+   ],
+   "tables": []
+  },
+  {
+   "page": 30,
+   "blocks": [
+    "Milner, H. V., & Tingley, D. (2011). Who supports global economic engagement? The sources of prefer-",
+    "ences in American foreign economic policy. International Organization, 65(1), 37–68. Najam, A. (2005). Developing countries and global environmental governance: From contestation to partici-",
+    "pation to engagement. International Environmental Agreements: Politics, Law and Economics, 5(3). Narlikar, A. (2003). International trade and developing countries: Bargaining coalitions in the GATT and WTO. Routledge. Narlikar, A., & Odell, J. (2006). The strict distributive strategy for a bargaining coalition: the Like",
+    "Minded Group in the World Trade Organization. Negotiating trade: Developing countries in the WTO and NAFTA. Nielson, D. L., & Tierney, M. J. (2003). Delegation to international organizations: Agency theory and world bank environmental reform. International Organization, 57(2), 241–276. Nordhaus, W. (2015). Climate clubs: Overcoming free-riding in international climate policy. American",
+    "Economic Review, 105(4), 1139–1370. Panke, D., Lang, S., & Wiedemann, A. (2015). Regional actors in the United Nations: exploring the regionalization of international negotiations. Global Affairs. Pevehouse, J. C. (2002). Democracy from the outside-in? International organizations and democratiza-",
+    "tion. International Organization, 56(3), 515–549. Pierson, P. (2000). The limits of design: Explaining institutional origins and change. Governance, 13(4),",
+    "475–499. Putnam, R. (1988). Diplomacy and domestic politics: The logic of two-level games. International",
+    "Organization. Roberts, J. T., & Parks, B. C. (2007). A climate of injustice: Global inequality, North– South politics, and climate policy. MIT Press. Roger, C., & Belliethathan, S. (2016). Africa in the global climate change negotiations. International",
+    "Environmental Agreements: Politics, Law and Economics, 16(1), 91–108. Russett, B., Oneal, J. R., & Davis, D. R. (1998). The third leg of the kantian tripod for peace: International organizations and militarized disputes, 1950–85. International Organizations, 52(3), 441–467. Sprinz, D., & Vaahtoranta, T. (1994). The interest-based explanation of international environmental pol-",
+    "icy. International Organization, 48, 77–105. Stern, N. (2015). Why are we waiting? The logic, urgency, and promise of tackling climate change. MIT",
+    "Press. Tierney, M. J. (2014). Rising powers and the regime for development finance. International Studies",
+    "Review, 16(3), 452–455. Tobin, P., Schmidt, N. M., Tosun, J., & Burns, C. (2018). Mapping states’ Paris climate pledges: Analys-",
+    "ing targets and groups at COP21. Global Environmental Change, 48(11–21). Torstad, V., & Saelen, H. (2018). Fairness in the climate negotiations: What explains variation in parties’",
+    "expressed conceptions? Climate Policy, 18(5), 6442–6654. Underdal, A. (2017). Climate change and international relations (after Kyoto). Annual Review of Political",
+    "Science, 20, 169–188. Veen, T. (2011). Positions and salience in European Union politics: Estimation and validation of a new dataset. European Union Politics, 12(2), 267–288. Victor, D. G. (2011). Global warming gridlock: Creating more effective strategies for protecting the planet. Cambridge University Press (CUP). Vihma, A. (2011). India and the global climate governance: Between principles and pragmatism. The",
+    "Journal of Environment and Development, 20(1), 69–94. Walt, S. M. (1987). The origins of alliances. Cornell University Press. Watts, J., & Depledge, J. (2018). Latin America in the climate change negotiations: Exploring the AILAC and ALBA coalitions. Wiley Interdisciplinary Reviews: Climate Change, 13, 533. Weidmann, N. B., Kuse, D., & Gleditsch, K. S. (2010). The geography of the international system: The",
+    "CShapes dataset. International Interactions, 36(1), 86–106. Weisser, F. (2014). Practices, politics, performativities: Documents in the international negotiations on climate change. Political Geography, 40, 46–55. Zurn, Michael. (2004). Global governance and legitimacy problems. Government and Opposition, 39(2),",
+    "260–287.",
+    "Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations."
+   ],
+   "tables": []
+  },
+  {
+   "page": 31,
+   "blocks": [
+    "Federica Genovese1 · Richard J. McAlexander2 · Johannes Urpelainen3",
+    "Federica Genovese fgenov@essex.ac.uk",
+    "Johannes Urpelainen Johannes.urpelainen@gmail.com",
+    "1 Department of Government, University of Essex, Wivenhoe Park, Colchester, Essex CO4 3SQ, UK",
+    "2 University of Pennsylvania, Perry World House, 3803 Locust Walk, Philadelphia, PA, USA 3 Johns Hopkins SAIS, Rome 428, Washington, DC, USA"
+   ],
+   "tables": []
+  }
+ ],
+ "links": [
+  {
+   "url": "http://orcid.org/0000-0002-2165-2652",
+   "host": "orcid.org",
+   "kind": "external",
+   "anchor": "2",
+   "page": 1,
+   "context": "Federica Genovese1 · Richard J. McAlexander2 · Johannes Urpelainen3"
+  },
+  {
+   "url": "http://crossmark.crossref.org/dialog/?doi=10.1007%2Fs11558-022-09470-4&domain=pdf",
+   "host": "crossmark.crossref.org",
+   "kind": "external",
+   "anchor": "",
+   "page": 1,
+   "context": ""
+  },
+  {
+   "url": "https://www.carbonbrief.org/interactive-the-negotiating-alliances-at-the-paris-climate-conference",
+   "host": "carbonbrief.org",
+   "kind": "external",
+   "anchor": "s (AOSIS)-EU bloc. https://​www.​carbo​nbrief.​org/​inter​active-​the-​ ccessed: May 31 2022.",
+   "page": 8,
+   "context": "8 For example, some negotiating groups have been critical to creating momentum for some issues, pushing to unexpected informal alliances, such as the small islands (AOSIS)-EU bloc. 9 Carbon Brief. 2015. `The UNFCCC negotiating alliances’. https://​www.​carbo​nbrief.​org/​inter​active-​the-​ negot​iating-​allia​nces-​at-​the-​paris-​clima​te-​confe​rence. Last accessed: May 31 2022."
+  },
+  {
+   "url": "https://library.fes.de/pdf-files/iez/12689.pdf",
+   "host": "library.fes.de",
+   "kind": "download",
+   "anchor": "convincing coalition members on how to https://​libra​ry.​fes.​de/​pdf-​files/​iez/​12689.​",
+   "page": 9,
+   "context": "10 This is supported by various anecdotes. For example, in the Umbrella Group, a coalition with only Annex 1 countries, Canada and Australia have had an easy time convincing coalition members on how to frame issues for the group based on similar policy demands. See https://​libra​ry.​fes.​de/​pdf-​files/​iez/​12689.​ pdf."
+  },
+  {
+   "url": "https://unfccc.int/submissions_and_statements",
+   "host": "unfccc.int",
+   "kind": "external",
+   "anchor": "https://​unfccc.​int/​submi​ssions_​and_​state",
+   "page": 11,
+   "context": "14 All statements were retrieved from the UNFCCC website at https://​unfccc.​int/​submi​ssions_​and_​state​ ments."
+  },
+  {
+   "url": "https://unfccc.int/process-and-meetings/parties-non-party-stakeholders/parties/party-groupings",
+   "host": "unfccc.int",
+   "kind": "external",
+   "anchor": "LAC in Blaxekjaer and Nielsen (2015); Watts and Depledge (2018). https://​unfccc.​int/​proce​ss-​and-​meeti​ngs/​parti​es-​non-​party-​stake​holde​rs/​parti​es/​party-​group​ings ecked: 26 September 2020).",
+   "page": 15,
+   "context": "groups are however interpreted consistently to other literature, see for example the discussion about AILAC in Blaxekjaer and Nielsen (2015); Watts and Depledge (2018)."
+  },
+  {
+   "url": "http://orcid.org/0000-0002-2165-2652",
+   "host": "orcid.org",
+   "kind": "external",
+   "anchor": "2",
+   "page": 31,
+   "context": "Federica Genovese1 · Richard J. McAlexander2 · Johannes Urpelainen3"
+  }
+ ],
+ "counts": {
+  "pages": 31,
+  "words": 13189,
+  "links": 7,
+  "links_by_kind": {
+   "external": 6,
+   "download": 1
+  },
+  "tables": 5,
+  "pages_without_text": []
+ }
+}

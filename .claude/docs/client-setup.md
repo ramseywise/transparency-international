@@ -79,3 +79,24 @@ Two tests show the workspace is portable:
 For the first test, use the questions in `tests/fixtures/demo-questions.json`. Each has a known answer, what a good reply does, the documents it should cite and what it must not do; compare the Desktop replies with those (layer 2). That the server returns the text each answer rests on, and refuses the delegate data, is checked automatically (layer 1).
 
 The server's own checks run with the rest: `uv run pytest -q`.
+
+## Hosted copy (added 2026-12-10, not yet deployed)
+
+Reason: researchers should not have to install git or `uv`. With `TI_RESEARCH_TRANSPORT=http` (and `TI_RESEARCH_HOST`, `TI_RESEARCH_PORT`) the same server answers at a web address, `/mcp`, that is added to Claude as a custom connector. The sign-in is done by the host in front of it, not by the server. Two tools, `list_skills` and `get_skill`, hand over each skill's instructions; the server still runs no code, helpers or checks. Tests: `tests/test_research_mcp.py`.
+
+## Connectors for researchers (decided 2026-12-10, not yet tested with a researcher)
+
+Reason: no install and no paid hosting. A researcher adds three connectors in Claude Desktop and uploads the skills.
+
+| Connector | Gives |
+|---|---|
+| GitHub (this repository, public) | documents, decision logs, reading records, pull requests |
+| Weaviate Cloud, free cluster, at `https://<cluster>/v1/mcp` with read-only on | search by meaning and keyword over the claim chunks |
+| Google Drive | the PDFs (not in git), report tables, her drafts |
+
+- Claim chunks: `uv run python -I -m rag --library <study> claims` writes `processed/claims.jsonl`, one chunk per definition, indicator, finding, limitation or dataset in the reading records, each with quote, page and citation. Rebuilt by code, not in git.
+- Loading: `rag --library <study> weaviate` says what would be sent; `--send` uploads, with `WEAVIATE_URL` and `WEAVIATE_API_KEY` in the environment. Only the chunks are sent. Not yet run against a real cluster.
+- Skills: `desktop-skills/` (house rules, ask the library, literature review, report, plan a study). `uv run python -I .claude/scripts/build_desktop_skills.py` writes the ZIPs to `dist/desktop-skills/`.
+- Anything that runs code (classification, tables, the index, `/check-work`) stays on Ramsey's machine.
+
+Tests: `tests/test_claims.py`, `tests/test_desktop_skills.py`.

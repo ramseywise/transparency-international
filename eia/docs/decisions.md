@@ -35,3 +35,14 @@ For an approval, the row names the exact version of the document, who approved i
 
 - Gvantsa to confirm the brief, and with it the working questions Q1–Q4.
 - The brief leaves these not yet decided: what is out of scope, which Peru and Indonesia documents to use, when organisations or officials may be named, and the paper's length, deadline and publication.
+
+## Document status
+
+Statuses: draft, sent (to the lead researcher, awaiting reply), approved (for the version named only), superseded. Added 2026-12-09 from the rows above, so the server can report a status; no new decision is recorded here.
+
+| Document | Status | Version or date | Recorded in |
+|---|---|---|---|
+| `docs/proposal-v1.md` | draft | v1, 2026-11-30; checked and revised; no approval on record | 2026-11-30 rows above |
+| `docs/proposal-v2.md` | draft | v2, 2026-11-30; checked and revised; no approval on record | 2026-11-30 rows above |
+| `docs/literature-review.md` | draft | 2026-11-30; provisional; no approval on record | 2026-11-30 rows above |
+| `docs/brief.md` | draft | 2026-11-30; not confirmed by the lead researcher | 2026-11-30 row above; Open |

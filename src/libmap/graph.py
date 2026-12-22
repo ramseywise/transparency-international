@@ -65,6 +65,64 @@ def read_jsonl(p: Path) -> dict:
     return out
 
 
+def clip(s: object, n: int) -> str:
+    """Text cut to ``n`` characters, ending in an ellipsis when cut."""
+    s = " ".join(str(s or "").split())
+    return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
+def items(rows: object, key: str, n: int, width: int) -> list[dict]:
+    """The first ``n`` entries of a record list (findings, limitations): text and page.
+
+    Entries may be dicts (``key`` holds the text) or plain strings.
+    """
+    out = []
+    for r in (rows if isinstance(rows, list) else [])[:n]:
+        text, page = (r.get(key), r.get("page")) if isinstance(r, dict) else (r, None)
+        if text:
+            out.append({"text": clip(text, width), "page": page})
+    return out
+
+
+def oa_pdf(ledger_row: dict) -> str | None:
+    """A legal open-access PDF that OpenAlex lists for the source, if any.
+
+    A repository copy (arXiv, a university archive) comes before the
+    publisher's own PDF: publisher sites often refuse a direct PDF link.
+    """
+    oa = ledger_row.get("open_access")
+    copies = oa.get("copies") if isinstance(oa, dict) else None
+    pdfs = [c for c in copies or [] if isinstance(c, dict) and c.get("pdf")]
+    pdfs.sort(key=lambda c: c.get("version") == "publishedVersion")
+    return pdfs[0]["pdf"] if pdfs else None
+
+
+DOI = re.compile(r"\b(10\.\d{4,9}/[^\s;,()]+)")
+URL = re.compile(r"https?://[^\s;,()]+")
+ARXIV = re.compile(r"arXiv:\s*(\d{4}\.\d{4,5}(?:v\d+)?)", re.I)
+DOMAIN = re.compile(r"^((?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:/[^\s;,()]*)?)", re.I)
+
+
+def link(raw: object) -> str | None:
+    """A clickable address from a recorded DOI or URL, which may carry notes.
+
+    A full URL is kept when the text starts with one; otherwise a DOI goes
+    to doi.org, then any URL, an arXiv id, or a bare web address. A PII or
+    ISBN gives nothing.
+    """
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    if URL.match(s):
+        return URL.match(s).group(0).rstrip(".")
+    for rx, fmt in ((DOI, "https://doi.org/{}"), (URL, "{}"), (ARXIV, "https://arxiv.org/abs/{}"),
+                    (DOMAIN, "https://{}")):
+        m = rx.search(s) if rx is not DOMAIN else rx.match(s)
+        if m:
+            return fmt.format((m.group(1) if m.groups() else m.group(0)).rstrip("."))
+    return None
+
+
 def mean_vectors(df: pd.DataFrame, vec: np.ndarray, ids: list[str]) -> np.ndarray:
     codes = pd.Categorical(df.source_id, categories=ids).codes
     V = np.zeros((len(ids), vec.shape[1]))
@@ -73,7 +131,8 @@ def mean_vectors(df: pd.DataFrame, vec: np.ndarray, ids: list[str]) -> np.ndarra
     return V / np.linalg.norm(V, axis=1, keepdims=True)
 
 
-def build_library(base: Path, study: str, k: int = K) -> tuple[list, list, dict]:
+def build_library(base: Path, study: str, k: int = K,
+                  only_read: bool = False) -> tuple[list, list, dict]:
     lib = paths.library(study, base)
     cfg = study_config(lib, study)
     df = pd.read_parquet(lib / paths.PASSAGES)
@@ -83,6 +142,9 @@ def build_library(base: Path, study: str, k: int = K) -> tuple[list, list, dict]
     ledger = read_jsonl(lib / paths.LEDGER)
     records = {p.stem: json.loads(p.read_text())
                for p in sorted((lib / paths.RECORDS).glob("*.json"))}
+    if only_read:  # drop sources with no reading record before any neighbours are found
+        keep = df.source_id.isin(records).to_numpy()
+        df, vec = df[keep].reset_index(drop=True), vec[keep]
     ids = sorted(df.source_id.unique())
     V = mean_vectors(df, vec, ids)
     count = df.source_id.value_counts()
@@ -102,7 +164,13 @@ def build_library(base: Path, study: str, k: int = K) -> tuple[list, list, dict]
             "read": bool(R),
             "question": (R.get("question") or "")[:400],
             "terms": [d["term"] for d in R.get("definitions", []) if d.get("term")][:12],
-            "url": c.get("doi_or_url") or L.get("doi_or_url") or None,
+            "method": clip(R.get("method"), 600),
+            "data": clip(R.get("data"), 400),
+            "findings": items(R.get("findings"), "claim", 6, 300),
+            "nfindings": len(R.get("findings") or []),
+            "limitations": items(R.get("limitations"), "point", 4, 250),
+            "url": link(c.get("doi_or_url")) or link(L.get("doi_or_url")),
+            "pdf": oa_pdf(L),
             "passages": int(count[i]),
             "lead": any("lead researcher" in f for f in (L.get("found_via") or [])),
             "lt": lt[i], "lt_near": i in placed,
@@ -136,13 +204,13 @@ def build_library(base: Path, study: str, k: int = K) -> tuple[list, list, dict]
     return nodes, list(edges.values()), info
 
 
-def build(base: Path | str = paths.BASE, k: int = K) -> dict:
+def build(base: Path | str = paths.BASE, k: int = K, only_read: bool = False) -> dict:
     base = Path(base)
     nodes, edges, studies = [], [], {}
     for study in paths.libraries(base):
         if not (paths.library(study, base) / paths.PASSAGES).is_file():
             continue  # a library with nothing indexed yet has nothing to draw
-        n, e, info = build_library(base, study, k)
+        n, e, info = build_library(base, study, k, only_read)
         clash = {x["id"] for x in n} & {x["id"] for x in nodes}
         if clash:
             raise ValueError(f"source ids in more than one library: {sorted(clash)[:5]}")
@@ -151,14 +219,19 @@ def build(base: Path | str = paths.BASE, k: int = K) -> dict:
         studies[study] = info
     return {"nodes": nodes, "edges": edges, "meta": {
         "sources": len(nodes), "read": sum(n["read"] for n in nodes), "k": k,
-        "built": date.today().isoformat(), "studies": studies}}
+        "built": date.today().isoformat(), "only_read": only_read, "studies": studies}}
 
 
-def write(out: Path | str, base: Path | str = paths.BASE, k: int = K) -> dict:
-    """graph.json and the page into ``out``, ready to publish together."""
+def write(out: Path | str, base: Path | str = paths.BASE, k: int = K,
+          only_read: bool = True) -> dict:
+    """graph.json and the page into ``out``, ready to publish together.
+
+    The published page shows only sources with a reading record, since its
+    panel is built from that record; ``only_read=False`` keeps every indexed source.
+    """
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    G = build(base, k)
+    G = build(base, k, only_read)
     (out / "graph.json").write_text(json.dumps(G, ensure_ascii=False))
     (out / "index.html").write_text((Path(__file__).parent / "page" / "index.html").read_text())
     return G

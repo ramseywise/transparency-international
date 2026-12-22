@@ -254,3 +254,59 @@ def test_no_agent_or_skill_hands_over_the_planted_answers():
             if "expected.json" in line:
                 assert folder.name == "run-evals", folder.name
                 assert "must not open" in line or "evidence-finder" in line, line
+
+
+CAP_HOOK = CLAUDE / "hooks" / "cap_lookups.py"
+
+
+def dispatch(tmp_path, kind, session="s1", tool="Agent", cap="3", prompt="case: x"):
+    payload = json.dumps({"tool_name": tool, "session_id": session,
+                          "tool_input": {"subagent_type": kind, "prompt": prompt}})
+    env = {"PATH": "/usr/bin:/bin", "LOOKUP_CAP": cap, "LOOKUP_CAP_DIR": str(tmp_path)}
+    return subprocess.run([sys.executable, str(CAP_HOOK)], input=payload,
+                          capture_output=True, text=True, env=env)
+
+
+def test_cap_blocks_the_dispatch_after_the_cap_in_one_session(tmp_path):
+    codes = [dispatch(tmp_path, k).returncode
+             for k in ("org-lookup", "evidence-finder", "org-classifier", "org-lookup")]
+    assert codes == [0, 0, 0, 2]
+    blocked = dispatch(tmp_path, "org-lookup")
+    assert blocked.returncode == 2 and "one_pass run" in blocked.stderr
+
+
+def test_cap_counts_each_session_apart_and_ignores_other_agents(tmp_path):
+    for _ in range(3):
+        dispatch(tmp_path, "org-lookup", session="a")
+    assert dispatch(tmp_path, "org-lookup", session="b").returncode == 0
+    assert dispatch(tmp_path, "source-reader", session="a").returncode == 0
+    assert dispatch(tmp_path, "org-lookup", session="a", tool="Edit").returncode == 0
+    assert dispatch(tmp_path, "org-lookup", session="a", tool="Task").returncode == 2
+
+
+def test_cap_neither_counts_nor_blocks_the_eval_cases(tmp_path):
+    case = "Codebook: .claude/skills/run-evals/cases/evidence-finder/codebook.md"
+    for _ in range(5):
+        assert dispatch(tmp_path, "evidence-finder", prompt=case).returncode == 0
+    codes = [dispatch(tmp_path, "org-lookup").returncode for _ in range(4)]
+    assert codes == [0, 0, 0, 2]                     # the eval cases used none of the cap
+
+
+def test_cap_default_is_200_when_no_limit_is_set(tmp_path):
+    payload = json.dumps({"tool_name": "Agent", "session_id": "d",
+                          "tool_input": {"subagent_type": "org-lookup", "prompt": "case: x"}})
+    env = {"PATH": "/usr/bin:/bin", "LOOKUP_CAP_DIR": str(tmp_path)}
+    codes = []
+    for sent in (199, 200):
+        (tmp_path / "d.json").write_text(json.dumps({"sent": sent}))
+        codes.append(subprocess.run([sys.executable, str(CAP_HOOK)], input=payload,
+                                    capture_output=True, text=True, env=env).returncode)
+    assert codes == [0, 2]
+
+
+def test_cap_is_switched_on_in_the_settings():
+    settings = json.loads((CLAUDE / "settings.json").read_text())
+    entries = [e for e in settings["hooks"]["PreToolUse"]
+               if any("cap_lookups.py" in h["command"] for h in e["hooks"])]
+    assert entries and CAP_HOOK.exists()
+    assert {"Agent", "Task"} <= set(entries[0]["matcher"].split("|"))

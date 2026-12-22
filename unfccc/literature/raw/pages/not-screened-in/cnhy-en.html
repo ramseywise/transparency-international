@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="3lrZWfFsAXBy2CYOuxwLLt1Fia27nFieEVUxy6bF">
+        <title>CNHY - About</title>
+    <link rel="icon" href="https://cnhy.mr/favicon.ico">
+    <link rel="stylesheet" href="https://cnhy.mr/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cnhy.mr/assets/plugins/fontawesome/css/all.min.css">
+    <style>
+
+        :root {
+            --cnhy-primary:#2f8b3a;
+            --cnhy-primary-2:#63b83e;
+            --cnhy-primary-dark:#105227;
+            --cnhy-primary-soft:rgba(47,139,58,.10);
+            --cnhy-gold:#d7a724;
+            --cnhy-gold-soft:rgba(215,167,36,.14);
+            --cnhy-red:#ef233c;
+            --cnhy-ink:#102019;
+            --cnhy-muted:#65756b;
+            --cnhy-bg:#f6faf5;
+            --cnhy-card:#ffffff;
+            --cnhy-border:rgba(16,32,25,.10);
+            --cnhy-shadow:0 22px 60px rgba(17,82,39,.11);
+            --cnhy-radius:24px;
+            --cnhy-container:min(1240px, calc(100vw - 32px));
+            --cnhy-header-height:86px;
+        }
+        * { box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color:var(--cnhy-ink); background:radial-gradient(circle at 6% 0%, rgba(99,184,62,.16), transparent 32%), radial-gradient(circle at 90% 12%, rgba(215,167,36,.10), transparent 28%), var(--cnhy-bg); line-height:1.65; overflow-x:hidden; }
+        body.cnhy-rtl { font-family:Tajawal, "Segoe UI", Arial, sans-serif; }
+        a { color:inherit; text-decoration:none; }
+        img, video { max-width:100%; }
+        .skip-link { position:absolute; inset-inline-start:16px; top:-70px; z-index:9999; background:#fff; padding:10px 14px; border-radius:12px; box-shadow:var(--cnhy-shadow); }
+        .skip-link:focus { top:16px; }
+        .cnhy-container { width:var(--cnhy-container); margin-inline:auto; }
+        .cnhy-card { background:rgba(255,255,255,.92); border:1px solid var(--cnhy-border); border-radius:var(--cnhy-radius); box-shadow:0 18px 46px rgba(17,82,39,.08); }
+        .cnhy-btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:999px; padding:12px 18px; font-weight:900; transition:.2s ease; cursor:pointer; }
+        .cnhy-btn:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(17,82,39,.16); }
+        .cnhy-btn-primary { color:#fff; background:linear-gradient(135deg,var(--cnhy-primary),var(--cnhy-primary-dark)); }
+        .cnhy-btn-light { color:var(--cnhy-primary-dark); background:#fff; border:1px solid var(--cnhy-border); }
+        .cnhy-section-title { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; }
+        .cnhy-section-title span { color:var(--cnhy-primary); font-weight:950; font-size:12px; letter-spacing:.10em; text-transform:uppercase; }
+        .cnhy-section-title h2 { margin:4px 0 0; font-size:clamp(24px,3vw,36px); font-weight:950; color:var(--cnhy-ink); line-height:1.12; }
+        .cnhy-muted { color:var(--cnhy-muted); }
+        .cnhy-mt { margin-top:16px; }
+        .cnhy-site-header { position:sticky; top:0; z-index:1020; background:rgba(255,255,255,.88); border-bottom:1px solid var(--cnhy-border); backdrop-filter:blur(18px); box-shadow:0 10px 35px rgba(16,32,25,.06); }
+        .cnhy-topbar { background:linear-gradient(135deg,var(--cnhy-primary-dark),var(--cnhy-primary)); color:#eef9ef; font-size:13px; }
+        .cnhy-topbar-inner { width:var(--cnhy-container); min-height:36px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+        .cnhy-topbar strong { font-weight:800; }
+        .cnhy-topbar-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+        .cnhy-topbar a { color:#eef9ef; font-weight:700; }
+        .cnhy-header-main { background:rgba(255,255,255,.92); }
+        .cnhy-header-inner { width:var(--cnhy-container); min-height:var(--cnhy-header-height); margin-inline:auto; display:grid; grid-template-columns:minmax(230px, 330px) 1fr auto; align-items:center; gap:16px; }
+        .cnhy-brand { display:flex; align-items:center; gap:13px; min-width:0; }
+        .cnhy-brand-logo { position:relative; width:68px; height:68px; flex:0 0 68px; border-radius:50%; display:grid; place-items:center; background:#fff; border:1px solid rgba(47,139,58,.18); box-shadow:0 12px 30px rgba(17,82,39,.12); overflow:hidden; }
+        .cnhy-brand-logo::after { content:""; position:absolute; inset:auto 12px 18px; height:3px; border-radius:999px; background:var(--cnhy-red); opacity:.9; }
+        .cnhy-brand-logo img { width:62px; height:62px; object-fit:contain; }
+        .cnhy-brand-text strong { display:block; color:var(--cnhy-primary-dark); font-size:17px; line-height:1.18; font-weight:950; letter-spacing:-.02em; }
+        .cnhy-brand-text small { display:block; color:var(--cnhy-gold); font-size:12px; font-weight:900; margin-top:3px; }
+        .cnhy-nav-list { display:flex; align-items:center; justify-content:center; gap:6px; list-style:none; padding:0; margin:0; }
+        .cnhy-nav-item a { display:inline-flex; align-items:center; min-height:44px; padding:0 13px; border-radius:999px; font-weight:900; color:#26392e; transition:.18s ease; white-space:nowrap; }
+        .cnhy-nav-item a:hover { background:var(--cnhy-primary-soft); color:var(--cnhy-primary-dark); }
+        .cnhy-nav-item a.is-active { background:var(--cnhy-gold-soft); color:#6c5010; box-shadow:inset 0 0 0 1px rgba(215,167,36,.18); }
+        .cnhy-menu-toggle { display:none; align-items:center; justify-content:center; width:46px; height:46px; color:#fff; background:linear-gradient(135deg,var(--cnhy-primary),var(--cnhy-primary-dark)); border:0; border-radius:16px; box-shadow:0 10px 24px rgba(17,82,39,.18); }
+        .cnhy-header-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; }
+        .cnhy-lang { position:relative; }
+        .cnhy-lang-button { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:999px; color:var(--cnhy-primary-dark); background:#fff; border:1px solid var(--cnhy-border); font-weight:950; box-shadow:0 8px 20px rgba(17,82,39,.06); }
+        .cnhy-lang-menu { position:absolute; inset-block-start:calc(100% + 10px); inset-inline-end:0; min-width:150px; display:none; padding:8px; background:#fff; color:var(--cnhy-ink); border:1px solid var(--cnhy-border); border-radius:16px; box-shadow:var(--cnhy-shadow); }
+        .cnhy-lang-menu a { display:block; padding:9px 12px; border-radius:11px; font-weight:850; }
+        .cnhy-lang-menu a:hover { background:var(--cnhy-primary-soft); color:var(--cnhy-primary-dark); }
+        .cnhy-lang.is-open .cnhy-lang-menu { display:block; }
+        .cnhy-main { min-height:58vh; }
+        .cnhy-footer { margin-top:58px; color:#eaf5ee; background:radial-gradient(circle at 12% 0%, rgba(99,184,62,.18), transparent 30%), linear-gradient(135deg,#082917,#0d4d2b 58%,#123b21); }
+        .cnhy-footer-top { padding:48px 0 30px; }
+        .cnhy-footer-grid { display:grid; grid-template-columns:1.25fr repeat(3,1fr); gap:26px; }
+        .cnhy-footer h3, .cnhy-footer h4 { color:#fff; margin:0 0 14px; font-weight:950; }
+        .cnhy-footer p, .cnhy-footer a { color:rgba(255,255,255,.78); }
+        .cnhy-footer a:hover { color:#fff; }
+        .cnhy-footer-brand { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+        .cnhy-footer-brand img { width:56px; height:56px; object-fit:contain; border-radius:50%; background:#fff; padding:3px; }
+        .cnhy-footer-list { display:grid; gap:9px; padding:0; margin:0; list-style:none; }
+        .cnhy-footer-list li, .cnhy-footer-list a { overflow-wrap:anywhere; }
+        .cnhy-socials { display:flex; gap:10px; flex-wrap:wrap; }
+        .cnhy-socials a { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:14px; background:rgba(255,255,255,.10); color:#fff; }
+        .cnhy-footer-bottom { padding:16px 0; border-top:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.70); font-size:14px; }
+        .cnhy-return-top { position:fixed; inset-inline-end:20px; bottom:20px; width:46px; height:46px; display:grid; place-items:center; opacity:0; visibility:hidden; border:0; border-radius:16px; color:#fff; background:linear-gradient(135deg,var(--cnhy-primary),var(--cnhy-primary-dark)); box-shadow:0 15px 35px rgba(12,75,42,.25); z-index:1010; transition:.2s ease; }
+        .cnhy-return-top.is-visible { opacity:1; visibility:visible; }
+        .cnhy-mobile-backdrop { position:fixed; inset:0; display:none; background:rgba(0,0,0,.38); z-index:1015; backdrop-filter:blur(2px); }
+        .cnhy-mobile-backdrop.is-visible { display:block; }
+        @media (max-width:1199.98px) {
+            .cnhy-header-inner { grid-template-columns:minmax(210px, 280px) 1fr auto; }
+            .cnhy-nav-item a { padding:0 9px; font-size:14px; }
+            .cnhy-brand-text strong { font-size:15px; }
+        }
+        @media (max-width:991.98px) {
+            .cnhy-topbar-inner { justify-content:center; text-align:center; }
+            .cnhy-topbar-links { display:none; }
+            .cnhy-header-inner { min-height:74px; grid-template-columns:auto 1fr auto; }
+            .cnhy-brand-logo { width:58px; height:58px; flex-basis:58px; }
+            .cnhy-brand-logo img { width:53px; height:53px; }
+            .cnhy-brand-text strong { font-size:14px; }
+            .cnhy-brand-text small { font-size:11px; }
+            .cnhy-menu-toggle { display:inline-flex; }
+            .cnhy-nav-list { position:fixed; top:0; bottom:0; inset-inline-start:0; width:min(88vw,350px); flex-direction:column; align-items:stretch; justify-content:flex-start; padding:96px 18px 18px; background:#fff; color:var(--cnhy-ink); box-shadow:var(--cnhy-shadow); transform:translateX(-105%); transition:.25s ease; z-index:1030; overflow:auto; }
+            body.cnhy-menu-open .cnhy-nav-list { transform:translateX(0); }
+            .cnhy-nav-item a { min-height:48px; border-radius:15px; padding:0 14px; }
+            .cnhy-footer-grid { grid-template-columns:1fr; }
+        }
+        @media (max-width:575.98px) {
+            :root { --cnhy-container:calc(100vw - 24px); }
+            .cnhy-header-inner { gap:10px; }
+            .cnhy-brand-text strong { max-width:170px; }
+            .cnhy-lang-button { min-height:40px; padding:0 12px; }
+            .cnhy-section-title { align-items:flex-start; flex-direction:column; }
+        }
+
+
+        /* Correctif CNHY mobile menu v1 : offcanvas complet, lisible et stable */
+        .cnhy-mobile-menu-head { display:none; }
+        @media (max-width:991.98px) {
+            body.cnhy-menu-open {
+                overflow:hidden;
+                overscroll-behavior:contain;
+                touch-action:none;
+            }
+            body.cnhy-menu-open .cnhy-site-header {
+                z-index:1060;
+            }
+            .cnhy-mobile-backdrop {
+                position:fixed !important;
+                inset:0 !important;
+                width:100vw !important;
+                height:100dvh !important;
+                background:rgba(6,28,16,.46) !important;
+                z-index:1040 !important;
+                backdrop-filter:blur(3px) !important;
+                -webkit-backdrop-filter:blur(3px) !important;
+            }
+            .cnhy-mobile-backdrop.is-visible { display:block !important; }
+            .cnhy-nav-list {
+                position:fixed !important;
+                inset-block-start:0 !important;
+                inset-block-end:auto !important;
+                inset-inline-start:0 !important;
+                width:min(88vw, 390px) !important;
+                max-width:min(88vw, 390px) !important;
+                height:100dvh !important;
+                min-height:100dvh !important;
+                max-height:100dvh !important;
+                display:flex !important;
+                flex-direction:column !important;
+                align-items:stretch !important;
+                justify-content:flex-start !important;
+                gap:8px !important;
+                padding:calc(env(safe-area-inset-top, 0px) + 16px) 18px calc(env(safe-area-inset-bottom, 0px) + 20px) !important;
+                margin:0 !important;
+                background:linear-gradient(180deg,#ffffff 0%,#f8fcf7 100%) !important;
+                border-inline-end:1px solid rgba(16,32,25,.10) !important;
+                border-radius:0 26px 26px 0 !important;
+                color:var(--cnhy-ink) !important;
+                box-shadow:26px 0 70px rgba(7,36,19,.22) !important;
+                transform:translate3d(-110%,0,0) !important;
+                transition:transform .26s ease !important;
+                z-index:1055 !important;
+                overflow-y:auto !important;
+                overflow-x:hidden !important;
+                -webkit-overflow-scrolling:touch !important;
+            }
+            body.cnhy-menu-open .cnhy-nav-list {
+                transform:translate3d(0,0,0) !important;
+            }
+            .cnhy-mobile-menu-head {
+                display:flex !important;
+                align-items:center !important;
+                justify-content:space-between !important;
+                gap:12px !important;
+                min-height:54px !important;
+                padding:0 4px 10px !important;
+                margin:0 0 4px !important;
+                border-bottom:1px solid rgba(16,32,25,.08) !important;
+            }
+            .cnhy-mobile-menu-head span {
+                color:var(--cnhy-primary-dark) !important;
+                font-weight:950 !important;
+                font-size:18px !important;
+            }
+            .cnhy-mobile-menu-head button {
+                width:42px !important;
+                height:42px !important;
+                display:inline-flex !important;
+                align-items:center !important;
+                justify-content:center !important;
+                border:0 !important;
+                border-radius:15px !important;
+                color:var(--cnhy-primary-dark) !important;
+                background:var(--cnhy-primary-soft) !important;
+            }
+            .cnhy-nav-item { width:100% !important; }
+            .cnhy-nav-item a {
+                width:100% !important;
+                min-height:54px !important;
+                display:flex !important;
+                align-items:center !important;
+                justify-content:flex-start !important;
+                padding:0 16px !important;
+                border-radius:17px !important;
+                color:#21362a !important;
+                background:transparent !important;
+                font-size:16px !important;
+                font-weight:950 !important;
+                line-height:1.25 !important;
+                white-space:normal !important;
+                box-shadow:none !important;
+            }
+            .cnhy-nav-item a:hover {
+                background:var(--cnhy-primary-soft) !important;
+                color:var(--cnhy-primary-dark) !important;
+            }
+            .cnhy-nav-item a.is-active {
+                color:#76550d !important;
+                background:linear-gradient(135deg,rgba(215,167,36,.18),rgba(255,255,255,.88)) !important;
+                border:1px solid rgba(215,167,36,.22) !important;
+                box-shadow:0 10px 24px rgba(215,167,36,.09) !important;
+            }
+            .cnhy-header-actions {
+                position:relative !important;
+                z-index:1030 !important;
+            }
+            .cnhy-lang-menu {
+                z-index:1070 !important;
+            }
+        }
+        @media (max-width:575.98px) {
+            .cnhy-nav-list {
+                width:min(84vw, 360px) !important;
+                max-width:min(84vw, 360px) !important;
+                padding-inline:16px !important;
+                border-radius:0 24px 24px 0 !important;
+            }
+            .cnhy-nav-item a {
+                min-height:52px !important;
+                font-size:15px !important;
+            }
+        }
+
+    </style>
+    <style>
+    .cnhy-about-page { overflow:hidden; }
+    .cnhy-about-hero { position:relative; padding:34px 0 44px; background:radial-gradient(circle at 12% 20%, rgba(103,181,60,.18), transparent 34%), radial-gradient(circle at 92% 24%, rgba(202,161,58,.16), transparent 28%), linear-gradient(180deg,#f7fbf4 0%,#ffffff 100%); }
+    .cnhy-about-hero::after { content:""; position:absolute; inset:auto -120px -140px auto; width:360px; height:360px; border-radius:50%; background:rgba(224,0,22,.05); pointer-events:none; }
+    .cnhy-about-hero-inner { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:32px; align-items:center; }
+    .cnhy-breadcrumb { display:flex; align-items:center; gap:8px; color:var(--cnhy-muted); font-size:14px; font-weight:800; margin-bottom:12px; }
+    .cnhy-breadcrumb a { color:var(--cnhy-primary-dark); }
+    .cnhy-about-kicker { display:inline-flex; align-items:center; gap:10px; color:var(--cnhy-primary); font-size:12px; font-weight:950; text-transform:uppercase; letter-spacing:.08em; }
+    .cnhy-about-kicker::before { content:""; width:28px; height:4px; border-radius:999px; background:linear-gradient(90deg,var(--cnhy-primary),var(--cnhy-gold)); }
+    .cnhy-about-hero h1 { max-width:780px; margin:12px 0; color:var(--cnhy-ink); font-size:clamp(34px,5vw,62px); line-height:.98; font-weight:950; letter-spacing:-.04em; }
+    .cnhy-about-hero p { max-width:760px; margin:0; color:var(--cnhy-muted); font-size:18px; }
+    .cnhy-about-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    .cnhy-about-logo-card { position:relative; min-height:280px; display:grid; place-items:center; }
+    .cnhy-logo-orbit { position:relative; width:230px; height:230px; display:grid; place-items:center; border-radius:50%; background:#fff; box-shadow:0 28px 70px rgba(12,75,42,.16); }
+    .cnhy-logo-orbit::before, .cnhy-logo-orbit::after { content:""; position:absolute; border-radius:50%; border:1px solid rgba(32,133,66,.18); }
+    .cnhy-logo-orbit::before { inset:-22px; }
+    .cnhy-logo-orbit::after { inset:-44px; border-color:rgba(202,161,58,.18); }
+    .cnhy-logo-orbit img { width:180px; height:180px; object-fit:contain; }
+    .cnhy-about-section { padding:36px 0; }
+    .cnhy-about-soft { background:linear-gradient(180deg,rgba(32,133,66,.055),rgba(255,255,255,0)); }
+    .cnhy-about-presentation-grid { display:grid; grid-template-columns:390px minmax(0,1fr); gap:24px; align-items:stretch; }
+    .cnhy-about-visual { overflow:hidden; min-height:420px; background:linear-gradient(135deg,rgba(32,133,66,.08),rgba(202,161,58,.08)); }
+    .cnhy-about-visual img { width:100%; height:100%; min-height:420px; object-fit:cover; display:block; }
+    .cnhy-about-text, .cnhy-director-message { padding:30px; }
+    .cnhy-about-text h2, .cnhy-director-message h2 { margin:10px 0 16px; font-size:clamp(26px,3vw,42px); line-height:1.08; font-weight:950; color:var(--cnhy-ink); }
+    .cnhy-rich-content { color:#263a2f; font-size:16px; line-height:1.9; }
+    .cnhy-rich-content :where(p, ul, ol) { margin-bottom:14px; }
+    .cnhy-rich-content :where(h1,h2,h3,h4) { color:var(--cnhy-primary-dark); font-weight:950; margin:18px 0 10px; }
+    .cnhy-rich-content ul { padding-inline-start:22px; }
+    .cnhy-rich-content img { border-radius:18px; box-shadow:0 16px 34px rgba(12,75,42,.10); }
+    .cnhy-missions-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .cnhy-mission-card { display:flex; gap:16px; align-items:flex-start; padding:18px; transition:.2s ease; }
+    .cnhy-mission-card:hover { transform:translateY(-3px); box-shadow:0 20px 52px rgba(12,75,42,.12); }
+    .cnhy-mission-card > span { flex:0 0 48px; width:48px; height:48px; display:grid; place-items:center; border-radius:16px; background:linear-gradient(135deg,var(--cnhy-primary),var(--cnhy-primary-dark)); color:#fff; font-weight:950; }
+    .cnhy-mission-card strong { display:block; color:var(--cnhy-gold); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .cnhy-mission-card p { margin:4px 0 0; color:#30463a; font-weight:700; }
+    .cnhy-director-grid { display:grid; grid-template-columns:310px minmax(0,1fr); gap:24px; align-items:start; }
+    .cnhy-director-profile { padding:20px; text-align:center; position:sticky; top:105px; }
+    .cnhy-director-profile img { width:100%; aspect-ratio:4/4.4; object-fit:cover; border-radius:22px; background:#eef6ee; }
+    .cnhy-director-profile h2 { margin:16px 0 8px; font-size:22px; line-height:1.15; font-weight:950; color:var(--cnhy-ink); }
+    .cnhy-director-profile p { margin:0; color:var(--cnhy-muted); font-weight:700; }
+    .cnhy-directors-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .cnhy-director-mini { padding:14px; display:flex; gap:12px; align-items:center; }
+    .cnhy-director-mini img { width:64px; height:64px; border-radius:18px; object-fit:cover; background:#eef6ee; }
+    .cnhy-director-mini strong { display:block; color:var(--cnhy-ink); line-height:1.2; font-weight:950; }
+    .cnhy-director-mini span { display:block; margin-top:4px; color:var(--cnhy-muted); font-size:12px; font-weight:800; }
+    .cnhy-empty-text, .cnhy-empty-block { color:var(--cnhy-muted); font-weight:700; }
+    .cnhy-empty-block { padding:22px; }
+    .cnhy-about-rtl .cnhy-about-kicker::before { order:2; }
+    .cnhy-about-rtl .cnhy-mission-card { text-align:right; }
+    @media (max-width:1199.98px) {
+        .cnhy-about-hero-inner, .cnhy-about-presentation-grid, .cnhy-director-grid { grid-template-columns:1fr; }
+        .cnhy-about-logo-card { min-height:210px; }
+        .cnhy-director-profile { position:relative; top:auto; display:grid; grid-template-columns:180px minmax(0,1fr); align-items:center; gap:18px; text-align:start; }
+        .cnhy-director-profile img { aspect-ratio:1; }
+        .cnhy-directors-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:767.98px) {
+        .cnhy-about-hero { padding:24px 0 28px; }
+        .cnhy-about-hero-inner { gap:14px; }
+        .cnhy-about-logo-card { display:none; }
+        .cnhy-about-hero h1 { font-size:38px; }
+        .cnhy-about-hero p { font-size:16px; }
+        .cnhy-about-section { padding:24px 0; }
+        .cnhy-about-visual, .cnhy-about-visual img { min-height:260px; }
+        .cnhy-about-text, .cnhy-director-message { padding:22px; }
+        .cnhy-missions-grid, .cnhy-directors-row { grid-template-columns:1fr; }
+        .cnhy-director-profile { grid-template-columns:1fr; text-align:center; }
+        .cnhy-director-profile img { max-width:230px; margin-inline:auto; }
+    }
+</style>
+</head>
+<body class="cnhy-public cnhy-en cnhy-ltr"><a href="https://cnhy.mr/cdn-cgi/content?id=M2T2jd0YvOfOYOyKDXpfbrOEpNcMnouso6cwvDTRxkg-1796392765.9529724-1.2.1.1-M92Mi9uy5wnJ4rCHKmcNyTlkvQyL1y3gq.QjNDnV1jD1aQSetefcA1NVYspCzvpj" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="cnhy-mobile-backdrop" data-cnhy-menu-close></div>
+
+    <header class="cnhy-site-header">
+        <div class="cnhy-topbar">
+            <div class="cnhy-topbar-inner">
+                <strong>Official portal of the National Hydrocarbons Commission</strong>
+                <div class="cnhy-topbar-links">
+                    <a href="/cdn-cgi/l/email-protection#d2b1bdbca6b3b1a692b1bcbaabfcbfa0"><i class="fa-regular fa-envelope"></i> <span class="__cf_email__" data-cfemail="b9dad6d7cdd8dacdf9dad7d1c097d4cb">[email&#160;protected]</span></a>                    <a href="tel:45244527"><i class="fa-solid fa-phone"></i> 45 24 45 27</a>                </div>
+            </div>
+        </div>
+        <div class="cnhy-header-main">
+            <div class="cnhy-header-inner">
+                <a href="https://cnhy.mr/en" class="cnhy-brand" aria-label="CNHY">
+                    <span class="cnhy-brand-logo"><img src="https://cnhy.mr/assets/img/logo_cnhy.webp" alt="CNHY" width="68" height="68" fetchpriority="high"></span>
+                    <span class="cnhy-brand-text"><strong>National Hydrocarbons Commission</strong><small>CNHY · Mauritania</small></span>
+                </a>
+
+                <nav class="cnhy-nav" aria-label="Navigation principale">
+                    <ul id="cnhy-main-menu" class="cnhy-nav-list">
+                        <li class="cnhy-mobile-menu-head"><span>Menu</span><button type="button" data-cnhy-menu-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></li>
+
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/en" class="">Home</a></li>
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/about/en" class="is-active">About</a></li>
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/actus/en" class="">News</a></li>
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/video/en" class="">Videos</a></li>
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/notice/en" class="">Notices & Publications</a></li>
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/question/en" class="">FAQ</a></li>
+                        <li class="cnhy-nav-item"><a href="https://cnhy.mr/contact/en" class="">Contacts</a></li>
+                    </ul>
+                </nav>
+
+                <div class="cnhy-header-actions">
+                    <button class="cnhy-menu-toggle" type="button" data-cnhy-menu-toggle aria-expanded="false" aria-controls="cnhy-main-menu" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+                    <div class="cnhy-lang" data-cnhy-lang>
+                        <button class="cnhy-lang-button" type="button" data-cnhy-lang-toggle aria-expanded="false"><i class="fa-solid fa-globe"></i><span>EN</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="cnhy-lang-menu">
+                            <a href="https://cnhy.mr/lang/fr">Français</a>
+                            <a href="https://cnhy.mr/lang/ar">العربية</a>
+                            <a href="https://cnhy.mr/lang/en">English</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="cnhy-main">
+        
+<main class="cnhy-about-page" dir="ltr">
+    <section class="cnhy-about-hero">
+        <div class="cnhy-container cnhy-about-hero-inner">
+            <div class="cnhy-about-hero-content">
+                <nav class="cnhy-breadcrumb" aria-label="Breadcrumb">
+                    <a href="https://cnhy.mr/en">Home</a>
+                    <span>/</span>
+                    <strong>About</strong>
+                </nav>
+                <span class="cnhy-about-kicker">National Hydrocarbons Commission</span>
+                <h1>About CNHY</h1>
+                <p>The National Hydrocarbons Commission supports the development, regulation and strategic promotion of Mauritania’s hydrocarbons sector.</p>
+                <div class="cnhy-about-actions">
+                    <a href="#missions" class="cnhy-btn cnhy-btn-primary">Discover our missions</a>
+                    <a href="#message-president" class="cnhy-btn cnhy-btn-light">President’s message</a>
+                </div>
+            </div>
+            <div class="cnhy-about-logo-card" aria-hidden="true">
+                <div class="cnhy-logo-orbit">
+                    <img src="https://cnhy.mr/assets/img/logo_cnhy.webp" onerror="this.onerror=null;this.src='https://cnhy.mr/assets/img/logo_cnhy.png'" alt="CNHY">
+                </div>
+                <span></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cnhy-about-section">
+        <div class="cnhy-container cnhy-about-presentation-grid">
+            <figure class="cnhy-about-visual cnhy-card">
+                <img src="https://cnhy.mr/assets/img/logo_cnhy.webp" alt="CNHY illustration" loading="lazy">
+            </figure>
+            <article class="cnhy-about-text cnhy-card">
+                <span class="cnhy-about-kicker">Overview</span>
+                <h2>CNHY at a glance</h2>
+                                    <div class="cnhy-rich-content">
+                        <p>The National Hydrocarbons Commission (CNHY) was established to enhance governance, transparency and efficiency in Mauritania’s hydrocarbons sector. Operating under the supervision of the Ministry of Petroleum, Mines and Energy, it oversees regulatory frameworks, licensing, and monitoring of upstream and downstream activities. It ensures that hydrocarbon resource development contributes sustainably to economic growth, environmental protection and the welfare of the population.</p>
+                    </div>
+                            </article>
+        </div>
+    </section>
+
+    <section class="cnhy-about-section cnhy-about-soft" id="missions">
+        <div class="cnhy-container">
+            <div class="cnhy-section-title">
+                <div>
+                    <span>Missions</span>
+                    <h2>Our missions</h2>
+                </div>
+            </div>
+                            <div class="cnhy-missions-grid">
+                                                                                                <article class="cnhy-mission-card cnhy-card">
+                                <span>01</span>
+                                <div>
+                                    <strong>Mission</strong>
+                                    <p>Ensure regulatory compliance of hydrocarbon exploration, production and distribution activities under national law.</p>
+                                </div>
+                            </article>
+                                                                                                                        <article class="cnhy-mission-card cnhy-card">
+                                <span>02</span>
+                                <div>
+                                    <strong>Mission</strong>
+                                    <p>Guarantee transparency and fairness in the granting of licenses, permits and contracts related to hydrocarbons.</p>
+                                </div>
+                            </article>
+                                                                                                                        <article class="cnhy-mission-card cnhy-card">
+                                <span>03</span>
+                                <div>
+                                    <strong>Mission</strong>
+                                    <p>Monitor and control operators’ commitments in the sector, notably regarding production, storage and importation of petroleum products.</p>
+                                </div>
+                            </article>
+                                                                                                                        <article class="cnhy-mission-card cnhy-card">
+                                <span>04</span>
+                                <div>
+                                    <strong>Mission</strong>
+                                    <p>Foster local development and integrate Mauritania into hydrocarbons value chains while building national capacities.</p>
+                                </div>
+                            </article>
+                                                                                                                        <article class="cnhy-mission-card cnhy-card">
+                                <span>05</span>
+                                <div>
+                                    <strong>Mission</strong>
+                                    <p>Safeguard environmental protection and industrial safety across all phases of hydrocarbon operations.</p>
+                                </div>
+                            </article>
+                                                                                                                        <article class="cnhy-mission-card cnhy-card">
+                                <span>06</span>
+                                <div>
+                                    <strong>Mission</strong>
+                                    <p>Promote responsible and sustainable investments in the sector, and encourage international and regional cooperation.</p>
+                                </div>
+                            </article>
+                                                            </div>
+                    </div>
+    </section>
+
+    <section class="cnhy-about-section" id="message-president">
+        <div class="cnhy-container cnhy-director-grid">
+            <aside class="cnhy-director-profile cnhy-card">
+                <img src="https://assets.cnhy.mr/institution/presidents/IMG-20240131-WA0155.jpg" alt="Ahmedou Hademine JELVOUNE" loading="lazy">
+                <h2>Ahmedou Hademine JELVOUNE</h2>
+                                    <p><strong>Period</strong><br>31/12/2024 — Today</p>
+                            </aside>
+            <article class="cnhy-director-message cnhy-card">
+                <span class="cnhy-about-kicker">Institutional message</span>
+                <h2>Message from the President</h2>
+                                    <div class="cnhy-rich-content">
+                        <p>Dear visitors,</p><p> On behalf of the National Hydrocarbons Commission (CNHY), it is my pleasure to welcome you to our official portal.</p><p> The hydrocarbons sector represents a strategic opportunity for Mauritania — to harness our natural resources, generate sustainable revenues, create jobs, and contribute actively to the nation’s social and economic development.</p><p> Our mission is to ensure that this dynamic evolves within a framework of transparency, responsibility and environmental protection.</p><p> The CNHY is committed to upholding the highest standards of governance, strengthening national capacities, fostering strategic partnerships and promoting innovation across the energy sector.</p><p> We are aware that the challenge is multidimensional : to develop resources while safeguarding the environment, to attract investment while protecting the interests of the nation and its citizens.</p><p> We place great importance on stakeholder participation, reliable information dissemination, and the integration of sustainability principles in all our initiatives.</p><p> In collaboration with operators, authorities and local communities, we strive to make the hydrocarbons industry a driver of inclusive and sustainable growth.</p><p> We thank you for your interest in our institution and invite you to explore this website to learn more about our role, achievements and commitments.</p><p>Together, let us build a responsible and prosperous energy future for Mauritania.</p>
+                    </div>
+                            </article>
+        </div>
+    </section>
+
+        </main>
+            </main>
+
+    <footer class="cnhy-footer">
+        <div class="cnhy-footer-top">
+            <div class="cnhy-container cnhy-footer-grid">
+                <div>
+                    <div class="cnhy-footer-brand">
+                        <img src="https://cnhy.mr/assets/img/logo_cnhy.webp" alt="CNHY" width="56" height="56" loading="lazy">
+                        <div><h3>CNHY</h3><p>Commission Nationale des Hydrocarbures</p></div>
+                    </div>
+                    <p><i class="fa-solid fa-location-dot"></i> Zone Sebkha, N° 0008 D</p>                </div>
+                <div>
+                    <h4>Useful links</h4>
+                    <ul class="cnhy-footer-list">
+                                                    <li><a href="https://caravanmr.com/sites/default/files/2021-12/code_des_hydrocarbures_in_english.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Code des Hydrocarbures Bruts – (loi n° 2010-033)</a></li>
+                                                    <li><a href="http://www.msgg.gov.mr/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Journal officiel de la République Islamique de Mauritanie</a></li>
+                                                    <li><a href="https://energies-petrole.gov.mr/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ministère du Pétrole, des Mines et de l’Énergie</a></li>
+                                                    <li><a href="https://eiti.org/countries/mauritania" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Organisation « Extractive Industries Transparency Initiative » (EITI) – Mauritanie</a></li>
+                                                    <li><a href="https://procedures.gov.mr/fr/procedures/categorie/81" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Portail des Procédures et Formalités Administratives</a></li>
+                                            </ul>
+                </div>
+                <div>
+                    <h4>Contacts</h4>
+                    <ul class="cnhy-footer-list">
+                                                                                <li><a href="tel:45244527"><i class="fa-solid fa-phone"></i> 45 24 45 27</a></li>
+                                                                            <li><a href="/cdn-cgi/l/email-protection#74171b1a0015170034171a1c0d5a1906"><i class="fa-solid fa-envelope"></i> <span class="__cf_email__" data-cfemail="a2c1cdccd6c3c1d6e2c1cccadb8ccfd0">[email&#160;protected]</span></a></li>
+                                            </ul>
+                </div>
+                <div>
+                    <h4>Follow us</h4>
+                    <div class="cnhy-socials">
+                                                                                    <a href="https://www.facebook.com/cnhy.mr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                                                                                                                                                                                                                                                                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="cnhy-footer-bottom"><div class="cnhy-container">All rights reserved © 2026</div></div>
+    </footer>
+
+    <button class="cnhy-return-top" type="button" data-cnhy-return-top aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></button>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cnhy.mr/assets/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const body = document.body;
+            const toggle = document.querySelector('[data-cnhy-menu-toggle]');
+            const closeItems = document.querySelectorAll('[data-cnhy-menu-close], .cnhy-nav-item a');
+            const lang = document.querySelector('[data-cnhy-lang]');
+            const langToggle = document.querySelector('[data-cnhy-lang-toggle]');
+            const topBtn = document.querySelector('[data-cnhy-return-top]');
+            function closeMenu() { body.classList.remove('cnhy-menu-open'); toggle?.setAttribute('aria-expanded', 'false'); document.querySelector('[data-cnhy-menu-close]')?.classList.remove('is-visible'); }
+            toggle?.addEventListener('click', function () { const open = !body.classList.contains('cnhy-menu-open'); body.classList.toggle('cnhy-menu-open', open); this.setAttribute('aria-expanded', open ? 'true' : 'false'); document.querySelector('[data-cnhy-menu-close]')?.classList.toggle('is-visible', open); });
+            closeItems.forEach(item => item.addEventListener('click', closeMenu));
+            langToggle?.addEventListener('click', function (event) { event.stopPropagation(); const open = !lang.classList.contains('is-open'); lang.classList.toggle('is-open', open); this.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+            document.addEventListener('click', function () { lang?.classList.remove('is-open'); langToggle?.setAttribute('aria-expanded', 'false'); });
+            document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenu(); });
+            window.addEventListener('resize', function () { if (window.innerWidth > 991) closeMenu(); }, { passive:true });
+            window.addEventListener('scroll', function () { topBtn?.classList.toggle('is-visible', window.scrollY > 420); }, { passive:true });
+            topBtn?.addEventListener('click', function () { window.scrollTo({ top:0, behavior:'smooth' }); });
+        });
+    </script>
+    <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64b54e33eab453a',t:'MTc5NjM5Mjc2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64b54e33eab453a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f3f4d45e82154cb8928cdc3aa705eec5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

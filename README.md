@@ -6,7 +6,7 @@ It has three parts:
 
 - **The assistant** (`.claude/`, `CLAUDE.md`): the instructions that tell Claude how to do each research step and which rules it may never break.
 - **The studies** (`unfccc/`, and later others): one folder per study, holding everything needed to see how its results were made: the brief, the code, the data, the decisions and the outputs.
-- **The shared library** (`literature/`, `.claude/docs/`): the sources and the writing guidance, which every study draws on.
+- **The shared tools** (`src/`, `.claude/docs/`): the code that builds each study's source library, and the writing guidance, which every study draws on. Each study keeps its own sources in `<study>/literature/`.
 
 ## Two ways to use it
 
@@ -57,13 +57,14 @@ If you rewrite the proposal or the report, send your version back as it is. Clau
 
 ```
 CLAUDE.md        the assistant's standing rules
-.claude/         the assistant's skills, helpers and safeguards, and its own guidance in docs/
+.claude/         the assistant's skills, helpers and safeguards, the template for a new study, and its own guidance in docs/
                  (governance, evidence standards, starting a new study, setting up the
                  connection, and how TI writes)
-unfccc/          a study (one folder per study): its code, data, documents and outputs
-literature/      the source library and the tools that build it, shared across studies
-templates/       the empty starting point for a new study
-mcp_server/      the read-only connection that lets the Claude app read and search this workspace
+unfccc/          a study (one folder per study): its code, data, sources (literature/), documents and outputs
+eia/             a second study
+src/             the shared tools: rag/ (the literature libraries), web/ (web search and page fetch),
+                 research_mcp/ (the read-only connection that lets the Claude app read and search this workspace)
+tests/           the checks for everything in src/
 .claude/skills/run-evals/           tests of the assistant itself: made-up cases with known errors, the scorer, saved results
 pyproject.toml, uv.lock   the Python packages the code needs, and their exact versions
 ```
@@ -72,11 +73,11 @@ A study folder is self-contained on purpose. The code that collected, cleaned an
 
 ### The assistant
 
-`literature/README.md` lists what is in each folder, what is kept in git and how to rebuild the parts that can be rebuilt.
+`.claude/docs/architecture.md` lists what is in each folder and what is kept in git.
 
 The library is built in separate stages, so that a problem can be traced to the stage that caused it: **finding** candidates (references inside sources, a catalogue search, a web search); **screening** each one in or out, with a reason; **downloading** only what was screened in and approved; **reading** each source into a record whose quotes are checked against the source text; and **comparing** the sources in the literature review. A candidate is never treated as a source until it has been screened and read. The tiers used to order the reading show how much attention a source has received, not how well it fits the question.
 
-**`literature/src/rag/`: the literature tools.** Ordinary Python, with no AI in it. They belong to the library, not to any one study, so every study uses the same ones. Claude runs them for you.
+**`src/rag/`: the literature tools.** Ordinary Python, with no AI in it. They belong to the library, not to any one study, so every study uses the same ones. Claude runs them for you.
 
 | File | What it does |
 |---|---|
@@ -135,7 +136,7 @@ Ordinary Python, with no AI in it. It does the jobs that must give the same answ
 
 **Running the cleaning step**: `uv run python -m cleaning.clean` cleans the participant list, builds the organisation table and writes the cleaning log. `uv run python -m cleaning.clean csv` copies the raw workbook into one viewable table.
 
-**`unfccc/tests/`**: one file of checks per module above. They are run after any change to the code, together with the checks in `literature/tests/`.
+**`unfccc/tests/`**: one file of checks per module above. They are run after any change to the code, together with the checks in `tests/`.
 
 ## How a result can be traced
 
@@ -214,6 +215,6 @@ Planned changes that address these points are listed in section 10 of `unfccc/do
 
 ## Studies
 
-Each top-level folder holds its own code beside what that code produces: the literature tools in `literature/src/`, a study's cleaning and analysis in `<study>/src/`. A new study gets its own folder with the same layout, started from the empty template in `templates/project-template/` and never by copying another study's folder. It uses the literature tools as they are. It may reuse the process; it does not inherit another study's definitions, thresholds, classifications or conclusions unless they are reviewed and approved for it.
+Each top-level folder holds its own code beside what that code produces: the shared tools in `src/`, a study's cleaning and analysis in `<study>/src/`. A new study gets its own folder with the same layout, started from the empty template in `.claude/templates/project-template/` and never by copying another study's folder. It uses the literature tools as they are. It may reuse the process; it does not inherit another study's definitions, thresholds, classifications or conclusions unless they are reviewed and approved for it.
 
 - `unfccc/`: business and fossil fuel presence in country delegations at COP31. Start with `unfccc/docs/technical-requirements.md`. Status on 24 November 2026: the data are cleaned, the literature search is part done, and a second draft of the research proposal is being prepared for the lead researcher. No codebook has been written and nothing has been classified.

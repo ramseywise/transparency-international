@@ -1,0 +1,160 @@
+{
+ "id": "doi-10-1007-s11558-022-09470-4",
+ "citation": {
+  "authors": [
+   "Federica Genovese",
+   "Richard J. McAlexander",
+   "Johannes Urpelainen"
+  ],
+  "year": 2023,
+  "title": "Institutional roots of international alliances: Party groupings and position similarity at global climate negotiations",
+  "venue_or_publisher": "Review of International Organizations 18, 329-359 (published online 1 Aug 2022; issue April 2023)",
+  "doi_or_url": "https://doi.org/10.1007/s11558-022-09470-4",
+  "type": "journal article",
+  "peer_reviewed": "yes"
+ },
+ "question": "How alliances formed around UNFCCC negotiation groups (coalitions) affect countries' positions. It tests whether members of economically similar groups, and groups with shared climate vulnerability, make more similar statements.",
+ "data": "UNFCCC high-level statements by countries, 2010-2016, retrieved from unfccc.int/submissions_and_statements (Notes). Number of statements and countries is not stated in the text available. Covariates include the Global Climate Risk Index (Kreft et al. 2013), shared geography (CShapes) and Annex 1 status. Only the abstract, notes, references and metadata are accessible, because the page is a paywalled preview. The body text, figures and appendix are missing.",
+ "method": "Text-as-data. Statements are turned into document vectors with doc2vec (word embeddings), and cosine similarity is computed for each pair of countries (dyads). Dyadic regressions then relate similarity to shared membership of Party groupings, classified as 'homogenous' or 'mixed' groups by economic and Annex metrics, and to differences in vulnerability. A topic model (LDA) and a train/test forecasting check are in the appendix. Wordfish and Naive Bayes are mentioned as alternatives. Details beyond this are not available from the accessible text.",
+ "definitions": [
+  {
+   "term": "coalitions",
+   "definition": "Groups of countries that share some similar preferences and voluntarily ally to enhance their interests in a multilateral negotiation.",
+   "quote": "We refer here to coalitions as groups of countries that share some similar preferences and thus voluntarily ally in order to enhance their interests in a multilateral negotiation.",
+   "page": null
+  },
+  {
+   "term": "similar statements (as proxy for position)",
+   "definition": "Statements that touch on more similar topics, and so are more likely to suggest similar positions. The authors acknowledge that this may capture common salience rather than exact preference.",
+   "quote": "By similar statements we intend statements that touch on more similar topics, and therefore are more likely to suggest similar positions.",
+   "page": null
+  },
+  {
+   "term": "vulnerability",
+   "definition": "The tendency to be damaged by climate change and related events, not mere exposure. Resilience is its opposite.",
+   "quote": "we intend vulnerability as the tendency to be damaged by climate change and climate-related events, and thus not simply being exposed to potential climate risks.",
+   "page": null
+  },
+  {
+   "term": "homogenous vs mixed negotiation group",
+   "definition": "Groups are classed by listed economic metrics. The LMDC is coded 'homogenous' because it contains only Non-Annex 1/developing countries, unlike Castro (2020), who treats it as heterogeneous (emerging economies, oil-dependent monarchies, poor countries).",
+   "quote": "In our coding we keep this as ‘homogenous’ because it includes only Non-Annex 1/developing countries",
+   "page": null
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "country position / interest at the UNFCCC",
+   "indicator": "Similarity (cosine, doc2vec) of the topics in a country's high-level statements at COPs, 2010-2016. The authors assume statements reveal genuine domestic priorities and are neither purely strategic nor pure posturing.",
+   "quote": "We assume that these statements reveal genuine information on the issues that are more pressing to the governments’ domestic audiences.",
+   "page": null
+  },
+  {
+   "concept": "coalition membership",
+   "indicator": "Official UNFCCC Party groupings, taken from the unfccc.int party-groupings page (checked 26 Sept 2020). Overlapping memberships were not entered together as dummies because of collinearity.",
+   "quote": "including these groups in the fashion of dummy variables in a regression framework would induce collinearity.",
+   "page": null
+  },
+  {
+   "concept": "climate vulnerability",
+   "indicator": "Difference in Global Climate Risk Index (CRI) scores between two countries (Kreft et al. 2013, cited in the references).",
+   "quote": "The p-value for the interaction between CRI Difference and non-Annex 1 dyad is 0.6",
+   "page": null
+  },
+  {
+   "concept": "validity of high-level statements",
+   "indicator": "A UN statement is quoted to justify using them: they 'provide a reasonable bell weather of the priorities of different states'.",
+   "quote": "provide a reasonable bell weather of the priorities of different states.",
+   "page": null
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Members of economically more homogenous negotiation blocs make more similar statements. More vulnerable countries also share themes, but the effect is amplified only in small, uniform groups.",
+   "quote": "We find that states in more economically homogenous negotiation blocs share more similar national statements.",
+   "page": null
+  },
+  {
+   "claim": "Statement similarity cuts across the Annex 1 / Non-Annex 1 divide. For example, India's statements are as similar to Singapore's and Namibia's as to Denmark's and Switzerland's.",
+   "quote": "India’s statements are as similar to statements by Singapore and Namibia as to the speeches by Denmark and Switzerland.",
+   "page": null
+  },
+  {
+   "claim": "Anecdotal evidence that some members lead framing within a group. In the Umbrella Group, Canada and Australia have found it easy to convince members how to frame issues. Some groups have also built momentum for issues, such as the AOSIS-EU informal bloc.",
+   "quote": "Canada and Australia have had an easy time convincing coalition members on how to frame issues for the group",
+   "page": null
+  },
+  {
+   "claim": "The authors say existing position studies often hand-code positions from texts or are automated only for case studies. Their measure covers a universal sample of countries.",
+   "quote": "many of these works deductively hand code positions from texts",
+   "page": null
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Statement similarity measures common topics and salience, not exact preference. Governments may discuss the same topics while taking different positions.",
+   "stated_by_authors": true,
+   "quote": "governments may choose to talk about the same topics in different veins, hence possibly indicating different positions.",
+   "page": null
+  },
+  {
+   "point": "Some scholars doubt that high-level statements are useful for studying UNFCCC politics.",
+   "stated_by_authors": true,
+   "quote": "some scholars have shed some doubt of the usefulness of the high-level statements to study political patterns at the UNFCCC",
+   "page": null
+  },
+  {
+   "point": "Data are pooled over 2010-2016 although coalitions can evolve or die.",
+   "stated_by_authors": true,
+   "quote": "pooling the data over time is warranted by the fact that our time period (2010–2016) is not long",
+   "page": null
+  },
+  {
+   "point": "The record is a paywalled preview, so the data description, results, figures and appendix could not be read. Every claim above comes from the abstract and endnotes. The text contains subscription and purchase boilerplate only, with no instructions to a reader.",
+   "stated_by_authors": false,
+   "quote": "This is a preview of subscription content, log in via an institution to check access.",
+   "page": null,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "UNFCCC submissions and statements",
+   "what_it_is": "Source of the high-level statements used (unfccc.int/submissions_and_statements).",
+   "page": null
+  },
+  {
+   "name": "Global Climate Risk Index 2014 (Kreft et al.)",
+   "what_it_is": "Germanwatch index used for vulnerability.",
+   "page": null
+  },
+  {
+   "name": "CShapes dataset (Weidmann et al. 2010)",
+   "what_it_is": "Geography covariate.",
+   "page": null
+  },
+  {
+   "name": "Replication data",
+   "what_it_is": "Available from the corresponding author on request and on the journal webpage.",
+   "page": null
+  },
+  {
+   "name": "Related literature in the reference list",
+   "what_it_is": "Blaxekjaer & Nielsen 2015 (narrative positions of groups); Castro 2020 (text-based coalition positions); Genovese 2014 (bargaining position measures); Tobin et al. 2018 (Paris pledges and groups); Klock et al. 2021 (Coalitions in the climate change negotiations); Carbon Brief, 'The UNFCCC negotiating alliances'.",
+   "page": null
+  }
+ ],
+ "relevant_to": [
+  "Q1",
+  "Q3",
+  "method"
+ ],
+ "pages_read": "Coverage note: whole source (3885 words). All 57 passages were read. The accessible text is the abstract, endnotes and references only, so no page numbers are available and the body is not in the stored text. No further search was run, because the chunk file already holds the whole source. Not covered: the terms consensus, objection, blocking, fossil interest, oil exporter and Earth Negotiations Bulletin do not appear in the readable text, except that OPEC and the LMDC are named as groups. The source says nothing on consensus or objection.",
+ "read_by": {
+  "date": "2026-12-09",
+  "client": "Claude Code",
+  "agent": "source-reader",
+  "model": "sonnet",
+  "study_part": "proceedings"
+ }
+}

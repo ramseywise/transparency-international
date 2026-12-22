@@ -19,6 +19,8 @@ tagged with its library, and says which libraries it could not search.
   uv run python -m rag export                    write processed/screening.json, processed/catalogue.md
   uv run python -m rag check-quotes [ID ...]     every quote in a reading record is in its source
   uv run python -m rag chunks ID [...] [--terms "a" "b"] [--budget N]
+  uv run python -m rag claims                    one search chunk per claim in the reading records
+  uv run python -m rag weaviate [--send] [--replace]   load those chunks into a Weaviate cluster
                                                  passages for the reader; writes processed/reader-picks/
 """
 
@@ -335,6 +337,19 @@ def cmd_chunks(a) -> None:
         print(f"{r['id']}: {r['note']}")
 
 
+def cmd_claims(a) -> None:
+    from rag import claims
+
+    print(json.dumps(claims.write(a.root), ensure_ascii=False))
+
+
+def cmd_weaviate(a) -> None:
+    from rag import weaviate_load
+
+    print(json.dumps(weaviate_load.run([a.root], send=a.send, replace=a.replace),
+                     ensure_ascii=False, indent=1))
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="rag", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -430,6 +445,15 @@ def main(argv=None) -> None:
     s.add_argument("--budget", type=int, default=4000, help="words per source")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_chunks)
+
+    s = sub.add_parser("claims", help="write processed/claims.jsonl from the reading records")
+    s.set_defaults(fn=cmd_claims)
+
+    s = sub.add_parser("weaviate", help="load the claim chunks into a Weaviate cluster")
+    s.add_argument("--send", action="store_true",
+                   help="really upload; without it, only say what would be sent")
+    s.add_argument("--replace", action="store_true", help="delete the collection first")
+    s.set_defaults(fn=cmd_weaviate)
 
     a = p.parse_args(argv)
     if a.cmd == "search" and not a.root and not a.library and len(paths.libraries()) > 1:

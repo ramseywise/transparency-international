@@ -1,0 +1,190 @@
+{
+ "id": "handle-24537",
+ "citation": {
+  "authors": [
+   "Camille Ammoun"
+  ],
+  "year": 2024,
+  "title": "Analysis (COP28 and the 'UAE Consensus'; the file title is 'ANALYSIS CAMILLE AMMOUN')",
+  "venue_or_publisher": "Issam Fares Institute for Public Policy & International Affairs (IFI), American University of Beirut, Beirut, January 2024",
+  "doi_or_url": "http://hdl.handle.net/10938/24537",
+  "type": "policy institute analysis paper (12 pp.)",
+  "peer_reviewed": "unknown"
+ },
+ "question": "Analyses how the COP28 outcome (the 'UAE Consensus') treats fossil fuels. It asks how Gulf oil-producing states (UAE, Saudi Arabia) act in climate diplomacy, and what the final text does and does not achieve on fossil fuels, CCUS and hydrogen.",
+ "data": "No systematic dataset. It uses secondary sources: news reports (Reuters, Guardian, Bloomberg), Climate Action Tracker country ratings, IEA net-zero scenarios, BP statistical review, NGO counts of lobbyists, and the text of the COP28 decision. One informal conversation with an unnamed Arab delegate at COP28 is cited (p.4, fn 3). Period is mainly 2023 (G20 Goa July 2023, COP27, COP28 30 Nov-13 Dec 2023). Source length is 3,540 words.",
+ "method": "Qualitative, descriptive commentary. It sets out a 'trilemma' for GCC oil producers, labels the Gulf states 'persistent blockers' and 'progressing laggers', and reads the wording of paragraph 28 of the COP28 text against the positions reported for Saudi Arabia and others. There is no coding scheme and no draft-to-draft tracing, apart from a remark that earlier text versions had quantitative indicators. It is not an ENB-coded study.",
+ "definitions": [
+  {
+   "term": "persistent blockers / progressing laggers (Gulf states' roles)",
+   "definition": "GCC states are 'laggers' that are decreasing in that status because they cut domestic fossil consumption so they can export more. They remain 'blockers' because they use diplomatic clout in international fora to delay the decline of the fossil fuel market. The paper combines the two into 'persistent blockers' but 'progressing laggers'.",
+   "quote": "by delaying the decline of the market and using their increased diplomatic clout on several international fora, they remain “blockers.” Paradoxically, that makes them “persistent blockers,” but potentially “progressing laggers.”",
+   "page": 4
+  },
+  {
+   "term": "trilemma of oil-producing countries (GCC fossil fuel interest)",
+   "definition": "Three sometimes contradictory objectives: postpone the decline in fossil fuel demand, prepare for alternative technologies, and avoid speeding up those technologies. The paper says every Gulf state decision falls within this triad.",
+   "quote": "Every decision, initiative, or policy taken or developed by an Arab Gulf state falls within this triad of strategic imperatives.",
+   "page": 4
+  },
+  {
+   "term": "UAE Consensus (COP28 outcome)",
+   "definition": "The label the COP28 President gave the outcome. The author contrasts it with the Paris 'Agreement': it acknowledged fossil fuels as part of the problem but set no clear targets.",
+   "quote": "the “Dubai consensus” merely acknowledged that fossil fuels are part of the problem and should be “transitioned away.”",
+   "page": 7
+  },
+  {
+   "term": "transitioning away (para 28(d))",
+   "definition": "Described as consensual wording that avoids the phase-out versus phase-down debate and falls short of a phase-out. The author says it suits producer states because the text also recognises transitional fuels.",
+   "quote": "it avoids the controversial debate between “phase out” versus “phase down” and falls short of the more ambition objective for a “phase out of fossil fuels.”",
+   "page": 7
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "fossil fuel interest of a state",
+   "indicator": "Economic reliance on oil and gas rents; national oil company investment plans (ADNOC capex increase); size of the state's oil and gas production ranking; CAT rating of national policies as 'Critically Insufficient'.",
+   "quote": "the economies of the Gulf Cooperation Council (GCC) are still reliant on their oil and gas rents.",
+   "page": 3
+  },
+  {
+   "concept": "obstruction / blocking by a state",
+   "indicator": "Reported opposition to proposals in a forum (Saudi Arabia, Russia, China, South Africa and Indonesia against the G7 proposal to triple G20 renewable capacity at Goa); press reports of delegations pushing to keep fossil fuel language out (COP27); reported advocacy for particular wording ('fossil fuel emissions' rather than 'fossil fuel production').",
+   "quote": "It was reported that during the negotiations, Saudi Arabia had consistently advocated for the term \"fossil fuel emissions\" rather than \"fossil fuel production\"",
+   "page": 9
+  },
+  {
+   "concept": "obstruction by a state (Russia at COP28)",
+   "indicator": "Asserted without evidence or method in the text.",
+   "quote": "during COP28, Russia operated discreetly but ﬁrmly to obstruct advancements",
+   "page": 10
+  },
+  {
+   "concept": "industry influence at the COP",
+   "indicator": "Counts of accredited participants: 2,456 oil and gas affiliated, 475 carbon capture lobbyists, 160 with climate-denying track records (from NGO and press sources).",
+   "quote": "Despite the presence of 2,456 participants afﬁliated with oil and gas industries, 475 carbon capture lobbyists,30 and 160 representatives with climate-denying track records",
+   "page": 10,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "whose position reached the text (bargaining success)",
+   "indicator": "Comparison of final wording with positions attributed to a state or industry (CCUS paragraph 28(e) after lobbying; 'low-carbon hydrogen' rather than 'green hydrogen'; transitional fuels; reaction of OPEC and the Saudi energy minister to the outcome).",
+   "quote": "the Carbon Capture industry promoting the idea that carbon pollution can be managed and captured had some success as paragraph 28(e) “recognizes the need for accelerating (…) abatement and removal technologies",
+   "page": 8,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "concept": "text weakening between drafts",
+   "indicator": "Absence of quantitative indicators in the final text that earlier versions had (tripling renewables, doubling efficiency).",
+   "quote": "both objectives lack the quantitative indicators that were stated in previous versions of the text.",
+   "page": 8
+  }
+ ],
+ "findings": [
+  {
+   "claim": "The COP28 text includes fossil fuel language for the first time, despite attempts by producers to separate fossil fuel production from mitigation, but it is vague and open to many readings.",
+   "quote": "remains overly consensual and subject to numerous interpretations.",
+   "page": 3
+  },
+  {
+   "claim": "The compromise wording 'transitioning away' replaced the phase-out versus phase-down debate and is suited to producer states.",
+   "quote": "The language debate on fossil fuel phase out versus fossil fuel phase down ﬁnally settled on the mushy phrasing of transitioning away from fossil fuels.",
+   "page": 7
+  },
+  {
+   "claim": "The final text recognises tripling renewables, which Saudi Arabia had blocked at the G20 in July 2023. The G20 leaders' declaration two months later did include the aim, so earlier blocking did not prevent later text.",
+   "quote": "However, two months later, the ﬁnal declaration of the summit did include the group’s will to “pursue and encourage efforts to triple renewable energy capacity globally",
+   "page": 4
+  },
+  {
+   "claim": "Gulf states use other fora (Arab League, OPEC/OPEC+, BRICS, G20) to slow climate action. The author says this is a pattern that also applies at the UNFCCC.",
+   "quote": "GCC representatives use the Arab League meetings to pressure non-oil Arab countries to slow down the announcements and developments related to their mitigation policies.",
+   "page": 4
+  },
+  {
+   "claim": "The coal language repeats COP26 and COP27 wording ('phase down of unabated coal power'). The author expects oil and gas to follow the same path.",
+   "quote": "If oil and gas actors follow a comparable path using the same, and even more sophisticated, dodging strategies, the 1.5°C target will remain out of reach.",
+   "page": 8
+  },
+  {
+   "claim": "The text contains loopholes for producers: transitional fuels, carbon capture and low-carbon hydrogen.",
+   "quote": "The ﬁnal text does indeed include several loopholes as it recognizes the need for transitional fuels, carbon capture and low-carbon hydrogen production.",
+   "page": 10
+  },
+  {
+   "claim": "Producer groups welcomed the outcome. The Saudi energy minister said the phase-out issue was 'buried', and OPEC welcomed the text in a joint statement with other gas exporters. AOSIS said the outcome was insufficient.",
+   "quote": "“the issue of immediate and gradual disposal [of fossil fuels] has been buried,”",
+   "page": 9
+  },
+  {
+   "claim": "The author argues (opinion) that the COP28 presidency's conflict of interest and the low bar meant a lexical advance was counted as a success.",
+   "quote": "this COP28 had set the bar so low that a mere lexical advancement was deemed a success by many participants and commentators.",
+   "page": 7
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Stated: the paper says it rests on 'an informal conversation' with an unnamed Arab delegate for one claim (Arab League pressure). This is unverifiable and anonymous.",
+   "stated_by_authors": true,
+   "quote": "As explained by a member of an Arab delegation at COP28 in an informal conversation with the author.",
+   "page": 4
+  },
+  {
+   "point": "Positions of states in the negotiations rest on press reports (Reuters, Guardian) with 'it was reported' phrasing, not on ENB or the negotiating record. No method for identifying blocking is given. The Russia claim has no source in the text beyond a news link in a footnote.",
+   "stated_by_authors": false,
+   "quote": "It was reported that during the negotiations, Saudi Arabia had consistently advocated",
+   "page": 9
+  },
+  {
+   "point": "Short advocacy-leaning analysis paper with no stated methods section, no stated peer review, and an evaluative tone. The institute disclaimer says the views are the author's alone.",
+   "stated_by_authors": true,
+   "quote": "The views expressed in this document are solely those of the author, and do not necessarily reﬂect the views of the Issam Fares Institute",
+   "page": 2
+  },
+  {
+   "point": "Does not discuss the consensus rule, objections, negotiating groups (Arab Group, LMDC, G77) or group leadership. The Gulf states are discussed as GCC, with only brief mentions of OPEC and AOSIS. The Arab Group is not named. The paper is therefore thin on Q3 and on the consensus rule. No text tracing between drafts beyond one remark.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  },
+  {
+   "point": "No instructions addressed to a reader or AI were found in the text.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Climate Action Tracker country pages (Saudi Arabia, UAE, Australia, India)",
+   "what_it_is": "Country policy ratings used as an indicator of national fossil fuel stance ('Critically Insufficient'). Cited in footnotes, with no ratings table.",
+   "page": 5
+  },
+  {
+   "name": "IEA Net Zero by 2050",
+   "what_it_is": "Scenario report cited for the decline in oil demand",
+   "page": 3
+  },
+  {
+   "name": "CIEL count of 475 carbon capture lobbyists at COP28",
+   "what_it_is": "NGO analysis of COP28 participant lists, cited by footnote only",
+   "page": 11
+  },
+  {
+   "name": "BP Statistical Review of World Energy",
+   "what_it_is": "Source for producer rankings (UAE 7th largest oil producer, Azerbaijan 25th)",
+   "page": 7
+  }
+ ],
+ "relevant_to": [
+  "Q2",
+  "Q1"
+ ],
+ "pages_read": "Chunk file coverage.note: 'whole source (3540 words)'. All 42 passages (pp. 2-12) were read. No full-text search was needed because the chunk file is the whole source. Searched for none beyond reading it all; pages read: 2-12.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

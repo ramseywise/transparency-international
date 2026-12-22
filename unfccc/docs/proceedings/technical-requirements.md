@@ -1,0 +1,221 @@
+# Technical requirements: Fossil interests and consensus decisions at COP31
+
+Version 4, 2026-12-09. Draft, not approved. This is the companion to `proposal-v4.md` (Annex A). Version 4 follows the proposal's answer to an outside review (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`): the model shortlist is withdrawn, so no model reads the negotiation record; a statement can hold several acts; the part-one delegation flag has four outcomes and is joined, for the Q2 comparison only, once part one has frozen and validated it (coding does not wait); agenda items are screened by code and short-listed by Gvantsa; validation is two samples of 100 paragraphs (with and without a coded act) plus a census of Bulletin passages on adoption; thresholds are the proposal's Annex C (decision 7). It was then aligned with the fixes made after the proposal's independent check (`docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the aligned text is unchecked. Version 3 aligned this document with the proposal after its independent check (`docs/archived/reviews/proceedings-proposal-v3-review-2026-12-09.md`): matching is against the adopted text, coders read every page, and thresholds were then the proposal's decision 9. These changes are unchecked. Version 2 added what now exists, the method choices with sources, and tests for each module. The modules not yet built wait for two approvals: Gvantsa's approval of the proposal, and Ramsey's approval of the access routes.
+
+## 1. Purpose
+
+The work builds one repeatable route from the public record of COP31 to five tables:
+
+- documents
+- changes between text versions
+- recorded positions
+- recorded objections and holding-up acts
+- group statements (the delivering Party and the group chair)
+
+Each row traces to a file, a page and an exact quote. Code does everything code can do. No model reads or labels the negotiation record; people assign every label (act, stance, objection, reflected), and code checks every quote.
+
+## 2. What is built
+
+There are four commands, under `unfccc/src/proceedings/`, run as `uv run python -I -m proceedings <command>`. Their tests are in `unfccc/tests/test_proceedings.py`: 10 tests, all passing on 2026-12-09.
+
+| Command | Does | Writes |
+|---|---|---|
+| `collect` | Reads the docs.unfccc.int index, downloads English files, skips files already held, refuses unsafe file names, logs every attempt | `data/raw/proceedings/unfccc-index/<date>/`, `unfccc-docs/<id>/en/`, `manifest.csv`; `data/processed/proceedings/documents.parquet` |
+| `extract` | PDF and Word to text. Keeps the page number of each line and flags small type as a footnote | `lines.parquet`, `extract-problems.csv` |
+| `segment` | Splits text into units: numbered paragraphs, options, bracketed passages, and unnumbered text. Counts brackets and checks that they balance | `segments.parquet` |
+| `diff` | Groups each text's versions into a chain, aligns each version with the next, and labels each unit added, removed, modified or unchanged, with a similarity score and word counts | `version-chains.csv`, `changes.parquet` |
+
+### Counts
+
+These were recomputed with Python on 2026-12-09 from `unfccc/data/processed/proceedings/` and `data/raw/proceedings/manifest.csv`. They are provisional and cover English only.
+
+- **Index:** 377 records, from the index dump of 2026-12-08. In scope (COP 31, CMA 8, CMP 21, SBI 65, SBSTA 65, SB 65): 179 records, 104 with files. June sessions (SBI 64, SBSTA 64): 118 records, 50 with files.
+  - By type: 168 draft texts, 77 submissions, 47 draft decisions, 33 draft conclusions, 23 informal notes, and 29 others.
+  - By session: SBI 64 (64), SBI 65 (62), SBSTA 64 (54), CMA 8 (50), COP 31 (46), SBSTA 65 (11), CMP 21 (7), CMA 6 (3) and SB 65 (3). The 77 submissions carry no session.
+- **Downloads:** `manifest.csv` has 229 rows, all downloaded. An earlier draft reported 231 attempts with 2 refused as unsafe file names; no file now holds a record of those 2 refusals, so the figure is withdrawn. The other 148 records were not attempted: each is marked "unpublished" in the index and has no English file link. The index gives no reason. Many earlier versions of texts are therefore missing.
+- **Lines:** 92,857 lines of text, from all 229 files. `extract-problems.csv` has 0 rows.
+- **Units:** 10,335 in all.
+  - 4,038 numbered paragraphs, 1,607 bracketed passages, 243 options and 4,447 unnumbered units.
+  - 164 units have unbalanced brackets (recounted 2026-12-09).
+  - 42 of the 229 documents have no numbered paragraph (recounted 2026-12-09).
+- **Version chains:** 121 texts.
+  - 75 have two or more versions in the index, but only 27 have two or more versions with text.
+  - Those 27 give 40 version pairs.
+- **Changes:** 2,097 unit comparisons: 685 removed, 531 modified, 457 unchanged and 424 added. Recounted; the diff has not been validated by eye.
+
+### Not checked
+
+- `/check-work` has not been run on this code or on these numbers.
+- No version pair has yet been compared by eye against the output of `diff`.
+
+## 3. Modules still to build
+
+| Module | Waits for | By |
+|---|---|---|
+| `enb` | Ramsey: Bulletin access | code, with people coding |
+| `positions` | Gvantsa: proposal; then the codebook | people code; code checks quotes |
+| `match` | `positions`; Gvantsa: proposal | code shortlists; a person picks |
+| `group-statements` | Gvantsa: proposal; which groups count | code, from coded rows and session documents |
+| `report` | all of the above | code only |
+
+### 3.1 `enb`: Bulletin reports supplied by hand
+
+**Access.** The Earth Negotiations Bulletin site refuses automated requests and reserves rights against text mining (`decisions.md`, 2026-12-09). This workspace does not fetch it and does not work around the refusal. The module is therefore built for reports that a person has saved by hand.
+
+**Input.** A folder, `data/raw/proceedings/enb-reports/`, holds the reports as saved, one file per daily issue (11 PDFs on 2026-12-09). A sheet, `enb-sources.csv`, records for each file:
+
+- the issue
+- the date
+- the address
+- who saved it
+- when it was saved
+
+**Code.** It splits each report into paragraphs, with the page or paragraph number, and flags the Party and group names it finds. It does not code anything.
+
+**Coding.** People code the reports into `enb-coded.csv`. Each row has:
+
+- the source paragraph
+- the actor (a Party or a group)
+- on behalf of whom, where the statement says so
+- the agenda item and the paragraph referred to
+- the act (position, objection or holding-up act) and, for a position, the stance and the direction, using codebook values
+- the session type
+- the exact quote
+- the coder's initials
+- the date
+
+No model reads the Bulletin without permission from the publisher (IISD). Asking for it is Ramsey's question.
+
+**Why this design.**
+
+- **Precedent.** Flisnes (2019) coded 171 daily Bulletin reports into seven obstruction tactics fixed in advance, and coded only reports that name Parties (handle-2611866, p. 21 and p. 24). Closed sessions name no Party, so the count is an undercount: "as no informal sessions or closed meetings are considered, the amount of obstructions can therefore be expected to be higher" (p. 39).
+- **Reliability.** No second coder is reported in the pages read. Its author says interpretation "weakens the reliability of the thesis as interpretations relies upon the observer" (p. 26). Its remedy was to list every observation with its date and session so that others can trace it. No check between coders is reported in the pages read.
+- **What we add.** We keep that traceability. We also add a second coder on the two-coder test items and report agreement per act as raw agreement, Cohen's kappa and Krippendorff's alpha before the full coding starts (kappa is unstable for rare categories, so all three are shown). Later, two samples of 100 source paragraphs each, one with a coded act and one without, are drawn by code with a fixed seed and coded blind by an expert (proposal, 6.7 and Annex C). This goes beyond the precedent; it is not taken from it.
+
+### 3.2 `positions`
+
+The input is one document at a time: a submission, a group statement, or a coded Bulletin row (people code the Bulletin; see 3.1). People code each act into a fixed schema, one row per act; a statement that holds several acts gives several rows with the same statement id (proposal, 4.1):
+
+- actor (Party or group) and on behalf of whom
+- agenda item
+- act: position (stance support, oppose, propose, reserve or interpret; direction change or status quo), objection, or holding-up act; this is the same vocabulary as the proposal, section 4
+- source type (submission or statement, Bulletin, other observer report, UNFCCC document), which sets what the source is authoritative for (proposal, 4.2); an objection found only in a corroborating outlet is marked `single_source`
+- quote
+- page
+- session type (open, informal consultation where the daily programme lists one, or unknown)
+
+Code rejects any row whose quote is not found in the source, with the same normalising quote check as `src/rag/quotes.py`.
+
+**No model shortlist.** Version 3 allowed a model to set the coders' reading order. It is withdrawn (proposal, section 7): coders read every page in any case, and the shortlist added a test and a threshold for little gain. No model call is made in this module.
+
+**Fossil-interest measures.** They are joined after coding closes, and coders never see them. The delegation flag comes from part one with four values (`confirmed`, `no_link_after_assessment`, `no_business_listed`, `unknown`), for Party badges and separately for overflow badges; `unknown` is never recoded to either of the middle two. Two alternative flags are extra columns, run as checks: at least three fossil-linked delegates on Party badges, and fossil-linked delegates as a share of Party badges (proposal, Annex C.6). The join refuses to run until part one's flag file is registered with its checksum and validation result (proposal, decision 3); coding does not wait for it. For Q2 the unit is the Party: `report` gives the median Party rate per 100 statements with its range for each group, and a bootstrap interval over Parties only where each group holds at least ten Parties. The state measure is fossil rents as a share of GDP, kept as a number, with bands and the three sensitivity measures as extra columns (proposal, 4.4).
+
+### 3.3 `match`
+
+For each position, code ranks the paragraphs of the adopted text on the same agenda item by text similarity (proposal, 6.4). A person reads the position and the candidates, picks one paragraph or answers "none", in which case code ranks the paragraphs of all adopted texts, and codes the position reflected, not reflected or cannot be told under the rule in the proposal, section 4. The adopted texts are not yet held (section 8, question 2).
+
+Code then adds one fact from `changes.parquet`: whether the wording the position asked for was already in an earlier version before the statement date, came in after it, or never appeared. This dates the position against the text; it does not attribute the change. Where the version chain is incomplete, the field is "not dated".
+
+The output is a candidate link, labelled as **textual overlap**, never as influence. The literature is direct on this point:
+
+- **Similarity is not influence.** "The similarity of two texts does not mean that one text influenced the other" (doi-10-1093-jiel-jgac044, p. 9). Even verbatim reuse "still does not mean that negotiators, in fact, copied from a model text. The text similarity could result from the influence of a third text" (p. 10). That study adds context to separate influence from similarity, and so will we: dates, the submitting Party, and observer accounts.
+- **A count of reuse measures quantity, not real influence.** A count of reused clauses "solely provides information of quantity, not necessarily the real-life influence of the State or treaty in question" (doi-10-1093-jiel-jgad029, p. 9). Credit can go to the wrong author when the text came from outside the set: "treaty points may be misattributed to the first identified author, rather than the true author of the clause language" (p. 10). A similarity threshold also loses small wording changes that matter: "some minor linguistic changes that may represent larger legal innovations are lost" (p. 9).
+- **Copied wording may not carry the same meaning.** "Reproducing past language alone may not be enough to ensure the replication of a desired interpretation or meaning" (doi-10-1093-ejil-chad024, p. 25). That article measures reuse from the drafters' own citations, not by comparing texts, so it supports this caution rather than the method.
+
+**Design consequences.**
+
+- Similarity only ranks the candidate paragraphs.
+- Every link carries its similarity score and its rank in the list; no confidence score is computed.
+- Absent wording in the final text is recorded as "no textual trace", not as "no influence".
+- The share of "none" answers is reported, and on the two-coder test items code checks how often the paragraph a person picked was in the top five.
+
+### 3.4 `group-statements`
+
+This module counts, per group and session, the statements made on the group's behalf in opening and closing plenaries. It records which Party delivers each statement and, separately, which Party chairs the group, from the session documents. A statement made "on behalf of" a group is the group's and is not spread to its members (proposal, section 4). The input is the coded Bulletin rows and the session documents; Gvantsa decides the groups. Neither cue is called leadership.
+
+**Why this proxy.** Chan (2013) identifies coalitions as "those that speak as a group during these plenary sessions" (doi-10-5287-ora-ero6e0oo6, p. 18).
+
+**Its limits, stated by the author.** "This formal criterion admittedly does not capture the informal fluidity of the negotiating process, where often just a handful of countries may be heavily active on a particular issue" (p. 18). On who delivers a group's statements, the author calls it "one indication (although far from conclusive) of the balance of influence within the group" (p. 236).
+
+The same thesis notes that a group chair can press members towards a common line: in 1997 the chair "applied intense pressure and persuasion to get the AOSIS and petroleum- exporting countries take a middle ground for the sake of the unity of the group" (p. 156).
+
+**Use.** The count is reported as a proxy for visible group activity, never as a measure of influence inside a group. This module works at the level of Parties and groups and records no individual.
+
+### 3.5 `report`
+
+The `report` module is Python only. It rebuilds `unfccc/outputs/proceedings/` from `data/processed/proceedings/` with one command. The outputs are:
+
+- the table behind every reported number
+- one `numbers.md`
+- the charts, made with the `dataviz` skill
+
+Exploratory numbers are labelled provisional.
+
+## 4. Data protection
+
+- **Contact details stay in raw.** UNFCCC submission records carry `contactName`, `contactEmail`, `contactPhone` and `submitter*` fields. These stay in `data/raw/proceedings/`. `collect.public_record` copies only fields on an allow-list into `documents.parquet`, and a test checks that no contact field reaches it.
+- **Not in git.** `unfccc/data/` and `unfccc/outputs/` are kept out of git, and the repository is public.
+- **No lists of names.** The study works at the level of Parties, groups and organisations. Bulletin reports and session documents can name delegates, but `enb` and `positions` record the actor as a Party or group only. No report or chat reply lists people.
+- **Provisional names file.** `outputs/final/delegates_with_names_PROVISIONAL.csv` from part one is not read or joined.
+- **Web search.** A search sends only what is needed to find an organisation, and nothing about the user.
+
+## 5. Tests and acceptance checks
+
+Every module has unit tests on small fixture files, and one end-to-end test runs on a fixture site. A module is accepted when all of the following hold.
+
+| Module | Unit tests | Accepted when |
+|---|---|---|
+| `collect` | done: compressed and plain index; English only; unsafe name refused; downloads once; contact fields dropped; failed download logged, not saved | every attempt, including a refusal, has a manifest or log row; a second run downloads nothing |
+| `extract` | done: page kept, footnotes flagged | every downloaded file has lines or a row in `extract-problems.csv`; a sample of 10 pages matches the PDF by eye |
+| `segment` | done: paragraphs, options, brackets; repeated numbers; unbalanced brackets; a year at the start of a line is not a paragraph | the 42 documents with no numbered paragraph and the 164 unbalanced units are reviewed by a person and explained |
+| `diff` | done: modified, added and removed found | 5 version pairs, drawn by code with a fixed seed, are compared by eye; at least 90% of changes agree |
+| `enb` | to do: splitting; finding Party and group names; source sheet complete | two-coder test items double-coded, with raw agreement, kappa and alpha per act; every coded quote found in its file |
+| `positions` | to do: schema; quote check rejects an invented quote | two-coder agreement reported separately for actor, act type, stance and paragraph; the quote rejection rate is reported; the fossil-interest join fails without a registered part-one flag |
+| `match` | to do: candidates from the agenda item's adopted text first, then all adopted texts after a "none"; "none" allowed; "not dated" where the chain is incomplete | two-coder agreement on reflected, once the adopted texts are held; expert check of "reflected" in validation |
+| `group-statements` | to do: counts per group and session; the delivering Party; the chair | counts reproduce from `enb-coded.csv` and the session documents |
+| `report` | to do: rebuild from a clean folder | `numbers-checker` reproduces every number in `numbers.md` |
+
+The agreement thresholds for `enb`, `positions` and `match` and the validation pass marks are fixed in the codebook before the pilot (proposal, Annex C, decision 7).
+
+## 6. Reproducibility and provenance
+
+Every processed row carries the fields needed to trace it back:
+
+- **Every row:** `id` (the UNFCCC document id), and the source file path relative to `data/raw/proceedings/`.
+- **Lines and units:** `page`, plus `seg` and `label` for segments.
+- **Downloads:** `index_date`, and the manifest's address, date, status, sha256 and bytes.
+- **Coded rows:** `quote`, `page`, `codebook_version`, `coded_by` (initials) and `coded_on`. People code every row, so these rows carry no model fields.
+- **Matches:** `similarity`, `candidate_rank` and `dated` (before, after, never, not dated).
+
+Raw files are never edited. The index is re-downloaded on a new date and each copy is kept. Each run of a command records its date and code version (`git rev-parse HEAD`) in a run log beside its output.
+
+## 7. Limits of this environment
+
+- **Earth Negotiations Bulletin.** It is not fetched, and no model reads it without permission. People can read, quote and code it.
+- **Adopted decisions.** `unfccc.int/decisions` refused automated reading and is not fetched. The adopted texts must be supplied by hand or taken from the session report once it is posted.
+- **Publisher refusals.** When a publisher refuses with a 403, that refusal is not worked around.
+- **No speech data.** There are no audio or webcast transcripts, so none are used. Closed and informal sessions leave no attributed record, so absence there is "unknown", not "no position". The proxy for closed sessions is the informal consultations listed in the daily programme.
+- **English only.** Versions published only in another language are missed.
+- **Unpublished versions.** 148 index records are marked unpublished and have no English file, so many version chains are incomplete. The reason is not given.
+- **No unchecked results.** Every result is unchecked until `/check-work` has run on it.
+
+## 8. Open questions
+
+### For Ramsey (technical)
+
+1. **Bulletin access.** The proposal has people code the Bulletin and no model read it. Is permission from the publisher (IISD) still wanted, for example to keep copies or quote at length? And have the 11 saved issues already been read by anyone who may code? The proposal says they stay unread until the short list is approved.
+2. **Adopted decisions.** They are not held. Download them by hand now, or wait for the session report?
+3. **Part one's validation.** The Q2 comparison waits for part one's flag to be frozen and validated (proposal, decision 3). By what date?
+4. **Clean-up.** The clean-up from version 1, section 11 is still open: archive the modules nothing calls, and compress then delete the snapshot folders in `outputs/`, which cannot be recovered. Each step needs your explicit word.
+5. **Language.** Collect French and Spanish files for texts that have no English version?
+
+### For Gvantsa (research)
+
+All research decisions are in the proposal, section 9 (ten, eight before the pilot). Those that shape the modules here:
+
+1. **Scope** (decision 6). Are the June sessions (SBI and SBSTA 64) and the 77 submissions in scope, or only COP31, CMA 8, CMP 21, SBI 65, SBSTA 65 and SB 65?
+2. **Groups** (decision 6). Which groups count for `group-statements`?
+3. **Main evidence** (decision 5). One attributed source, with two-source confirmation as a check, or two independent sources?
+4. **Thresholds** (decision 7, Annex C). Agreement, validation, trace and the rate floor.
+5. **Fossil-interest measures and the part-one gate** (decisions 2 and 3).
+6. **Agenda items** (decision 4). Code produces the screening table; she approves the short list.

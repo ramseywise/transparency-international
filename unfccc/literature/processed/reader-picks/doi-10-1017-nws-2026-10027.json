@@ -1,0 +1,279 @@
+{
+ "id": "doi-10-1017-nws-2026-10027",
+ "title": "In search of common ground: Exploring value networks at the UNFCCC climate change talks",
+ "kind": "html",
+ "url": "https://doi.org/10.1017/nws.2026.10027",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 24,
+  "passages_total": 114,
+  "words_given": 3990,
+  "words_total": 19925,
+  "pages_given": [],
+  "pages_total": null,
+  "note": "selected by code: 24 of 114 passages, 3990 of 19925 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "paras 1-31",
+   "section": "Article contents",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "opening"
+   ],
+   "text": "Abstract Introduction Theoretical motivation UNFCCC negotiation background Text-as-data sample Text analysis Network methods Network analysis results Discussion Conclusion Competing interests Data availability statement Funding statement Footnotes References Published online by Cambridge University Press: 13 April 2026 Article Figures Supplementary materials Metrics Abstract Introduction Theoretical motivation UNFCCC negotiation background Text-as-data sample Text analysis Network methods Network analysis results Discussion Conclusion Competing interests"
+  },
+  {
+   "chunk": 1,
+   "loc": "paras 32-35",
+   "section": "Article contents",
+   "why": [
+    "method",
+    "opening"
+   ],
+   "text": "Data availability statement Funding statement Footnotes References"
+  },
+  {
+   "chunk": 2,
+   "loc": "para 36",
+   "section": "Abstract",
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "opening"
+   ],
+   "text": "Understanding the values held by negotiating parties is central to the design and success of international climate change agreements. However, empirical understandings of these values – and the manners by which they structure negotiating countries’ value networks and interactions over time – are severely limited. In addressing this shortcoming, this paper uses keyword-assisted topic models to extract value networks for the 13 most recent Conferences of the Parties (COPs) to the United Nations Framework Convention on Climate Change (UNFCCC). It then uses network analysis tools to unpack these networks in relation to influential values, countries, and time. In doing so, it demonstrates that countries’ core climate change values (i) can be accurately recovered from COP High-level Segment (HLS) speeches and (ii) can, in turn, be used to understand the structure of negotiation networks at the UNFCCC. Analysis of the corresponding value networks for COPs 16–28 indicates that initially central values of “Fairness” and “Power” have increasingly given way to values associated with the “Environment” and “Achievement.” Thus, countries at the UNFCCC have increasingly eschewed values associated with common but differentiated responsibilities in favor of a consensus over the urgency of collectively combating climate change. These and related insights illustrate our approach’s potential for recovering and understanding value networks within climate change negotiations – a critical first step for any successful climate change agreement."
+  },
+  {
+   "chunk": 11,
+   "loc": "para 45",
+   "section": "2. Theoretical motivation",
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Other scholarship similarly focuses on values of justice, fairness, and equity in multilateral climate negotiations. For example, Ringius, et al. (Reference Ringius, Torvanger and Underdal2002) note that the burden-sharing rules that regulate the distributive commitments of emission costs reflect the broader notion of fairness. However, this value’s influence on countries’ climate negotiating behaviors is tempered at times by more narrow, self-serving values. This, in turn, implies that equity and fairness values can conflict with (domestically-oriented) self-interest-oriented values tied to economic, security, or other concerns. Hence, while scholars acknowledge that fairness can be a source of agreement, the question of its predominance is open for debate. To this end, tensions between justice and self-interest-oriented values may translate into a “self-serving bias – where individuals’ judgments of what is fair are often aligned with their own self-interest.” (Brick and Visser, Reference Brick and Visser2015, 80)."
+  },
+  {
+   "chunk": 18,
+   "loc": "para 54",
+   "section": "3. UNFCCC negotiation background",
+   "why": [
+    "limitations",
+    "proxies"
+   ],
+   "text": "Growing concern over climate change in the early 1990s led to the establishment of the UNFCCC, which formally entered into force in 1994. Borrowing from the experience of earlier multilateral environmental treaties (such as the Montreal Protocol), the UNFCCC’s proposed international dialog and structure “bound member states [Parties] to act in the interests of human safety even in the face of scientific uncertainty” (UNFCCC, Nd). These Parties – encompassing the Convention’s formal member nation-states that signed and ratified UNFCCC – have since become the central actors responsible for negotiating climate change agreements under this Framework and globally. Under the UNFCCC, they have done so via the establishment of systematic Party meetings."
+  },
+  {
+   "chunk": 23,
+   "loc": "para 59",
+   "section": "4. Text-as-data sample",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Our text sample comprises all publicly available HLS speeches delivered during COPs 16–28 (i.e., 2010–2023). HLS speeches were scraped from individual COP webpages dedicated to archiving a particular COP’s content. The specific webpages used are presented in Table 5 of the Supplemental Appendix. Speeches made during earlier COPs are not systematically available on similar webpages and were thus not included in our sample. For the COP 16–28 period, we consider all available HLS speeches made by formal UNFCCC Parties and similar entities such as Observer states (hereafter ‘countries’). The vast majority of these country speeches are given by Parties, given the near-universal country membership in the UNFCCC during our period of analysis. Not every country spoke during each HLS in our sample. Moreover, the relevant COP websites, at times, did not properly archive transcripts for a small number of speaking countries. Altogether, our COPs saw between 71-to-154 countries offer speech texts in any given HLS. The average and median number of country speeches per HLS are 116 and 122, respectively. We treat missing country speeches as missing from our dataset at random during all analyses below. There is no evidence to suggest systematic reasons for missing speeches in our sample, and indeed, at least a subset of our speeches were missing due to archival errors. Reinforcing this contention, past research has shown that missingness in the UNFCCC’s COP HLS speeches is not reliably associated with annual country-level variables such as GDP per capita and CO $_{2}$ emissions per capita (Bagozzi, Reference Bagozzi2015)."
+  },
+  {
+   "chunk": 29,
+   "loc": "para 65",
+   "section": "5.1 Keyword assisted topic model",
+   "why": [
+    "definitions",
+    "findings"
+   ],
+   "text": "In these manners, we are able to assign distinct value-specific keywords to a subset of our topics during topic estimation while also separately estimating a subset of non-value topics. This, in turn, allows us to recover topics specific to each of our 10 values of interest in a manner that separately partitions any distinctly non-value-specific content (as non-keyword topics) from these value topics. Using the model’s (keyword) topic estimates, we can then obtain subsequent measures of each topic’s prevalence within our speech texts for use in our subsequent network analyses. While the above components serve as our primary justification for choosing a KeyATM, we can also note that – relative to common topic modeling alternatives for such tasks – the KeyATM also has the advantages for exhibiting (i) better document classification performance, (ii) more readily interpretable results, and (iii) reduced sensitivity to one’s choice of topic number (Eshima et al., Reference Eshima, Imai and Sasaki2024). To this end, we can note, for example, that because the KeyATM utilizes keywords to constrain topic-word distributions rather than relying solely on word co-occurrences, stemming terms is no longer as necessary for the estimation of semantically meaningful topics. This allows us to follow past KeyATM research (e.g., Eshima et al., Reference Eshima, Imai and Sasaki2024; Diaf, Reference Diaf2022; Eisele and Hajdinjak, Reference Eisele and Hajdinjak2023a) in leaving our keywords and topic results un-stemmed so as to maximize interpretability while minimizing the blurring of semantically similar terms."
+  },
+  {
+   "chunk": 30,
+   "loc": "para 66",
+   "section": "5.1 Keyword assisted topic model",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "For our KeyATM application, there are several quantities that we must define a priori as researchers. One such quantity encompasses the sets of keywords to be used in recovering each of our value topics. We ultimately assigned 5–7 keywords for each intended value topic. These selected keywords appear in Table 2. To identify these keywords, we first developed a list of approximately 10 candidate keywords from the original illustrative terms for each of our ten values as presented in Rosales (Reference Rosales2008) and Table 1, as well as from the corresponding discussion of these values in Rosales (Reference Rosales2008). While this initial set of keywords offered several promising terms, many associated words were too academic in focus as opposed to the types of terms used in regular HLS speeches. Thus, two coauthors of this paper qualitatively and independently read all 1,513 speeches in our corpus to identify other candidate keywords. This expanded our candidate keyword list to between 34–87 candidate keywords per value. A final set of 5–7 keywords was then chosen from each list based upon (i) discussions among both qualitative readers and (ii) a subsequent review of a subset of these keywords’ actual frequencies across our speeches. A keyword frequency plot appears in Figure 8 of the Supplemental Appendix for our final selected keywords. There, one can note that a majority of our keywords fall above the 0.1% corpus threshold advised by Eshima, et al. (Reference Eshima, Imai and Sasaki2023) for the KeyATM."
+  },
+  {
+   "chunk": 32,
+   "loc": "para 70",
+   "section": "5.1 Keyword assisted topic model",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "proxies"
+   ],
+   "text": "Results from our KeyATM can be found in Figure 1. This figure presents the relative frequency of our 10 estimated values topics across our corpus alongside each topic’s top three tokensFootnote 11 A table displaying the top 10 tokens for each of our 10 values topics and a separate table presenting the top 10 tokens for our 10 non-keyword topics appear in the Supplemental Appendix. The Supplemental Appendix also presents qualitative interpretations of each topic, based on a review of the top tokens for each topic and the most highly associated speeches. Altogether, our KeyATM does an intuitive and coherent job of recovering our 10 value topics, whereas the non-value topics do not appear to reflect distinct value-specific content. As can be seen in Figure 1, the most common topics in our corpus are “Achievement”, “Responsibility”, and “Universalism”, whereas the least common topics correspond to “Self-direction”, “Conformity”, and “Fairness”. That being said, we do not see extensive variation in expected topic proportions across our 10 value topics. Figure 1 also demonstrates – via its $\\checkmark$ symbols – that all 10 values topics see at least one of our assigned keywords for that topic within their top three tokens. While KeyATM estimation places more weight on these assigned keywords by design, deficiencies or inconsistencies in the appearance of such keywords in topword results do arise in KeyATM applications – which is at least partly treated as evidence for the model’s failure to identify meaningful terms (Eshima et al., Reference Eshima, Imai and Sasaki2024, 743) or relative under-performance in coherent topic recovery (Eisele and Hajdinjak, Reference Eisele and Hajdinjak2023b, 1033). Hence, our finding that each value topic retains at least some assigned keywords within its topwords vector suggests that our model is coherently and distinctly recovering all 10 value topics."
+  },
+  {
+   "chunk": 35,
+   "loc": "para 74",
+   "section": "5.1 Keyword assisted topic model",
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "Using our KeyATM’s $\\theta$ parameter – which corresponds to the model’s speech-topic distribution – we then recover topic proportions for each HLS speech in our corpus. This provides us with a proportion-based measure of the share of each annual speech that can be attributed to each of our 10 value-based topics. For our speeches, these value topic-specific proportions range from 0.0001–0.6533, with each topic’s average proportion across all speeches ranging from 0.0609 – 0.1367. Next, we utilize these recovered proportions to construct and analyze the social networks outlined below."
+  },
+  {
+   "chunk": 42,
+   "loc": "para 81",
+   "section": "6.3 Network clustering",
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "To determine the optimal number of clusters, we employ a multi-metric validation approach. We assess cluster quality using three complementary methods: Bayesian Information Criterion (BIC) from Gaussian mixture models (Fraley and Raftery, Reference Fraley and Raftery2002), the Gap statistic (Tibshirani et al., Reference Tibshirani, Walther and Hastie2001), and average Silhouette width (Rousseeuw, Reference Rousseeuw1987). Figures 6a, 6b, and 6c show the BIC, Silhouette, and Gap statistic results, respectively, across $K = 1$ to $20$ clusters. All three metrics converge on a low-clustering solution, with the BIC and Gap statistic selecting $K=2$ and the Silhouette selecting $K=3$ . Using a simple majority vote across metrics, we select $K=2$ as the final number of clusters. The results show disparate nations joined together based on the content of their speeches. This method allows us to produce both clusters within the country and values representative of their tie structures across time, which we then use as node attributes in our later modeling to reflect the relationship between topics and nations over time (Figure 7)."
+  },
+  {
+   "chunk": 47,
+   "loc": "para 87",
+   "section": "7.1.1 Centrality measures",
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "Here, we consider eigenvector centrality more explicitly. In this case, a country has high eigenvector centrality if it is connected to other highly central countries. This allows us to interpret high eigenvector centrality as a measure of connectedness over the most popular values in our network. In Table 4, we see that the European Union and closely affiliated European countries (specifically, Belgium, Ireland, Romania, and Austria) dominate and typically exhibit “Conformity,” “Responsibility,” and “Achievement” as the most central values – albeit with some attention to “Power” and “Fairness” early on in our period of analysis. Secondarily, China and several North African developing countries can also be observed during this early period in Table 4, with central values again centered on “Power” and “Fairness.”"
+  },
+  {
+   "chunk": 53,
+   "loc": "paras 95-96",
+   "section": "7.2 Clustering analysis",
+   "why": [
+    "definitions"
+   ],
+   "text": "Comparison of clustering validation metrics across cluster solutions. Colors by k-means cluster, all nodes and ties included."
+  },
+  {
+   "chunk": 54,
+   "loc": "para 97",
+   "section": "8. Discussion",
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "On the whole, our combined network and text analysis illustrates that the top-level values held by negotiating countries at the UNFCCC have evolved over recent COPs, with a subset of developed countries serving as likely drivers. At the same time, this analysis also suggests that many of the most influential countries and informal bargaining blocs at the UNFCCC tend to emphasize distinct top-level values, and that a diverse range of top-level values remains active in this forum to this day. Underscoring these points, we see strong evidence of temporal change of the most central value topics (Table 4), with certain values being more volatile in their importance over time (Figure 4). Our networks accordingly show varying activity over the 10 years we consider, illustrating how different countries and values change year to year. Looking across our values, we can further note that our bipartite network project identifies a central importance of “Responsibility” and “Power” in its values projection – suggesting that values associated with the distribution of power in the international system and historical climate change responsibility stand out in underpinning all of the top-level values identified in this negotiation period.Footnote 15 And, as alluded to above, it furthermore appears that developed countries, and in particular the European Union and European nations, are central to shaping much of the HLS’s (evolving) values,Footnote 16 with large scale transition from discourse over “Fairness” to an emphasis on the actual attainment of climate goals and ambitions (“Achievement”)."
+  },
+  {
+   "chunk": 55,
+   "loc": "para 98",
+   "section": "8. Discussion",
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "As evident from these aggregate findings and our specific network results, there is at least some year-to-year persistence in our most influential UNFCCC values during the post-2010 period. This can be seen, for example, in the two-to-three-year persistence of top values identified in Table 4. However, there is also clear evidence of turnover in these values across our entire sample period. Between 2010 and 2012, “Fairness” substantially influenced discourse within the UNFCCC’s climate talks. This is most clearly demonstrated in Figures 4a, 4d and Table 4, and secondarily in Figure 3. The prominence of “Fairness” as a value during 2010–2012 can be related to several outcomes during this period at the relevant COPs. In 2010, at COP 16 in Cancun, after prior years of fragmentation and stalemate in negotiations,Footnote 17 the UNFCCC’s Parties made significant progress towards comprehensive agreements with an emphasis on helping developing nations (Liu, Reference Liu2011). This emphasis, in keeping with lingering discourse over the Kyoto Protocol during this period, was predicated upon the need to compensate for the historically unfair distribution of CO $_{2}$ emissions and inequality in individual development patterns."
+  },
+  {
+   "chunk": 56,
+   "loc": "para 99",
+   "section": "8. Discussion",
+   "why": [
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "In particular, COP 16 saw the conclusion of a series of Cancun AgreementsFootnote 18 that established the Green Climate Fund (GCF). The latter GCF was directed towards providing financial support for climate change initiatives in developing countries (Antimiani et al., Reference Antimiani, Costantini, Markandya, Paglialunga and Sforna2017) – thus speaking directly to historical issues of fairness in climate change contributions and resources. To this end, the GCF specified capacity-building and resilience mechanisms for vulnerable developing countries via technology transfer and the Fast-start Finance initiative, among other innovations. At COPs 17 and 18, these and other initiatives were welcomed and further developed. In Durban, the governing instrument for GCF was designed, the goal of mobilizing funds by 2020 to help developing countries was outlined, and the Technology Mechanism became fully operational (Tanunchaiwatana, Reference Tanunchaiwatana2012). These steps became fundamental for addressing inequality and involving low-income countries in collective negotiation over establishing a legally binding universal agreement by 2015 as specified by the Durban Platform (Rajamani, Reference Rajamani2012). In Doha, developed countries advanced their commitments to support developing nations and set pathways toward formalization of the loss and damage mechanisms for vulnerable states (McNamara, Reference McNamara2014). The latter was guided by fairness principles, including equitable access to financial support, recognition of justice, and the right to redress.Footnote 19"
+  },
+  {
+   "chunk": 63,
+   "loc": "para 106",
+   "section": "9. Conclusion",
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "This paper extracts and analyzes value networks for the 13 most recent Conferences of the Parties (COPs) to the UNFCCC. Values are central to the design and success of international climate change agreements, yet our empirical understanding of how countries align with one another in common and divergent values – and over time – is severely limited. As we have shown, countries’ core climate change values can be readily recovered from COP HLS speeches. These values can, in turn, be used to understand the structure of negotiation networks at the UNFCCC as well as the shifts in importance of certain values in influencing these networks. In analyzing our resultant value networks for COPs 16–28, we find that initially influential values of “Fairness” and “Power” have increasingly given way to values associated with the “Environment” and “Achievement.” Substantively, this suggests that countries at the UNFCCC have moved away from debates over common but differentiated responsibilities and are increasingly moving towards a consensus over the urgency of collectively and actively combating climate change via mitigation efforts. For policymakers, these insights illustrate the potential of our approach for recovering and understanding countries’ value at UNFCCC negotiations. Given that recognition of negotiating parties’ core values is a necessary first step for any successful climate change cooperation, this paper’s insights accordingly stand to improve the prospects of finding common ground in future climate change negotiations and agreements."
+  },
+  {
+   "chunk": 65,
+   "loc": "para 108",
+   "section": "Data availability statement",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "The data that support the findings of this study are available at Harvard Dataverse (https://dataverse.harvard.edu/ at https://doi.org/10.7910/DVN/AAK1FU)."
+  },
+  {
+   "chunk": 67,
+   "loc": "paras 110-111",
+   "section": "Appendix A. Web sources for speech texts",
+   "why": [
+    "method"
+   ],
+   "text": "Table 5 presents the specific UNFCCCCOP High Level Segment (HLS) website URLs we we utilized when scraping our HLS speech documents. Web sources. This table lists presents the specific websites that were used in collecting the COP High Level Segment (HLS) speech transcripts that were used in all subsequent analysis steps"
+  },
+  {
+   "chunk": 68,
+   "loc": "para 112",
+   "section": "Appendix B. Keyword assisted topic model details",
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "In this appendix section, we first present additional details on the keywords assigned to our Keyword Assisted Topic Model (KeyATM). First, Figure 8 presents the frequency of our chosen keywords for each topic, as measured by the number of times a keyword appears in our speech corpus, divided by the total length of our speeches. While it is difficult to fully visualize all keywords on this plot, given the number of keyword-designated topics that we consider, one can readily observe in Figure 8 that the vast majority of chosen keywords occur at frequencies that surpass the recommended 0.1% threshold proposed by Eshima, et al. (Reference Eshima, Imai and Sasaki2023). Table 6 presents the final ranking of keywords for each topic based upon these frequency values, to aid in the interpretation of the relative frequency of each keyword for our corpus."
+  },
+  {
+   "chunk": 72,
+   "loc": "paras 117-118",
+   "section": "Appendix B. Keyword assisted topic model details",
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Finally, to validate the above contentions further, we provide in-depth summaries of each estimated topic below. These summaries are based upon (i) our review of the top tokens associated with each topic, as presented in Tables 7–8, and (ii) qualitative readings of each topic’s top 20 most highly associated speeches – as recovered from our KeyATM. Model fit diagnostics for KeyATM. The left-hand subplot presents within the model’s sample log-likelihood, whereas the right-hand subplot presents the model’s predictive log-likelihood (i.e., perplexity). Higher values of within-sample log-likelihood are preferred, whereas lower values of perplexity are preferred in implying more model confidence and accuracy in predicting unseen text-as-data. Increasing stability in values obtained for each quantity as the number of model iterations (x-axis) increases is, in turn, a sign of model convergence."
+  },
+  {
+   "chunk": 74,
+   "loc": "paras 120-124",
+   "section": "Appendix B. Keyword assisted topic model details",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Top 10 tokens for keyword-based topics A $\\checkmark$ denotes a keyword assigned to a topic by the authors during KeyATM estimation A number in brackets denotes a keyword that was originally assigned to another topic. Top 10 tokens for non-keyword topics A number in brackets denotes a keyword assigned to a keyword-based topic. Topic 2: Power The most highly associated speeches with Topic 2 primarily revolve around issues of the power imbalance between developing and developed countries with respect to combating climate change challenges. In these speeches, countries often highlight either (i) a need and/or intention to offset power imbalances by increasing developing countries’ access to technological resources or (ii) demands and challenges associated with getting access to such technologies. For example, in one highly associated speech, China commonly expresses its concern about the capacity gap between developed and developing countries and highlights that technology mechanisms should “promote and accelerate the development and transfer of climate technologies, provide support for developing countries to mitigate and adapt to climate change.” East Timor, on the other side, in expressing the severe impact of climate change, notes that “the most vulnerable and the most affected are those who have limited financial, technological and human capacities to adapt to the impacts of climate change.” Other speeches that received high probabilities of association with Topic 2 similarly highlight elements of power imbalances between industrialized and low-income countries and, oftentimes, will, in turn, call for the reduction of such imbalances. For example, a highly associated speech offered by Thailand emphasizes that “capacity-building support for climate action is critical for developing countries” and that such support “should be responsive to national needs”. It further states that sustainable climate financing should be provided to the developing world in an effort to transform their economies in accordance with climate resilience. This position is shared by other countries belonging to the Global South within Topic 2’s most highly associated speeches. In turn, the interpretation outlined above is also clearly reflected in the top tokens associated with Topic 2, including “countries,” “developing,” “developed,” “development,” “support,” “technology,” among others."
+  },
+  {
+   "chunk": 79,
+   "loc": "para 129",
+   "section": "Appendix B. Keyword assisted topic model details",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Topic 7: Universalism Topic seven, which we term Universalism, centers on the importance of universal commitments under climate agreements – especially with a priority of saving the planet for future generations. In the speeches of county representatives that we found to be most highly associated with this topic, speakers often stress that global cooperation and solidarity are paramount for addressing common objectives and saving humanity. In these contexts, the content of the statements that we found to be most highly associated with Topic 7 frequently refers to a higher mission projected into the future, where universal commitment and partnership-building are keys to overcoming negotiation deadlock. At the same time, some countries with highly associated Topic 7 speeches express their dissatisfaction with the global promotion of capitalism and go on to claim that it undermines universal efforts to achieve global carbon neutrality. For example, in the context of the climate change threat, Belarus notes that “[w]e talk about the future of our children and grandchildren. We talk about the future of all those coming into this world after us.” By linking current threats with future implications in this manner, country representatives convey concern on a broader scale and, hence, universalism. Similarly, a representative of the Holy See observed that “leaving a habitable planet to future generations is, first and foremost, up to us. Humanity is one family. As brothers and sisters, we have only one home, one common home, and we all must care for it.” On the other hand, Bolivia’s most highly associated speech with Topic 7 (similar to another from Cuba) opines that “you cannot achieve harmony with nature and the well-being of humanity if the same patterns of consumption and production of capitalism are followed, these patterns have condemned our Mother Earth to death.” In these manners, we conclude that speeches associated with Topic 7 demonstrate that – in the words of Macedonia’s country representative – “‘climate change is a global phenomenon which requires a global response of the global community that believes in this mission.” This clearly captures a universal approach to addressing climate change. This value and overall interpretation are each also reflected in the top tokens for Topic 7, most notably “world,” “future,” “planet,” and “countries,” among others."
+  },
+  {
+   "chunk": 100,
+   "loc": "paras 156-158",
+   "section": "Footnotes",
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "All authors contributed equally. 1 With the exception of 2020 due to the COVID-19 pandemic. 2 Drawing on Steg and de Groot (Reference Steg and de Groot2012), we define values in our international negotiation context as a set of general, transcendent, and abstract beliefs that shape countries’ interests and incentives. While such values are relatively stable over time and not specific to particular negotiation situations, they can evolve and thus reorder countries’ interests and incentives."
+  }
+ ]
+}

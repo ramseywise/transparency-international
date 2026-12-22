@@ -1,0 +1,138 @@
+{
+  "id": "archives-ouvertes-636-paper",
+  "citation": {
+    "authors": [
+      "Pablo Ruiz Fabo",
+      "Clément Plancq",
+      "Thierry Poibeau"
+    ],
+    "year": 2016,
+    "title": "More than Word Cooccurrence: Exploring Support and Opposition in International Climate Negotiations with Semantic Parsing",
+    "venue_or_publisher": "LREC 2016: 10th Language Resources and Evaluation Conference, ELRA, Portorož, Slovenia (HAL hal-01326692)",
+    "doi_or_url": "https://hal.archives-ouvertes.fr/hal-01326692/file/636_Paper.pdf",
+    "type": "conference paper",
+    "peer_reviewed": "yes"
+  },
+  "question": "Can the points that actors support or oppose in international climate negotiations be identified automatically from Earth Negotiations Bulletin text, going beyond word co-occurrence?",
+  "data": "Earth Negotiations Bulletin (ENB) corpus: 255 daily issues (about 35,000 sentences) covering Conference of the Parties summits. Each issue is a ~2000-word summary of one day. HTML was parsed to clean text and dated from ENB's table of contents. Evaluation sets: ENB-COP (100 sentences, 311 propositions) and ENB-IPCC (283 sentences, 566 propositions, from IPCC ENB issues). The COP years covered are not stated in the text I read.",
+  "method": "NLP pipeline (IXA Pipes: tokenization, POS, constituency parsing; semantic role labelling against PropBank and NomBank; dependency parsing; rule-based anaphora resolution; YaTeA keyphrase extraction; entity linking to DBpedia). A domain model lists actors (mapped to DBpedia URIs) and verbal and nominal predicates typed as support, oppose or report. Rules turn semantic roles into <actor, predicate, negotiation point> propositions. Opposing actors in an 'opposed by' phrase get a negated version of the main predicate. Negation is handled through AM-NEG roles and negative words. A search interface (Solr, MySQL, Django) has an AgreeDisagree view comparing two actors or groups of actors. Evaluation used exact-match precision, recall and F1 against manual annotation.",
+  "definitions": [
+    {
+      "term": "proposition (actor, predicate, negotiation point)",
+      "definition": "Unit extracted by the system. The actor expresses a message, the predicate is the support, oppose or report verb or noun, and the negotiation point is the content addressed.",
+      "quote": "‹France, proposed, a new approach to carbon sinks› is a proposition, with actor France, predicate proposed and a new approach to carbon sinks as the negotiation point.",
+      "page": 3
+    },
+    {
+      "term": "predicate type",
+      "definition": "Each predicate is typed as support, oppose or report. Some verbs are neutral reporting verbs. Others express support, opposition, agreement or disagreement.",
+      "quote": "The predicate type (i.e. support, oppose or report) is also specified in the model.",
+      "page": 4
+    },
+    {
+      "term": "ENB issue",
+      "definition": "ENB volumes are divided into issues. Each is a 2000-word summary of one day of a climate summit.",
+      "quote": "each of which is a 2000 word summary of the negotiations for one day in a climate summit",
+      "page": 3
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "actor position (support or opposition)",
+      "indicator": "Support or opposition predicates (verbs from PropBank, nouns from NomBank, for example supported, opposed, criticize, proposal, objection) whose agent argument (A0) is an actor from the domain model. The predicate's A1 and A2 arguments give the negotiation point.",
+      "quote": "actor mentions in a predicate’s A0 argument correspond to the actor expressing a message, and the predicate’s A1 argument often corresponds to the negotiation point",
+      "page": 4,
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "concept": "disagreement with the main actor",
+      "indicator": "Actors named after 'opposed by' receive a negated form of the main verb's predicate on the same negotiation point.",
+      "quote": "create a proposition ‹oam, ~pmain, pointmain›, where ~pmain is a negated form of main’s predicate",
+      "page": 4
+    },
+    {
+      "concept": "agreement or disagreement between actors or groups",
+      "indicator": "Propositions where two selected actors or groups of actors share or conflict on the same points, shown in the AgreeDisagree view.",
+      "quote": "allows selecting two actors or groups of actors, and displays keyphrases and DBpedia concepts from propositions where those actors agree or disagree",
+      "page": 5
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Exact-match proposition extraction reached F1 0.69 on ENB-COP and 0.718 on ENB-IPCC. The authors call this acceptable for corpus exploration.",
+      "quote": "ENB-COP 0.69 0.687 0.693 ENB-IPCC 0.718 0.714 0.722",
+      "page": 6
+    },
+    {
+      "claim": "Most errors were in delimiting the negotiation point (65% of errors in ENB-COP had only the point wrong).",
+      "quote": "Most errors took place identifying the proposition’s negotiation point.",
+      "page": 6
+    },
+    {
+      "claim": "ENB uses similar syntactic structures for all participants, and a single sentence can hold several support and opposition predicates. Groups such as G-77/China appear as actors (example: a G-77/China proposal).",
+      "quote": "To avoid biases, it uses similar syntactic structures when reporting about all participants’ interventions.",
+      "page": 3
+    },
+    {
+      "claim": "Word co-occurrence and open relation extraction were not enough. Open relation extraction was uneven for nominal predicates.",
+      "quote": "the results of a workflow based on open relation extraction tools were uneven, particularly with nominal predicates",
+      "page": 2
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Anaphora rules cover only sentence-initial he/she. There is no thorough evaluation, so coverage may be lacking.",
+      "stated_by_authors": true,
+      "quote": "a thorough evaluation against an annotated test-set has not been performed",
+      "page": 6
+    },
+    {
+      "point": "Exact-match scoring is conservative, and 25-35% of errors involve a wrongly identified predicate in multi-predicate sentences.",
+      "stated_by_authors": true,
+      "quote": "between approx. 25% and 35% of the errors involve a wrongly identified predicate",
+      "page": 6
+    },
+    {
+      "point": "The tool cannot export results or edit the actor and predicate model. Some extracted keyphrases are not informative. User evaluation was informal (one domain expert and two general users).",
+      "stated_by_authors": true,
+      "quote": "Exporting results or editing the model’s actors and predicates is currently not allowed",
+      "page": 5
+    },
+    {
+      "point": "It extracts what ENB reports as support or opposition, not outcomes, influence or bargaining success. There is no consensus, blocking or fossil-interest analysis, and no group-membership model beyond actor variants. This is my observation, not stated by the authors.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Earth Negotiations Bulletin (ENB) corpus",
+      "what_it_is": "IISD daily summaries of UN climate negotiations (255 COP issues used); http://www.iisd.ca/vol12/",
+      "page": 2
+    },
+    {
+      "name": "ENB-COP and ENB-IPCC test sets",
+      "what_it_is": "Manually annotated proposition test sets, available on the project site https://sites.google.com/site/climatenlp",
+      "page": 6
+    },
+    {
+      "name": "Venturini et al. 2014",
+      "what_it_is": "Prior co-occurrence network analysis of the ENB corpus (Big Data & Society); also Salway et al. 2014 on actor/statement patterns",
+      "page": 2
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method",
+    "Q3"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 35 of 43 passages, 3616 of 4152 words, from pages 1-7 of 7; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I searched the full text for: defin, limitation, proxy, indicator, consensus, coalition, G-77, bloc, group. I read the page 5-6 matches in full, and they added nothing beyond the chunk file. No match for consensus, coalition, proxy, indicator or limitation as separate terms. Pages 1-7 of 7 were read via the chunks and these passages.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

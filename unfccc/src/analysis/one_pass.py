@@ -10,12 +10,20 @@ fossil tier, renewables, one page and an exact quote. This module does everythin
   columns   the checked results beside the organisation table (COLS); analysis.final_dataset
             fills fossil_final and renewable_final from them only where ours is unknown
 
-A result whose quote is not on the page is kept in the record and never used.
+A result whose quote is not on the page is kept in the record and never used. Nor is one held for a
+person's review (data/processed/one-pass/held_for_review.json: key -> "all" or "fossil").
 
 Run from unfccc/:
   PYTHONPATH=src:../src uv run python -I -m analysis.one_pass queue [min_delegates]
   PYTHONPATH=src:../src uv run python -I -m analysis.one_pass save <key> <reply.json> <model>
   PYTHONPATH=src:../src uv run python -I -m analysis.one_pass never-searched
+  PYTHONPATH=src:../src uv run python -I -m analysis.one_pass run <keys.json> [--limit N] [--dry-run]
+`run` looks each key up through the Anthropic API (the org-lookup prompt and model, server web search
+and fetch, at most three of each), checks the quote and saves the record, four at a time. It skips
+keys that already have a record and every key in held_keys.json, so it resumes where it stopped.
+<keys.json> is a list of keys (blocks/blockN.json) or of entries with a "key" (inputs.json).
+Each run appends one line to data/processed/lookup_runs.jsonl: command, git commit, codebook
+version, model, counts and estimated cost. --dry-run calls nothing and prints what would run.
 The last lists bodies of unknown kind that no search has covered, in never_searched_inputs.json;
 a kind found for one is counted by analysis.outside_kinds.
 Writes data/processed/one-pass/inputs.json (organisation names only, no people) and
@@ -31,13 +39,21 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
 from analysis import name_rules as N
 from analysis.wave_save import parse
+from lookup import page_cache
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "data" / "processed" / "one-pass"
 RECORDS = DIR / "records"
-PAGES = DIR / "pages"
+PAGES = page_cache.PAGES      # the study-wide cache; one-pass/pages was merged into it
+HELD = DIR / "held_keys.json"
+RUNS = ROOT / "data" / "processed" / "lookup_runs.jsonl"
+AGENT = ROOT.parent / ".claude" / "agents" / "org-lookup.md"
+# Server tools for `run`: the agent file's limit of three searches and three pages.
+API_TOOLS = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 3},
+             {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 3}]
 ORGS = ROOT / "outputs" / "final" / "organisations_PROVISIONAL.csv"
 BUSINESS = "business_and_commercial"
 MIN_DELEGATES = 2
@@ -123,12 +139,13 @@ def check(rec: dict, client, cache: Path | None = PAGES) -> str:
 
 
 def save(row: dict, reply: dict, model: str, codebook: str, client, records: Path = RECORDS,
-         cache: Path | None = PAGES, date: str | None = None) -> dict:
+         cache: Path | None = PAGES, date: str | None = None,
+         client_name: str = "Claude Code") -> dict:
     from web import pages
     rec = clean(reply)
     out = {"key": row["key"], "delegation": row["delegation"],
            "organisation": row["organisation"], **rec, "check": check(rec, client, cache),
-           "model": model, "client": "Claude Code", "codebook_version": codebook,
+           "model": model, "client": client_name, "codebook_version": codebook,
            "date": date or pages.today(), "expert_checked": "no"}
     records.mkdir(parents=True, exist_ok=True)
     (records / f"{row['key']}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
@@ -140,10 +157,18 @@ def load(records: Path = RECORDS) -> dict:
         if records.exists() else {}
 
 
+def held_for_review(done: dict, held: dict) -> dict:
+    """Records a person has still to review: "all" drops the record, "fossil" only its fossil result."""
+    return {k: {**r, "fossil": "unknown"} if held.get(k) == "fossil" else r
+            for k, r in done.items() if held.get(k) != "all"}
+
+
 def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
     """COLS on the organisation table: blank except where a record's quote is on its page."""
     orgs = orgs.assign(**{c: "" for c in COLS})
     done = {k: r for k, r in load(records).items() if r.get("check") == ON_PAGE}
+    held = records.parent / "held_for_review.json"
+    done = held_for_review(done, json.loads(held.read_text()) if held.exists() else {})
     if not done:
         return orgs
     for i, d, o in zip(orgs.index, orgs["delegation"], orgs["organisation"]):
@@ -152,6 +177,106 @@ def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
             orgs.loc[i, list(COLS)] = [r["kind"], r["sector"], r["fossil"], r["renewable"],
                                        r["url"], r["quote"], r["check"]]
     return orgs
+
+
+def held_keys(path: Path = HELD) -> set[str]:
+    """Keys never sent to a web search until released (held_keys.json)."""
+    return {e["key"] for e in json.loads(path.read_text())["held"]} if path.exists() else set()
+
+
+def system_prompt(agent: Path = AGENT) -> str:
+    """The org-lookup agent file without its front matter: one prompt for both routes."""
+    text = agent.read_text()
+    return text.split("---", 2)[2].strip() if text.startswith("---") else text.strip()
+
+
+def case_prompt(row: dict) -> str:
+    return (f"case: {row['key']}\norganisation: {row['organisation']}\n"
+            f"delegation: {row['delegation']}")
+
+
+def lookup(row: dict, api, usage, model: str, system: str) -> dict:
+    """One look-up through the API. A refusal or a reply without JSON is saved as not identified."""
+    from lookup import llm
+    msg, blocks = llm.call(api, usage, model=model, max_tokens=4000,
+                           system=llm.cached_system(system), tools=API_TOOLS,
+                           messages=[{"role": "user", "content": case_prompt(row)}])
+    if msg.stop_reason == "refusal":
+        return {"identified": "no", "note": "the model refused this case"}
+    try:
+        return llm.json_of(blocks)
+    except ValueError:
+        return {"identified": "no", "note": "the reply held no JSON object"}
+
+
+def plan(entries: list, orgs: pd.DataFrame, records: Path = RECORDS,
+         held: set[str] | None = None) -> dict:
+    """Sort the keys of a run: to do, held, already saved, not in the organisation table."""
+    held = held_keys() if held is None else held
+    index = {key(d, o): {"delegation": d, "organisation": o}
+             for d, o in zip(orgs["delegation"], orgs["organisation"])}
+    keys = list(dict.fromkeys(e["key"] if isinstance(e, dict) else e for e in entries))
+    out = {"todo": [], "held": [], "saved": [], "missing": []}
+    for k in keys:
+        if k in held:
+            out["held"].append(k)
+        elif (records / f"{k}.json").exists():
+            out["saved"].append(k)
+        elif k not in index:
+            out["missing"].append(k)
+        else:
+            out["todo"].append({"key": k, **index[k]})
+    return out
+
+
+def run(rows: list[dict], api, http, usage, model: str, codebook: str, records: Path = RECORDS,
+        cache: Path | None = PAGES, held: set[str] | None = None, workers: int = 4) -> list[dict]:
+    """Look up, check and save each row. Held keys are refused here too, whatever the caller sent."""
+    from concurrent.futures import ThreadPoolExecutor
+    held = held_keys() if held is None else held
+    rows = [r for r in rows if r["key"] not in held and not (records / f"{r['key']}.json").exists()]
+    system = system_prompt()
+
+    def one(row):
+        try:
+            reply = lookup(row, api, usage, model, system)
+        except Exception as e:  # an API error saves nothing, so the key runs again next time
+            return {"key": row["key"], "error": f"{type(e).__name__}: {e}"}
+        return save(row, reply, model, codebook, http, records, cache, client_name="Anthropic API")
+
+    with ThreadPoolExecutor(workers) as pool:
+        return list(pool.map(one, rows))
+
+
+def manifest(command: str, model: str, codebook: str, p: dict, results: list[dict],
+             usage: dict, date: str) -> dict:
+    import subprocess
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                            capture_output=True, text=True).stdout.strip()
+    saved = [r for r in results if "error" not in r]
+    return {"org_id": "_run", "date": date, "command": command, "git_commit": commit,
+            "codebook_version": codebook, "model": model, "client": "Anthropic API",
+            "requested": sum(len(v) for v in p.values()), "held": len(p["held"]),
+            "already_saved": len(p["saved"]), "not_in_table": len(p["missing"]),
+            "saved": len(saved), "errors": len(results) - len(saved),
+            "quote_on_page": sum(r.get("check") == ON_PAGE for r in saved), **usage,
+            "dollars_per_case": round(usage["estimated_dollars"] / len(results), 4)
+            if results else None}
+
+
+def codebook_version() -> str:
+    m = re.search(r"\*\*Version:\*\* (\d+\.\d+)", layout.doc("codebook.md", ROOT).read_text())
+    return m.group(1) if m else "?"
+
+
+def past_cost_per_case(runs: Path = RUNS) -> float | None:
+    """Mean dollars per case over earlier `run` lines, for a dry run's estimate."""
+    if not runs.exists():
+        return None
+    rows = [json.loads(x) for x in runs.read_text().splitlines() if x.strip()]
+    rows = [r for r in rows if r.get("client") == "Anthropic API" and r.get("saved")]
+    n = sum(r["saved"] + r["errors"] for r in rows)
+    return sum(r["estimated_dollars"] for r in rows) / n if n else None
 
 
 def main(argv: list[str]) -> None:
@@ -177,14 +302,50 @@ def main(argv: list[str]) -> None:
         from web import pages
         k, path, model = argv[1:4]
         row = find(orgs, k)
-        m = re.search(r"\*\*Version:\*\* (\d+\.\d+)", (ROOT / "docs" / "codebook.md").read_text())
-        version = m.group(1) if m else "?"
+        version = codebook_version()
         with httpx.Client(headers={"User-Agent": pages.USER_AGENT}, timeout=30,
                           follow_redirects=True) as client:
             out = save(row, parse(Path(path).read_text()), model, version, client)
         print(k, out["fossil"], out["renewable"], out["check"])
+    elif argv[:1] == ["run"] and len(argv) > 1:
+        run_command(orgs, argv)
     else:
         raise SystemExit(__doc__)
+
+
+def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:
+    path, dry = Path(argv[1]), "--dry-run" in argv
+    if not path.is_absolute() and not path.exists():
+        path = DIR / path
+    limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else None
+    p = plan(json.loads(path.read_text()), orgs)
+    rows = p["todo"][:limit]
+    per = past_cost_per_case()
+    est = f"about ${per * len(rows):.2f} at ${per:.3f} a case" if per else \
+        "no estimate yet (no earlier run logged): try --limit 20 first"
+    print(f"{len(rows)} to look up ({len(p['todo'])} not yet saved); {len(p['held'])} held, "
+          f"{len(p['saved'])} already saved, {len(p['missing'])} not in the table; {est}")
+    if p["missing"]:
+        print("not in the table:", " ".join(p["missing"][:20]))
+    if dry or not rows:
+        return
+    import httpx
+    from lookup import llm
+    from web import pages
+    model, version = llm.agent_model("org-lookup"), codebook_version()
+    usage = llm.Usage()
+    with httpx.Client(headers={"User-Agent": pages.USER_AGENT}, timeout=30,
+                      follow_redirects=True) as http:
+        results = run(rows, llm.make_client(), http, usage, model, version)
+    for r in results:
+        print(r["key"], r.get("error") or f"{r['fossil']} {r['renewable']} {r['check']}")
+    entry = manifest(" ".join(["one_pass"] + argv), model, version, p, results,
+                     usage.as_dict(), pages.today())
+    from lookup.run import append_jsonl
+    append_jsonl(RUNS, entry)
+    print(f"saved {entry['saved']}, errors {entry['errors']}, quote on page "
+          f"{entry['quote_on_page']}; ${entry['estimated_dollars']:.2f} "
+          f"(${entry['dollars_per_case']} a case)")
 
 
 if __name__ == "__main__":

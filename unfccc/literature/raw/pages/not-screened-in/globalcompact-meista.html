@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+
+	<!-- Basic -->
+	<meta charset="utf-8">
+
+	<title>UN Global Compact: mitä kaikkien tulee tietää YK:n yritysvastuuverkostosta - Global Compact Network Finland</title>
+	<meta name="title" content="UN Global Compact: mitä kaikkien tulee tietää YK:n yritysvastuuverkostosta">
+	<meta name="description" content="UN Global Compact on maailman suurin yritysvastuuverkosto ja YK:n yritysvastuualoite. Katso, mitkä yritykset ovat sitoutuneet aloitteeseen ympäri maailman. ">
+	<meta property="og:title" content="UN Global Compact: mitä kaikkien tulee tietää YK:n yritysvastuuverkostosta" />
+	<meta property="og:image" content="">
+	<meta name="author" content="Global Compact Network Finland">
+
+	<!-- Mobile Metas -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/resources/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/resources/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/resources/images/favicon-16x16.png">
+    <link rel="manifest" href="/resources/images/site.webmanifest">
+    <link rel="mask-icon" href="/resources/images/safari-pinned-tab.svg" color="#1d3250">
+    <link rel="shortcut icon" href="/resources/images/favicon.ico">
+    <meta name="msapplication-TileColor" content="#1d3250">
+    <meta name="msapplication-config" content="/resources/images/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+
+	<!-- Web Fonts  -->
+	<link href="//fonts.googleapis.com/css?family=Roboto:300,regular,500,700,900|Lora:regular,500,600,700,italic,500italic,600italic,700italic" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+	<link rel="stylesheet" href="/resources/styles/slick.css">
+	<link rel="stylesheet" href="/resources/styles/slick-theme.css">
+
+	<!-- CSS -->
+	<link href="/public/css/bonsait-framework.css?v=1" rel="stylesheet" type="text/css" media="screen" />
+<link rel="stylesheet" href="/resources/styles/dist/combined-home-white-409016b23c09ca59858f399540c27bf9.min.css">
+
+    <!-- Head Libs -->
+    <script src="/resources/scripts/jquery-3.6.0.min.js"></script>
+    <script src="/resources/scripts/slick.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <script>
+        function onSubmit(token) { document.getElementById("lianamailer").submit(); } 
+    </script>
+	<script src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css" rel="stylesheet">
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        var cookiebtn = $('<div class="cookie-preference-btn" type="button" role="button" data-cc="show-preferencesModal">Evästeasetukset</div>');
+        $("body").append(cookiebtn);
+        CookieConsent.run({
+            categories: {
+                necessary: {
+                    enabled: true,
+                    readOnly: true
+                },
+                analytics: {
+                    enabled: false,
+                    eadOnly: false
+                },
+                advertisement: {
+                    enabled: false,
+                    readOnly: false
+                }
+            },
+            guiOptions: {
+                consentModal: {
+                    layout: 'box wide',
+                    position: 'bottom left',
+                    equalWeightButtons: true,
+                    flipButtons: true
+                }
+            },
+            onConsent: ({cookie}) => {
+                if (cookie!=null && cookie.categories.includes('analytics') && cookie.categories.includes('advertisement')) {
+                    bonsaitAfterCookies();
+                }
+                if ( typeof bonsaitCookieOnConsent == 'function' ) {
+                    bonsaitCookieOnConsent(cookie);
+                }
+            },
+            onChange: ({cookie, changedCategories, changedServices}) => {
+                if (cookie!=null && cookie.categories.includes('analytics') && cookie.categories.includes('advertisement')) {
+                    bonsaitAfterCookies();
+                }
+                if ( typeof bonsaitCookieOnChange == 'function' ) {
+                    bonsaitCookieOnChange(cookie, changedCategories, changedServices);
+                }
+            },
+            language: {
+                default: 'fi',
+                translations: {
+                    'fi': {
+                        consentModal: {
+                            title: 'Tämä sivusto käyttää evästeitä',
+                            description: 'Sivustolla on käytössä toiminnallisia ja tilastollisia evästeitä. Välttämättömät evästeet eivät sisällä tunnistettavaa tietoa. Hyväksymällä evästeet annat suostumuksesi tilastollisiin evästeisiin, joilla keräämme analytiikkatietoja sivuston käytöstä.',
+                            acceptAllBtn: 'Hyväksyn',
+                            acceptNecessaryBtn: 'Vain välttämättömät',
+                            showPreferencesBtn: 'Muuta asetuksia'
+                        },
+                        preferencesModal: {
+                            title: 'Muokkaa evästeasetuksia',
+                            acceptAllBtn: 'Salli kaikki',
+                            acceptNecessaryBtn: 'Estä kaikki',
+                            savePreferencesBtn: 'Salli valinta',
+                            closeIconLabel: 'Sulje ikkuna',
+                            sections: [
+                                {
+                                    title: 'Tietosuojavalintasi',
+                                    description: 'Sivustolla käytetyt evästeet on luokiteltu kategorioihin. Alla voit lukea tietoa jokaisesta kategoriasta ja sallia tai kieltää osan tai kaikki evästeistä.'
+                                },
+                                {
+                                    title: 'Pakolliset evästeet',
+                                    description: 'Nämä evästeet ovat välttämättömiä verkkosivuston moitteettoman toiminnan kannalta, eikä niitä voida poistaa käytöstä.',
+                                    linkedCategory: 'necessary'
+                                },
+                                {
+                                    title: 'Tilastointi',
+                                    description: 'Tilastointiin tarkoitettuja evästeitä käytetään verkkosivuston kehittämiseen keräämällä ja raportoimalla sivuston käyttöä koskevaa tietoa.',
+                                    linkedCategory: 'analytics'
+                                },
+                                {
+                                    title: 'Mainonta',
+                                    description: 'Mainontaan tarkoitetuja evästeitä käytetään verkkosivuston kävijöiden seuraamiseen, jotta julkaisijat voivat kohdentaa markkinointiaan asiaankuuluvilla ja kiinnostavilla mainoksilla.',
+                                    linkedCategory: 'advertisement'
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+
+
+
+
+<link id="stylelibraries" href="/admin/contents/stylelibrariescss?v=1796393001626" rel="stylesheet" type="text/css" />
+<script defer="defer" src="/public/js/api/bonsait-siteapi.725c54a32fbc414d6942.js"></script>
+</head>
+<body><!-- EI KÄYTÖSSÄ -->
+<!-- NÄMÄ SIIRRETTY INCLUDE BODY-CODES -->
+<!-- EI KÄYTÖSSÄ -->
+<!-- EI KÄYTÖSSÄ -->
+<!-- EI KÄYTÖSSÄ -->
+<!-- EI KÄYTÖSSÄ -->
+<!-- EI KÄYTÖSSÄ -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5R3222"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8JMP7C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5R3222"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M8JMP7C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	<header>
+	<div class="container wide">
+		<div class="header__main-content d-flex justify-content-between align-items-center header--white">
+            <div class="header__nav d-flex align-items-center">
+                <div class="header__logo">
+                    <a class="header__logo-link" href="/" title="Linkki etusivulle">
+                        <img class="header__logo" alt="Global Compact logo." src="/resources/public//logot/finland_logotype_nega.png">
+                    </a>
+                </div>
+                <div id="content-data-list" class="content-menu menu-list " style="" data-bonsait-content-id="list" data-bonsait-content-clazzprefix=""   data-bonsait-content-type="menu" data-bonsait-styleclazz-id="" data-styles-clazz="" data-styles-position="" data-styles-background="" data-styles-typography="" data-styles-boxshadow="" data-styles-border="" data-styles-effect=""><nav>
+	<ul class="nav nav-main-pc hover">
+
+	<li class="nav__li dropdown root active">
+			<a class="nav__a dropdown-toggle active root nav__a--level-0" aria-current="page" href="/meista">Meistä <i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade2">
+
+	<li class="nav__li dropdown">
+			<a class="nav__a dropdown-toggle nav__a--level-1" href="/mika-on-ungc">Mikä on UNGC <i class="dropdown-marker-icon icon-right bi bi-chevron-right"></i></a>
+			<ul class="dropdown-menu fade2">
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-2" href="/toimintakertomukset">Toimintakertomukset</a>
+
+	</li>
+			</ul>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/teemat">Teemat</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/kymmenen-periaatetta-ja-sdg">Kymmenen periaatetta ja SDG:t</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/yhteystiedot">Yhteystiedot</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/hallitus">Hallitus</a>
+
+	</li>
+			</ul>
+
+	</li>
+
+    
+   
+
+	<li class="nav__li dropdown">
+			<a class="nav__a dropdown-toggle nav__a--level-0" href="/palvelumme">Palvelumme <i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade2">
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/koulutusohjelmat">Koulutusohjelmat</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/vertaisoppimisryhmat">Vertaisoppimisryhmät</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/tapahtumat-2">Tapahtumat</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/academy">Academy</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/forward-faster">Forward Faster</a>
+
+	</li>
+			</ul>
+
+	</li>
+
+	<li class="nav__li dropdown">
+			<a class="nav__a dropdown-toggle nav__a--level-0" href="/sitoutuminen">Sitoutuminen <i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade2">
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/liity">Sitoudu</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/jasenemme" target="_blank">Jäsenemme</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/cop-raportointi">CoP-raportointi</a>
+
+	</li>
+			</ul>
+
+	</li>
+
+	<li class="nav__li dropdown">
+			<a class="nav__a dropdown-toggle nav__a--level-0" href="/ajankohtaista">Ajankohtaista <i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade2">
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/tapahtumat">Tapahtumat</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/uutiset">Uutiset</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/blogit">Blogi</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/kirjasto">Kirjasto</a>
+
+	</li>
+
+	<li class="nav__li">
+			<a class="nav__a nav__a--level-1" href="/tilaa-uutiskirje">Uutiskirje</a>
+
+	</li>
+			</ul>
+
+	</li>
+		<li class="nav__li">
+            <a class="nav__a nav__a--level-0" href="/hae" aria-label="Hae sivustolta."><i class="bi bi-search"></i></a>
+		</li>
+	</ul>
+</nav>
+
+</div>
+            </div>
+			<div class="header__nav-secondary d-flex align-items-center">
+                <div class="header__cta d-md-flex d-none">
+                    <a class="btn btn-globalcompact--yellow" href="/liity">Sitoudu</a>
+                </div>
+    			<a href="/hae" class="btn-collapse-mobile btn-collapse-mobile--search" aria-label="Hae sivustolta."><i class="bi bi-search"></i></a>
+    			<a href="#" class="btn-collapse-mobile" data-bs-toggle="collapse" data-bs-target=".nav-collapsible-mobile"><i class="bi bi-list"></i></a>
+            </div>
+		</div>
+	</div>
+</header>
+<div id="content-data-list-mobile" class="content-menu menu-list-mobile " style="" data-bonsait-content-id="list-mobile" data-bonsait-content-clazzprefix=""   data-bonsait-content-type="menu" data-bonsait-styleclazz-id="" data-styles-clazz="" data-styles-position="" data-styles-background="" data-styles-typography="" data-styles-boxshadow="" data-styles-border="" data-styles-effect=""><nav class="nav-collapsible-mobile collapse">
+	<ul class="nav nav-mobile flex-column container wide">
+	
+	
+
+	<li class="mobile__li-item dropdown active root">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link active root nav-level-0" aria-current="page" href="/meista">Meistä</a>
+		
+			
+			<a class="nav-link mobile-menu-link active root nav-level-0" href="#" data-bs-toggle="dropdown"><i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade">
+	
+	
+
+	<li class="mobile__li-item dropdown">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/mika-on-ungc">Mikä on UNGC</a>
+		
+			
+			<a class="nav-link mobile-menu-link nav-level-1" href="#" data-bs-toggle="dropdown"><i class="dropdown-marker-icon icon-right bi bi-chevron-right"></i></a>
+			<ul class="dropdown-menu fade">
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-2" href="/toimintakertomukset">Toimintakertomukset</a>
+		
+	</li>
+			</ul>
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/teemat">Teemat</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/kymmenen-periaatetta-ja-sdg">Kymmenen periaatetta ja SDG:t</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/yhteystiedot">Yhteystiedot</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/hallitus">Hallitus</a>
+		
+	</li>
+			</ul>
+	</li>
+
+    
+   
+	
+	
+
+	<li class="mobile__li-item dropdown">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-0" href="/palvelumme">Palvelumme</a>
+		
+			
+			<a class="nav-link mobile-menu-link nav-level-0" href="#" data-bs-toggle="dropdown"><i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade">
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/koulutusohjelmat">Koulutusohjelmat</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/vertaisoppimisryhmat">Vertaisoppimisryhmät</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/tapahtumat-2">Tapahtumat</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/academy">Academy</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/forward-faster">Forward Faster</a>
+		
+	</li>
+			</ul>
+	</li>
+	
+	
+
+	<li class="mobile__li-item dropdown">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-0" href="/sitoutuminen">Sitoutuminen</a>
+		
+			
+			<a class="nav-link mobile-menu-link nav-level-0" href="#" data-bs-toggle="dropdown"><i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade">
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/liity">Sitoudu</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/jasenemme" target="_blank">Jäsenemme</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/cop-raportointi">CoP-raportointi</a>
+		
+	</li>
+			</ul>
+	</li>
+	
+	
+
+	<li class="mobile__li-item dropdown">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-0" href="/ajankohtaista">Ajankohtaista</a>
+		
+			
+			<a class="nav-link mobile-menu-link nav-level-0" href="#" data-bs-toggle="dropdown"><i class="dropdown-marker-icon bi bi-chevron-down"></i></a>
+			<ul class="dropdown-menu fade">
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/tapahtumat">Tapahtumat</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/uutiset">Uutiset</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/blogit">Blogi</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/kirjasto">Kirjasto</a>
+		
+	</li>
+	
+	
+
+	<li class="mobile__li-item">
+		
+		
+		
+		
+		
+		<a class="nav-link mobile-menu-link nav-level-1" href="/tilaa-uutiskirje">Uutiskirje</a>
+		
+	</li>
+			</ul>
+	</li>
+	</ul>
+	<div class="nav-mobile__btns container d-flex d-md-none">
+        <a class="btn btn-globalcompact" href="/kirjasto"><i class="bi bi-book"></i> Kirjasto</a>
+        <a class="btn btn-globalcompact" target="_blank" href="https://unglobalcompact.org/what-is-gc/participants/search?search%5Bcountries%5D%5B%5D=230&search%5Bkeywords%5D=&search%5Bper_page%5D=10&search%5Bsort_direction%5D=asc&search%5Bsort_field%5D=&utf8=%E2%9C%93"><i class="bi bi-people"></i> Jäsenemme</a>
+    </div>
+</nav>
+
+</div>
+
+	<div class="item-186" data-bonsait-content-id="186" data-bonsait-content-type="schema" data-bonsait-content-template="hero" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Hero " data-bonsait-content-multicontent="false"><div class="hero" style="background-image:url('/resources/public//Uuden saitin kuvat/Header 10.jpg')">
+        <span class="image__alt-text" role="img" aria-label="Maapallo avaruudesta käsin"></span>
+    <div class="hero__overlay" style="background-color:rgba(29,50,80,0.75)"></div>
+    <div class="hero__content">
+        <div class="container">
+            <h1 class="hero__h">Mikä on UN Global Compact?</h1>
+            <p class="hero__p">UN Global Compact on maailman suurin yritysvastuuverkosto. Me kiritämme yrityksiä kohti kestävämpää liiketoimintaa – ympäri maailman, yritys kerrallaan. </p>
+        </div>
+    </div>
+</div>
+</div><div class="item-187" data-bonsait-content-id="187" data-bonsait-content-type="schema" data-bonsait-content-template="rows" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Palstat " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+<section class="rows-section">
+
+	<div class="container">
+		<div class="row gx-6">
+			<div class="col-md-12">
+				<div class="item-188 navigation" data-bonsait-content-id="188" data-bonsait-content-type="schema" data-bonsait-content-template="navigation" data-bonsait-styleclazz-id="656f1315a5a04d0a73667814" data-bonsait-styleclazz-name="navigation" data-bonsait-content-displaytitle="Navigation " data-bonsait-content-multicontent="false"><ul class="breadcrumb">
+		<li class="breadcrumb-item"><a href="/">Etusivu</a></li>
+			<li class="breadcrumb-item active">Meistä</li>
+</ul>
+</div><div class="item-2771" data-bonsait-content-id="2771" data-bonsait-content-type="html" data-bonsait-content-template="null" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Teksti " data-bonsait-content-multicontent="false"><p>UN Global Compact on YK:n yritysvastuualoite ja maailman suurin yritysvastuuverkosto, johon kuuluu yli 20 000 yrityst&auml; ja l&auml;hes 4000 muuta organisaatiota yli 160 maasta. Pohjoismaista aloitteeseen on liittynyt jo yli 1 700 organisaatiota. UN Global Compactissa mukana olevat organisaatiot ovat sitoutuneet edist&auml;m&auml;&auml;n <strong><a href="https://www.globalcompact.fi/kymmenen-periaatetta-ja-sdg" target="_blank">yritysvastuun kymment&auml; periaatetta</a></strong> sek&auml; <strong><a href="https://www.globalcompact.fi/agenda-2030" target="_blank">YK:n kest&auml;v&auml;n kehityksen tavoitteita</a></strong>, jotka yhdess&auml; muodostavat vastuullisuusty&ouml;n globaalin viitekehyksen.</p>
+</div>
+			</div>
+		</div>
+	</div>
+</section>
+</div><div class="item-2769" data-bonsait-content-id="2769" data-bonsait-content-type="schema" data-bonsait-content-template="cta" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Cta " data-bonsait-content-multicontent="false">
+    <div class="cta cta--3">
+        <div class="cta__slides">
+            <div class="cta__slide cta__slide--content" style="background-color:#ffffff;">
+                <div class="cta__content cta__content--3">
+                    <h2 class="cta__h" style="color:#1d3250;">Missiomme</h2>
+                    <span style="color:#1d3250;"><p>YK:n entisen p&auml;&auml;sihteerin <strong>Kofi Annanin</strong> aloitteesta vuonna 2000 syntyneen UN Global Compactin tavoitteena&nbsp;on kiihdytt&auml;&auml;&nbsp;globaalin liike-el&auml;m&auml;n toimia kest&auml;v&auml;n kehityksen ja kest&auml;v&auml;n kehityksen tavoitteiden saavuttamiseksi.</p>
+
+<p>Haluamme vaikuttaa kest&auml;v&auml;n kehityksen haasteisiin ja tuottaa niihin ratkaisuja. Kohdistamme erityisesti huomiota&nbsp;nopeaa ja v&auml;lit&ouml;nt&auml; toimintaa vaativiin teemoihin, kuten ihmisoikeuksiin,&nbsp;sukupuolten tasa-arvoon, ty&ouml;el&auml;m&auml;n oikeuksiin&nbsp;ja ihmisarvoiseen&nbsp;ty&ouml;h&auml;n, ilmastonmuutokseen, korruption vastaiseen&nbsp;toimintaan sek&auml; kest&auml;v&auml;n kehityksen tavoitteiden integrointiin liiketoimintaan. Toimintamme perustana ovat <strong><a href="https://www.globalcompact.fi/kymmenen-periaatetta-ja-sdg">UN Global Compactin kymmenen periaatetta</a></strong> ja <strong><a href="https://www.globalcompact.fi/agenda-2030" target="_blank">YK:n kest&auml;v&auml;n kehityksen tavoitteet</a></strong>.&nbsp;</p>
+
+<p>Toivotamme tervetulleeksi kaikenlaiset yritykset niiden sektorista tai koosta riippumatta, sill&auml; kest&auml;v&auml;n tulevaisuuden turvaaminen edellytt&auml;&auml; yritysten laajaa osallisuutta. UN Global Compactissa&nbsp;on mukana my&ouml;s j&auml;rjest&ouml;j&auml; ja muita organisaatioita, jotka kannustavat yrityksi&auml; omissa verkostoissaan ty&ouml;skentelem&auml;&auml;n YK:n kest&auml;v&auml;n kehityksen tavoitteiden ja yritysvastuun kymmenen periaatteen mukaisesti.&nbsp;</p>
+</span>
+                </div>
+            </div>
+            <div class="cta__slide cta__slide--image" style="background-image:url('/resources/public/Uuden saitin kuvat/verkkosivutctaneli600x6004.jpg')">
+                    <span class="image__alt-text" role="img" aria-label="Saaristo"></span>
+            </div>
+        </div>
+    </div>
+</div><div class="item-2770" data-bonsait-content-id="2770" data-bonsait-content-type="schema" data-bonsait-content-template="cta" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Cta " data-bonsait-content-multicontent="false">
+    <div class="cta cta--3">
+        <div class="cta__slides cta__slides--reverse">
+            <div class="cta__slide cta__slide--content" style="background-color:#ffffff;">
+                <div class="cta__content cta__content--3">
+                    <h2 class="cta__h" style="color:#1d3250;">Suomen verkosto</h2>
+                    <span style="color:#1d3250;"><p>Eri puolilla maailmaa toimii paikallisia UN Global Compact -verkostoja. Sitoutuminen UN Global Compact -aloitteeseen antaa automaattisesti j&auml;senyyden UN Global Compact Network Finlandiin eli Suomen verkostoon.</p>
+
+<p>UN Global Compact Suomi tukee j&auml;seni&auml;&auml;n tarjoamalla niille laajan koulutustarjonnan, kansainv&auml;lisen vertaisoppimisverkoston ja yritysvastuun kansainv&auml;liset raamit vastuullisuusty&ouml;n kehitt&auml;miseen. Lis&auml;ksi tuemme yrityksi&auml; niiden vastuullisuusty&ouml;ss&auml;&nbsp;j&auml;rjest&auml;m&auml;ll&auml; kansallisella tasolla tapahtumia, seminaareja ja keskustelutilaisuuksia. Suomen verkosto ty&ouml;skentelee tiiviisti muiden pohjoismaisten ja eurooppalaisten verkostojen kanssa, mahdollistaen suomalaisyrityksille maan rajat ylitt&auml;v&auml;n verkostoitumisen.</p>
+
+<p>UN Global Compact Network Finland toimii rekister&ouml;ityn&auml; yhdistyksen&auml;, jonka j&auml;seneksi hyv&auml;ksyt&auml;&auml;n UN&nbsp;Global Compact -aloitteeseen sitoutuneet yritykset ja yhteis&ouml;t. Toimimme itsen&auml;isen&auml; organisaationa tiiviiss&auml; yhteisty&ouml;ss&auml; UN&nbsp;Global Compactin p&auml;&auml;majan kanssa, noudattaen molempien osapuolien allekirjoittamaa yhteisymm&auml;rrysmuistiota (Memorandum of Understanding).</p>
+</span>
+                </div>
+            </div>
+            <div class="cta__slide cta__slide--image" style="background-image:url('/resources/public/Uuden saitin kuvat/Header 1.jpg')">
+                    <span class="image__alt-text" role="img" aria-label="Luminen maisema."></span>
+            </div>
+        </div>
+    </div>
+</div><div class="item-2773" data-bonsait-content-id="2773" data-bonsait-content-type="schema" data-bonsait-content-template="cta" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Cta " data-bonsait-content-multicontent="false">
+    <div class="cta cta--3">
+        <div class="cta__slides">
+            <div class="cta__slide cta__slide--content" style="background-color:#ffffff;">
+                <div class="cta__content cta__content--3">
+                    <h2 class="cta__h" style="color:#1d3250;">25 vuotta yritysvastuuta</h2>
+                    <span style="color:#1d3250;"><p>25 vuotta sitten l&auml;hes 50 edell&auml;k&auml;vij&auml;yrityst&auml; yhdisti voimansa YK:n kanssa yhdenmukaistaakseen toimintansa ja strategiansa kest&auml;v&auml;mm&auml;n maailman puolesta.&nbsp;</p>
+
+<p>YK:n silloinen p&auml;&auml;sihteeri Kofi Annanin aloitteesta syntyi vuonna 2000 UN Global Compact, jolla oli rohkea visio: yhdist&auml;&auml; yritykset ymp&auml;ri maailmaa edist&auml;m&auml;&auml;n yritysvastuun universaaleja periaatteita.&nbsp;</p>
+
+<p>Aloite on vuosikymmenten aikana kasvanut maailman suurimaksi yritysvastuualoitteeksi, johon on sitoutunut yli 20 000 yrityst&auml; ja 3 000 muuta organisaatiota yli 160 maasta.&nbsp;</p>
+
+<p>Viimeisen nelj&auml;nnesvuosisadan aikana UN Global Compact on tukenut yrityksi&auml; niiden vastuullisuusty&ouml;ss&auml;, kiristyv&auml;ss&auml; s&auml;&auml;ntelyss&auml; ja integroimaan vastuullisuuden niiden liiketoimintastrategioihin.<a id="usein-kysyttya" name="usein-kysyttya"></a></p>
+</span>
+                        <a class="btn btn-globalcompact" href="https://unglobalcompact.org/journal/25-years-un-global-compact-legacy-impact-and-call-bold-action">Lue matkastamme</a>
+                </div>
+            </div>
+            <div class="cta__slide cta__slide--image" style="background-image:url('/resources/public/Uuden saitin kuvat/Header 3.jpg')">
+                    <span class="image__alt-text" role="img" aria-label="Rakennus."></span>
+            </div>
+        </div>
+    </div>
+</div><div class="item-4098" data-bonsait-content-id="4098" data-bonsait-content-type="schema" data-bonsait-content-template="rows" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Palstat " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+<section class="rows-section">
+
+	<div class="container wide">
+		<div class="row gx-4">
+			<div class="col-md-12">
+				<div class="item-4099" data-bonsait-content-id="4099" data-bonsait-content-type="html" data-bonsait-content-template="null" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Teksti " data-bonsait-content-multicontent="false"><h1>Usein kysyttyj&auml; kysymyksi&auml;</h1>
+</div><div class="item-4097" data-bonsait-content-id="4097" data-bonsait-content-type="schema" data-bonsait-content-template="accordion" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Tekstinostot " data-bonsait-content-multicontent="false">
+
+
+
+<div id="accordion_4097" class="accordion accordion_4097 ">
+		<div class="accordion-item">
+				<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6_4097" aria-expanded="true" aria-controls="#collapse6_4097">
+                        Mikä on UN Global Compact?
+				</button>
+			<div id="collapse6_4097" class="accordion-collapse collapse show" data-bs-parent="#accordion_4097" aria-labelledby="collapse6_4097">
+				<div class="accordion-body">
+
+					<p>UN Global Compact on YK:n yritysvastuualoite ja maailman suurin yritysvastuuverkosto, johon kuuluu yli 20 000 yrityst&auml; ja l&auml;hes 4000 muuta organisaatiota yli 160 maasta. Pohjoismaista aloitteeseen on liittynyt jo yli 1 700 organisaatiota. UN Global Compactissa mukana olevat organisaatiot ovat sitoutuneet edist&auml;m&auml;&auml;n&nbsp;<strong><a href="https://www.globalcompact.fi/kymmenen-periaatetta-ja-sdg" target="_blank">yritysvastuun kymment&auml; periaatetta</a></strong>&nbsp;sek&auml;&nbsp;<strong><a href="https://www.globalcompact.fi/agenda-2030" target="_blank">YK:n kest&auml;v&auml;n kehityksen tavoitteita</a></strong>, jotka yhdess&auml; muodostavat vastuullisuusty&ouml;n globaalin viitekehyksen.</p>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse12_4097" aria-expanded="true" aria-controls="#collapse12_4097">
+                        Mikä on UN Global Compact Suomi?
+				</button>
+			<div id="collapse12_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse12_4097">
+				<div class="accordion-body">
+
+					<p>Eri puolilla maailmaa toimii paikallisia UN Global Compact -verkostoja. Sitoutuminen UN Global Compact -aloitteeseen antaa automaattisesti j&auml;senyyden UN Global Compact Network Finlandiin eli Suomen verkostoon.</p>
+
+<p>UN Global Compact Suomi tukee j&auml;seni&auml;&auml;n tarjoamalla niille laajan koulutustarjonnan, kansainv&auml;lisen vertaisoppimisverkoston ja yritysvastuun kansainv&auml;liset raamit vastuullisuusty&ouml;n kehitt&auml;miseen. Lis&auml;ksi tuemme yrityksi&auml; niiden vastuullisuusty&ouml;ss&auml;&nbsp;j&auml;rjest&auml;m&auml;ll&auml; kansallisella tasolla tapahtumia, seminaareja ja keskustelutilaisuuksia.</p>
+
+<p>Suomen verkosto ty&ouml;skentelee tiiviisti muiden pohjoismaisten ja eurooppalaisten verkostojen kanssa, mahdollistaen suomalaisyrityksille maan rajat ylitt&auml;v&auml;n verkostoitumisen.</p>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7_4097" aria-expanded="true" aria-controls="#collapse7_4097">
+                        Kuka voi liittyä?
+				</button>
+			<div id="collapse7_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse7_4097">
+				<div class="accordion-body">
+
+					<p>Toivotamme tervetulleeksi kaikenlaiset yritykset niiden sektorista tai koosta riippumatta, sill&auml; kest&auml;v&auml;n tulevaisuuden turvaaminen edellytt&auml;&auml; yritysten laajaa osallisuutta. UN Global Compactissa&nbsp;on mukana my&ouml;s j&auml;rjest&ouml;j&auml; ja muita organisaatioita, jotka kannustavat yrityksi&auml; omissa verkostoissaan ty&ouml;skentelem&auml;&auml;n YK:n kest&auml;v&auml;n kehityksen tavoitteiden ja yritysvastuun kymmenen periaatteen mukaisesti.</p>
+
+<p><strong>Ty&ouml;skenteletk&ouml; tyt&auml;ryhti&ouml;ss&auml;?&nbsp;</strong>Yrityksen sitoutuminen UN Global Compactiin tehd&auml;&auml;n aina konsernitasolla, jolloin sitoutuminen koskee my&ouml;s kaikkia yrityksen tyt&auml;ryhti&ouml;it&auml; ja maatoimistoja. Emoyhti&ouml;n sitoumuksen lis&auml;ksi tyt&auml;ryhti&ouml;t voivat, mutta niiden ei ole pakko, liitty&auml; UN Global Compactiin ja oman paikallisverkostonsa j&auml;seneksi emoyhti&ouml;ns&auml; rinnalla. Jos emoyhti&ouml; ei ole sitoutunut UN Global Compactiin, tyt&auml;ryhti&ouml;t voivat liitty&auml; aloitteeseen itsen&auml;isesti.&nbsp;Lis&auml;tietoa saat&nbsp;<a href="https://d306pr3pise04h.cloudfront.net/docs/about_the_gc%2Fpolicy%2FUNGlobalCompact_SubsidiaryPolicy.pdf" target="_blank">t&auml;&auml;lt&auml;</a>.</p>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8_4097" aria-expanded="true" aria-controls="#collapse8_4097">
+                        Miksi kannattaa sitoutua?
+				</button>
+			<div id="collapse8_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse8_4097">
+				<div class="accordion-body">
+
+					<p>Yrityksen menestys riippuu sijoittajien, asiakkaiden, ty&ouml;ntekij&ouml;iden, toimittajien ja yhteiskunnan luottamuksesta. Sen perustana on vastuullisempi&nbsp;liiketoiminta, joka huomioi taloudellisen, sosiaalisen ja ekologisen kest&auml;vyyden.</p>
+
+<p>Vastuullinen liiketoiminta ei pelk&auml;st&auml;&auml;n motivoi sidosryhmi&auml;&nbsp;&ndash; se my&ouml;s&nbsp;edist&auml;&auml; hyvinvointia ja kest&auml;v&auml;mp&auml;&auml; tulevaisuutta. UN Global Compactin kymmenen periaatetta ja YK:n kest&auml;v&auml;n kehityksen tavoitteet toimivat apureina edell&auml;k&auml;vij&auml;yrityksille.</p>
+
+<p>Tarjoamme aloitteeseen sitoutuneille yrityksille:</p>
+
+<ul>
+	<li>Kansainv&auml;lisen verkoston ammattilaisia ja asiantuntijoita</li>
+	<li>Laajan kattauksen koulutusohjelmia, vertaisoppimisryhmi&auml;, tapahtumia ja itseopiskelumateriaalia yrityksen vastuullisuusty&ouml;n kehitt&auml;miseen</li>
+	<li>Mahdollisuuden p&auml;&auml;st&auml; mukaan vuoden merkitt&auml;vimpiin yritysvastuutapahtumiin</li>
+	<li>Ajankohtaista tietoa kest&auml;v&auml;n kehityksen tilasta, EU-s&auml;&auml;ntelyst&auml; ja yritysvastuusta suoraan maailmalta</li>
+	<li>Apua ja materiaaleja yritysvastuusta ja UN Global Compact -verkostosta viestimiseen</li>
+	<li>K&auml;ytt&ouml;oikeuden&nbsp;<a href="https://www.globalcompact.fi/logo">We Support UN Global Compact -logoon</a>, jota voi k&auml;ytt&auml;&auml; yrityksen viestinn&auml;ss&auml;</li>
+</ul>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9_4097" aria-expanded="true" aria-controls="#collapse9_4097">
+                        Miten voin sitoutua?
+				</button>
+			<div id="collapse9_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse9_4097">
+				<div class="accordion-body">
+
+					<p>1. K&auml;y l&auml;pi tarkat hakuohjeet yrityksille. Tarkat ohjeet j&auml;senyyshakemuksen t&auml;ytt&auml;miseen askel askeleelta l&ouml;ytyv&auml;t&nbsp;<a href="https://unglobalcompact.org/handbook/business" target="_blank">t&auml;&auml;lt&auml;</a>. Hinnaston l&ouml;yd&auml;t&nbsp;<a href="https://www.globalcompact.fi/vuosimaksut">t&auml;&auml;lt&auml;</a>.</p>
+
+<p>2. T&auml;yt&auml; hakemus verkossa. T&auml;yt&auml; hakemus UN Global Compactin verkkosivuilla&nbsp;<a href="https://unglobalcompact.org/participation/join/application/business" target="_blank">t&auml;&auml;ll&auml;</a>. Hakemuksen liitteeksi tulee liitt&auml;&auml; ajan tasalla oleva kaupparekisteriote. Kaupparekisteriote voi olla suomeksi tai englanniksi.&nbsp;</p>
+
+<p>Hakemukset k&auml;sitell&auml;&auml;n 2&ndash;3 viikossa. Mikroyritysten (alle 10 ty&ouml;ntekij&auml;&auml;) hakemuksien k&auml;sittelyss&auml; saattaa kest&auml;&auml; kauemmin.</p>
+
+<p>Lue lis&auml;&auml; tyt&auml;ryhti&ouml;iden ja yhteis&ouml;jen liittymisprosesseista&nbsp;<a href="https://www.globalcompact.fi/liity#faq">t&auml;&auml;lt&auml;</a>.</p>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse13_4097" aria-expanded="true" aria-controls="#collapse13_4097">
+                        Mitä sitoutuminen tarkoittaa käytännössä?
+				</button>
+			<div id="collapse13_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse13_4097">
+				<div class="accordion-body">
+
+					<p>Liittyess&auml;&auml;n UN Global Compactiin yritys sitoutuu:</p>
+
+<ol>
+	<li>Toimimaan vastuullisesti kunnioittamalla ja toteuttamalla kaikessa toiminnassaan UN Global Compactin ihmisoikeuksia, ty&ouml;el&auml;m&auml;&auml;, ymp&auml;rist&ouml;&auml; ja korruption torjuntaa koskevaa kymment&auml; periaatetta.</li>
+	<li>Strategisesti edist&auml;m&auml;&auml;n YK:n kest&auml;v&auml;n kehityksen tavoitteita toiminnassaan.</li>
+	<li>Raportoimaan ja viestim&auml;&auml;n edistymisest&auml;&auml;n vuosittain Communication on Progress -raportilla.</li>
+</ol>
+
+<p>Aloitteeseen liittyess&auml;&auml;n suomalainen yritys liittyy my&ouml;s automaattisesti UN Global Compact Suomen paikallisverkoston (UN Global Compact Network Finland ry) j&auml;seneksi. Yhdistyksen j&auml;senen&auml; yritys sitoutuu noudattamaan UN Global Compact Suomen&nbsp;<a href="https://www.globalcompact.fi/resources/public//pdf/UN-Global-Compact-Network-Finland-ry-s%C3%A4%C3%A4nn%C3%B6t.pdf" target="_blank">s&auml;&auml;nt&ouml;j&auml;</a>&nbsp;ja maksamaan&nbsp;<a href="https://www.globalcompact.fi/vuosimaksut">vuosimaksun&nbsp;</a>joka vuosi.&nbsp;</p>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse14_4097" aria-expanded="true" aria-controls="#collapse14_4097">
+                        Voivatko myös pk-yritykset sitoutua aloitteeseen?
+				</button>
+			<div id="collapse14_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse14_4097">
+				<div class="accordion-body">
+
+					<p>Kest&auml;v&auml; kehitys ei ole vain suuryrityksi&auml; varten, ja UN Global Compactiin on sitoutunut&nbsp;tuhansia pk-yrityksi&auml;. UN Global Compact on periaatepohjainen aloite, joka on olennainen kaikenkokoisille&nbsp;yrityksille&nbsp;kaikilla toimialoilla.</p>
+
+				</div>
+			</div>
+		</div>
+		<div class="accordion-item">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse15_4097" aria-expanded="true" aria-controls="#collapse15_4097">
+                        Miten saan lisää tietoa toiminnastanne?
+				</button>
+			<div id="collapse15_4097" class="accordion-collapse collapse" data-bs-parent="#accordion_4097" aria-labelledby="collapse15_4097">
+				<div class="accordion-body">
+
+					<ul>
+	<li>Voit pysy&auml; ajan tasalla toiminnastamme <a href="https://www.globalcompact.fi/tilaa-uutiskirje">tilaamalle kaikille avoimen uutiskirjeen</a></li>
+	<li>Voit olla yhteydess&auml; j&auml;senvastaavaamme Paavali Koivulaan kaikissa j&auml;senyyteen liittyviss&auml; asioissa: +358 50 5927663 / <a href="mailto:paavali.koivula@globalcompact.fi">paavali.koivula@globalcompact.fi</a></li>
+	<li>Tutustu&nbsp;<a href="https://www.globalcompact.fi/koulutusohjelmat" style="font-size: 1.065rem;">koulutusohjelmiin</a>&nbsp;ja&nbsp;<a href="https://www.globalcompact.fi/vertaisoppimisryhmat" style="font-size: 1.065rem;">vertaisoppimisryhmiin</a>&nbsp;(avoimia vain j&auml;senille)</li>
+	<li>Perehdy&nbsp;<a href="https://www.globalcompact.fi/academy" style="font-size: 1.065rem;">itseopiskelumateriaaleihin</a></li>
+	<li>Katso tulevat tapahtumat&nbsp;<a href="http://www.globalcompact.fi/tapahtumat">t</a><a href="https://www.globalcompact.fi/tapahtumat" style="font-size: 1.065rem;">apahtumakalenterist</a><a href="http://www.globalcompact.fi/tapahtumat">a</a></li>
+</ul>
+
+				</div>
+			</div>
+		</div>
+</div> 
+</div>
+			</div>
+		</div>
+	</div>
+</section>
+</div><div class="item-189" data-bonsait-content-id="189" data-bonsait-content-type="schema" data-bonsait-content-template="rows" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Palstat " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+<section class="rows-section">
+
+	<div class="container">
+		<div class="row gx-6">
+			<div class="col-md-12">
+				<div class="item-2375" data-bonsait-content-id="2375" data-bonsait-content-type="schema" data-bonsait-content-template="video" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Video " data-bonsait-content-multicontent="false">        <div class="ratio ratio-16x9">
+            <iframe frameborder="0" allowfullscreen="" src="https://www.youtube.com/embed/Xl-_-1K4QHg?showinfo=0&amp;wmode=opaque"></iframe>
+        </div>
+
+
+</div>
+			</div>
+		</div>
+	</div>
+</section>
+</div><div class="item-308" data-bonsait-content-id="308" data-bonsait-content-type="schema" data-bonsait-content-template="ctaalue" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Ctaalue " data-bonsait-content-multicontent="false"><div class="cta-area">
+                <div class="cta-area__item cta-area__item--link" style="background:#aecfe6">
+                <div class="cta-area__content">
+
+                        <h2 class="cta-area__heading" style="color:#1d324f">Miltä UN Global Compact Suomen viime vuosi näytti?</h2>
+                        <p class="cta-area__text-bottom" style="color:#1d324f">Viisivuotias UN Global Compact Suomi tuki jäsenyritysten vastuullisuustyötä entistä vahvemmin yhä useamman koulutusohjelman, vertaisoppimisryhmän ja tapahtuman myötä. </p>
+                        <a class="btn btn-globalcompact--border" href="/toimintakertomukset"><i class="bi bi-arrow-right"></i> Lue toimintakertomuksemme</a>
+                </div>
+            </div>
+            <div class="cta-area__item cta-area__item--link" style="background:#1d324f">
+                <div class="cta-area__content">
+
+                        <h2 class="cta-area__heading" style="color:#ffffff">Mitä tarjoamme yrityksille?</h2>
+                        <p class="cta-area__text-bottom" style="color:#ffffff">UN Global Compact tarjoaa yrityksille työkaluja vastuullisuustyön kehittämiseen. Tutustu palveluihimme.</p>
+                        <a class="btn btn-globalcompact--whiteborder" href="/palvelumme"><i class="bi bi-arrow-right"></i> Lue tarjonnastamme</a>
+                </div>
+            </div>
+</div>
+</div><div class="item-2071" data-bonsait-content-id="2071" data-bonsait-content-type="schema" data-bonsait-content-template="cta" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Cta " data-bonsait-content-multicontent="false">
+    <div class="cta cta--2 cta--2b" style="background-image:url('/resources/public//Uuden saitin kuvat/Header 3.jpg')">
+        <div class="cta__overlay--2" style="background-color:rgba(29,50,79,0.8);"></div>
+        <div class="cta__content cta__content--2 cta__content--2b">
+            <div class="container wide">
+                <h2 class="cta__h" style="color:#f8fafe;">Liity mukaan</h2>
+                <span style="color:#f8fafe;"><p>Tule osaksi maailman suurinta yritysvastuuverkostoa.</p>
+</span>
+                    <a class="btn btn-globalcompact--whiteborder" href="/liity"><i class="bi bi-arrow-right"></i> Lue lisää ja liity</a>
+            </div>
+        </div>
+    </div>
+</div><div class="item-2056" data-bonsait-content-id="2056" data-bonsait-content-type="schema" data-bonsait-content-template="rows" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Palstat " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+<section class="rows-section">
+
+	<div class="container">
+		<div class="row gx-4">
+			<div class="col-lg-4">
+				<div class="item-2057" data-bonsait-content-id="2057" data-bonsait-content-type="schema" data-bonsait-content-template="image" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Kuva " data-bonsait-content-multicontent="false">
+	
+		<img class="img-fluid" src="/resources/public//Uuden saitin kuvat/globalcompactlogo.jpg" alt="">
+	
+</div>
+			</div>
+			<div class="col-lg-8">
+				<div class="item-2058" data-bonsait-content-id="2058" data-bonsait-content-type="schema" data-bonsait-content-template="rows" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Palstat " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+<section class="rows-section">
+
+	<div class="container">
+		<div class="row gx-4">
+			<div class="col-md-12">
+				<div class="item-2060" data-bonsait-content-id="2060" data-bonsait-content-type="html" data-bonsait-content-template="null" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Teksti " data-bonsait-content-multicontent="false"><h3>Ota meihin yhteytt&auml;!</h3>
+
+<p>Haluatko kuulla lis&auml;&auml; YK:n yritysvastuualoitteen toiminnasta tai onko mieless&auml;si jotain, mist&auml; haluaisit keskustella? J&auml;t&auml; yhteystietosi, niin olemme sinuun yhteydess&auml;!</p>
+</div><div class="item-2059 feedform" data-bonsait-content-id="2059" data-bonsait-content-type="feedform" data-bonsait-content-template="feedform" data-bonsait-styleclazz-id="656f1315a5a04d0a7366783d" data-bonsait-styleclazz-name="feedform" data-bonsait-content-displaytitle="Lomake " data-bonsait-content-multicontent="true">
+
+
+
+<link rel="stylesheet" href="/resources/styles/bootstrap-datepicker.css" media="screen">
+<script src="/resources/scripts/bootstrap-datepicker.js"></script>
+<script src="/resources/scripts/bootstrap-datepicker-fi.js"></script>
+
+
+
+
+<form class="form" action="/content/feedform/send" method="post" id="feedform_2059" name="feedform_2059" enctype="multipart/form-data">
+	<input type="hidden" name="cid" value="2059"/>
+	<input type="hidden" name="pid" value="28"/>
+	<input type="hidden" name="vlt" value="false"/>
+
+	<div class="row">
+	
+
+
+
+			<div class="col-md-12 input-item-wrapper f_text f2_text">
+
+
+						<label for="f2_text" class="form-label ">Etunimi *</label>
+
+						<input class="form-control " type="text" name="f2_text" value=""  class="required" placeholder=""/>
+
+						<div class="form-text"></div>
+
+			</div>
+
+
+
+			<div class="col-md-12 input-item-wrapper f_text f3_text">
+
+
+						<label for="f3_text" class="form-label ">Sukunimi *</label>
+
+						<input class="form-control " type="text" name="f3_text" value=""  class="required" placeholder=""/>
+
+						<div class="form-text"></div>
+
+			</div>
+
+
+
+			<div class="col-md-12 input-item-wrapper f_email f4_email">
+
+
+						<label for="f4_email" class="form-label ">Sähköpostiosoite *</label>
+
+						<input class="form-control " type="text" name="f4_email" value=""  class="required" placeholder=""/>
+
+						<div class="form-text"></div>
+
+			</div>
+
+
+
+			<div class="col-md-12 input-item-wrapper f_text f5_text">
+
+
+						<label for="f5_text" class="form-label ">Tehtävänimike/titteli</label>
+
+						<input class="form-control " type="text" name="f5_text" value=""  placeholder=""/>
+
+						<div class="form-text"></div>
+
+			</div>
+
+
+
+			<div class="col-md-12 input-item-wrapper f_textarea f7_textarea">
+
+
+						<label for="f7_textarea" class="form-label ">Kuvaile lyhyesti, mistä haluat keskustella.</label>
+
+						<textarea class="form-control " rows="6" name="f7_textarea"   placeholder=""></textarea>
+
+						<div class="form-text"></div>
+
+			</div>
+
+
+
+			<div class="col-md-12 input-item-wrapper f_select f6_select">
+
+
+						<label for="f6_select" class="form-label ">Haluatko saada ajankohtaisia uutisia UN Global Compact Suomelta? *</label>
+
+						<select class="form-select " name="f6_select"  class="required">
+						        <option value="" default hidden></option> 
+									<option value="Kyllä" >Kyllä</option> 
+									<option value="Ei" >Ei</option> 
+						</select>
+
+						<div class="form-text"></div>
+
+			</div>
+	
+		<div class="feedformitem f_ic" style="display: none;">
+			<label id='other_email_label_bonsait' for='other_email_bonsait' style="display: none;" autocomplete="off">Please leave blank/Jätähän tämän tyhjäksi:</label>
+			<input type='text' name='other_email_bonsait' id='other_email_bonsait' style="display: none;">
+		</div>
+
+		<div class="col-md-12 buttons-wrapper">
+			
+			
+			<button type="submit" class="btn btn-globalcompact ">Ota yhteyttä</button>
+
+
+		</div>
+
+	</div>
+
+</form>
+
+<script type="text/javascript">
+
+	// Get URL parameters
+var getUrlParameter = function getUrlParameter(sParam) {
+	var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+		sURLVariables = sPageURL.split('&'),
+		sParameterName,
+		i;
+
+	for (i = 0; i < sURLVariables.length; i++) {
+		sParameterName = sURLVariables[i].split('=');
+
+		if (sParameterName[0] === sParam) {
+			return sParameterName[1] === undefined ? true : sParameterName[1];
+		}
+	}
+};
+
+$(document).ready(function() {
+	var scroll = getUrlParameter("displayformdetails");
+	var error = getUrlParameter("vlt");
+
+	if (scroll || error == 'false') {
+		var element = $("#feedform_2059");
+		var headerheight = $("#header").height();
+		
+		$('html, body').animate({
+			scrollTop: $(element).offset().top - headerheight	
+		}, 500);
+	}
+
+	$('.datepicker').datepicker({
+		language: "fi",
+		todayBtn: "linked",
+		autoclose: true,
+		todayHighlight: true
+	});
+
+});
+</script></div>
+			</div>
+		</div>
+	</div>
+</section>
+</div>
+			</div>
+		</div>
+	</div>
+</section>
+</div><div class="item-4389 popup-light" data-bonsait-content-id="4389" data-bonsait-content-type="schema" data-bonsait-content-template="popup" data-bonsait-styleclazz-id="656f1315a5a04d0a7366787f" data-bonsait-styleclazz-name="popup-light" data-bonsait-content-displaytitle="Popup " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+
+
+<div class="bonsait-popup modal fade bonsait-modal-time bonsait-modal-nomobile" id="modal-4389" data-plugin-bonsait-modal data-bonsait-modal-delay="5000" tabindex="-1" aria-labelledby="#modal-4389" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+
+
+		<div class="modal-content">
+		    <button type="button" class="modal-btn-close modal-btn-close-dark" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+			<div class="row">
+					<div class="col-lg-12">
+						<div class="bonsait-popup-content">
+							<div class="item-4390" data-bonsait-content-id="4390" data-bonsait-content-type="schema" data-bonsait-content-template="uutiskirje" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Uutiskirje " data-bonsait-content-multicontent="false">    <div class="cta cta--1 cta--1b" style="background-image:url('/resources/public/Uuden saitin kuvat/Header 3.jpg')">
+        <div class="container wide">
+            <div class="cta__content cta__content--1 cta__content--1b" style="background-color:#699cc6;">
+                <h2 style="color:#ffffff">Tilaa uutiskirje</h2>
+                <div class="newsletter__iframe-container">
+                    <iframe src=https://info.globalcompact.fi/l/1087382/2024-12-12/3dbmj7 width="100%" type="text/html" frameborder="0" allowTransparency="true" style="border: 0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+						</div>
+					</div>
+				
+			</div>
+
+		</div>
+	</div>
+
+</div>
+
+</div><div class="item-190" data-bonsait-content-id="190" data-bonsait-content-type="schema" data-bonsait-content-template="uutiskirje" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Uutiskirje " data-bonsait-content-multicontent="false">    <div class="cta cta--1 cta--1b" style="background-image:url('/resources/public//Uuden saitin kuvat/Header 1.jpg')">
+        <div class="container wide">
+            <div class="cta__content cta__content--1 cta__content--1b" style="background-color:#699cc6;">
+                <h2 style="color:#ffffff">Tilaa uutiskirje</h2>
+                <div class="newsletter__iframe-container">
+                    <iframe src=https://info.globalcompact.fi/l/1087382/2024-12-12/3dbmj7 width="100%" type="text/html" frameborder="0" allowTransparency="true" style="border: 0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><div class="item-656f1315a5a04d0a73667923" data-bonsait-content-id="656f1315a5a04d0a73667923" data-bonsait-content-type="schema" data-bonsait-content-template="rows" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Palstat " data-bonsait-content-multicontent="false">
+
+
+
+
+
+
+
+
+<footer class="rows-section">
+
+	<div class="container">
+		<div class="row align-items-start gx-6">
+			<div class="col-lg-4 col-md-12">
+				<div class="item-m323759" data-bonsait-content-id="656f1315a5a04d0a73667923-m323759" data-bonsait-content-type="html" data-bonsait-content-template="null" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Teksti " data-bonsait-content-multicontent="false"><p><img alt="" height="80" src="/resources/public//logot/finland_logotype_nega.png" width="250" /></p>
+
+<p></p>
+
+<p><br />
+<strong>UN Global Compact Network Finland</strong></p>
+
+<p>Kaisaniemenkatu 4 A (5. krs)<br />
+00100&nbsp;Helsinki, Suomi<br />
+info@globalcompact.fi</p>
+</div>
+			</div>
+			<div class="col-lg-4 col-md-6">
+				<div class="item-m449424" data-bonsait-content-id="656f1315a5a04d0a73667923-m449424" data-bonsait-content-type="schema" data-bonsait-content-template="linklist" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Linklist " data-bonsait-content-multicontent="false">
+<div class="linklist">
+        <h2 class="linklist__heading" style="color:#ffffff">Meistä</h2>
+    
+    <div class="linklist__links ">
+            
+            
+            <a class="linklist__link" href="/liity" style="color:#ffffff" >Liity jäseneksi</a>
+            
+            
+            <a class="linklist__link" href="/koulutusohjelmat" style="color:#ffffff" >Koulutusohjelmat </a>
+            
+            
+            <a class="linklist__link" href="/vertaisoppimisryhmat" style="color:#ffffff" >Vertaisoppimisryhmät</a>
+            
+            
+            <a class="linklist__link" href="/academy" style="color:#ffffff" >Academy</a>
+            
+            
+            <a class="linklist__link" href="/anna-palautetta" style="color:#ffffff" >Anna palautetta</a>
+            
+            
+            <a class="linklist__link" href="/yhteystiedot" style="color:#ffffff" >Medialle</a>
+            
+            
+            <a class="linklist__link" href="/tilaa-uutiskirje" target="_blank" style="color:#ffffff" >Tilaa uutiskirje</a>
+    </div>
+</div>
+</div>
+			</div>
+			<div class="col-lg-4 col-md-6">
+				<div class="item-m843146" data-bonsait-content-id="656f1315a5a04d0a73667923-m843146" data-bonsait-content-type="schema" data-bonsait-content-template="linklist" data-bonsait-styleclazz-id="" data-bonsait-styleclazz-name="" data-bonsait-content-displaytitle="Linklist " data-bonsait-content-multicontent="false">
+<div class="linklist">
+        <h2 class="linklist__heading" style="color:#ffffff">Seuraa meitä</h2>
+    
+    <div class="linklist__links linklist__links--row">
+            
+            
+            <a class="linklist__link" href="https://www.linkedin.com/company/global-compact-finland?originalSubdomain=fi" target="_blank" style="color:#ffffff" aria-label="LinkedIn linkki."><i class="bi bi-linkedin"></i></a>
+            
+            
+            <a class="linklist__link" href="https://www.youtube.com/channel/UCcbRynV6Lx4uk1OUi9wtXNA/videos?view=0" target="_blank" style="color:#ffffff" aria-label="YouTube linkki."><i class="bi bi-youtube"></i></a>
+    </div>
+</div>
+</div>
+			</div>
+		</div>
+	</div>
+</footer>
+</div>
+	<div class="footer-bottom">
+    <div class="container">
+        <div class="footer-bottom__content d-flex justify-content-between">
+            <div class="footer-bottom__links">
+                <a href="/evasteet">Evästeet</a>
+                <div class="cookie-preferences" type="button" role="button" data-cc="show-preferencesModal"><span class="footer-hover">Evästeasetukset</span></div>
+                <a href="/tietosuojaseloste">Tietosuojaseloste</a>
+            </div>
+            <div class="footer-bottom__kixit">
+                <span>© 2024 UN Global Compact Network Finland</span>
+                <span><a class="kixit-link" href="https://kixit.fi" target="_blank">Made by Kixit</a></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="/resources/scripts/dist/combined-home-white-4b94ff292b23265fc3a373d5022592c6.min.js"></script>
+</body>
+</html>
+

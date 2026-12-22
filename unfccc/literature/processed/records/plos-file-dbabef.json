@@ -1,0 +1,102 @@
+{
+  "id": "plos-file-dbabef",
+  "citation": {
+    "authors": [
+      "Paul G. Harris"
+    ],
+    "year": 2024,
+    "title": "COP28: Loss and damage, fossil fuels and the limits of climate diplomacy",
+    "venue_or_publisher": "PLOS Climate 3(1): e0000351",
+    "doi_or_url": "https://doi.org/10.1371/journal.pclm.0000351",
+    "type": "Opinion piece (journal)",
+    "peer_reviewed": "unknown"
+  },
+  "question": "Assesses what COP28 delivered on the Loss and Damage Fund and on fossil fuels, and argues that climate diplomacy is limited because it protects the interests of sovereign states.",
+  "data": "No data set or method is stated. It is a 4-page opinion piece. It quotes the COP28 decision text (first global stocktake, FCCC/PA/CMA/2023/L.17) and cites external reports (UNEP, IMF, Global Carbon Project).",
+  "method": "Not stated. It reads the wording of the COP28 text and gives a normative argument. It counts one thing: the share of paragraphs in the COP28 agreement that mention fossil fuels.",
+  "definitions": [],
+  "proxies": [
+    {
+      "concept": "Prominence of fossil fuels in the COP28 decision",
+      "indicator": "Share of the agreement's paragraphs that mention fossil fuels, and which fuels are named (coal once, oil and gas not at all).",
+      "quote": "less than 0.5 percent of the paragraphs in the COP28 agreement mention the fossil fuels that are driving the climate crisis.",
+      "page": 2
+    },
+    {
+      "concept": "Success of climate diplomacy",
+      "indicator": "Whether it avoids climate disasters and adequately helps those most harmed.",
+      "quote": "climate diplomacy has been an abject failure if one measures success by actively avoiding climate disasters and adequately helping those most harmed by them.",
+      "page": 3
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The COP28 text only calls on governments to 'contribute' to 'transitioning away' from fossil fuels. The author says this leaves the meaning open to each state's interpretation.",
+      "quote": "the COP28 agreement only calls on governments to “contribute” to “transitioning away from fossil fuels in energy systems, in a just, orderly and equitable manner.”",
+      "page": 2
+    },
+    {
+      "claim": "The author says petrostates press to slow the transition and names Russia, Saudi Arabia and the US. This is asserted without evidence.",
+      "quote": "To current and wannabe petrostates, the pressure to transition as slowly as possible is overwhelming.",
+      "page": 2
+    },
+    {
+      "claim": "The author says groups of states read 'just, orderly and equitable' differently: small-island states, many developing countries and most of OPEC. This is an assertion, not coded data.",
+      "quote": "For most of OPEC, equity means allowing members to profit from their fossil fuel addiction for as long as possible, short of full compensation from other states.",
+      "page": 2
+    },
+    {
+      "claim": "Coal appears only as 'phase-down of unabated coal power' and the subsidy language is limited to 'inefficient' subsidies. The author reads both as concessions to interests.",
+      "quote": "coal is mentioned only once, and then by merely calling on states to accelerate moves “towards the phase-down of unabated coal power.”",
+      "page": 2
+    },
+    {
+      "claim": "The author's explanation is that COP negotiations protect the perceived interests of sovereign states, so vested interests come first.",
+      "quote": "COP negotiations are, by definition, designed to protect and promote the perceived interests of sovereign states [13]. When vested interests are at stake, those interests come first.",
+      "page": 3
+    },
+    {
+      "claim": "Loss and Damage Fund pledges (about $700 million) are far below estimated need (about $600 billion a year by 2030).",
+      "quote": "Pledges to the LDF made at COP28 totaled about $700 million. That sum compares with annual need estimated to approach $600 billion by 2030 [7].",
+      "page": 1
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Opinion piece with no stated data, coding or method. Claims about which groups or states want what are the author's assertions with no citation to negotiation records, and the piece does not discuss the consensus rule or objections.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "FCCC/PA/CMA/2023/L.17 (first global stocktake decision text)",
+      "what_it_is": "COP28 decision text, ref. 1, the primary document quoted",
+      "page": 3
+    },
+    {
+      "name": "IMF Fossil fuel subsidies data 2023 update (WP/23/169)",
+      "what_it_is": "Source for the $7 trillion annual subsidies figure, ref. 11",
+      "page": 4
+    },
+    {
+      "name": "Harris 2021, Pathologies of climate governance (CUP)",
+      "what_it_is": "Author's book, cited for the claim that COPs protect state interests, ref. 13",
+      "page": 4
+    }
+  ],
+  "relevant_to": [
+    "Q2",
+    "Q3",
+    "context"
+  ],
+  "pages_read": "Chunk file coverage.note: whole source (1976 words). All 4 pages read. No full-text search was needed because the chunk file holds the whole source. Terms such as consensus, objection, block, defin, proxy and limitation do not appear in the text. 'Consensus' appears only in the reference title list context? No: it does not appear in the source.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

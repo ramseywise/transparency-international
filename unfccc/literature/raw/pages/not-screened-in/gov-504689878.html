@@ -1,0 +1,2992 @@
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+    <head data-elastic-exclude>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+        <meta content="The Mais Transparência portal is a digital information platform on various management topics and public resources under the responsibility of ARTE - Agência para a Reforma Tecnológica do Estado." name="description" data-elastic-exclude>
+        <meta name="keywords" content="More Transparency, European Funding, Transparency, Recovery and Resilience Plan, PRR, PT2020, Transparency Portal, Municipalities">
+        <meta name="author" content="ARTE - Agência para a Reforma Tecnológica do Estado" data-elastic-exclude>
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://transparencia.gov.pt/">
+        <meta property="og:title" content="Mais Transparência">
+        <meta property="og:image" content="/static/images/social_media.jpg">
+        <meta property="og:description" content="The Mais Transparência portal is a digital information platform on various management topics and public resources under the responsibility of ARTE - Agência para a Reforma Tecnológica do Estado." data-elastic-exclude>
+        <meta property="og:locale" content="pt_PT">
+        <meta name="twitter:url" content="https://transparencia.gov.pt/">
+        <meta name="twitter:title" content="Mais Transparência">
+        <meta name="twitter:description"
+              content="The Mais Transparência portal is a digital information platform on various management topics and public resources under the responsibility of ARTE - Agência para a Reforma Tecnológica do Estado.">
+        <meta name="twitter:image" content="/static/images/social_media_twitter.jpg">
+        <meta name="twitter:card" content="summary">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+        
+            <link rel="stylesheet" href="/static/scss/main.css?v=1796389543819">
+        
+        <link rel="stylesheet" href="/static/scss/libs/slick.css">
+        
+    <title>PRR Beneficiary</title>
+
+        <link rel="shortcut icon" type="image/x-icon" href="/static/images/favicon.ico">
+        
+        <!-- Hotjar Tracking Code for www.transparencia.gov.pt -->
+<script>
+    if ('False' == "True") {
+        (function (h, o, t, j, a, r) {
+            h.hj = h.hj || function () {
+                (h.hj.q = h.hj.q || []).push(arguments)
+            };
+            h._hjSettings = {hjid: 2344862, hjsv: 6};
+            a = o.getElementsByTagName('head')[0];
+            r = o.createElement('script');
+            r.async = 1;
+            r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+    }
+</script>
+
+        <script src="/static/js/tabs/tab_handle.8e442da8ef53.js"></script>
+    </head>
+
+<body>
+
+<script src="/en/jsi18n/"></script>
+<script src="https://d3js.org/d3.v6.min.js"></script>
+<script src="https://unpkg.com/json5@%5E2.0.0/dist/index.min.js"></script>
+<script src="/static/js/formatHelpers.ca2eda948fc8.js"></script>
+
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"
+        integrity="sha384-q2kxQ16AaE6UbzuKqyBE9/u/KzioAlnx2maXQHiDX9d4/zp8Ok3f+M7DPm+Ib6IU"
+        crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.min.js"
+        integrity="sha384-pQQkAEnwaBkjpqZ8RU1fF1AKtTcHJwFl3pblpTlHXybJjHpMYo79HY3hIi4NKxyj"
+        crossorigin="anonymous"></script>
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+
+    <script src="/static/js/showMoreModule.9f8bcdedeb56.js"></script>
+
+
+
+<div data-elastic-exclude>
+    
+
+
+<script>
+    $(document).ready(function () {
+        (function () {
+            const queryString = window.location.search;
+            const urlParams = new URLSearchParams(queryString);
+            const errorParam = urlParams.has('error500');
+            const devError = false
+            if (errorParam || devError) {
+                $('#error-alert-toast').toast('show');
+            }
+        })()
+    })
+</script>
+<div role="alert" aria-live="assertive" aria-atomic="true" class="container-toaster-error">
+    <div id="error-alert-toast" class="toast align-items-center bg-white box-shadow-effect position-fixed p-30 hide"
+         aria-live="assertive" aria-atomic="true">
+        <div class="toast-header border-0 p-0">
+            <span class="me-auto text-red-third font-18 lh-32">Sometimes transparency also has these things...</span>
+            <div>
+                <button id="button-error" class="bg-white border-0 p-10"
+                        data-bs-dismiss="toast" title="Close error message">
+                    <i data-feather="x" class="text-red-secundary" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <div class="toast-body p-0 mt-10">
+            <span class="text-grey-secondary font-16">We&#x27;re sorry, there was an unexpected error loading the data you requested. We hope to resolve the issue soon.</span>
+        </div>
+    </div>
+</div>
+
+
+
+    <div class="modal fade" id="loadingModal" tabindex="-1" aria-labelledby="loadingModalLabel" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="spinner-border"></div>
+                    <div id="loadingText">
+                        <p class="mt-60 font-24 strong">Sometimes transparency takes time...
+                            <span class="mt-10 font-16 d-block">We are gathering the information, 
+                                <span class="strong">please wait.</span>
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center loader_spinner" id="loader_form">
+        <div class="time-spinner d-flex flex-column" role="status">
+            <div class="spinner">
+                <div class="spinner-item"></div>
+                <div class="spinner-item"></div>
+                <div class="spinner-item"></div>
+                <div class="spinner-item"></div>
+                <div class="spinner-item"></div>
+                <div class="spinner-item"></div>
+            </div>
+            
+            
+        </div>
+    </div>
+
+    
+
+    <header>
+        <!-- Menu -->
+        
+
+
+
+
+
+
+
+
+
+<!-- Menu -->
+<div data-elastic-exclude>
+    
+
+    <nav aria-label="Jump to main page content" class="background-to-content-link">
+            <div class="container">
+                <a href="#main" class="strong skip-to-content-link"><span class="strong">Jump to main page content</span></a>
+            </div>
+    </nav>
+
+    
+        <!-- Desktop -->
+        <!-- top bar information -->
+        <div class="info-top-bar-homepage   bg-white ">
+            <div class="container d-flex align-items-center justify-content-between mt-auto mb-auto"
+                 id="tob-bar-homepage">
+                <div class="font-14 lh-26">Information portal on various topics of management of public resources of the Portuguese State</div>
+                <div class="mr-n-30">
+                    <nav aria-label="Change language" aria-roledescription="seletor">
+                        
+
+
+
+    
+    
+    
+    
+        
+            <a id="translate-button" href="/pt/fundos-europeus/prr/beneficiarios-projetos/beneficiario/504689878/" class="btn translate-button d-flex justify-content-between">
+                <span class="font-14 strong" aria-hidden="true">PT</span>
+                <span class="visually-hidden">Change language to Português</span>
+                <span class="ml-10-to-30 pt_language language-flag" ></span>
+            </a>
+        
+    
+        
+    
+
+
+
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="bg-neutral-grey d-none d-sm-block" id="topnav-top">
+            <div class="topnav container" id="topnav-header">
+                <div class="row" id="topnav_row">
+                    <div class="col-12 d-flex align-items-center justify-content-between">
+                        <div id="menu-logo" class="menu-logo">
+                            
+                                <a href="/en/" title="go to homepage">
+                                    <img src="/media/images/logo_transparencia_cidadania_blue_desktop.svg"
+                                         alt="Mais Transparência">
+                                </a>
+                            
+                        </div>
+                        <div class="menu-item-group">
+                            <nav aria-label="All topics of the Portal Mais Transparência" aria-roledescription="menu">
+                                <ul class="list-unstyled d-flex align-items-center my-0">
+                                    
+
+
+
+                                        
+                                            
+                                                <li>
+                                                    
+                                                        <a href="/en/fundos-europeus/tema/" rel="canonical"
+                                                           class="menu-item area-option-menu font-14 strong border-top-menu">European Funding</a>
+                                                    
+                                                </li>
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                                <li>
+                                                    
+                                                        <a href="/en/beneficios-fiscais/tema/" rel="canonical"
+                                                           class="menu-item area-option-menu font-14">Tax Benefits</a>
+                                                    
+                                                </li>
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                        
+                                            
+                                                <li>
+                                                    <button class="btn menu-item-themes"
+                                                            id="all_themes_button_about"
+                                                            data-bs-toggle="modal" data-bs-target=#allThemesModal>
+                                                    <span class="strong font-14 pr-10 "
+                                                          id="all_themes_text">All themes</span>
+                                                        <i data-feather="layers" aria-hidden="true"></i>
+                                                    </button>
+                                                </li>
+                                            
+                                        
+                                        
+
+                                    
+
+
+
+                                        
+                                        
+                                        
+                                            
+                                                <li>
+                                                    <button id="app_search_button_id"
+                                                            class="btn menu-item-search btn-secondary-main-grey bg-blue-main"
+                                                            data-bs-toggle="modal" data-bs-target="#app_search_modal_id">
+                                                    <span class="strong font-14 pr-10 ">Search</span>
+                                                        <i data-feather="search" class=""></i>
+                                                    </button>
+                                                </li>
+                                            
+                                        
+
+                                    
+
+
+
+                                        
+                                            
+                                        
+                                        
+                                        
+
+                                    
+
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    
+</div>
+<script>
+    localStorage.setItem("menuContext", "european_funds_default_menu");
+</script>
+    </header>
+
+</div>
+<main id="main">
+    
+    
+    
+    <div data-elastic-exclude>
+
+        <div class="background-benif-prr background-section">
+            <div class="container-fluid mr-0">
+                <div class="row row-image row-to-right">
+                    <div class="col-12 background-to-left" id="content-background">
+                        <div class="mt-60">
+                            
+
+
+	
+
+
+<div data-elastic-exclude>
+	<div class="breadcrumb-desktop">
+		<nav title="you are here" aria-label="you are here">
+			<ol class="breadcrumb font-12">
+				
+					
+					
+						
+							<li class="breadcrumb-item">
+								
+								
+									<a class="pl-10" href="/en/">Start</a>
+								
+							</li>
+						
+					
+				
+					
+					
+						
+							<li class="breadcrumb-item">
+								
+									<span aria-hidden="true" class="breadcrumb-arrow"></span>
+								
+								
+									<span class="pl-10" data-elastic-include>
+                                        <a href="/en/fundos-europeus/tema/"
+                                           data-elastic-name="section_name">European Funding</a>
+                                    </span>
+								
+							</li>
+						
+					
+				
+					
+					
+						
+							<li class="breadcrumb-item">
+								
+									<span aria-hidden="true" class="breadcrumb-arrow"></span>
+								
+
+								
+									<span class="pl-10" data-elastic-include>
+                                    
+	                                    <a href="/en/fundos-europeus/tema/prr/"
+	                                       data-subarea-id="prr"
+	                                       data-elastic-name="subarea_name">Recovery and Resilience Plan</a>
+                                    
+
+                                    </span>
+								
+							</li>
+						
+					
+				
+					
+					
+						
+							<li class="breadcrumb-item">
+								
+									<span aria-hidden="true" class="breadcrumb-arrow"></span>
+								
+								
+									<a class="pl-10" href="/en/fundos-europeus/prr/beneficiarios-projetos/">Beneficiaries and projects</a>
+								
+							</li>
+						
+					
+				
+					
+					
+						
+							<li class="breadcrumb-item">
+								
+									<span aria-hidden="true" class="breadcrumb-arrow"></span>
+								
+
+								
+									<span class="pl-10" data-elastic-include>
+                                    
+	                                    <a href="/en/fundos-europeus/prr/pesquisar/beneficiario/"
+	                                       data-subarea-id="beneficiario"
+	                                       data-elastic-name="subarea_name">Search beneficiaries</a>
+                                    
+
+                                    </span>
+								
+							</li>
+						
+					
+				
+					
+					
+						<li class="breadcrumb-item active" aria-current="page">
+							<span aria-hidden="true" class="breadcrumb-arrow mr-10"></span>
+							
+								PRR Beneficiary
+							
+
+						</li>
+					
+				
+			</ol>
+		</nav>
+	</div>
+	<div class="breadcrumbs-mobile">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="w-100">
+					<div class="dropdown">
+						<div data-bs-toggle="dropdown" class="items-mobile">
+							
+								
+								
+							
+								
+								
+							
+								
+								
+							
+								
+								
+							
+								
+								
+							
+								
+								
+									<a href="#" class="font-12" aria-current="page"><span
+											aria-hidden="true">&lt;</span>PRR Beneficiary</a>
+								
+							
+						</div>
+						<ul class="dropdown-menu">
+							
+								
+								
+									
+										<li class="font-14 option-mobile">
+											<a class="text-neutral-grey" href="/en/">
+												Start
+											</a>
+										</li>
+									
+								
+							
+								
+								
+									
+										<li class="font-14 option-mobile">
+											<a class="text-neutral-grey" href="/en/fundos-europeus/tema/">
+												European Funding
+											</a>
+										</li>
+									
+								
+							
+								
+								
+									
+										<li class="font-14 option-mobile">
+											
+												<a class="text-neutral-grey"
+												   href="/en/fundos-europeus/tema/prr/"
+												   data-subarea-id="prr">
+													Recovery and Resilience Plan
+												</a>
+											
+										</li>
+									
+								
+							
+								
+								
+									
+										<li class="font-14 option-mobile">
+											<a class="text-neutral-grey" href="/en/fundos-europeus/prr/beneficiarios-projetos/">
+												Beneficiaries and projects
+											</a>
+										</li>
+									
+								
+							
+								
+								
+									
+										<li class="font-14 option-mobile">
+											
+												<a class="text-neutral-grey"
+												   href="/en/fundos-europeus/prr/pesquisar/beneficiario/"
+												   data-subarea-id="beneficiario">
+													Search beneficiaries
+												</a>
+											
+										</li>
+									
+								
+							
+								
+								
+									<li class="font-14 option-mobile"
+									    aria-current="page">PRR Beneficiary</li>
+								
+							
+						</ul>
+					</div>
+
+				</li>
+				
+			</ol>
+		</nav>
+	</div>
+</div>
+                        </div>
+                        
+
+
+<div class="info ">
+    <div data-elastic-include>
+        <h1 data-elastic-name="page_title" class="mb-10">PRR Beneficiary</h1>
+        <p data-elastic-name="beneficiary_name" class="mb-30 title_24_light">
+            CEIIA - CENTRO DE ENGENHARIA E DESENVOLVIMENTO (ASSOCIAÇÃO)
+        </p>
+        
+    </div>
+    
+    <!-- get from analytic db and put an if because this data is not mandatory to all pages
+
+    Removed from first phase
+    <p class="text-white font-12">Atualização mais recente 23.10.2020</p>
+    -->
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="indices-section">
+            <div class="container">
+                <div>
+                    
+
+    
+
+
+<div class="row container-custom me-0">
+    <div class="col-xs-12 col-lg-8 indices-column color-extra">
+        <div class="list-group">
+            <p class="font-14 strong text-grey-secondary mb-10">On this page</p>
+            <ul id="list-content" class="list-content">
+                
+                    
+                        
+                            <li>
+                                <a class="list-group-item list-group-item-action"
+                                        
+                                   href="#eu_prr_beneficiary_detail_section_1" >
+                                    
+                                    <span class="pr-10">Beneficiary form</span>
+                                    
+                                </a></li>
+                        
+                            <li>
+                                <a class="list-group-item list-group-item-action"
+                                        
+                                   href="#eu_prr_beneficiary_detail_section_2" >
+                                    
+                                    <span class="pr-10">Participations in consortia</span>
+                                    
+                                </a></li>
+                        
+                            <li>
+                                <a class="list-group-item list-group-item-action"
+                                        
+                                   href="#eu_prr_beneficiary_detail_section_3" >
+                                    
+                                    <span class="pr-10">Distribution of amounts</span>
+                                    
+                                        
+                                        <span class="visually-hidden">
+                                                        Section containing graph.
+                                                    </span>
+                                        <i data-feather="bar-chart-2" style="width: 12px" aria-hidden="true"></i>
+                                    
+                                </a></li>
+                        
+                            <li>
+                                <a class="list-group-item list-group-item-action"
+                                        
+                                   href="#eu_prr_beneficiary_detail_section_5" >
+                                    
+                                    <span class="pr-10">Related projects</span>
+                                    
+                                </a></li>
+                        
+                    
+                
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block"></div>
+</div>
+                </div>
+            </div>
+        </div>
+        
+            <div id="benif-info">
+                <div class="container">
+                    <div class="destination-link"
+                         id="eu_prr_beneficiary_detail_section_1"></div>
+                    <div class="row">
+                        <div class="col-12 section-column-title">
+                            <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M54 4H4V44V54L14 44H54V4Z"
+                                      fill="#0C1932"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M50 0H0V40V50L10 40H50V0Z"
+                                      fill="white"/>
+                                <path d="M26 10H19C18.4696 10 17.9609 10.2107 17.5858 10.5858C17.2107 10.9609 17 11.4696 17 12V28C17 28.5304 17.2107 29.0391 17.5858 29.4142C17.9609 29.7893 18.4696 30 19 30H31C31.5304 30 32.0391 29.7893 32.4142 29.4142C32.7893 29.0391 33 28.5304 33 28V17L26 10Z"
+                                      stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M26 10V17H33" stroke="#0C1932" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                            <h2 class="section-title">Beneficiary form</h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="block-information-benef-proj border-top-bottom no-border-bottom_mobile">
+                                <p class="strong text-grey-secondary mb-10">Name</p>
+                                <span class="d-flex align-items-center">
+                                CEIIA - CENTRO DE ENGENHARIA E DESENVOLVIMENTO (ASSOCIAÇÃO)
+                                    
+                            </span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="row g-0 h-100">
+                                <div class="col-12 col-sm-6 pe-0">
+                                    <div class="block-information-benef-proj border-top-bottom no-border-bottom_mobile">
+                                        <div class="strong text-grey-secondary mb-10">
+                                            Financing amount
+                                            
+
+                                            <span class="position-relative d-md-inline-flex align-items-baseline " id="parent_id_tooltip_prr_beneficiary">
+    <button class="btn btn-naked w-auto graph-info-icon cursor-pointer" onclick="tooltip_to_mobile('')"
+            id="iconid_tooltip_prr_beneficiary" aria-label=", In the case of suppliers, it refers to the value contracted by final beneficiaries to suppliers using PRR funding.">
+        <i data-feather="info" class="icon_12 flex-shrink-0 mr-10"></i>
+    </button>
+
+    <span class="container-tooltips" id="id_tooltip_prr_beneficiary">
+    
+    <span class="d-block bottom-tootips">
+          <span class="font-12 lh-20" aria-hidden="true" id="desc_id_tooltip_prr_beneficiary">
+            In the case of suppliers, it refers to the value contracted by final beneficiaries to suppliers using PRR funding.
+          </span>
+    </span>
+    <span class="d-block arrow-down mx-auto"></span>
+</span>
+<script>
+    $().ready(function () {
+        tooltip_events('id_tooltip_prr_beneficiary', 'parent_');
+    });
+</script>
+</span>
+
+                                        </div>
+                                        <span>311,86 million  € </span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 ps-0">
+                                    <div class="block-information-benef-proj border-top-bottom">
+                                        <p class="strong text-grey-secondary mb-10">Total projects</p>
+                                        <span>11</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="block-information-benef-proj border-bottom-block">
+                                <p class="strong text-grey-secondary mb-10">Tax identification number</p>
+                                <p class="visually-hidden">
+                                    5 0 4   6 8 9   8 7 8  </p>
+                                <span aria-hidden="true">
+                                504 689 878 
+                            </span>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6">
+                            <div class="row g-0 h-100">
+                                <div class="col-12 col-sm-6 pe-0">
+                                    <div class="block-information-benef-proj border-bottom-block">
+                                        <p class="strong text-grey-secondary mb-10">Economic activity</p>
+                                        
+                                        <span>72 190 </span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 ps-0">
+                                    <div class="block-information-benef-proj border-bottom-block">
+                                        <p class="strong text-grey-secondary mb-10">Headquarter location</p>
+                                        <span>Matosinhos </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+
+        
+        
+            <div class="row">
+                <div class="col-6 offset-6 block-grey mt-120"></div>
+            </div>
+            
+                <div class="bg-neutral-grey" id="benef-prr-attr-funds">
+                    <div class="container pb-120-to-60">
+                        <div class="destination-link"
+                             id="eu_prr_beneficiary_detail_section_3"></div>
+                        <div class="row">
+                            <div class="col-12 section-column-title">
+                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M54 4H4V44V54L14 44H54V4Z"
+                                          fill="#0C1932"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M50 0H0V40V50L10 40H50V0Z"
+                                          fill="#F4F4F4"/>
+                                    <path d="M16 12.1V26.7C16 27.862 18.8 28.8 22.3 28.8C25.8 28.8 28.6 27.862 28.6 26.7V12.1"
+                                          stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M22.3 14.2C25.7794 14.2 28.6 13.2598 28.6 12.1C28.6 10.9402 25.7794 10 22.3 10C18.8206 10 16 10.9402 16 12.1C16 13.2598 18.8206 14.2 22.3 14.2Z"
+                                          stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M28.6 17.0002C28.6 18.1622 25.8 19.1002 22.3 19.1002C18.8 19.1002 16 18.1622 16 17.0002"
+                                          stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M28.6 21.8002C28.6 22.9622 25.8 23.9002 22.3 23.9002C18.8 23.9002 16 22.9622 16 21.8002"
+                                          stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M21.6016 19.2V28.2588C21.6016 29.3329 24.4016 30.2 27.9016 30.2C31.4016 30.2 34.2016 29.3329 34.2016 28.2588V19.2"
+                                          fill="#F4F4F4"/>
+                                    <path d="M21.6016 19.2V28.2588C21.6016 29.3329 24.4016 30.2 27.9016 30.2C31.4016 30.2 34.2016 29.3329 34.2016 28.2588V19.2"
+                                          stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M27.9016 21.4001C31.381 21.4001 34.2016 20.4599 34.2016 19.3001C34.2016 18.1403 31.381 17.2001 27.9016 17.2001C24.4222 17.2001 21.6016 18.1403 21.6016 19.3001C21.6016 20.4599 24.4222 21.4001 27.9016 21.4001Z"
+                                          fill="#F4F4F4" stroke="#0C1932" stroke-width="2" stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M34.2016 24.2002C34.2016 25.3622 31.4016 26.3002 27.9016 26.3002C24.4016 26.3002 21.6016 25.3622 21.6016 24.2002"
+                                          stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h2 class="section-title">Distribution of amounts</h2>
+                            </div>
+                        </div>
+                        <div id="benef-funding-dist-prr" class="d-inline d-lg-block">
+                            
+
+
+<div class="funding-division-container position-relative z_index_1">
+    <div class="row pt-60">
+        <div class="col-12 col-lg-5 d-flex flex-column">
+            
+                
+
+<div class="card-ideas pt-90 pb-60-to-30 px-60-to-0 z_index_2 supplier-consortium-card h-100"  >
+    
+
+    
+        <div class="circle-90-90 circle-90-90-blue rounded-circle" >
+            <div class="icon-size-24 icon-archive-box-blue" aria-hidden="true"></div>
+        </div>
+    
+
+    
+
+    
+
+    
+        
+
+        
+            
+                <p class="percentage-number mb-10" data-cy="number" aria-hidden="true">
+                    311,9
+                    <span class="unity font-32">
+                    million  €
+                </span>
+                </p>
+                <p class="visually-hidden">311,9 million  €</p>
+            
+        
+
+        
+            <p class="mb-0 font-14 text-grey-secondary"
+               ><strong>Financing amount</strong></p>
+        
+
+        
+
+    
+
+</div>
+            
+        </div>
+        
+        
+            <div class="col-12 d-flex justify-content-center column-connection column-connection-mobile mx-auto mb-60 d-lg-none">
+                <div class="next rounded-circle position-relative">
+                    <i data-feather="arrow-down" class="text-white" aria-hidden="true"></i>
+                    <div class="connection-vertical n-bottom"></div>
+                </div>
+            </div>
+        
+    </div>
+
+    
+        
+            
+            
+        
+
+        
+            
+                
+                
+                    <div class="row full-width-mobile mt-120-to-60">
+                        <div class="d-none d-lg-flex col-md-1 offset-md-1 column-connection pt-0">
+                            <div class="next rounded-circle position-relative">
+                                <i data-feather="arrow-right" class="text-white" aria-hidden="true"></i>
+                            </div>
+                            <div class="connection-vertical h-150"></div>
+                            <div class="connection-horizontal"></div>
+                        </div>
+
+                        <div class="col-12 col-md-10 col-lg-6">
+                            
+                            
+
+                            
+                                
+
+                                
+                                
+
+                                
+                                
+
+                            
+
+                            
+
+                            
+
+<div class="card-ideas p-60 h-100"  >
+    
+
+    
+        <div class="circle-90-90 circle-90-90-blue rounded-circle" >
+            <div class="icon-size-24 beneficiario" aria-hidden="true"></div>
+        </div>
+    
+
+    
+
+    
+        
+            <div class="position-relative">
+                <div class="strong title "
+                     >Beneficiary
+                    
+                        <span class="position-relative d-md-inline-flex align-items-baseline " id="parent_1">
+    <button class="btn btn-naked w-auto graph-info-icon cursor-pointer" onclick="tooltip_to_mobile('')"
+            id="icon1" aria-label=", Public or private entities responsible for carrying out the investments provided for in the Recovery and Resilience Plan.">
+        <i data-feather="info" class="icon_12 flex-shrink-0 mr-10"></i>
+    </button>
+
+    <span class="container-tooltips" id="1">
+    
+    <span class="d-block bottom-tootips">
+          <span class="font-12 lh-20" aria-hidden="true" id="desc_1">
+            Public or private entities responsible for carrying out the investments provided for in the Recovery and Resilience Plan.
+          </span>
+    </span>
+    <span class="d-block arrow-down mx-auto"></span>
+</span>
+<script>
+    $().ready(function () {
+        tooltip_events('1', 'parent_');
+    });
+</script>
+</span>
+
+                    
+                </div>
+
+            </div>
+        
+    
+
+    
+
+    <div class="col-12 d-md-flex gap-5">
+
+        <div class="col-12 col-md-auto">
+            <div class="mb-10 d-flex align-center mt-30">
+                <p class="mb-0">Financing amount</p>
+                
+            </div>
+
+            <p class="percentage-number mb-10" data-cy="number" aria-hidden="true">
+                311,3
+                <span class="unity font-32">
+                    million  €
+                </span>
+            </p>
+
+            <p class="visually-hidden">311339305  €</p>
+        </div>
+
+        
+            
+                <div class="col-12 col-md-auto">
+                    <p class="mb-10 mt-30">Amount received</p>
+
+                    <p class="percentage-number mb-10" data-cy="number" aria-hidden="true">
+                        230,8
+                        <span class="unity font-32">
+                    million  €
+                </span>
+                    </p>
+
+                    <p class="visually-hidden">230797120  €</p>
+                </div>
+            
+        
+
+    </div>
+
+
+
+</div>
+
+                        </div>
+
+                        
+                            
+
+                                
+                                    <div class="col-md-1 px-30 overflow-hidden">
+                                        <div class="h-50 horizontal-line w-auto m-0"></div>
+                                    </div>
+
+                                    <div class="col-12 col-md-3 d-flex align-center">
+                                    
+                                        
+                                            
+                                            
+                                            <div class="mt-auto mb-auto mx-auto">
+                                                
+<script src="/static/js/graphs/donut.97a9a0df038d.js"></script>
+
+
+
+    
+        <h3 class="title-donut-graph lh-28 pb-10 mb-0">Percentage of the amount received compared to the amount financed</h3>
+    
+    <span class="visually-hidden">,</span>
+
+
+
+
+
+
+<span class="visually-hidden">74,1 %, </span>
+<div class="d-flex align-items-center" aria-hidden="true">
+    <div class="graph-120 " id="donut_beneficiario_chart" aria-hidden="true"></div>
+    <div class="pl-30 d-flex align-items-baseline">
+        <span class="percentage-number" data-cy="number">74,1</span>
+        <span class="pl-10 percentage-symbol">%</span>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    secondColor = '' || "#ffffff";
+    primaryColor = 0.7413041536788938357782998199 * 100 > 100 ? "#485161" : '' || '#2a76f6';
+    style = {
+        primaryColor: primaryColor,
+        secondaryColor: secondColor,
+        hasStripes: false
+    };
+    donut("donut_beneficiario_chart", '0.7413041536788938357782998199', style);
+</script>
+
+
+
+                                            </div>
+                                        
+                                    
+                                
+                            </div>
+                            
+                        
+                    </div>
+
+                    
+
+                
+            
+
+            
+        
+    
+        
+            
+            
+        
+
+        
+            
+                
+                
+                    <div class="row full-width-mobile mt-120-to-60">
+                        <div class="d-none d-lg-flex col-md-1 offset-md-1 column-connection pt-0">
+                            <div class="next rounded-circle position-relative">
+                                <i data-feather="arrow-right" class="text-white" aria-hidden="true"></i>
+                            </div>
+                            <div class="connection-vertical h-100 top-n-50"></div>
+                            <div class="connection-horizontal"></div>
+                        </div>
+
+                        <div class="col-12 col-md-10 col-lg-6">
+                            
+                            
+
+                            
+                                
+                                
+
+                                
+                                
+
+                                
+                                
+
+                            
+
+                            
+
+                            
+
+<div class="card-ideas p-60 h-100"  >
+    
+
+    
+        <div class="circle-90-90 circle-90-90-blue rounded-circle" >
+            <div class="icon-size-24 fornecedor" aria-hidden="true"></div>
+        </div>
+    
+
+    
+
+    
+        
+            <div class="position-relative">
+                <div class="strong title "
+                     >Provider
+                    
+                        <span class="position-relative d-md-inline-flex align-items-baseline " id="parent_2">
+    <button class="btn btn-naked w-auto graph-info-icon cursor-pointer" onclick="tooltip_to_mobile('')"
+            id="icon2" aria-label=", Private entities responsible for selling products or services to Direct or Final Beneficiaries to carry out projects.">
+        <i data-feather="info" class="icon_12 flex-shrink-0 mr-10"></i>
+    </button>
+
+    <span class="container-tooltips" id="2">
+    
+    <span class="d-block bottom-tootips">
+          <span class="font-12 lh-20" aria-hidden="true" id="desc_2">
+            Private entities responsible for selling products or services to Direct or Final Beneficiaries to carry out projects.
+          </span>
+    </span>
+    <span class="d-block arrow-down mx-auto"></span>
+</span>
+<script>
+    $().ready(function () {
+        tooltip_events('2', 'parent_');
+    });
+</script>
+</span>
+
+                    
+                </div>
+
+            </div>
+        
+    
+
+    
+
+    <div class="col-12 d-md-flex gap-5">
+
+        <div class="col-12 col-md-auto">
+            <div class="mb-10 d-flex align-center mt-30">
+                <p class="mb-0">Contractual amount</p>
+                
+                    <div class="lh-20">
+                    <span class="position-relative d-md-inline-flex align-items-baseline " id="parent_supplier_tooltip_id">
+    <button class="btn btn-naked w-auto graph-info-icon cursor-pointer" onclick="tooltip_to_mobile('')"
+            id="iconsupplier_tooltip_id" aria-label=", In the case of suppliers, it refers to the value contracted by final beneficiaries to suppliers using PRR funding.">
+        <i data-feather="info" class="icon_12 flex-shrink-0 mr-10"></i>
+    </button>
+
+    <span class="container-tooltips" id="supplier_tooltip_id">
+    
+    <span class="d-block bottom-tootips">
+          <span class="font-12 lh-20" aria-hidden="true" id="desc_supplier_tooltip_id">
+            In the case of suppliers, it refers to the value contracted by final beneficiaries to suppliers using PRR funding.
+          </span>
+    </span>
+    <span class="d-block arrow-down mx-auto"></span>
+</span>
+<script>
+    $().ready(function () {
+        tooltip_events('supplier_tooltip_id', 'parent_');
+    });
+</script>
+</span>
+
+                    </div>
+                
+            </div>
+
+            <p class="percentage-number mb-10" data-cy="number" aria-hidden="true">
+                521,9
+                <span class="unity font-32">
+                    thousand €
+                </span>
+            </p>
+
+            <p class="visually-hidden">521900  €</p>
+        </div>
+
+        
+            
+        
+
+    </div>
+
+
+
+</div>
+
+                        </div>
+
+                        
+                            
+                        
+                    </div>
+
+                    
+
+                
+            
+
+            
+        
+    
+    <div class="mt-120">
+        
+<div class="chart-legend">
+    
+        <div>
+        
+            <span class="text-grey-secondary">Source</span>
+            <span data-cy="legend_field">EMRP</span>
+        </div>
+        
+            <div>
+                <label class="text-grey-secondary">Update</label>
+                <span data-cy="legend_field">03.12.2026</span>
+            </div>
+        
+    
+
+    
+        <div>
+            <button class="btn btn-naked font-14 hover-grey" data-cy="download_files_button"
+                onclick="open_download_modal([{&#x27;url&#x27;: &#x27;https://dados.gov.pt/api/1/datasets/r/cb7c56d4-605a-4cf4-b7af-733e19d224c2&#x27;, &#x27;title&#x27;: &#x27;Listagem de projetos PRR_20261203&#x27;, &#x27;format&#x27;: &#x27;xlsx&#x27;, &#x27;publication_date&#x27;: &#x27;2026-12-03T22:11:30.564&#x27;, &#x27;modification_date&#x27;: &#x27;2026-12-03T22:11:30&#x27;}, {&#x27;url&#x27;: &#x27;https://dados.gov.pt/api/1/datasets/r/ba08919b-361c-40e6-9109-a0e245bc089b&#x27;, &#x27;title&#x27;: &#x27;Listagem de projetos PRR por distribuição geográfica_261203&#x27;, &#x27;format&#x27;: &#x27;xlsx&#x27;, &#x27;publication_date&#x27;: &#x27;2026-12-03T22:19:41.291&#x27;, &#x27;modification_date&#x27;: &#x27;2026-12-03T22:19:41&#x27;}, {&#x27;url&#x27;: &#x27;https://dados.gov.pt/api/1/datasets/r/607f17cc-48b0-462e-a68e-b79088d2c601&#x27;, &#x27;title&#x27;: &#x27;Listagem de entidades PRR_20261203&#x27;, &#x27;format&#x27;: &#x27;xlsx&#x27;, &#x27;publication_date&#x27;: &#x27;2026-12-03T22:13:37.932&#x27;, &#x27;modification_date&#x27;: &#x27;2026-12-03T22:13:38&#x27;}], 'Distribution of amounts')"
+                >
+                <span class="text-grey-secondary">Download</span>
+                <span class="underlined">&nbsp;Open data <span class="visually-hidden">for </span>&nbsp;</span>
+                <span class="visually-hidden">&nbsp; Distribution of amounts</span>
+            </button>
+        </div>
+    
+
+    
+</div>
+    </div>
+    <script>
+        createShowMoreModule(4, 'funding-division-container', 'distribution-list-beneficiario', 'show-more-beneficiario');
+        createShowMoreModule(4, 'funding-division-container', 'distribution-list-beneficiario-intermediario', 'show-more-beneficiario-intermediario');
+        createShowMoreModule(4, 'funding-division-container', 'distribution-list-fornecedor', 'show-more-fornecedor');
+    </script>
+
+
+    <script src="/static/js/graphs/bars/simple_percentage_bar.0b8636c11fd0.js">
+    </script>
+    <script>
+        const divChart = $("div[data-percentage]")
+        if (divChart[0] !== undefined) {
+            const percentageNumber = Number(divChart[0].dataset.percentage.replace(",", "."))
+            const data = {max: percentageNumber, color: "#485161"}
+            simplePercentageBarcart(divChart[0].id, data)
+        }
+    </script>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+            
+        
+        
+
+        
+
+        
+            <div id="beneficiary_prr_related_projects">
+                <div class="container pb-120-to-60">
+                    <div class="destination-link"
+                         id="eu_prr_beneficiary_detail_section_5"></div>
+                    <div class="row">
+                        <div class="col-12 section-column-title">
+                            <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                 xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M54 4H4V44V54L14 44H54V4Z"
+                                      fill="#0C1932"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M50 0H0V40V50L10 40H50V0Z"
+                                      fill="#F4F4F4"/>
+                                <path d="M34.4398 19.0499L25.2498 28.2399C24.124 29.3658 22.597 29.9983 21.0048 29.9983C19.4126 29.9983 17.8856 29.3658 16.7598 28.2399C15.634 27.1141 15.0015 25.5871 15.0015 23.9949C15.0015 22.4027 15.634 20.8758 16.7598 19.7499L25.9498 10.5599C26.7004 9.80936 27.7183 9.3877 28.7798 9.3877C29.8413 9.3877 30.8592 9.80936 31.6098 10.5599C32.3604 11.3105 32.782 12.3285 32.782 13.3899C32.782 14.4514 32.3604 15.4694 31.6098 16.2199L22.4098 25.4099C22.0345 25.7852 21.5255 25.996 20.9948 25.996C20.4641 25.996 19.9551 25.7852 19.5798 25.4099C19.2045 25.0346 18.9937 24.5256 18.9937 23.9949C18.9937 23.4642 19.2045 22.9552 19.5798 22.5799L28.0698 14.0999"
+                                      stroke="#0C1932" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h2 class="section-title">Related projects</h2>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    
+                        <div class="row
+                                ">
+                            <div class="col-12 position-relative d-flex align-items-baseline">
+                                <h3 class="strong font-18 lh-32 mb-30">Projects in which you participated as a beneficiary</h3>
+                                <span class="position-relative d-md-inline-flex align-items-baseline " id="parent_tooltip_prr_beneficiary">
+    <button class="btn btn-naked w-auto graph-info-icon cursor-pointer" onclick="tooltip_to_mobile('')"
+            id="icontooltip_prr_beneficiary" aria-label=", Public or private entities responsible for carrying out the investments provided for in the Recovery and Resilience Plan.">
+        <i data-feather="info" class="icon_12 flex-shrink-0 mr-10"></i>
+    </button>
+
+    <span class="container-tooltips" id="tooltip_prr_beneficiary">
+    
+    <span class="d-block bottom-tootips">
+          <span class="font-12 lh-20" aria-hidden="true" id="desc_tooltip_prr_beneficiary">
+            Public or private entities responsible for carrying out the investments provided for in the Recovery and Resilience Plan.
+          </span>
+    </span>
+    <span class="d-block arrow-down mx-auto"></span>
+</span>
+<script>
+    $().ready(function () {
+        tooltip_events('tooltip_prr_beneficiary', 'parent_');
+    });
+</script>
+</span>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-8 list_beneficiary_project">
+                                
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/02/C05-i01.01/2022.PC644936537-00000046/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">New Space Portugal</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 200,77 million  €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 135,8 million   €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 30.06.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/01/C05-i11/2024.PC645727867-00000066/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">Agenda Aero.Next Portugal</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 51,89 million  €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 42,43 million   €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 30.06.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/02/C05-i01.01/2022.PC644874240-00000016/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">BE.Neutral - Agenda de Mobilidade para a neutralidade carbónica nas cidades</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 50,63 million  €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 45,59 million   €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 30.06.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/01/C05-i02/2022.P249/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">CEiiA – Centro de Engenharia e Desenvolvimento (Associação)</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 5,42 million  €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 5,1 million   €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 31.12.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/02/C05-i01.01/2022.PC644867037-00000013/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">GreenAuto: Green innovation for the Automotive Industry</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 1,03 million  €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 728,29 thousand  €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 30.06.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/03/C16-i03/2022.P767/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">Polo de Inovaçao Digital para a Sustentabilidade Urbana (DIH4ClimateNeutrality)</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 995,21 thousand €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 558,5 thousand  €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 26.06.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+                                    
+                                    <div class="benef_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/02/C05-i01.01/2022.PC644865234-00000004/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">INOV.AM - Inovação em Fabricação Aditiva</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Assigned funding 614,97 thousand €
+    </p>
+
+    
+        <p class="mb-0 mr-10 text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+            Expected value 584,22 thousand  €
+        </p>
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 30.06.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+
+                                    </div>
+                                
+
+                                <div class="d-flex align-items-center mt-60-to-30 justify-content-center">
+                                    <button class="btn btn-naked hover-grey"
+                                            onclick="showMoreModule.showMore('show_more_ben_projects')"
+                                            id="show_more_ben_projects">
+                                        <span class="pr-10 strong">See more projects</span>
+                                        <i data-feather="plus-circle" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-sm-3 offset-sm-1 mt-0-to-60">
+
+                                
+                                
+                                    
+
+
+
+
+<div class="card-beneficiaries bg-white">
+        <div class="visually-hidden">7 Projects</div> 
+        <p class="total-beneficiaries" id="pt-20-projects_benef-value" aria-hidden="true">7</p>
+        <p class="text-center font-14 text-grey-secondary" id="pt-20-projects_benef" aria-hidden="true">
+                Projects
+        </p>
+</div>
+<div class="arrow-rotate-30-white"></div>
+
+                                
+
+                                <form action="/en/fundos-europeus/prr/pesquisar/projeto/"
+                                      method="post">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="bBjeZ7SgMfwjr3f0AHeccqLH1X7xvsaqBPwEq57LuEHujn5elvGeremxKGAGpn4i">
+                                    <div class="d-flex align-items-center mt-30 justify-content-center hover-grey">
+                                        <input type="hidden" value="true" name="from_detal">
+                                        <input type="hidden" value="504689878" name="value">
+                                        <input type="hidden" value="Ceiia - Centro De Engenharia E Desenvolvimento (Associação)"
+                                               name="name_option">
+                                        <input type="hidden" value="recipient_id" name="section_id">
+                                        <input type="hidden" value="beneficiary" name="benef_type">
+                                        <button class="btn btn-secondary-grey" type="submit">
+                                            <span class="strong pr-10 font-14 text-neutral-grey">View and filter list in detail</span>
+                                            <i data-feather="arrow-right-circle" aria-hidden="true"
+                                               class="text-neutral-grey"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    
+                    
+                        <div class="row
+                                ">
+                            <div class="col-12 position-relative d-flex align-items-baseline">
+                                <h3 class="strong font-18 lh-32 mb-30">Projects in which you participated as a supplier</h3>
+                                <span class="position-relative d-md-inline-flex align-items-baseline " id="parent_tooltip_prr_provider">
+    <button class="btn btn-naked w-auto graph-info-icon cursor-pointer" onclick="tooltip_to_mobile('')"
+            id="icontooltip_prr_provider" aria-label=", Private entities responsible for selling products or services to Direct or Final Beneficiaries to carry out projects.">
+        <i data-feather="info" class="icon_12 flex-shrink-0 mr-10"></i>
+    </button>
+
+    <span class="container-tooltips" id="tooltip_prr_provider">
+    
+    <span class="d-block bottom-tootips">
+          <span class="font-12 lh-20" aria-hidden="true" id="desc_tooltip_prr_provider">
+            Private entities responsible for selling products or services to Direct or Final Beneficiaries to carry out projects.
+          </span>
+    </span>
+    <span class="d-block arrow-down mx-auto"></span>
+</span>
+<script>
+    $().ready(function () {
+        tooltip_events('tooltip_prr_provider', 'parent_');
+    });
+</script>
+</span>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-8 list_beneficiary_project">
+                                
+                                
+                                    
+                                    <div class="benef_provider_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/C10-i03.01/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">Centro de Operações de Defesa do Atlântico e Plataforma Naval - Pilar I - Plataforma Naval Multifuncional e Pilar II - Centro de Operações</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Contractual amount447,5 thousand €
+    </p>
+
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 31.12.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+                                    </div>
+                                
+                                    
+                                    <div class="benef_provider_projects_prr">
+                                        
+                                            
+
+    <a class="card-has-link bg-white h-100 pb-30 pt-30 pr-30 pl-30 mb-30 d-block d-lg-flex flex-shrink-1 flex-grow-1 justify-content-between align-items-center" tabindex="0" href="/en/fundos-europeus/prr/beneficiarios-projetos/projeto/C19-i01.01/">
+
+
+<div class="pr-10">
+    <p class="mb-10 strong">Reformulação do atendimento dos serviços público e consulares</p>
+    <p class="mb-0 mr-10 text-grey-secondary font-14 lh-26 d-lg-inline d-block">
+        Contractual amount74,4 thousand €
+    </p>
+
+    
+    
+        <span class="text-nowrap text-grey-secondary font-14 lh-26 d-lg-inline d-block">Date of the conclusion 31.12.2026 </span>
+    
+</div>
+
+
+    <div class="mt-0-to-30 ">
+        <i data-feather="arrow-right-circle" aria-hidden="true"></i>
+    </div>
+    </a>
+
+
+                                        
+                                    </div>
+                                
+                                <div class="d-flex align-items-center mt-60-to-30 justify-content-center">
+                                    <button class="btn btn-naked hover-grey"
+                                            onclick="showMoreModule.showMore('show_more_ben_provider_projects')"
+                                            id="show_more_ben_provider_projects">
+                                        <span class="pr-10 strong">See more projects</span>
+                                        <i data-feather="plus-circle" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                            <div class="col-sm-3 offset-sm-1 mt-0-to-60">
+                                
+                                
+                                    
+
+
+
+
+<div class="card-beneficiaries bg-white">
+        <div class="visually-hidden">2 Projects</div> 
+        <p class="total-beneficiaries" id="pt-20-projects_provider_benef-value" aria-hidden="true">2</p>
+        <p class="text-center font-14 text-grey-secondary" id="pt-20-projects_provider_benef" aria-hidden="true">
+                Projects
+        </p>
+</div>
+<div class="arrow-rotate-30-white"></div>
+
+                                
+                                <form action="/en/fundos-europeus/prr/pesquisar/projeto/"
+                                      method="post">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="bBjeZ7SgMfwjr3f0AHeccqLH1X7xvsaqBPwEq57LuEHujn5elvGeremxKGAGpn4i">
+                                    <div class="d-flex align-items-center mt-30 justify-content-center hover-grey">
+                                        <input type="hidden" value="true" name="from_detal">
+                                        <input type="hidden" value="504689878" name="value">
+                                        <input type="hidden" value="Ceiia - Centro De Engenharia E Desenvolvimento (Associação)"
+                                               name="name_option">
+                                        <input type="hidden" value="recipient_id" name="section_id">
+                                        <input type="hidden" value="provider" name="benef_type">
+                                        <button class="btn btn-secondary-grey" type="submit">
+                                            <span class="strong pr-10 font-14 text-neutral-grey">View and filter list in detail</span>
+                                            <i data-feather="arrow-right-circle" aria-hidden="true"
+                                               class="text-neutral-grey"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    
+                </div>
+            </div>
+        
+    </div>
+
+
+
+    <input type="hidden" data-url="/en/technical-files/" id="hidden_url_technical_files">
+    <input type="hidden" data-url="/en/cookie-bar/" id="cookie_bar_url">
+    <input type="hidden" data-url="/en/download-files/" id="hidden_download_files_url">
+    <input type="hidden" data-url="/en/useful-footer/" id="useful_footer_url">
+    <input type="hidden" data-url="/en/error-form/" id="error_form_url">
+    <input type="hidden" data-url="/en/success-modal/" id="success_modal_url">
+    <input type="hidden" data-token="bBjeZ7SgMfwjr3f0AHeccqLH1X7xvsaqBPwEq57LuEHujn5elvGeremxKGAGpn4i" id="data_token">
+</main>
+<div data-elastic-exclude>
+    <footer class="footer-section" data-elastic-exclude>
+        
+
+    <script>
+        createShowMoreModule(10, 'prr_benef_participate_consortium', 'consortium_list', 'show_more_consortium_prr');
+        createShowMoreModule(4, 'benef-shareholder', 'shareholder', 'show_more_shareholders');
+        createShowMoreModule(4, 'benef-shareholder', 'benef_effective', 'show_more_benef_effective');
+        createShowMoreModule(5, 'list_beneficiary_project', 'benef_projects_prr', 'show_more_ben_projects', 5);
+        createShowMoreModule(5, 'list_beneficiary_project', 'benef_int_projects_prr', 'show_more_ben_int_projects', 5);
+        createShowMoreModule(5, 'list_beneficiary_project', 'benef_provider_projects_prr', 'show_more_ben_provider_projects', 5);
+    </script>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="bg-neutral-grey useful-section">
+    <div class="container">
+        <div class="row useful-row">
+            <div class="col-md-12 useful-column">
+                <span class="title" id="useful_title">Was the content on this page helpful? </span>
+                <div id="useful_buttons" class="mb-0-to-60" >
+                    <button onclick="is_useful('True')" class="btn btn-secondary-green mr-30-to-0" id="useful_yes_button">
+                        <span class="strong font-14 pr-10">Yes</span>
+                        <i data-feather="check" aria-hidden="true"></i>
+                    </button>
+                    <button onclick="is_useful('False')" class="btn btn-third-red" id="useful_no_button">
+                        <span class="strong font-14 pr-10">No</span>
+                        <i data-feather="x" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="d-none" id="useful_message">
+                    <i data-feather="bell" aria-hidden="true"></i><span class="pl-10" >It is with your help that we can improve even more. <strong>Thank you very much!</strong></span>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+
+
+
+
+
+<!-- Glossary -->
+
+
+
+        
+
+
+
+
+<div class="bg-neutral-grey_main footer-section-last">
+    <div class="container" id="footer-container">
+        <div class="row">
+            <div class="col-md-3 col-sm-12 logo-portugal">
+                <a href="https://www.portugal.gov.pt/pt/gc22" target="_blank" title="Open in a new tab">
+                    <img src="/static/images/Footer/portugal-log.png" alt="Portal of the Portuguese Republic">
+                </a>
+            </div>
+            <div class="col-md-9 col-xs-12">
+                <div class="row footer-information-row">
+                    <div class="col-md-7 col-sm-12 information">
+                        <p>The Mais Transparência portal is a digital platform providing information on a range of management issues and public resources under the responsibility of ARTE - Agency for the Technological Reform of the State. The information is constantly updated with data made available on the national open data portal for which the organisations are responsible.</p>
+                    </div>
+
+                    <div class="col-md-7 col-sm-12 information order-md-2">
+                        <a href="https://selo.usabilidade.gov.pt/" target="_blank" title="Open in a new tab">
+                            <img src="/static/images/Footer/selo.png"
+                                 alt="Selo Ouro de Usabilidade e Acessibilidade">
+                        </a>
+                    </div>
+
+                    <div class="col-md-4 offset-md-1 col-sm-12 more-about">
+                        <p class="strong font-14 text-white">Discover more about the portal</p>
+                        <ul class="options">
+                            
+                                
+                                    
+                                        <li><a href="/en/sobre-o-portal/">About the Portal</a></li>
+                                    
+                                
+                                    
+                                        <li><a href="/en/termos-e-condicoes/">Terms and Conditions</a></li>
+                                    
+                                
+                                    
+                                        <li><a href="/en/acessibilidade/">Accessibility</a></li>
+                                    
+                                
+                            
+                        </ul>
+                    </div>
+
+                    <div class="col-md-4 offset-md-1 col-sm-12 more-about order-md-last text-white">
+                        <p class="strong font-14 mb-10">Contacts</p>
+                        <a href="mailto:arte@arte.gov.pt?subject=Mais&nbsp;Transparência" class="pt-10 pb-10" title="Email: ">arte@arte.gov.pt</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12 footer-logos">
+                        <div class="top-mobile d-flex justify-content-center">
+                            <a href="https://www.arte.gov.pt/" target="_blank" title="Open in a new tab">
+                                <img class="pr-60" src="/static/images/Footer/arte.png"
+                                     alt="ARTE - Agência para a Reforma Tecnológica do Estado, I. P.">
+                            </a>
+                        </div>
+                        <div class="top-mobile d-flex justify-content-center">
+                            <a href="https://www.gov.pt/" target="_blank" title="Open in a new tab">
+                                <img class="pr-60" src="/static/images/Footer/gov-pt-logo.png"
+                                     alt="ePortugal - o novo portal dos serviços públicos">
+                            </a>
+                        </div>
+
+                        <div class="top-mobile d-flex justify-content-center">
+                            <a href="https://poat.portugal2020.pt/" target="_blank" title="Open in a new tab">
+                                <img class="pr-60" src="/static/images/Footer/poat_2020.png"
+                                     alt="POAT 2020 - Programa Operacional Assistência Técnica">
+                            </a>
+                        </div>
+                        <div class="top-mobile d-flex justify-content-center">
+                            <a href="https://www.portugal2020.pt/" target="_blank" title="Open in a new tab">
+                                <img class="pr-60" src="/static/images/Footer/portugal_2020.png"
+                                     alt="Portugal 2020">
+                            </a>
+                        </div>
+                        <div class="top-mobile d-flex justify-content-center">
+                            <a href="https://ec.europa.eu/info/funding-tenders/funding-opportunities/funding-programmes/overview-funding-programmes/european-structural-and-investment-funds_pt"
+                               target="_blank" title="Open in a new tab">
+                                <img class="last-first-row" src="/static/images/Footer/fundos_uniao_europeia.png"
+                                     alt="União Europeia - Fundos Europeus, Estruturais e de Investimento">
+                            </a>
+                        </div>
+                        <div class=" top-mobile d-flex justify-content-center">
+                            <a href="https://recuperarportugal.gov.pt/recuperar-portugal/" target="_blank" title="Open in a new tab">
+                                <img class="pr-60" src="/static/images/Footer/recuperar_portugal.png"
+                                     alt="Recuperar Portugal">
+                            </a>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="https://europa.eu/next-generation-eu/index_pt" target="_blank" title="Open in a new tab">
+                                <img class="pr-60" src="/static/images/Footer/Europa.png"
+                                     alt="Financiamento pela União Europeia - Next Generation EU">
+                            </a>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="https://recuperarportugal.gov.pt/plano-de-recuperacao-e-resiliencia/" target="_blank" title="Open in a new tab">
+                                <img class="" src="/static/images/Footer/PRR.png"
+                                     alt="Plano de Recuperação e Resiliência">
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row pb-60">
+                    <div class="col-12 copyright_footer">
+                        <p class="text-white mb-0">© 2026 ARTE – Agency for the Technological Reform of the State, I. P. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        
+            
+
+
+
+<div id="cookie_bar">
+  <div class="bg-yellow-main-primary d-flex w-100 pt-40-to-30 pb-40-to-30 cookies-overlap">
+    <div class="container">
+      <div class="row ">
+        <div class="col-sm-8">
+          <div class="d-sm-flex align-items-center">
+            <div class="cookie-img-container">
+              <div class="cookie-img" aria-hidden="true"></div>
+            </div>
+            <div class="cookie-text">
+              <span class='word-wrap'>This portal uses cookies to provide you with a better browsing experience. To learn more about cookies, what their purposes are and how to manage them, see our <a href='https://www.arte.gov.pt/web/arte/politica-de-privacidade' target="_blank" title="Open in a new tab" class='underlined'> privacy policy <i class="external-link-icon" data-feather="external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-4 cookie-btn">
+          <div class="d-sm-flex bg-yellow-main-primary">
+            <button onclick="hide_cookie_message()" class="btn btn-primary" id="cookie_button">
+              <span class="font-14 strong text-center">Close</span>
+              <i data-feather="x" aria-hidden="true" class="strong font-14 ml-15"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+    </footer>
+
+    
+<div data-elastic-exclude>
+    <div class="modal" id="app_modal" data-cy="modal" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="container_close_modal">
+                    <button class="btn close-modal pt-30 pr-30" data-bs-dismiss="modal" aria-label="Close" data-cy="close-modal">
+                        <span class="strong pr-10 font-14">Close</span>
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-elastic-exclude>
+    <span class="visually-hidden" id="menu_label">All themes</span>
+    <div class="modal" id="allThemesModal" tabindex='-1' 
+         aria-labelledby="menu_label">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="">
+                    
+                    
+                    <button class="btn close-modal" data-bs-dismiss="modal" aria-label="Close"
+                    data-cy="close-modal">
+                    <span class="strong pr-10 font-14">Close</span>
+                    <i data-feather="x" aria-hidden="true"></i>
+                </button>
+            </div>
+            <h2 id="theme_modal_title" class="visually-hidden">All themes</h2>
+                <div class="modal-body" data-elastic-exclude>
+                    <div class="container-fluid">
+                        <div class="row" id="collapseParentAllThemes">
+                            <div class="col-md-4 col-12 mt-120-to-30 pl-60">
+                                <ul class="list-unstyled text-white font-18">
+
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalEF"
+                                               class="pt-3 pb-3 european-funds-svg" data-bs-toggle="collapse"
+                                               aria-expanded="true" target="_self">
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M54 4H4V44V54L14 44H54V4Z"
+                                                          fill="#0080FF" class="border-ef"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M50 0H0V40V50L10 40H50V0Z"
+                                                          fill="#0C1932" class="core-ef"/>
+                                                    <path d="M14 14V30L21 26L29 30L36 26V10L29 14L21 10L14 14Z"
+                                                          stroke="#0080FF"
+                                                          stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                    <path d="M21 10V26" stroke="#0080FF" stroke-width="2"
+                                                          stroke-linecap="round"
+                                                          stroke-linejoin="round" class="borders-core-ef"/>
+                                                    <path d="M29 14V30" stroke="#0080FF" stroke-width="2"
+                                                          stroke-linecap="round"
+                                                          stroke-linejoin="round" class="borders-core-ef"/>
+                                                </svg>
+                                                <span class="pl-30">European Funding</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse show"
+                                                 id="mobile_panelModalEF"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">Portugal 2030</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/fundos-europeus/pt2030/sobre-portugal-2030/">On Portugal 2030</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/fundos-europeus/pt2030/avisos/">Calls</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/fundos-europeus/pt2030/barometro/">Barometer</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/fundos-europeus/pt2030/beneficiarios-projetos/">Beneficiaries and Projects</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/fundos-europeus/pt2030/areas-tematicas/">Thematic Areas</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/fundos-europeus/pt2030/investimento-por-regioes/">Investment by Regions</a>
+                                    </li>
+                                
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10">Recovery and Resilience Plan</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/sobre-o-plano/">About the plan</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/contratualizacao/">Contractualisation</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/barometro/">Barometer</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/dimensao/resiliencia/">Resilience Dimension</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/dimensao/transicao-climatica/">Climate Transition Dimension</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/dimensao/transicao-digital/">Digital Transition Dimension</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/investimento-por-regioes/">Investiment by regions</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/prr/beneficiarios-projetos/">Beneficiaries and Projects</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10">Portugal 2020</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/pt2020/sobre-portugal-2020/">On Portugal 2020</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/pt2020/barometro/">Barometer</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/pt2020/areas-de-investimento/">Investment areas</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/pt2020/investimento-por-regioes/">Investment by regions</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/pt2020/beneficiarios-projetos/">Beneficiaries and Projects</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/pt2020/resultados-praticos/">Practical Results</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10">Immediate response to pandemic</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/resposta-imediata-a-pandemia/barometro/">Barometer</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/fundos-europeus/resposta-imediata-a-pandemia/beneficiarios-projetos/">Beneficiaries and Projects</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalSB"
+                                               class="pt-3 pb-3 states-budget-svg collapsed" aria-expanded="false"
+                                               data-bs-toggle="collapse" target="_self">
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M54 4H4V44V54L14 44H54V4Z"
+                                                          fill="#FF5969" class="border-ef"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M50 0H0V40V50L10 40H50V0Z"
+                                                          fill="#0C1932" class="core-ef"/>
+                                                    <path
+                                                            d="M25 30C30.5228 30 35 25.5228 35 20C35 14.4772 30.5228 10 25 10C19.4772 10 15 14.4772 15 20C15 25.5228 19.4772 30 25 30Z"
+                                                            stroke="#FF5969" stroke-width="2" stroke-linecap="round"
+                                                            stroke-linejoin="round" class="borders-core-ef"/>
+                                                    <path d="M29.24 15.76L27.12 22.12L20.76 24.24L22.88 17.88L29.24 15.76Z"
+                                                          stroke="#FF5969" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round" class="borders-core-ef"/>
+                                                </svg>
+                                                <span class="pl-30">State Budget</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse" id="mobile_panelModalSB"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">Definition</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/orcamento-do-estado/definicao/orcamento-la-de-casa/">Home Budget</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/orcamento-do-estado/definicao/sobre-o-orcamento-do-estado/">On the State Budget</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/orcamento-do-estado/definicao/previsao-execucao-resultado/">Forecast, execution and result</a>
+                                    </li>
+                                
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10">Forecast</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/orcamento-do-estado/previsao/despesa-receita-previsao/">Expenditure and revenue</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10">Execution</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/orcamento-do-estado/execucao/despesa-receita-execucao/">Expenditure and revenue</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10">Result</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/orcamento-do-estado/balanco/despesa-receita-balanco/">Expenditure and revenue</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalBF"
+                                               class="pt-3 pb-3 tax-benefits-svg collapsed" aria-expanded="false"
+                                               data-bs-toggle="collapse">
+
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path class="border-ef" fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M54 4H4V44V54L14 44H54V4Z" fill="#DA1BB1"/>
+                                                    <path class="core-ef" fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M50 0H0V40V50L10 40H50V0Z" fill="#0C1932"/>
+
+                                                    <path class="borders-core-ef core-ef" d="M16 11.1V25.7C16 26.862 18.8 27.8 22.3 27.8C25.8 27.8 28.6 26.862 28.6 25.7V11.1"
+                                                          stroke="#DA1BB1" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"/>
+                                                    <path class="borders-core-ef core-ef" d="M22.3 13.2C25.7794 13.2 28.6 12.2598 28.6 11.1C28.6 9.9402 25.7794 9 22.3 9C18.8206 9 16 9.9402 16 11.1C16 12.2598 18.8206 13.2 22.3 13.2Z"
+                                                          stroke="#DA1BB1" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"/>
+                                                    <path class="borders-core-ef core-ef" d="M28.6 16.0002C28.6 17.1622 25.8 18.1002 22.3 18.1002C18.8 18.1002 16 17.1622 16 16.0002"
+                                                          stroke="#DA1BB1" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"/>
+                                                    <path class="borders-core-ef core-ef" d="M28.6 20.8002C28.6 21.9622 25.8 22.9002 22.3 22.9002C18.8 22.9002 16 21.9622 16 20.8002"
+                                                          stroke="#DA1BB1" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"/>
+                                                    <path d="M21.6006 18.2V27.2588C21.6006 28.3329 24.4006 29.2 27.9006 29.2C31.4006 29.2 34.2006 28.3329 34.2006 27.2588V18.2"
+                                                          fill="#0C1932"/>
+                                                    <path class="borders-core-ef core-ef" d="M21.6006 18.2V27.2588C21.6006 28.3329 24.4006 29.2 27.9006 29.2C31.4006 29.2 34.2006 28.3329 34.2006 27.2588V18.2"
+                                                          stroke="#DA1BB1" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"/>
+                                                    <path class="borders-core-ef core-ef" d="M27.9006 20.4001C31.38 20.4001 34.2006 19.4599 34.2006 18.3001C34.2006 17.1403 31.38 16.2001 27.9006 16.2001C24.4212 16.2001 21.6006 17.1403 21.6006 18.3001C21.6006 19.4599 24.4212 20.4001 27.9006 20.4001Z"
+                                                          fill="#0C1932" stroke="#DA1BB1" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"/>
+                                                    <path class="borders-core-ef core-ef" d="M34.2006 23.2002C34.2006 24.3622 31.4006 25.3002 27.9006 25.3002C24.4006 25.3002 21.6006 24.3622 21.6006 23.2002"
+                                                          stroke="#DA1BB1" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round"/>
+                                                </svg>
+
+                                                <span class="pl-30">Tax Benefits</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse" id="mobile_panelModalBF"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">About Tax Benefits</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    
+                                        <li data-elastic-exclude>
+                                            <a href="/en/beneficios-fiscais/sobre/o-que-sao-beneficios-fiscais/">What are Tax Benefits?</a>
+                                        </li>
+                                    
+                                
+
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalPTT"
+                                               class="pt-3 pb-3 counties-svg collapsed" aria-expanded="false"
+                                               data-bs-toggle="collapse">
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none" 
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4 54V4H54V44H14L4 54Z" fill="white" class="border-ef"/>
+                                                    <path d="M0 50V0H50V40H10L0 50Z" fill="#944EE9" class="core-ef"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" 
+                                                        d="M21 17C21 14.79 22.79 13 25 13C27.21 13 29 14.79 29 17C29 19.21 27.21 21 25 21C22.79 21 21 19.21 21 17ZM23 17C23 18.1 23.9 19 25 19C26.1 19 27 18.1 27 17C27 15.9 26.1 15 25 15C23.9 15 23 15.9 23 17Z" 
+                                                        fill="white" class="borders-core-ef"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"  
+                                                        d="M25 7C27.67 7 30.18 8.04 32.07 9.93C33.96 11.82 35 14.33 35 17C35 24.45 25.94 30.57 25.55 30.83C25.39 30.94 25.19 31 25 31C24.81 31 24.62 30.94 24.45 30.83C24.06 30.58 15 24.45 15 17C15 14.33 16.04 11.82 17.93 9.93C19.82 8.04 22.33 7 25 7ZM17 17C17 22.41 23.1 27.36 25 28.77C26.9 27.36 33 22.41 33 17C33 14.86 32.17 12.85 30.66 11.34C29.15 9.83 27.14 9 25 9C22.86 9 20.85 9.83 19.34 11.34C17.83 12.85 17 14.86 17 17Z" 
+                                                        fill="white" class="borders-core-ef"/>
+                                                    </svg>
+                                                <span class="pl-30">Portugal and the Territory</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse" id="mobile_panelModalPTT"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">Getting to know the territory</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/portugal-e-o-territorio/conhecer-o-territorio/organizacao-do-territorio/">Organisation of the territory</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/portugal-e-o-territorio/conhecer-o-territorio/o-que-sao-territorios-inteligentes/">What are smart territories?</a>
+                                    </li>
+                                
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalC"
+                                               class="pt-3 pb-3 counties-svg collapsed" aria-expanded="false"
+                                               data-bs-toggle="collapse">
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M54 4H4V44V54L14 44H54V4Z" fill="#8100AC"
+                                                          class="border-ef"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M50 0H0V40V50L10 40H50V0Z" fill="#F4F4F4" class="core-ef"/>
+                                                    <path d="M17 23C17 23 18 22 21 22C24 22 26 24 29 24C32 24 33 23 33 23V11C33 11 32 12 29 12C26 12 24 10 21 10C18 10 17 11 17 11V23Z"
+                                                          stroke="#8100AC" stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round" class="borders-core-ef"/>
+                                                    <path d="M17 30V23" stroke="#8100AC" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                </svg>
+                                                <span class="pl-30">Municipalities</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse" id="mobile_panelModalC"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">Portugal and Municipalities</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/municipios/portugal-e-os-municipios/organizacao-geografica-e-administrativa/">Geographic and administrative organization</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/municipios/portugal-e-os-municipios/sobre-os-indicadores-de-analise/">On the analysis indicators</a>
+                                    </li>
+                                
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10">Identity Card</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/municipios/bi-municipios/municipios/">Municipalities</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10">Indicators by Municipalities</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/municipios/indicadores-por-municipio/dinamica-economica/">Economic dynamics</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/municipios/indicadores-por-municipio/gestao-financeira/">Financial management</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/municipios/indicadores-por-municipio/gestao-administrativa/">Administrative management</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/municipios/indicadores-por-municipio/decisoes-fiscais/">Tax rulings</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/municipios/indicadores-por-municipio/descentralizacao-de-competencias/">Decentralization of powers</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+                                    
+
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalEP"
+                                               class="pt-3 pb-3 public-employment-svg collapsed" aria-expanded="false"
+                                               data-bs-toggle="collapse">
+
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M54 4H4V54L14 44H54V4Z" fill="#C4501E" class="border-ef"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M50 0H0V50L10 40H50V0Z" fill="#0C1932" class="core-ef"/>
+                                                    <path d="M14 18L25.005 10L36 18H14Z" fill="#C4501E" stroke="#C4501E"
+                                                          stroke-width="2" stroke-linecap="round"
+                                                          stroke-linejoin="round" class="borders-core-ef"/>
+                                                    <path d="M15 30H35" stroke="#C4501E" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                    <path d="M19 29V19" stroke="#C4501E" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                    <path d="M27 29V19" stroke="#C4501E" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                    <path d="M23 29V19" stroke="#C4501E" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                    <path d="M31 29V19" stroke="#C4501E" stroke-width="2"
+                                                          stroke-linecap="round" stroke-linejoin="round"
+                                                          class="borders-core-ef"/>
+                                                </svg>
+
+
+                                                <span class="pl-30">Public Employment</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse"
+                                                 id="mobile_panelModalEP"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">Public Employment in society</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/emprego-publico/emprego-publico-na-sociedade/sobre-o-emprego-publico/">About Public Employment</a>
+                                    </li>
+                                
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10">Organization and Operation</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/emprego-publico/emprego-publico-na-sociedade/organizacao-e-funcionamento/como-esta-organizado-o-emprego-publico/">How is Public Employment organized?</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10">Being an employee in the Public Administration</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/emprego-publico/emprego-publico-na-sociedade/ser-trabalhador-na-administracao-publica/ser-trabalhador-na-administracao-publica/">Who are the Public Administration employees?</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+                                    
+
+                                    
+
+                                    
+                                        <li class="pb-30">
+                                            <a href="#panelModalEVN"
+                                               class="pt-3 pb-3 environment-svg collapsed" aria-expanded="false"
+                                               data-bs-toggle="collapse">
+
+                                                <svg width="54" height="54" viewBox="0 0 54 54" fill="none"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <path class="border-ef" fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M54 4H4V54L14 44H54V4Z" fill="#709900"/>
+                                                    <path class="core-ef" fill-rule="evenodd" clip-rule="evenodd"
+                                                          d="M50 0H0V50L10 40H50V0Z" fill="#0C1932"/>
+                                                    <path class="borders-core-ef"
+                                                          d="M25.001 30C25.001 30 18.001 25.8889 18.001 19.713C18.001 13.1389 25.001 10 25.001 10C25.001 10 32.001 13.1389 32.001 19.713C32.001 25.8889 25.001 30 25.001 30Z"
+                                                          stroke="#709900" fill-opacity="0" stroke-width="1.66667"
+                                                          stroke-miterlimit="10"/>
+                                                    <path class="borders-core-ef" d="M25 10.1484V29.8244"
+                                                          stroke="#709900" stroke-width="1.66667"
+                                                          stroke-miterlimit="10"/>
+                                                    <path class="borders-core-ef" d="M32 19.168L25 25.0013"
+                                                          stroke="#709900" stroke-width="1.66667"
+                                                          stroke-miterlimit="10"/>
+                                                    <path class="borders-core-ef" d="M18 19.168L25 25.0013"
+                                                          stroke="#709900" stroke-width="1.66667"
+                                                          stroke-miterlimit="10"/>
+                                                    <path class="borders-core-ef" d="M30.117 13.6484L25 18.2781"
+                                                          stroke="#709900" stroke-width="1.66667"
+                                                          stroke-miterlimit="10"/>
+                                                    <path class="borders-core-ef" d="M19.883 13.6484L25 18.2781"
+                                                          stroke="#709900" stroke-width="1.66667"
+                                                          stroke-miterlimit="10"/>
+                                                </svg>
+
+
+                                                <span class="pl-30">Climate and Energy</span>
+                                            </a>
+                                        </li>
+                                        <li class="mobile-wrapper d-sm-none d-block">
+                                            <div class="collapse" id="mobile_panelModalEVN"
+                                                 data-bs-parent="#collapseParentAllThemes">
+                                                <!-- Panel with options -->
+<div data-elastic-exclude>
+    <div class="options-sub-menu-modal">
+        <div class="position-relative">
+            <div class="arrow-all-themes-mobile-modal"></div>
+            <div class="row pt-120-to-60 me-0">
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12">
+                    <p class="strong font-14 mb-10">Climate Action</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/ambiente/acao-climatica/sobre/">On Climate Action</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/ambiente/acao-climatica/metas-e-resultados/">Goals and results</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/ambiente/acao-climatica/emissoes-de-gases-de-efeito-estufa/">Greenhouse gas emissions</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/ambiente/acao-climatica/investimentos-para-sustentabilidade/">Investment for sustainability</a>
+                                    </li>
+                                
+                                    <li data-elastic-exclude>
+                                        <a href="/en/ambiente/acao-climatica/cooperacao-investigacao-e-inovacao/">Cooperation, Research and Innovation</a>
+                                    </li>
+                                
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-0-to-30">
+                    <p class="strong font-14 mb-10">Energy Poverty</p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/ambiente/acao-climatica/pobreza-energetica/sobre-a-pobreza-energetica/">On Energy Poverty</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/ambiente/acao-climatica/pobreza-energetica/metas-e-resultados/">Goals and results</a>
+                                </li>
+                            
+                                <li data-elastic-exclude>
+                                    <a href="/en/ambiente/acao-climatica/pobreza-energetica/medidas-de-apoio/">Support measures</a>
+                                </li>
+                            
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+                <div class="col-sm-1 d-none d-sm-block"></div>
+                <div class="col-sm-5 col-xs-12 mt-60-to-30">
+                    <p class="strong font-14 mb-10"></p>
+                    <ul class="list-unstyled mb-0 pb-0">
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end panel -->
+                                            </div>
+                                        </li>
+                                    
+
+                                </ul>
+                            </div>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+        
+
+
+<div data-elastic-exclude>
+    <span class="visually-hidden" id="menu_search_label">Transparency without leading</span>
+    <div class="modal" id="app_search_modal_id"
+         aria-labelledby="menu_search_label">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="container_close_modal">
+                    <button class="btn close-modal pt-30 pr-30" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="strong pr-10 font-14">Close</span>
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <div class="modal-body ">
+                    <div class="container">
+                        <div class="row mt-30">
+                            <div class="col-md-8 offset-md-2 text-white">
+                                <h2 class="app-search-modal-title strong text-center mb-10" id="app_search_modal_title">Transparency without leading</h2>
+                                <p class="mb-60 text-center font-18 lh-32">Tell us what topic you are looking for, that we deal with the research</p>
+                                
+
+
+
+
+
+    <div class="search-input-wrapper">
+        <div class="search-input-wrapper d-flex">
+            <input type="search" id="app-search-input"
+                autocomplete="off"
+                value=""
+                placeholder="Please enter the words to search"
+                onkeyup="onKeyEnterSearchOnApp(event, 'app-search-input', 'modal_search', '/en/pesquisar/')">
+            <button aria-label="Search" class=''
+                onclick="searchOnApp('app-search-input', 'modal_search', '/en/pesquisar/')">
+                <i data-feather="search" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div id="app-search-input_autocomplete_list" class="position-relative autocomplete-list"></div>
+        <p class="font-18 lh-32 mt-30 " aria-live="assertive" data-no-text-to-search-app-search-input ></p>
+    </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+</div>
+<!-- Feather Icons -->
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+<!--Own javascript imports -->
+
+<!-- TODO:  Uncomment this when report error form is working ->  <script src="/static/js/formValidation.8cdb7265f1d1.js"></script> -->
+
+<script src="/static/js/libs/slick.min.d5a61c749e44.js"></script>
+<script src="/static/js/resizeMenu.2d7cc8954b5b.js"></script>
+<script src="/static/js/modal.911673f432bc.js"></script>
+<script src="/static/js/project.10d25a29d2fd.js"></script>
+<script src="/static/js/carousel.0054368027d0.js"></script>
+<script src="/static/js/search/search_transversal_results.179feb75bb80.js"></script>
+<script src="/static/js/transversal/dropdown.825e86961ee2.js"></script>
+
+
+
+<!-- Feather -->
+<script>
+    feather.replace()
+    checkSectionIndexId();
+    arrowWithDynamicHeight()
+</script>
+
+</body>
+
+</html>

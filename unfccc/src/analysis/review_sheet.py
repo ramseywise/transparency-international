@@ -33,6 +33,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
+
 STUDY = Path(__file__).resolve().parents[2]
 DERIVED = STUDY / "data" / "processed"  # the folder was renamed from derived, 2026-11-25
 
@@ -271,7 +273,7 @@ def blind(orgs: pd.DataFrame, cases: pd.DataFrame, fields: dict) -> pd.DataFrame
     return pd.DataFrame(rows).fillna("")
 
 
-def blind_main(derived: Path = DERIVED, codebook_path: Path = STUDY / "docs" / "codebook.md") -> Path:
+def blind_main(derived: Path = DERIVED, codebook_path: Path = layout.doc("codebook.md")) -> Path:
     """The blind sheet for the pilot draw, with the allowed values in a second file."""
     from lookup import codebook
 

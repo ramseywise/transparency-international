@@ -1,0 +1,154 @@
+{
+  "id": "doi-10-1007-s10784-025-09681-1",
+  "citation": {
+    "authors": [
+      "Ruiz-Campillo, X.",
+      "Rubial, M.B."
+    ],
+    "year": 2025,
+    "title": "Adaptation in the UNFCCC: how the G77 & China shaped the agenda",
+    "venue_or_publisher": "International Environmental Agreements 25, 489-510 (Springer Nature)",
+    "doi_or_url": "https://doi.org/10.1007/s10784-025-09681-1",
+    "type": "journal article",
+    "peer_reviewed": "yes"
+  },
+  "question": "Through which power mechanisms did the G77 & China influence the integration and institutionalization of adaptation in the UNFCCC (1997-2023), and how did it frame adaptation over time.",
+  "data": "152 official G77 & China statements 1997-2023 (129 within UNFCCC, 23 in other UN bodies) from www.g77.org; UNFCCC documents (COP decisions, submissions, Adaptation Committee reports, National Communications, financial mechanisms); first-hand participant observation by one author (13 years in the G77 & China delegation). Data said to be available in a repository or on request.",
+  "method": "Qualitative discourse analysis with keyword counts (adaptation, mitigation, IPCC, science/scientific) in an Excel database, triangulated with UNFCCC documents. Analytical lens: Meierding and Sigman (2021) power mechanisms (leverage such as naming and shaming; affective such as expertise and recognition). Three periods: 1990s, 2001-2015, 2016-2023. G77 & China treated as a unitary actor. No ENB coding, text-reuse or machine coding.",
+  "definitions": [
+    {
+      "term": "power mechanisms",
+      "definition": "Power as the capacity to influence others' behaviour through leverage or attraction; relational, not only material (Barnett and Duvall 2005 tradition). Authors keep this term rather than 'mechanisms of influence'.",
+      "quote": "we retain the term power mechanisms to remain faithful to the authors' original framework, which conceptualizes power as the capacity to influence others' behavior",
+      "page": "Section 2, para 20"
+    },
+    {
+      "term": "power (Barnett and Duvall typology)",
+      "definition": "Compulsory, institutional, structural and productive power.",
+      "quote": "compulsory power (direct influence over others), institutional power (control through rules and institutions), structural power (shaping actors' roles and capacities), and productive power",
+      "page": "Section 2, para 17"
+    },
+    {
+      "term": "recognition mechanism",
+      "definition": "Operates when the influencer identifies the target in a way the target aspires to be recognized.",
+      "quote": "It operates when the influencer (G77 & China) identifies the target (northern countries) in a way in which the target aspires to be recognized",
+      "page": "Section 5, para 97"
+    },
+    {
+      "term": "how issues enter the agenda",
+      "definition": "Issues enter the UNFCCC agenda if mandated by a previous treaty or decision, or if Parties request them.",
+      "quote": "they are mandated by a previous treaty or decision, or the parties request the inclusion of new issues",
+      "page": "Section 2, para 16"
+    },
+    {
+      "term": "diplomatic activities",
+      "definition": "Presence, alliances and coalitions, official visits, support from international organizations.",
+      "quote": "Diplomatic activities can include maintaining diplomatic presence, forming alliances and coalitions, conducting official visits",
+      "page": "Section 5, paras 91-93"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "salience/prominence of adaptation in a group's position",
+      "indicator": "Count of keyword mentions (adaptation vs mitigation, IPCC, science) in G77 & China statements by period",
+      "quote": "adaptation was mentioned 202 times versus 64 for mitigation in this stage",
+      "page": "Section 4.3.1, paras 71-74"
+    },
+    {
+      "concept": "group influence on outcomes (institutionalization of adaptation)",
+      "indicator": "Adaptation provisions, funds and bodies appearing in COP decisions (Adaptation Fund, Cancun Adaptation Framework, GGA) and uptake in national communications / iNDCs",
+      "quote": "129 out of 134 G77 & China members included adaptation components between 2015 and 2017",
+      "page": "Section 4.2.2, para 68"
+    },
+    {
+      "concept": "sub-group interest winning in decision text",
+      "indicator": "Inclusion of a sub-group priority in a decision (Arab countries: economic diversification as adaptation measure in Bali Action Plan)",
+      "quote": "the Arab countries successfully included economic diversification as an adaptation measure",
+      "page": "Section 4.2.2, para 63"
+    },
+    {
+      "concept": "group-level consensus linked to oil-producer interests",
+      "indicator": "BAPA framed adaptation within Global South consensus by linking it to response measures in line with OPEC interests",
+      "quote": "linking it to response measures in line with the interests of OPEC countries",
+      "page": "Section 4.1, para 37"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "G77 & China sustained a role in moving adaptation from marginal (1990s) to a core pillar (2016-2023), mainly through naming and shaming and use of science, exercised via diplomacy.",
+      "quote": "Together, these power mechanisms-exercised through diplomacy-have positioned adaptation as the second pillar of climate action",
+      "page": "Section 5, para 100"
+    },
+    {
+      "claim": "Adaptation compromise within G77 & China reflected differing priorities of sub-groups.",
+      "quote": "These developments reflected a compromise between the varying priorities of countries and subgroups within the G77 and China.",
+      "page": "Section 4.2.2, para 63"
+    },
+    {
+      "claim": "Recognition was present but subtle; attractiveness was not found.",
+      "quote": "We did not identify the use of attractiveness, which requires the target to emulate or identify with the influencer",
+      "page": "Section 5, para 98"
+    },
+    {
+      "claim": "G77 & China statements mention adaptation more than mitigation.",
+      "quote": "adaptation features more prominently than mitigation in the statements made by the G77 & China",
+      "page": "Section 3, paras 30-31"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "G77 & China treated as a unitary actor despite heterogeneity and overlapping membership (AILAC, LDCs, AOSIS, African Group, Arab Group); no analysis of intra-group blocking or leadership.",
+      "stated_by_authors": true,
+      "quote": "we fully acknowledge its internal heterogeneity",
+      "page": "Section 3, para 23"
+    },
+    {
+      "point": "Public statements and documents miss informal negotiations and intra-group tensions.",
+      "stated_by_authors": true,
+      "quote": "we acknowledge limitations in capturing informal negotiations or intra-group tensions, which may not be publicly documented",
+      "page": "Section 3, paras 27-28"
+    },
+    {
+      "point": "Influence is inferred by interpretation (e.g. developed-country finance read as partly motivated by recognition); no measured bargaining success or counterfactual. This is my reading of the method, not stated by the authors.",
+      "stated_by_authors": false,
+      "quote": "We interpret instances of finance or technical support from developed countries as partly motivated by a desire for recognition",
+      "page": "Section 5, para 97"
+    },
+    {
+      "point": "One author's participant observation is a source; potential bias not discussed.",
+      "stated_by_authors": false,
+      "quote": "one of the authors has engaged in the UNFCCC negotiations as part of the G77 & China delegation over a period of 13 years",
+      "page": "Section 3, paras 27-28"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "G77 & China statements (www.g77.org)",
+      "what_it_is": "152 official statements 1997-2023 used for keyword counts; compiled in Annexes 1-3 (Excel)",
+      "page": "Section 3, para 24"
+    },
+    {
+      "name": "UNFCCC National Communications from Non-Annex I Parties",
+      "what_it_is": "Submission record used for first-NC dates and adaptation uptake (annex IV)",
+      "page": "Notes"
+    },
+    {
+      "name": "Wright et al. (2023)",
+      "what_it_is": "Cited study of 606 national communication abstracts 1994-2019",
+      "page": "Section 4.1.2, paras 44-45"
+    }
+  ],
+  "relevant_to": [
+    "Q3",
+    "Q1",
+    "context"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 45 of 115 passages, 3986 of 9986 words, from sections listed in the passages; the rest was not read. Read all 45 chunk passages. Full-text search terms: consensus, object, block, obstruct, LMDC, Arab Group, lead, oil, fossil, Earth Negotiations, ENB, coalition(s), limitation, defin. Read as a result: full-text paras 23 (coalitions, Arab Group), 37 (consensus, OPEC), 104. No ENB, LMDC, blocking, obstruction or fossil-interest content found beyond these mentions; paras with 'lead/oil/block' hits were matches inside words (e.g. leading, boil) or already read in the chunk.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

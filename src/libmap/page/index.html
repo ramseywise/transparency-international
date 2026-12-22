@@ -1,40 +1,35 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>TI Source Map</title>
+<title>TI Knowledge Base</title>
+<meta name="claude:search" content="An interactive map of the sources in Transparency International study libraries, drawn as a circular network of dots grouped by study, question, source type or library topic. Search and filter in the right sidebar, click a source to read its method, findings and limitations and open its DOI or free PDF. A literature map, citation network or knowledge graph on a light ground with a slate header.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
 <style>
 /* Layout: full-height map with a header strip and a reading panel on the right (below on phones). */
 :root{
-  --bg:#f5f6f4; --panel:#ffffff; --fg:#1d2321; --muted:#5d6763; --line:#d9dedb; --edge:#8c9893;
+  --bg:#f4f5f7; --panel:#ffffff; --fg:#151a21; --muted:#566170; --line:#dce0e6; --edge:#8a94a3; --head:#2c3747; --headsub:#c3cfdd;
   --q1:#2b6cb0; --q2:#c0631c; --method:#2f8a6e; --context:#7a5aa6; --both:#a8456f; --unk:#8a908d;
-  --th1:#2b6cb0; --th2:#2f8a6e; --th3:#c0392b; --th4:#c0631c; --th5:#7a5aa6; --th6:#a8456f; --th7:#9a7b12; --thx:#5d6763; --th0:#cfd4d1;
-  --lA:#2b6cb0; --lB:#c0392b; --lC:#e08a00; --lD:#2f8a6e; --lE:#7a5aa6; --lF:#8c564b; --lG:#d4568f; --lH:#5b8c1f; --lI:#1797a8; --lJ:#4a5568; --lK:#8f9bab; --lL:#b59a00; --lX:#cfd4d1;
-  --focus:#111; --chip:#eceeec;
+  --th1:#2b6cb0; --th2:#2f8a6e; --th3:#c0392b; --th4:#c0631c; --th5:#7a5aa6; --th6:#a8456f; --th7:#9a7b12; --thx:#52627a; --th0:#d0d5dc;
+  --lA:#2b6cb0; --lB:#c0392b; --lC:#e08a00; --lD:#2f8a6e; --lE:#7a5aa6; --lF:#8c564b; --lG:#d4568f; --lH:#5b8c1f; --lI:#1797a8; --lJ:#4a5568; --lK:#8f9bab; --lL:#b59a00; --lX:#d0d5dc;
+  --focus:#2c3747; --chip:#eceff3; color-scheme:light;
   --display:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141917; --panel:#1b211f; --fg:#e4e8e6; --muted:#9aa5a0; --line:#2c3431; --edge:#6d7a75;
-  --q1:#6ea8ea; --q2:#e59a5c; --method:#5cc4a1; --context:#b096d8; --both:#e07fa8; --unk:#7d8582;
-  --th1:#6ea8ea; --th2:#5cc4a1; --th3:#e8746a; --th4:#e59a5c; --th5:#b096d8; --th6:#e07fa8; --th7:#d4b44a; --thx:#9aa5a0; --th0:#3a4340;
-  --lA:#6ea8ea; --lB:#e8746a; --lC:#f5ad3c; --lD:#5cc4a1; --lE:#b096d8; --lF:#c49a8a; --lG:#ee8fbb; --lH:#9bcf5a; --lI:#5cc9d8; --lJ:#a3adbd; --lK:#6b7685; --lL:#e2cb4a; --lX:#3a4340;
-  --focus:#fff; --chip:#252c29; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141917; --panel:#1b211f; --fg:#e4e8e6; --muted:#9aa5a0; --line:#2c3431; --edge:#6d7a75;
-  --q1:#6ea8ea; --q2:#e59a5c; --method:#5cc4a1; --context:#b096d8; --both:#e07fa8; --unk:#7d8582;
-  --th1:#6ea8ea; --th2:#5cc4a1; --th3:#e8746a; --th4:#e59a5c; --th5:#b096d8; --th6:#e07fa8; --th7:#d4b44a; --thx:#9aa5a0; --th0:#3a4340;
-  --lA:#6ea8ea; --lB:#e8746a; --lC:#f5ad3c; --lD:#5cc4a1; --lE:#b096d8; --lF:#c49a8a; --lG:#ee8fbb; --lH:#9bcf5a; --lI:#5cc9d8; --lJ:#a3adbd; --lK:#6b7685; --lL:#e2cb4a; --lX:#3a4340;
-  --focus:#fff; --chip:#252c29; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--head);color:#fff}
 h1{font-family:var(--display);font-size:1.25rem;margin:0;font-weight:600;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
-input[type=search]{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:200px;max-width:100%}
+.sub{color:var(--headsub);font-size:13px;font-family:var(--mono);margin-top:2px}
+h1{font-size:1.45rem;color:#fff}
+.controls{display:grid;gap:10px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.ctl{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px}
+.clbl{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.controls .seg{display:flex;flex-wrap:wrap}
+.controls .seg button{flex:1 1 auto}
+.togs{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search]{font:inherit;font-size:17px;padding:10px 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%;box-sizing:border-box}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button,.tog{font:inherit;font-size:12px;padding:6px 10px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button,.tog{font:inherit;font-size:15px;padding:8px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--chip);color:var(--fg);font-weight:600}
 .tog{border:1px solid var(--line);border-radius:6px;display:inline-flex;gap:6px;align-items:center}
 .tog[aria-pressed=true]{color:var(--fg);background:var(--chip)}
@@ -42,25 +37,31 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-
 main{flex:1;display:flex;min-height:0}
 #map{flex:1;position:relative;min-width:0}
 svg{width:100%;height:100%;display:block;cursor:grab}
-.legend{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:grid;gap:4px}
-.legend .row{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:0 0 4px;font-size:15px}
+.fold .inner{display:grid;gap:10px;padding-bottom:6px}
+aside details.fold>*:last-child{margin-bottom:4px}
+.controls details.fold{border-top:0}
+.legbox{flex:none;max-height:32vh;overflow-y:auto}
+.legend .row{display:flex;gap:7px;align-items:center;color:var(--muted);white-space:nowrap}
 .legend b{color:var(--fg);font-weight:500}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
 .ring{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
-aside{width:340px;flex:none;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px 16px}
-aside h2{font-family:var(--display);font-size:1.05rem;line-height:1.3;margin:4px 0 8px;text-wrap:balance}
+aside{width:clamp(460px,40vw,720px);flex:none;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 12px 16px}
+.controls{flex:none}
+#panel{flex:1;min-height:0;overflow-y:auto;padding-right:4px}
+aside h2{font-family:var(--display);font-size:1.55rem;line-height:1.3;margin:6px 0 10px;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.pill{font-size:11px;font-family:var(--mono);padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pill{font-size:13px;font-family:var(--mono);padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .pill.t{color:#fff}
-aside p{font-size:13px;line-height:1.55;margin:0 0 12px}
-.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+aside p{font-size:17px;line-height:1.6;margin:0 0 12px}
+.lbl{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
 .terms{display:flex;flex-wrap:wrap;gap:4px}
-.terms span{font-size:12px;padding:2px 7px;border:1px solid var(--line);border-radius:4px}
+.terms span{font-size:15px;padding:2px 7px;border:1px solid var(--line);border-radius:4px}
 ul.nb{list-style:none;padding:0;margin:0;display:grid;gap:2px}
-ul.nb button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.4;padding:3px 0;width:100%}
+ul.nb button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-size:16px;line-height:1.45;padding:4px 0;width:100%}
 ul.nb button:hover span.tt{text-decoration:underline}
-ul.nb .k{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none;width:56px}
-.empty{color:var(--muted);font-size:13px;line-height:1.55}
+ul.nb .k{font-family:var(--mono);font-size:13px;color:var(--muted);flex:none;width:66px}
+.empty{color:var(--fg);font-size:17px;line-height:1.6}
 a{color:var(--q1)}
 .node{cursor:pointer}
 .node circle{stroke:var(--bg);stroke-width:.8}
@@ -72,11 +73,11 @@ a{color:var(--q1)}
 .hl{stroke-width:1.4;opacity:.9;pointer-events:none}
 .hl.similar{stroke-dasharray:3 3}
 .cat line{stroke-width:1}
-.tip{position:absolute;pointer-events:none;max-width:290px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:5}
-.tip b{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.tip{position:absolute;pointer-events:none;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:5}
+.tip b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
 .tip .q{color:var(--fg)}
-.tip .m{color:var(--muted);font-family:var(--mono);font-size:11px;margin-top:6px}
-.legend .row.pick{cursor:pointer;border-radius:4px;padding:0 3px;margin:0 -3px}
+.tip .m{color:var(--muted);font-family:var(--mono);font-size:12px;margin-top:6px}
+.legend .row.pick{cursor:pointer;border-radius:4px;padding:2px 5px;margin:0 -5px}
 .legend .row.pick:hover,.legend .row.pick.on{background:var(--line)}
 .node text{font-size:13px;font-weight:500;fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round}
 .cat path{stroke:var(--bg);stroke-width:2}
@@ -88,36 +89,66 @@ a{color:var(--q1)}
 .link.ghost{opacity:.03}
 .dim{opacity:.12}
 .node.sel circle{stroke:var(--focus);stroke-width:2.5}
+.open{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.open a{font-size:15.5px;font-weight:600;padding:7px 12px;border-radius:6px;border:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.open a.main{background:var(--focus);border-color:var(--focus);color:var(--panel)}
+.open .none{font-size:14px;color:var(--muted)}
+aside details{border-top:1px solid var(--line);padding:2px 0}
+aside summary{cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 0;display:flex;justify-content:space-between}
+aside summary::-webkit-details-marker{display:none}
+aside summary::after{content:"+";font-size:16px;line-height:1}
+aside details[open]>summary::after{content:"–"}
+aside summary:hover{color:var(--fg)}
+aside details>*:last-child{margin-bottom:14px}
+ul.key{list-style:none;margin:0 0 14px;padding:0 0 0 6px;display:grid;gap:12px}
+ul.key li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;line-height:1.55}
+ul.key b{display:block;color:var(--fg)}
+ul.key.plain li{grid-template-columns:minmax(0,1fr);padding-left:42px}
+ul.key span.d{color:var(--muted)}
+.sw{width:30px;height:24px;display:block;margin-top:2px}
+.note{color:var(--muted)}
+ol.fx{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
+ol.fx li{font-size:17px;line-height:1.55}
+ol.fx .pg{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 @media (max-width:760px){
   body{overflow:auto}
   main{flex-direction:column}
   #map{height:62vh;flex:none}
   aside{width:auto;border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))}
-  .controls{margin-left:0}
+  #panel{overflow:visible}
+  .legbox{max-height:none}
 }
 </style>
 
 <header>
   <div>
-    <h1>TI Source Map</h1>
+    <h1>TI Knowledge Base</h1>
     <div class="sub" id="sub">loading library…</div>
-  </div>
-  <div class="controls">
-    <input type="search" id="q" placeholder="Find a source or term" aria-label="Find a source or term">
-    <div class="seg" role="group" aria-label="Study" id="studySeg"></div>
-    <div class="seg" role="group" aria-label="Group by">
-      <button id="cStudy" aria-pressed="false">By study</button>
-      <button id="cTopic" aria-pressed="true">By question</button>
-      <button id="cKind" aria-pressed="false">By source type</button>
-      <button id="cLib" aria-pressed="false">By library topic</button>
-    </div>
-    <button class="tog" id="tCites" aria-pressed="true">— cites</button>
-    <button class="tog" id="tSim" aria-pressed="false">┄ similar text</button>
   </div>
 </header>
 <main>
-  <div id="map"><svg id="svg" aria-label="Network of sources"></svg><div class="legend" id="legend"></div></div>
-  <aside id="panel"><div class="empty" id="intro"></div></aside>
+  <div id="map"><svg id="svg" aria-label="Network of sources"></svg></div>
+  <aside id="side">
+    <div class="controls">
+      <input type="search" id="q" placeholder="Find a source, term, method or finding" aria-label="Find a source, term, method or finding">
+      <details class="fold" id="filters" open><summary>Filters</summary><div class="inner">
+      <div class="ctl"><span class="clbl">Study</span><div class="seg" role="group" aria-label="Study" id="studySeg"></div></div>
+      <div class="ctl"><span class="clbl">Group by</span><div class="seg" role="group" aria-label="Group by">
+        <button id="cStudy" aria-pressed="false">Study</button>
+        <button id="cTopic" aria-pressed="true">Question</button>
+        <button id="cKind" aria-pressed="false">Source type</button>
+        <button id="cLib" aria-pressed="false">Library topic</button>
+      </div></div>
+      <div class="ctl"><span class="clbl">Lines</span><div class="seg" role="group" aria-label="Lines">
+        <button id="lAll" aria-pressed="false">All links</button>
+        <button id="lCites" aria-pressed="true">— Citations</button>
+        <button id="lSim" aria-pressed="false">┄ Similar text</button>
+      </div></div>
+      </div></details>
+    </div>
+    <div id="panel"><div class="empty" id="intro"></div></div>
+    <details class="fold legbox" id="keybox" open><summary>Key</summary><div class="legend" id="legend"></div></details>
+  </aside>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -164,9 +195,9 @@ function init(G){
   const SS=[...new Set(nodes.map(n=>n.study))];
   nodes.forEach(n=>n.isNew=n.lt_near);
   const nm=s=>STUDIES[s]?.name||s;
-  document.getElementById("sub").textContent=`${STUDY==="all"?SS.map(nm).join(" + "):nm(STUDY)} · ${nodes.length} indexed sources · ${nodes.filter(n=>n.read).length} with a reading record · ${edges.filter(e=>e.type==="cites").length} citation links · built ${meta.built||""}`;
+  document.getElementById("sub").textContent=`${STUDY==="all"?SS.map(nm).join(" + "):nm(STUDY)} · ${nodes.length} sources${meta.built?` · last updated ${new Date(meta.built+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}`:""}`;
   const intro=document.getElementById("intro");
-  intro.innerHTML=`<div class="lbl">How to read it</div><p>Each dot is a source in a study's library: ${SS.map(s=>`<b>${esc(nm(s))}</b> (${nodes.filter(n=>n.study===s).length})`).join(", ")}. The buttons at the top show one study or all of them. Dots are packed into one slice per group, so a slice's size shows how many sources it holds. <b>Bright</b> dots have a reading record (definitions, quotes, pages); <b>darker</b> ones are indexed for search but not yet read. Size follows the length of the text.</p><p>The <b>bars</b> round the edge are one per source, in the same order as the slice. A longer bar means more links to other sources (citations plus the ${meta.k} closest texts). The thin <b>outer arc</b> names each group and its count.</p><p><b>Hover</b> over a dot or bar to see its links and a short summary. <b>Click</b> it to read more here. Click a group's name to light it up. The other buttons re-sort the map by study, by the study's research question, by source type, or by library topic.</p><p>Library topics are the assistant's provisional groupings by text similarity, not research decisions. A thin ring round a dot marks a source added after the topics were named, placed in the nearest topic by the computer.</p><p>Citation and similarity links are drawn only within a study. To ask about any of these sources, use the research assistant (or its read-only MCP connection), which searches every study's library.</p>`;
+  intro.innerHTML=`<div class="lbl">What this is</div><p>A map of the sources in each study's library that have a reading record: ${SS.map(s=>`<b>${esc(nm(s))}</b> (${nodes.filter(n=>n.study===s).length})`).join(", ")}.</p><ul class="key"><li><svg class="sw" viewBox="0 0 30 24"><circle cx="9" cy="14" r="5" fill="var(--q1)"/><circle cx="21" cy="10" r="8" fill="var(--q1)"/></svg><div><b>Dots</b><span class="d">One source each. A bigger dot is a longer text.</span></div></li><li><svg class="sw" viewBox="0 0 30 24"><path d="M15 22 L3 6 A15 15 0 0 1 27 6 Z" fill="var(--q2)" opacity=".85"/><path d="M2 4 A17 17 0 0 1 28 4" fill="none" stroke="var(--q2)" stroke-width="1.5"/></svg><div><b>Slices</b><span class="d">One per group: a study, a research question, a source type or a library topic. A bigger slice holds more sources. The thin arc outside gives its name and count.</span></div></li><li><svg class="sw" viewBox="0 0 30 24"><g fill="var(--q1)"><rect x="3" y="12" width="3" height="10"/><rect x="9" y="4" width="3" height="18"/><rect x="15" y="15" width="3" height="7"/><rect x="21" y="8" width="3" height="14"/></g></svg><div><b>Bars</b><span class="d">Round the edge, one per source, in the same order as its slice. A longer bar means more links to other sources: citations plus the ${meta.k} closest texts, within the same study.</span></div></li><li><svg class="sw" viewBox="0 0 30 24"><circle cx="15" cy="12" r="7" fill="var(--q1)"/><circle cx="15" cy="12" r="9.5" fill="none" stroke="var(--fg)" stroke-width="1" opacity=".6"/></svg><div><b>Thin rings</b><span class="d">A source added after the library topics were named, placed in the nearest topic by the computer.</span></div></li></ul><p class="note">Library topics are the assistant's provisional groupings by text similarity, not research decisions.</p><div class="lbl">How to use it</div><ul class="key plain"><li><div><b>Search</b><span class="d">Type a title, term, method or finding in the box above.</span></div></li><li><div><b>Study</b><span class="d">Show one study or all of them.</span></div></li><li><div><b>Group by</b><span class="d">Re-sort the map by study, research question, source type or library topic.</span></div></li><li><div><b>Lines</b><span class="d">Show all links, only citations, or only similar texts.</span></div></li><li><div><b>Hover and click</b><span class="d">Hover over a dot for a short summary. Click it to read its record here and open the full text. Click a group in the list at the bottom to light it up.</span></div></li></ul><p class="note">To ask questions across these sources, use the research assistant (or its read-only MCP connection), which searches every study's library.</p>`;
   const byId=new Map(nodes.map(n=>[n.id,n]));
   const adj=new Map(nodes.map(n=>[n.id,[]]));
   edges.forEach(e=>{adj.get(e.source).push([e.target,e]);adj.get(e.target).push([e.source,e]);});
@@ -320,34 +351,45 @@ function init(G){
     paintBars();
     link.attr("visibility",d=>show[d.type]?"visible":"hidden");
     const L=document.getElementById("legend");
-    const unreadRow=`<div class="row"><span class="dot" style="background:${shade(css("--fg"))}"></span>darker: not yet read</div>`;
+    const _u=`<div class="row"><span class="dot" style="background:${shade(css("--fg"))}"></span>darker: not yet read</div>`;
     const lib=colourBy==="lib";
     L.innerHTML=(lib?`<div class="row"><b>Topic</b>&nbsp;total (placed)</div>`:"")+GS.map(x=>{const m=nodes.filter(n=>groupOf(n)===x.k);
       return `<div class="row pick${pick===x.k?" on":""}" data-k="${esc(x.k)}" role="button" tabindex="0"><span class="dot" style="background:${gcol(x.k)}"></span><b>${esc(groupLabel(x.k))}</b> ${m.length}${lib?` (${m.filter(n=>n.isNew).length})`:""}</div>`;}).join("")
-      +`<div class="row"><span class="ring"></span>thin ring: placed by nearest topic</div>`+unreadRow;
+      +`<div class="row"><span class="ring"></span>thin ring: placed by nearest topic</div>`+(nodes.some(n=>!n.read)?_u:"");
     L.querySelectorAll(".pick").forEach(el=>{const go=()=>{pick=pick===el.dataset.k?null:el.dataset.k;selected=null;node.classed("sel",false);highlight(pick?new Set(nodes.filter(n=>groupOf(n)===pick).map(n=>n.id)):null);paint();};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go();};});
     ring(); paintLabels();
   }
+  const sec=(t,body,open)=>`<details${open?" open":""}><summary>${t}</summary>${body}</details>`;
+  const fx=arr=>`<ol class="fx">${arr.map(x=>`<li>${esc(x.text)}${x.page?` <span class="pg">p. ${esc(String(x.page))}</span>`:""}</li>`).join("")}</ol>`;
+  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return"source"}};
+  const opener=d=>{const L=[];
+    if(d.url)L.push(`<a class="main" href="${encodeURI(d.url)}" target="_blank" rel="noopener">${/doi\.org\//.test(d.url)?"DOI page":"Web page"} · ${esc(host(d.url))} ↗</a>`);
+    if(d.pdf)L.push(`<a class="${d.url?"":"main"}" href="${encodeURI(d.pdf)}" target="_blank" rel="noopener">Free PDF · ${esc(host(d.pdf))} ↗</a>`);
+    return `<div class="open">${L.length?L.join(""):`<span class="none">No public link on record</span>`}</div>`;};
   function select(id){
     selected=id; if(id)pick=null; node.classed("sel",d=>d.id===id);
     const P=document.getElementById("panel");
     if(!id){highlight(null);paint();P.innerHTML="";P.append(intro);return;}
     const d=byId.get(id), nb=adj.get(id).filter(([,e])=>show[e.type]);
     highlight(new Set([id,...nb.map(x=>x[0])])); paint();
-    const S=STUDIES[d.study]||{},ql=(S.questions||{})[d.topic]||"No question assigned",tl=(S.topics||{})[d.lt];
+    const S=STUDIES[d.study]||{},tl=(S.topics||{})[d.lt];
     const cites=nb.filter(([,e])=>e.type==="cites"),sims=nb.filter(([,e])=>e.type==="similar").sort((a,b)=>b[1].score-a[1].score);
     const li=(arr,k)=>arr.map(([o,e])=>`<li><button data-id="${o}"><span class="k">${k(e,o)}</span><span class="tt">${esc(byId.get(o).title)}</span></button></li>`).join("");
-    P.innerHTML=`<div class="meta"><span class="pill">${esc(nm(d.study))}</span><span class="pill t" style="background:${css(QCOL[d.topic]||"--unk")}">${esc(ql)}</span><span class="pill">${KIND_LBL[d.kind]||d.kind}</span>${d.year?`<span class="pill">${d.year}</span>`:""}<span class="pill">${d.read?"read":"not yet read"}</span><span class="pill">${d.deg} links</span>${d.lead?`<span class="pill">from lead researcher</span>`:""}${tl&&d.lt!=="X"?`<span class="pill t" style="background:${css("--l"+d.lt)||css("--unk")}">library topic (provisional): ${esc(tl)}${d.lt_near?" · placed by nearest topic":""}</span>`:""}</div>
-      <h2>${esc(d.title)}</h2>
-      ${d.question?`<div class="lbl">What it asks</div><p>${esc(d.question)}${d.question.length>=400?"…":""}</p>`:`<p class="empty">No reading record yet. The text is indexed (${d.passages} passages) and can be searched.</p>`}
-      ${d.terms.length?`<div class="lbl">Terms it defines</div><div class="terms">${d.terms.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
-      ${d.url?`<div class="lbl">Source</div><p><a href="${encodeURI(d.url)}" target="_blank" rel="noopener">${esc(d.url.replace(/^https?:\/\//,"").slice(0,60))}</a></p>`:""}
-      ${cites.length?`<div class="lbl">Citation links (${cites.length})</div><ul class="nb">${li(cites,(e,o)=>e.source.id===id?"links to":"linked by")}</ul>`:""}
-      ${sims.length?`<div class="lbl">Closest text (${sims.length})</div><ul class="nb">${li(sims,e=>"sim "+e.score.toFixed(2))}</ul>`:""}
+    P.innerHTML=`<h2>${esc(d.title)}</h2>
+      <div class="meta">${d.year?`<span class="pill">${d.year}</span>`:""}<span class="pill">${KIND_LBL[d.kind]||d.kind}</span><span class="pill">${esc(nm(d.study))}</span>${tl&&d.lt!=="X"?`<span class="pill t" style="background:${css("--l"+d.lt)||css("--unk")}" title="Library topic: the assistant's provisional grouping by text similarity${d.lt_near?", placed by nearest topic":""}">${esc(tl)}</span>`:""}</div>
+      ${opener(d)}
+      ${d.question?sec("What it asks",`<p>${esc(d.question)}${d.question.length>=400?"…":""}</p>`,1):`<p class="empty">No reading record yet. The text is indexed (${d.passages} passages) and can be searched.</p>`}
+      ${d.method?sec("Method",`<p>${esc(d.method)}</p>`,1):""}
+      ${(d.findings||[]).length?sec(`Findings${d.nfindings>d.findings.length?` (first ${d.findings.length} of ${d.nfindings})`:` (${d.findings.length})`}`,fx(d.findings),1):""}
+      ${d.data?sec("Data",`<p>${esc(d.data)}</p>`):""}
+      ${(d.limitations||[]).length?sec(`Limitations (${d.limitations.length})`,fx(d.limitations)):""}
+      ${d.terms.length?sec(`Terms it defines (${d.terms.length})`,`<div class="terms">${d.terms.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`):""}
+      ${cites.length?sec(`Citation links (${cites.length})`,`<ul class="nb">${li(cites,(e,o)=>e.source.id===id?"links to":"linked by")}</ul>`,!d.question):""}
+      ${sims.length?sec(`Closest text (${sims.length})`,`<ul class="nb">${li(sims,e=>"sim "+e.score.toFixed(2))}</ul>`,!d.question):""}
       ${!show.cites&&!show.similar?`<p class="empty">Turn on “cites” or “similar text” at the top to list its links.</p>`:""}
       <p class="sub" style="margin-top:16px">${esc(d.id)}</p>`;
     P.querySelectorAll("ul.nb button").forEach(b=>b.onclick=()=>select(b.dataset.id));
-    P.scrollTop=0;
+    document.getElementById("panel").scrollTop=0;
   }
 
   layout(); draw(); bars();
@@ -357,7 +399,7 @@ function init(G){
   document.getElementById("q").oninput=ev=>{
     const q=ev.target.value.trim().toLowerCase();
     if(!q){if(selected)select(selected);else highlight(null);return;}
-    highlight(new Set(nodes.filter(n=>(n.title+" "+n.terms.join(" ")+" "+(n.question||"")).toLowerCase().includes(q)).map(n=>n.id)));
+    highlight(new Set(nodes.filter(n=>(n.title+" "+n.terms.join(" ")+" "+(n.question||"")+" "+(n.method||"")+" "+(n.findings||[]).map(f=>f.text).join(" ")).toLowerCase().includes(q)).map(n=>n.id)));
   };
   const seg3=(on,val)=>document.getElementById(on).onclick=()=>{
     if(colourBy===val)return; colourBy=val; pick=null;
@@ -366,8 +408,10 @@ function init(G){
     if(selected)select(selected);else highlight(null);
   };
   seg3("cStudy","study");seg3("cTopic","topic");seg3("cKind","kind");seg3("cLib","lib");
-  const tog=(id,k)=>{const b=document.getElementById(id);b.onclick=()=>{show[k]=!show[k];b.setAttribute("aria-pressed",show[k]);paint();if(selected)select(selected);};};
-  tog("tCites","cites");tog("tSim","similar");
+  const LINES={lAll:[true,true],lCites:[true,false],lSim:[false,true]};
+  const setLines=()=>Object.entries(LINES).forEach(([id,[c,m]])=>document.getElementById(id).setAttribute("aria-pressed",show.cites===c&&show.similar===m?"true":"false"));
+  Object.entries(LINES).forEach(([id,[c,m]])=>document.getElementById(id).onclick=()=>{show.cites=c;show.similar=m;setLines();paint();if(selected)select(selected);});
+  setLines();
   REPAINT=paint;
   paint(); fit(); window.onresize=fit;
 }

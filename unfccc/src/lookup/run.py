@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
+import layout
 from web import pages
 
 from . import checks, llm, registries
@@ -96,8 +97,15 @@ class Study:
         return self.root / "data" / "processed" / "lookup_cache"
 
     @property
+    def pages(self) -> Path:
+        """The study-wide page cache, shared with one_pass and the waves (decision 2026-12-07);
+        an older lookup_cache/pages, if there is one, is still used."""
+        own = self.cache / "pages"
+        return own if own.is_dir() else self.root / "data" / "processed" / "pages"
+
+    @property
     def codebook_path(self) -> Path:
-        return self.root / "docs" / "codebook.md"
+        return layout.doc("codebook.md", self.root)
 
     def organisations(self) -> list[dict]:
         import pandas as pd
@@ -200,7 +208,8 @@ def page_block(p: dict, names: list[str]) -> str:
 
 
 def find_evidence(org: dict, cb: Codebook, client, http, usage: llm.Usage, model: str,
-                  cache: Path | None = None, max_searches: int = 5) -> dict:
+                  cache: Path | None = None, max_searches: int = 5,
+                  page_dir: Path | None = None) -> dict:
     rec = {"org_id": org["org_id"], "name_as_written": org["name"], "country": org.get("country"),
            "matched_entity": None, "status": None, "status_reason": None, "searches": [],
            "evidence": [], "instructions_found_in_pages": None, "pages_opened": [],
@@ -233,7 +242,8 @@ def find_evidence(org: dict, cb: Codebook, client, http, usage: llm.Usage, model
         rec["problems"].append(
             f"{len(rejected)} address(es) not in the search results were not opened")
 
-    fetched = [pages.fetch(u, http, cache and cache / "pages") for u in urls]
+    page_dir = page_dir or (cache and cache / "pages")
+    fetched = [pages.fetch(u, http, page_dir) for u in urls]
     rec["pages_opened"] = [{"url": p["url"], "final_url": p["final_url"], "ok": p["ok"],
                             "error": p["error"], "fetched": p["fetched"]} for p in fetched]
     usable = [p for p in reg_pages + fetched if p["ok"]]
@@ -311,7 +321,8 @@ def run_evidence(study: Study, orgs: list[dict], cb: Codebook, client, http, usa
         old = old or {}
         attempts = old.get("attempts", 0) + 1 if old.get("status") == "failed" else 1
         try:
-            rec = find_evidence(org, cb, client, http, usage, model, study.cache)
+            rec = find_evidence(org, cb, client, http, usage, model, study.cache,
+                                page_dir=study.pages)
         except Exception as e:  # one organisation failing must not stop the run
             rec = failed_record(org, cb, model, f"the look-up did not finish ({type(e).__name__})")
             rec["problems"].append(traceback.format_exception_only(e)[-1].strip()[:300])
@@ -568,8 +579,22 @@ def estimate(step: str, n: int, batch: bool = False) -> float:
     return round(per * n, 2)
 
 
+def git_commit(where: Path) -> str | None:
+    """The short commit id of the code that made a run, so the run can be repeated."""
+    import subprocess
+
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=where,
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.strip() or None
+
+
 def log_run(study: Study, entry: dict) -> None:
-    append_jsonl(study.runs, {"org_id": "_run", **entry})
+    rec = {"org_id": "_run", **entry}
+    rec.setdefault("git_commit", git_commit(study.root))
+    append_jsonl(study.runs, rec)
 
 
 def codebook_for(study: Study, draft: bool) -> Codebook:

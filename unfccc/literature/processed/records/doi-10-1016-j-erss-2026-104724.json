@@ -1,0 +1,109 @@
+{
+ "id": "doi-10-1016-j-erss-2026-104724",
+ "citation": {
+  "authors": [
+   "Shakespear, M.",
+   "Koop-Monteiro, Y.",
+   "Stoddart, M.C.J.",
+   "Tindall, D.B.",
+   "Jorgenson, A.K."
+  ],
+  "year": 2026,
+  "title": "Fossil fuel phaseout, renewable energy, and just transition discourse at COP26 and COP28: A discourse network analysis of Instagram posts",
+  "venue_or_publisher": "Energy Research & Social Science 136, 104724",
+  "doi_or_url": "https://doi.org/10.1016/j.erss.2026.104724",
+  "type": "journal article",
+  "peer_reviewed": "yes"
+ },
+ "question": "Whether Instagram discussion of fossil fuel phaseout, renewable energy and just transition intensified and spread across organisation types between COP26 and COP28.",
+ "data": "5820 Instagram posts in total. COP26 sample: 2417 #COP26 posts, collected 27 Oct to 16 Nov 2021 (0.83% of all #COP26 posts). COP28 sample: collected 26 Nov to 16 Dec 2023 (size taken from the abstract total, not read separately). Only posts with at least 1 like, and less than 24 h old at collection, were included.",
+ "method": "Qualitative visual and text coding in NVivo (meta-categories: discourse, imagery, organisations/collective actors; subcodes added inductively). Discourse network analysis in Visone: co-occurrence matrices of energy topics, and of topics by organisation type, with degree centrality. The study does not code ENB reports, negotiating groups, consensus or draft-text tracing. It is off-topic for Q1 to Q3 and for the study's methods.",
+ "definitions": [
+  {
+   "term": "fossil fuel phaseout (coding category)",
+   "definition": "Stated generally about all fossil fuels or about specific ones, sometimes promoting divestment or ending subsidies. 'Decarbonisation' and 'transition away from fossil fuels' were coded as separate nodes because they are more ambiguous.",
+   "quote": "Fossil fuel phaseout (stated generally about all fossil fuels, or about specific ones, and occasionally promoting fossil fuel divestment or ending subsidies)",
+   "page": 4
+  },
+  {
+   "term": "support vs critique coding",
+   "definition": "Posts coded under a discourse indicate support. Critiques have their own named nodes, such as 'critique fossil fuel proponents/stakeholders'.",
+   "quote": "posts coded under a particular discourse (e.g. “fossil fuel phaseout,” “renewable energy,” “fossil fuels to renewables transition,” “just transition from fossil fuels”) indicate support.",
+   "page": 3,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "term": "critique of fossil fuel proponents",
+   "definition": "Posts criticising fossil fuel corporations and/or governments for obstructing or being slow to act on climate change. This is the only use of 'obstruct' in the text, and it describes the post content, not a state-level coding scheme.",
+   "quote": "(most often fossil fuel corporations and/or governments for obstructing or being slow to act on climate change)",
+   "page": 6
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "resonance / participation in online deliberation",
+   "indicator": "Posts with at least one like, less than 24 h old, collected during COP programming hours",
+   "quote": "only posts that received at least 1 “like” were included in the sample.",
+   "page": 4
+  },
+  {
+   "concept": "prevalence of a topic or actor type in discourse",
+   "indicator": "Degree centrality of nodes in the discourse networks",
+   "quote": "Degree centrality of concept nodes in discourse networks indicates the prevalence of a topic within a particular realm of discourse",
+   "page": 4
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Discussion of fossil fuel phaseout, renewables and just transition increased and spread across more organisation types between COP26 and COP28. Just transition stayed marginal and absent among business organisations.",
+   "quote": "just transition discourse remained relatively marginal, and absent among business organisations, during COP28.",
+   "page": 1,
+   "quote_check": "not found by code; likely PDF extraction artefact (split word, footnote number); check against the PDF before use"
+  },
+  {
+   "claim": "Background context: COP26 gave the first explicit mention of fossil fuels in a UN climate agreement, and COP28 added 'transition away from fossil fuels'. The authors note that just transition language first appeared in a draft text at COP15, was proposed by a trade union body, and was not in the final decisions. This is a historical aside from secondary sources, not a measurement.",
+   "quote": "the International Trade Union Confederation pushed for its inclusion in a draft text, though it did not appear in the final decision documents.",
+   "page": 3
+  },
+  {
+   "claim": "The authors say states and business, including fossil fuel lobbyists, have more influence over outcomes than the online actors they study. This is an assertion, not a measured result.",
+   "quote": "nation-states are the most influential actors in official UNFCCC proceedings, and state and business actors — including an increasing presence at COP meetings by fossil fuel lobbyists — arguably have more influence",
+   "page": 10
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Instagram is outside the formal spaces where decisions are made, so the data does not measure influence on COP texts.",
+   "stated_by_authors": true,
+   "quote": "Our data does not directly focus on official agreements.",
+   "page": 9
+  },
+  {
+   "point": "Powerful actors may say one thing and do another, so online discourse need not match outcomes.",
+   "stated_by_authors": true,
+   "quote": "they may say one thing and do another, or exaggerate their support for a particular outcome.",
+   "page": 10
+  },
+  {
+   "point": "Sample restricted to posts with at least one like, which captures engaged discourse only. Data is available on request only.",
+   "stated_by_authors": true,
+   "quote": "Data will be made available on request.",
+   "page": 10
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "COP26 and COP28 Instagram post samples",
+   "what_it_is": "Hashtag-based Instagram samples, coded in NVivo. Not public.",
+   "page": 3
+  }
+ ],
+ "relevant_to": [],
+ "pages_read": "Chunk file coverage note: selected by code: 29 of 87 passages, 3976 of 10669 words, from pages 1, 3-4, 6, 8-11 of 12; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full text searched for: consensus, obstruct, bargain, coalition, negotiating group, bracket, draft text, defin, limitation, proxy, Party/Parties, lobbyist. Read as a result: page 3 (section 2, COP history, draft text, social media and obstruction), page 6 (findings on critiques), page 10 (discussion and limits). No matches for consensus, bargaining, negotiating group, brackets or Party. The 'coalition' match was only in the reference list. Conclusion: this source is not relevant to Q1 to Q3 and offers no method for coding ENB reports or tracing text. It could at most be cited as background on the COP26 and COP28 fossil fuel wording.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

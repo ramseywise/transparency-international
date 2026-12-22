@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<meta name="description" content="Red Argentina de Municipios frente al Cambio Climático">
+	<meta name="keywords" content="cambio climatico, argentina, red,">
+	<meta name="author" content="Signa">
+	<meta name="purpleads-verification" content="0e274c01f713817ac0e510e8" />
+	<title>RAMCC  | La RAMCC, a través del Pacto Global de Alcaldes en Argentina, impulsa el reconocimiento a la acción climática local</title>
+	<!-- Código de Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-112005756-1"></script>
+	<script>
+		// Código de configuración inicial de gtag
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+		gtag('js', new Date());
+		gtag('config', 'UA-112005756-1');
+	</script>
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			//console.log("Documento cargado");
+
+			// Detectando el enlace para la descarga del manual
+			var link = document.querySelector('a[href*="Manual Reconversión Sostenible MiPyMEs.pdf"]');
+
+			if (link) {
+				console.log("Enlace detectado");
+
+				// Agregando un evento de escucha al hacer clic en el enlace
+				link.addEventListener('click', function(event) {
+					// Previene la descarga inmediata
+					event.preventDefault();
+
+					// Enviando evento a Google Analytics
+					gtag('event', 'descarga_mipyme_codigo', { // Cambiado el nombre del evento
+						'event_category': 'Descargas',
+						'event_label': 'descarga_mipyme_codigo', // Cambiado el label también para mantener la coherencia
+						'value': 1,
+						'event_callback': function() {
+							// Inicia la descarga después de enviar el evento
+							document.location = link.href;
+						}
+					});
+
+					// En caso de que gtag no funcione o tarde demasiado, aseguramos que la descarga se inicie después de un breve retraso.
+					setTimeout(function() {
+						document.location = link.href;
+					}, 1000);
+				});
+			} else {
+				//console.log("Enlace no encontrado");
+			}
+		});
+	</script>
+
+	<!-- Meta tags -->
+	<meta property="og:title" content="RAMCC | La RAMCC, a través del Pacto Global de Alcaldes en Argentina, impulsa el reconocimiento a la acción climática local" /><meta property="og:description" content="Red Argentina de Municipios frente al Cambio Climático" /><meta property="og:type" content="website" /><meta property="og:image" content="https://ramcc.net/admin/uploads/noticias/2862/0-orig.png" /><meta property="og:url" content="https://ramcc.net/post.php?f=noticias&id=2862" /><meta name="twitter:card" content="summary_large_image" /><meta property="og:site_name" content="RAMCC" /><meta name="twitter:image:alt" content="Red Argentina de Municipios frente al Cambio Climático" /><meta property="fb:app_id" content="484762508844391" /><meta property="fb:pages" content="156687881047075" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:site" content="@ramcc_ar" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+	<link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+	<link rel="icon" href="img/favicon.png" type="image/x-icon">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+	<link rel="stylesheet" href="css/bootstrap.min.css">
+	<link rel="stylesheet" href="css/main.css?ver=1790787043">
+	<!-- Automáticamente añade el archivo styles.css de las carpetas, si es que existe -->
+	
+	<!-- Facebook Pixel Code -->
+	<script>
+		! function(f, b, e, v, n, t, s) {
+			if (f.fbq) return;
+			n = f.fbq = function() {
+				n.callMethod ?
+					n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+			};
+			if (!f._fbq) f._fbq = n;
+			n.push = n;
+			n.loaded = !0;
+			n.version = '2.0';
+			n.queue = [];
+			t = b.createElement(e);
+			t.async = !0;
+			t.src = v;
+			s = b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t, s)
+		}(window, document, 'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '357574865606924');
+		fbq('track', 'PageView');
+	</script>
+	<noscript>
+		<img height="1" width="1" src="https://www.facebook.com/tr?id=357574865606924&ev=PageView&noscript=1" />
+	</noscript>
+	<!-- End Facebook Pixel Code -->
+	<!-- Hotjar Tracking Code for https://ramcc.net/ -->
+	<script>
+		(function(h, o, t, j, a, r) {
+			h.hj = h.hj || function() {
+				(h.hj.q = h.hj.q || []).push(arguments)
+			};
+			h._hjSettings = {
+				hjid: 5184134,
+				hjsv: 6
+			};
+			a = o.getElementsByTagName('head')[0];
+			r = o.createElement('script');
+			r.async = 1;
+			r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+			a.appendChild(r);
+		})(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+	</script>
+
+</head>
+
+<body class="">
+	<div id="header-mobile">
+		<a id="mobile-logo" href="https://ramcc.net/"><img src="img/logo.svg?ver=2"></a>
+		<img id="mobile-isologo" src="img/logo-iso.svg">
+		<div id="hamburger"><span></span><span></span></div>
+	</div>
+	<div id="header">
+		<div id="headSuperior">
+			<div id="header-sup-mensaje">
+				<div id="header-sup-social">
+					<a href="https://www.linkedin.com/company/ramcc-ar" target="_blank"><img src="img/Linkedin.svg"></a>
+					<a href="https://twitter.com/ramcc_ar" target="_blank"><img src="img/Twitter.svg"></a>
+					<a href="https://www.instagram.com/ramcc_ar" target="_blank"><img src="img/Instagram.svg"></a>
+					<a href="https://www.facebook.com/ramcc.net" target="_blank"><img src="img/Facebook.svg"></a>
+					<a href="https://www.youtube.com/c/RAMCC_ar" target="_blank"><img src="img/Youtube.svg"></a>
+				</div>
+								<!--<div id="langSelect">
+					<div id="langSelectFix">
+						<span>ES</span> <img src="img/es.svg">
+					</div>
+					<div id="langSelectSelect">
+						<div data-lang="ar" ><span>AR</span> <img src="img/ar.svg"></div>
+						<div data-lang="en" ><span>EN</span> <img src="img/en.svg"></div>
+					</div>
+				</div>-->
+			</div>
+		</div>
+		<div id="headMain">
+			<div class="container">
+				<a id="logo" href="https://ramcc.net/"><img src="img/logo.svg"></a>
+				<img id="isologo" src="img/logo-iso.svg">
+				<nav id="menu">
+					<div class="menu-item">
+						<span class="menu-item-title arrow-down">Organización</span>
+						<div class="dropdown-content">
+							<div class="column">
+								<h4>La RAMCC</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<a href="ramcc.php">Quiénes somos</a>
+									<a href="consejo.php">Consejo de Intendentes</a>
+									<a href="s.php">Municipios Adheridos</a>
+									<a href="contacto.php">Adherirme a la red</a>
+									<a href="https://pactodealcaldes-la.org/" target="_blank">Pacto Global de Alcaldes por el Clima y la Energía</a>
+									<a href="https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/" target="_blank">Objetivos de Desarrollo Sostenible</a>
+								</div>
+							</div>
+							
+							
+						</div>
+					</div>
+
+					<div class="menu-item">
+						<span class="menu-item-title arrow-down">Cómo lo hacemos</span>
+						<div class="dropdown-content">
+							<div class="column">
+								<h4>Planificación</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<a href="plac.php">
+										<div class="menu-item-column-text">
+											<span>Plan Local de Acción Climática</span>
+											<span>ALPA (Huella de carbono)</span>
+										</div>
+									</a>
+									<a href="fortalecimiento-publico.php">
+										<div class="menu-item-column-text">
+											<span>Proyectos Climáticos Locales</span>
+										</div>
+									</a>
+								</div>
+								<h4 style="margin-top: 15px;">Aplicaciones</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<a href="https://cenarb.net/">
+										<div class="menu-item-column-text">
+											<span>CenArb</span>
+										</div>
+									</a>
+								</div>
+								<h4 style="margin-top: 15px;">Campañas</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<a href="arbolado.php" style="padding-bottom: 0px;">
+										<div class="menu-item-column-text">
+											<span>Arbolado</span>
+										</div>
+									</a>
+									<a href="residuos.php" style="padding-bottom: 0px;">
+										<div class="menu-item-column-text">
+											<span>Residuos</span>
+										</div>
+									</a>
+									<!-- <a href="turismo_sustentable.php" style="padding-bottom: 0px;">
+										<div class="menu-item-column-text">
+											<span>Turismo Sustentable</span>
+										</div>
+									</a> -->
+								</div>
+								<h4 style="margin-top: 15px;">Proyectos</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<a href="empleos-verdes.php">
+										<div class="menu-item-column-text">
+											<span>Empleos Verdes Locales</span>
+										</div>
+									</a>
+									<a href="euroclima.php">
+										<div class="menu-item-column-text">
+											<span>Edificios Municipales Energéticamente Sustentables</span>
+										</div>
+									</a>
+								</div>
+<!-- 								<h4 style="margin-top: 15px;">Plataformas Colaborativas</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<div class="menu-item-column-text">
+										<a href="remates.php">Mercado Circular</a>
+									</div>
+									<a href="donaciones.php">
+										<div class="menu-item-column-text">
+											<span>Donación de árboles</span>
+										</div>
+									</a> 
+								</div> -->
+							</div>
+						</div>
+					</div>
+					<div class="menu-item">
+						<span class="menu-item-title arrow-down">Novedades</span>
+						<div class="dropdown-content">
+							<div class="column">
+								<h4>Actualidad</h4>
+								<div class="top-border top-border-left round-right"></div>
+								<div class="menu-item-column-links">
+									<a href="posts.php">Noticias</a>
+									<a href="posts.php?f=eventos">Eventos</a>
+									<a href="posts.php?f=capacitaciones">Capacitaciones</a>
+									<a href="https://economiassostenibles.net/">Economías Sostenibles</a>
+								</div>
+							</div>
+							<div class="column">
+								<h4 class="menu-column-empty">&nbsp;</h4>
+								<div class="menu-item-column-links">
+									<a href="#"></a>
+								</div>
+							</div>
+							<div class="column">
+								<h4 class="menu-column-empty">&nbsp;</h4>
+								<div class="menu-item-column-links"></div>
+							</div>
+						</div>
+					</div>
+					<div class="menu-item">
+						<span class="menu-item-title"><a href="videoteca.php" class="custom-link">Videoteca</a></span>
+					</div>
+					<div class="menu-item">
+						<span class="menu-item-title"><a href="https://aula.ramcc.net/" class="custom-link">Aula virtual</a></span>
+					</div>
+					<div class="menu-item menu-item-hidden">
+						<a class="menu-item-title" href="s.php?s="><u>Municipios Adheridos</u></a>
+					</div>
+					<div class="menu-item menu-item-hidden">
+						<a class="menu-item-title" href="contacto.php"><u>Sumate a la red</u></a>
+					</div>
+				</nav>
+				<div id="right-links">
+					<span id="search-button"><img src="img/search-icon.svg"></span>
+					<a class="main-button green-button" href="contacto.php">Sumate a la red</a>
+					<a class="main-button green-button" href="s.php?s=">Municipios Adheridos</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="search-box">
+		<form action="s.php" method="GET">
+			<i class="fa-solid fa-magnifying-glass"></i>
+			<input type="text" name="s" placeholder="Buscar">
+			<button><img src="img/lat-arrow.svg" class="rotate-180"></button>
+		</form>
+	</div>
+	<div id="cursorTexto"></div><div id="post" class="post"><div class="container"><div id="post-header" class="seccion"><div id="post-header-img" class="seccion"><div class="swiper-wrapper"><div class="swiper-slide"><img src="admin/uploads/noticias/2862/0-orig.png"></div></div></div><div id="post-header-text" class="seccion"><h1 class="titulo">La RAMCC, a través del Pacto Global de Alcaldes en Argentina, impulsa el reconocimiento a la acción climática local</h1><div class="abstract"></div><div id="post-header-text-bottom"><div id="date">January 22, 2026</div><div class="sharethis-inline-share-buttons"></div></div></div></div><div class="texto"><p><p><span>El <b>Pacto Global de Alcaldes por el Clima y la Energía</b> (GCoM) es la mayor coalición de ciudades del mundo comprometidas con la acción climática y la transición energética. En Argentina, la <b>Red Argentina de Municipios frente al Cambio Climático</b> es la <b>Coordinadora Nacional del Pacto</b>, rol que desempeña desde 2017 tras ser designada por la <b>Unión Europea</b>.</span></p><p>Como representante del GCoM en el país, la RAMCC acompaña a los gobiernos locales en la elaboración, implementación y reporte de los <b>Planes Locales de Acción Climática</b> (PLAC), siguiendo la metodología y los requisitos establecidos por esta alianza internacional. Este trabajo permite fortalecer las políticas climáticas locales y garantizar la transparencia y el compromiso político de las ciudades argentinas a través del reporte en la plataforma internacional CDP.</p><p>En este marco, durante 2022 y 2023 se desarrolló la Estrategia Nacional del Pacto Global de Alcaldes por el Clima y la Energía en Argentina, una agenda elaborada de manera colaborativa para identificar brechas y necesidades específicas de los municipios del país. La Estrategia tuvo como objetivo empoderar a los gobiernos locales en la implementación de acciones climáticas, definiendo objetivos clave alineados a las realidades territoriales. La RAMCC apoyó activamente la implementación de esta estrategia, reforzando su rol como articuladora entre los municipios argentinos y el Pacto a nivel global.</p><p><b>El sistema de medallas del GCoM</b></p><p>El GCoM cuenta con un sistema de reconocimiento mediante medallas, que destaca el avance y la calidad de la acción climática de las ciudades que forman parte de la iniciativa. Estas medallas se otorgan en función del cumplimiento de una serie de requisitos definidos en el Marco Común de Reporte (CRF, por sus siglas en inglés), que evalúa aspectos clave como la planificación, la medición de emisiones, la adaptación y la implementación de acciones.</p><p>Desde la RAMCC se acompaña a los municipios miembros para que sus Planes Locales de Acción Climática cumplan con todos los criterios exigidos y para que luego puedan ser reportados correctamente en la plataforma CDP, paso indispensable para acceder a la evaluación y eventual obtención de las medallas correspondientes.</p><p>Este trabajo conjunto dió resultados concretos. En 2024, Argentina obtuvo 51 nuevas medallas, posicionándose en el primer lugar de América Latina entre los países con mayor cantidad de reconocimientos otorgados en ese año. Este logro reafirma el compromiso de los gobiernos locales argentinos frente al cambio climático y evidencia la fortaleza de la alianza entre la RAMCC y el Pacto Global de Alcaldes, que amplifica la voz de los municipios y potencia el impacto de la acción climática en la región.</p><p><b>Reportes 2025: acompañamiento y proyección</b></p><p>En continuidad con este proceso, durante 2025 un total de 23 municipios argentinos realizaron su reporte, con el acompañamiento técnico del equipo de la RAMCC, que brindó asistencia a lo largo de todas las etapas para asegurar el cumplimiento de los lineamientos del Marco Común de Reporte del GCoM.</p><p>Actualmente, estos reportes se encuentran en instancia de evaluación, y los resultados, incluida la posible asignación de nuevas medallas, se esperan para el mes de agosto, lo que permitirá seguir visibilizando y reconociendo el compromiso de los gobiernos locales argentinos en la lucha frente al cambio climático.</p><br></p></div><div id="shareRedes"><div class="sharethis-inline-share-buttons"></div></div><div style="text-align:center;"><a id="ver-todos-noticias" class="main-button" href="posts.php?f=noticias" data-texto="noticia-seccion-vertodos">Ver más noticias <img src="img/lat-arrow.svg" class="rotate-180"></a></div></div></div><iframe id="ramcc-chat-frame"
+        src="chat/widget.php"
+        title="Asistente RAMCC"
+        allowtransparency="true"
+        scrolling="no"
+        style="position:fixed;right:0;bottom:0;border:0;width:120px;height:120px;background:transparent;z-index:2147483000;transition:width .25s ease,height .25s ease;"></iframe>
+<script>
+(function () {
+  var f = document.getElementById('ramcc-chat-frame');
+  if (!f) return;
+
+  function aplicar(abierto) {
+    if (abierto) {
+      f.style.width  = Math.min(420, window.innerWidth) + 'px';
+      f.style.height = Math.min(660, window.innerHeight) + 'px';
+    } else {
+      f.style.width  = '120px';
+      f.style.height = '120px';
+    }
+  }
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.type !== 'ramcc-chat') return;
+    aplicar(!!d.open);
+  });
+
+  window.addEventListener('resize', function () {
+    if (parseInt(f.style.width, 10) > 120) aplicar(true);
+  });
+})();
+</script>
+
+<!-- Estilos e íconos flotantes -->
+<style>
+    .icon-float {
+        position: fixed;
+        right: 30px;
+        z-index: 1050;
+        width: 90px;
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 50%;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    #icon-test-float {
+        bottom: 170px;
+    }
+
+    #icon-cenarb-float {
+        bottom: 170px;
+    }
+
+    .icon-float:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        transform: translateY(-4px) scale(1.05);
+    }
+
+    .icon-float .float-tooltip {
+        display: block;
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-right: 10px;
+        background: #222;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 0.9em;
+        white-space: nowrap;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s, transform 0.2s;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .icon-float:hover .float-tooltip {
+        opacity: 1;
+        transform: translateY(-50%) translateX(-5px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .icon-float {
+            right: 20px;
+            width: 75px;
+            height: 75px;
+        }
+
+        #icon-test-float {
+            bottom: 140px;
+        }
+
+        #icon-cenarb-float {
+            bottom: 230px;
+        }
+
+        .icon-float .float-tooltip {
+            font-size: 0.8em;
+            padding: 6px 12px;
+            margin-right: 8px;
+        }
+
+        .icon-float img {
+            width: 55px !important;
+            height: 55px !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .icon-float {
+            right: 15px;
+            width: 65px;
+            height: 65px;
+        }
+
+        #icon-test-float {
+            bottom: 120px;
+        }
+
+        #icon-cenarb-float {
+            bottom: 200px;
+        }
+
+        .icon-float .float-tooltip {
+            font-size: 0.75em;
+            padding: 5px 10px;
+            margin-right: 6px;
+        }
+
+        .icon-float img {
+            width: 45px !important;
+            height: 45px !important;
+        }
+    }
+</style>
+
+<a id="icon-cenarb-float" class="icon-float" href="https://cenarb.net" target="_blank">
+    <span class="float-tooltip">CenArb</span>
+    <img src="img/CenArb.png" alt="CenArb" style="width:70px;height:70px;object-fit:contain;">
+</a>
+
+<div id="footer">
+
+    <!-- Sección de suscripción al newsletter -->
+    <div class="newsletter-container">
+        <div class="newsletter-box">
+            <div class="newsletter-content">
+                <img src="public/images/group-8.svg" alt="Newsletter Icon" class="newsletter-icon">
+                <div class="newsletter-text">
+                    <h1>Suscribite a nuestro <span>Newsletter</span></h1>
+                    <p>Recibí las últimas noticias de los municipios RAMCC, la agenda ambiental y las diversas
+                        capacitaciones. <strong>¡Sé parte de la acción climática!</strong></p>
+                </div>
+            </div>
+
+            <form id="newsletter-form" class="newsletter-form">
+                <!-- Honeypot: campo invisible para detectar bots -->
+                <input type="text" name="website" style="position: absolute; left: -9999px; visibility: hidden;" tabindex="-1" autocomplete="off">
+                
+                <!-- Timestamp para validar tiempo de llenado -->
+                <input type="hidden" name="form_timestamp" id="form_timestamp" value="">
+                
+                <!-- Añade el ID "email" al input -->
+                <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+                <button type="submit">SUSCRIBIRSE</button>
+            </form>
+
+            <p class="privacy-text">Tu correo electrónico está seguro con nosotros; no enviamos spam.</p>
+        </div>
+    </div>
+
+    <div id="footer-enlaces" class="container">
+        <div class="footer-column">
+            <h4>Nosotros</h4> 
+            <a href="ramcc.php#ramcc-secretariaejecutiva">Secretaría Ejecutiva</a>
+            <a href="consejo.php">Consejo de Intendentes</a>
+            <a href="ramcc.php">Objetivos ODS</a>
+            <a href="s.php?s=">Municipios adheridos</a>
+        </div>
+        <div class="footer-column">
+            <h4>Cómo lo hacemos</h4>
+            <a href="plac.php">Plan Local de Acción Climática</a>
+            <a href="https://cenarb.net/">CenArb</a>
+            <!-- <a href="remates.php">Mercado Circular</a> -->
+            <!-- <a href="donaciones.php">Donación de Árboles</a> -->
+            <!--<a href="">ALPA Huella de carbono");?></a>-->
+            <a href="euroclima.php">Proyecto EMES</a>
+            <a href="empleos-verdes.php">Proyecto EVL</a>
+            
+        </div>
+        <div class="footer-column">
+            <h4>Campañas</h4>
+            <a href="arbolado.php">Arbolado</a>
+            <a href="residuos.php">Residuos</a>
+            <!-- <a href="turismo_sustentable.php">Turismo Sustentable</a> -->
+        </div>
+        <div class="footer-column">
+            <h4>Novedades</h4>
+            <a href="posts.php">Noticias</a>
+            <a href="posts.php?f=eventos">Eventos</a>
+            <a href="posts.php?f=capacitaciones">Capacitaciones</a>
+            <a href="https://aula.ramcc.net/" target="_blank">Aula Virtual</a>
+        </div>
+        <div class="footer-column">
+            <h4>Soporte</h4>
+            <a href="contacto.php">Contactanos</a>
+            
+        </div>
+    </div>
+
+
+    <div id="footer-pie">
+        <div class="container">
+            <div id="footer-redes">
+                <a href="https://www.linkedin.com/company/ramcc-ar" target="_blank"><img src="img/Linkedin.svg"></a>
+                <a href="https://twitter.com/ramcc_ar" target="_blank"><img src="img/Twitter.svg"></a>
+                <a href="https://www.instagram.com/ramcc_ar" target="_blank"><img src="img/Instagram.svg"></a>
+                <a href="https://www.facebook.com/ramcc.net" target="_blank"><img src="img/Facebook.svg"></a>
+                <a href="https://www.youtube.com/c/RAMCC_ar" target="_blank"><img src="img/Youtube.svg"></a>
+            </div>
+            <p>COMPROMETIDOS CON LA ACCIÓN CLIMÁTICA</p>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://ramcc.net/js/jquery.easing.1.3.js"></script>
+<!--<script defer src="/inc/fontawesome/js/all.js"></script>-->
+<script async src="https://kit.fontawesome.com/7154c6637c.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var modalElement = document.getElementById('modal-asamblea');
+        var myModal = new bootstrap.Modal(modalElement);
+
+        // Mostrar el modal al cargar la página
+        myModal.show();
+
+        // Ocultar el modal después de 3 segundos
+        setTimeout(function() {
+            myModal.hide();
+
+            // Esperar un poco y eliminar el backdrop manualmente
+            setTimeout(function() {
+                var backdrop = document.querySelector('.modal-backdrop');
+                if (backdrop) {
+                    backdrop.remove();
+                }
+                document.body.classList.remove(
+                    'modal-open'); // Eliminar clase que oscurece el fondo
+            }, 500);
+
+        }, 3000);
+    });
+</script>
+
+
+<script>
+    // Establecer timestamp cuando se carga la página
+    document.addEventListener("DOMContentLoaded", function() {
+        if (document.getElementById('form_timestamp')) {
+            document.getElementById('form_timestamp').value = Date.now();
+        }
+    });
+
+    document.getElementById("newsletter-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.querySelector("input[name='email']").value;
+        const honeypot = document.querySelector("input[name='website']");
+        const timestamp = document.querySelector("input[name='form_timestamp']");
+        
+        // 1. Verificar honeypot (si tiene valor, es un bot)
+        if (honeypot && honeypot.value && honeypot.value.length > 0) {
+            console.log("Bot detectado por honeypot");
+            return false;
+        }
+        
+        // 2. Verificar tiempo mínimo (evitar envíos instantáneos de bots)
+        if (timestamp && timestamp.value) {
+            const timeSpent = Date.now() - parseInt(timestamp.value);
+            if (timeSpent < 2000) { // Menos de 2 segundos
+                showMessage("Por favor, espera un momento antes de enviar", "error");
+                return false;
+            }
+        }
+        
+        // 3. Validación básica del email
+        if (!email || !isValidEmail(email)) {
+            showMessage("Por favor, ingresa un email válido", "error");
+            return;
+        }
+        
+        // 4. Verificar patrones sospechosos del lado cliente
+        if (isClientSideSuspicious(email)) {
+            showMessage("Email no válido. Por favor, usa un email real.", "error");
+            return;
+        }
+
+        subscribeUser(email);
+    });
+
+    // Función para validar email
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+    
+    // Validaciones del lado cliente (mejoradas)
+    function isClientSideSuspicious(email) {
+        const domain = email.split('@')[1];
+        if (!domain) return true;
+        
+        const suspiciousPatterns = [
+            /test|fake|spam|dummy|temp|trash/i,
+            /^[a-z]{12,}@/i, // Solo letras muy largas
+            /^[0-9]{8,}@/i,  // Solo números largos
+            /shopping\.airdoctor|ferguso|rokewek/i
+        ];
+        
+        // Verificar TLDs válidos
+        const validTlds = [
+            'com', 'net', 'org', 'edu', 'gov', 'co', 'io',
+            'ar', 'br', 'mx', 'es', 'fr', 'de', 'it', 'uk', 'ca', 'au',
+            'info', 'biz', 'tv', 'cc', 'me', 'us', 'cl', 'pe'
+        ];
+        
+        const domainParts = domain.split('.');
+        const tld = domainParts[domainParts.length - 1].toLowerCase();
+        
+        if (!validTlds.includes(tld)) {
+            return true; // TLD inválido
+        }
+        
+        // Verificar dominios aleatorios sin vocales
+        const domainName = domain.replace('.' + tld, '');
+        if (domainName.length > 6 && !/[aeiou]/i.test(domainName)) {
+            return true;
+        }
+        
+        return suspiciousPatterns.some(pattern => pattern.test(email));
+    }
+
+    // Función para mostrar mensajes
+    function showMessage(message, type) {
+        // Remover mensaje anterior si existe
+        const existingMessage = document.querySelector('.newsletter-message');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+
+        // Crear nuevo elemento de mensaje
+        const messageElement = document.createElement('div');
+        messageElement.className = `newsletter-message newsletter-${type}`;
+        messageElement.textContent = message;
+        
+        // Estilos del mensaje
+        messageElement.style.padding = '10px';
+        messageElement.style.marginTop = '10px';
+        messageElement.style.borderRadius = '5px';
+        messageElement.style.fontSize = '14px';
+        messageElement.style.textAlign = 'center';
+        
+        if (type === 'error') {
+            messageElement.style.backgroundColor = '#f8d7da';
+            messageElement.style.color = '#721c24';
+            messageElement.style.border = '1px solid #f5c6cb';
+        } else if (type === 'success') {
+            messageElement.style.backgroundColor = '#d4edda';
+            messageElement.style.color = '#155724';
+            messageElement.style.border = '1px solid #c3e6cb';
+        }
+        
+        // Insertar después del formulario
+        const form = document.querySelector('.newsletter-form');
+        form.parentNode.insertBefore(messageElement, form.nextSibling);
+        
+        // Ocultar el mensaje después de 5 segundos
+        setTimeout(() => {
+            if (messageElement && messageElement.parentNode) {
+                messageElement.remove();
+            }
+        }, 5000);
+    }
+
+    function subscribeUser(email) {
+        const submitButton = document.querySelector("#newsletter-form button[type='submit']");
+        const originalText = submitButton.textContent;
+        
+        // Mostrar estado de carga
+        submitButton.textContent = "SUSCRIBIENDO...";
+        submitButton.disabled = true;
+
+        // Usar FormData y incluir todas las validaciones
+        const formData = new FormData();
+        formData.append('email', email);
+        
+        const timestampField = document.querySelector("input[name='form_timestamp']");
+        if (timestampField) {
+            formData.append('form_timestamp', timestampField.value);
+        }
+        
+        const honeypotField = document.querySelector("input[name='website']");
+        if (honeypotField) {
+            formData.append('website', honeypotField.value);
+        }
+
+        fetch("newsletter_subscribe.php", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                
+                if (response.ok) {
+                    // Éxito - limpiar formulario y mostrar mensaje
+                    document.querySelector("input[name='email']").value = '';
+                    showMessage("¡Suscripción exitosa! Gracias por unirte a nuestro newsletter.", "success");
+                } else {
+                    // Manejar errores del servidor
+                    return response.text().then(text => {
+                        console.log('Response text:', text);
+                        
+                        let errorData;
+                        try {
+                            errorData = JSON.parse(text);
+                        } catch (e) {
+                            console.error('Error parsing JSON:', e);
+                            showMessage("Error del servidor. Por favor, intenta más tarde.", "error");
+                            return;
+                        }
+
+                        // Mostrar mensajes específicos según el error
+                        if (errorData.error === "duplicate") {
+                            showMessage("Este email ya está suscrito a nuestro newsletter.", "error");
+                        } else if (errorData.error === "invalid" || errorData.error === "empty") {
+                            showMessage("El email ingresado no es válido.", "error");
+                        } else if (errorData.error === "suspicious_email") {
+                            showMessage("Email no válido. Por favor, usa un email real de un proveedor conocido.", "error");
+                        } else if (errorData.error === "rate_limit") {
+                            showMessage("Demasiados intentos desde tu IP. Por favor, intenta en 1 hora.", "error");
+                        } else {
+                            showMessage("Error al suscribirse: " + (errorData.error || "desconocido"), "error");
+                        }
+                    });
+                }
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+                showMessage("Error de conexión. Verifica tu conexión a internet e intenta nuevamente.", "error");
+            })
+            .finally(() => {
+                // Restaurar el botón
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            });
+    }
+</script>
+
+<script type="text/javascript">
+    // Obtener textos por idioma
+    function getTextos($idioma, $reload) {
+        // Obtener textos estáticos de la web
+        /*$.getJSON("https://ramcc.net/textos.json", function(json) {
+            var pack = json['textos'+$idioma[0].toUpperCase()+$idioma[1]];
+        	$.each(pack, function(i, obj) {
+        		$("[data-texto="+i+"]").html(obj);
+        	});
+        });
+        // Obtener textos dinámicos de la bd
+        $.ajax({ 
+        	type: "GET", 
+        	url: "https://ramcc.net/textosManagement.php", 
+        	//dataType: 'json',
+        	contentType: 'application/json',
+        	data: {'idioma': $idioma}, 
+        	success: function(res) {
+        		console.log(res);
+        		$.each(res, function(i, obj) {
+        			$("[data-texto="+i+"]").html(obj);
+        		});
+        	}
+        });
+        // Borrar viejas y agregar nueva clase en body
+        $("body").removeClass("es en Es En");
+        $("body").addClass($idioma);
+        // Recargamos si es necesario
+        if($reload){location.reload();}*/
+    }
+
+    // Nos fijamos si ya hay una sesión con el idioma elegido
+    var session = "";
+    //console.log("");
+    if (session == 'Es' || session == 'En') {
+        //console.log("session true");
+        // Si la hay, elegimos ese idioma y lo usamos
+        getTextos(session);
+    } else {
+        //console.log("session false");
+        // Si no hay sesión nos fijamos en el idioma del navegador
+        var userLang = navigator.language || navigator.userLanguage;
+        if (userLang.split('-')[0].length) {
+            var idioma = userLang.split('-')[0];
+            if (idioma == 'Es' || idioma == 'En') {
+                getTextos(idioma);
+            } else {
+                getTextos('Es');
+            }
+        }
+    }
+
+    // Si cambiamos de idioma con los botones en el header
+    $(document).on('click', ".langSelectLink", function() {
+        var idioma = $(this).attr("data-idioma");
+        console.log(idioma);
+        getTextos(idioma, true);
+    });
+</script>
+<script type="text/javascript" src="js/main.js?ver=1790609418"></script>
+
+<script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=64df9a536dbfde0012ce10ba&product=inline-share-buttons' async='async'></script></body>
+
+</html>

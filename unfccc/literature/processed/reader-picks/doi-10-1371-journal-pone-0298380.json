@@ -1,0 +1,361 @@
+{
+ "id": "doi-10-1371-journal-pone-0298380",
+ "title": "PLOS One",
+ "kind": "html",
+ "url": "https://doi.org/10.1371/journal.pone.0298380",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 31,
+  "passages_total": 57,
+  "words_given": 3994,
+  "words_total": 6577,
+  "pages_given": [],
+  "pages_total": null,
+  "note": "selected by code: 31 of 57 passages, 3994 of 6577 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "paras 1-8",
+   "section": null,
+   "why": [
+    "opening"
+   ],
+   "text": "Article Authors Metrics Comments Media Coverage Peer Review Reader Comments Figures"
+  },
+  {
+   "chunk": 1,
+   "loc": "para 9",
+   "section": "Abstract",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "International investment agreements (IIAs) promote foreign investment. However, they can undermine crucial health programs, creating a dilemma for governments between corporate and public health interests. For this reason, including clauses that safeguard health has become an essential practice in IIAs. According to the current literature, some countries have played a pivotal role in leading this inclusion, while others follow the former ones. However, the existing literature needs a unique approach that can quantify the influence strength of a country in disseminating clauses that explicitly mention health provisions to others. Following an NLP (Natural Language Processing)-based text similarity analysis of Bilateral Investment Treaties (BITs), this study proposes a metric, ‘Influence’ (INF), which provides insights into the role of different countries or regions in the propagation of IIA texts among BITs. We demonstrate a comprehensive application of this metric using a large agreement dataset. Our findings from this application corroborate the evidence in the current literature, supporting the validity of the proposed metric. According to the INF, Germany, Canada, and Brazil emerged as the most influential players in defensive, neutral, and offensive health mentions, respectively. These countries wield substantial bargaining power in international investment law and policy, and their innovative approaches to BITs set a path for others to follow. These countries provide crucial insights into the direction and sources of influence of international investment regulations to safeguard health. The proposed metric holds substantial usage for policymakers and investors. This can help them identify vital global countries in IIA text dissemination and create new policy guidelines to safeguard health while balancing economic development and public health protection. A software tool based on the proposed INF measure can be found at https://inftool.com/."
+  },
+  {
+   "chunk": 2,
+   "loc": "paras 10-13",
+   "section": "Abstract",
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "method",
+    "opening"
+   ],
+   "text": "Citation: Uddin S, Lu H, Alschner W, Patay D, Frank N, Gomes FS, et al. (2024) An NLP-based novel approach for assessing national influence in clause dissemination across bilateral investment treaties. PLoS ONE 19(3): e0298380. https://doi.org/10.1371/journal.pone.0298380 Editor: Poowin Bunyavejchewin, Thammasat University Institute of East Asian Studies, THAILAND Received: December 2, 2023; Accepted: January 24, 2024; Published: March 12, 2024 Copyright: © 2024 Uddin et al. This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited."
+  },
+  {
+   "chunk": 3,
+   "loc": "paras 14-16",
+   "section": "Abstract",
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Data Availability: The data used in this study are publicly available (https://edit.wti.org/document/investment-treaty/search). Funding: This study was funded by the National Health and Medical Research Council (NHMRC, Government of Australia), Grant ID 2012233. The funders had no role in study design, data collection and analysis, publication decisions, or manuscript preparation. Competing interests: The authors have declared that no competing interests exist."
+  },
+  {
+   "chunk": 5,
+   "loc": "para 18",
+   "section": "1. Introduction",
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "Clauses safeguarding health have taken different forms, reflecting diverse priorities and their public health purpose. Thow et al. [3] classified the health safeguard into defensive, neutral and offensive categories. Defensive clauses focus on maintaining the integrity of existing health-related policies. Rather than advancing or expanding these policies, a defensive clause is primarily concerned with preserving the existing health-related policy space. This could involve offering clarifications, making exceptions, or implementing measures to ensure that the current levels of health protection are not compromised or lowered for other goals. It underlines a solid commitment to prioritising health regulations and preventing potential dilution or weakening of health policy frameworks. Offensive clauses refer to a proactive and assertive approach aiming to advance health policies. These clauses may include articulating expectations regarding investors’ health-related responsibilities and using BITs as tools to advance and promote a positive public health agenda. There are also health clauses that neither serve as a defensive mechanism nor promote a progressive health agenda. Instead, these BITs uphold existing health policy norms and are therefore classified as ‘neutral’ with respect to their health policy purpose. Health safeguards in BITs have traditionally been employed as a ‘shield’ (defensive) to protect public health regulation. However, an emerging trend, particularly among developing countries, is using offensive clauses more proactively to direct foreign investment towards health projects and manage investors’ health-related responsibilities."
+  },
+  {
+   "chunk": 13,
+   "loc": "para 26",
+   "section": "Step 1: Text similarity",
+   "why": [
+    "definitions",
+    "findings"
+   ],
+   "text": "Where wi,j is the weight of term i in document j, TFi,j is the number of occurrences of term i in document j, N is the total number of documents and DFi is the number of documents containing the term i. The first part of the right-hand side of the above equation presents the TF, and the second represents the IDF."
+  },
+  {
+   "chunk": 14,
+   "loc": "paras 27-28",
+   "section": "Step 1: Text similarity",
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "In other words, the Term Frequency (TF) refers to the frequency with which a word appears in a specific document, also called the “bag of words” representation. The Inverse Document Frequency (IDF) represents the word frequency occurring across a collection of documents, commonly referred to as a corpus. The advantage of TF-IDF is its simplicity and efficiency. Techniques like cosine similarity are frequently used, especially with TF-IDF vectorisation [16]. This method computes the cosine of the angle between two vectors while expressing the texts in a multidimensional space, allowing it to effectively assess similarity in big text datasets. If the corpus consists of N BITs, then there will be text-similarity values. While the TF-IDF method offers simplicity and efficiency as its key advantages, it is imperative to consider the unique nature of legal documents. In legal texts, word order can be crucial for capturing clauses’ precise meaning and nuance. As such, while TF-IDF excels in identifying term significance, it may not fully account for the structured intricacy of legal language. Therefore, it is worth acknowledging this limitation when applying the method to legal documents."
+  },
+  {
+   "chunk": 18,
+   "loc": "para 36",
+   "section": "TF-IDF example.",
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "For another example, compute the TF-IDF values for the descriptors ‘health-related’ and ‘climate-related’ across each aforementioned sentence. Considering only the adjectives, each term appears once in its respective sentence and does not appear in the others. Since each sentence has six terms, the TF for each adjective in its respective sentence is 0.167, but in other sentences, it is 0. The IDF is log(2) for each adjective term since each term appears in just one sentence. The vectors for D1 and D2 based on our selected terms are as follows,"
+  },
+  {
+   "chunk": 23,
+   "loc": "para 42",
+   "section": "Step 4: INF calculation for each country",
+   "why": [
+    "findings"
+   ],
+   "text": "The country that shows the highest value is the country that tends to play the most critical role in disseminating clauses within the given corpus and vice versa. Since the given corpus is based on a particular BIT type and period, it can be concluded that that country dominated the clause dissemination for the underlying BIT type within the period."
+  },
+  {
+   "chunk": 24,
+   "loc": "paras 43-46",
+   "section": "Step 4: INF calculation for each country",
+   "why": [
+    "definitions",
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "Fig 1 provides a comprehensive illustration of these four steps with an example based on some of the research data used in this study. For the simplicity of this illustration, we only consider the outcome from the first step. PNGlarger image TIFForiginal image This selection of BIT data can be guided by different criteria, such as timeframe (e.g., between two years) and among a set of BITs from a particular region. Canada has been found to play the most significant role in disseminating BIT texts. Step 2 considered a similarity threshold of 0.7. A different threshold consideration would lead to varying findings in Step 4. Spain has an INF score of 0 since none of the BITs in Step 3 has Spain in its country columns of the data (left-most table)."
+  },
+  {
+   "chunk": 27,
+   "loc": "para 49",
+   "section": "Minimum and maximum INF values.",
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "If each BIT of the selected BIT pairs in the second step of Fig 1 has a common country in their country columns, then that country will have an INF score of 1. For a threshold value of 1 in Fig 1, the selected unique BITs in the third step of Fig 1 will be 1, 3 and 4; each has Canada in common as a country. In that case, Canada will have an INF score of 1. Like the minimum value, the maximum INF score depends on the threshold value. Regardless of the threshold value, the INF score for a country can be 1. If each BIT of the dataset has a common country, then that country will have a threshold value of 1 for any given threshold value. The corresponding network diagram of those BITs will be a star network, as in Fig 2. This figure is based on six ‘offensive’ treaties from the research dataset between March 2018 and January 2020. In this network diagram, each edge is labelled with the date a BIT was signed between two countries represented by its two end nodes. Brazil will have an INF score of 1 for any threshold value of the similarity score."
+  },
+  {
+   "chunk": 28,
+   "loc": "paras 50-53",
+   "section": "Minimum and maximum INF values.",
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "PNGlarger image TIFForiginal image https://doi.org/10.1371/journal.pone.0298380.g002 The considered threshold value has a direct impact on the resultant INF score. A lower threshold value will lead to more BITs in the third step. Thus, the weighted frequency values will be smaller since the total number of BITs is used as the denominator to normalise this value, eventually lowering the resultant INF values for any country. Overall, the threshold value is proportional to the final INF scores for each country. When the threshold value is higher, the INF score also tend to be higher and vice versa."
+  },
+  {
+   "chunk": 29,
+   "loc": "para 54",
+   "section": "Identifying influential country/ies in different contexts using INF.",
+   "why": [
+    "method",
+    "proxies"
+   ],
+   "text": "The proposed INF measure can reveal the influential country/ies in various contextual settings. The data selection is vital to draw this contextual setting. For example, to identify country/ies playing a significant role in ‘defensive’ clause dissemination between 2000 and 2010, we need to select ‘defensive’ BITs signed between 2000 and 2010. Similarly, we need to extract all ‘offensive’ BITs to explore a country’s role in spreading relevant clauses among such BITs."
+  },
+  {
+   "chunk": 30,
+   "loc": "para 55",
+   "section": "3. Application of the proposed INF measure",
+   "why": [
+    "definitions",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "This section illustrates the INF application in identifying which country played a significant role in dispersing IIA texts for defensive, neutral and offensive IIAs over time. We utilise the Electronic Database of Investment Treaties (EDIT) for Bilateral Investment Treaty (BIT) data [21], extracting and categorising information from 3298 treaties that contained the term ‘health’ in contexts excluding unrelated ones. Health provisions were initially prevalent, first appearing in the 1959 Germany-Pakistan BIT, but decreased in the 1970s and 1990s until resurging in the 2000s, with over 60% of signed BITs referencing health (although noting there were fewer agreements signed in this period). According to the previous EDIT analysis, 18% (584 out of 3298) of BITs contain 934 distinct health mentions [3]. We excluded 27 uncategorised BITs and two BITs involving more than two countries or regions from 584 BITs for analysis."
+  },
+  {
+   "chunk": 31,
+   "loc": "para 56",
+   "section": "3. Application of the proposed INF measure",
+   "why": [
+    "definitions"
+   ],
+   "text": "Consequently, we used 555 BITs for this research. Of these 555 BITS, 151 were classified into more than one of the three categories (12 BITs into three and 125 into two categories). The multiclass BITs are considered in each class, resulting in 419 BITs containing defensive health safeguards, 263 having neutral health safeguards, and 22 containing offensive health safeguards."
+  },
+  {
+   "chunk": 35,
+   "loc": "paras 62-65",
+   "section": "INF for top countries",
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "PNGlarger image TIFForiginal image https://doi.org/10.1371/journal.pone.0298380.t002 Table 3 summarises the INF values for the top 10 countries considering the entire dataset from 1959 to 2021. A value of 1 has been chosen as the threshold value for the defensive and neutral categories and 0.9 for the offensive one, as there is no instance of 1 for this category. Germany leads with an INF of 0.6381 in the defensive category, followed by Mauritius (0.0908) and Singapore (0.0800). Canada stands out in the neutral category, with the highest INF of 0.4239, trailed by the Belgium-Luxembourg Economic Union (0.2076) and the United States of America (0.1246). Lastly, Brazil holds the top position in the offensive category with an INF of 0.9091, significantly ahead of the rest. Other countries like Turkey and Ghana rank lower in the offensive category. This distribution reflects dynamic geopolitical interaction, with nations exhibiting distinct influence and strategic orientation patterns."
+  },
+  {
+   "chunk": 36,
+   "loc": "paras 66-70",
+   "section": "INF for top countries",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "PNGlarger image TIFForiginal image Only nine countries engaged in offensive BITs. USA: United States of America; UAE: United Arab Emirates and BLEU: Belgium-Luxembourg Economic Union. https://doi.org/10.1371/journal.pone.0298380.t003 This study then explores the INF value changes for the top 10 countries based on the entire dataset considered in this study. Table 4 details the longitudinal changes in INF values for the top 10 countries of Table 3 in different categories. Only one country (Germany) in the defensive category reveals an INF score for each period. Results also show that countries ranked in the top 10 for INF during the past six decades (Table 3) have taken different rank positions in each decade analysed (Table 4). No country in the neutral and offensive category shows an INF score for each period. Most cells of these two categories (Table 4(B) and 4(C)) do not have a score. This shows countries mostly started using neutral and offensive mentions after 2000. Only Jordan has an INF score during 1990–1999 for the neutral category. It is Bangladesh that has an INF score for 2000–2009. No other country had an INF score before 2000 for the offensive category."
+  },
+  {
+   "chunk": 38,
+   "loc": "para 75",
+   "section": "Selection of the threshold value",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "As mentioned in the second step, selecting the threshold value is essential in measuring the INF value for a given dataset. Here, we suggest a retrospective approach for determining this threshold value based on the distribution of similarity values. A common understanding is that there is a higher chance of dissemination influence if two BIT texts have a higher similarity score and vice versa. The underlying phenomenon is picking up a value as the threshold more elevated than most similarity values, such as 80%, 85%, 90% and 95% of all scores. For this, we first need to observe the distribution of the similarity scores for different categories. Below, we describe how a threshold value can be measured against different target values for different IIA categories."
+  },
+  {
+   "chunk": 39,
+   "loc": "para 76",
+   "section": "Selection of the threshold value",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "We first draw the cumulative distribution chart for all similarity scores for each category (Fig 3). The x-axis represents the similarity score, while the y-axis denotes the frequency of each BIT pair. All the histograms are skewed to the right, indicating a tail on the right side of the distribution. This means that the majority of the similarity score points fall on the left side of the histogram. Therefore, analysing the tail is beneficial as it allows us to identify BIT pairs with high similarity and determine which country plays a significant role in disseminating IIA text. For the tail section of this chart, we then pick up a score higher than most (e.g., 95% or 100%) of the values. For our entire research dataset, threshold values of 0.90, 0.70 and 0.90 are higher than 95% of all similarity values for the defensive, neutral and offensive categories, respectively. For example, out of the 87,581 defensive pairs, only 5% of pairs (i.e., 4,378) have a 95% or above similarity score."
+  },
+  {
+   "chunk": 40,
+   "loc": "paras 77-80",
+   "section": "Selection of the threshold value",
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "PNGlarger image TIFForiginal image https://doi.org/10.1371/journal.pone.0298380.g003 The same approach can be used for any other dataset or subset of our dataset."
+  },
+  {
+   "chunk": 41,
+   "loc": "para 81",
+   "section": "Software tool for identifying INF value",
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "We developed a software tool based on our proposed four-step INF calculation approach using Python and PowerBI. This tool can be accessed from https://inftool.com/. Anyone can access this tool from this weblink. This tool has been given access to our research data for making illustrations. A demonstrative video on how to use this tool can be found at http://video.inftool.com."
+  },
+  {
+   "chunk": 43,
+   "loc": "para 83",
+   "section": "Evaluation of the INF measure",
+   "why": [
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Germany was one of the first countries to adopt a BIT, which included a health safeguard. In the literature, Germany has been identified as a pathfinder, impacting the structure and substance of many later BITs globally [6]. Many countries have since accepted benchmarks set by the nation’s historically thorough and careful approach to BITs [22]. In parallel, Canada’s Foreign Investment Promotion and Protection Agreements have been echoed in global investment protocols, with the North American Free Trade Agreement’s Chapter 11 serving as a compass to the development of this agreement [23, 24]. Turkey created BITs that integrated Eastern and Western ideas due to its particular geographic and cultural circumstances, carving out a role for itself as a leader in investment treaty discussions [25]. Brazil developed The Brazilian Cooperation and Facilitation Investment Agreement, an innovative IIA model that contains a series of offensive health safeguards and does not feature the divisive investor-state dispute settlement processes; this approach has made Brazil a pioneer in shaping global IIA practice [26, 27]. Overall, the proposed INF measure is consistent with the existing literature regarding the countries identified as influential concerning health safeguards in BITs. This summary review suggests that the INF is effective for quantification of the complex dynamics of BIT influence."
+  },
+  {
+   "chunk": 44,
+   "loc": "para 84",
+   "section": "4. Discussion",
+   "why": [
+    "limitations",
+    "proxies"
+   ],
+   "text": "The study proposes a new metric, influence (INF), to assess the involvement of different countries or regions in disseminating IIA clauses over time. We also demonstrated its application in identifying influential countries that significantly spread clauses among BITs that explicitly mention health provisions. This metric can also be applied to identify leading countries that disseminate IIA clauses for other issues, such as climate change. This innovation is vital to expand the understanding of global economic governance and trade relations dynamics by showcasing the diffusion of global investment protection concepts, norms, and standards and their drivers. This metric also helps predict trends in international investment law and policy."
+  },
+  {
+   "chunk": 45,
+   "loc": "para 85",
+   "section": "4. Discussion",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This study suggested a retrospective approach for determining the threshold value for different ceilings (e.g., a ceiling score higher than 80% of all scores) in the second step of the INF calculation. A selected good-range threshold value ensures to exclude countries having BITs with many countries but with lower text-similarity scores among clauses. For example, a government could engage in many BITs, but their text similarity scores with other BITs are low. The threshold score in the second step will ensure a low INF score for that country, although it has many BITs with others. However, there is still an open-ended question–which ceiling score should we consider for a given set of BITs? A higher ceiling score will leave less number of BITs in the INF’s third step and vice versa. If we have fewer BITs, more countries of the dataset will have a 0 value in the INF’s fourth step, which will not be a desirable outcome, especially if we want to compare the prominence of IIA text dissemination among countries. A lower ceiling score would undermine the differences in similarity scores between BIT pairs. For example, assume we have scores for 90 similarity pairs (0.01, 0.02, 0.03….0.90). Now, if we select a ceiling score that is higher than 60% of all similarity scores (i.e., 0.54), it will put BIT pairs with a score of 0.54 and 0.90 in the same group although there is a significant difference (0.90–0.54 = 0.36) between them. Future research with different dataset sizes and BITs from other provisions, such as tobacco use and climate change, could address this issue and provide a suggestive guideline for selecting this ceiling value for different IIA contexts."
+  },
+  {
+   "chunk": 46,
+   "loc": "para 86",
+   "section": "4. Discussion",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "This study considered TF-IDF for quantifying the similarity between BIT texts in the first step of the INF calculation. However, TF-IDF does not account for the semantic meaning of words, which is crucial in legal documents where identical terms may have different implications depending on their usage [28]. Moreover, this method is sensitive to document length, which could lead to a skewed similarity assessment in lengthier clauses. There are other potential candidates to overcome these limitations, such as Bidirectional Encoder Representations from Transformer (BERT) [29] and Word2Vec [30]. We also did other experiments for similarity calculations using these two approaches (data not shown) and did not find many differences in the corresponding similarity values. Accordingly, the resulting INF values do not differ much across these three similarity approaches. The size of the BIT agreement corpus would not be unexpectedly large due to the smaller number of countries worldwide, a potential reason for not showing up different INF values for different similarity approaches. Likewise, although we used the cosine similarity with potential limitations in recognising semantic similarities [14], many other candidates for the similarity measure (e.g., Euclidean distance and Manhattan distance) exist. The size of the BIT agreement corpus would not be unexpectedly large due to the smaller number of countries worldwide. For this reason, this study used simple and easily interpretable TF-IDF and cosine similarity methods in the first step of the proposed INF measure. Future research could compare these alternative candidates to select the best ones."
+  },
+  {
+   "chunk": 47,
+   "loc": "para 87",
+   "section": "4. Discussion",
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "The proposed INF metric scored high for major countries or regions consistently shaping health-related BIT provisions. According to this measure, Germany, Canada, and Brazil emerged as the most influential players in defensive, neutral, and offensive health mentions, respectively. These countries wield substantial bargaining power in international investment law and policy, and their innovative approaches to BITs set a path for others to follow. Recognising these countries provides crucial insights into international investment regulations’ direction and sources of influence. Policymakers might benefit from observing these leading nations’ practices and evaluating the potential impact of adopting similar strategies in their BIT negotiations."
+  },
+  {
+   "chunk": 48,
+   "loc": "para 88",
+   "section": "4. Discussion",
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Furthermore, analysing text similarity and INF scores over several periods reveals intriguing trends. This analysis divides the period into 2000 to 2010 and 2011 to 2020. Germany’s sustained influence in defensive health clauses during both periods indicates a consistent approach to health-related provisions. Canada’s ascent to the top spot in neutral health references from 2011 to 2020 demonstrates a shift in the country’s policy focus towards health initiatives during this decade. The rise in offensive health safeguards between the two periods reflects changes in international dynamics and Brazil’s proactive approach to employing BITs to advance a public health agenda. These findings underscore the importance of monitoring and analysing changes in health clauses over time to understand governments’ evolving priorities and potential shifts in IIAs. These findings also highlight an opportunity for qualitative research to explore further the policy processes and political economy dynamics that influence these trends [2]. There may also be important geopolitical and regional dynamics, which could helpfully be explored in future research."
+  },
+  {
+   "chunk": 49,
+   "loc": "para 89",
+   "section": "4. Discussion",
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "The findings from applying the INF metric to BITs mentioning health provision carry significant implications for policymakers and investors. Understanding the evolving roles of health provisions in BITs enables governments to devise more effective IIAs that strike a balance between fostering investment and safeguarding public health [3, 31]. Moreover, policymakers can learn from influential countries or regions, like Germany, Canada, and Brazil, to chart new directions in their BIT negotiations and also further innovate and improve the safeguards for health. Conversely, recognising the shifting landscape of health provisions in BITs can benefit investors. Understanding some countries’ aggressive stances towards health-related investment projects may assist investors in identifying possible opportunities and aligning their investment strategies accordingly."
+  },
+  {
+   "chunk": 50,
+   "loc": "para 90",
+   "section": "5. Conclusion",
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "Our proposed INF measure can effectively identify countries that have played a significant role in clause dissemination within BITs. Our findings can aid policymakers and investors in navigating the complexities of IIAs and their impacts on public health and economic growth. Countries can gain predictive power and strengthen their negotiating positions by utilising their INF scores, leading to more effective and balanced IIAs. Furthermore, our findings offer a deeper look into the dynamics of international economic governance and trade relationships, particularly in promoting investment and safeguarding public health."
+  },
+  {
+   "chunk": 51,
+   "loc": "para 91",
+   "section": "5. Conclusion",
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "While providing a comprehensive snapshot of current BIT patterns, our text similarity analysis also points to areas for further research. This includes exploring how health safeguards are globally disseminated into IIAs, emphasising newly introduced areas such as climate change and environmental agreements. We also recognise the importance of integrating a finer discussion of the geopolitical and economic contexts, especially those influencing BIT practices in the Asia-Pacific region. This region, often at the forefront of public health challenges like tobacco control, provides a critical backdrop for understanding the intersection of public policy and health-related exceptions in BITs. Acknowledging the limitations of our methodology, we suggest that future research should delve into these contextual factors to provide a more comprehensive understanding of BIT practices and their implications."
+  },
+  {
+   "chunk": 52,
+   "loc": "para 92",
+   "section": "5. Conclusion",
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "To conclude, our study contributes to the existing literature by providing a novel method to analyse BITs and paves the way for future investigations. These should blend NLP findings with an in-depth analysis of geopolitical and economic influences, particularly in regions where public policy concerns are deeply intertwined with health-related exceptions in BITs. Such scholarly exploration would enhance our understanding of international investment law and foster a more holistic approach to balancing economic development and public health protection."
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "id": "doi-10-1093-ejil-chad024",
+ "citation": {
+  "authors": [
+   "Bruno Biazatti"
+  ],
+  "year": 2023,
+  "title": "The Future in the Past? The Replication of Existing Treaty Language in the Making of the ILC's Draft Articles on Crimes against Humanity",
+  "venue_or_publisher": "European Journal of International Law, vol. 34 no. 2 (Oxford University Press)",
+  "doi_or_url": "https://doi.org/10.1093/ejil/chad024",
+  "type": "journal article",
+  "peer_reviewed": "yes"
+ },
+ "question": "How far, why and how the International Law Commission relied on past treaty language to produce its Draft Articles on Prevention and Punishment of Crimes against Humanity (DACaH), and what pragmatic and normative considerations motivate or affect such replication.",
+ "data": "The ILC's 'Crimes against Humanity: Table of Relevant Treaty Provisions' (Annex II of the special rapporteur's fourth report addendum), listing instruments the ILC relied on to adopt the DACaH on first reading in 2017; the special rapporteur's four reports; ILC meeting records, annual reports and analytical guides (for a separate timing survey of 26 sets of draft articles); state comments in the UNGA Sixth Committee. Treaty ratification counts as of 9 November 2018. 262 references to instruments in the Table; 15 DACaH provisions.",
+ "method": "Manual, legal-doctrinal assessment, not computational. The author divides the ILC's approach into a filtering mechanism (often used, treaties addressing crimes, widely adhered to) and a merit-based phase, and counts how many instruments the ILC cited per DACaH provision and the universal/regional/non-treaty split and state-party counts of cited treaties. Unit = the DACaH provision (article or paragraph) and the instrument cited for it in the Table. No text-similarity measure, algorithm, word-overlap metric or similarity threshold is used; replication is taken from the ILC's own Table and reports. A separate survey measured months taken for each of 26 draft-article sets (start = appointment of special rapporteur or working group; end = last ILC meeting discussing the draft). No validation of the counts is described. The rest of the article is qualitative argument, with cases such as the Rome Statute policy element and the gender definition.",
+ "definitions": [
+  {
+   "term": "replication of past treaty language",
+   "definition": "Drafters copy and paste wording from previously adopted treaties into the instrument under negotiation, with or without textual alterations.",
+   "quote": "borrow language to be copied and pasted into the draft under negotiation, with or without textual alterations",
+   "page": 2
+  },
+  {
+   "term": "boilerplate",
+   "definition": "Standardized text; term from contract law used by scholars for recurring treaty language in international economic law.",
+   "quote": "‘boilerplate’, the term used in contract law to refer to standardized text",
+   "page": 2
+  },
+  {
+   "term": "ILC filtering mechanism",
+   "definition": "Three requirements for treaty language to be eligible for inclusion: often used, from treaties addressing crimes, from widely adhered-to treaties. The author's two-phase division (filtering, then merit-based decision) is his own analytical construct.",
+   "quote": "(i) whether the treaty language in question was ‘often used’, (ii) whether the borrowed language originated from ‘treaties addressing crimes’ and (iii) whether the relied-upon treaties were ‘widely adhered to’",
+   "page": 8
+  },
+  {
+   "term": "incomplete borrowing (Carstens, cited)",
+   "definition": "Source rule adopted without the corresponding provisions needed to apply or understand it.",
+   "quote": "‘[i]ncomplete borrowing occurs where the source rule has been adopted without corresponding provisions that are necessary to its application or understanding.",
+   "page": 25
+  },
+  {
+   "term": "regional treaty (author's classification)",
+   "definition": "Treaties adopted under regional organizations; the Nuremberg Charter was classed as regional because of its few parties.",
+   "quote": "The term ‘regional’ in this article usually refers to treaties adopted under the auspices of regional organizations.",
+   "page": 11
+  },
+  {
+   "term": "draft articles (counting rule for timing survey)",
+   "definition": "Draft conventions and draft statutes counted as draft articles; draft conclusions, reports and principles excluded; batches delivered together on one topic counted as one (29 sets became 26).",
+   "quote": "The author considered draft conventions and the draft statute as ‘draft articles’ but excluded final outcomes not aimed at becoming binding instruments",
+   "page": 20
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "replication of past treaty language in a provision",
+   "indicator": "Number and type of instruments the ILC listed in its Table of Relevant Treaty Provisions for each DACaH provision (2 to 24 per provision, average 11)",
+   "quote": "The total average was 11 instruments per provision.",
+   "page": 10
+  },
+  {
+   "concept": "'often used' language",
+   "indicator": "Provision derived from multiple instruments with similar wording; provisions based on one to three treaties are treated as weakly 'often used'. No threshold set.",
+   "quote": "with no ex-plicit or precise threshold",
+   "page": 10
+  },
+  {
+   "concept": "influence of a source treaty on the draft",
+   "indicator": "How often the ILC referred to the treaty in the Table (e.g. ICPPED 23 times; top-10 universal treaties 152 of 200 universal mentions)",
+   "quote": "of the 262 times that the ILC referred to an instrument to determine the content of the DACaH in the Table of Relevant Treaty Provisions, it referred to a universal treaty 200 times (76 per cent)",
+   "page": 12
+  },
+  {
+   "concept": "'widely adhered to'",
+   "indicator": "Number of states parties as share of UN membership (average 144 or 75% for universal treaties; 174 or 90% for top 10 excluding ICPPED)",
+   "quote": "the average number of states parties in all universal treaties used by the ILC was 144 (75 per cent of total UN membership)",
+   "page": 12
+  },
+  {
+   "concept": "speed of drafting",
+   "indicator": "Months from appointment of special rapporteur or working group to last ILC meeting discussing the draft",
+   "quote": "the DACaH rank 53 per cent above this average",
+   "page": 21
+  }
+ ],
+ "findings": [
+  {
+   "claim": "The ILC relied heavily on past treaty wording; the special rapporteur said every provision has a direct lineage in existing treaties.",
+   "quote": "‘[e]very provision in the [DACaH] has a direct lineage in existing treaties’",
+   "page": 7
+  },
+  {
+   "claim": "The ILC applied the 'often used' criterion inconsistently; Article 2 (definition) rested on a single Rome Statute provision, Article 12(3) on one ICPPED provision.",
+   "quote": "The ILC applied the ‘often used’ requirement of its filtering mechanism with limited consistency.",
+   "page": 9
+  },
+  {
+   "claim": "Universal treaties dominated the sources (76% of references; regional 17%; non-treaty instruments 7%).",
+   "quote": "it referred to a universal treaty 200 times (76 per cent), to a regional treaty 44 times (17 per cent) and to a non-treaty instrument 18 times (7 per cent)",
+   "page": 12
+  },
+  {
+   "claim": "Past language was also used to reject proposals by states that could not be found in earlier treaties.",
+   "quote": "the ILC rejected altogether numerous proposals by states since these suggestions did not reflect the language used in treaties addressing crimes",
+   "page": 7
+  },
+  {
+   "claim": "Replication can transfer both support and opposition from the source treaty to the new text.",
+   "quote": "the use of previous language might act as a bridge to transfer the support and the opposition regarding the treaty whose wording is being borrowed",
+   "page": 22
+  },
+  {
+   "claim": "Replication can become uncritical copy and paste that carries over known ambiguities, e.g. the Rome Statute 'policy' element.",
+   "quote": "the replication of past language is transformed into an uncritical and dysfunctional exercise of copy and paste",
+   "page": 24
+  },
+  {
+   "claim": "The DACaH took longer than average to produce, despite reuse of past language.",
+   "quote": "the DACaH rank 53 per cent above this average",
+   "page": 21
+  }
+ ],
+ "limitations": [
+  {
+   "point": "The Table of Relevant Treaty Provisions, the main data source, is not exhaustive, so counts are an overall picture only.",
+   "stated_by_authors": true,
+   "quote": "not ‘meant to be an exhaustive list of the treaties referred to by the Commission’",
+   "page": 8
+  },
+  {
+   "point": "The division of the ILC's approach into two phases is the author's analytical device; the ILC did not apply it rigorously or expressly.",
+   "stated_by_authors": true,
+   "quote": "The author established this division for analytical purposes",
+   "page": 8
+  },
+  {
+   "point": "The ILC gave no explicit criteria for 'often used' or 'widely adhered to', so the study cannot test replication against a fixed threshold.",
+   "stated_by_authors": true,
+   "quote": "the Commission did not provide much abstract reasoning on these selection requirements",
+   "page": 8
+  },
+  {
+   "point": "Replicating wording alone may not carry over the intended meaning (incomplete borrowing, revisions, poor drafting, opaque travaux).",
+   "stated_by_authors": true,
+   "quote": "reproducing past language alone may not be enough to ensure the replication of a desired interpretation or meaning",
+   "page": 25
+  },
+  {
+   "point": "Reuse is measured from the drafters' own citations, not from comparing the text of the draft with the source treaties. The article reports no textual comparison or similarity measure and no validation. This is the reader's observation; the authors do not state it as a limitation.",
+   "stated_by_authors": false,
+   "quote": null,
+   "page": null
+  },
+  {
+   "point": "The timing survey excludes non-binding outcomes and counts batches as one, to avoid different political and legal considerations.",
+   "stated_by_authors": true,
+   "quote": "This limitation was made due to the distinct political and legal considerations",
+   "page": 20
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "Crimes against Humanity: Table of Relevant Treaty Provisions (Annex II, Fourth Report Addendum, UN Doc. A/CN.4/725/Add.1)",
+   "what_it_is": "ILC list of treaties and instruments mapped to each DACaH provision; the author's main dataset.",
+   "page": 8
+  },
+  {
+   "name": "ILC meeting records, annual reports and analytical guides (legal.un.org/ilc)",
+   "what_it_is": "Source for the timing survey of 26 sets of draft articles.",
+   "page": 20
+  },
+  {
+   "name": "UNGA Sixth Committee comments and observations by states on the DACaH",
+   "what_it_is": "State positions on draft wording (e.g. gender definition), used qualitatively.",
+   "page": 31
+  }
+ ],
+ "relevant_to": [
+  "Q1",
+  "method: tracing text between drafts"
+ ],
+ "pages_read": "Chunk file coverage note: selected by code: 31 of 216 passages, 3980 of 22504 words, from pages 1-2, 6, 8, 10-13, 17-18, 20-22, 24-26, 31, 38 of 41; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: similar, threshold, verbatim, identical, software, algorithm, compar, coded, coding, methodolog, empirical, limitation, defin, unit. I then read the full-text passages for pages 7-10 (method and filtering mechanism, Figure 1 text), 22 (support for the treaty), and pages 29-31 (footnotes on verbatim wording and modifications). The search found no text-similarity method, algorithm, similarity threshold or validation step. Page numbers for Figure 1 text, p.22 and p.31 are as printed in the full-text file and the chunk file.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

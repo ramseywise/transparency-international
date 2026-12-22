@@ -1,0 +1,201 @@
+{
+ "id": "doi-10-1177-0192512120953530",
+ "citation": {
+  "authors": [
+   "Paula Castro"
+  ],
+  "year": 2020,
+  "title": "National interests and coalition positions on climate change: A text-based analysis",
+  "venue_or_publisher": "International Political Science Review (author's accepted manuscript, post-print)",
+  "doi_or_url": "https://doi.org/10.1177/0192512120953530",
+  "type": "journal article",
+  "peer_reviewed": "yes"
+ },
+ "question": "To what extent do coalitions in the UNFCCC negotiations represent the national preferences of their members, and does this contribute to disproportionate policy responses? Case: the Like-Minded Developing Countries (LMDC).",
+ "data": "A new corpus of 222 written position statements (submissions) sent to the UNFCCC by LMDC, its member countries and subgroups of members, 2013-2018. English-language, machine-readable submissions to six UNFCCC negotiation bodies, downloaded from the UNFCCC website. Duplicates were removed. LMDC membership was compiled from three sources: submissions that list members, submissions delivered on behalf of the group, and ENB summaries. Data and code are on the author's Harvard Dataverse (p.30).",
+ "method": "Descriptive count of submissions by LMDC versus individual members (70 LMDC; 152 by members or subgroups). Then a structural topic model (STM, unsupervised) estimated on 50-word chunks of text. 22 models were run with 15 to 40 topics, chosen by fit statistics and qualitative checks. Topic prevalence (share of words per topic) shows which issues LMDC and its members emphasise. Topics were hand-labelled and compared with agenda items hand-coded from the calls for submissions. Three hypotheses (H1-H3) on heterogeneous coalitions favouring their strongest members. Power is proxied by country size and income. Close reading of submissions on vulnerability and REDD.",
+ "definitions": [
+  {
+   "term": "coalitions",
+   "definition": "Sets of parties who coordinate explicitly among themselves and defend the same position (quoting Odell 2013).",
+   "quote": "Coalitions, defined as sets ‘of parties who coordinate explicitly among themselves and defend the same position’ (Odell, 2013: 386)",
+   "page": 2
+  },
+  {
+   "term": "disproportionate policy responses",
+   "definition": "Policy responses with a lack of fit between costs and benefits or between means and ends, meaning over- or under-reaction (after Maor et al. 2017).",
+   "quote": "Disproportionate policy responses as those with a lack of fit between their costs and benefits or their means and ends, implying policy over- or under-reactions",
+   "page": 2
+  },
+  {
+   "term": "coalition functions",
+   "definition": "Coalitions reduce complexity and increase members' negotiating power.",
+   "quote": "they reduce complexity by lowering the number of relevant actors and by highlighting common interests and positions.",
+   "page": 2
+  },
+  {
+   "term": "negotiation position",
+   "definition": "A position is not a clean statement of preferred outcome. It can reflect strategy such as exaggeration or lobbying for a second-best outcome.",
+   "quote": "Their negotiation positions are never a clean revelation of their preferred outcome",
+   "page": 5
+  },
+  {
+   "term": "LMDC core and peripheral members (operational)",
+   "definition": "Core: countries that actively represented the coalition at least once. Peripheral: listed as members at least once but never recorded as representing it.",
+   "quote": "This results in a list of 20 core members, which have actively represented the coalition at least once.",
+   "page": 8
+  },
+  {
+   "term": "coalition representativeness (operational)",
+   "definition": "Whether a coalition submission carries the topics its members emphasise individually, judged by topic prevalence.",
+   "quote": "I use topic prevalence (the share of words attributable to each topic in a document) to identify the issues that LMDC and its members focus on in their submissions.",
+   "page": 12
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "fossil fuel interest of a state (economic dependence)",
+   "indicator": "Economies strongly dependent on fossil fuels or high-emission industries are expected to oppose strong mitigation. Oil-dependent economies are identified by naming them (Saudi Arabia, Iran, Algeria, Venezuela, plus Iraq, Qatar, Kuwait) and by OPEC membership (9 OPEC members in LMDC). No quantitative indicator is given in the passages read.",
+   "quote": "economies that are strongly dependent on fossil fuels or on high-emissions industries are opposed to strong mitigation measures.",
+   "page": 5
+  },
+  {
+   "concept": "obstruction by states",
+   "indicator": "Obstruction is attributed from the literature (Depledge 2008), not coded. States with a strong fossil fuel lobby are said to seek to obstruct a strong deal and stress the economic effects of climate policy. Led by Saudi Arabia, oil-dependent states are said to slow the negotiation and press for response measures.",
+   "quote": "internationally they will seek to obstruct a strong deal, while emphasizing the adverse effect of climate policies on their economies (Depledge, 2008).",
+   "page": 5
+  },
+  {
+   "concept": "coalition membership and who leads or speaks for a group",
+   "indicator": "Mentions in submissions listing members, submissions delivered on behalf of the group by one member, and ENB records of who speaks for the group. Countries are ranked by frequency of mention (Figure 1).",
+   "quote": "the summaries of the UNFCCC negotiations published by the International Institute for Sustainable Development in its Earth Negotiations Bulletins (ENBs) also usually record who speaks on behalf of the group.",
+   "page": 8
+  },
+  {
+   "concept": "country power in climate negotiations",
+   "indicator": "Income (capacity to hire specialised staff) and size of population, economy or emissions. Vulnerability and delegation expertise are named but not used. The study relies mainly on size and income.",
+   "quote": "I therefore rely mainly on country size and income to discuss the role of power.",
+   "page": 11
+  },
+  {
+   "concept": "issues a country or coalition cares about (position/priority)",
+   "indicator": "Topic prevalence from a structural topic model on written submissions. Coalition silence on a topic together with many individual member submissions is read as no common coalition position.",
+   "quote": "In the first case, this suggests that the coalition has not reached a common position and therefore individual members with a stake on those issues express their views individually",
+   "page": 14
+  }
+ ],
+ "findings": [
+  {
+   "claim": "LMDC is large and heterogeneous, combining China and India, oil-dependent OPEC states, and poorer or vulnerable states. Its membership is opaque and fluid.",
+   "quote": "The oil-dependent economies, quite strongly represented in LMDC with 9 OPEC members participating in the coalition, have the most to lose from a strong climate agreement.",
+   "page": 9
+  },
+  {
+   "claim": "Authors' expectation: oil-dependent states and China and India will use LMDC to project their domestic preferences. This is stated as an expectation before the analysis.",
+   "quote": "I therefore expect that particularly these countries will be successful in using the LMDC to project their domestic preferences towards the international level.",
+   "page": 9
+  },
+  {
+   "claim": "Heterogeneous coalitions are expected to reflect the preferences of their strongest members, at the expense of the weakest. This is a theoretical expectation.",
+   "quote": "the increase in bargaining power gained by joining a coalition may come at a price, particularly for the weakest members of the coalition which are less likely to make their preferences prevail.",
+   "page": 6
+  },
+  {
+   "claim": "Contrary to expectation, LMDC speaks with one voice on many topics, including core Paris topics. It is quiet on topics important to weaker members (adaptation, vulnerability, deforestation, gender), where those members submit individually.",
+   "quote": "Against my expectations, LMDC seems to be able to speak with a unified voice on a large range of topics, including those at the heart of the Paris negotiations.",
+   "page": 16
+  },
+  {
+   "claim": "On REDD the coalition has no common position. All 12 REDD submissions came from individual members, with divergent views (Bolivia's JMAM versus others).",
+   "quote": "12 submissions were made on REDD; all of them by individual LMDC members.",
+   "page": 15
+  },
+  {
+   "claim": "Authors conclude that the evidence supports H1-H3. Coalitions give more weight to the preferences of their strongest members.",
+   "quote": "As coalitions systematically give more weight to the positions and preferences of their strongest members",
+   "page": 16
+  },
+  {
+   "claim": "Members leave when domestic politics change. The Philippines left in 2014 and Argentina in 2015.",
+   "quote": "Two LMDC members have publicly left the group.",
+   "page": 9
+  },
+  {
+   "claim": "Count of submissions: LMDC produced 70, individual members or subgroups 152.",
+   "quote": "LMDC has been quite active in producing written submissions since it was created (70 documents).",
+   "page": 12
+  }
+ ],
+ "limitations": [
+  {
+   "point": "Reverse causality: countries join coalitions they already agree with, so representation of members' views is hard to separate from self-selection.",
+   "stated_by_authors": true,
+   "quote": "it is very difficult to disentangle the extent to which coalitions represent the views of their members from the extent to which countries join coalitions with which they already agree",
+   "page": 7
+  },
+  {
+   "point": "Weaker members may submit less because of limited resources. The author restricts the analysis to weak members already active before the coalition formed.",
+   "stated_by_authors": true,
+   "quote": "weaker countries might on average be less capable of producing written submissions, given their resource limitations.",
+   "page": 10
+  },
+  {
+   "point": "Power is measured only by size and income. Other dimensions (vulnerability, delegation expertise) are left out, and the author calls the study exploratory.",
+   "stated_by_authors": true,
+   "quote": "For an exploratory study such as this it is not possible to consider all of these elements.",
+   "page": 11
+  },
+  {
+   "point": "The study uses written submissions only. Internal coalition decision-making is a black box, and other actors (other coalitions, corporations, NGOs) are not analysed.",
+   "stated_by_authors": true,
+   "quote": "making is challenging, as it resembles a black box, where documentary evidence on their internal planning is not publicly available",
+   "page": 4
+  },
+  {
+   "point": "Submissions are not random. They follow calls for views, some of them broad, so the agenda shapes topic coverage. Only English-language, machine-readable texts are included.",
+   "stated_by_authors": true,
+   "quote": "The agenda items covered by the submissions are therefore not random, but follow the progress of the discussions.",
+   "page": 10
+  },
+  {
+   "point": "LMDC membership is unclear and varies across sources (20 core members here, 13 in Blaxekjær et al., about 15 in Hirsch).",
+   "stated_by_authors": true,
+   "quote": "LMDC is a rather large and very heterogeneous group, whose membership is not fully transparent and seems to be fluid.",
+   "page": 8
+  },
+  {
+   "point": "The source does not analyse decision text, consensus or objection, brackets, or bargaining success against final outcomes. It tracks positions in submissions only. This is my observation, not an author statement.",
+   "stated_by_authors": false,
+   "quote": "",
+   "page": null
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "LMDC submissions corpus (222 documents, 2013-2018)",
+   "what_it_is": "Written position statements by LMDC and members, from the UNFCCC website. Data and code at Paula Castro's Harvard Dataverse (https://dataverse.harvard.edu/dataverse/paulacastro).",
+   "page": 30
+  },
+  {
+   "name": "LMDC membership list (Figure 1) and Blaxekjær et al. (in press) list",
+   "what_it_is": "Countries mentioned as LMDC members or speakers, built from submissions and ENBs. Footnote 3 gives a 41-country list from Blaxekjær et al.",
+   "page": 17
+  },
+  {
+   "name": "Supplementary File, Appendices A and B",
+   "what_it_is": "Corpus details, STM pre-processing, topic list, and STM topics versus hand-coded agenda items.",
+   "page": 27
+  }
+ ],
+ "relevant_to": [
+  "Q2",
+  "Q3"
+ ],
+ "pages_read": "Chunk file coverage note: 'selected by code: 44 of 147 passages, 4000 of 12186 words, from pages 1-14, 16-18, 20, 24, 27, 30-32, 35-36 of 36; chosen for definitions, indicators, method, findings and limitations; the rest was not read'. I searched the full text for: defin, consensus, obstruct, fossil, success, proxy, indicator, limitation, brackets, ENB, Bulletin, oil-dependent, veto, block, OPEC, Saudi. I then read in full the passages on pages 5-9 (domestic preferences, role of coalitions, hypotheses, LMDC case), page 10 (data), and pages 15-17 (REDD, conclusions, notes). The words consensus (domestic sense only, p.16), brackets and veto do not appear in a sense relevant to the study. I did not read the appendix pages 27-36 beyond the chunk file.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

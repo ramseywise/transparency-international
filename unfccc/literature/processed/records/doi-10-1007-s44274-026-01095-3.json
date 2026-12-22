@@ -1,0 +1,176 @@
+{
+  "id": "doi-10-1007-s44274-026-01095-3",
+  "citation": {
+    "authors": [
+      "Liu, M."
+    ],
+    "year": 2026,
+    "title": "Membership-linked issue specialization within the G77 in UN climate negotiations",
+    "venue_or_publisher": "Discover Environment 4, 537",
+    "doi_or_url": "https://doi.org/10.1007/s44274-026-01095-3",
+    "type": "journal article (open access)",
+    "peer_reviewed": "yes"
+  },
+  "question": "How public intervention activity linked to overlapping subgroup memberships within the G77 is distributed across six UNFCCC policy areas (finance, adaptation, loss and damage, mitigation, response measures, carbon markets), and which coalition families are relatively specialised in which issue.",
+  "data": "SWISSUbase dataset 2719 v2.0 (machine-coded Earth Negotiations Bulletin data, Castro et al. 2025), created 23 Jan 2026. 201 ENB reports, 46 meetings, 2010-2025. 40,425 of 63,962 intervention rows kept after filters; focal sample 2,179 topic-expanded rows (weight 1,824.0). Eight subgroups cover 97.49% of weighted activity.",
+  "method": "Country interventions in ENB reports are linked to eligible subgroup memberships. Each country's topic weight is split equally across its eligible memberships (fractional projection). Eight groups are placed in three families. A location quotient (LQ) compares a family's share within an issue to its share across all six issues. The paper also reports an effective number of families (inverse Herfindahl index). Uncertainty comes from a cluster bootstrap over meetings (1,000 replicates). Four sensitivity checks: post-2012 sample, AILAC moved to the vulnerability family, BASIC as a separate family, and direct group statements instead of the projection.",
+  "definitions": [
+    {
+      "term": "Location quotient (LQ)",
+      "definition": "A family's within-issue share of interventions divided by its overall share across the six issues. LQ above 1 means relative concentration; 1 means proportional.",
+      "quote": "An LQ above 1 indicates that the issue occupies an unusually large place in that family's observed activity, relative to its overall share across the six issues.",
+      "page": "2.2 Relative attention across policy areas"
+    },
+    {
+      "term": "Estimand (membership-linked public activity)",
+      "definition": "The distribution of public statements attributed to countries, linked to their coalition memberships. It is not authorization or policy influence.",
+      "quote": "The estimand is the distribution of membership-linked public activity across policy areas. Authorization and policy influence are separate institutional outcomes.",
+      "page": "2.3 Estimand and interpretive scope"
+    },
+    {
+      "term": "Three coalition families",
+      "definition": "Vulnerability: AOSIS, LDCs, CVF. Regional and issue-specific: African Group, AILAC. Defensive-developmentalist: LMDC, BASIC, OPEC.",
+      "quote": "The defensive-developmentalist family includes the Like-Minded Developing Countries (LMDCs), BASIC (Brazil, South Africa, India, and China), and the Organization of the Petroleum Exporting Countries (OPEC).",
+      "page": "2.1 The G77 and overlapping negotiating groups"
+    },
+    {
+      "term": "Response measures",
+      "definition": "The social and economic consequences of climate policies, including effects on economies dependent on fossil-fuel production and trade.",
+      "quote": "Response measures concern the social and economic consequences of climate policies, including effects on economies dependent on fossil-fuel production and trade.",
+      "page": "2.2 Relative attention across policy areas"
+    },
+    {
+      "term": "Effective number of families",
+      "definition": "Inverse Herfindahl index of the three within-issue family shares, ranging from 1 to 3.",
+      "quote": "The effective number of families is the inverse Herfindahl index of the three within-issue family shares.",
+      "page": "3.3 Location quotient and concentration measures"
+    },
+    {
+      "term": "Other policy areas (finance, adaptation, loss and damage, mitigation, carbon markets)",
+      "definition": "Treated as institutional categories of the UNFCCC agenda, each defined in one sentence.",
+      "quote": "The six policy areas are institutional categories in the UNFCCC agenda [9].",
+      "page": "2.2 Relative attention across policy areas"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Group activity or attention on an issue",
+      "indicator": "Count of ENB-reported country interventions with a topic label, fractionally projected onto the country's eligible subgroup memberships",
+      "quote": "Its topic weight is divided equally across those memberships.",
+      "page": "3.2 Membership projection and coalition families"
+    },
+    {
+      "concept": "Group membership over time",
+      "indicator": "Release-time membership list combined with a group start-year gate (AILAC from 2012)",
+      "quote": "The map defines the period in which each selected group is eligible to receive projected activity.",
+      "page": "3.2 Membership projection and coalition families"
+    },
+    {
+      "concept": "Group position or bargaining orientation (defensive-developmentalist family)",
+      "indicator": "Family label from recurring bargaining orientations and observed memberships, not from measured positions",
+      "quote": "The three-family classification summarizes recurring bargaining orientations.",
+      "page": "6 Limitations"
+    },
+    {
+      "concept": "Group-authorized speech",
+      "indicator": "Direct statements attributed to negotiating groups, kept as a separate actor unit",
+      "quote": "The main analysis keeps country and group statements separate because they represent different actor units.",
+      "page": "3.1 Source data and sample flow"
+    },
+    {
+      "concept": "Fossil-fuel interest of a group",
+      "indicator": "OPEC membership, with response measures (fossil-dependent economies) as the issue; OPEC's response-measures LQ is 2.50",
+      "quote": "In response measures, OPEC is most concentrated (2.50), LMDC memberships are above proportional (1.19), and BASIC is below proportional (0.68).",
+      "page": "4.2 Subgroup patterns"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Vulnerability memberships are most specialised in loss and damage (49.4% of activity, LQ 1.74), and the result holds in every sensitivity check.",
+      "quote": "Vulnerability memberships account for 49.4% of projected activity in that issue and have an LQ of 1.74 (95% CI [1.34, 2.37]).",
+      "page": "4.1"
+    },
+    {
+      "claim": "Defensive-developmentalist memberships (LMDC, BASIC, OPEC) supply most mitigation activity (64.0%) but are only slightly specialised (LQ 1.07).",
+      "quote": "Defensive-developmentalist memberships account for 64.0% of mitigation activity, the largest absolute share. Their LQ is 1.07 ([1.02, 1.13]).",
+      "page": "4.1"
+    },
+    {
+      "claim": "OPEC is the most concentrated subgroup on response measures (LQ 2.50) and below proportional on mitigation (0.86). The response-measures leader changes across specifications.",
+      "quote": "The leading family for response measures changes across the post-2012 and direct-group specifications.",
+      "page": "4.3"
+    },
+    {
+      "claim": "Finance is led in the full period by regional and issue-specific memberships (LQ 1.37), but becomes about proportional after 2012. Carbon markets are about proportional.",
+      "quote": "The post-2012 finance distribution is therefore approximately proportional across the leading families.",
+      "page": "4.1"
+    },
+    {
+      "claim": "Activity within the G77 is unevenly structured by issue. The G77 chair's umbrella coordination coexists with subgroup and country interventions. The paper says its data cannot show cohesion or agreement.",
+      "quote": "The public record documents the coexistence of differentiated issue activity and continuing umbrella coordination; member agreement and cohesion require internal evidence.",
+      "page": "5 Discussion"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "ENB is a compressed, selective record of public interventions, so the patterns describe reported activity only.",
+      "stated_by_authors": true,
+      "quote": "ENB reports compress negotiations and provide a selective record of public interventions.",
+      "page": "6 Limitations"
+    },
+    {
+      "point": "Memberships are a release-time snapshot with start-year gates. Historical accessions, withdrawals and LDC graduations cannot be reconstructed.",
+      "stated_by_authors": true,
+      "quote": "A fully historical archive would be needed to reconstruct country-level accessions, withdrawals, and LDC graduations.",
+      "page": "6 Limitations"
+    },
+    {
+      "point": "Equal weighting across memberships and a three-family grouping are simplifications. Topic weights overlap across issues.",
+      "stated_by_authors": true,
+      "quote": "Fractional projection assigns equal weight to each eligible membership and identifies associations between country activity and eligible affiliations.",
+      "page": "6 Limitations"
+    },
+    {
+      "point": "Machine-coded opposition events are substantially under-detected, so the paper does not use opposition ratios.",
+      "stated_by_authors": true,
+      "quote": "Validation identifies substantial under-detection of opposition events [3].",
+      "page": "3.4"
+    },
+    {
+      "point": "The paper measures activity, not influence, authorization or bargaining outcomes. Intervals are pointwise with no familywise adjustment. Code is available only on request.",
+      "stated_by_authors": true,
+      "quote": "Simultaneous inference across cells would require a familywise adjustment.",
+      "page": "3.4"
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Participation, Cooperation and Conflict in UN Climate Negotiations, v2.0 (SWISSUbase 2719)",
+      "what_it_is": "Machine-coded ENB interventions, cooperation and opposition events, and a country-to-group membership list. DOI https://doi.org/10.48573/hv8v-8921; canonical DOI https://doi.org/10.48573/ycjn-zs13. Companion paper: Castro, Kristof, Kammerer and Cogne 2025, Sci Data 12:2011.",
+      "page": "Data availability"
+    },
+    {
+      "name": "UNFCCC Party groupings page",
+      "what_it_is": "unfccc.int/fr/node/11056, cited for groups",
+      "page": "References"
+    },
+    {
+      "name": "Cited background works",
+      "what_it_is": "Vihma et al. 2011 (G77 solidarity); Klöck et al. (eds) 2021, Coalitions in the climate change negotiations; Castro 2021 (text-based national interests and coalition positions); Castro and Kammerer 2021 (differential treatment)",
+      "page": "References"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3",
+    "method"
+  ],
+  "pages_read": "Chunk file coverage.note: selected by code: 43 of 59 passages, 3694 of 4454 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I searched the full text (unfccc/literature/processed/text/doi-10-1007-s44274-026-01095-3.json) for: defin, consensus, oil, OPEC, limitation, proxy, indicator. The matches fell in passages already read (the definition, OPEC and limitation passages). I read no further passages. There was no match for 'consensus' (the paper does not discuss consensus, blocking or objection) or for oil exporters as a term. The Online Resource 1 supplement and Figure and Table contents were not available in the text.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

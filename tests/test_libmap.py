@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from libmap.graph import MULTI, UNKNOWN, build, topic, write
+from libmap.graph import MULTI, UNKNOWN, build, clip, items, link, oa_pdf, topic, write
 from libmap.topics import UNPLACED, clusters, place
 from rag import paths
 
@@ -29,7 +29,8 @@ def make_library(base: Path, study: str, sources: dict, cfg: dict | None = None)
             f.write(json.dumps({"id": i, **fields}) + "\n")
             (lib / paths.RECORDS / f"{i}.json").write_text(json.dumps(
                 {"citation": {"title": f"Title {i}", "year": 2020}, "question": f"asks {i}",
-                 "definitions": [{"term": "lobbying"}]}))
+                 "definitions": [{"term": "lobbying"}], "method": f"method {i}",
+                 "findings": [{"claim": f"claim {i}", "page": 3}, "plain claim"]}))
             for _ in range(2):
                 rows.append({"source_id": i, "title": f"t {i}", "text": "lobbying text"})
                 vecs.append(v)
@@ -75,7 +76,8 @@ def test_clusters_largest_first():
 
 def two_studies(base: Path) -> None:
     make_library(base, "alpha", {
-        "a1": ([1, 0, 0], {"question": "Q1", "source_type": "academic"}),
+        "a1": ([1, 0, 0], {"question": "Q1", "source_type": "academic", "open_access": {
+            "copies": [{"pdf": None, "landing": "https://x.org"}, {"pdf": "https://x.org/a1.pdf"}]}}),
         "a2": ([0.9, 0.1, 0], {"question": "Q1, Q2", "found_via": ["a1 (references)"]}),
         "a3": ([0, 1, 0], {"question": "method", "found_via": ["lead researcher"]}),
     }, {"name": "Alpha", "questions": {"Q1": "q one", "Q2": "q two", "method": "Method"},
@@ -125,3 +127,64 @@ def test_write_page_and_graph(tmp_path):
     G = json.loads((tmp_path / "out" / "graph.json").read_text())
     assert len(G["nodes"]) == 5
     assert "graph.json" in (tmp_path / "out" / "index.html").read_text()
+
+
+def test_clip():
+    assert clip("  a\n b  ", 10) == "a b"
+    assert clip("abcdefghij", 5) == "abcd…" and clip(None, 5) == ""
+
+
+def test_items_takes_dicts_and_strings_and_caps():
+    rows = [{"claim": "one", "page": 2}, "two", {"claim": ""}, {"claim": "four"}]
+    assert items(rows, "claim", 10, 50) == [
+        {"text": "one", "page": 2}, {"text": "two", "page": None}, {"text": "four", "page": None}]
+    assert len(items(rows, "claim", 1, 50)) == 1 and items(None, "claim", 3, 50) == []
+
+
+@pytest.mark.parametrize("row,expected", [
+    ({}, None),
+    ({"open_access": None}, None),
+    ({"open_access": "yes"}, None),
+    ({"open_access": {"copies": [{"pdf": None}, {"pdf": "https://p.pdf"}]}}, "https://p.pdf"),
+    ({"open_access": {"copies": [{"pdf": "https://pub.pdf", "version": "publishedVersion"},
+                                 {"pdf": "https://repo.pdf", "version": "acceptedVersion"}]}},
+     "https://repo.pdf"),
+])
+def test_oa_pdf(row, expected):
+    assert oa_pdf(row) == expected
+
+
+def test_build_carries_record_detail(tmp_path):
+    two_studies(tmp_path)
+    by = {n["id"]: n for n in build(tmp_path, k=1)["nodes"]}
+    assert by["a1"]["method"] == "method a1" and by["a1"]["nfindings"] == 2
+    assert by["a1"]["findings"][0] == {"text": "claim a1", "page": 3}
+    assert by["a1"]["pdf"] == "https://x.org/a1.pdf" and by["a2"]["pdf"] is None
+    assert by["a1"]["limitations"] == [] and by["a1"]["data"] == ""
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("https://doi.org/10.1/x", "https://doi.org/10.1/x"),
+    ("https://a.org/p; also https://b.org", "https://a.org/p"),
+    ("doi:10.1016/j.eiar.2006.12.001", "https://doi.org/10.1016/j.eiar.2006.12.001"),
+    ("10.1002/wcc.497 (taken from the source id)", "https://doi.org/10.1002/wcc.497"),
+    ("10.1080/0707.25; https://shs.hal.science/h", "https://doi.org/10.1080/0707.25"),
+    ("arXiv:2307.13106v1", "https://arxiv.org/abs/2307.13106v1"),
+    ("www.u4.no/r/BR2505", "https://www.u4.no/r/BR2505"),
+    ("climateintegrity.org/big-oil-lies-report", "https://climateintegrity.org/big-oil-lies-report"),
+    ("PII: S0195-9255(00)00036-6 (DOI not printed in text)", None),
+    ("ISBN 978-3-96076-292-8", None),
+    (None, None),
+])
+def test_link(raw, expected):
+    assert link(raw) == expected
+
+
+def test_build_only_read_drops_unread_before_neighbours(tmp_path):
+    two_studies(tmp_path)
+    (paths.library("alpha", tmp_path) / paths.RECORDS / "a2.json").unlink()
+    full, part = build(tmp_path, k=1), build(tmp_path, k=1, only_read=True)
+    assert "a2" in {n["id"] for n in full["nodes"]}
+    assert {n["id"] for n in part["nodes"]} == {"a1", "a3", "b1", "b2"}
+    assert all("a2" not in (e["source"], e["target"]) for e in part["edges"])
+    assert part["meta"]["only_read"] and part["meta"]["studies"]["alpha"]["sources"] == 2

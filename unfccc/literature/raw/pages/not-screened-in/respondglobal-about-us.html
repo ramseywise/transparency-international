@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+    <meta http-equiv="cleartype" content="on" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://respondglobal.com/wp-content/themes/respond-global/dist/images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://respondglobal.com/wp-content/themes/respond-global/dist/images/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://respondglobal.com/wp-content/themes/respond-global/dist/images/favicons/favicon-16x16.png">
+    <link rel="manifest" href="https://respondglobal.com/wp-content/themes/respond-global/dist/images/favicons/site.webmanifest">
+    <link rel="mask-icon" href="https://respondglobal.com/wp-content/themes/respond-global/dist/images/favicons/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="theme-color" content="#ffffff">
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO Premium plugin v29.0 (Yoast SEO v29.0) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>About us - Respond Global</title>
+	<meta name="description" content="We seek to empower others to plan, prepare, respond, and recover in times of disasters and crises in health, with experience where it counts." />
+	<link rel="canonical" href="https://respondglobal.com/about-us/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="About us - Experience where it counts" />
+	<meta property="og:description" content="We seek to empower others to plan, prepare, respond, and recover in times of disasters and crises in health, with experience where it counts." />
+	<meta property="og:url" content="https://respondglobal.com/about-us/" />
+	<meta property="og:site_name" content="Respond Global" />
+	<meta property="article:publisher" content="https://www.facebook.com/respondglobal" />
+	<meta property="article:modified_time" content="2026-11-02T00:23:07+00:00" />
+	<meta property="og:image" content="https://respondglobal.com/wp-content/uploads/2023/02/traning.jpg" />
+	<meta property="og:image:width" content="200" />
+	<meta property="og:image:height" content="200" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="About us - Experience where it counts" />
+	<meta name="twitter:image" content="https://respondglobal.com/wp-content/uploads/2023/02/ian14.jpg" />
+	<meta name="twitter:site" content="@global_respond" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/respondglobal.com\/about-us\/","url":"https:\/\/respondglobal.com\/about-us\/","name":"About us - Respond Global","isPartOf":{"@id":"https:\/\/respondglobal.com\/#website"},"datePublished":"2021-03-11T03:13:15+00:00","dateModified":"2026-11-02T00:23:07+00:00","description":"We seek to empower others to plan, prepare, respond, and recover in times of disasters and crises in health, with experience where it counts.","breadcrumb":{"@id":"https:\/\/respondglobal.com\/about-us\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/respondglobal.com\/about-us\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/respondglobal.com\/about-us\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/respondglobal.com\/"},{"@type":"ListItem","position":2,"name":"About us"}]},{"@type":"WebSite","@id":"https:\/\/respondglobal.com\/#website","url":"https:\/\/respondglobal.com\/","name":"Respond Global","description":"","publisher":{"@id":"https:\/\/respondglobal.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/respondglobal.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/respondglobal.com\/#organization","name":"Respond Global","url":"https:\/\/respondglobal.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/respondglobal.com\/#\/schema\/logo\/image\/","url":"https:\/\/respondglobal.com\/wp-content\/uploads\/2021\/03\/logo-mobile.png","contentUrl":"https:\/\/respondglobal.com\/wp-content\/uploads\/2021\/03\/logo-mobile.png","width":198,"height":80,"caption":"Respond Global"},"image":{"@id":"https:\/\/respondglobal.com\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.facebook.com\/respondglobal","https:\/\/x.com\/global_respond","https:\/\/www.linkedin.com\/company\/respondglobal","https:\/\/www.instagram.com\/respondglobal\/","https:\/\/www.youtube.com\/@respondglobal9315"],"description":"We provide practical and internationally proven health emergency, disaster management, and health recruitment solutions, that are scalable, adaptable, and fit for purpose.","email":"info@respondglobal.com","telephone":"+61 7 5343 1940","legalName":"Respond Global Pty. Ltd.","foundingDate":"2020-01-01","numberOfEmployees":{"@type":"QuantitativeValue","minValue":"11","maxValue":"50"}}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://respondglobal.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frespondglobal.com%2Fabout-us%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://respondglobal.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Frespondglobal.com%2Fabout-us%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='sod_base_fontello-css' href='https://respondglobal.com/wp-content/themes/respond-global/dist/css/fontello.css?ver=684' media='' />
+<link rel='stylesheet' id='sod_base_style-css' href='https://respondglobal.com/wp-content/themes/respond-global/dist/css/main.css?ver=684' media='all' />
+<script id="jquery-core-js" src="https://respondglobal.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://respondglobal.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel="https://api.w.org/" href="https://respondglobal.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://respondglobal.com/wp-json/wp/v2/pages/90" />			<!-- DO NOT COPY THIS SNIPPET! Start of Page Analytics Tracking for HubSpot WordPress plugin v11.3.85-->
+			<script class="hsq-set-content-id" data-content-id="standard-page">
+				var _hsq = _hsq || [];
+				_hsq.push(["setContentType", "standard-page"]);
+			</script>
+			<!-- DO NOT COPY THIS SNIPPET! End of Page Analytics Tracking for HubSpot WordPress plugin -->
+			<meta name="google-site-verification" content="piIQ67gilDF-QUXba14DILEx2aknT4vmfZk1eTs1B7o" />
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-159150960-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-159150960-1');
+</script>
+
+<!-- Google tag (gtag.js) --> <script async src=https://www.googletagmanager.com/gtag/js?id=G-CF8YX58PDJ></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-CF8YX58PDJ'); </script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1057479319501609');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1057479319501609&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --></head>
+<body class="c-page-theme--yellow">
+
+    <div class="c-site-header">
+        <div class="c-skiplinks initial">
+    <div class="c-skiplinks__container o-wrapper">
+        <span class="c-skiplinks__label" 
+            id="c-skiplinks__label">
+            Skip to:
+        </span>
+        <ul>
+            <li>
+                <a id="home-link" 
+                    aria-labelledby="c-skiplinks__label home-link" 
+                    href="/" accesskey="1">
+                    Home
+                </a>
+            </li>
+            <li>
+                <a id="content-link" 
+                    class="c-skiplinks__scroll-link"
+                    aria-labelledby="c-skiplinks__label content-link" 
+                    href="#skip-nav" accesskey="s">
+                    Content
+                </a>
+            </li>
+            <li>
+                <a id="footer-link" 
+                    aria-labelledby="c-skiplinks__label footer-link"
+                    class="c-skiplinks__scroll-link" 
+                    href="#skip-main" accesskey="4">
+                    Footer navigation
+                </a>
+            </li>
+        </ul>
+    </div>
+</div><header class="c-desktop-header" role="banner">
+    <div class="o-wrapper o-wrapper--small">
+        <div class="o-layout">
+            <div class="o-layout__item">
+                <div class="c-desktop-header__body">
+                    <div class="c-desktop-header__left">
+                        <a class="c-logo c-logo--light" href="https://respondglobal.com">
+            <img
+            class="c-logo__image"
+            src="https://respondglobal.com/wp-content/uploads/2021/03/logo.png"
+            alt="Respond Global"
+            title="Respond Global">
+    </a>                        <a class="c-logo c-logo--dark" href="https://respondglobal.com">
+            <img
+            class="c-logo__image"
+            src="https://respondglobal.com/wp-content/uploads/2021/03/logo-dark.png"
+            alt="Respond Global"
+            title="Respond Global">
+    </a>                    </div>
+                    <div class="c-desktop-header__right">
+                        <div class="c-desktop-header__top">
+                            <ul class="c-navigation c-navigation--top-nav">
+                                <li class="c-navigation__item c-navigation__item--type-custom c-navigation__item--object-custom"  data-post-id="116" id="menu-item-116"><a href="/learning-hub/news" class="c-navigation__link"><span>Latest News</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-custom c-navigation__item--object-custom"  data-post-id="11269" id="menu-item-11269"><a href="https://respondglobal.talentlms.com/plus/catalog" class="c-navigation__link"><span>Training Hub</span></a></li>
+                            </ul>
+                            <div class="c-desktop-header__top-right">
+                                <div id="google_translate_element" class="google_translate_block">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.625 6.23779C11.7812 7.58154 11.7812 8.92529 11.625 10.2378H15.75C15.9062 9.61279 16 8.92529 16 8.23779C16 7.55029 15.9062 6.89404 15.75 6.23779H11.625ZM6.03125 11.2378H10.4688C10.2812 12.1753 10 13.019 9.6875 13.769C9.28125 14.6753 8.8125 15.4253 8.28125 15.9878H8.21875C7.65625 15.4253 7.1875 14.6753 6.8125 13.769C6.46875 13.019 6.21875 12.1753 6.03125 11.2378ZM11.4688 5.23779C11.125 3.42529 10.5312 1.86279 9.65625 0.612793C10.9375 0.862793 12.0938 1.39404 13.125 2.20654C14.125 3.05029 14.9062 4.05029 15.4062 5.23779H11.4688ZM10.625 6.23779C10.7812 7.58154 10.7812 8.92529 10.625 10.2378H5.875C5.6875 8.92529 5.6875 7.58154 5.875 6.23779H10.625ZM5.03125 11.2378C5.34375 13.0815 5.96875 14.6128 6.84375 15.8628C5.53125 15.644 4.375 15.1128 3.375 14.269C2.34375 13.4565 1.59375 12.4253 1.09375 11.2378H5.03125ZM11.4688 11.2378H15.4062C14.9062 12.4253 14.125 13.4565 13.125 14.269C12.0938 15.1128 10.9375 15.644 9.65625 15.8628C10.5312 14.6128 11.125 13.0815 11.4688 11.2378ZM10.4688 5.23779H6.03125C6.21875 4.33154 6.46875 3.48779 6.8125 2.70654C7.1875 1.83154 7.65625 1.08154 8.21875 0.487793H8.28125C8.8125 1.08154 9.28125 1.83154 9.6875 2.70654C10 3.48779 10.2812 4.33154 10.4688 5.23779ZM0.75 6.23779H4.875C4.6875 7.58154 4.6875 8.92529 4.875 10.2378H0.75C0.5625 9.61279 0.5 8.92529 0.5 8.23779C0.5 7.55029 0.5625 6.89404 0.75 6.23779ZM5.03125 5.23779H1.09375C1.59375 4.05029 2.34375 3.05029 3.375 2.20654C4.375 1.39404 5.53125 0.862793 6.84375 0.612793C5.96875 1.86279 5.34375 3.42529 5.03125 5.23779Z" fill="white"/>
+</svg>
+                                </div>
+                                <script> 
+                                function googleTranslateElementInit() {
+
+                                    var targetEl = 'google_translate_element_mobile';
+                                    if(window.innerWidth >= 1024) {
+                                        targetEl = 'google_translate_element';
+                                    }
+
+                                    new google.translate.TranslateElement({
+                                        pageLanguage: 'en',
+                                    }, targetEl);
+
+                                    var fixed = false;
+                                    document.querySelectorAll('.google_translate_block')
+                                        .forEach(block => {
+                                            block.addEventListener('DOMSubtreeModified', function() {
+                                                if(fixed) {
+                                                    return;
+                                                }
+
+                                                var select = block.querySelector('select');
+                                                if(select && select.options.length > 0) {
+                                                    if(!fixed) {
+                                                        fixed = true;
+                                                        select.options[0].innerHTML = 'Language';
+                                                    }
+                                                }
+                                            });
+                                        })
+                                        
+                                }
+                                </script>
+                                <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
+                                                            </div>
+                        </div>
+
+                        <div class="c-desktop-header__bottom">
+                            <ul class="c-navigation c-navigation--main">
+                                                                <li class="c-navigation__item c-navigation__item--mega-hover ">
+                                    <a href="https://respondglobal.com/solutions/" class="c-navigation__link">
+                                        <span>Solutions</span>
+                                    </a>
+                                
+                                                                            <div class="c-mega-menu">
+    <div class="c-mega-menu__inner">
+        <div class="c-mega-menu__side">
+            <!-- Main Links -->
+                                    <a class="c-mega-menu-main-link active" 
+                tabindex="0"
+                data-menu="1">
+                Health Crisis & Disaster Management            </a>
+                                    <a class="c-mega-menu-main-link " 
+                tabindex="0"
+                data-menu="2">
+                Emergency Response Operations            </a>
+                                    <a class="c-mega-menu-main-link " 
+                tabindex="0"
+                data-menu="3">
+                Training & Simulations            </a>
+                                    <a class="c-mega-menu-main-link " 
+                tabindex="0"
+                data-menu="4">
+                HELPR-1            </a>
+                                    
+            <!-- Lower Links -->
+            <div class="c-mega-menu__links">
+                            </div>
+        </div>
+        <div class="c-mega-menu__content">
+                                        <div class="c-mega-menu__panel active" data-id="1">
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/im-readdi/"
+                            class="o-type--accessible-link">
+                            IM-READDI Incident Management                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Knowledge, training, tools, and testing to build a state of All-Hazards Readiness in an organisation, enabling a confident response to specific local hazards.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/health-crisis-management/disease-outbreak-management/"
+                            class="o-type--accessible-link">
+                            Disease Outbreak Management                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Advice and support in the areas of outbreak response planning, quarantine management, and immunisation implementation.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/health-crisis-management/planning-health-eocs/"
+                            class="o-type--accessible-link">
+                            Planning & Emergency Operations Centres                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Tailored real-world health crisis management solutions that empower local emergency medical, rapid response and public health teams to plan, prepare and respond.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/health-crisis-management/risk-management-frameworks/"
+                            class="o-type--accessible-link">
+                            Risk Management Frameworks                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Support for ensuring business continuity and mitigation of the potential negative impacts on your workforce and reputation in the event of a disaster situation or health crisis.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                    </div>
+                                            <div class="c-mega-menu__panel " data-id="2">
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/emergency-response-operations/"
+                            class="o-type--accessible-link">
+                            Deployment of Response Personnel                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Respond Global can provide 24/7 critical incident support both virtually and in the field, through our deployment-ready workforce and senior emergency managers. Telehealth services are also available.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/emergency-response-operations/"
+                            class="o-type--accessible-link">
+                            Cache & Logistics                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Support and guidance for the supply of disaster and health crisis response caches, kits, and field hospitals, including procurement and supply chain management.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/emergency-response-operations/"
+                            class="o-type--accessible-link">
+                            Operations Support                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Assistance with designing and establishing H-EOCs and quarantine facilities, implementing health screening and immunisation programs, and providing IPC and WASH solutions.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                    </div>
+                                            <div class="c-mega-menu__panel " data-id="3">
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/services/health-crisis-training/"
+                            class="o-type--accessible-link">
+                            Courses, Exercises & Simulations                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            We offer a broad range of courses, exercises, and simulations in all areas of disaster management and health crisis response, or we can create bespoke training solutions for organisations or countries.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.talentlms.com/catalog"
+                            class="o-type--accessible-link">
+                            On-Demand Courses                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            Our online on-demand courses allow you to work at your own pace in your own time. Choose from IPC and PPE basics, to designing exercise simulations.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                    </div>
+                                            <div class="c-mega-menu__panel " data-id="4">
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/helpr/areas-of-focus/"
+                            class="o-type--accessible-link">
+                            Areas of focus                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            HELPR-1 provides a secure platform for servicing remote communities in the Pacific.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/helpr/capabilities/"
+                            class="o-type--accessible-link">
+                            Vessel capabilities                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            HELPR-1 carries 44 crew and deployment members comfortably, with capacity for up to 52 during emergency deployments.                         </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                        <div class="c-mega-menu-sub-link">
+                        <a href="https://respondglobal.com/helpr/partnerships-and-donors/"
+                            class="o-type--accessible-link">
+                            Partnerships & donors                        </a>
+                        <div class="c-mega-menu-sub-link__description">
+                            We welcome collaboration with governments, foundations, and private donors who share our commitment to practical, community-centred solutions that work in challenging environments.                        </div>
+
+                        <div>
+                            <span class="c-link c-link--color-yellow">Find out more</span>
+                        </div>
+                    </div>
+                                    </div>
+                                    </div>
+    </div>
+</div>                                                                    </li>
+                                                                <li class="c-navigation__item  c-navigation__item--has-children">
+                                    <a href="https://respondglobal.com/helpr/" class="c-navigation__link">
+                                        <span>HELPR-1</span>
+                                    </a>
+                                
+                                                                        <ul class="c-sub-navigation">
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/">About HELPR-1</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/schedule/">Schedule</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/areas-of-focus/">Areas of focus</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/capabilities/">Capabilities</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/about-us/our-team/">Our team</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/operational-updates/">Operational updates</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/helpr/partnerships-and-donors/">Partnerships & donors</a>
+                                            </li>  
+                                                                            </ul>
+                                                                    </li>
+                                                                <li class="c-navigation__item  c-navigation__item--has-children">
+                                    <a href="https://respondglobal.com/about-us/" class="c-navigation__link">
+                                        <span>About us</span>
+                                    </a>
+                                
+                                                                        <ul class="c-sub-navigation">
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/about-us/">About us</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/about-us/purpose/">Purpose & vision</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/about-us/meet-our-experts/">Meet our experts</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/about-us/who-we-work-with/">Our partners</a>
+                                            </li>  
+                                                                                    <li class="c-sub-navigation__item">
+                                                <a class="c-sub-navigation__link" href="https://respondglobal.com/about-us/current-vacancies/">Current vacancies</a>
+                                            </li>  
+                                                                            </ul>
+                                                                    </li>
+                                                                <li class="c-navigation__item  ">
+                                    <a href="https://respondglobal.com/contact-us/" class="c-navigation__link">
+                                        <span>Contact</span>
+                                    </a>
+                                
+                                                                    </li>
+                                                            </ul>
+
+                            <div class="c-desktop-header__search c-search-toggle"
+                                tabindex="0">
+                                <span class="c-desktop-header__search-icon"></span> <span>Search</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</header>
+<header class="c-mobile-header">
+     
+    <div class="c-mobile-header__body">
+        <div class="c-mobile-header__column">
+            <div class="c-mobile-header__logo-block">
+
+                <a class="c-logo c-logo--light" href="https://respondglobal.com">
+            <img
+            class="c-logo__image"
+            src="https://respondglobal.com/wp-content/uploads/2021/03/logo.png"
+            alt="Respond Global"
+            title="Respond Global">
+    </a>                <a class="c-logo c-logo--dark" href="https://respondglobal.com">
+            <img
+            class="c-logo__image"
+            src="https://respondglobal.com/wp-content/uploads/2021/03/logo-dark.png"
+            alt="Respond Global"
+            title="Respond Global">
+    </a>            </div>
+        </div>
+        <div class="c-mobile-header__column">
+
+            <div class="c-mobile-header__search c-search-toggle"
+                tabindex="0">
+                Search <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 10.8723l4 2.6755" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path clip-rule="evenodd" d="M8.60829 14.0649c3.58681-.3138 6.22251-3.455 5.90871-7.04175-.3138-3.58679-3.4549-6.222558-7.04173-5.90875-3.58679.3138-6.21978 3.48673-5.90876 7.04177.31381 3.58683 3.45499 6.22253 7.04178 5.90873z" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>            </div>
+            <div
+    class="hamburger hamburger--squeeze "
+    tabindex="0"
+    aria-label="Menu"
+    role="button"
+    aria-controls="navigation"
+    aria-expanded="false"
+    data-hamburger
+>
+    <div class="hamburger-box">
+        <div class="hamburger-inner"></div>
+    </div>
+</div>
+        </div>
+    </div>
+    <nav class="c-mobile-header__nav-wrapper">
+        <div class="c-mobile-header__body">
+            <div class="c-mobile-header__column">
+                <div class="c-mobile-header__logo-block">
+                    <a class="c-logo" href="https://respondglobal.com">
+                                                    <img
+                                class="c-logo__image"
+                                src="https://respondglobal.com/wp-content/uploads/2021/03/logo-mobile.png"
+                                alt="Respond Global"
+                                title="Respond Global">
+                                            </a>
+                </div>
+            </div>
+            <div class="c-mobile-header__column">
+
+                <div class="c-mobile-header__search c-search-toggle"
+                    tabindex="0">
+                    Search <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 10.8723l4 2.6755" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path clip-rule="evenodd" d="M8.60829 14.0649c3.58681-.3138 6.22251-3.455 5.90871-7.04175-.3138-3.58679-3.4549-6.222558-7.04173-5.90875-3.58679.3138-6.21978 3.48673-5.90876 7.04177.31381 3.58683 3.45499 6.22253 7.04178 5.90873z" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>                </div>
+                <div
+    class="hamburger hamburger--squeeze is-active"
+    tabindex="0"
+    aria-label="Menu"
+    role="button"
+    aria-controls="navigation"
+    aria-expanded="false"
+    data-hamburger
+>
+    <div class="hamburger-box">
+        <div class="hamburger-inner"></div>
+    </div>
+</div>
+            </div>
+        </div>
+        <div class="c-mobile-header__nav">
+            <ul class="c-navigation c-navigation--main">
+                <li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page c-navigation__item--has-children"  data-post-id="622" id="menu-item-622"><a href="https://respondglobal.com/solutions/" class="c-navigation__link"><span>Solutions</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page"  data-post-id="6843" id="menu-item-6843"><a href="https://respondglobal.com/helpr/" class="c-navigation__link"><span>HELPR-1</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page current-c-navigation__item page_item page-item-90 current_page_item current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor c-navigation__item--has-children"  data-post-id="615" id="menu-item-615"><a href="https://respondglobal.com/about-us/" class="c-navigation__link"><span>About us</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page c-navigation__item--has-children"  data-post-id="6006" id="menu-item-6006"><a href="https://respondglobal.com/about-us/meet-our-experts/" class="c-navigation__link"><span>The team</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page"  data-post-id="621" id="menu-item-621"><a href="https://respondglobal.com/contact-us/" class="c-navigation__link"><span>Contact us</span></a></li>
+            </ul>
+
+            <div class="c-mobile-header__lower">
+                <div class="c-mobile-header__nav-title">Learning Hub</div>
+                <ul class="c-navigation c-navigation--lower">
+                    <li class="c-navigation__item c-navigation__item--type-custom c-navigation__item--object-custom"  data-post-id="8817" id="menu-item-8817"><a href="https://respondglobal.talentlms.com/catalog" class="c-navigation__link"><span>On Demand Courses</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page"  data-post-id="6672" id="menu-item-6672"><a href="https://respondglobal.com/solutions/training-and-simulations/" class="c-navigation__link"><span>Training</span></a></li>
+<li class="c-navigation__item c-navigation__item--type-taxonomy c-navigation__item--object-tax_content_type"  data-post-id="627" id="menu-item-627"><a href="https://respondglobal.com/learning-hub/news/" class="c-navigation__link"><span>News</span></a></li>
+                </ul>
+
+                                <div>
+                    <div id="google_translate_element_mobile" class="google_translate_block">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.625 6.23779C11.7812 7.58154 11.7812 8.92529 11.625 10.2378H15.75C15.9062 9.61279 16 8.92529 16 8.23779C16 7.55029 15.9062 6.89404 15.75 6.23779H11.625ZM6.03125 11.2378H10.4688C10.2812 12.1753 10 13.019 9.6875 13.769C9.28125 14.6753 8.8125 15.4253 8.28125 15.9878H8.21875C7.65625 15.4253 7.1875 14.6753 6.8125 13.769C6.46875 13.019 6.21875 12.1753 6.03125 11.2378ZM11.4688 5.23779C11.125 3.42529 10.5312 1.86279 9.65625 0.612793C10.9375 0.862793 12.0938 1.39404 13.125 2.20654C14.125 3.05029 14.9062 4.05029 15.4062 5.23779H11.4688ZM10.625 6.23779C10.7812 7.58154 10.7812 8.92529 10.625 10.2378H5.875C5.6875 8.92529 5.6875 7.58154 5.875 6.23779H10.625ZM5.03125 11.2378C5.34375 13.0815 5.96875 14.6128 6.84375 15.8628C5.53125 15.644 4.375 15.1128 3.375 14.269C2.34375 13.4565 1.59375 12.4253 1.09375 11.2378H5.03125ZM11.4688 11.2378H15.4062C14.9062 12.4253 14.125 13.4565 13.125 14.269C12.0938 15.1128 10.9375 15.644 9.65625 15.8628C10.5312 14.6128 11.125 13.0815 11.4688 11.2378ZM10.4688 5.23779H6.03125C6.21875 4.33154 6.46875 3.48779 6.8125 2.70654C7.1875 1.83154 7.65625 1.08154 8.21875 0.487793H8.28125C8.8125 1.08154 9.28125 1.83154 9.6875 2.70654C10 3.48779 10.2812 4.33154 10.4688 5.23779ZM0.75 6.23779H4.875C4.6875 7.58154 4.6875 8.92529 4.875 10.2378H0.75C0.5625 9.61279 0.5 8.92529 0.5 8.23779C0.5 7.55029 0.5625 6.89404 0.75 6.23779ZM5.03125 5.23779H1.09375C1.59375 4.05029 2.34375 3.05029 3.375 2.20654C4.375 1.39404 5.53125 0.862793 6.84375 0.612793C5.96875 1.86279 5.34375 3.42529 5.03125 5.23779Z" fill="white"/>
+</svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sub Menu -->
+    <div class="c-mobile-header-submenu">
+                                <div id="nav_622" class="c-navigation-hidden">
+                <div class="c-navigation-hidden__header c-mobile-header__nav-logo">
+                    <!-- Back -->
+                    <a class="c-navigation-hidden__back" 
+                        data-nav-back>
+                        Back to main menu
+                    </a>
+                </div>
+                <div class="c-navigation-hidden__content">
+                    <ul>
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/solutions/health-crisis-management/">Health Crisis &#038; Disaster Management</a>
+                            </li>  
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/solutions/emergency-response-operations/">Emergency Response Operations</a>
+                            </li>  
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/solutions/training-and-simulations/">Training &amp; Simulations</a>
+                            </li>  
+                                            </ul>
+                </div>
+            </div>
+                                                                <div id="nav_615" class="c-navigation-hidden">
+                <div class="c-navigation-hidden__header c-mobile-header__nav-logo">
+                    <!-- Back -->
+                    <a class="c-navigation-hidden__back" 
+                        data-nav-back>
+                        Back to main menu
+                    </a>
+                </div>
+                <div class="c-navigation-hidden__content">
+                    <ul>
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/about-us/">About us</a>
+                            </li>  
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/about-us/purpose/">Purpose and vision</a>
+                            </li>  
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/?page_id=103">Our work</a>
+                            </li>  
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/about-us/who-we-work-with/">Our partners</a>
+                            </li>  
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/about-us/current-vacancies/">Current vacancies</a>
+                            </li>  
+                                            </ul>
+                </div>
+            </div>
+                                            <div id="nav_6006" class="c-navigation-hidden">
+                <div class="c-navigation-hidden__header c-mobile-header__nav-logo">
+                    <!-- Back -->
+                    <a class="c-navigation-hidden__back" 
+                        data-nav-back>
+                        Back to main menu
+                    </a>
+                </div>
+                <div class="c-navigation-hidden__content">
+                    <ul>
+                                                    <li class="c-navigation-hidden__item">
+                                <a class="c-navigation-hidden__link" href="https://respondglobal.com/about-us/meet-our-experts/">Meet our experts</a>
+                            </li>  
+                                            </ul>
+                </div>
+            </div>
+                                            </div>
+</header>
+<!-- Search Popup -->
+<div class="c-search-popup">
+    <div class="c-search-popup__bg c-search-toggle"></div>
+    <div class="c-search-popup__dialog">
+        <div class="c-search-popup__close-wrapper c-search-toggle" tabindex="0" role="button" aria-label="Close">
+            <div class="c-search-popup__close">
+                Close
+            </div>
+        </div>
+
+        <div class="c-search-popup__dialog-inner">
+            <form class="c-search-form c-search-form--size-large c-archive-filter" action="https://respondglobal.com/" 
+    method="GET"
+    data-type="TEXT"
+    data-name="s">
+    <div class="c-search-form__input">
+        <input type="text" name="s" 
+            aria-label="Search for a topic or keyword"
+            placeholder="Search for a topic or keyword..."
+            value="">
+
+        <button type="button"
+            class="c-search-form__clear c-clear-search-field c-clear-search-field--hide">Clear</button>
+    </div>
+    <button type="submit" class="c-button c-button--white c-archive-filter-trigger">Search</button>
+</form>        </div>
+    </div>
+</div>        <div class="c-mega-menu-catcher"></div>
+    </div>
+    <div class="c-skipwrapper"><a id="skip-nav" name="skip-nav">-</a></div>	<div class="c-image-banner o-layout--bg-yellow">
+    <div class="o-wrapper o-wrapper--small">
+        <div class="c-image-banner__inner">
+            <div class="c-image-banner__left">
+                <div class="c-image-banner__sub-title">
+                    About us                </div>
+                <h1 class="c-image-banner__title">
+                    THE BEST RESPONSE IS A LOCAL RESPONSE                </h1>
+
+                <div class="c-image-banner__description">
+                    <div class="o-type--wysiwyg"><p>We seek to empower others to plan, prepare, respond and recover in times of disaster.</p>
+</div>                </div>
+            </div>
+            <div class="c-image-banner__right">
+                <div class="c-image-banner__image-wrapper">
+                    <div class="c-image-banner__image">
+                                    <div class="c-lazy-wrapper  " style="padding-bottom: 100%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2021/04/Erupting-volcano-610x610.jpg"
+                        alt="An erupting volcano"
+        >
+    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="c-block-square-image-text o-layout--bg-white c-block-square-image-text--style-normal c-block-square-image-text--align-left">
+    <div class="o-wrapper o-wrapper--small">
+        <div class="c-block-square-image-text__inner">
+            <!-- Image -->
+            <div class="c-block-square-image-text__image-wrapper">
+                <div class="c-block-square-image-text__image lazy"
+                    data-bg="https://respondglobal.com/wp-content/uploads/2023/05/experience2-610x610.jpg">
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="c-block-square-image-text__content">
+                <div class="c-block-square-image-text__content-inner">
+                    
+                    <div class="c-block-square-image-text__wrap">
+                        <h3 class="c-block-square-image-text__title">
+                            Experience where it counts                        </h3>
+
+                        <div class="c-block-square-image-text__lower">
+                            <div class="c-block-square-image-text__description">
+                                <div class="o-type--wysiwyg"><p>Respond Global founder Dr Ian Norton is a specialist emergency physician with a wealth of experience in coordinating large-scale medical and operational responses to international disaster situations. He is supported by a highly qualified global team of all-hazards disaster management and emergency response experts.</p>
+<p>Our collective experience as clinicians, hospital administrators, and disaster managers means we are well-positioned to assist our clients to better manage disasters that directly affect their oganisations, workforces, and communities.</p>
+</div>                            </div>
+
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="c-block-square-image-text o-layout--bg-grey c-block-square-image-text--style-normal c-block-square-image-text--align-right">
+    <div class="o-wrapper o-wrapper--small">
+        <div class="c-block-square-image-text__inner">
+            <!-- Image -->
+            <div class="c-block-square-image-text__image-wrapper">
+                <div class="c-block-square-image-text__image lazy"
+                    data-bg="https://respondglobal.com/wp-content/uploads/2021/04/Assiting-the-Ruby-Princess-COVID-19-Crew-Quarantine.jpg">
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="c-block-square-image-text__content">
+                <div class="c-block-square-image-text__content-inner">
+                    
+                    <div class="c-block-square-image-text__wrap">
+                        <h3 class="c-block-square-image-text__title">
+                            Trusted Worldwide                        </h3>
+
+                        <div class="c-block-square-image-text__lower">
+                            <div class="c-block-square-image-text__description">
+                                <div class="o-type--wysiwyg"><p>Respond Global has been at the forefront of disaster management for many years, providing leadership and coordination roles during disasters of significance. These have included numerous Australian flood, cyclone and bushfire disasters, the 2015 Nepal earthquake and Typhoon Haiyan, and infectious disease outbreaks including COVID-19, Measles (Samoa), and Ebola (West Africa).</p>
+<p><span class="S1PPyQ">We provide frameworks, processes, and tools that directly interface with the broader emergency management frameworks administered locally. This ensures not only a comprehensive and structured response to disasters specific to the requirements of each client, but also one that is tightly coupled into local emergency management arrangements, removing issues of misalignment or miscommunication of response activities.</span></p>
+</div>                            </div>
+
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="c-block-large-cta o-layout--bg-white overflow-hidden" id="block_2db7666a421466580485d33ad8518473">
+    <div class="o-wrapper o-wrapper--small">
+        
+        <div class="c-block-large-cta__inner">
+
+            <div class="c-block-large-cta__image c-block-large-cta__image-left">
+                            <div class="c-lazy-wrapper c-lazy-wrapper--cover " style="padding-bottom: 141.11111111111%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2026/11/ISO-450x635px.png"
+                        alt=""
+        >
+    </div>
+            </div>
+
+            <div class="c-block-large-cta__content">
+                <content class="flex flex-col gap-2">
+                    
+                                        <div class="c-overline">WE&#8217;RE CERTIFIED</div>
+                    
+                    <h2 class="u-h2">Quality in everything we do</h2>
+
+                                        <div class="body-b3"><div class="o-type--wysiwyg"><p>We’re thrilled to announce that Respond Global has officially been certified to ISO 9001, a Quality Management System, thanks to <a href="https://citationgroup.com.au/" target="_blank" rel="noopener">Citation Certification</a>. This means that we’ve taken several steps to improve our operations and optimise the way we move into the future.</p>
+<p>ISO 9001 certification is an internationally recognised management system and is only found in highly efficient organisations that have committed to continual improvement, as outlined in our <a href="https://respondglobal.com/wp-content/uploads/2026/06/QMS-POL-5.2.1-Quality-Policy.pdf" target="_blank" rel="noopener"><span class="text-token-text-primary cursor-text rounded-sm" data-placeholder-token="true">Quality Policy</span></a>. We look forward to moving into the future more efficiently, serving more customers with products and services that are of the highest quality.</p>
+<p><a href="https://respondglobal.com/wp-content/uploads/2026/11/Citation-Certification-ISO-9001-Respond-Global-500-23654-Q-01.pdf" target="_blank" rel="noopener">&gt;&gt; View certificate</a></p>
+</div></div>
+                                            
+                </content>
+
+                            </div>
+
+        </div>
+        
+    </div>
+</div>
+
+
+<div class="c-featured-items-slider c-featured-items-slider--tile-olive c-featured-items-slider--size-normal c-featured-items-slider--type-posts o-layout--bg-grey">
+    <div class="c-featured-items-slider__wrapper">
+        <div class="c-featured-items-slider__upper">
+            <div class="o-wrapper">
+                <div class="o-layout o-layout--middle">
+                    <div class="o-layout__item u-1/2@desktop">
+                        <h3 class="c-featured-items-slider__title o-type--small-title">
+                            Latest news                        </h3>
+                    </div>
+
+                    <div class="o-layout__item u-1/2@desktop u-text-right">
+                        <span class="c-featured-items-slider__link u-hidden@mobile u-hidden@tablet">
+                                                    </span>
+
+                        <div class="c-featured-items-slider__buttons">
+                            <button class="flickity-button flickity-prev-next-button previous loading" 
+                                type="button" disabled aria-label="Previous"></button>
+                            <button class="flickity-button flickity-prev-next-button next loading" 
+                                type="button" aria-label="Next"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="c-featured-items-slider__lower">
+            <!-- Slider -->
+                        
+            <div class="c-featured-items-slider__slider-wrapper">
+                <div class="c-featured-items-slider__slider">
+                                                                    <div class="c-featured-slider-tile" 
+                            data-carousel-slide>
+                            <a class="c-post-tile c-post-tile--color-olive"
+    href="https://respondglobal.com/articles/chasing-chaos-now-showing/"
+    >
+
+    <div class="c-post-tile__thumbnail" >
+                    <div class="c-lazy-wrapper  " style="padding-bottom: 52.682926829268%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2026/11/Eventbrite-Chasing-Chaos-Tile-605-x-376-px-410x216.png"
+                        alt=""
+        >
+    </div>
+    </div>
+
+    <div class="c-post-tile__content">
+        <div class="c-post-tile__content-inner"
+            data-mh="post-tile-upper">
+
+            <div class="c-post-tile__meta">
+                November 4th, 2026            </div>
+
+            <div class="c-post-tile__title">
+                Chasing Chaos &#8211; Now Showing!            </div>
+        </div>
+
+        <div class="c-post-tile__read-more">
+            Read more        </div>
+    </div>
+</a>                        </div>
+                                                <div class="c-featured-slider-tile" 
+                            data-carousel-slide>
+                            <a class="c-post-tile c-post-tile--color-olive"
+    href="https://respondglobal.com/articles/were-certified-to-iso-9001/"
+    >
+
+    <div class="c-post-tile__thumbnail" >
+                    <div class="c-lazy-wrapper  " style="padding-bottom: 52.682926829268%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2026/11/ISO-logos-website-post-410x216.png"
+                        alt=""
+        >
+    </div>
+    </div>
+
+    <div class="c-post-tile__content">
+        <div class="c-post-tile__content-inner"
+            data-mh="post-tile-upper">
+
+            <div class="c-post-tile__meta">
+                November 2nd, 2026            </div>
+
+            <div class="c-post-tile__title">
+                We&#8217;re certified to ISO 9001            </div>
+        </div>
+
+        <div class="c-post-tile__read-more">
+            Read more        </div>
+    </div>
+</a>                        </div>
+                                                <div class="c-featured-slider-tile" 
+                            data-carousel-slide>
+                            <a class="c-post-tile c-post-tile--color-olive"
+    href="https://respondglobal.com/articles/understanding-ebola/"
+    >
+
+    <div class="c-post-tile__thumbnail" >
+                    <div class="c-lazy-wrapper  " style="padding-bottom: 52.682926829268%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2022/04/Dr-Ian-Norton-410x216.jpg"
+                        alt="Dr Ian Norton sitting at laptop"
+        >
+    </div>
+    </div>
+
+    <div class="c-post-tile__content">
+        <div class="c-post-tile__content-inner"
+            data-mh="post-tile-upper">
+
+            <div class="c-post-tile__meta">
+                July 16th, 2026            </div>
+
+            <div class="c-post-tile__title">
+                Understanding Ebola            </div>
+        </div>
+
+        <div class="c-post-tile__read-more">
+            Watch now        </div>
+    </div>
+</a>                        </div>
+                                                <div class="c-featured-slider-tile" 
+                            data-carousel-slide>
+                            <a class="c-post-tile c-post-tile--color-olive"
+    href="https://respondglobal.com/articles/helpr-year-in-review/"
+    >
+
+    <div class="c-post-tile__thumbnail" >
+                    <div class="c-lazy-wrapper  " style="padding-bottom: 52.682926829268%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2026/04/Community-members-helping-with-water-tracking-410x216.jpeg"
+                        alt=""
+        >
+    </div>
+    </div>
+
+    <div class="c-post-tile__content">
+        <div class="c-post-tile__content-inner"
+            data-mh="post-tile-upper">
+
+            <div class="c-post-tile__meta">
+                May 26th, 2026            </div>
+
+            <div class="c-post-tile__title">
+                HELPR-1&#8217;s Year in Review            </div>
+        </div>
+
+        <div class="c-post-tile__read-more">
+            Read more        </div>
+    </div>
+</a>                        </div>
+                                                <div class="c-featured-slider-tile" 
+                            data-carousel-slide>
+                            <a class="c-post-tile c-post-tile--color-olive"
+    href="https://respondglobal.com/articles/readiness-that-matters/"
+    >
+
+    <div class="c-post-tile__thumbnail" >
+                    <div class="c-lazy-wrapper  " style="padding-bottom: 52.682926829268%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2026/04/Loading-of-water-tank-onto-HELPR_1-1-410x216.jpeg"
+                        alt=""
+        >
+    </div>
+    </div>
+
+    <div class="c-post-tile__content">
+        <div class="c-post-tile__content-inner"
+            data-mh="post-tile-upper">
+
+            <div class="c-post-tile__meta">
+                April 9th, 2026            </div>
+
+            <div class="c-post-tile__title">
+                Readiness that Matters            </div>
+        </div>
+
+        <div class="c-post-tile__read-more">
+            Read more        </div>
+    </div>
+</a>                        </div>
+                                                <div class="c-featured-slider-tile" 
+                            data-carousel-slide>
+                            <a class="c-post-tile c-post-tile--color-olive"
+    href="https://respondglobal.com/articles/making-an-impact-for-humanity/"
+    >
+
+    <div class="c-post-tile__thumbnail" >
+                    <div class="c-lazy-wrapper  " style="padding-bottom: 52.682926829268%">
+        <img
+            class="c-image lazy "
+                            data-src="https://respondglobal.com/wp-content/uploads/2025/08/Unite-to-Build-HR-840-410x216.jpg"
+                        alt=""
+        >
+    </div>
+    </div>
+
+    <div class="c-post-tile__content">
+        <div class="c-post-tile__content-inner"
+            data-mh="post-tile-upper">
+
+            <div class="c-post-tile__meta">
+                August 11th, 2025            </div>
+
+            <div class="c-post-tile__title">
+                Making an Impact for Humanity            </div>
+        </div>
+
+        <div class="c-post-tile__read-more">
+            Read more        </div>
+    </div>
+</a>                        </div>
+                                                            </div>
+            </div>
+                    </div>
+
+        <div class="c-featured-items-slider__responsive-grid u-hidden@desktop-above">
+                    </div>
+    </div>
+</div>
+
+
+<footer class="c-footer">
+    <div class="o-wrapper o-wrapper--small">
+        <div class="o-layout o-layout--stretch">
+            <div class="o-layout__item u-1/3@desktop">
+                <div class="c-footer__left">
+                    <div class="c-footer__left-inner">
+                        <div class="c-footer__logo-wrapper">
+                            <a class="c-logo c-logo--light" href="https://respondglobal.com">
+            <img
+            class="c-logo__image"
+            src="https://respondglobal.com/wp-content/uploads/2021/03/logo.png"
+            alt="Respond Global"
+            title="Respond Global">
+    </a>                        </div>
+                                                                            <div class="c-footer__marks">
+                                                                    <div class="c-footer__logos">
+                                                                                    <div class="c-footer__logo">
+                                                <a href="https://sotero.com.au/" target="_blank" rel="noopener noreferrer">
+                                                    <div class="c-lazy-wrapper c-lazy-wrapper--transparent  c-lazy-wrapper--contain" style="padding-bottom: 100%">
+                                                        <img class="c-image lazy" data-src="https://respondglobal.com/wp-content/uploads/2025/09/sotero-desktop.png" alt="">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                                                                    <div class="c-footer__logo">
+                                                <a href="https://respondglobal.com/helpr/" target="_blank" rel="noopener noreferrer">
+                                                    <div class="c-lazy-wrapper c-lazy-wrapper--transparent  c-lazy-wrapper--contain" style="padding-bottom: 100%">
+                                                        <img class="c-image lazy" data-src="https://respondglobal.com/wp-content/uploads/2025/09/HELPR-Logo-1.png" alt="">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                                                                    <div class="c-footer__logo">
+                                                <a href="https://resilion.ie/" target="_blank" rel="noopener noreferrer">
+                                                    <div class="c-lazy-wrapper c-lazy-wrapper--transparent  c-lazy-wrapper--contain" style="padding-bottom: 100%">
+                                                        <img class="c-image lazy" data-src="https://respondglobal.com/wp-content/uploads/2025/09/Resilion_WhiteYellow_RGB-2.png" alt="">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                                                            </div>
+                                
+                                                                    <div class="c-footer__certification">
+                                        <img src="https://respondglobal.com/wp-content/uploads/2026/11/CitationCertification-ISO9001_sml-1.png" alt="ISO 9001 certification">
+                                    </div>
+                                                            </div>
+                        
+                        <div class="u-hidden@desktop-below">
+                            <div class="c-footer__contact-details">
+    <a class="c-link" 
+        href="https://respondglobal.com/contact-us/">
+        Contact us    </a>
+
+        <div>
+        <a href="https://www.google.com.au/maps/search/6%2F17+Lomandra+Place%0D%0ACoolum+Beach%0D%0AQLD+4573">
+            6/17 Lomandra Place<br />
+Coolum Beach<br />
+QLD 4573        </a>
+    </div>
+    
+        <div>
+        <a href="tel: 61753431940">
+            +61 7 5343 1940        </a>
+    </div>
+    </div>                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o-layout__item u-2/3@desktop">
+                <div class="c-footer__right">
+                    <!-- Upper Right -->
+                    <div class="c-skipwrapper"><a id="skip-main" name="skip-main">-</a></div>
+                    <div class="c-footer__links">
+                        <div class="c-footer__columns">
+                                                        <div class="c-footer__column">
+                                <div class="c-footer__right-title">
+                                    Solutions                                </div>
+                                <ul class="c-navigation">
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/services/health-crisis-management/">
+                                            <span>Health Crisis & Disaster Management</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/services/emergency-response-operations/">
+                                            <span>Emergency Response Operations</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/services/health-crisis-training/">
+                                            <span>Training & Simulations</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/helpr/">
+                                            <span>HELPR-1</span>
+                                        </a>
+                                    </li>
+                                                                    </ul>
+                            </div>
+                                                        <div class="c-footer__column">
+                                <div class="c-footer__right-title">
+                                    Learning Hub                                </div>
+                                <ul class="c-navigation">
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.talentlms.com/catalog">
+                                            <span>On Demand Courses</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/learning-hub/news/">
+                                            <span>Latest News</span>
+                                        </a>
+                                    </li>
+                                                                    </ul>
+                            </div>
+                                                        <div class="c-footer__column">
+                                <div class="c-footer__right-title">
+                                    About                                </div>
+                                <ul class="c-navigation">
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/about-us/">
+                                            <span>About us</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/about-us/meet-the-team/">
+                                            <span>Meet our experts</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/about-us/who-we-work-with/">
+                                            <span>Our partners</span>
+                                        </a>
+                                    </li>
+                                                                        <li class="c-navigation__item">
+                                        <a href="https://respondglobal.com/about-us/current-vacancies/">
+                                            <span>Current vacancies</span>
+                                        </a>
+                                    </li>
+                                                                    </ul>
+                            </div>
+                                                    </div>
+
+                        <div class="c-footer-newsletter">
+    <div class="c-footer-newsletter__title">
+        Let's keep in touch!    </div>
+
+    <div class="c-footer-newsletter__button">
+        <a href="#newsletter-popup" 
+            class="c-button c-button--color-yellow-white c-button--size-small c-button--accessible"
+            data-modal-open>
+            Subscribe to our newsletter        </a>
+    </div>
+</div>                    </div>
+
+                    <div class="u-hidden@desktop-above">
+                        <div class="c-footer__contact-details">
+    <a class="c-link" 
+        href="https://respondglobal.com/contact-us/">
+        Contact us    </a>
+
+        <div>
+        <a href="https://www.google.com.au/maps/search/6%2F17+Lomandra+Place%0D%0ACoolum+Beach%0D%0AQLD+4573">
+            6/17 Lomandra Place<br />
+Coolum Beach<br />
+QLD 4573        </a>
+    </div>
+    
+        <div>
+        <a href="tel: 61753431940">
+            +61 7 5343 1940        </a>
+    </div>
+    </div>                        
+                        <div class="c-social-media">
+            <a class="c-social-media__link" href="https://www.linkedin.com/company/respondglobal/" target="_blank" >
+            <i class="icon-linkedin"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://twitter.com/global_respond" target="_blank" >
+            <i class="icon-twitter"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://www.facebook.com/respondglobal" target="_blank">
+            <i class="icon-facebook"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://www.instagram.com/respondglobal/" target="_blank">
+            <i class="icon-instagram"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://www.youtube.com/@respondglobal9315" target="_blank">
+            <i class="icon-youtube-play"></i>
+        </a>
+    </div>
+                    </div>
+                    
+                    <!-- Bottom Bar -->
+                    <div class="c-footer__bottom-bar">
+                        <ul class="c-navigation">
+                            <li class="c-navigation__item c-navigation__item--type-post_type c-navigation__item--object-page"  data-post-id="95" id="menu-item-95"><a href="https://respondglobal.com/terms-conditions/" class="c-navigation__link"><span>Terms &#038; Privacy</span></a></li>
+
+                            <li>
+                                2026 Respond Global                            </li>
+                        </ul>
+
+                        <div class="u-hidden@desktop-below">
+                            <div class="c-social-media">
+            <a class="c-social-media__link" href="https://www.linkedin.com/company/respondglobal/" target="_blank" >
+            <i class="icon-linkedin"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://twitter.com/global_respond" target="_blank" >
+            <i class="icon-twitter"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://www.facebook.com/respondglobal" target="_blank">
+            <i class="icon-facebook"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://www.instagram.com/respondglobal/" target="_blank">
+            <i class="icon-instagram"></i>
+        </a>
+    
+            <a class="c-social-media__link" href="https://www.youtube.com/@respondglobal9315" target="_blank">
+            <i class="icon-youtube-play"></i>
+        </a>
+    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<div class="modal">
+    <a data-modal-close>
+        <span class="close-icon"></span>
+        <span class="close-text">Close</span>
+    </a>
+    <div class="modal__inner">
+        <div class="modal__content"></div>
+    </div>
+</div>
+
+<div class="modal-hider" id="newsletter-popup">
+    <div class="modal__content-inner">
+        <div class="c-newsletter-form">
+            <h4 class="modal__content-title">
+                Let's keep in touch!            </h4>
+            
+                <div class='gf_browser_unknown gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework' data-form-theme='legacy' data-form-index='0' id='gform_wrapper_2' ><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_2' id='gform_2'  action='/about-us/' data-formid='2' novalidate><div class='gf_invisible ginput_recaptchav3' data-sitekey='6LcG7dEcAAAAAPF_pO-kAYXsbWJ5WoGp_tnASts3' data-tabindex='0'><input id="input_3fb1108a28fadb43d9670f78e46ae163" class="gfield_recaptcha_response" type="hidden" name="input_3fb1108a28fadb43d9670f78e46ae163" value=""/></div>
+                        <div class='gform-body gform_body'><ul id='gform_fields_2' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><li id="field_2_4" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_2_4' class='gfield_label gform-field-label' for='input_2_4'><span class='gform-field-label__text'>URL</span></label><div class='ginput_container'><input name='input_4' id='input_2_4' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_2_4'>This field is for validation purposes and should be left unchanged.</div></li><li id="field_2_1" class="gfield gfield--type-text gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_2_1' class='gfield_label gform-field-label' for='input_2_1'><span class='gform-field-label__text'>Your first name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_1' id='input_2_1' type='text' value='' class='medium'     aria-required="true" aria-invalid="false"   /></div></li><li id="field_2_2" class="gfield gfield--type-text gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_2_2' class='gfield_label gform-field-label' for='input_2_2'><span class='gform-field-label__text'>Your last name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_2' id='input_2_2' type='text' value='' class='medium'     aria-required="true" aria-invalid="false"   /></div></li><li id="field_2_3" class="gfield gfield--type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_2_3' class='gfield_label gform-field-label' for='input_2_3'><span class='gform-field-label__text'>Your email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
+                            <input name='input_3' id='input_2_3' type='email' value='' class='medium'    aria-required="true" aria-invalid="false"  />
+                        </div></li></ul></div><div class='gform-footer gform_footer top_label'> <button class='gform_button c-button' id='gform_submit_button_2'>Submit</button> <input type='hidden' name='gform_ajax' value='form_id=2&amp;title=&amp;description=&amp;tabindex=0&amp;theme=legacy&amp;styles=[]&amp;hash=f5ec50b9c9bcada80d60f809e30633bb' />
+            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_2' value='iframe' />
+            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_2' id='gform_theme_2' value='legacy' />
+            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_2' id='gform_style_settings_2' value='[]' />
+            <input type='hidden' class='gform_hidden' name='is_submit_2' value='1' />
+            <input type='hidden' class='gform_hidden' name='gform_submit' value='2' />
+            
+            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='AUD' value='9cqADm7zO78PAz2eMbHj8Faob9c07fA2Uw28aduz4sJjK1Wp12nuhXNUgwLbq59LqmLt38pA2RV4XeTr3/msD3jAQCLUyCqRR92fQVK6T/fY+V4=' />
+            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
+            <input type='hidden' class='gform_hidden' name='state_2' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjFmYzBlZmM4MTJhYmFkZWE0ZGVkY2ZlMGE3MmU4ZjQ4MjdmOTRkMTdmNTI1YTRhODA5NmJhOTExYjZjNmRjY2ZcIixcIjdkZTU0MWJjYjI1ZTViYTMyNzhlM2Q4NWI2NWE5YjZjNmMxZWZlMjIzNmYxMjE1ODU4YWJlODNjMWExZmUxMmVcIixcIjNkMDM1NjIzMmM2MDhkZmJmNmUyOGQ3YmZiOGViYzBhMDViYjE5MzE4NjcxNWY2MjM2NGRiNTRhMTUwNWI0ZjVcIl0sXCJnZm9ybV90aGVtZVwiOlwiNDk1ZjM5OTE4NzM3ZGU3ODQwMGFkZDM2ZDM3YTM3MGM3YTBlYmMwNmZjZjVmODRhYjNjNzIyNzkwY2E2NjM1MVwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcImYwNjA5OGNkZDliMDU0YTY2ZWNmYjM5NDY5OWM2OWMyMTgyOWNhZThmNDA0ZGU1YTM5Y2IzYmVlZjhmYmIzNWZcIixcImZvcm1faWRcIjpcIjY0M2MwNjc0NjA5NGQ1NjQ3NzA0MjlhZDU5YTNmN2M5NzQ1OTQwOWM2NjYyMzQxNmZhYzQ2NGRlYzI1ZTgxZGZcIixcInVybFwiOlwiNWFkMTA0MmZmZDE5NDE5N2VjY2U0Mzk5YzNhY2I2MjVmNThiMjYzMjYxM2QxNTZjZjE2YmEyNWQyNTFjOWU1M1wiLFwic3RhdGVfdGltZXN0YW1wXCI6XCJjMWY3Nzc4MzYzM2E1MWI1NDczMzkyMDZlNjQxNjM4YzFlNTI4MGIwNThjZTI1YWZhYWIwNzhiNjExZmM1ZDgyXCJ9IiwiOGU1NDVlN2U2ZTgzYzU5NjllZTE2ZjlhZWY3MzkxMDM4YWQ4OWIzYThmMDYxNDM4MDM2MWY2OWNkMzM1YzU4NCIsMTc5NjM5MzE5NF0=' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_2' id='gform_target_page_number_2' value='0' />
+            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_2' id='gform_source_page_number_2' value='1' />
+            <input type='hidden' name='gform_field_values' value='' />
+            
+        </div>
+                        </form>
+                        </div>
+		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_2' id='gform_ajax_frame_2' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
+		                <script>
+gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_2').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_2');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_2').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_redirect){jQuery('#gform_2').append(contents);if(window['gformRedirect']) {gformRedirect();}return;}if(is_form){jQuery('#gform_wrapper_2').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_2').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_2').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */  }, 50 );var current_page = jQuery('#gform_source_page_number_2').val();jQuery(document).trigger('gform_page_loaded', [2, current_page]);window['gf_submitting_2'] = false;}else{var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_2').replaceWith(confirmation_content);jQuery(document).trigger('gform_confirmation_loaded', [2]);if(window.gform && gform.pagination && gform.pagination.removePageQueryArg){gform.pagination.removePageQueryArg(2);}window['gf_submitting_2'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_2').text());}jQuery(document).trigger("gform_pre_post_render", [{ formId: "2", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_2" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_2";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_2" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 2, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
+</script>
+        </div>
+    </div>
+</div>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/respond-global/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<div style="display:none;"><a href="https://respondglobal.com/af55d9e21cb867c0" rel="nofollow">Secret Link</a></div>					<!-- Start of Async HubSpot Analytics Code -->
+					<script type="text/javascript">
+					(function(d,s,i,r) {
+					if (d.getElementById(i)){return;}
+					var n=d.createElement(s),e=d.getElementsByTagName(s)[0];
+					n.id=i;n.src='//js.hs-analytics.net/analytics/'+(Math.ceil(new Date()/r)*r)+'/8099373.js';
+					e.parentNode.insertBefore(n, e);
+					})(document,"script","hs-analytics",300000);
+					</script>
+					<!-- End of Async HubSpot Analytics Code -->
+				<script id="sod_base_scripts-js-extra">
+var sod_globals = {"nonce":"0b6577f17a","ajax_url":"https://respondglobal.com/wp-admin/admin-ajax.php"};
+//# sourceURL=sod_base_scripts-js-extra
+</script>
+<script id="sod_base_scripts-js" src="https://respondglobal.com/wp-content/themes/respond-global/dist/js/index.js?ver=684"></script>
+<script id="gforms_recaptcha_recaptcha-js-extra">
+var gforms_recaptcha_recaptcha_strings = {"nonce":"0976717ce1","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https://respondglobal.com/wp-content/plugins/gravityforms/images/spinner.svg","connection_type":"classic","disable_badge":"","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LcG7dEcAAAAAPF_pO-kAYXsbWJ5WoGp_tnASts3"};
+//# sourceURL=gforms_recaptcha_recaptcha-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="gforms_recaptcha_recaptcha-js" src="https://www.google.com/recaptcha/api.js?render=6LcG7dEcAAAAAPF_pO-kAYXsbWJ5WoGp_tnASts3&#038;ver=2.2.3"></script>
+<script data-wp-strategy="defer" defer id="gforms_recaptcha_frontend-js" src="https://respondglobal.com/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js?ver=2.2.3"></script>
+<script id="wp-dom-ready-js" src="https://respondglobal.com/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-hooks-js" src="https://respondglobal.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://respondglobal.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js" src="https://respondglobal.com/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="gform_json-js" defer='defer' src="https://respondglobal.com/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.2.3.1"></script>
+<script id="gform_gravityforms-js-extra">
+var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = [];
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://respondglobal.com/wp-content/plugins/gravityforms/images"}};
+var gf_global = {"gf_currency_config":{"name":"Australian Dollar","symbol_left":"$","symbol_right":"","symbol_padding":" ","thousand_separator":",","decimal_separator":".","decimals":2,"code":"AUD"},"base_url":"https://respondglobal.com/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"85f0092756790a1ff175d6dfdf17ea17","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js" defer='defer' src="https://respondglobal.com/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.2.3.1"></script>
+<script id="gform_gravityforms_utils-js" defer='defer' src="https://respondglobal.com/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer='defer' src="https://respondglobal.com/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=ddae8d403393f0e5eaeedeb511ce46e0"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"85f0092756790a1ff175d6dfdf17ea17"},"ajax":{"ajaxurl":"https://respondglobal.com/wp-admin/admin-ajax.php","ajax_submission_nonce":"d350dcffec","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"https://respondglobal.com/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"ccc19d95e5"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer='defer' src="https://respondglobal.com/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=a8d4a7930ad691a22b10c3831d089a1e"></script>
+<script>
+gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 2) {} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
+</script>
+<script>
+gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "2", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_2" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_2";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_2" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 2, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
+</script>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCd_GtcuP9XMN9lgB2APVheZdhSTNu_hSY"></script>
+</body>
+</html>

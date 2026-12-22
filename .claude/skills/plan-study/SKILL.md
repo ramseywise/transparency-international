@@ -23,7 +23,7 @@ The brief says what the researcher wants to know. This skill turns it into what 
    - which model does each job and why (start from the table in `CLAUDE.md`), and which stages run in parallel. The researcher is never asked to choose a model.
    - what would change or weaken the conclusion
    - what is needed from people: who approves what, and how many hours of expert checking, worked out as records times minutes per record, to be measured in the pilot
-6. **Write `<study>/docs/technical-requirements.md`**: numbered requirements grouped by stage, the research standard, the risk table, and the build steps each with a "done when". Start from the outline in `.claude/templates/project-template/docs/technical-requirements.md`. `unfccc/docs/technical-requirements.md` shows the level of detail to aim for; none of its definitions, thresholds, sample sizes or decisions carry over to another study.
+6. **Write `<study>/docs/technical-requirements.md`**: numbered requirements grouped by stage, the research standard, the risk table, and the build steps each with a "done when". Start from the outline in `.claude/templates/project-template/docs/technical-requirements.md`. `unfccc/docs/delegates/technical-requirements.md` shows the level of detail to aim for; none of its definitions, thresholds, sample sizes or decisions carry over to another study.
 7. **Ask for approval.** Summarise the plan in under 200 words and list the decisions you need. Do not build anything beyond data profiling until the plan is approved.
 8. **Record the approval** and any changes in `<study>/docs/decisions.md` with the date.
 

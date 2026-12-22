@@ -1,0 +1,164 @@
+{
+  "id": "springer-s10584-023-03649-3",
+  "citation": {
+    "authors": [
+      "Anne J. Sietsma",
+      "Rick W. Groenendijk",
+      "Robbert Biesbroek"
+    ],
+    "year": 2023,
+    "title": "Progress on climate action: a multilingual machine learning analysis of the global stocktake",
+    "venue_or_publisher": "Climatic Change 176:173 (Letter)",
+    "doi_or_url": "https://doi.org/10.1007/s10584-023-03649-3",
+    "type": "journal letter",
+    "peer_reviewed": "yes"
+  },
+  "question": "Whether multilingual NLP topic modelling can handle the large volume of Global Stocktake (GST) submissions; which topics different languages, regions and author types prioritise; and which submissions the official GST Synthesis Report most resembles.",
+  "data": "GST Dataset from Climate Policy Radar (Hugging Face, version afb39e3): all inputs to the first Global Stocktake, in UN languages, from Parties and non-Party actors. Text extracted with Google Tesseract and split into blocks of about 100 words. Arabic documents were left out for lack of data. The final paragraph counts are in Table 1, which is not in the chunk text. The authors mention over 170 thousand pages of GST documents. Period: first GST, up to COP28 in 2023.",
+  "method": "BERTopic with a multilingual Sentence-BERT model. They tried 30 to 100 topics and settled on 72 by expert judgement, 17 of them guided by keywords from the 17 key findings of the Synthesis Report. Topics were named by hand from the 10 most frequent terms. Topic over-representation was compared by language, World Bank region and author type. Synthesis Report paragraphs were matched to submission paragraphs by cosine similarity of embeddings (top 20 matches, minimum similarity 70%).",
+  "definitions": [
+    {
+      "term": "Party",
+      "definition": "Countries that have signed the UNFCCC; in Table 1, Party means Party to the Convention.",
+      "quote": "“Party” here refers to countries which have signed the UNFCCC",
+      "page": 1
+    },
+    {
+      "term": "topic (topic modelling)",
+      "definition": "A cluster of documents with similar content, described by distinctive keywords.",
+      "quote": "identify clusters of documents with a similar content (i.e. it assumes that documents which use similar words are discussing a similar topic)",
+      "page": 2
+    },
+    {
+      "term": "guided topics",
+      "definition": "Topics where the model was prompted to cluster around keywords set in advance, here taken from the 17 key findings of the Synthesis Report.",
+      "quote": "Seventeen of these topics are so-called guided topics, meaning we prompted the model to find clusters of documents around a priori specified keywords.",
+      "page": 3
+    },
+    {
+      "term": "broad categories of interest in GST negotiations",
+      "definition": "Two axes of interest: mitigation versus adaptation (North versus South), and forward- versus backward-looking, with three camps. Taken from ENB reporting (IISD 2023a, 2023b), not coded by the authors.",
+      "quote": "there are at least two broad categories of interest: mitigation versus adaptation, where the Global North broadly prioritises the former and the South the latter.",
+      "page": 6
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "topic content",
+      "indicator": "Words that occur relatively often in a cluster are treated as a proxy for what the topic is about.",
+      "quote": "words that are occur relatively often in a given cluster are a good proxy for the topic content",
+      "page": 2
+    },
+    {
+      "concept": "which submissions influenced the Synthesis Report",
+      "indicator": "Cosine similarity of embeddings between Synthesis Report paragraphs and submission paragraphs.",
+      "quote": "In essence, this functions as a proxy for which (types of) submissions ended up influencing the report the most.",
+      "page": 3
+    },
+    {
+      "concept": "regional priorities",
+      "indicator": "Share of a region's paragraphs that fall in each topic.",
+      "quote": "it shows what share of paragraphs from the region cover a given topic, which is a proxy for regional priorities",
+      "page": 7
+    },
+    {
+      "concept": "importance of a theme",
+      "indicator": "Word frequency, with all text weighted equally. The authors name this as a limitation.",
+      "quote": "the frequency of words is taken as a proxy for importance and all pieces of text are weighted equally, which is not always appropriate",
+      "page": 9
+    }
+  ],
+  "findings": [
+    {
+      "claim": "The Synthesis Report's language most resembles submissions from the UNFCCC secretariat and other non-Party stakeholders (such as the IPCC), which make up 10.8% of submissions. The IPCC is in places quoted near verbatim. This is a text-reuse result.",
+      "quote": "the language most resembles submissions from the UNFCCC secretariat (relative to their small volume of inputs) and other non-Party Stakeholders, even though they only make up a combined 10.8% of submissions",
+      "page": 8
+    },
+    {
+      "claim": "Non-English submissions and submissions from Global South countries are under-represented in the Synthesis Report.",
+      "quote": "we find evidence of inequal representation in the Synthesis Report, especially for countries from the Global South and non-English submissions",
+      "page": 9
+    },
+    {
+      "claim": "Country documents reflect their political agendas: Global North submissions are more forward-looking and mitigation-focused, and Southern ones stress impacts and vulnerability.",
+      "quote": "Global North submissions tend to be more forward-looking and mitigation focussed. Southern documents emphasise climate impacts and vulnerability.",
+      "page": 9
+    },
+    {
+      "claim": "The authors read the Synthesis Report as built to avoid objection. It leans on earlier accepted syntheses and leaves out regional topics. This is their interpretation, with an ENB citation for the opposition to the technical annex.",
+      "quote": "if a country would object, the co-facilitators can point out that the same findings were already accepted by the country previously",
+      "page": 9
+    },
+    {
+      "claim": "Some countries opposed a technical annex of best practices because the selection of cases would favour some Parties over others (citing IISD 2023b, an ENB report).",
+      "quote": "some countries for example opposed a “technical annex” to the report with concrete examples of best practices",
+      "page": 9
+    },
+    {
+      "claim": "The topic model finds a 'solution gap': fewer solutions-oriented topics than descriptive ones.",
+      "quote": "there are noticeably less solutions-oriented topics than descriptive topics on either emissions or impacts and vulnerability",
+      "page": 9
+    },
+    {
+      "claim": "13 of the 17 guided topics from the Synthesis Report's key findings were clearly found in the final model.",
+      "quote": "13 of the 17 guided topics that represent the key findings from the GST Synthesis Report can be clearly identified",
+      "page": 7
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Word frequency is used as a proxy for importance and all text is weighted equally.",
+      "stated_by_authors": true,
+      "quote": "the frequency of words is taken as a proxy for importance and all pieces of text are weighted equally, which is not always appropriate",
+      "page": 9
+    },
+    {
+      "point": "The Synthesis Report also drew on workshops and oral discussions that are not in the input data, so the similarity measure cannot show the full influence on the report. It is unclear whether the unequal representation comes from bias in the process.",
+      "stated_by_authors": true,
+      "quote": "the Synthesis Report is not only based on text: as part of the GST, discussions and workshops were held which are not present in our input data",
+      "page": 3
+    },
+    {
+      "point": "Topic modelling is stochastic. Four of the 17 guided topics were not recovered, and the reason is uncertain. Topic models cannot fully automate synthesis.",
+      "stated_by_authors": true,
+      "quote": "Because of the stochastic nature of the method, it is difficult to be certain why the other 4 topics are no longer found in the final model",
+      "page": 7
+    },
+    {
+      "point": "The paper covers the technical GST component only, and the political negotiations were still ongoing at the time of writing. It does not code Party positions, coalitions, objections or fossil interests. Group submissions spanning several regions (such as the G77) are left out of the regional counts.",
+      "stated_by_authors": true,
+      "quote": "Note, however, that the political negotiations are still ongoing at the time of writing.",
+      "page": 2
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "Climate Policy Radar Global Stocktake Dataset (Hugging Face, version afb39e3)",
+      "what_it_is": "All GST inputs with metadata, used as the corpus.",
+      "page": 2
+    },
+    {
+      "name": "github.com/rickgroen/multilingual-unfccc",
+      "what_it_is": "Authors' code and data, to be released with a DOI.",
+      "page": 10
+    },
+    {
+      "name": "IISD (2023a, 2023b) Earth Negotiations Bulletin reports on GST sessions",
+      "what_it_is": "Cited for positions and objections. The paper does not analyse them.",
+      "page": 6
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "method",
+    "context"
+  ],
+  "pages_read": "selected by code: 37 of 52 passages, 3998 of 5330 words, from pages 1-11 of 11; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Searched the full text with Grep for: defin, consensus, object, block, obstruct, coalition, negotiating group, LMDC, Earth Negotiations, ENB, limitation, proxy, influence. The matches are in passages already read, plus reference-list entries. The search found no definition of consensus, blocking, coalition or fossil interest. Pages 1-11 were covered through the chunk file. The Supplementary Materials were not available.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

@@ -1,0 +1,190 @@
+{
+ "id": "doi-10-1093-jiel-jgad029",
+ "citation": {
+  "authors": [
+   "Runar Hilleren Lie"
+  ],
+  "year": 2023,
+  "title": "Treaty influencers: a computational analysis of the development of international investment law",
+  "venue_or_publisher": "Journal of International Economic Law, 26, 500-524 (Oxford University Press)",
+  "doi_or_url": "https://doi.org/10.1093/jiel/jgad029",
+  "type": "journal article (open access)",
+  "peer_reviewed": "yes"
+ },
+ "question": "How, when and by whom change in treaty language occurs in the international investment law regime; which states influence the language of investment treaties and the spread of language patterns.",
+ "data": "Electronic Database of Investment Treaties (EDIT), World Trade Institute: 3617 treaties, of which 3239 are BITs; stated to be the most complete collection but missing 143 treaties. Full-text analysis of about 70,000 clauses across about 3000 treaties. Model treaties excluded. Treaty years roughly 1950-2010 (new variants first crafted 1958-2008). 45 pre-defined clause categories. Data also incorporated in the PluriCourts Investment Treaty Arbitration Database.",
+ "method": "Clauses are split into 45 legal categories (e.g. conflict resolution, expropriation). Within each category a machine-learning topic model (Top2Vec) using a text similarity algorithm assigns each subclause to a variant group (2 to 250 variants per category). Groups are checked by manual review, which also tunes the similarity threshold (the numeric value is not given in the text I searched). Each variant is placed on a timeline and branched by treaty parties from metadata, to trace which treaties inherited a provision from an earlier treaty; provisions with no clear inheritance are 'orphans'. The originator is the first treaty containing the variant, refined by assuming that a state that is both among the original authors and a consistent later user of the variant is the originator. Dispersion points mark where a state other than the originator uses the variant in a treaty not involving the originator. Scoring: one point to a state for each treaty that has influenced another treaty (same variant in the same category in both), plus a point for treaties further down the branch; a treaty counts once however many categories it influences; points are summed per state, region and decade. Direct influence = Tier 1 (originator is a party); indirect = Tiers 2-7 (third-party states carry the language on). A separate measure counts variations per treaty per state, read as negotiating success.",
+ "definitions": [
+  {
+   "term": "Direct influence (Tier 1)",
+   "definition": "A state that originated the clause secures the language in a treaty to which it is a party.",
+   "quote": "Direct influence is when a State that originated the clause is able to secure such language in a treaty to which they are a party.",
+   "page": 10
+  },
+  {
+   "term": "Indirect influence (Tiers 2-7)",
+   "definition": "A third-party state incorporates the originator's language in treaties where the originator is not a party; tier number is degrees of separation.",
+   "quote": "Indirect influence, on the other hand, is where a third-party State incorporates the language in treaties where the originator is not a party.",
+   "page": 10
+  },
+  {
+   "term": "Innovation",
+   "definition": "Neutral sense: new language that did not exist before; no value judgement.",
+   "quote": "an innovation can be good, bad, sensible, or complete non-sense.",
+   "page": 9
+  },
+  {
+   "term": "Orphans",
+   "definition": "Provisions with no clear inheritance from an earlier treaty.",
+   "quote": "It further highlights orphans, i.e. provisions that have no clear inheritance.",
+   "page": 9
+  },
+  {
+   "term": "Dispersion points",
+   "definition": "Points where the subclause tree branches and a state other than the originator uses the clause in a treaty not with the originator.",
+   "quote": "These points indicate when the subclause tree branches, and a State other than the originator, use the subclause in a treaty that is not with that of the originator.",
+   "page": 9
+  }
+ ],
+ "proxies": [
+  {
+   "concept": "State influence on treaty text",
+   "indicator": "Count of treaties (direct and downstream) that reuse a clause variant first appearing in a treaty the state was party to, summed across 45 categories.",
+   "quote": "each State is rewarded one point for every treaty that has influenced another treaty.",
+   "page": 10
+  },
+  {
+   "concept": "Same clause (text reuse unit)",
+   "indicator": "Subclauses grouped into variant groups by a topic model with a text similarity algorithm; a manually tuned threshold decides group membership.",
+   "quote": "a machine learning–based topic model that uses a text similarity algorithm assigns each subclause to a variant group.",
+   "page": 8
+  },
+  {
+   "concept": "Originator of a clause",
+   "indicator": "First treaty in which the variant appears, plus the assumption that a state that is a consistent later user and among the original authors is the originator.",
+   "quote": "if one of the states is a consistent subsequent user of a given clause variant, and among the original authors of the clause, it is likely that they are the originator",
+   "page": 9
+  },
+  {
+   "concept": "Negotiating success",
+   "indicator": "Average number of variations a state employs per treaty it is party to; fewer variations is read as success at negotiating its preferences.",
+   "quote": "If a state has a sparse number of variations, this would indicate that they are successful at negotiating their preferences into a large variety of agreements.",
+   "page": 14
+  },
+  {
+   "concept": "Negotiating strength (direct) versus persuasiveness of language (indirect)",
+   "indicator": "Direct (Tier 1) score tied to negotiating strength and treaty count; indirect (Tiers 2-7) score shows language carried on by others.",
+   "quote": "direct influence may be affected by a State’s strength in a negotiation, as well as the quantity of treaties that this states has previously engaged in",
+   "page": 10
+  }
+ ],
+ "findings": [
+  {
+   "claim": "Western Europe, not the USA, has the greatest language influence; early movers gain lasting spread.",
+   "quote": "the hegemony of Western Europe is apparent and there is a clear early mover advantage to obtaining language spread.",
+   "page": 23
+  },
+  {
+   "claim": "UK, Switzerland and Germany each show 7-8 times the influence of the USA.",
+   "quote": "the UK, Switzerland, and Germany individually each show seven to eight times the influence on language of the USA.",
+   "page": 23
+  },
+  {
+   "claim": "Treaty language is very persistent; the system produces few new variants after the 1990s peak, and none after 2009.",
+   "quote": "The variations on language generally have surprisingly long lifetimes, averaging at 89% remaining until 2020.",
+   "page": 12
+  },
+  {
+   "claim": "China has mostly direct influence (about 70%), Great Britain more indirect; strong direct success does not mean others carry the language on.",
+   "quote": "While 70% of China’s influence is direct, Great Britain settles in at 40%.",
+   "page": 17
+  },
+  {
+   "claim": "The result differs from earlier US-centred findings partly because of the unit of measurement (granular language blocks versus treaty structure) and because all treaties are weighed equally.",
+   "quote": "all treaties are weighed equally regardless of their age, financial impact, or the relative power of the parties.",
+   "page": 23
+  },
+  {
+   "claim": "Hard negotiating power has limited impact compared with early entry and convincing legal language (abstract).",
+   "quote": "the limited impact of hard negotiating power compared to early entrance and convincing legal language.",
+   "page": 1
+  }
+ ],
+ "limitations": [
+  {
+   "point": "The score measures quantity of spread, not real-world influence; language in litigated treaties may matter more but scores less.",
+   "stated_by_authors": true,
+   "quote": "it solely provides information of quantity, not necessarily the real-life influence of the State or treaty in question.",
+   "page": 9
+  },
+  {
+   "point": "Tracks only individual pieces of language, not overall treaty structure.",
+   "stated_by_authors": true,
+   "quote": "It does not track the overall structure of the treaties.",
+   "page": 9
+  },
+  {
+   "point": "Dataset incomplete or text may originate outside the treaty set, so points can go to the first identified author rather than the true author.",
+   "stated_by_authors": true,
+   "quote": "treaty points may be misattributed to the first identified author, rather than the true author of the clause language.",
+   "page": 10
+  },
+  {
+   "point": "Threshold trade-off: minor wording changes that may be significant legal innovations are lost.",
+   "stated_by_authors": true,
+   "quote": "some minor linguistic changes that may represent larger legal innovations are lost",
+   "page": 9
+  },
+  {
+   "point": "Fixed 45 categories and spread-required recognition: new categories and single-treaty innovations are not detected.",
+   "stated_by_authors": true,
+   "quote": "as the system is restricted to the 45 pre-defined categories, any new category types will not be considered sufficient enough to be picked up.",
+   "page": 12
+  },
+  {
+   "point": "Identifying the true author is hard because every treaty has two or more parties and the drafting involves negotiation.",
+   "stated_by_authors": true,
+   "quote": "establishing which State is the ‘true author’ proved to be a challenge.",
+   "page": 9
+  },
+  {
+   "point": "Europe's lead partly reflects more states and treaty pairs, which give more chances for language to spread.",
+   "stated_by_authors": true,
+   "quote": "this can partly be explained by the larger number of states, closer geography, and a larger number of treaty pairs within Europe",
+   "page": 23
+  }
+ ],
+ "reference_lists_or_datasets": [
+  {
+   "name": "EDIT (Electronic Database of Investment Treaties)",
+   "what_it_is": "World Trade Institute treaty collection, 3617 treaties; main data source",
+   "page": 8
+  },
+  {
+   "name": "PluriCourts Investment Treaty and Arbitration Database (PITAD)",
+   "what_it_is": "Database into which EDIT is incorporated",
+   "page": 2
+  },
+  {
+   "name": "Lie (2023) companion article, A Computational Approach and Dataset for Analysing International Investment Treaties",
+   "what_it_is": "Gives the full pipeline and technical detail, including the dataset (not read; cited as the place for technical detail)",
+   "page": 8
+  },
+  {
+   "name": "Appendix II, top 50 influential states",
+   "what_it_is": "Table of direct, indirect and total influence scores per state",
+   "page": 25
+  }
+ ],
+ "relevant_to": [
+  "Q1",
+  "method: tracing text between drafts"
+ ],
+ "pages_read": "Chunk coverage note: selected by code: 35 of 105 passages, 3999 of 11523 words, from pages 1-3, 5-6, 8-12, 14, 16-17, 22-23, 25 of 25; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search terms: threshold, validat, Top2Vec, similarity, limitation, caveat, early mover, hard negotiating, orphan, defin, point. Pages read in full as a result: 7, 9, 10, 22, 23. The numeric similarity threshold and the validation sample size were not found on these pages; they may be in the companion article or unread pages (not checked pages 11, 13, 15, 18-21, 24). Source contains no instructions to a reader. Method is for treaty text in a bilateral setting with a fixed clause taxonomy, not for multilateral drafts.",
+ "read_by": {
+  "agent": "source-reader",
+  "model": "sonnet",
+  "date": "2026-12-09",
+  "client": "Claude Code"
+ }
+}

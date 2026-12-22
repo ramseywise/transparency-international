@@ -1,0 +1,450 @@
+{
+ "id": "kolli-2025-rag-corporate-climate-policy-engagement",
+ "title": "Automated Evidence Extraction and Scoring for Corporate Climate Policy Engagement: A Multilingual RAG Approach",
+ "kind": "pdf",
+ "url": "https://arxiv.org/abs/2509.08907",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 41,
+  "passages_total": 99,
+  "words_given": 3979,
+  "words_total": 9472,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "pages_total": 17,
+  "note": "selected by code: 41 of 99 passages, 3979 of 9472 words, from pages 1-17 of 17; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "opening"
+   ],
+   "text": "Automated Evidence Extraction and Scoring for Corporate Climate Policy Engagement: A Multilingual RAG Approach Imene Kolli1∗ Ario Saeid Vaghefi1∗ Chiara Colesanti Senni1∗ Shantam Raj2 Markus Leippold1,3 1University of Zurich, Department of Finance 2University of Zurich, Department of Informatics 3Swiss Finance Institute ∗ Abstract InfluenceMap’s LobbyMap Platform monitors the climate policy engagement of over 500 companies and 250 industry associations, assessing each entity’s support or opposition to science-based policy pathways for achieving the Paris Agreement’s goal of limiting global warming to 1.5°C. Although InfluenceMap has made progress with automating key elements of the analytical workflow, a significant portion of the assessment remains manual, making it time-and labor-intensive and susceptible to human error. We propose an AI-assisted framework to accelerate the monitoring of corporate climate policy engagement by leveraging Retrieval-Augmented Generation to automate the most time-intensive extraction of relevant evidence from large-scale textual data. Our evaluation shows that a combination of layout-aware parsing, the Nomic embedding model, and few-shot prompting strategies yields the best performance in extracting and classifying evidence from multilingual corporate documents. We conclude that while the automated RAG system effectively accelerates evidence extraction, the nuanced nature of the analysis necessitates a human-in-the-loop approach where the technology augments, rather than replaces, expert judgment to ensure accuracy."
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "method",
+    "opening"
+   ],
+   "text": "arXiv:2509.08907v1 [cs.CL] 10 Sep 2025 1 Introduction Corporations significantly influence climate policy through lobbying activities, yet there is limited structured, accessible data capturing the nature and stance of this engagement (Leippold et al., 2024). Traditional lobbying registries and voluntary disclosures offer partial insight, often lacking clarity on whether corporate actions support or obstruct climate policy. InfluenceMap’s LobbyMap platform 1 has been at the forefront of this effort, producing systematic evaluations of over 500 companies and"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method",
+    "opening"
+   ],
+   "text": "∗Equal contribution. 1https://lobbymap.org/LobbyMapScores 250 industry associations. However, much of this analysis remains manual, limiting both scalability and responsiveness to new disclosures. We present LobbyMap Search, a multilingual RAG system that retrieves and classifies textual evidence of corporate climate policy engagement. Leveraging a pipeline of semantic search, LLM-based stance classification, and robust evaluation metrics, it allows stakeholders to audit lobbying behavior across thousands of corporate documents. This system provides a scalable method for quantifying climate lobbying, enabling comparative analyses across firms, sectors, and regions."
+  },
+  {
+   "chunk": 3,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "definitions",
+    "method"
+   ],
+   "text": "Our contributions include: • A novel retrieval-augmented stance classification pipeline tailored to climate lobbying, based on the InfluenceMap schema. • Support for multilingual and multi-format corporate reports. • Empirical evaluation framework, including both standard retrieval/classification metrics and recent oracle-based diagnostic scores. • Detailed analysis of individual component performance and overall pipeline accuracy across four stance generation strategies. 2 System Overview"
+  },
+  {
+   "chunk": 5,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Knowledge Base 2 1 UI Upload Store Filter Database Input Metadata File Name Data Loader Number of evidences Company Name Region RAG System Date Optimization User Evaluation & Tracing Feedback MongoDB Artifacts Query If annotated Annotation Metrics API Endpoints Prompt Parse Docling Stance HRT Store Reciprocal Rank Stance Embed Weaviate Chunk Generate Ollama Layout Chunker Rank Evidence Recall Response Ranked Evidence Reranker"
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Embed Semantic Search Store Ollama Chunk Dilution Sort Parsing nLCS API Evidences Retrieve Evaluation Figure 1: LobbyMap Search system pipeline. 3. RAG system: Parses and chunks documents, embeds and stores them in a vector database. 4. API Endpoints: Handle user queries, return retrieved evidence, and facilitate interaction between components. 5. Evaluation and Tracking: Logs user feedback, query artifacts, and evaluation results."
+  },
+  {
+   "chunk": 8,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions"
+   ],
+   "text": "Chunking. To enhance retrieval precision (Qu et al., 2024), we segment documents into coherent chunks: Semantic chunking (Minhas and Nigam, 2025) groups sentences based on embedding similarity. Layout-based chunking uses structural markers and heuristic rules to define chunk boundaries. A detailed configuration is in Appendix F. 3.2 Embedding To support multilingual semantic retrieval, we embed text chunks into vector space using dense language models. We prioritize models with high language coverage and long-context capabilities to accommodate the diversity and length of corporate reports. We compare three models: bge-m3 (Chen et al., 2024), nomic-embed-text:v1.5 (Nussbaum et al., 2024), and Qwen3-Embedding-0.6B (Zhang et al., 2025). Model selection is based on retrieval quality, ensuring multilingual performance across document types."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets"
+   ],
+   "text": "3.3 Reranking To provide users with the most relevant information first, we optionally apply reranking using models trained to predict relevance scores for chunk-query pairs. We experiment with bge-reranker-v2-m3 (Chen et al., 2024), mxbai-rerank-large-v1 (Shakir et al., 2024), and no reranking as a baseline. 3.4 Stance Generation The final step generates a score and a reason for the retrieved evidences. To ensure privacy and control, we use open-weight Qwen3 models (Yang et al., 2025) and compare different zero- and few-shot prompting strategies (see Appendix A)."
+  },
+  {
+   "chunk": 10,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "4 Evaluation 4.1 Dataset We evaluate our system on a proprietary dataset constructed in collaboration with InfluenceMap. The data mirrors the structure proposed in Morio and Manning (2023), where each instance aligns manually selected textual evidence with a climate policy query and classifies its stance (see Appendix E). 4.2 Metrics Normalized Longest Common Subsequence (nLCS) quantifies textual overlap between sequences, producing a score between 0 (no match) and 1 (perfect match). The LCS length is computed using Algorithm 1, and the result is normalized differently depending on the task."
+  },
+  {
+   "chunk": 11,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "Recall and MRR are metrics to evaluate the retriever and reranker components. (Weaviate, 2023) Exact Match Accuracy considers the stance classifier predictions a hit if: EM(y, ˆy) = 1[ˆy=y] (1) Hit Rate with Tolerance is a relaxed criterion that considers the prediction a hit with a tolerance τ = 1 conditioned on polarity alignment:      if |y −ˆy| ≤ 1 τ and sign(y) = sign(ˆy) 1 if y = ˆy = 0 0 otherwise"
+  },
+  {
+   "chunk": 14,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "4We apply changes as shown in equation 3 to the original formula in Zhao et al. (2024) 4.3 Component Evaluation Parsing and Chunking are evaluated using nLCS. In parsing evaluation PnLCS, normalization is based on the length of G to assess whether the parser can recover the reference content anywhere in the output text P, tolerating additional surrounding text. In chunking evaluation CnLCS, we compare the chunks produced {Ci} from P against G, for files that achieve a parsing score of higher than threshold σ. Normalization uses the length of the longer sequence to penalize both omissions and excessive context."
+  },
+  {
+   "chunk": 15,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "This distinction allows parsing to reward inclusion, while ensuring that chunking emphasizes precision. Retrieval and Reranking are evaluated using Recall and MRR metrics on files achieving a higher parsing and chunking score than threshold σ. nLCS between retrieved e and G is used to determine relevant retrievals. Stance Generation uses Exact Match Accuracy and Hit Rate with Tolerance comparing generated label ˆy from G with human annotation y."
+  },
+  {
+   "chunk": 17,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings"
+   ],
+   "text": "We implement Oracle diagnostic metrics to understand: the degree of factual consistency (sf), the certainty of the model during stance generation (sh), and the degree of information gap or overload (sc). 5 Results Our goal is to return the most relevant evidence first and classify it correctly. We evaluated both the complete pipeline and individual components."
+  },
+  {
+   "chunk": 21,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "Non-English retrieval consistently outperforms due to lower chunk counts (Table1), which reduces the vector search space. This structural bias inflates recall by making it easier to hit a relevant chunk while simultaneously lowering CnLCS due to increased dilution. PyMuPDF with layout chunking performs best with Qwen on non-English texts, where coarser segmentation enhances recall but increases CnLCS. BGE performs consistently but does not lead on any metric."
+  },
+  {
+   "chunk": 22,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "Overall, Docling provides the best trade-off between CnLCS and Recall, with layout chunking offering superior chunk precision, and semantic chunking optimizing retriever effectiveness. Nomic stands out as the most robust embedding model across configurations, while Qwen excels in recall-heavy, high chunk dilution scenarios, especially for non-English content. 5.3 Reranker Performance To assess reranker performance in isolation, we conduct all experiments on the vector spaces generated from Docling-parsed, layout- or semantic-based chunks embedded using the Nomic model, the best-performing retriever configurations. This setup ensures a consistent and high-quality evidence pool, allowing us to isolate and compare the effectiveness of different reranking strategies. Table 3 summarizes the results."
+  },
+  {
+   "chunk": 23,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "Across both chunking strategies, BGE consistently outperforms the no-reranker baseline, particularly in the semantic setup, where it achieves the highest MRR on the full (0.531) and English sets (0.528). In contrast, MXBAI provides no improvement, matching the baseline in all cases. Notably, non-English layout chunks achieve the highest MRR (0.603) even without reranking, reflecting the inherent ease of retrieval in these documents due to longer, fewer chunks. This limits the reranker’s impact and aligns with prior findings. Overall, semantic chunking benefits most from reranking, and BGE emerges as the most effective strategy when higher precision is required."
+  },
+  {
+   "chunk": 24,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "5.4 Stance Generation Performance We assess Qwen3’s ability to generate accurate stance predictions when provided with the gold evidence snippets. This isolates generation quality from retrieval noise, establishing an upper bound for stance prediction performance. Figure 2 shows that alignment improves steadily with model size across all strategies, indicating that larger models are better at inferring correct stances"
+  },
+  {
+   "chunk": 27,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Table 2: Evaluation of retrieval quality across different embedding models (bge-m3, nomic, qwen), parsing strategies (Docling vs PyMuPDF), and chunking methods (layout vs semantic). Metrics include nLCS with gold evidence, recall@5, and CnLCS. Language groups include All languages, English-only*, and Non-English+. Reranker Language Layout Semantic No Reranker All 0.359 0.490 English 0.296 0.491 0.603+ Non-English 0.485 BGE All 0.374 0.531 0.321* 0.528* English"
+  },
+  {
+   "chunk": 31,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "The results in Table 4 show that GT yields the highest stance accuracy, confirming the upper bound of LLM performance. Among retrieval strategies, AR performs best, nearly matching the hit rate of Ground Truth, despite its lower exact match. This suggests that aggregating multiple chunks increases the chance of including relevant content, but at the cost of precision. FR consis-"
+  },
+  {
+   "chunk": 32,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Strategy Hit Rate Exact Match Ground Truth (GT) 0.673 0.345 First Retrieved (FR) 0.636 0.309 Best Match (BM) 0.600 0.309 All Retrieved (AR) 0.655 0.273 Table 4: Stance generation accuracy (Hit Rate and Exact Match) across retrieval strategies using Docling-Semantic chunks, Nomic embeddings, and BGE reranking. tently outperforms BM in both metrics, highlighting the strength of BGE reranking in surfacing useful evidence early. However, the narrow gap across all methods indicates that chunk quality, rather than just retrieval rank, plays a critical role in final stance reliability."
+  },
+  {
+   "chunk": 36,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations"
+   ],
+   "text": "6 Conclusion This paper presents a multilingual RAG system for automated corporate climate policy evidence extraction and scoring. Through careful assessment of the components, we demonstrate that multilingual, layout-aware parsing combined with semantic chunking and reranked dense retrieval yields high-quality evidence for LLM-based stance inference. Our experiments highlight the strengths and trade-offs of different retrieval strategies, showing that faithfulness alone does not guarantee optimal performance. Notably, retrieved evidence, especially when well-ranked or aggregated, can sometimes outperform human-annotated gold snippets, suggesting that LLMs benefit from context that extends beyond manually defined spans. These findings underscore the importance of adaptive retrieval pipelines that prioritize not just relevance, but evidence helpfulness and conciseness to support accurate and explainable LLM reasoning."
+  },
+  {
+   "chunk": 38,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "References Jianlv Chen, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, and Zheng Liu. 2024. Bge m3-embedding: Multi-lingual, multi-functionality, multi-granularity text embeddings through self-knowledge distillation. Markus Leippold, Zacharias Sautner, and Tingyu Yu. 2024. Corporate climate lobbying. European Corporate Governance Institute – Finance Working Paper No. 960/2024. Nikolaos Livathinos, Christoph Auera, Maksym Lysak, Ahmed Nassar, Michele Dolfi, Panos Vagenas, Cesar Berrospi Ramis, Matteo Omenetti, Kasper Dinkla, Yusik Kim, Shubham Gupta, Rafael Teixeira de Lima, Valery Weber, Lucas Morin, Ingmar Meijer, Viktor Kuropiatnyk, and Peter W. J. Staar. 2025. Docling: An efficient open-source toolkit for ai-driven document conversion."
+  },
+  {
+   "chunk": 39,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Bhavnick Minhas and Shreyash Nigam. 2025. Chonkie: A no-nonsense fast, lightweight, and efficient text chunking library. https://github.com/ chonkie-inc/chonkie. Gaku Morio and Christopher D Manning. 2023. An nlp benchmark dataset for assessing corporate climate policy engagement. In Advances in Neural Information Processing Systems, volume 36, pages 39678–39702. Curran Associates, Inc. Zach Nussbaum, John X. Morris, Brandon Duderstadt, and Andriy Mulyar. 2024. Nomic embed: Training a reproducible long context text embedder."
+  },
+  {
+   "chunk": 43,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang, Pengjun Xie, An Yang, Dayiheng Liu, Junyang Lin, Fei Huang, and Jingren Zhou. 2025. Qwen3 embedding: Advancing text embedding and reranking through foundation models. Xinping Zhao, Dongfang Li, Yan Zhong, Boren Hu, Yibin Chen, Baotian Hu, and Min Zhang. 2024. Seer: Self-aligned evidence extraction for retrieval-augmented generation. Limitations"
+  },
+  {
+   "chunk": 44,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "This work has several limitations. First, the evaluation relies on a fixed set of policy queries and gold annotations, which may not capture the full variability of corporate discourse or user intent, limiting its generalizability. Second, the stance prediction model is sensitive to prompting and may overfit to the specific formulation used in few-shot examples. Third, while our oracle metrics provide insight into evidence quality, they are themselves approximations and may not fully reflect nuanced LLM reasoning failures. Finally, the system currently lacks explicit mechanisms to detect annotation errors or leverage multi-document context, both of which could improve robustness in realworld use cases."
+  },
+  {
+   "chunk": 46,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "-2: opposing -1: not supporting 0: no position/mixed position 1: supporting 2: strongly supporting **Important**: - You must always use the report_stance tool provided to analyze the evidence and determine a company's position on the provided specific climate policy query. - Do not respond without using the tool. - You can only give a score between -2 and 2. Basic Prompt:"
+  },
+  {
+   "chunk": 47,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "system_basic: |- specializing in assessing companies' engagement stances on climate policies. You can only give a score between -2 and 2 where the scores mean as follows : -2: Position contradicts IPCC analysis OR Opposes policy -1: Position appears misaligned with IPCC analysis OR Unsupportive of policy and/or communicates support for the policy but with major caveats and/or conditions that would weaken the strength of the proposal 0: Unclear if position is aligned with IPCC guidance OR Unclear if position is supportive of policy +1: Broad alignment with IPCC analysis OR"
+  },
+  {
+   "chunk": 51,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations"
+   ],
+   "text": "Below are examples of how to rate stance on a query using given context. --- Question: Is the organization supporting an IPCC-aligned transition of the economy away from carbon-emitting technologies, including supporting relevant policy and legislative measures to enable this transition? Context: Combustion of fossil fuels gives rise to almost 90 percent of all carbon dioxide emissions. An established time frame for the phasing out of fossil fuels in all sectors within the EU would contribute to increased clarity and more predictable rules of the game for business and society's other actors. Russia's invasion of Ukraine has also underlined the vulnerability of continued European dependence on fossil fuels. Decisions to phase out fossil fuels within the EU benefit energy security, public health and the development of a sustainable and viable business that is competitive even in the long term. [...] Phase out all use of fossil fuels within the EU. Sweden should work for a complete phasing out of fossil fuels within the EU through decisions which mean that the use of coal ceases around 2030, natural gas is phased out in the mid-2030s (not biogas) and oil by 2040. All fossil fuel subsidies within the EU should also quickly cease, at the same time that vulnerable groups in society who in the short term suffer from increased costs as a result of climate measures are compensated."
+  },
+  {
+   "chunk": 52,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "IPCC-aligned transition of the economy away from carbon-emitting technologies, including supporting relevant policy and legislative measures to enable this transition? Context: Naturally, we complied with the order, but we believe that we, as a society, must phase out the use of gas, oil, and coal as soon as possible, and with the close down of the heat and power plant, we're well on track to becoming the first major energy company to"
+  },
+  {
+   "chunk": 54,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "proxies"
+   ],
+   "text": "IPCC-aligned transition of the economy away from carbon-emitting technologies, including supporting relevant policy and legislative measures to enable this transition? Context: \"Oil-to-Specialties\" refers to the gradual increase in the share of refining crude oil directly into specialty products such as base oils for lubricants, white oils, sulfur, asphalt, and petroleum coke [...] Driven by the carbon peak and carbon neutrality goals, specialty oil products will continue to play a significant role in society and the economy. From a market perspective, these products have broad applications, spanning traditional industries and strategic emerging sectors. Not only will future demand for these specialty oils maintain steady growth, but they are also crucial for preserving the completeness of China's industrial system and supporting the autonomous development of the national economy. Additionally, many specialty oil products are highly profitable, and due to the diverse downstream industries involved, their overall demand is resilient and risk-resistant. This makes them a potential long-term profit driver and backup resource for petrochemical enterprises."
+  },
+  {
+   "chunk": 61,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "--- Question: To what extent does the organization express the need for regulatory intervention to resolve the climate crisis? Context: The scale of climate issues is such that global progress requires significant cooperation between the private and public sectors. Engagement with policymakers and regulators enables Dell to learn how it can best support global efforts, to communicate where external support can make Dell's work on climate more effective, and to work with governments to develop and implement climate solutions. To that extent, Dell has identified a number of areas where policy initiatives can help Dell to leverage our capabilities and portfolio for accelerated global progress on climate. Dell will work with public organizations on these topics and will be a public advocate to help communicate the potential for policy to drive progress on climate issues."
+  },
+  {
+   "chunk": 67,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "policy and legislative measures to address climate change: Renewable energy legislation, targets, subsidies, and other policy? Context: A group of big technology, industry and power companies have called on the European Union to set a target for renewables of at least 35 percent when EU energy ministers meet next week. The energy-hungry firms, including Amazon, Facebook, Google , IKEA, Microsoft, Philips and Unilever, say an ambitious target would encourage their investment in multi-year wind and solar power supply contracts, known as Power Purchase Agreements (PPAs). In a letter, the 50 big firms called on EU energy ministers to lift all regulatory barriers to PPAs, to which firms are increasingly turning to source electricity needed for energy-intensive data centers or to run heavy machinery."
+  },
+  {
+   "chunk": 71,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "lists_and_datasets"
+   ],
+   "text": "policy and legislative measures to enhance and protect ecosystems and land where carbon is being stored? Context: Supporting a diverse portfolio of natural and technological carbon removal projects is essential to maximize near-term climate impact while supporting necessary carbon removal solutions for the future. Nature-based projects are available now, begin sequestering carbon within the first years of implementation, and can provide positive local impacts like supporting community resilience or increasing the ecological health of a region. Emerging technologies like direct air capture, which have a high global climate mitigation potential and can offer durable carbon storage, will be a critical complement to nature-based removals in enabling a zero carbon future."
+  },
+  {
+   "chunk": 78,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "when it comes to switching to green transport because Beijing is focusing on one technology - batteries - while the EU is mulling many more, the boss of MAN Truck & Bus Alexander Vlaskamp told POLITICO. Vlaskamp argued that Europe should adopt Beijing's top-down approach that targets electrification only, which allowed China to become a front-runner in the electric vehicle (EV) sector, rather than spend time and money toying with other clean fuel alternatives. China has heavily subsidized the sector and \"that is how they learned to build batteries,\" he told POLITICO and other journalists before this week's European Parliament vote on the revision of CO2 truck standards. \"If you want Europe to lead the CO2-neutral transport, then we have to invest in building battery plants, building battery electric trucks, building the grid,\" Vlaskamp said, adding that China has done that \"orchestration.\" EU institutions are in agreement that new heavy-duty vehicles should cut their emissions by 90 percent by 2040, which means a revolution in how they're powered. But there are strong lobbies in Europe - especially in Germany - for the combustion engine to be given another lease on life by allowing cars and trucks to use CO2-neutral fuels. Vlaskamp expressed strong concern about the risks of investing in too many technologies, pointing at cities that have invested in"
+  },
+  {
+   "chunk": 82,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "--- Question: Is the organization transparent about its involvement with industry associations that are influencing climate policy, including the extent to which it is aligned with these groups on climate? Context: Please enter the details of those trade associations that are likely to take a position on climate change legislation. Trade Association American Fuels and Petrochemical Manufacturers. your position on climate change consistent with theirs? Explain the trade association's position AFPM members are strongly committed to clean air, water and waste reduction, have an outstanding record of compliance with the United States Environmental Protection Agency (EPA) and other regulators, and have invested hundreds of billions of dollars to dramatically reduce emissions as measured by EPA. have you, or are you attempting to, influence the position? (Chevron is a member of AFPM's Board) We agree with the core message and commitment to clean air, water and waste reduction. Chevron shares the concerns of governments and the public about climate change risks and recognizes that the use of fossil fuels to meet the world's energy needs contributes to the rising concentration of greenhouse gases (GHGs) in Earth's atmosphere. GHGs contribute to an increase in global temperature. We apply cost-effective technologies to improve the energy efficiency of our base business operations and capital projects. As we work to address climate risks, we must create solutions that achieve environmental objectives without undermining growth of the global economy and our aspirations for a better quality of life for all."
+  },
+  {
+   "chunk": 86,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "--- B Scores Scores have the following meaning according to LobbyMap’s Methodology page - • -2: Position contradicts IPCC analysis OR Opposes policy • -1: Position appears misaligned with IPCC analysis OR Unsupportive of policy and/or communicates support for the policy but with major caveats and/or conditions that would weaken the strength of the proposal • 0: Unclear if position is aligned with IPCC guidance OR Unclear if position is supportive of policy"
+  },
+  {
+   "chunk": 87,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "• +1: Broad alignment with IPCC analysis OR General or high-level support for the policy • +2: Detailed position that is aligned with IPCC analysis OR Strong Support for the policy and/or advocacy that would strengthen the policy further C Full Query List The following queries were used to guide evidence extraction: • Query 1: \"Is the organization supporting policy and legislative measures to address climate change: energy efficiency policy, standards, and targets\""
+  },
+  {
+   "chunk": 92,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Initialize L[0..m][0..n] ←0 3: for i = 1 to m do 4: for j = 1 to n do 5: if X[i−1] = Y [j−1] then 6: L[i][j] ←L[i−1][j−1] + 1 7: else 8: L[i][j] ← 9: max(L[i−1][j], L[i][j−1]) end if 10: end for 11: end for 12: return L[m][n] 13: 14: end function E Dataset Structure Each data instance is a tuple: (PDF, Company, Query, Evidence, Stance, Comment, Metadata) where:"
+  },
+  {
+   "chunk": 94,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "• Comment: A short justification written by an analyst explaining the stance assignment. • Metadata: Includes the corporate entity, date, and region associated with the PDF F Parsing and Chunking Configuration Docling The following settings were used for parsing all documents with the Docling toolkit: • Device: mps with 8 threads. • OCR: Enabled using easyocr with: – Full-page OCR forced – Minimum confidence threshold: 0.5"
+  },
+  {
+   "chunk": 95,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "• Table structure extraction: Enabled with: – Cell matching disabled – TableFormer mode set to accurate PyMuPDF The PyMuPDF parser was used with the default settings. Semantic Chunking The semantic chunking module was implemented using the Python library CHONKIE (Minhas and Nigam, 2025), and configured with the following options: • Model: minishlab/potion-base-8M • Similarity threshold: 0.75 • Double-pass merge: Enabled"
+  },
+  {
+   "chunk": 97,
+   "loc": "p.17",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Figure 3: Model Alignment on balanced evaluation subset G LLM Evaluation The reported evaluations were performed on a sample of 2018 evidences extracted from 10 companies. This is an unbalanced evaluation set which is more representative of what an analyst might observe. Figure 3 shows the same evaluation on a balanced set of 1000 samples where for each stance we have 200 samples. Interestingly we observe similar results."
+  }
+ ]
+}

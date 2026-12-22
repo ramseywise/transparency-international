@@ -1,0 +1,193 @@
+{
+  "id": "doi-10-1038-s41597-025-06262-4",
+  "citation": {
+    "authors": [
+      "Castro, P.",
+      "Kristof, V.",
+      "Kammerer, M.",
+      "et al."
+    ],
+    "year": 2025,
+    "title": "Participation, Cooperation and Conflict in UN Climate Negotiations",
+    "venue_or_publisher": "Scientific Data 12, 2011",
+    "doi_or_url": "https://doi.org/10.1038/s41597-025-06262-4",
+    "type": "journal article (data descriptor)",
+    "peer_reviewed": "yes"
+  },
+  "question": "Build and validate an automated coding algorithm and open dataset of country and grouping interventions and cooperative/conflictual interactions in UNFCCC negotiations from Earth Negotiations Bulletins, 1995-2023.",
+  "data": "ENB summaries scraped from IISD, 1995-2023, for UNFCCC meetings (COP, SBI, SBSTA, ad hoc bodies). Daily issues only; curtain raisers and summaries excluded except where no daily issue existed. List of 201 parties and 43 groupings. Validated against a hand-coded University of Zurich dataset (collected 2012-2015, covers 1995-2013). Counts of interventions are not in the passages read.",
+  "method": "Sentence-level automated coding. Text is split into sentences, entity names (parties, groupings, with aliases) are tokenised, and tokens are tagged by part of speech with custom tags: <PAR>, <GRP>, <OBH> on behalf, <SUPP> support, <OPP> opposition, <AGR> agreement. Cooperative interactions are agreeing with, supporting, and speaking on behalf of. The conflictual interaction is opposing. Headings are keyword-classified into negotiation bodies and issue areas, based on Allan and Bhandary's agenda-item classification. Validation compares interaction categories over time, the overlap of actors, and the top 10/20/30 senders, targets and pairs.",
+  "definitions": [
+    {
+      "term": "consensus (UNFCCC decision-making)",
+      "definition": "Decisions need the agreement of all parties, or at least no open dissent. There are no roll-call votes.",
+      "quote": "This means that the agreement of all parties – or at least a lack of open dissent – is needed for any decision to be taken.",
+      "page": "Background & Summary para 8"
+    },
+    {
+      "term": "groupings (negotiating groups / coalitions)",
+      "definition": "Coalitions or alliances of like-minded countries that coordinate positions and negotiate together. The paper calls them groupings.",
+      "quote": "These groups (called “groupings” in this paper) help to structure and simplify the discussions, as reaching agreement is easier between 15 or 20 groups than between almost 200 parties",
+      "page": "Background & Summary (para before 8; full text search)"
+    },
+    {
+      "term": "entities",
+      "definition": "Parties and party groupings together.",
+      "quote": "To identify parties and party groupings (together referred to as “entities” in sentences",
+      "page": "Multi-Word Tokenization para 34",
+      "quote_check": "not found in the extracted text (check-quotes, 2026-12-09); check against the PDF before use"
+    },
+    {
+      "term": "intervention",
+      "definition": "Each mention of a party or grouping in the ENB text, i.e. which entities speak and when. Variables are listed in Table 2, which is not in the passages read.",
+      "quote": "which country parties or groupings (more generally called entities in the following sections) speak in the negotiations and when (interventions)",
+      "page": "Background & Summary paras 13-15"
+    },
+    {
+      "term": "agreement interaction",
+      "definition": "Lists of parties and groups assumed to state the same position.",
+      "quote": "lists of parties and groups that are assumed to state the same negotiation position, with the <AGR> tag",
+      "page": "Part-of-Speech Tagging para 36"
+    },
+    {
+      "term": "issue areas",
+      "definition": "Substantive topics under negotiation. They are coded by keyword from headings, as overlapping dummy variables. Coverage is 65.3% of interventions and 63.4% of interactions.",
+      "quote": "Issue areas reflect the substantive topics under negotiation.",
+      "page": "Headings, Negotiation Bodies, and Issue Areas para 49"
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "party position / opposition / conflict",
+      "indicator": "Sentence-level opposition markers such as 'opposed by'. The hand-coded data also counted opposition from the content of text across sentences.",
+      "quote": "We tag on behalf, support, and opposition interactions, marked for example with “on behalf of”, “opposed by”, and “supported by”",
+      "page": "Part-of-Speech Tagging para 36"
+    },
+    {
+      "concept": "cooperation / support between parties",
+      "indicator": "Three interaction types: agreeing with, supporting, speaking on behalf of another entity.",
+      "quote": "There are three types of cooperative interactions (agreeing with, supporting, or speaking on behalf of another entity), as well as one type of conflictual interaction",
+      "page": "Data Records paras 53-54"
+    },
+    {
+      "concept": "activity / participation of a party",
+      "indicator": "Count of oral interventions, i.e. mentions of the party in ENB text.",
+      "quote": "records every time each party or grouping (i.e., each identified entity) is mentioned in the text of each ENB issue",
+      "page": "Data Records paras 51-52"
+    },
+    {
+      "concept": "group membership",
+      "indicator": "Manually created party list giving each party's groupings.",
+      "quote": "In addition, it lists, for each party, the groupings to which it is a member.",
+      "page": "Data Records paras 57-58"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Groupings take a central role in the 2015 cooperative-interaction network. Emerging economies (China, Brazil, India) are very active alongside Global North countries.",
+      "quote": "While many individual countries were active in the negotiations, groupings clearly take a central role.",
+      "page": "Background & Summary paras 16-18"
+    },
+    {
+      "claim": "Cooperative pairs are mostly developed countries. Conflictual pairs are developed vs developing or groupings, e.g. EU-G77, USA-G77, EU-Saudi Arabia.",
+      "quote": "conflictual interactions are dominated by pairs of developed and developing countries or groupings, including the EU – G77, USA – G77, or EU – Saudi Arabia",
+      "page": "Investigating Activity and Popularity para 97-99"
+    },
+    {
+      "claim": "The machine-coded and hand-coded datasets are similar in distributions, top actors and pairs. They differ mainly in the number of opposition interactions.",
+      "quote": "the overwhelming similarities should allow researchers to reach the same general conclusions when using the one or the other dataset",
+      "page": "Summary of Findings of Technical Validation para 105"
+    },
+    {
+      "claim": "Top 10/20/30 senders and targets deviate by no more than 10% between the datasets.",
+      "quote": "The share of deviation does not surpass 10% across all subsets",
+      "page": "Investigating Activity and Popularity para 90"
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Opposition is undercounted because sentence-level coding cannot link across sentences or paragraphs.",
+      "stated_by_authors": true,
+      "quote": "our automated procedure finds significantly fewer opposition interactions than the hand-coding procedure",
+      "page": "Abstract"
+    },
+    {
+      "point": "About 61% of the opposition interactions the algorithm missed were coded by humans from substantive content. Only about 17% had opposition marker words. Extra markers would add at most 1.7%.",
+      "stated_by_authors": true,
+      "quote": "most of them (around 61%) were coded by humans as opposition due to their substantive content",
+      "page": "Comparison across Interaction Categories para 78"
+    },
+    {
+      "point": "Closed meetings are reported without attribution. The data covers only meetings reported in full, and closed sessions are most common late in negotiations when sticking points are settled.",
+      "stated_by_authors": true,
+      "quote": "when reporting on closed meetings, the reports just summarize the positions and proposals being discussed, but without attribution",
+      "page": "Data Collection para 31"
+    },
+    {
+      "point": "Lists of parties can be falsely coded as agreement, e.g. authors of amendment proposals. The authors say this is very rare.",
+      "stated_by_authors": true,
+      "quote": "This will be captured as an agreement by our algorithm, hence making it a false positive.",
+      "page": "Part-of-Speech Tagging para 36"
+    },
+    {
+      "point": "Issue-area coverage is incomplete, at about 65%, because plenary headings often lack issue information.",
+      "stated_by_authors": true,
+      "quote": "the classification of issue areas covers 65.3% of the interventions and 63.4% of the interactions",
+      "page": "Headings, Negotiation Bodies, and Issue Areas para 49"
+    },
+    {
+      "point": "Conventional precision and recall cannot be computed against the hand-coded data because the unit of analysis differs.",
+      "stated_by_authors": true,
+      "quote": "prevent us from applying conventional performance metrics such as precision or recall statistics",
+      "page": "Technical Validation para 66"
+    },
+    {
+      "point": "The dataset records only reported oral statements. It has no fossil-interest, outcome or decision-text measure, and covers 1995-2023, so COP28 is the latest session covered and COP31 is not. It is not designed to measure bargaining success or influence on text (my observation, not stated by the authors).",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "UNFCCC negotiation interventions and interactions dataset (SWISSUBase)",
+      "what_it_is": "Three CSV data files (interventions, interactions, and versions with issue areas) plus party and grouping lists with aliases. doi.org/10.48573/8vqm-7z9820.",
+      "page": "Data Records; Data availability"
+    },
+    {
+      "name": "enb-mining (GitHub, victorkristof/enb-mining)",
+      "what_it_is": "Python package for the coding algorithm. It can be adapted to other ENB-covered negotiations. The validation code is in a subdirectory.",
+      "page": "Usage Notes; Code availability"
+    },
+    {
+      "name": "List of 201 parties and 43 groupings with aliases and party-to-grouping membership",
+      "what_it_is": "Manually created entity lists used as algorithm input.",
+      "page": "Multi-Word Tokenization para 34"
+    },
+    {
+      "name": "University of Zurich hand-coded ENB dataset 1995-2013",
+      "what_it_is": "Hand-coded interactions dataset (collected 2012-2015) used as the validation benchmark.",
+      "page": "Technical Validation para 61"
+    },
+    {
+      "name": "Allan and Bhandary agenda-item classification",
+      "what_it_is": "Source classification of UNFCCC agenda items used for issue-area keywords.",
+      "page": "Headings para 49"
+    }
+  ],
+  "relevant_to": [
+    "Q1",
+    "Q3",
+    "method",
+    "Q2",
+    "context"
+  ],
+  "pages_read": "Chunk coverage note: selected by code: 34 of 81 passages, 3995 of 8395 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read. I read all 34 passages. Full-text search terms: limitation, defin, consensus, fossil, bias, proxy, coalition, oil, block, object. I read the matches for consensus, coalition and objected. That added the groupings definition paragraph (Background & Summary, before para 8). 'fossil', 'oil' and 'block' had no relevant hits (no hit for 'fossil' appeared in the output). A text hit on the 'Another crucial characteristic' paragraph was cut off in one search. I recovered the sentence I quote, but I did not read the rest of the paragraph.",
+  "read_by": {
+    "date": "2026-12-09",
+    "client": "Claude Code",
+    "agent": "source-reader",
+    "model": "sonnet",
+    "study_part": "proceedings"
+  }
+}

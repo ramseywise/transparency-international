@@ -14,7 +14,8 @@ For one organisation this:
   4. writes `<folder>/gathered/<case>.md`, the text the reader is shown: each page's address,
      date and the parts that matter (pages.excerpt), wrapped so no line is too long to read;
      and `<folder>/gathered/<case>.json`, what was searched, opened and spent.
-Pages go to `<folder>/pages/`, the cache evidence_gate uses, under the same key as pages.fetch.
+Pages go to the study-wide cache `data/processed/pages/` (or `<folder>/pages/` for an older wave
+that has one), the cache evidence_gate uses, under the same key as pages.fetch.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ import httpx
 
 from web import pages, search
 
-from . import registries
+from . import page_cache, registries
 
 IDENTITY_RESULTS = 3      # pages opened from the identity query
 FOSSIL_RESULTS = 2        # pages opened from each fossil query
@@ -85,7 +86,7 @@ def gather(case: dict, http: httpx.Client, key: str, folder: Path,
     country = case.get("country_context") or case.get("nominated_by") or ""
     if isinstance(country, list):
         country = ", ".join(country)
-    cache, out = folder / "pages", folder / "gathered"
+    cache, out = page_cache.choose(folder), folder / "gathered"
     reg_pages, problems = registries.lookup(name, http, folder / "registers")
     for p in reg_pages:
         _store(p, cache)

@@ -14,9 +14,9 @@ Researchers at Transparency International: experts in corruption, lobbying and c
 
 ## Scope
 
-A question answered from what is here is retrieval and changes no file. Changes happen only on explicit request, inside the agreed study folder. Start with `<study>/docs/decisions.md`. Say what this environment cannot do before it matters. In a report keep apart: retrieved, independently verified, new analysis, assumption.
+A question answered from what is here is retrieval and changes no file. Changes happen only on explicit request, inside the agreed study folder. Start with the study's `decisions.md` (in `docs/`, or `docs/<topic>/`). Say what this environment cannot do before it matters. In a report keep apart: retrieved, independently verified, new analysis, assumption.
 
-Each study is one folder (`unfccc/`): `docs/`, `src/`, `tests/`, `data/raw/` (never edited), `data/processed/`, `outputs/`, `literature/`. Shared tools are in `src/`: `src/rag/` (literature library), `src/web/` (search and page fetch), `src/mcp/` (read-only server for other clients).
+Each study is one folder (`unfccc/`): `docs/`, `src/`, `tests/`, `data/raw/` (never edited), `data/processed/`, and its library in `<study>/literature/`. A study with several parts keeps one folder per part, `docs/<topic>/` (`unfccc/docs/delegates/`, `unfccc/docs/proceedings/`), with its documents, report and the tables and charts code writes for it; the unfccc log is `unfccc/docs/delegates/decisions.md`. One file per document, overwritten at each revision; the log records the versions. Folder names are held once per study, in `<study>/src/layout.py`. Shared tools are in `src/`: `src/rag/` (literature library), `src/web/` (search and page fetch), `src/research_mcp/` (read-only server for other clients).
 
 ## Rules
 
@@ -25,7 +25,7 @@ Each study is one folder (`unfccc/`): `docs/`, `src/`, `tests/`, `data/raw/` (ne
 3. **"Unknown" beats a guess.** Give the reason.
 4. **Absence of evidence is not evidence of absence.** Positive, negative and unknown are three outcomes.
 5. **Inferred values sit beside the original**, with method and confidence.
-6. **Every reported number is reproducible** from a file in `<study>/outputs/`. Exploratory numbers are labelled provisional.
+6. **Every reported number is reproducible** from a file code wrote: the report's `tables/` folder, or `<study>/outputs/`. Exploratory numbers are labelled provisional.
 7. **Stop for approval** of research decisions, milestones (plan, proposal, codebook, report) and naming any organisation as fossil-linked. Record version, who and date in `decisions.md`. Approval covers only the version reviewed; silence is not approval.
 8. **People.** Work at organisation level. Never print lists of names in a report or chat reply.
 9. **Decide before you look.** Log any change to a definition, threshold or sample, with the reason.
@@ -74,7 +74,8 @@ Start each by its own `subagent_type`, never as `general-purpose`, never with a 
 ## Technical notes
 
 - Python through `uv` only. Tests: `uv run pytest -q`.
-- Library: `uv run python -I -m rag crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|check-quotes|openaccess|chunks`, from the workspace root; add `--library <study>`.
-- Never read `unfccc/docs/codebook.md` or `unfccc/docs/decisions-full-log.md` whole. Search them.
+- Library: `uv run python -I -m rag crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|check-quotes|openaccess|chunks|claims|weaviate`, from the workspace root; add `--library <study>`.
+- Never read `unfccc/docs/delegates/codebook.md` or `unfccc/docs/delegates/decisions-full-log.md` whole. Search them.
 - Charts: load the `dataviz` skill first.
 - Send a web search only what is needed to find the organisation.
+- More than 20 look-ups go through code, not helpers, when an API key is set: `analysis.one_pass run` or `python -m lookup`. A hook stops the 201st helper dispatch in a session. Keys in `<study>/data/processed/one-pass/held_keys.json` are never sent.
