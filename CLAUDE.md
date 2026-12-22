@@ -52,6 +52,7 @@ Each study is one folder (`unfccc/`): `docs/`, `src/`, `tests/`, `data/raw/` (ne
 | `/validate` | expert sample and accuracy |
 | `/draft-report` | write the report |
 | `/revise-report` | revise after review |
+| `/group-report` | report sections 5.3-5.7 for one group |
 | `/check-work` | independent check |
 | `/run-evals` | test the assistant; run after changing an agent, skill or this file |
 
@@ -74,7 +75,7 @@ Start each by its own `subagent_type`, never as `general-purpose`, never with a 
 ## Technical notes
 
 - Python through `uv` only. Tests: `uv run pytest -q`.
-- Library: `uv run python -I -m rag crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|check-quotes|openaccess|chunks|claims|weaviate`, from the workspace root; add `--library <study>`.
+- Library: `uv run python -I -m rag crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|flow|check-quotes|openaccess|chunks|claims|weaviate`, from the workspace root; add `--library <study>`.
 - Never read `unfccc/docs/delegates/codebook.md` or `unfccc/docs/delegates/decisions-full-log.md` whole. Search them.
 - Charts: load the `dataviz` skill first.
 - Send a web search only what is needed to find the organisation.

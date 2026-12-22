@@ -158,8 +158,9 @@ def proposed_group(x: str) -> str:
 # ====================================================================================================
 # 1. load
 # ====================================================================================================
-def load() -> pd.DataFrame:
-    raw = pd.read_csv(SOURCE, low_memory=False)
+def load(source=None) -> pd.DataFrame:
+    """delegates.csv (COP31), or a table of the same form given as `source` (eu_over_time: COP30)."""
+    raw = source.copy() if isinstance(source, pd.DataFrame) else pd.read_csv(source or SOURCE, low_memory=False)
     d = raw.copy()
     d["delegation"] = d.state
     d["badge2"] = d.badge.map({"Party": "Party", "Party overflow": "overflow"})

@@ -1,0 +1,178 @@
+{
+  "id": "unfccc-unfccc-ors-user-manual-observer-organisations",
+  "citation": {
+    "authors": [
+      "UNFCCC secretariat"
+    ],
+    "year": 2025,
+    "title": "UNFCCC Online Registration System Admitted Observer Organizations (IGOs & NGOs) User Manual, Release 3.1 (September 2025)",
+    "venue_or_publisher": "UNFCCC secretariat",
+    "doi_or_url": "https://onlinereg.unfccc.int/onlinereg/public/UNFCCC_ORS_User_Manual-Observer_Organisations.pdf",
+    "type": "official user manual (primary procedural document)",
+    "peer_reviewed": "no"
+  },
+  "question": "Not a research study. It tells admitted observer organizations (IGOs and NGOs) how to nominate, confirm and register delegates through the UNFCCC Online Registration System (ORS).",
+  "data": "None. It is a 56-page procedural manual with screenshots. It reports no counts or samples.",
+  "method": "Not applicable. It describes a 3-step registration process: nominate participants, quota allocation by the secretariat, then confirm participants. A fourth step downloads the nomination acknowledgement letter. The Designated Contact Point (DCP) or Head of the organization does everything in the ORS; individual participants have no access.",
+  "definitions": [
+    {
+      "term": "Registration process",
+      "definition": "Registration for UNFCCC sessions is a 3-step process of nomination of individuals, quota allocation and confirmation.",
+      "quote": "Registration for UNFCCC sessions is a 3-step process consisting of nomination of individuals, quota allocation and confirmation.",
+      "page": 3
+    },
+    {
+      "term": "Quota (observer delegation size)",
+      "definition": "The number of individuals each observer organization may bring is set by the secretariat from several factors, not a fixed number.",
+      "quote": "Quota will be calculated upon the overall number of nominations received, history of engagement, available venue capacity and any applicable health regulations, among other factors.",
+      "page": 3
+    },
+    {
+      "term": "Funding source",
+      "definition": "The immediate funder of the participant's attendance, not the original donor.",
+      "quote": "This refers to the organization or entity that directly provided your travel and/or participation support. You do not need to trace the original donor, grant, or budget line.",
+      "page": 32
+    },
+    {
+      "term": "Minor",
+      "definition": "Anyone under 16 on the first day of the session; must be accompanied by a chaperone aged 21 or older, and both count within the organization's quota.",
+      "quote": "An individual is considered to be a minor if they are under 16 years of age on the first day of the session.",
+      "page": 9
+    },
+    {
+      "term": "Badge types (observer)",
+      "definition": "Two badge types are named: 'Observer - NGO/IGO head' and 'Observer - NGO/IGO'. Heads are listed first in the List of Participants (LOP). The manual does not define a business or industry badge category.",
+      "quote": "change the badge type of a participant between the badge types ‘Observer - NGO/IGO head’ and ‘Observer – NGO/IGO’",
+      "page": 48
+    }
+  ],
+  "proxies": [
+    {
+      "concept": "Delegate's affiliation and relationship to the nominating organization (disclosure fields)",
+      "indicator": "Mandatory ORS fields for each nominee: relationship to nominator, functional title, department, home organization, home organization type, funding source, funding source type. They are described as enhancing transparency of participation. Drop-down values are not listed in the manual; 'Other' with free text is allowed.",
+      "quote": "Relationship to nominator, functional title, department, home organization, home organization type, funding source",
+      "page": 32
+    },
+    {
+      "concept": "Delegate's affiliation (data fields)",
+      "indicator": "Fields collected at nomination: salutation, names, email, relationship to nominator, functional title, department, home organization, home organization type, funding source, funding source type, nationality, residence country and city, badge type, order in LOP.",
+      "quote": "Home organization • Home organization type3 • Funding source3 • Funding source type3 • Nationality • Residence country • Residence city",
+      "page": 8
+    },
+    {
+      "concept": "Public record of affiliation (List of Participants)",
+      "indicator": "LOP lists group, order, full name, organization, department and functional title. Organizations can export fuller data (nominator, status, nationality, badge validity). Non-disclosure by a participant is shown in the published LOP.",
+      "quote": "Includes LOP Group, LOP Order, Full Name, Organization, Department and Func Title",
+      "page": 52
+    },
+    {
+      "concept": "Participants choosing not to disclose",
+      "indicator": "If a participant does not provide the information, that choice is reflected in the published LOP.",
+      "quote": "choice will be reflected in the LOP published for the session.",
+      "page": 33
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Use of the ORS is mandatory; observer organizations must nominate and confirm all delegates through it within deadlines.",
+      "quote": "Use of the Online Registration System is mandatory.",
+      "page": 3
+    },
+    {
+      "claim": "Quota is allocated by the secretariat after nominations close, based on nominations, history of engagement, venue capacity and health/security rules. Organizations can request an increase with a justification, which is considered individually.",
+      "quote": "we consider each request individually, based on the justification provided",
+      "page": 51
+    },
+    {
+      "claim": "The system tracks gaps between nominations and actual attendance, which may affect future quotas.",
+      "quote": "The system will track discrepancies between nominations and actual attendance, which may affect future quota allocations for your organization.",
+      "page": 6
+    },
+    {
+      "claim": "Timeline: nominations close about 2-3 months before a session; quotas are allocated about 2-3 weeks later; confirmation closes about a week before the session.",
+      "quote": "Approximately two to three months prior to a session Nominations close.",
+      "page": 7
+    },
+    {
+      "claim": "The secretariat introduced registration changes (footnote 3) to increase transparency of participation. Details are on a linked web page, not in this manual.",
+      "quote": "introduced updates to the registration of participants, with the aim to increase the transparency of participation in the UNFCCC process",
+      "page": 8
+    },
+    {
+      "claim": "Organizations can switch a participant's badge type between head and ordinary observer without limit before confirmation, within quota.",
+      "quote": "There is no limit to the number of times an organization can change the badge type of their participants before the confirmation deadline.",
+      "page": 48
+    },
+    {
+      "claim": "Participant records from the past 5 years are held in the system and can be reused for new nominations. Confirmed delegates can be replaced on request, approved manually.",
+      "quote": "the system contains data from the last 5 years",
+      "page": 27
+    }
+  ],
+  "limitations": [
+    {
+      "point": "Procedural manual for observer NGOs/IGOs only. It covers neither Party delegations nor Party overflow badges, and it has no definition or classification of business, industry or fossil fuel-linked participants.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    },
+    {
+      "point": "Affiliation fields are self-declared by the nominating organization or participant. The manual describes no verification. Participants may decline to provide information, and the drop-down options include 'Other' with free text.",
+      "stated_by_authors": true,
+      "quote": "please select “Other.” A text box will then appear where you can provide the relevant details.",
+      "page": 34
+    },
+    {
+      "point": "Funding source records only the immediate funder, not the original donor, so upstream funding is not visible.",
+      "stated_by_authors": true,
+      "quote": "You do not need to trace the original donor, grant, or budget line.",
+      "page": 32
+    },
+    {
+      "point": "Mandatory fields can still be non-disclosed at the participant's choice, so the LOP may be incomplete.",
+      "stated_by_authors": true,
+      "quote": "in cases where participants choose not to provide the information, that",
+      "page": 32
+    },
+    {
+      "point": "Delegate details can be edited after confirmation (all fields except name), so the LOP may change over time.",
+      "stated_by_authors": true,
+      "quote": "All fields except the participant’s name can be updated even after the delegate has been confirmed.",
+      "page": 35
+    },
+    {
+      "point": "Lists of allowed values for home organization type, funding source type and relationship to nominator are not given in the manual. Screenshots may hold them but were not captured in the text.",
+      "stated_by_authors": false,
+      "quote": "",
+      "page": null
+    }
+  ],
+  "reference_lists_or_datasets": [
+    {
+      "name": "List of Participants (LOP)",
+      "what_it_is": "Official per-session list of participants. Observer delegates are grouped by badge type, with heads first, then ordered by the 'Order in LOP' value, then alphabetically. Organizations can download an Excel LOP or a full data export for their own delegation.",
+      "page": 31
+    },
+    {
+      "name": "ORS participant database",
+      "what_it_is": "Registry of observer nominees, including records from the last 5 years.",
+      "page": 27
+    },
+    {
+      "name": "UNFCCC page 'Changes to the registration system and process'",
+      "what_it_is": "Linked page explaining the transparency updates to registration (not read here).",
+      "page": 8
+    },
+    {
+      "name": "Integrated Daily Badge System manual",
+      "what_it_is": "Separate manual at https://unfccc.int/documents/632566, not read.",
+      "page": 55
+    }
+  ],
+  "relevant_to": [
+    "method",
+    "Q1",
+    "context"
+  ],
+  "pages_read": "Chunk file coverage note: selected by code: 53 of 80 passages, 3951 of 5631 words, from pages 1-3, 5-9, 12-13, 15-16, 22-24, 26-27, 30-37, 39-40, 43-46, 48, 51-56 of 56; chosen for definitions, indicators, method, findings and limitations; the rest was not read. Full-text search (Grep) for: defin, badge type, party overflow, transparen, affiliation, business, industry, fossil, conflict, lobby, funding source, home organization type, relationship to nominator, quota. Extra pages read as a result: 8, 32 and 48-50 (the badge type change text) in the full text. No matches for business, industry, fossil, conflict, lobby, affiliation or party overflow anywhere in the full text. No instructions to a reader or AI found."
+}

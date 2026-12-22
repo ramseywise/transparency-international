@@ -14,6 +14,7 @@ All commands below are run as `uv run python -I -m rag <command>` from the works
 Agree with the researcher, in two or three lines each:
 - the questions the literature should answer (from the research plan)
 - what is in scope: years, languages, types of source (papers, NGO reports, official documents, blogs)
+- **when to stop searching**, decided now and not changed after looking (rule 9). Default: stop a question when a round of new searches, or one more hop through the references of screened-in sources, adds no new screened-in source. Follow references one hop by default; a second hop mostly adds noise. A deadline or a cap on the number of sources may replace this if the researcher prefers.
 
 Write these at the top of a new section in `<study>/docs/archived/search-log.md`.
 
@@ -49,7 +50,7 @@ Write these at the top of a new section in `<study>/docs/archived/search-log.md`
 6. **Check the extraction** of each new source: open `<study>/literature/processed/text/<id>.json`, confirm the title, the paragraph or page counts look right, and the text reads in order. Charts embedded from another service (for example Infogram) are not in the text; note that in the ledger reason.
 7. **Read.** First run `uv run python -I -m rag chunks <ids>`: for each source it writes `<study>/literature/processed/reader-picks/<id>.json`, the passages that matter for the study (definitions, method, the study's key terms) with a coverage line; a short source is given whole. Then give each chunk file to the `source-reader` agent (`subagent_type: "source-reader"`), several in parallel. The chunk file is where the reader starts, not where it stops: before it records that a source has no definition, proxy or limitation, it searches the full text for the key terms and reads what matches, and says in `pages_read` what it searched. Save what it returns as `<study>/literature/processed/records/<id>.json` and set the status to `read`.
 8. **Index.** `index` splits the sources into passages and makes them searchable. Run it after every batch. Then run `uv run pytest -q tests/test_search_quality.py -s`: it asks the questions in `tests/fixtures/search-questions.json`, each with a known answering passage, and fails if search has got worse. When a new kind of source is added, add two or three questions for it. Never reword a question to make it pass.
-9. **Report** the flow in plain language: found, screened in, screened out (with the main reasons), no access, read. List the five sources most relevant to each question.
+9. **Report** the flow. Run `flow`: it writes `<study>/literature/processed/flow.md`, the counts in the shape of a PRISMA 2020 flow diagram (identified by route, duplicates, not yet screened, excluded with reasons, not retrieved, read) with a diagram, and for each logged search how many sources it found, screened in, and found that no other search did. Its sample coverage (near 1: searches mostly re-find what we hold) is advisory and pooled across questions; the stopping rule decides. Tell the researcher in plain language: found, screened in, screened out (main reasons), no access, read, and whether the stopping rule is met for each question; record that in the search log. Sources not yet screened are reported as such, never as excluded. List the five sources most relevant to each question.
 
 ## How far the crawler goes
 

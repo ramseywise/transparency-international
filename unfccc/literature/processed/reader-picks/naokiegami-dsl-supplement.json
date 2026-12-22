@@ -1,0 +1,502 @@
+{
+ "id": "naokiegami-dsl-supplement",
+ "title": "Supplementary Materials Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models All data and source code for repl",
+ "kind": "pdf",
+ "url": "https://naokiegami.com/paper/dsl_supplement.pdf",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 43,
+  "passages_total": 117,
+  "words_given": 4000,
+  "words_total": 9194,
+  "pages_given": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   25,
+   26,
+   27,
+   28,
+   31
+  ],
+  "pages_total": 32,
+  "note": "selected by code: 43 of 117 passages, 4000 of 9194 words, from pages 1-5, 7-16, 25-28, 31 of 32; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "opening",
+    "proxies"
+   ],
+   "text": "Supplementary Materials Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models All data and source code for replication are available at https://osf.io/gjt87 Contents 1 Proof of Theoretical Results 15 1.1 Method of Moment Estimator (Proposition 2) .................... 15 1.2 Logistic Regression (Proposition 1) .......................... 17 2 Experiment 20 2.1 Datasets ......................................... 20 2.1.1 Congressional Bills Project .......................... 20 2.1.2 Ziems et al. (2023) Datasets .......................... 22 2.1.3 Constructing Surrogates and Covariates ................... 22 2.2 Estimator Implementation ............................... 25 2.2.1 Surrogate Only Estimation .......................... 26 2.2.2 Gold-Standard Only Estimation ....................... 26 2.2.3 Supervised Learning .............................. 26 2.2.4 Design-based Supervised Learning ...................... 27 2.3 Conducting the Experiment .............................. 27 2.3.1 Logistic Regression ............................... 27 2.3.2 Class Prevalence ................................ 28 2.3.3 Resources and Computation .......................... 28 2.4 Extended Results .................................... 28 2.4.1 Complete Logistic Regression Results .................... 28 2.4.2 Complete Class Prevalence Results ...................... 29 2.5 Simulation (Figure 1) ................................. 38 2.6 Further Comparison between SL and DSL ...................... 39"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "opening"
+   ],
+   "text": "3 Ethical Considerations 40 3.1 Social Impact ...................................... 40 3.2 Resource Usage ..................................... 40"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "opening"
+   ],
+   "text": "1 Proof of Theoretical Results We first provide a proof for a method of moment estimator (Proposition 2) and then apply it to a logistic regression problem (Proposition 1). 1.1 Method of Moment Estimator (Proposition 2) Suppose researchers are interested in a method of moment estimator with a moment function m(Y, Q, W, X; β, g) where (Y, Q, W, X) are the data, β are parameters of interest, and g is the supervised machine learning function. Then, the estimand of interest β∗"
+  },
+  {
+   "chunk": 3,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "M can be written as the solution to the following moment equations. E(m(Y, Q, W, X; β, g∗)) = 0, (1) where g∗is the true conditional expectation E(Y | Q, W, X). We define the moment function to be design-based when the moment function is insensitive to the first step machine learning function. That is, E(m(Y, Q, W, X; β, g)) = E(m(Y, Q, W, X; β, g′)) for any β and any machine learning functions g and g′ that do not diverge."
+  },
+  {
+   "chunk": 6,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "2) = op(1). This probability limit does not need to be equal to the true conditional expectation g∗. Thus, we do not assume the correct specification of the estimated supervised machine learning function. Note that this asymptotic regime is based on sample size n, and under Assumption 1, the probability of hand-coding is bounded away from zero, so the number of hand-coded documents nR also goes to infinity. Despite this asymptotic regime, we will show strong finite-sample performance of the proposed DSL estimator with relatively small nR (in the order of 50 ∼200) in Section 5 of the main paper and Section 2 of this supplement."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions"
+   ],
+   "text": "k=1 i∈Dk | {z } (b) | {z } (a) We will consider terms (a) and (b) in order. We begin with the main term (b), which can be decomposed into three terms. K X 1 √n X m(Li; β∗, bgk) = R1 + R2 + R3 k=1 i∈Dk where K X 1 √n R1 = X (m(Li; β∗, bgk) −Ek(m(L; β∗, bgk)) −(m(Li; β∗, g) −Ek(m(L; β∗, g))"
+  },
+  {
+   "chunk": 11,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "2) = op(1). This probability limit does not need to be equal to the true conditional expectation g∗. Thus, we do not assume the correct specification of the estimated supervised machine learning function. R1 is known as the empirical process term. Given that we use cross-fitting and Ek(||m(L; β∗, bgk)− m(L; β∗, g)||2 2) = op(1), we obtain R1 = op(1) by Lemma 1 of Kennedy, Balakrishnan and G’Sell (2020)."
+  },
+  {
+   "chunk": 13,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "Taken together, for the design-based moment, we obtain K X 1 √n d−→ m(Li; β∗, bgk) N(0, E(m(L; β∗, g)m(L; β∗, g)⊤)). X k=1 i∈Dk We now consider the term (a), and we need to show that −1   !−1 K X ∂m(Li; β∗, g) ∂m(Li; eβ, bgk) 1 p−→E X (5)  n ∂β ∂β k=1 i∈Dk We require the standard regularity condition for GMM that requires the smoothness of the derivative of the moment, which holds true for most common method of moment estimators like the estimation of class prevalence, linear regression, and logistic regression problems."
+  },
+  {
+   "chunk": 16,
+   "loc": "p.4",
+   "section": null,
+   "why": [
+    "definitions"
+   ],
+   "text": "Combining terms (a) and (b), we have √n(bβ −β∗) d−→ N(0, VM) where !−1 !−1 ∂m(L; β∗, g) ∂m(L; β∗, g) VM = E E(m(L; β∗, g)m(L; β∗, g)⊤)E , (6) ∂β ∂β which completes the proof. 2 1.2 Logistic Regression (Proposition 1) The logistic regression (Proposition 1) is a special case of Proposition 2. For the logistic regression, the estimand β∗is defined as a solution to the following moment equation."
+  },
+  {
+   "chunk": 21,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "E (Y | Q, W, X) = g(Q, W, X) ! 1 −π(Q, W, X) π(Q, W, X) g(Q, W, X) where the first equality follows from the rearrangement of terms. The second equality follows because E (RY | Q, W, X) = E (R | Q, W, X) E (Y | Q, W, X) based on Assumption 1, and the third from E (R | Q, W, X) = π(Q, W, X) by definition. Importantly, this equality does not require any assumption about the supervised machine learning method g(Q, W, X)."
+  },
+  {
+   "chunk": 26,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "2 Experiment Using simulations and 18 real-world datasets, we investigate the statistical properties of the proposed DSL estimator and compare them against those of existing alternatives. 2.1 Datasets This section contains details on the 18 real-world datasets we use in our experiments in Section 5 of the main paper. We explain the choice of dataset, how it was collected, how the gold-standard labels are created, how we filter and subset the data, and how we create the variables that are used in subsequent analyses. We also explain how we generate the surrogate labels, including the prompts and model parameters we use."
+  },
+  {
+   "chunk": 27,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "2.1.1 Congressional Bills Project For the logistic regression task in Section 5.1, we use data from the Congressional Bills Project (CBP, Adler and Wilkerson, 2006), a database of 400K public and private bills introduced in the U.S. House and Senate since 1947. This dataset of congressional bills provides human-coded labels of the topic of the proposed legislation and an array of covariates about the sponsor, and has been used widely in political science analyses of legislative behavior and lawmaking."
+  },
+  {
+   "chunk": 28,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "The topics are based on the hierarchical coding scheme created by the Comparative Agendas Project (CAP), which includes 20 major topics and 224 minor subtopics (see Table S1). Each bill is assigned a single major topic and minor subtopic. Regarding the coding process, the authors note: Trained human coders assign a primary topic (one of 19 major and one of 224 subtopics) to each bill based on their readings of either the short description or the title of the bill. Intercoder reliability across the 225 subtopics is very high. Intercoder disagreements can indicate coding errors, but we have found that most of them reflect legitimate disagreements about a bill’s primary topic. For example, a bill proposing a health care program for children of illegal immigrants might be arguably coded as an immigration issue (530) or as a child health issue (332).1"
+  },
+  {
+   "chunk": 29,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "We choose this dataset for our experiment because it reflects a plausible research scenario for social scientists: given a large collection of legislative documents, we want to estimate: a) how many pertain to a topic of interest, and b) how the likelihood of a document pertaining to a topic relates to the features of the legislator that proposed it. Two versions of this dataset are available. One is from the original authors’ project website (http://congressionalbills.org/download.html), and a second from the CAP (https:// www.comparativeagendas.net/datasets codebooks. We use a combination of the two datasets. The bill texts and topic labels are more standardized in the CAP version, while the authors’ version has a greater number of covariates. The exact method of how these two datasets are downloaded and the additional covariates are merged can be found in the replication code in 01 download data.py and 03 additional covariates.py. As noted in the main body of our paper, we consider a binary task in our experimental analysis: distinguishing Macroeconomy (the positive class) from Law and Crime, Defense and"
+  },
+  {
+   "chunk": 31,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Code Topic Code Topic 1 Macroeconomics 12 Law and Crime 2 Civil Rights 13 Social Welfare 3 Health 14 Housing 4 Agriculture 15 Domestic Commerce 5 Labor 16 Defense 6 Education 17 Technology 7 Environment 18 Foreign Trade 8 Energy 19 International Affairs 9 Immigration 20 Government Operations 10 Transportation 21 Public Lands Table S1: Major CAP Codes International Affairs (the negative class). The specific choice of these topics reflects three factors: the relative prevalence of each topic dataset after the preprocessing steps detailed below, the requirement for a diverse negative class (to reflect that in many social science analyses, we target a particular phenomenon out of a highly heterogeneous collection of events), and finally the condition that the positive class be sufficiently distinct from the negative classes to avoid an ambiguous task for the LLM. For instance, had we used Labor, Domestic Commerce or Foreign Trade in the negative class, then the correct answer for classifying whether a bill about wage negotiations is about the macroeconomy is ambiguous.2"
+  },
+  {
+   "chunk": 34,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "2An plausible solution is to provide the LLM with all possible categories and then ask it to choose the one that best matches the text. Given that the focus of this experiment was to test the improvements from our estimator instead of designing the optimal GPT-3 prompt for CAP coding, we opted to create a task with fewer issues of ambiguity that still represented a plausible social science research scenario."
+  },
+  {
+   "chunk": 35,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "3These steps are implemented in 01 download data.py in the replication code."
+  },
+  {
+   "chunk": 38,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Table S2: Ziems et al. (2023) datasets used. Ordered by number of observations in dataset. Surr. indicates the number of different types of LLM labels available in the replication material. Cls. indicates the number of classes in the dataset/task. 2.1.3 Constructing Surrogates and Covariates Surrogate labels for the CBP dataset are generated with zero-shot and five-shot classification using the text-davinci-003 model from OpenAI (GPT-3, Brown et al., 2020). We opt for GPT-3 because it is widely available, used in several recent computational social science (CSS)"
+  },
+  {
+   "chunk": 40,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "proxies"
+   ],
+   "text": "analyses (e.g. Ornstein, Blasingame and Truscott, 2022) and it demonstrates consistently strong performance in Ziems et al. (2023). Although existing CSS works use zero-shot classification, results in Brown et al. (2020) and subsequent analyses indicate the classifier performance should improve with in-context examples. Therefore we include both zero-shot and five-shot, with the rationale that it is a trivial amount of additional researcher labor to code five examples and include these in the prompts."
+  },
+  {
+   "chunk": 43,
+   "loc": "p.10",
+   "section": null,
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "label: True text: \"\"\" To amend the Internal Revenue Act of 1954 to increase from $600 to $1,200 the personal income tax exemptions of a taxpayer (including the exemtion for a spouse, the exemption for a dependent, and the additional exemptions for old age and blindness) \"\"\" label: True"
+  },
+  {
+   "chunk": 44,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "text: \"\"\" A bill to amend the Internal Revenue Code of 1954 to provide special loss carryover rules for insurance companies. \"\"\" label: False text: \"\"\" To provide individuals with access to health information of which they are a subject, to ensure personal privacy, security, and confidentiality with respect to health related information in promoting the development of a nationwide interoperable health information infrastructure, to impose criminal and civil penalties for unauthorized use of personal health information, to provide for the strong enforcement of these rights, to protect States’ rights, and for other purposes. \"\"\""
+  },
+  {
+   "chunk": 45,
+   "loc": "p.11",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "label: True text: \"\"\" A bill to amend title XVI of the Social Security Act to reduce from 21 to 18 the age at which a disabled child need no longer include his parents’ income in determining his eligibility for supplemental security income benefits or the amount of such benefits. \"\"\" label: False text: \"\"\" {content} \"\"\" label: In addition to the zero- and five-shot surrogate labels, we prepare five covariates for use in our analysis. Four of these are features of the bill sponsor: senate, a binary variable indicating whether they are a senator; democrat, a binary variable indicating whether they are a Democrat; dw1, a continuous variable indicating the first DW-Nominate score of the sponsor; and Postal, a categorical variable indicating the state of the bill sponsor. The latter two variables are only available in the authors’ original dataset. We mean impute missing values of dw1."
+  },
+  {
+   "chunk": 47,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Embeddings are generated using the all-mpnet-base-v2 sentence transformer model (Reimers and Gurevych, 2019; Song et al., 2020).5 The Ziems et al. (2023) datasets have between 10 and 13 surrogate labels available each. For our final analysis, we use the labels produced by flan-ul2 (Tay et al., 2022). In Section 2.4 of this supplement, we also report results using the average of all available surrogates. We transform datasets and labels in Ziems et al. (2023) into binary tasks. This means that for a dataset with c > 2 classes, we convert them into an c datasets where in each dataset a single class is coded as positive and the remainder as negative. In each binary dataset, we use the sentence embedding cosine distance procedure described in Section 2.1.3 (below) to generate a document covariate to be used as inputs to the supervised learning (SL) and design-based supervised learning (DSL) estimators. The positive class embedding is generated from texts based on the class descriptions given in the zero-shot prompts in Ziems et al. (2023).6"
+  },
+  {
+   "chunk": 50,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "The researcher then samples a subset of documents to annotate and obtain outcomes Y . • Ri ∈{0, 1}: the missing indicator. This is a binary indicator of whether document i has been hand coded. We use the {i : Ri = 1} to denote labeled documents and {i : Ri = 0} to denote unlabeled ones. 5Total computation time for 14K observations was 42 seconds using a laptop with a NVIDIA RTX 3080Ti Laptop GPU."
+  },
+  {
+   "chunk": 51,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "6For brevity, we do not list these all out here. See the variable embed text map in css mappings.py in the replication code to see the exact class descriptions. Note that in general they are considerably shorter than the macroeconomy topic description above."
+  },
+  {
+   "chunk": 56,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "). Details can be found on lines 170-173 of experiment measure.R in the replication n code. 2.2.2 Gold-Standard Only Estimation bβGSO is calculated by regressing Y on X in the labeled subset of the data, weighting observations by the inverse propensity of being labeled π(Qi, Wi, Xi)−1. We use the implementation of the weighted logistic regression function in the survey library, svyglm. Details can be found on lines 257-266 of experiment logit.R in the replication code."
+  },
+  {
+   "chunk": 57,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "P i:Ri=1 Y bµGSO is the expectation over the labeled observations: µGSO = . Details can be nR found on lines 178-181 of experiment measure.R in the replication code. 2.2.3 Supervised Learning Our implementation of bβSL uses bootstrap. Over b ∈B bootstrap iterations, we: 1. Draw bootstrapped sample Db = {Yb, Qb, Wb, Xb} from D. 2. Fit the supervised model on the labeled data: g(Q, W, X) to predict Y with (Q, W, X). This yields the fitted model bgb(·)."
+  },
+  {
+   "chunk": 60,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "proxies"
+   ],
+   "text": "In estimating the logistic regression of bY on X, we allow the outcome to be a real-valued number not between 0 and 1, i.e. bY /∈[0, 1]. Because the glm implementation of logistic regression does not permit this, we directly solve logistic regression’s moment equation as in equation (3) of the main paper. This implementation can be found on lines 144-199 of debias logit.R in the replication code."
+  },
+  {
+   "chunk": 61,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "bµGSO is estimated using the same method as above, except that in step 4 we calculate bµb = Pn i=1 bYib/n. The point estimate is bµ = PB b=1 bµb/B and the standard error is given by the standard deviation of bµb. 2.2.4 Design-based Supervised Learning As our implementation of bβDSL closely follows Algorithm 1 of the main paper, we do not restate here. Sample-splitting iteration estimates are aggregated using the median approach described in Chernozhukov, Demirer, Duflo and Fernandez-Val (2018). Specific details can be found in debias logit.R of the replication code."
+  },
+  {
+   "chunk": 62,
+   "loc": "p.14",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "bµDSL is fitted analogously. For each sample-splitting iteration r, we calculate the point estimate of class prevalence as bµr = PK i∈Dk eY kr (with the standard error computed cori respondingly). The final point estimate bµ is the median of bµr, and its standard error given by P k=1 q median(bse2 r + (bµr −bµ)2). Specific details can be found in debias measure.R of the replication code."
+  },
+  {
+   "chunk": 68,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "findings",
+    "method",
+    "proxies"
+   ],
+   "text": "j )]. 2.3.3 Resources and Computation All experiments were run in parallel on approximately 400 CPUs of various architectures on the HPC cluster at Princeton University. The total compute time for the logistic regression simulation was 28.7 CPU-hours. The total compute time for the class prevalence simulation was approximately 11K CPU-hours. Most computing time comes from the fact that we considered a large number of simulation designs for comprehensiveness, and each simulation only takes about 30 seconds. Thus, in practical applications in social sciences, researchers would typically need much less than 1 min (most often a matter of seconds) to implement our proposed methods. These calculations are based on average run times in the job logs, and are detailed in 02 experiment/README.md of the code supplement."
+  },
+  {
+   "chunk": 72,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations"
+   ],
+   "text": "Table S3 confirms the main results reported in the main paper. First, Surrogate-Only estimation has the largest bias and poorest coverage. Second, only GSO and DSL achieve low bias and proper coverage, both of which are fundamental to social science downstream statistical analyses. Looking at the last column, we see that the proposed DSL uniformly outperforms GSO in terms of RMSE. Importantly, SL achieves the lowest RMSE as expected, because it focuses on prediction. However, SL has a larger bias and poor coverage (as low as 60 %), which makes it unsuitable for social science downstream statistical analyses."
+  },
+  {
+   "chunk": 75,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations"
+   ],
+   "text": "Table 4 confirms the main results reported in the main paper. First, Surrogate-Only estimation has the largest bias and poorest coverage. Second, GSO and DSL achieve low bias and proper coverage, both of which are fundamental to social science downstream statistical analyses. Looking at the last column, we see that the proposed DSL almost always outperforms GSO in terms of RMSE, and the gain is largest when the accuracy of LLMs-based surrogates is high. Given that LLMs-based surrogates will improve over time, we expect that the gain from DSL over GSO will increase in future applications where researchers engage with more prompt engineering and the performance of LLMs goes up. Importantly, SL also achieves relatively low bias and reasonable coverage, even though it does not have explicit theoretical guarantees for these properties. In terms of RMSE, DSL and SL are almost always one of the best performing"
+  },
+  {
+   "chunk": 87,
+   "loc": "p.25",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations"
+   ],
+   "text": "• Gold-standard Labeling: For simplicity, we use simple random sampling of 500 documents for gold-standard labeling. Thus, Pr(Ri = 1) = 0.1. Our estimand of interest is the coefficients of the Oracle logistic regression where we regress Yi on (Xi1, X2 i1, Xi2, Xi4). We evaluated bias, coverage, RMSE of the SO and DSL in Figure 1. See Section 2.3.1 of this supplement for the definitions of bias, coverage, and RMSE, and See Sections 2.2.1 and 2.2.4 for the implementations of the SO and DSL."
+  },
+  {
+   "chunk": 89,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "2.6 Further Comparison between SL and DSL In this section, we briefly discuss further comparisons between SL and DSL, and include experimental results for an alternative state-of-the-art SL method (Wang, McCormick and Leek, 2020) as an additional baseline. For reasons explained in the main body of the paper, our evaluations of the estimators follow the social science priority for bias and coverage. On these metrics SL performs poorly in contrast to DSL, being biased and having invalid confidence intervals. In contrast, we expect that SL methods, which are generally optimized on minimizing RMSE, should outperform DSL on RMSE. However, in our experiment we show that DSL, while maintaining unbiasedness and valid confidence intervals, can achieve RMSE comparable to SL (even though it is often higher than SL in a finite sample)."
+  },
+  {
+   "chunk": 90,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Moreover, as sample size increases, DSL provably dominates SL in terms of RMSE because bias of SL does not vanish with sample size, while variance of DSL will vanish. This is visible in the right-hand panel of figure S1, which shows that as we increase the size of the gold-standard data, DSL outperforms SL on RMSE as well as bias and coverage."
+  },
+  {
+   "chunk": 91,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "As noted in the main body of the paper, SL describes a broad collection of estimators, of which the one implemented in this paper is only one. We therefore also include bias, coverage and RMSE values for the state-of-the-art SL method presented in Wang, McCormick and Leek (2020) for the CBP data in Figure S1. We again find that DSL outperforms this SL method on bias and coverage, and that as sample size increases, DSL achieves parity and then outperforms SL on RMSE."
+  },
+  {
+   "chunk": 93,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Figure S1: Comparison of DSL and SL (including Wang, McCormick and Leek (2020)) with CBP data for larger sizes of gold-standard data. We extend the comparison of the DSL and SL estimators for the CBP data for values of nR up to 4000, and add an additional state-of-the-art SL method introduced in Wang, McCormick and Leek (2020). We see that the new SL is likewise biased and provides invalid confidence intervals. Moreover, the panels show that as nR increases, DSL dominates SL in terms of RMSE as well."
+  },
+  {
+   "chunk": 94,
+   "loc": "p.27",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "3 Ethical Considerations Given that the research did not involve human subjects, we do not discuss IRB or human subjects research. However we briefly address the impacts and implications of our research from an ethical perspective. 3.1 Social Impact We conducted this work in a context where several social science works are already advocating for using LLMs as a cost-effective and sufficiently accurate alternative to crowd-sourced human coders (Gilardi, Alizadeh and Kubli, 2023; Ornstein, Blasingame and Truscott, 2022; T¨ornberg, 2023; Ziems et al., 2023). Although our method is applicable in a wider set of cases than LLMs as surrogates (or even text-as-data), the motivating use case is as a statistical correction to improve the validity of research utilizing LLM labeling in its pipeline. In of itself, we believe that widespread adoption of our method would have a generally positive impact by better aligning research using LLM labeling with the labels that an expert (or other gold standard) would assign."
+  },
+  {
+   "chunk": 95,
+   "loc": "p.27",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "However, we wish to emphasize to end-users the risk of conflating various forms of bias, of which statistical is only one. Our method does not guarantee that the downstream analysis is free of any form of social or psychological bias. Differential biases exhibited by LLMs may remain in finite samples, and our approach especially does not address differential biases in the gold-standard labeling procedure. Researchers should continue to engage critically with their questions, data, and operationalization of concepts and not rely on a statistical procedure to eliminate researcher bias."
+  },
+  {
+   "chunk": 97,
+   "loc": "p.28",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "List of Tables S1 Major CAP Codes ................................... 21 S2 Ziems et al. (2023) datasets used. Ordered by number of observations in dataset. Surr. indicates the number of different types of LLM labels available in the replication material. Cls. indicates the number of classes in the dataset/task. . . 22 S3 Complete logistic regression results. See text. ................. 31 S4a Class prevalence estimation for Misinfo., Emotion, Figur.. ........... 32 S4b Class prevalence estimation for Power, Humor, Toxic.. ............. 33 S4c Class prevalence estimation for Stance, Seman., Pers. I.. ........... 34 S4d Class prevalence estimation for Polite., Pers. II, Books.. ............ 35 S4e Class prevalence estimation for Disc., News, Emp.. ............... 36 S4f Class prevalence estimation for Hate, Dialect.. ................. 37"
+  },
+  {
+   "chunk": 110,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Sharma, Ashish, Adam Miner, David Atkins and Tim Althoff. 2020. A Computational Approach to Understanding Empathy Expressed in Text-Based Mental Health Support. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP). Online: Association for Computational Linguistics pp. 5263–5276. URL: https://aclanthology.org/2020.emnlp-main.425 Song, Kaitao, Xu Tan, Tao Qin, Jianfeng Lu and Tie-Yan Liu. 2020. “Mpnet: Masked and per-"
+  },
+  {
+   "chunk": 112,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "Vansteelandt, Stijn and Oliver Dukes. 2022. “Assumption-lean Inference for Generalised Linear Model Parameters.” Journal of the Royal Statistical Society Series B: Statistical Methodology 84(3):657–685. URL: https://doi.org/10.1111/rssb.12504"
+  }
+ ]
+}

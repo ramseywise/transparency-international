@@ -159,3 +159,12 @@ def test_one_pass_uses_the_study_wide_page_cache():
     from lookup import page_cache
     assert OP.PAGES == page_cache.STUDY / "data" / "processed" / "pages"
     assert OP.PAGES == OP.ROOT / "data" / "processed" / "pages"
+
+
+def test_plan_takes_an_entry_that_carries_its_own_name_but_only_with_its_own_key():
+    o = orgs()
+    good = {"key": OP.key("Kenya", "Old Oil Ltd"), "delegation": "Kenya", "organisation": "Old Oil Ltd"}
+    bad = {"key": "nokey0000001", "delegation": "Kenya", "organisation": "Other Ltd"}
+    p = OP.plan([good, bad], o, OP.RECORDS / "none", set())
+    assert [r["organisation"] for r in p["todo"]] == ["Old Oil Ltd"]
+    assert p["missing"] == ["nokey0000001"]

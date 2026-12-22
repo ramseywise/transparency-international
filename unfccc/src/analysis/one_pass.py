@@ -215,6 +215,11 @@ def plan(entries: list, orgs: pd.DataFrame, records: Path = RECORDS,
     held = held_keys() if held is None else held
     index = {key(d, o): {"delegation": d, "organisation": o}
              for d, o in zip(orgs["delegation"], orgs["organisation"])}
+    # An entry that carries its own delegation and organisation (earlier COPs: not in the COP31 table) is used
+    # when its key is the key of that pair (decisions.md 2026-12-22, section 5.12 searches).
+    for e in entries:
+        if isinstance(e, dict) and e.get("organisation") and key(e.get("delegation", ""), e["organisation"]) == e.get("key"):
+            index.setdefault(e["key"], {"delegation": e.get("delegation", ""), "organisation": e["organisation"]})
     keys = list(dict.fromkeys(e["key"] if isinstance(e, dict) else e for e in entries))
     out = {"todo": [], "held": [], "saved": [], "missing": []}
     for k in keys:

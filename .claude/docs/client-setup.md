@@ -86,7 +86,7 @@ Reason: researchers should not have to install git or `uv`. With `TI_RESEARCH_TR
 
 ## Connectors for researchers (decided 2026-12-10, not yet tested with a researcher)
 
-Reason: no install and no paid hosting. A researcher adds three connectors in Claude Desktop and uploads the skills.
+Reason: no install and no paid hosting. A researcher adds three connectors in Claude Desktop and takes the skills from `.claude/skills/` in GitHub.
 
 | Connector | Gives |
 |---|---|
@@ -96,7 +96,7 @@ Reason: no install and no paid hosting. A researcher adds three connectors in Cl
 
 - Claim chunks: `uv run python -I -m rag --library <study> claims` writes `processed/claims.jsonl`, one chunk per definition, indicator, finding, limitation or dataset in the reading records, each with quote, page and citation. Rebuilt by code, not in git.
 - Loading: `rag --library <study> weaviate` says what would be sent; `--send` uploads, with `WEAVIATE_URL` and `WEAVIATE_API_KEY` in the environment. Only the chunks are sent. Not yet run against a real cluster.
-- Skills: `desktop-skills/` (house rules, ask the library, literature review, report, plan a study). `uv run python -I .claude/scripts/build_desktop_skills.py` writes the ZIPs to `dist/desktop-skills/`.
+- Skills: the one set in `.claude/skills/` (decided 2026-12-22: the separate `desktop-skills/` copies were removed, to keep one version of each skill). A researcher updates hers from GitHub. Steps that run code (`uv run`, helpers) cannot run in Desktop; there the skill's rules still hold and the step is handed to Ramsey.
 - Anything that runs code (classification, tables, the index, `/check-work`) stays on Ramsey's machine.
 
-Tests: `tests/test_claims.py`, `tests/test_desktop_skills.py`.
+Tests: `tests/test_claims.py`.

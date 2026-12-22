@@ -18,7 +18,7 @@ The report continues the proposal. Its background, literature and method section
    1. Data and method: from the codebook, cleaning log, validation plan and report. Include where a language model was used, the model and dates, and how its output was checked.
    2. Results: one section per research question. State the finding, then the table or chart, then the range and the share that is unknown.
    3. Limitations: registered is not attended; self-declared affiliations; measured error rates; uneven unknowns across countries; one expert.
-   4. Background and literature: from the review.
+   4. Background and literature: from the review. Say how the literature was found with the counts and diagram in `<study>/literature/processed/flow.md` (run `rag flow` first; see `/find-sources` step 9) and the stopping rule from the search log; in an online article, one sentence and a link to the diagram.
    5. Discussion and recommendations: what follows from the results, kept apart from the results.
    6. Summary: last.
 3. **Numbers.** Take each one from a file in `outputs/` and keep a list in `<study>/report/numbers.md`: the number, the sentence it is in, the file and cell it came from.
@@ -35,4 +35,5 @@ The report continues the proposal. Its background, literature and method section
 - Say what the data shows, not more. "Registered", not "attended". "Linked to", as the codebook defines it, not "lobbyist", unless the codebook defines that too.
 - Give every count with its share and its base. Give ranges where the validation supplies them.
 - Charts follow the `dataviz` skill.
+- **Words for how likely something is.** Where a sentence judges likelihood rather than reports a count, use only these terms, each meaning its range (from US ICD 203, *Analytic Standards*, 2015, p. 5): almost no chance (1-5%), very unlikely (5-20%), unlikely (20-45%), roughly even chance (45-55%), likely (55-80%), very likely (80-95%), almost certain (95-99%). Use the same term for the same range throughout. Never put a confidence level ("high confidence", as the codebook defines it) and a likelihood term in the same sentence: confidence is about the evidence, likelihood about the event. Keep apart what the data shows, what is assumed, and what is judged; label the last two.
 - No sentence may rest on something you remember about an organisation or a paper.

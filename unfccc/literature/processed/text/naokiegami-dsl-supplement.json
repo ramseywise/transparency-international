@@ -1,0 +1,2073 @@
+{
+ "id": "naokiegami-dsl-supplement",
+ "kind": "pdf",
+ "url": "https://naokiegami.com/paper/dsl_supplement.pdf",
+ "file": "unfccc/literature/raw/pdfs/method/naokiegami-dsl-supplement.pdf",
+ "title": "Supplementary Materials Using Imperfect Surrogates for Downstream Inference: Design-based Supervised Learning for Social Science Applications of Large Language Models All data and source code for repl",
+ "authors": [],
+ "published": "2023-11-01",
+ "modified": "2023-11-01",
+ "page_count": 32,
+ "pages": [
+  {
+   "page": 1,
+   "blocks": [
+    "Supplementary Materials Using Imperfect Surrogates for Downstream Inference:",
+    "Design-based Supervised Learning for Social Science Applications of Large Language Models",
+    "All data and source code for replication are available at https://osf.io/gjt87",
+    "Contents",
+    "1 Proof of Theoretical Results 15 1.1 Method of Moment Estimator (Proposition 2) .................... 15 1.2 Logistic Regression (Proposition 1) .......................... 17",
+    "2 Experiment 20 2.1 Datasets ......................................... 20 2.1.1 Congressional Bills Project .......................... 20 2.1.2 Ziems et al. (2023) Datasets .......................... 22 2.1.3 Constructing Surrogates and Covariates ................... 22 2.2 Estimator Implementation ............................... 25 2.2.1 Surrogate Only Estimation .......................... 26 2.2.2 Gold-Standard Only Estimation ....................... 26 2.2.3 Supervised Learning .............................. 26 2.2.4 Design-based Supervised Learning ...................... 27 2.3 Conducting the Experiment .............................. 27 2.3.1 Logistic Regression ............................... 27 2.3.2 Class Prevalence ................................ 28 2.3.3 Resources and Computation .......................... 28 2.4 Extended Results .................................... 28 2.4.1 Complete Logistic Regression Results .................... 28 2.4.2 Complete Class Prevalence Results ...................... 29 2.5 Simulation (Figure 1) ................................. 38 2.6 Further Comparison between SL and DSL ...................... 39",
+    "3 Ethical Considerations 40 3.1 Social Impact ...................................... 40 3.2 Resource Usage ..................................... 40"
+   ],
+   "tables": [
+    {
+     "bbox": [
+      79.0,
+      308.7,
+      531.4,
+      698.1
+     ],
+     "rows": [
+      [
+       "1",
+       "Proof of Theoretical Results",
+       "",
+       "15"
+      ],
+      [
+       "",
+       "1 1 .",
+       "Method of Moment Estimator (Proposition 2) . . . . . . . . . . . . . . . . . . . .",
+       "15"
+      ],
+      [
+       "",
+       "1 2 .",
+       "Logistic Regression (Proposition 1) . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "17"
+      ],
+      [
+       "2",
+       "Experiment",
+       "",
+       "20"
+      ],
+      [
+       "",
+       "2 1 .",
+       "Datasets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "20"
+      ],
+      [
+       "",
+       "",
+       "2 1 1 Congressional Bills Project . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "20"
+      ],
+      [
+       "",
+       "",
+       "2 1 2 Ziems et al (2023) Datasets . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "22"
+      ],
+      [
+       "",
+       "",
+       "2 1 3 Constructing Surrogates and Covariates . . . . . . . . . . . . . . . . . . . . .",
+       "22"
+      ],
+      [
+       "",
+       "2 2 .",
+       "Estimator Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "25"
+      ],
+      [
+       "",
+       "",
+       "2 2 1 Surrogate Only Estimation . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "26"
+      ],
+      [
+       "",
+       "",
+       "2 .2 .2 Gold -Standard Only Estimation . . . . . . . . . . . . . . . . . . . . . . .",
+       "26"
+      ],
+      [
+       "",
+       "",
+       "2 2 3 Supervised Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "26"
+      ],
+      [
+       "",
+       "",
+       "2 .2 .4 Design-based Supervised Learning . . . . . . . . . . . . . . . . . . . . . .",
+       "27"
+      ],
+      [
+       "",
+       "2 3 .",
+       "Conducting the Experiment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "27"
+      ],
+      [
+       "",
+       "",
+       "2 3 1 Logistic Regression . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "27"
+      ],
+      [
+       "",
+       "",
+       "2 3 2 Class Prevalence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "28"
+      ],
+      [
+       "",
+       "",
+       "2 3 3 Resources and Computation . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "28"
+      ],
+      [
+       "",
+       "2 4 .",
+       "Extended Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "28"
+      ],
+      [
+       "",
+       "",
+       "2 4 1 Complete Logistic Regression Results . . . . . . . . . . . . . . . . . . . . . .",
+       "28"
+      ],
+      [
+       "",
+       "",
+       "2 4 2 Complete Class Prevalence Results . . . . . . . . . . . . . . . . . . . . . . . .",
+       "29"
+      ],
+      [
+       "",
+       "2 5 .",
+       "Simulation (Figure 1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "38"
+      ],
+      [
+       "",
+       "2 6 .",
+       "Further Comparison between SL and DSL . . . . . . . . . . . . . . . . . . . . . .",
+       "39"
+      ],
+      [
+       "3",
+       "Ethical Considerations",
+       "",
+       "40"
+      ],
+      [
+       "",
+       "3 1 .",
+       "Social Impact . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "40"
+      ],
+      [
+       "",
+       "3 2 .",
+       "Resource Usage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "40"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "blocks": [
+    "1 Proof of Theoretical Results",
+    "We first provide a proof for a method of moment estimator (Proposition 2) and then apply it to a logistic regression problem (Proposition 1).",
+    "1.1 Method of Moment Estimator (Proposition 2)",
+    "Suppose researchers are interested in a method of moment estimator with a moment function m(Y, Q, W, X; β, g) where (Y, Q, W, X) are the data, β are parameters of interest, and g is the supervised machine learning function. Then, the estimand of interest β∗",
+    "M can be written as the solution to the following moment equations.",
+    "E(m(Y, Q, W, X; β, g∗)) = 0, (1)",
+    "where g∗is the true conditional expectation E(Y | Q, W, X).",
+    "We define the moment function to be design-based when the moment function is insensitive to the first step machine learning function. That is, E(m(Y, Q, W, X; β, g)) = E(m(Y, Q, W, X; β, g′)) for any β and any machine learning functions g and g′ that do not diverge.",
+    "In this general setup, the DSL estimator bβM is a solution to the following moment equation.",
+    "K X",
+    "X",
+    "m(Yi, Qi, Wi, Xi; β, bgk) = 0. (2)",
+    "i∈Dk",
+    "k=1",
+    "where we employ a K-fold cross-fitting procedure (Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey and Robins, 2018). We first partition the observation indices i = 1, ...,n into K groups Dk where k = 1, ..., K. We then learn the supervised machine learning model bgk by predicting Y using (Q, W, X) using all hand-coded documents not in Dk.",
+    "Proposition 2 Under Assumption 1, when the DSL estimator with a design-based moment is fitted with the cross-fitting approach, bβM is consistent and asymptotically normal as sample size n goes to infinity. √n(bβM −β∗",
+    "M) d−→N(0, VM). (3)",
+    "where",
+    "!−1",
+    "!−1",
+    "∂m(L; β∗, g)",
+    "∂m(L; β∗, g)",
+    "VM = E",
+    "E(m(L; β∗, g)m(L; β∗, g)⊤)E",
+    ".",
+    "∂β",
+    "∂β",
+    "Here we define g to be the probability limit of the estimated supervised machine learning function bgk in the sense that ||bgk −g||2 = op(1) and Ek(||m(L; β∗, bgk) −m(L; β∗, g)||2",
+    "2) = op(1). This probability limit does not need to be equal to the true conditional expectation g∗. Thus, we do not assume the correct specification of the estimated supervised machine learning function.",
+    "Note that this asymptotic regime is based on sample size n, and under Assumption 1, the probability of hand-coding is bounded away from zero, so the number of hand-coded documents nR also goes to infinity. Despite this asymptotic regime, we will show strong finite-sample performance of the proposed DSL estimator with relatively small nR (in the order of 50 ∼200) in Section 5 of the main paper and Section 2 of this supplement."
+   ],
+   "tables": []
+  },
+  {
+   "page": 3,
+   "blocks": [
+    "For notational simplicity, we use Li := (Yi, Qi, Wi, Xi) to denote observed data for Proof. document i. We also use bβ and β∗to denote bβM and β∗",
+    "M. Using the mean value theorem, we can expand the moment equation around β∗",
+    "K X",
+    "K X",
+    "1 n",
+    "1 m(Li; bβ, bgk) = n",
+    "M and obtain",
+    "K X",
+    "∂m(Li; eβ, bgk)",
+    "m(Li; β∗, bgk) + (bβ −β∗) 1",
+    "X",
+    "X",
+    "k=1",
+    "i∈Dk",
+    "k=1",
+    "i∈Dk",
+    "X",
+    "n",
+    "∂β",
+    "k=1",
+    "i∈Dk",
+    "where eβ is a mean value, located between bβ and β∗. Thus,",
+    "",
+    "K X",
+    "√n(bβ −β∗) =",
+    "−1",
+    "",
+    "K X",
+    "∂m(Li; eβ, bgk)",
+    "−1",
+    "X",
+    "n",
+    "∂β",
+    "k=1",
+    "i∈Dk",
+    "× 1 √n",
+    "X",
+    "m(Li; β∗, bgk).",
+    "",
+    "k=1",
+    "i∈Dk",
+    "| {z } (b)",
+    "| {z } (a)",
+    "We will consider terms (a) and (b) in order.",
+    "We begin with the main term (b), which can be decomposed into three terms.",
+    "K X",
+    "1 √n",
+    "X",
+    "m(Li; β∗, bgk) = R1 + R2 + R3 k=1 i∈Dk where",
+    "K X",
+    "1 √n R1 =",
+    "X",
+    "(m(Li; β∗, bgk) −Ek(m(L; β∗, bgk)) −(m(Li; β∗, g) −Ek(m(L; β∗, g))",
+    "k=1",
+    "i∈Dk",
+    "K X",
+    "1 √n R2 =",
+    "n X",
+    "1 (m(Li; β∗, g) −Ek(m(L; β∗, g)) = √n",
+    "X",
+    "k=1",
+    "i∈Dk",
+    "K X",
+    "1 √n R3 =",
+    "nk × Ek(m(L; β∗, bgk)).",
+    "k=1",
+    "(m(Li; β∗, g) −E(m(L; β∗, g))",
+    "i=1",
+    "Here we use Ek to denote the expectation over Dk, which is independent of data used to learn bgk in cross-fitting. Remember that we define g to be the probability limit of the estimated supervised machine learning function bgk in a sense that ||bgk−g||2 = op(1) and Ek(||m(L; β∗, bgk)− m(L; β∗, g)||2",
+    "2) = op(1). This probability limit does not need to be equal to the true conditional expectation g∗. Thus, we do not assume the correct specification of the estimated supervised machine learning function.",
+    "R1 is known as the empirical process term. Given that we use cross-fitting and Ek(||m(L; β∗, bgk)− m(L; β∗, g)||2",
+    "2) = op(1), we obtain R1 = op(1) by Lemma 1 of Kennedy, Balakrishnan and G’Sell (2020).",
+    "As for R2, we can use the central limit theorem to show that d−→N(0, E(m(L; β∗, g)m(L; β∗, g)⊤)) (4)",
+    "R2",
+    "because E(m(L; β∗, g)) = 0 for the design-based moment.",
+    "Finally, as for R3, Ek(m(L; β∗, bgk)) = 0 for the design-based moment, and thus, R3 = 0."
+   ],
+   "tables": []
+  },
+  {
+   "page": 4,
+   "blocks": [
+    "Taken together, for the design-based moment, we obtain",
+    "K X",
+    "1 √n",
+    "d−→ m(Li; β∗, bgk) N(0, E(m(L; β∗, g)m(L; β∗, g)⊤)).",
+    "X",
+    "k=1",
+    "i∈Dk",
+    "We now consider the term (a), and we need to show that",
+    "−1",
+    "",
+    "",
+    "!−1",
+    "K X",
+    "∂m(Li; β∗, g)",
+    "∂m(Li; eβ, bgk)",
+    "1",
+    "p−→E",
+    "X",
+    "(5)",
+    "",
+    "n",
+    "∂β",
+    "∂β",
+    "k=1",
+    "i∈Dk",
+    "We require the standard regularity condition for GMM that requires the smoothness of the derivative of the moment, which holds true for most common method of moment estimators like the estimation of class prevalence, linear regression, and logistic regression problems.",
+    "E (∂m(Li; β∗, g)/∂β) exists and there Assumption 5 from Chernozhukov et al. (2022). is a neighborhood Nβ of β∗such that: (i) for each k, ||bgk −g||2 = op(1); (ii) for all ||g −g||2 small enough, m(L; β, g) is differentiable in β on Nβ with probability approaching one, and there are C > 0 and d(L; g) such that, for β ∈Nβ and ||g −g||2 small enough,",
+    "−∂m(L; β∗, g) ∂β",
+    "∂m(L; β, g)",
+    "≤d(L, g)||β −β∗||1/C 2",
+    "E(d(L, g)) < C. ; 2",
+    "∂β",
+    "(iii) For each k and p and q, E(∂mp(L; β∗, bgk)/∂βq −∂mp(L; β∗, g)/∂βq) = op(1).",
+    "These regularity conditions are standard (Newey and McFadden, 1994). Among this regularity condition, the main requirement is that, for each k, ||bgk −g||2 = op(1). However, we define g to be the probability limit of bgk, and thus, this automatically holds. Therefore, under this assumption and bβ −β∗= op(1), we obtain equation (5).",
+    "Combining terms (a) and (b), we have",
+    "√n(bβ −β∗) d−→ N(0, VM)",
+    "where",
+    "!−1",
+    "!−1",
+    "∂m(L; β∗, g)",
+    "∂m(L; β∗, g)",
+    "VM = E",
+    "E(m(L; β∗, g)m(L; β∗, g)⊤)E",
+    ", (6)",
+    "∂β",
+    "∂β",
+    "which completes the proof. 2",
+    "1.2 Logistic Regression (Proposition 1)",
+    "The logistic regression (Proposition 1) is a special case of Proposition 2.",
+    "For the logistic regression, the estimand β∗is defined as a solution to the following moment equation.",
+    "E{(Y −expit(X⊤β∗))X} = 0, (7)",
+    "where expit() is the inverse of the logit function. And, the DSL estimator uses the following moment equation.",
+    "\u0012\u0012 R π(Q, W, X)(Y −g(Q, W, X)) + g(Q, W, X)",
+    "\u0013",
+    "\u0013",
+    "−expit(X⊤β)",
+    "mDSL(L; β, g) :=",
+    "X (8)"
+   ],
+   "tables": []
+  },
+  {
+   "page": 5,
+   "blocks": [
+    "To use Proposition 2, we just need to verify that m(L; β, g) is a design-based moment.",
+    "\u001a\u0012\u0012 R π(Q, W, X)(Y −g(Q, W, X)) + g(Q, W, X)",
+    "E",
+    "\u001a",
+    "\u0013",
+    "\u0013",
+    "\u001b",
+    "−expit(X⊤β)",
+    "X",
+    "\u001a\u0012\u0012 R π(Q, W, X)(Y −g(Q, W, X)) + g(Q, W, X)",
+    "E =",
+    "E",
+    "\u001a\u0012",
+    "\u0013",
+    "\u0013",
+    "Q, W, X",
+    "\u001b\u001b",
+    "−expit(X⊤β)",
+    "X",
+    "\u0012 R π(Q, W, X)(Y −g(Q, W, X)) + g(Q, W, X)",
+    "E =",
+    "E",
+    "Q, W, X",
+    "\u0013",
+    "\u0013",
+    "\u001b",
+    "−expit(X⊤β)",
+    "X",
+    "where the first equality follows from the rule of total expectaton and the second from the rearrangement of terms.",
+    "Importantly, we have",
+    "\u0012 R π(Q, W, X)(Y −g(Q, W, X)) + g(Q, W, X)",
+    "E",
+    "E (RY | Q, W, X) =",
+    "Q, W, X",
+    "\u0013",
+    "1 −E(R | Q, W, X) π(Q, W, X)",
+    "+ π(Q, W, X)",
+    "E (R | Q, W, X) E (Y | Q, W, X) =",
+    "!",
+    "g(Q, W, X)",
+    "1 −E(R | Q, W, X) π(Q, W, X)",
+    "!",
+    "+ π(Q, W, X)",
+    "π(Q, W, X)E (Y | Q, W, X) =",
+    "+ π(Q, W, X)",
+    "E (Y | Q, W, X) =",
+    "g(Q, W, X)",
+    "!",
+    "1 −π(Q, W, X) π(Q, W, X)",
+    "g(Q, W, X)",
+    "where the first equality follows from the rearrangement of terms. The second equality follows because E (RY | Q, W, X) = E (R | Q, W, X) E (Y | Q, W, X) based on Assumption 1, and the third from E (R | Q, W, X) = π(Q, W, X) by definition. Importantly, this equality does not require any assumption about the supervised machine learning method g(Q, W, X).",
+    "Therefore,",
+    "n\u0010",
+    "E (mDSL(L; β, g)) = E",
+    "\u0011",
+    "o",
+    "E (Y | Q, W, X) −expit(X⊤β)",
+    "X",
+    ".",
+    "This implies that mDSL(L; β, g) is a design-based moment, i.e., E (mDSL(L; β, g)) = E (mDSL(L; β, g′)) for any β and any machine learning functions g and g′ that do not diverge.",
+    "Thus, using Proposition 2, under Assumption 1, when the DSL estimator is fitted with the cross-fitting approach (Algorithm 1 in the paper), estimated coefficients bβ are consistent and asymptotically normal. √n(bβ −β∗) d−→N(0, V ), where",
+    "!−1",
+    "∂mDSL(L; β∗, g)",
+    "V := E",
+    "!−1",
+    "∂mDSL(L; β∗, g)",
+    "E(mDSL(L; β∗, g)mDSL(L; β∗, g)⊤)E",
+    "∂β",
+    ".",
+    "∂β",
+    "Finally, we obtain the consistent estimator for variance V . For the logistic regression moment, we have",
+    "\u0010",
+    "(eY −expit(X⊤β))2XX⊤\u0011",
+    "E(mDSL(L; β∗, g)mDSL(L; β∗, g)⊤) E =",
+    ","
+   ],
+   "tables": []
+  },
+  {
+   "page": 6,
+   "blocks": [
+    "!",
+    "∂mDSL(L; β, g)",
+    "\u0010",
+    "expit(X⊤β)(1 −expit(X⊤β))XX⊤\u0011",
+    "E",
+    "E =",
+    ".",
+    "∂β",
+    "Therefore, using the standard theory of GMM, we have",
+    "K X",
+    "1 bΩ := n",
+    "p−→E(mDSL(L; β∗, g)mDSL(L; β∗, g)⊤)",
+    "X",
+    "(eY k",
+    "i −expit(X⊤",
+    "i bβ))2XiX⊤",
+    "i",
+    "k=1",
+    "i∈Dk",
+    "n X",
+    "!",
+    "∂m(Li; β∗, g)",
+    "1 M := c n",
+    "p−→E",
+    "expit(X⊤",
+    "i bβ)(1 −expit(X⊤",
+    "i bβ)))XiX⊤",
+    ".",
+    "i",
+    "∂β",
+    "i=1",
+    "Taken together,",
+    "M−1bΩc M−1, bV := c",
+    "which gives a consistent estimator for the variance. 2"
+   ],
+   "tables": []
+  },
+  {
+   "page": 7,
+   "blocks": [
+    "2 Experiment",
+    "Using simulations and 18 real-world datasets, we investigate the statistical properties of the proposed DSL estimator and compare them against those of existing alternatives.",
+    "2.1 Datasets",
+    "This section contains details on the 18 real-world datasets we use in our experiments in Section 5 of the main paper. We explain the choice of dataset, how it was collected, how the gold-standard labels are created, how we filter and subset the data, and how we create the variables that are used in subsequent analyses. We also explain how we generate the surrogate labels, including the prompts and model parameters we use.",
+    "2.1.1 Congressional Bills Project",
+    "For the logistic regression task in Section 5.1, we use data from the Congressional Bills Project (CBP, Adler and Wilkerson, 2006), a database of 400K public and private bills introduced in the U.S. House and Senate since 1947. This dataset of congressional bills provides human-coded labels of the topic of the proposed legislation and an array of covariates about the sponsor, and has been used widely in political science analyses of legislative behavior and lawmaking.",
+    "The topics are based on the hierarchical coding scheme created by the Comparative Agendas Project (CAP), which includes 20 major topics and 224 minor subtopics (see Table S1). Each bill is assigned a single major topic and minor subtopic. Regarding the coding process, the authors note:",
+    "Trained human coders assign a primary topic (one of 19 major and one of 224 subtopics) to each bill based on their readings of either the short description or the title of the bill. Intercoder reliability across the 225 subtopics is very high. Intercoder disagreements can indicate coding errors, but we have found that most of them reflect legitimate disagreements about a bill’s primary topic. For example, a bill proposing a health care program for children of illegal immigrants might be arguably coded as an immigration issue (530) or as a child health issue (332).1",
+    "We choose this dataset for our experiment because it reflects a plausible research scenario for social scientists: given a large collection of legislative documents, we want to estimate: a) how many pertain to a topic of interest, and b) how the likelihood of a document pertaining to a topic relates to the features of the legislator that proposed it.",
+    "Two versions of this dataset are available. One is from the original authors’ project website (http://congressionalbills.org/download.html), and a second from the CAP (https:// www.comparativeagendas.net/datasets codebooks. We use a combination of the two datasets. The bill texts and topic labels are more standardized in the CAP version, while the authors’ version has a greater number of covariates. The exact method of how these two datasets are downloaded and the additional covariates are merged can be found in the replication code in 01 download data.py and 03 additional covariates.py. As noted in the main body of our paper, we consider a binary task in our experimental analysis: distinguishing Macroeconomy (the positive class) from Law and Crime, Defense and",
+    "1Source: http://congressionalbills.org/about.html. Retrieved 17 May 2023."
+   ],
+   "tables": []
+  },
+  {
+   "page": 8,
+   "blocks": [
+    "Code Topic Code Topic",
+    "1 Macroeconomics 12 Law and Crime 2 Civil Rights 13 Social Welfare 3 Health 14 Housing 4 Agriculture 15 Domestic Commerce 5 Labor 16 Defense 6 Education 17 Technology 7 Environment 18 Foreign Trade 8 Energy 19 International Affairs 9 Immigration 20 Government Operations 10 Transportation 21 Public Lands",
+    "Table S1: Major CAP Codes",
+    "International Affairs (the negative class). The specific choice of these topics reflects three factors: the relative prevalence of each topic dataset after the preprocessing steps detailed below, the requirement for a diverse negative class (to reflect that in many social science analyses, we target a particular phenomenon out of a highly heterogeneous collection of events), and finally the condition that the positive class be sufficiently distinct from the negative classes to avoid an ambiguous task for the LLM. For instance, had we used Labor, Domestic Commerce or Foreign Trade in the negative class, then the correct answer for classifying whether a bill about wage negotiations is about the macroeconomy is ambiguous.2",
+    "From this task, we consider a balanced and an imbalanced condition. The imbalanced condition is particularly representative of the real-world corpora and tasks in social science applications, such as event detection in news or hate speech detection in social media posts. In the Balanced condition, there are 5K positive observations and 5K negative observations. In the Imbalanced condition, there are 1K positives and 9K negatives. All observations are drawn from the same pool of 14K observations (5K Macroeconomy, 3K Law and Crime, 3K Defense, 3K International Affairs) in order to reduce the cost of generating surrogate labels.",
+    "These 14K observations were randomly sampled (with each topic sampled separately) from the subset of the CBP dataset remaining after applying the following filtering conditions:3",
+    "1. All rows containing NA in the topic, bill description, chamber, party, passage, bill ID, year, or Congressional session columns were dropped.",
+    "2. Where there were duplicate bill descriptions, the first observation was retained and all subsequent ones removed.",
+    "2An plausible solution is to provide the LLM with all possible categories and then ask it to choose the one that best matches the text. Given that the focus of this experiment was to test the improvements from our estimator instead of designing the optimal GPT-3 prompt for CAP coding, we opted to create a task with fewer issues of ambiguity that still represented a plausible social science research scenario.",
+    "3These steps are implemented in 01 download data.py in the replication code."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      160.1,
+      84.3,
+      450.1,
+      248.1
+     ],
+     "rows": [
+      [
+       "p",
+       "p"
+      ],
+      [
+       "1 Macroeconomics 2 Civil Rights 3 Health 4 Agriculture 5 Labor 6 Education 7 Environment 8 Energy 9 Immigration 10 Transportation",
+       "12 Law and Crime 13 Social Welfare 14 Housing 15 Domestic Commerce 16 Defense 17 Technology 18 Foreign Trade 19 International Affairs 20 Government Operations 21 Public Lands"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "blocks": [
+    "2.1.2 Ziems et al. (2023) Datasets",
+    "Ziems et al. (2023) evaluate zero-shot performance of 13 LLMs on a diverse collection of CSS benchmark tasks including emotion, hate-speech, ideology and misinformation detection. We evaluate the performance of our approach versus the surrogate-only (SO) results for the 17 tasks reported in their Table 3. As noted in our paper, because many of these datasets do not have consistent covariates, we focus on a class prevalence estimation task (estimating the proportion of classes). This is representative of plausible descriptive quantities of interest for social science research questions such as measuring issue attention (Grimmer, 2010) or the prevalence of negative campaigning.",
+    "We use the datasets and classifications that are available in the replication materials for Ziems et al. (2023)4. The datasets are summarized in Table S2. Note that Ziems et al. (2023) only evaluate on a maximum of 500 observations drawn by stratifying on the true labels.",
+    "Dataset Obs. Surr. Cls. Citation",
+    "Dialect 266 13 23 Demszky et al. (2019) Tempowic 344 12 2 Pilehvar and Camacho-Collados (2019) RAOP 399 12 7 Althoff, Danescu-Niculescu-Mizil and Jurafsky (2014); Yang et al. (2019) Persuasion 434 13 2 Wang et al. (2019) Semeval Stance 435 12 3 Mohammad et al. (2016) Discourse 497 13 7 Zhang, Culbertson and Paritosh (2017) Politeness 498 13 3 Danescu-Niculescu-Mizil et al. (2013) Emotion 498 11 6 Saravia et al. (2018) Hate 498 13 6 ElSherief et al. (2021) IBC 498 12 3 Gross et al. (2013); Iyyer et al. (2014) Talklife 498 12 3 Sharma et al. (2020) Media Ideology 498 13 3 Baly et al. (2020) Humor 500 11 2 Weller and Seppi (2019) Power 500 11 2 Danescu-Niculescu-Mizil et al. (2012) Toxicity 500 12 2 Zhang et al. (2018) Misinformation 500 10 2 Gabriel et al. (2022) Figurative 500 13 4 Chakrabarty et al. (2022)",
+    "Table S2: Ziems et al. (2023) datasets used. Ordered by number of observations in dataset. Surr. indicates the number of different types of LLM labels available in the replication material. Cls. indicates the number of classes in the dataset/task.",
+    "2.1.3 Constructing Surrogates and Covariates",
+    "Surrogate labels for the CBP dataset are generated with zero-shot and five-shot classification using the text-davinci-003 model from OpenAI (GPT-3, Brown et al., 2020). We opt for GPT-3 because it is widely available, used in several recent computational social science (CSS)",
+    "4https://github.com/SALT-NLP/LLMs for CSS"
+   ],
+   "tables": [
+    {
+     "bbox": [
+      91.0,
+      272.5,
+      519.3,
+      556.7
+     ],
+     "rows": [
+      [
+       "Dataset",
+       "Obs .",
+       "Surr .",
+       "Cls .",
+       "Citation"
+      ],
+      [
+       "Dialect",
+       "266",
+       "13",
+       "23",
+       "Demszky et al (2019) ."
+      ],
+      [
+       "Tempowic",
+       "344",
+       "12",
+       "2",
+       "Pilehvar and Camacho-Collados (2019)"
+      ],
+      [
+       "RAOP",
+       "399",
+       "12",
+       "7",
+       "Althoff Danescu-Niculescu-Mizil and Jurafsky ,"
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "(2014) ; Yang et al (2019) ."
+      ],
+      [
+       "Persuasion",
+       "434",
+       "13",
+       "2",
+       "Wang et al (2019) ."
+      ],
+      [
+       "Semeval Stance",
+       "435",
+       "12",
+       "3",
+       "Mohammad et al (2016) ."
+      ],
+      [
+       "Discourse",
+       "497",
+       "13",
+       "7",
+       "Zhang Culbertson and Paritosh (2017) ,"
+      ],
+      [
+       "Politeness",
+       "498",
+       "13",
+       "3",
+       "Danescu-Niculescu-Mizil et al (2013) ."
+      ],
+      [
+       "Emotion",
+       "498",
+       "11",
+       "6",
+       "Saravia et al (2018) ."
+      ],
+      [
+       "Hate",
+       "498",
+       "13",
+       "6",
+       "ElSherief et al (2021) ."
+      ],
+      [
+       "IBC",
+       "498",
+       "12",
+       "3",
+       "Gross et al (2013) ; Iyyer et al (2014) . ."
+      ],
+      [
+       "Talklife",
+       "498",
+       "12",
+       "3",
+       "Sharma et al (2020) ."
+      ],
+      [
+       "Media Ideology",
+       "498",
+       "13",
+       "3",
+       "Baly et al (2020) ."
+      ],
+      [
+       "Humor",
+       "500",
+       "11",
+       "2",
+       "Weller and Seppi (2019)"
+      ],
+      [
+       "Power",
+       "500",
+       "11",
+       "2",
+       "Danescu-Niculescu-Mizil et al (2012) ."
+      ],
+      [
+       "Toxicity",
+       "500",
+       "12",
+       "2",
+       "Zhang et al (2018) ."
+      ],
+      [
+       "Misinformation",
+       "500",
+       "10",
+       "2",
+       "Gabriel et al (2022) ."
+      ],
+      [
+       "Figurative",
+       "500",
+       "13",
+       "4",
+       "Chakrabarty et al (2022) ."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "blocks": [
+    "analyses (e.g. Ornstein, Blasingame and Truscott, 2022) and it demonstrates consistently strong performance in Ziems et al. (2023). Although existing CSS works use zero-shot classification, results in Brown et al. (2020) and subsequent analyses indicate the classifier performance should improve with in-context examples. Therefore we include both zero-shot and five-shot, with the rationale that it is a trivial amount of additional researcher labor to code five examples and include these in the prompts.",
+    "The prompts are designed based on the recommendations on the OpenAI website at the time of running the experiment. We test the performance of the prompts on a subset of 100 documents in order to ensure that the surrogate labels were of reasonable accuracy. The only change to the prompts we made as a result of this procedure was to change the word macroeconomy to economy, as the former produced an extremely high proportion of false negatives. The five exemplars in the five-shot prompt are cherry-picked from thirty randomly sampled positive and negative observations from the CBP data that were not included in the 14K randomly sampled observations used for the main analysis. We prioritized bills with longer and less generic descriptions because we hypothesized that having greater variance in the exemplars may be conducive to better performance across a wider distribution of texts.",
+    "CBP Zero-shot Prompt:",
+    "Does the following text relate to the economy? (True/False)",
+    "text: \"\"\" {content} \"\"\"",
+    "label:",
+    "CBP Five-shot Prompt:",
+    "Does the following text relate to the economy? (True/False)",
+    "text: \"\"\" To provide that Federal expenditures shall not exceed Federal revenues, except in time of war or grave emergency declared by the Congress, and to provide for systematic reduction of the public debt \"\"\"",
+    "label: True",
+    "text: \"\"\" To amend the Internal Revenue Act of 1954 to increase from $600 to $1,200 the personal income tax exemptions of a taxpayer (including the exemtion for a spouse, the exemption for a dependent, and the additional exemptions for old age and blindness) \"\"\"",
+    "label: True"
+   ],
+   "tables": []
+  },
+  {
+   "page": 11,
+   "blocks": [
+    "text: \"\"\" A bill to amend the Internal Revenue Code of 1954 to provide special loss carryover rules for insurance companies. \"\"\"",
+    "label: False",
+    "text: \"\"\" To provide individuals with access to health information of which they are a subject, to ensure personal privacy, security, and confidentiality with respect to health related information in promoting the development of a nationwide interoperable health information infrastructure, to impose criminal and civil penalties for unauthorized use of personal health information, to provide for the strong enforcement of these rights, to protect States’ rights, and for other purposes. \"\"\"",
+    "label: True",
+    "text: \"\"\" A bill to amend title XVI of the Social Security Act to reduce from 21 to 18 the age at which a disabled child need no longer include his parents’ income in determining his eligibility for supplemental security income benefits or the amount of such benefits. \"\"\"",
+    "label: False",
+    "text: \"\"\" {content} \"\"\"",
+    "label:",
+    "In addition to the zero- and five-shot surrogate labels, we prepare five covariates for use in our analysis. Four of these are features of the bill sponsor: senate, a binary variable indicating whether they are a senator; democrat, a binary variable indicating whether they are a Democrat; dw1, a continuous variable indicating the first DW-Nominate score of the sponsor; and Postal, a categorical variable indicating the state of the bill sponsor. The latter two variables are only available in the authors’ original dataset. We mean impute missing values of dw1.",
+    "The fifth covariate, dist macro, is a similarity score between each observation and the positive class description using the cosine distance of sentence transformer embeddings. The positive class description is constructed from the codebook description of the Macroeconomy topic:",
+    "Issues related to general domestic macroeconomic policy inflation, cost of living, prices, interest rates, the unemployment rate, impact of unemployment the monetary policy, central bank, the treasury, public debt, budgeting, efforts to reduce deficits tax policy, the impact of taxes, tax enforcement manufacturing policy, industrial revitalization growth wage or price control, emergency price controls or other macroeconomics subtopics."
+   ],
+   "tables": []
+  },
+  {
+   "page": 12,
+   "blocks": [
+    "Embeddings are generated using the all-mpnet-base-v2 sentence transformer model (Reimers and Gurevych, 2019; Song et al., 2020).5",
+    "The Ziems et al. (2023) datasets have between 10 and 13 surrogate labels available each. For our final analysis, we use the labels produced by flan-ul2 (Tay et al., 2022). In Section 2.4 of this supplement, we also report results using the average of all available surrogates. We transform datasets and labels in Ziems et al. (2023) into binary tasks. This means that for a dataset with c > 2 classes, we convert them into an c datasets where in each dataset a single class is coded as positive and the remainder as negative. In each binary dataset, we use the sentence embedding cosine distance procedure described in Section 2.1.3 (below) to generate a document covariate to be used as inputs to the supervised learning (SL) and design-based supervised learning (DSL) estimators. The positive class embedding is generated from texts based on the class descriptions given in the zero-shot prompts in Ziems et al. (2023).6",
+    "2.2 Estimator Implementation",
+    "In this section, we detail the implementation of each of the four estimators described in Sections 3 and 4 of the main paper: Surrogate Only Estimation (SO), Gold-Standard Only Estimation (GSO), Supervised Learning (SL) and Design-based Supervised Learning (DSL). All implementations are done in the R programming language.",
+    "For clarity, we first restate the notation introduced in Section 2. Additional notation will be introduced as we explain the implementation of the estimators. The researcher begins with the following data:",
+    "• n documents indexed i",
+    "• Y ∈{0, 1}: the outcome. This is the gold-standard label.",
+    "• X ∈RdX: the explanatory variables. These are the covariates of interest for the downstream regression model.",
+    "• Q ∈RdQ: the surrogate labels. These are the labels generated by the LLM. When there are multiple surrogates, these are indexed by j.",
+    "• W ∈RdW : optional document-level metadata. In our experiments, these are the similarity scores generated using the method detailed in the previous section, but in practice, they can be any data that helps predict Y .",
+    "The researcher then samples a subset of documents to annotate and obtain outcomes Y .",
+    "• Ri ∈{0, 1}: the missing indicator. This is a binary indicator of whether document i has been hand coded. We use the {i : Ri = 1} to denote labeled documents and {i : Ri = 0} to denote unlabeled ones.",
+    "5Total computation time for 14K observations was 42 seconds using a laptop with a NVIDIA RTX 3080Ti Laptop GPU.",
+    "6For brevity, we do not list these all out here. See the variable embed text map in css mappings.py in the replication code to see the exact class descriptions. Note that in general they are considerably shorter than the macroeconomy topic description above."
+   ],
+   "tables": []
+  },
+  {
+   "page": 13,
+   "blocks": [
+    "• π(Qi, Wi, Xi) := Pr(Ri = 1 | Qi, Wi, Xi): the probability of gold-standard labeling. This denotes the probability that researchers will obtain a gold-standard label for document i. Note that by design, the researcher knows π(Qi, Wi, Xi) because they can choose which document to hand-code. Moreover, they can ensure the probability is bounded away from zero, i.e., π(Qi, Wi, Xi) > 0 for all i.",
+    "• nR = Pn i=1 Ri: the number of labeled documents.",
+    "In the experiments, we test our theoretical expectations about the four estimators by comparing their performance. In the logistic regression case, our quantities of interest are the coefficients of the oracle logistic regression β∗in the model regressing Y on X. In the class prevalence case, the parameter of interest is the true proportion of positives, which we denote µ = E(Y ).",
+    "Performance is evaluated using three metrics: bias, coverage and root mean square error (RMSE). These are calculated for each data-subset and design (detailed in the subsequent section) over S = 500 simulations. The simulation iteration is indexed by s ∈S.",
+    "2.2.1 Surrogate Only Estimation",
+    "The SO estimate bβSO is calculated by taking the average of labels produced by different prompts",
+    "PdQ",
+    "j=1 Qij",
+    "and then fitting a logistic regression of Qi on Xi. We implement this using the dQ standard R logistic regression implementation glm. Details can be found on lines 248-252 of experiment logit.R in the replication code.",
+    "Qi =",
+    "The SO estimate for class prevalence is simply the average of the surrogate labels: bµSO = Pn i=1 Qi",
+    "). Details can be found on lines 170-173 of experiment measure.R in the replication n code.",
+    "2.2.2 Gold-Standard Only Estimation",
+    "bβGSO is calculated by regressing Y on X in the labeled subset of the data, weighting observations by the inverse propensity of being labeled π(Qi, Wi, Xi)−1. We use the implementation of the weighted logistic regression function in the survey library, svyglm. Details can be found on lines 257-266 of experiment logit.R in the replication code.",
+    "P",
+    "i:Ri=1 Y",
+    "bµGSO is the expectation over the labeled observations: µGSO =",
+    ". Details can be nR found on lines 178-181 of experiment measure.R in the replication code.",
+    "2.2.3 Supervised Learning",
+    "Our implementation of bβSL uses bootstrap. Over b ∈B bootstrap iterations, we:",
+    "1. Draw bootstrapped sample Db = {Yb, Qb, Wb, Xb} from D.",
+    "2. Fit the supervised model on the labeled data: g(Q, W, X) to predict Y with (Q, W, X). This yields the fitted model bgb(·).",
+    "3. Predict the outcome for the entire dataset: bYb := bg(Qb, Wb, Xb).",
+    "4. Fit logistic regression of bYb on Xb, yielding estimated model coefficients bβb."
+   ],
+   "tables": []
+  },
+  {
+   "page": 14,
+   "blocks": [
+    "PB",
+    "The SL estimate of bβSL is the average over bootstrapping iterations:",
+    "b=1(bβb)",
+    ", and standard B error is the standard deviation of bβb.",
+    "We use the regression forest function from the grf library for g(·) with the default model parameters. We pass the inverse propensity weights 1/π as sample weights to the model. The implementation of all the above can be found in impute logit.R in the replication code.",
+    "In estimating the logistic regression of bY on X, we allow the outcome to be a real-valued number not between 0 and 1, i.e. bY /∈[0, 1]. Because the glm implementation of logistic regression does not permit this, we directly solve logistic regression’s moment equation as in equation (3) of the main paper. This implementation can be found on lines 144-199 of debias logit.R in the replication code.",
+    "bµGSO is estimated using the same method as above, except that in step 4 we calculate bµb = Pn i=1 bYib/n. The point estimate is bµ = PB b=1 bµb/B and the standard error is given by the standard deviation of bµb.",
+    "2.2.4 Design-based Supervised Learning",
+    "As our implementation of bβDSL closely follows Algorithm 1 of the main paper, we do not restate here. Sample-splitting iteration estimates are aggregated using the median approach described in Chernozhukov, Demirer, Duflo and Fernandez-Val (2018). Specific details can be found in debias logit.R of the replication code.",
+    "bµDSL is fitted analogously. For each sample-splitting iteration r, we calculate the point estimate of class prevalence as bµr = PK i∈Dk eY kr",
+    "(with the standard error computed cori respondingly). The final point estimate bµ is the median of bµr, and its standard error given by",
+    "P",
+    "k=1",
+    "q",
+    "median(bse2",
+    "r + (bµr −bµ)2). Specific details can be found in debias measure.R of the replication code.",
+    "the formula",
+    "2.3 Conducting the Experiment",
+    "In this section, we specify the exact experimental setups we executed and the resources and hardware required.",
+    "2.3.1 Logistic Regression",
+    "For the logistic regression simulation, we compute the performance of our estimators for the following designs:",
+    "• Class Balance: Balanced versus Imbalanced",
+    "• Surrogate: Zero-shot versus Five-shot label from text-davinci-003",
+    "• Number of “Labeled” Documents: nR = {50, 100, 250, 500, 1000}",
+    "This yields a total of 2×2×5= 20 designs. For each design, we run S = 500 simulations, where we resample Ds from the original dataset D. In each simulation we select nR documents, stratifying on the surrogate outcome Qi, to have Ri = 1 and treat the remainder as unlabeled. We fit each of the four estimators above to calculate point estimates and standard errors for each of the coefficients senate, democrat and dw1 (described in the section above). We denote the estimate of coefficient j ∈{senate, democrat, dw1} in simulation s ∈S as bβj,s. For all estimators we compare to β∗, the coefficients of the oracle logistic regression on the original dataset D."
+   ],
+   "tables": []
+  },
+  {
+   "page": 15,
+   "blocks": [
+    "We evaluate these four estimators across three metrics: Bias, Coverage, and RMSE. For clarity we state how we aggregate these metrics across coefficients. Bias is calculated as the normalized root mean squared difference between the average point estimate across simulations",
+    "PS",
+    "s=1 bβj,s",
+    "and the oracle parameter β∗ S",
+    "bβj =",
+    "j across all coefficients. Coverage is calculated as the average over the proportion of simulations in which the oracle lay within the confidence interval of the estimated coefficient. RMSE is calculated as the average root mean squared error across coefficients.",
+    "q",
+    "q",
+    "Ej",
+    "Ej[(β∗",
+    "\u0002",
+    "(bβj −β∗",
+    "j )2\u0003",
+    "j )2]",
+    "Bias =",
+    "/",
+    "\u0014",
+    "\u0015",
+    "Coverage = Ej",
+    "Es(1{bβj,s −1.96 × bsej,s ≤β∗",
+    "j , bβj,s + 1.96 × bsej,s ≥β∗",
+    "j })",
+    "\u0014q",
+    "\u0015",
+    "j )2 + Vars(bβj,s)",
+    "RMSE = Ej",
+    "(bβj −β∗",
+    "where Ej stands for the empirical average across coefficients and Es for the empirical average over simulations. Vars is the empirical variance over simulations.",
+    "2.3.2 Class Prevalence",
+    "For each of the 17 datasets from Ziems et al. (2023) outlined above, we compute the performance of our four estimators for the following designs:",
+    "• Surrogate: All available surrogates (all) and flan-ul2",
+    "• nR = {25, 100, 200}",
+    "As noted earlier, for datasets with more than two classes, we compute separate estimates of bµj for each class and aggregate these at the end. The only difference is for how we calculate bias, where we instead report the mean absolute error across classes: Bias = Ej[abs(bβj −β∗",
+    "j )].",
+    "2.3.3 Resources and Computation",
+    "All experiments were run in parallel on approximately 400 CPUs of various architectures on the HPC cluster at Princeton University. The total compute time for the logistic regression simulation was 28.7 CPU-hours. The total compute time for the class prevalence simulation was approximately 11K CPU-hours. Most computing time comes from the fact that we considered a large number of simulation designs for comprehensiveness, and each simulation only takes about 30 seconds. Thus, in practical applications in social sciences, researchers would typically need much less than 1 min (most often a matter of seconds) to implement our proposed methods. These calculations are based on average run times in the job logs, and are detailed in 02 experiment/README.md of the code supplement.",
+    "2.4 Extended Results",
+    "In this section we provide the full set of results for our experiments (including results for values of nR and surrogates not detailed in the main paper).",
+    "2.4.1 Complete Logistic Regression Results",
+    "The complete results of our logistic regression experiments on the CBP dataset are reported in Table S3 of this supplement. All reported values are based on the 500 simulations, and simulation standard errors are computed based on 1000 bootstraps and reported in parentheses."
+   ],
+   "tables": []
+  },
+  {
+   "page": 16,
+   "blocks": [
+    "In Table S3: Bal indicates the ratio of positives to negatives in the dataset; shot indicates the surrogate labels are zero- or five-shot; nR indicates the number of gold-standard labels. Bias is the standardized root mean square bias averaged over four coefficients (including the intercept). Coverage is the average proportion of 95% confidence intervals containing the oracle logistic regression coefficient across four coefficients. RMSE is the average RMSE of the coefficients, with the fifth column DSL",
+    "GSO included to show the improvement of DSL over GSO in RMSE. Numbers in green indicate any estimator within 0.1 of the lowest bias for the row. Blue indicate any estimator achieving above 94.5% coverage. Orange indicates an estimator is within the average standard error of the DSL RMSE column of the best RMSE in the row. In this case, the average standard error of the DSL RMSE column is 0.00955 (3 s.f.).",
+    "Table S3 confirms the main results reported in the main paper. First, Surrogate-Only estimation has the largest bias and poorest coverage. Second, only GSO and DSL achieve low bias and proper coverage, both of which are fundamental to social science downstream statistical analyses. Looking at the last column, we see that the proposed DSL uniformly outperforms GSO in terms of RMSE. Importantly, SL achieves the lowest RMSE as expected, because it focuses on prediction. However, SL has a larger bias and poor coverage (as low as 60 %), which makes it unsuitable for social science downstream statistical analyses.",
+    "2.4.2 Complete Class Prevalence Results",
+    "The complete results of our class prevalence experiments with the Ziems et al. (2023) datasets are reported in Tables 4a through 4f. As with above, all reported values are based on the 500 simulations, and simulation standard errors are computed based on 1000 bootstrap and reported in parentheses.",
+    "Tables are ordered by the accuracy of the flan-ul2 surrogate, indicated in Acc.. LLM is an abbreviated name of the surrogates used, with ALL indicating an average of all surrogates, and UL2 indicating the flan-ul2 surrogate. Bias is the mean absolute error across classes (where the task is binary we just report the absolute difference between the estimator and the oracle). Coverage and RMSE are teh same as with the CBP table. Likewise, DSL",
+    "GSO shows the improvement of DSL over GSO in RMSE (2 d.p.).",
+    "Numbers in green indicate any estimator within 0.1pp of the lowest bias for the row. Blue indicate any estimator achieving above 94.5% coverage. Orange indicates an estimator is within the average standard error of the DSL RMSE column for all datasets and designs of the best RMSE in the row. In this case, the average standard error of the DSL RMSE is 0.00119 (3 s.f., not scaled by 100).",
+    "Table 4 confirms the main results reported in the main paper. First, Surrogate-Only estimation has the largest bias and poorest coverage. Second, GSO and DSL achieve low bias and proper coverage, both of which are fundamental to social science downstream statistical analyses. Looking at the last column, we see that the proposed DSL almost always outperforms GSO in terms of RMSE, and the gain is largest when the accuracy of LLMs-based surrogates is high. Given that LLMs-based surrogates will improve over time, we expect that the gain from DSL over GSO will increase in future applications where researchers engage with more prompt engineering and the performance of LLMs goes up. Importantly, SL also achieves relatively low bias and reasonable coverage, even though it does not have explicit theoretical guarantees for these properties. In terms of RMSE, DSL and SL are almost always one of the best performing"
+   ],
+   "tables": []
+  },
+  {
+   "page": 17,
+   "blocks": [
+    "methods, and their differences are often negligible.",
+    "In sum, we show that the DSL always has low bias and proper coverage, while achieving RMSE comparable to SL, which fails to provide valid inference in the logistic regression problem. Thus, the DSL can be seen as a safe strategy for using LLMs-based surrogates efficiently."
+   ],
+   "tables": []
+  },
+  {
+   "page": 18,
+   "blocks": [
+    "Bias Coverage (×100) RMSE DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Bal Acc. shot nR",
+    "3.46 1:1 68 0 100 (0.00)",
+    "3.45 1K (0.00)",
+    "23 (0.32)",
+    "0.57 84 5 100 (0.00)",
+    "0.56 1K (0.00)",
+    "0.39 1:9 90 0 100 (0.00)",
+    "0.39 1K (0.00)",
+    "0.33 5 88 100 (0.00)",
+    "0.33 1K (0.00)",
+    "78 (0.83)",
+    "84 (0.73)",
+    "60 (0.75)",
+    "95 (0.62)",
+    "Table S3: Complete logistic regression results. See text."
+   ],
+   "tables": []
+  },
+  {
+   "page": 19,
+   "blocks": [
+    "Bias (×100) Coverage (×100) RMSE (×100) DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Dataset Acc. LLM nR",
+    "3.9 ALL Misinfo. 78 25 (0.0)",
+    "8.6 Emotion 70 ALL 25 (0.0)",
+    "7.6 Figur. 64 ALL 25 (0.0)",
+    "Table S4a: Class prevalence estimation for Misinfo., Emotion, Figur.."
+   ],
+   "tables": []
+  },
+  {
+   "page": 20,
+   "blocks": [
+    "Bias (×100) Coverage (×100) RMSE (×100) DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Dataset Acc. LLM nR",
+    "17.2 Power 61 ALL 25 (0.0)",
+    "22.9 Humor 59 ALL 25 (0.0)",
+    "26.5 ALL Toxic. 57 25 (0.0)",
+    "Table S4b: Class prevalence estimation for Power, Humor, Toxic.."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      82.2,
+      82.8,
+      531.3,
+      683.2
+     ],
+     "rows": [
+      [
+       "Dataset Acc LLM nR .",
+       "g SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL DSL GSO",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Power 61 ALL 25 100 200 UL2 25 100 200",
+       "172 . (00) . 172 . (00) . 172 . (00) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "00 920 920 912 . . . . (00) (12) (12) (13) . . . . 00 929 909 927 . . . . (00) (12) (13) (12) . . . . 00 950 938 942 . . . . (00) (10) (11) (11) . . . .",
+       "",
+       "",
+       "",
+       "172 1070 . . (003) (034) . . 172 532 . . (003) (016) . . 172 35 . . (003) (011) . .",
+       "1070 . (034) .",
+       "110 . (035) .",
+       "1073 . (034) .",
+       "100 . 098 . 097 ."
+      ],
+      [
+       "",
+       "",
+       "03 . (02) .",
+       "06 . (02) . 03 . (01) .",
+       "02 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "532 . (016) .",
+       "524 . (016) .",
+       "522 . (016) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (01) .",
+       "",
+       "01 . (01) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "338 . (011) .",
+       "340 . (010) .",
+       ""
+      ],
+      [
+       "",
+       "269 . (01) . 268 . (01) . 268 . (01) .",
+       "04 . (03) .",
+       "05 . (04) . 04 . (02) .",
+       "04 . (03) .",
+       "00 931 927 939 . . . . (00) (11) (12) (11) . . . . 00 948 940 948 . . . . (00) (10) (11) (10) . . . . 00 938 938 944 . . . . (00) (11) (11) (10) . . . .",
+       "",
+       "",
+       "",
+       "270 . (009) . 269 . (009) . 268 . (008) .",
+       "994 . (032) .",
+       "102 . (033) .",
+       "994 . (032) .",
+       "100 . 099 . 098 ."
+      ],
+      [
+       "",
+       "",
+       "03 . (02) .",
+       "",
+       "03 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "495 . (015) .",
+       "498 . (016) .",
+       "490 . (016) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "02 . (01) .",
+       "02 . (01) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "361 . (013) .",
+       "361 . (013) .",
+       "355 . (013) .",
+       ""
+      ],
+      [
+       "Humor 59 ALL 25 100 200 UL2 25 100 200",
+       "229 . (00) . 229 . (00) . 229 . (00) .",
+       "06 . (04) .",
+       "09 . (04) .",
+       "05 . (04) .",
+       "00 941 943 923 . . . . (00) (10) (10) (12) . . . . 00 952 936 954 . . . . (00) (09) (11) (09) . . . . 00 936 923 936 . . . . (00) (12) (12) (11) . . . .",
+       "",
+       "",
+       "",
+       "229 . (003) . 229 . (003) . 229 . (003) .",
+       "1018 . (031) .",
+       "103 . (031) .",
+       "1020 . (031) .",
+       "100 . 098 . 098 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (02) .",
+       "03 . (02) .",
+       "02 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "492 . (014) .",
+       "492 . (014) .",
+       "484 . (013) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (01) .",
+       "01 . (01) .",
+       "01 . (01) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "359 . (011) .",
+       "354 . (011) .",
+       "351 . (011) .",
+       ""
+      ],
+      [
+       "",
+       "228 . (01) . 227 . (01) . 230 . (01) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "05 . (03) .",
+       "00 . (00) . 00 . (00) . 00 . (00) .",
+       "948 . (10) .",
+       "948 . (10) .",
+       "944 . (10) .",
+       "229 . (009) . 227 . (008) . 231 . (009) .",
+       "976 . (035) .",
+       "983 . (036) .",
+       "983 . (035) .",
+       "101 . 100 . 099 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "02 . (02) .",
+       "02 . (01) .",
+       "",
+       "946 . (10) .",
+       "932 . (11) . 933 . (11) .",
+       "948 . (10) .",
+       "",
+       "497 . (015) .",
+       "496 . (015) .",
+       "495 . (015) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "02 . (01) .",
+       "02 . (01) .",
+       "",
+       "954 . (09) .",
+       "",
+       "946 . (10) .",
+       "",
+       "356 . (011) .",
+       "355 . (011) .",
+       "352 . (011) .",
+       ""
+      ],
+      [
+       "Toxic 57 ALL 25 . 100 200 UL2 25 100 200",
+       "265 . (00) . 265 . (00) . 265 . (00) .",
+       "04 . (03) .",
+       "05 . (04) .",
+       "04 . (03) .",
+       "00 920 916 912 . . . . (00) (12) (13) (13) . . . . 00 929 911 935 . . . . (00) (12) (13) (11) . . . . 00 950 936 950 . . . . (00) (10) (11) (10) . . . .",
+       "",
+       "",
+       "",
+       "265 . (002) . 265 . (002) . 265 . (002) .",
+       "1070 . (034) .",
+       "110 . (035) .",
+       "1073 . (034) .",
+       "100 . 099 . 099 ."
+      ],
+      [
+       "",
+       "",
+       "03 . (02) .",
+       "06 . (02) . 03 . (01) .",
+       "03 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "532 . (016) .",
+       "532 . (016) .",
+       "528 . (016) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (01) .",
+       "",
+       "01 . (01) .",
+       "",
+       "",
+       "",
+       "950 . (10) .",
+       "",
+       "350 . (011) .",
+       "348 . (011) .",
+       "346 . (011) .",
+       ""
+      ],
+      [
+       "",
+       "349 . (01) . 351 . (01) . 351 . (01) .",
+       "04 . (03) .",
+       "06 . (04) . 06 . (02) . 03 . (02) .",
+       "04 . (03) .",
+       "00 931 935 939 . . . . (00) (11) (11) (11) . . . . 00 948 934 954 . . . . (00) (10) (11) (09) . . . . 00 938 936 934 . . . . (00) (11) (11) (11) . . . .",
+       "",
+       "",
+       "",
+       "349 . (007) . 351 . (007) . 352 . (007) .",
+       "994 . (032) .",
+       "1002 . (032) .",
+       "994 . (032) .",
+       "100 . 100 . 098 ."
+      ],
+      [
+       "",
+       "",
+       "03 . (02) .",
+       "",
+       "03 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "495 . (015) .",
+       "51 . (016) .",
+       "494 . (015) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "",
+       "02 . (01) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "361 . (013) .",
+       "359 . (013) .",
+       "354 . (013) .",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "blocks": [
+    "Bias (×100) Coverage (×100) RMSE (×100) DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Dataset Acc. LLM nR",
+    "13.3 Stance 55 ALL 25 (0.0)",
+    "16.6 Seman. 54 ALL 25 (0.0)",
+    "30.6 ALL Pers. I 53 25 (0.0)",
+    "Table S4c: Class prevalence estimation for Stance, Seman., Pers. I.."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      82.2,
+      82.8,
+      531.3,
+      683.1
+     ],
+     "rows": [
+      [
+       "Dataset Acc LLM nR .",
+       "g SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL DSL GSO",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Stance 55 ALL 25 100 200 UL2 25 100 200",
+       "133 . (00) . 133 . (00) . 133 . (00) .",
+       "05 . (02) .",
+       "12 . (02) .",
+       "05 . (02) .",
+       "00 933 921 924 . . . . (00) (07) (07) (07) . . . . 00 948 923 950 . . . . (00) (06) (07) (06) . . . . 00 954 930 950 . . . . (00) (06) (07) (06) . . . .",
+       "",
+       "",
+       "",
+       "133 97 . . (003) (017) . . 134 46 . . (003) (008) . . 133 33 . . (003) (006) . .",
+       "",
+       "923 . (017) .",
+       "97 . (017) .",
+       "100 . 087 . 088 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "03 . (01) .",
+       "02 . (01) .",
+       "",
+       "",
+       "",
+       "950 . (06) .",
+       "",
+       "",
+       "397 . (007) .",
+       "402 . (007) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (01) .",
+       "02 . (01) .",
+       "01 . (00) .",
+       "",
+       "",
+       "",
+       "950 . (06) .",
+       "",
+       "",
+       "285 . (005) .",
+       "288 . (006) .",
+       ""
+      ],
+      [
+       "",
+       "207 . (01) . 207 . (01) . 207 . (00) .",
+       "04 . (02) .",
+       "07 . (02) .",
+       "04 . (02) .",
+       "28 932 928 927 . . . . (04) (06) (07) (07) . . . . 35 946 919 934 . . . . (05) (06) (07) (06) . . . . 21 957 946 966 . . . . (04) (05) (06) (05) . . . .",
+       "",
+       "",
+       "",
+       "208 97 . . (005) (017) . . 209 48 . . (005) (009) . . 208 32 . . (005) (006) . .",
+       "",
+       "932 . (017) .",
+       "97 . (017) .",
+       "100 . 091 . 090 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "02 . (01) .",
+       "02 . (01) .",
+       "",
+       "946 . (06) .",
+       "",
+       "",
+       "",
+       "",
+       "432 . (008) .",
+       "434 . (008) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (01) .",
+       "02 . (01) .",
+       "01 . (00) .",
+       "",
+       "957 . (05) .",
+       "946 . (06) .",
+       "966 . (05) .",
+       "",
+       "",
+       "294 . (005) .",
+       "293 . (005) .",
+       ""
+      ],
+      [
+       "Seman 54 ALL 25 . 100 200 UL2 25 100 200",
+       "166 . (00) . 167 . (00) . 167 . (00) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "00 945 941 941 . . . . (00) (10) (10) (11) . . . . 00 938 924 934 . . . . (00) (11) (11) (11) . . . . 00 956 946 950 . . . . (00) (09) (10) (10) . . . .",
+       "",
+       "",
+       "",
+       "167 959 . . (003) (030) . . 167 52 . . (002) (016) . . 167 345 . . (002) (011) . .",
+       "959 . (030) .",
+       "962 . (031) .",
+       "958 . (030) .",
+       "100 . 096 . 097 ."
+      ],
+      [
+       "",
+       "",
+       "04 . (02) .",
+       "04 . (02) .",
+       "04 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "491 . (015) .",
+       "498 . (015) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "02 . (01) .",
+       "02 . (01) .",
+       "",
+       "956 . (09) .",
+       "946 . (10) .",
+       "950 . (10) .",
+       "",
+       "345 . (011) .",
+       "335 . (011) .",
+       "334 . (011) .",
+       ""
+      ],
+      [
+       "",
+       "456 05 . . (00) (03) . . 456 05 . . (01) (02) . . 457 02 . . (01) (01) . .",
+       "05 . (03) .",
+       "04 . (03) .",
+       "05 . (03) .",
+       "00 950 932 936 . . . . (00) (10) (11) (11) . . . . 00 940 922 932 . . . . (00) (11) (12) (11) . . . . 00 956 956 968 . . . . (00) (09) (09) (08) . . . .",
+       "950 . (10) .",
+       "",
+       "",
+       "456 969 . . (005) (030) . . 456 52 . . (005) (018) . . 457 33 . . (005) (011) . .",
+       "969 . (030) .",
+       "99 . (030) .",
+       "969 . (030) .",
+       "100 . 098 . 096 ."
+      ],
+      [
+       "",
+       "",
+       "",
+       "03 . (02) .",
+       "04 . (02) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "514 . (018) .",
+       "510 . (017) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "01 . (01) .",
+       "01 . (01) .",
+       "",
+       "956 . (09) .",
+       "956 . (09) .",
+       "968 . (08) .",
+       "",
+       "",
+       "323 . (010) .",
+       "322 . (010) .",
+       ""
+      ],
+      [
+       "Pers I 53 ALL 25 . 100 200 UL2 25 100 200",
+       "306 . (00) . 306 . (00) . 307 . (00) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "00 941 943 922 . . . . (00) (11) (11) (13) . . . . 00 968 952 964 . . . . (00) (08) (09) (08) . . . . 00 938 918 940 . . . . (00) (11) (13) (11) . . . .",
+       "",
+       "",
+       "",
+       "306 . (003) . 306 . (002) . 307 . (003) .",
+       "1044 . (038) .",
+       "107 . (038) .",
+       "1044 . (038) .",
+       "100 . 100 . 099 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "02 . (02) .",
+       "02 . (01) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "464 . (016) .",
+       "474 . (016) .",
+       "462 . (016) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (01) .",
+       "04 . (02) .",
+       "02 . (01) .",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "360 . (012) .",
+       "361 . (012) .",
+       "356 . (012) .",
+       ""
+      ],
+      [
+       "",
+       "422 . (01) . 421 . (01) . 422 . (01) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "04 . (03) .",
+       "00 922 908 934 . . . . (00) (12) (13) (11) . . . . 00 960 958 958 . . . . (00) (09) (09) (09) . . . . 00 955 948 951 . . . . (00) (09) (10) (09) . . . .",
+       "",
+       "",
+       "",
+       "422 . (006) . 421 . (006) . 422 . (006) .",
+       "1014 . (034) .",
+       "104 . (035) .",
+       "1011 . (033) .",
+       "100 . 100 . 100 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (02) .",
+       "04 . (02) .",
+       "02 . (02) .",
+       "",
+       "960 . (09) .",
+       "958 . (09) .",
+       "958 . (09) .",
+       "",
+       "468 . (016) .",
+       "478 . (017) .",
+       "469 . (016) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (01) .",
+       "02 . (01) .",
+       "01 . (01) .",
+       "",
+       "955 . (09) .",
+       "948 . (10) .",
+       "951 . (09) .",
+       "",
+       "351 . (011) .",
+       "356 . (011) .",
+       "350 . (011) .",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "blocks": [
+    "Bias (×100) Coverage (×100) RMSE (×100) DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Dataset Acc. LLM nR",
+    "11.7 Polite. 53 ALL 25 (0.0)",
+    "6.9 Pers. II 49 ALL 25 (0.0)",
+    "4.6 ALL Books 48 25 (0.0)",
+    "Table S4d: Class prevalence estimation for Polite., Pers. II, Books.."
+   ],
+   "tables": []
+  },
+  {
+   "page": 23,
+   "blocks": [
+    "Bias (×100) Coverage (×100) RMSE (×100) DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Dataset Acc. LLM nR",
+    "6.9 Disc. 42 ALL 25 (0.0)",
+    "8.3 News 40 ALL 25 (0.0)",
+    "16.7 ALL Emp. 40 25 (0.0)",
+    "Table S4e: Class prevalence estimation for Disc., News, Emp.."
+   ],
+   "tables": []
+  },
+  {
+   "page": 24,
+   "blocks": [
+    "Bias (×100) Coverage (×100) RMSE (×100) DSL SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL GSO Dataset Acc. LLM nR",
+    "8.8 Hate 36 ALL 25 (0.0)",
+    "5.4 Dialect 24 ALL 25 (0.0)",
+    "Table S4f: Class prevalence estimation for Hate, Dialect.."
+   ],
+   "tables": [
+    {
+     "bbox": [
+      82.2,
+      82.8,
+      531.3,
+      495.4
+     ],
+     "rows": [
+      [
+       "Dataset Acc LLM nR .",
+       "g SO GSO SL DSL SO GSO SL DSL SO GSO SL DSL DSL GSO",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Hate 36 ALL 25 100 200 UL2 25 100 200",
+       "88 . (00) . 88 . (00) . 88 . (00) .",
+       "04 . (01) .",
+       "10 . (01) . 06 . (01) . 04 . (00) .",
+       "04 . (01) .",
+       "155 903 884 904 . . . . (02) (06) (06) (06) . . . . 158 945 923 946 . . . . (02) (04) (05) (04) . . . . 159 943 926 947 . . . . (02) (04) (05) (04) . . . .",
+       "",
+       "89 76 . . (001) (011) . . 89 37 . . (001) (005) . . 89 26 . . (001) (003) . .",
+       "",
+       "746 . (011) .",
+       "76 . (011) .",
+       "100 . 097 . 096 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (00) .",
+       "",
+       "01 . (00) .",
+       "",
+       "946 . (04) .",
+       "",
+       "",
+       "346 . (005) .",
+       "355 . (005) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "02 . (00) .",
+       "",
+       "02 . (00) .",
+       "",
+       "947 . (04) .",
+       "",
+       "",
+       "247 . (003) .",
+       "250 . (003) .",
+       ""
+      ],
+      [
+       "",
+       "97 . (00) . 97 . (00) . 97 . (00) .",
+       "04 . (01) .",
+       "07 . (01) . 04 . (01) . 03 . (00) .",
+       "04 . (01) .",
+       "170 912 898 918 . . . . (02) (05) (06) (05) . . . . 174 944 926 941 . . . . (03) (04) (05) (04) . . . . 170 952 931 952 . . . . (03) (04) (05) (04) . . . .",
+       "",
+       "101 . (003) . 101 . (003) . 101 . (003) .",
+       "738 . (010) .",
+       "731 . (009) .",
+       "740 . (010) .",
+       "100 . 098 . 098 ."
+      ],
+      [
+       "",
+       "",
+       "02 . (00) .",
+       "",
+       "02 . (00) .",
+       "",
+       "",
+       "",
+       "372 . (005) .",
+       "363 . (005) .",
+       "363 . (005) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (00) .",
+       "",
+       "01 . (00) .",
+       "",
+       "952 . (04) .",
+       "",
+       "259 . (003) .",
+       "254 . (003) .",
+       "253 . (003) .",
+       ""
+      ],
+      [
+       "Dialect 24 ALL 25 100 200 UL2 25 100 200",
+       "54 . (00) . 54 . (00) . 54 . (00) .",
+       "02 . (00) .",
+       "03 . (00) . 02 . (00) .",
+       "02 . (00) .",
+       "370 471 468 469 . . . . (03) (05) (05) (05) . . . . 369 862 848 862 . . . . (03) (03) (03) (03) . . . . 375 899 891 899 . . . . (03) (03) (03) (03) . . . .",
+       "",
+       "55 34 . . (000) (003) . . 55 17 . . (000) (001) . . 55 120 . . (000) (001) . .",
+       "",
+       "317 . (003) .",
+       "35 . (003) . 17 . (001) .",
+       "101 . 099 . 099 ."
+      ],
+      [
+       "",
+       "",
+       "01 . (00) .",
+       "",
+       "01 . (00) .",
+       "",
+       "",
+       "",
+       "",
+       "159 . (001) .",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (00) .",
+       "01 . (00) .",
+       "01 . (00) .",
+       "",
+       "",
+       "",
+       "120 . (001) .",
+       "116 . (001) .",
+       "119 . (001) .",
+       ""
+      ],
+      [
+       "",
+       "52 . (00) . 52 . (00) . 52 . (00) .",
+       "02 . (00) .",
+       "03 . (00) .",
+       "02 . (00) .",
+       "481 479 477 478 . . . . (03) (04) (04) (04) . . . . 481 873 860 872 . . . . (03) (03) (03) (03) . . . . 476 902 896 903 . . . . (03) (03) (03) (03) . . . .",
+       "",
+       "55 34 . . (001) (003) . . 55 170 . . (001) (001) . . 55 119 . . (001) (001) . .",
+       "",
+       "317 . (003) .",
+       "34 . (003) .",
+       "101 . 099 . 099 ."
+      ],
+      [
+       "",
+       "",
+       "01 . (00) .",
+       "02 . (00) .",
+       "01 . (00) .",
+       "",
+       "",
+       "",
+       "170 . (001) .",
+       "159 . (001) .",
+       "168 . (001) .",
+       ""
+      ],
+      [
+       "",
+       "",
+       "01 . (00) .",
+       "01 . (00) .",
+       "01 . (00) .",
+       "",
+       "",
+       "",
+       "119 . (001) .",
+       "115 . (001) .",
+       "118 . (001) .",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "blocks": [
+    "2.5 Simulation (Figure 1)",
+    "To illustrate the main methodological challenges of the surrogate only estimation method, we use the following simple simulation for Figure 1. For full realistic experiments, see Section 5 of our main paper.",
+    "We generate n = 5000 i.i.d. observations (i ∈{1, ..., 5000}) as follows.",
+    "• Covariates: Xik ∼N(0, 1) where k = 1, ..., 10.",
+    "• Binary Outcome: Yi ∼Bernoulli(expit(Wi)) where",
+    "0.1 1.3Xi4 Wi = −1+ 1 + exp(0.5Xi3 −0.5Xi2)+ 1 + exp(−0.1Xi2)+1.5Xi4Xi6+0.5Xi1Xi2+0.3Xi1+0.2Xi2",
+    "This data-generating process is similar to the one in Vansteelandt and Dukes (2022). It contains various nonlinear transformation of X and it is difficult to correctly model the outcome function.",
+    "• Surrogate: Qi = PiYi + (1 −Pi)(1 −Yi) where Pi ∼Bernoulli(Pq) and Pq controls the accuracy of the surrogate. When Pq = 0.9, Qi = Yi with 90% and Qi = 1 −Yi with 10%. We vary Pq in our simulation.",
+    "• Gold-standard Labeling: For simplicity, we use simple random sampling of 500 documents for gold-standard labeling. Thus, Pr(Ri = 1) = 0.1.",
+    "Our estimand of interest is the coefficients of the Oracle logistic regression where we regress Yi on (Xi1, X2 i1, Xi2, Xi4). We evaluated bias, coverage, RMSE of the SO and DSL in Figure 1. See Section 2.3.1 of this supplement for the definitions of bias, coverage, and RMSE, and See Sections 2.2.1 and 2.2.4 for the implementations of the SO and DSL.",
+    "We found that the SO has a large bias and invalid confidence intervals, which makes it unsuitable for social science downstream analyses. The DSL has low bias and proper coverage of confidence intervals regardless of the accuracy of the LLMs-based surrogates."
+   ],
+   "tables": []
+  },
+  {
+   "page": 26,
+   "blocks": [
+    "2.6 Further Comparison between SL and DSL",
+    "In this section, we briefly discuss further comparisons between SL and DSL, and include experimental results for an alternative state-of-the-art SL method (Wang, McCormick and Leek, 2020) as an additional baseline. For reasons explained in the main body of the paper, our evaluations of the estimators follow the social science priority for bias and coverage. On these metrics SL performs poorly in contrast to DSL, being biased and having invalid confidence intervals. In contrast, we expect that SL methods, which are generally optimized on minimizing RMSE, should outperform DSL on RMSE. However, in our experiment we show that DSL, while maintaining unbiasedness and valid confidence intervals, can achieve RMSE comparable to SL (even though it is often higher than SL in a finite sample).",
+    "Moreover, as sample size increases, DSL provably dominates SL in terms of RMSE because bias of SL does not vanish with sample size, while variance of DSL will vanish. This is visible in the right-hand panel of figure S1, which shows that as we increase the size of the gold-standard data, DSL outperforms SL on RMSE as well as bias and coverage.",
+    "As noted in the main body of the paper, SL describes a broad collection of estimators, of which the one implemented in this paper is only one. We therefore also include bias, coverage and RMSE values for the state-of-the-art SL method presented in Wang, McCormick and Leek (2020) for the CBP data in Figure S1. We again find that DSL outperforms this SL method on bias and coverage, and that as sample size increases, DSL achieves parity and then outperforms SL on RMSE.",
+    "Bias",
+    "Coverage",
+    "RMSE",
+    "0.37 0.22 0.14 0.08",
+    "1.0 0.8 0.6 0.4 0.2 0.0",
+    "SL (original) SL (Wang et al) DSL",
+    "1.0 0.8 0.6 0.4 0.2 0.0",
+    "Coverage Percentage",
+    "Standardized Bias",
+    "RMSE",
+    "250 500 1000 2000 3000 4000",
+    "250 500 1000 2000 3000 4000",
+    "250 500 1000 2000 3000 4000",
+    "Size of Gold−Standard Data",
+    "Size of Gold−Standard Data",
+    "Size of Gold−Standard Data",
+    "Figure S1: Comparison of DSL and SL (including Wang, McCormick and Leek (2020)) with CBP data for larger sizes of gold-standard data. We extend the comparison of the DSL and SL estimators for the CBP data for values of nR up to 4000, and add an additional state-of-the-art SL method introduced in Wang, McCormick and Leek (2020). We see that the new SL is likewise biased and provides invalid confidence intervals. Moreover, the panels show that as nR increases, DSL dominates SL in terms of RMSE as well."
+   ],
+   "tables": []
+  },
+  {
+   "page": 27,
+   "blocks": [
+    "3 Ethical Considerations",
+    "Given that the research did not involve human subjects, we do not discuss IRB or human subjects research. However we briefly address the impacts and implications of our research from an ethical perspective.",
+    "3.1 Social Impact",
+    "We conducted this work in a context where several social science works are already advocating for using LLMs as a cost-effective and sufficiently accurate alternative to crowd-sourced human coders (Gilardi, Alizadeh and Kubli, 2023; Ornstein, Blasingame and Truscott, 2022; T¨ornberg, 2023; Ziems et al., 2023). Although our method is applicable in a wider set of cases than LLMs as surrogates (or even text-as-data), the motivating use case is as a statistical correction to improve the validity of research utilizing LLM labeling in its pipeline. In of itself, we believe that widespread adoption of our method would have a generally positive impact by better aligning research using LLM labeling with the labels that an expert (or other gold standard) would assign.",
+    "However, we wish to emphasize to end-users the risk of conflating various forms of bias, of which statistical is only one. Our method does not guarantee that the downstream analysis is free of any form of social or psychological bias. Differential biases exhibited by LLMs may remain in finite samples, and our approach especially does not address differential biases in the gold-standard labeling procedure. Researchers should continue to engage critically with their questions, data, and operationalization of concepts and not rely on a statistical procedure to eliminate researcher bias.",
+    "3.2 Resource Usage",
+    "The experimental validation of the method presented in this paper used a considerable amount of compute (detailed above in Section 2.3.3). Although this is non-trivial, we note that end-users will only need to run the method once, which takes less than a minute on single CPU."
+   ],
+   "tables": []
+  },
+  {
+   "page": 28,
+   "blocks": [
+    "List of Tables",
+    "S1 Major CAP Codes ................................... 21 S2 Ziems et al. (2023) datasets used. Ordered by number of observations in dataset. Surr. indicates the number of different types of LLM labels available in the replication material. Cls. indicates the number of classes in the dataset/task. . . 22 S3 Complete logistic regression results. See text. ................. 31 S4a Class prevalence estimation for Misinfo., Emotion, Figur.. ........... 32 S4b Class prevalence estimation for Power, Humor, Toxic.. ............. 33 S4c Class prevalence estimation for Stance, Seman., Pers. I.. ........... 34 S4d Class prevalence estimation for Polite., Pers. II, Books.. ............ 35 S4e Class prevalence estimation for Disc., News, Emp.. ............... 36 S4f Class prevalence estimation for Hate, Dialect.. ................. 37"
+   ],
+   "tables": [
+    {
+     "bbox": [
+      95.4,
+      97.8,
+      531.3,
+      256.8
+     ],
+     "rows": [
+      [
+       "S1",
+       "Major CAP Codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+       "21"
+      ],
+      [
+       "S2",
+       "Ziems et al (2023) datasets used Ordered by number of observations in dataset . . .",
+       ""
+      ],
+      [
+       "",
+       "Surr indicates the number of different types of LLM labels available in the .",
+       ""
+      ],
+      [
+       "",
+       "replication material Cls indicates the number of classes in the dataset/task . . . . .",
+       "22"
+      ],
+      [
+       "S3",
+       "Complete logistic regression results See text . . . . . . . . . . . . . . . . . . .",
+       "31"
+      ],
+      [
+       "S4a",
+       "Class prevalence estimation for Misinfo Emotion Figur ., , .. . . . . . . . . . . .",
+       "32"
+      ],
+      [
+       "S4b",
+       "Class prevalence estimation for Power Humor Toxic , , .. . . . . . . . . . . . . .",
+       "33"
+      ],
+      [
+       "S4c",
+       "Class prevalence estimation for Stance Seman Pers I , ., . .. . . . . . . . . . . .",
+       "34"
+      ],
+      [
+       "S4d",
+       "Class prevalence estimation for Polite Pers II Books ., . , .. . . . . . . . . . . . .",
+       "35"
+      ],
+      [
+       "S4e",
+       "Class prevalence estimation for Disc News Emp ., , .. . . . . . . . . . . . . . . .",
+       "36"
+      ],
+      [
+       "S4f",
+       "Class prevalence estimation for Hate Dialect , .. . . . . . . . . . . . . . . . . .",
+       "37"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "blocks": [
+    "References",
+    "Adler, E Scott and John Wilkerson. 2006. “Congressional bills project.” NSF 880066:00880061.",
+    "Althoff, Tim, Cristian Danescu-Niculescu-Mizil and Dan Jurafsky. 2014. “How to Ask for a",
+    "Favor: A Case Study on the Success of Altruistic Requests.” Proceedings of the International AAAI Conference on Web and Social Media 8(1):12–21. URL: https://ojs.aaai.org/index.php/ICWSM/article/view/14547",
+    "Baly, Ramy, Giovanni Da San Martino, James Glass and Preslav Nakov. 2020. We Can Detect",
+    "Your Bias: Predicting the Political Ideology of News Articles. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP). Online: Association for Computational Linguistics pp. 4982–4991. URL: https://aclanthology.org/2020.emnlp-main.404",
+    "Brown, Tom, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhari-",
+    "wal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell et al. 2020. “Language models are few-shot learners.” Advances in neural information processing systems 33:1877– 1901.",
+    "Chakrabarty, Tuhin, Arkadiy Saakyan, Debanjan Ghosh and Smaranda Muresan. 2022. FLUTE:",
+    "Figurative Language Understanding through Textual Explanations. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing. Abu Dhabi, United Arab Emirates: Association for Computational Linguistics pp. 7139–7159. URL: https://aclanthology.org/2022.emnlp-main.481",
+    "Chernozhukov, Victor, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian Hansen, Whit-",
+    "ney Newey and James Robins. 2018. “Double/Debiased Machine Learning for Treatment and Structural Parameters.” Econometrics Journal 21:C1 – C68.",
+    "Chernozhukov, Victor, Juan Carlos Escanciano, Hidehiko Ichimura, Whitney K Newey and James M Robins. 2022. “Locally robust semiparametric estimation.” Econometrica 90(4):1501–1535.",
+    "Chernozhukov, Victor, Mert Demirer, Esther Duflo and Ivan Fernandez-Val. 2018. Generic machine learning inference on heterogeneous treatment effects in randomized experiments, with an application to immunization in India. Technical report National Bureau of Economic Research.",
+    "Danescu-Niculescu-Mizil, Cristian, Lillian Lee, Bo Pang and Jon Kleinberg. 2012. Echoes of",
+    "Power: Language Effects and Power Differences in Social Interaction. In Proceedings of the 21st International Conference on World Wide Web. WWW ’12 New York, NY, USA: Association for Computing Machinery p. 699–708. URL: https://doi.org/10.1145/2187836.2187931",
+    "Danescu-Niculescu-Mizil, Cristian, Moritz Sudhof, Dan Jurafsky, Jure Leskovec and Christopher",
+    "Potts. 2013. A computational approach to politeness with application to social factors. In Proceedings of the 51st Annual Meeting of the Association for Computational Linguistics"
+   ],
+   "tables": []
+  },
+  {
+   "page": 30,
+   "blocks": [
+    "(Volume 1: Long Papers). Sofia, Bulgaria: Association for Computational Linguistics pp. 250– 259. URL: https://aclanthology.org/P13-1025",
+    "Demszky, Dorottya, Nikhil Garg, Rob Voigt, James Zou, Jesse Shapiro, Matthew Gentzkow and Dan Jurafsky. 2019. Analyzing Polarization in Social Media: Method and Application to Tweets on 21 Mass Shootings. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers). Minneapolis, Minnesota: Association for Computational Linguistics pp. 2970–3005. URL: https://aclanthology.org/N19-1304",
+    "ElSherief, Mai, Caleb Ziems, David Muchlinski, Vaishnavi Anupindi, Jordyn Seybolt, Mun-",
+    "mun De Choudhury and Diyi Yang. 2021. “Latent Hatred: A Benchmark for Understanding Implicit Hate Speech.”.",
+    "Gabriel, Saadia, Skyler Hallinan, Maarten Sap, Pemi Nguyen, Franziska Roesner, Eunsol Choi and Yejin Choi. 2022. Misinfo Reaction Frames: Reasoning about Readers’ Reactions to News Headlines. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Dublin, Ireland: Association for Computational Linguistics pp. 3108–3127. URL: https://aclanthology.org/2022.acl-long.222",
+    "Gilardi, Fabrizio, Meysam Alizadeh and Ma¨el Kubli. 2023. “ChatGPT outperforms crowd workers for text-annotation tasks.” Proceedings of the National Academy of Sciences 120(30). URL: https://doi.org/10.1073/pnas.2305016120",
+    "Grimmer, Justin. 2010. “A Bayesian Hierarchical Topic Model for Political Texts: Measuring",
+    "Expressed Agendas in Senate Press Releases.” Political Analysis 18(1):1–35.",
+    "Gross, Justin H., Brice Acree, Yanchuan Sim and Noah A. Smith. 2013. Testing the Etch-a-",
+    "Sketch Hypothesis: A Computational Analysis of Mitt Romney’s Ideological Makeover During the 2012 Primary vs. General Elections. In APSA 2013 Annual Meeting Paper, American Political Science Association 2013 Annual Meeting. URL: Available at SSRN: https://ssrn.com/abstract=2299991",
+    "Iyyer, Mohit, Peter Enns, Jordan Boyd-Graber and Philip Resnik. 2014. Political Ideology Detection Using Recursive Neural Networks. In Proceedings of the 52nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Baltimore, Maryland: Association for Computational Linguistics pp. 1113–1122. URL: https://aclanthology.org/P14-1105",
+    "Kennedy, Edward H, Sivaraman Balakrishnan and Max G’Sell. 2020. “Sharp instruments for classifying compliers and generalizing causal effects.” Annals of Statistics .",
+    "Mohammad, Saif, Svetlana Kiritchenko, Parinaz Sobhani, Xiaodan Zhu and Colin Cherry. 2016.",
+    "SemEval-2016 Task 6: Detecting Stance in Tweets. In Proceedings of the 10th International Workshop on Semantic Evaluation (SemEval-2016). San Diego, California: Association for"
+   ],
+   "tables": []
+  },
+  {
+   "page": 31,
+   "blocks": [
+    "Computational Linguistics pp. 31–41. URL: https://aclanthology.org/S16-1003",
+    "Newey, Whitney K and Daniel McFadden. 1994. “Large Sample Estimation and Hypothesis",
+    "Testing.” Handbook of econometrics 4:2111–2245.",
+    "Ornstein, Joseph T, Elise N Blasingame and Jake S Truscott. 2022. “How to Train Your Stochastic Parrot: Large Language Models for Political Texts.” Working Paper.",
+    "Pilehvar, Mohammad Taher and Jose Camacho-Collados. 2019. WiC: the Word-in-Context Dataset for Evaluating Context-Sensitive Meaning Representations. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers). Minneapolis, Minnesota: Association for Computational Linguistics pp. 1267–1273. URL: https://aclanthology.org/N19-1128",
+    "Reimers, Nils and Iryna Gurevych. 2019. Sentence-BERT: Sentence Embeddings using Siamese",
+    "BERT-Networks. In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing. Association for Computational Linguistics. URL: http://arxiv.org/abs/1908.10084",
+    "Saravia, Elvis, Hsien-Chi Toby Liu, Yen-Hao Huang, Junlin Wu and Yi-Shin Chen. 2018.",
+    "CARER: Contextualized Affect Representations for Emotion Recognition. In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing. Brussels, Belgium: Association for Computational Linguistics pp. 3687–3697. URL: https://aclanthology.org/D18-1404",
+    "Sharma, Ashish, Adam Miner, David Atkins and Tim Althoff. 2020. A Computational Approach to Understanding Empathy Expressed in Text-Based Mental Health Support. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP). Online: Association for Computational Linguistics pp. 5263–5276. URL: https://aclanthology.org/2020.emnlp-main.425",
+    "Song, Kaitao, Xu Tan, Tao Qin, Jianfeng Lu and Tie-Yan Liu. 2020. “Mpnet: Masked and per-",
+    "muted pre-training for language understanding.” Advances in Neural Information Processing Systems 33:16857–16867.",
+    "Tay, Yi, Mostafa Dehghani, Vinh Q Tran, Xavier Garcia, Dara Bahri, Tal Schuster,",
+    "Huaixiu Steven Zheng, Neil Houlsby and Donald Metzler. 2022. “Unifying language learning paradigms.” arXiv preprint arXiv:2205.05131 .",
+    "T¨ornberg, Petter. 2023. “ChatGPT-4 Outperforms Experts and Crowd Workers in Annotating",
+    "Political Twitter Messages with Zero-Shot Learning.” arXiv preprint arXiv:2304.06588 .",
+    "Vansteelandt, Stijn and Oliver Dukes. 2022. “Assumption-lean Inference for Generalised Linear",
+    "Model Parameters.” Journal of the Royal Statistical Society Series B: Statistical Methodology 84(3):657–685. URL: https://doi.org/10.1111/rssb.12504"
+   ],
+   "tables": []
+  },
+  {
+   "page": 32,
+   "blocks": [
+    "Wang, Siruo, Tyler H McCormick and Jeffrey T Leek. 2020. “Methods for correcting inference based on outcomes predicted by machine learning.” Proceedings of the National Academy of Sciences 117(48):30266–30275.",
+    "Wang, Xuewei, Weiyan Shi, Richard Kim, Yoojung Oh, Sijia Yang, Jingwen Zhang and Zhou",
+    "Yu. 2019. Persuasion for Good: Towards a Personalized Persuasive Dialogue System for Social Good. In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics. Florence, Italy: Association for Computational Linguistics pp. 5635–5649. URL: https://aclanthology.org/P19-1566",
+    "Weller, Orion and Kevin Seppi. 2019. Humor Detection: A Transformer Gets the Last Laugh. In",
+    "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP). Hong Kong, China: Association for Computational Linguistics pp. 3621–3625. URL: https://aclanthology.org/D19-1372",
+    "Yang, Diyi, Jiaao Chen, Zichao Yang, Dan Jurafsky and Eduard Hovy. 2019. Let’s Make Your",
+    "Request More Persuasive: Modeling Persuasive Strategies via Semi-Supervised Neural Nets on Crowdfunding Platforms. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers). Minneapolis, Minnesota: Association for Computational Linguistics pp. 3620–3630. URL: https://aclanthology.org/N19-1364",
+    "Zhang, Amy, Bryan Culbertson and Praveen Paritosh. 2017. “Characterizing Online Discussion",
+    "Using Coarse Discourse Sequences.” Proceedings of the International AAAI Conference on Web and Social Media 11(1):357–366. URL: https://ojs.aaai.org/index.php/ICWSM/article/view/14886",
+    "Zhang, Justine, Jonathan Chang, Cristian Danescu-Niculescu-Mizil, Lucas Dixon, Yiqing Hua,",
+    "Dario Taraborelli and Nithum Thain. 2018. Conversations Gone Awry: Detecting Early Signs of Conversational Failure. In Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). Melbourne, Australia: Association for Computational Linguistics pp. 1350–1361. URL: https://aclanthology.org/P18-1125",
+    "Ziems, Caleb, William Held, Omar Shaikh, Jiaao Chen, Zhehao Zhang and Diyi Yang. 2023.",
+    "“Can Large Language Models Transform Computational Social Science?” arXiv preprint arXiv:2305.03514 ."
+   ],
+   "tables": []
+  }
+ ],
+ "links": [
+  {
+   "url": "https://osf.io/gjt87",
+   "host": "osf.io",
+   "kind": "external",
+   "anchor": "https://osf.io/gjt87",
+   "page": 1,
+   "context": "All data and source code for replication are available at https://osf.io/gjt87"
+  },
+  {
+   "url": "https://www.comparativeagendas.net/pages/master-codebook",
+   "host": "comparativeagendas.net",
+   "kind": "external",
+   "anchor": "Comparative Agendas",
+   "page": 7,
+   "context": "The topics are based on the hierarchical coding scheme created by the Comparative Agendas Project (CAP), which includes 20 major topics and 224 minor subtopics (see Table S1). Each bill is assigned a single major topic and minor subtopic. Regarding the coding process, the authors note:"
+  },
+  {
+   "url": "http://congressionalbills.org/download.html",
+   "host": "congressionalbills.org",
+   "kind": "external",
+   "anchor": "(http://congressionalbills.org/download.html)",
+   "page": 7,
+   "context": "Two versions of this dataset are available. One is from the original authors’ project website (http://congressionalbills.org/download.html), and a second from the CAP (https:// www.comparativeagendas.net/datasets codebooks. We use a combination of the two datasets. The bill texts and topic labels are more standardized in the CAP version, while the authors’ version has a greater number of covariates. The exact method of how these two datasets are downloaded and the additional covariates are merged can be found in the replication code in 01 download data.py and 03 additional covariates.py. As no"
+  },
+  {
+   "url": "https://www.comparativeagendas.net/datasets_codebooks",
+   "host": "comparativeagendas.net",
+   "kind": "external",
+   "anchor": "(https://",
+   "page": 7,
+   "context": "Two versions of this dataset are available. One is from the original authors’ project website (http://congressionalbills.org/download.html), and a second from the CAP (https:// www.comparativeagendas.net/datasets codebooks. We use a combination of the two datasets. The bill texts and topic labels are more standardized in the CAP version, while the authors’ version has a greater number of covariates. The exact method of how these two datasets are downloaded and the additional covariates are merged can be found in the replication code in 01 download data.py and 03 additional covariates.py. As no"
+  },
+  {
+   "url": "http://congressionalbills.org/about.html",
+   "host": "congressionalbills.org",
+   "kind": "external",
+   "anchor": "http://congressionalbills.org/about.html.",
+   "page": 7,
+   "context": "1Source: http://congressionalbills.org/about.html. Retrieved 17 May 2023."
+  },
+  {
+   "url": "https://github.com/SALT-NLP/LLMs_for_CSS",
+   "host": "github.com",
+   "kind": "external",
+   "anchor": "4https://github.com/SALT-NLP/LLMs for CSS",
+   "page": 9,
+   "context": "4https://github.com/SALT-NLP/LLMs for CSS"
+  }
+ ],
+ "counts": {
+  "pages": 32,
+  "words": 9197,
+  "links": 6,
+  "links_by_kind": {
+   "external": 6
+  },
+  "tables": 7,
+  "pages_without_text": []
+ }
+}

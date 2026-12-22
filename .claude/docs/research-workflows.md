@@ -26,6 +26,7 @@ The researcher will not name a skill. Match on what they want, not on the words.
 | classify organisations | `/classify`, with `evidence-finder` then `org-classifier` | source check on a sample; repeat-run agreement | go or no-go after the pilot | no |
 | know how accurate the classification is | `/validate` | numbers check | thresholds and the sample design, fixed before results are seen | no; can read the accuracy report once it exists |
 | get the report drafted, revised or taken back in | `/draft-report`, `/revise-report` | independent check (all three reviewers); numbers check on every figure | approval; each organisation named as fossil-linked | can read drafts and their status |
+| get the report's sections 5.3-5.7 for one group (EU, a negotiating group, a list of delegations) | `/group-report` | numbers check on every figure | which delegations make up a group the researcher draws up | no: the data folder is never served |
 | have any piece of work checked | `/check-work` | it is the check | which findings to act on | no: say the output stays unchecked |
 | change how the assistant works (an agent, a skill, a model, the rules) | edit the file, then `/run-evals` | the eval run, three repeats | nothing; Ramsey approves changes to the shared setup | no |
 

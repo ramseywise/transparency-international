@@ -1,0 +1,378 @@
+{
+ "id": "doi-10-1038-s41597-024-03978-7",
+ "title": "Individual attendance data for over 30 years of international climate change talks",
+ "kind": "html",
+ "url": "https://dx.doi.org/10.1038/s41597-024-03978-7",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 32,
+  "passages_total": 104,
+  "words_given": 3997,
+  "words_total": 11537,
+  "pages_given": [],
+  "pages_total": null,
+  "note": "selected by code: 32 of 104 passages, 3997 of 11537 words, from sections listed in the passages; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "para 1",
+   "section": "Abstract",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "opening"
+   ],
+   "text": "The international community has formally negotiated over climate change since 1991. The annual meetings that host these negotiations have seen an ever-growing number of individuals representing countries, international organizations, or non-governmental organizations. These meetings and their attendees have accordingly become the focal point of international climate change cooperation for both the international community and scholars studying climate change politics. Yet, researchers have been unable to access and analyze comprehensive attendee-level data pertaining to these negotiations in terms of attendees’ names, genders, job titles, delegations, divisions, and affiliations. In applying text-as-data techniques to attendance roster PDFs, we extract and build attendee-level datasets for all annual negotiations held under the United Nations Framework Convention on Climate Change and its precursor, 1991–2023. These data include original language and English-translated information on 27,470 unique delegations and 310,200 attendees over a 32-year period. Summaries and validations in turn highlight the promise of our data for the study of attendance patterns and characteristics across delegations and over time."
+  },
+  {
+   "chunk": 1,
+   "loc": "paras 2-4",
+   "section": "Explore related subjects",
+   "why": [
+    "opening"
+   ],
+   "text": "Climate-change mitigation Government Climate Governance and Policy Frameworks"
+  },
+  {
+   "chunk": 2,
+   "loc": "para 5",
+   "section": "Background & Summary",
+   "why": [
+    "findings",
+    "opening"
+   ],
+   "text": "The annual Conference of the Parties (COPs) to the United Nations Framework Convention on Climate Change (UNFCCC), alongside earlier talks leading up to the UNFCCC’s formation, together encompass the primary venues for international climate change negotiation for more than thirty years to date. To this end, representatives from national governments have attended these meetings since 1991 in an effort to negotiate cooperative solutions to the global climate change problem. An ever-expanding number of individuals representing non-state entities, including nongovernmental organizations (NGOs), intergovernmental organizations (IGOs), and international organizations (IOs) likewise attend and participate in these meetings as observer delegations or in some cases as members of national delegations. Through these varied efforts, the UNFCCC has fostered major cooperative breakthroughs, including 1997’s Kyoto Protocol and 2015’s Paris Agreement."
+  },
+  {
+   "chunk": 4,
+   "loc": "para 7",
+   "section": "Background & Summary",
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Yet one limitation to the studies mentioned immediately above is that they primarily focus on the delegation level of analysis. Assessing delegations at the UNFCCC’s COPs15 including simple counts of delegates13 facilitates understandings of the overall extent of COP participation across time and/or across nation-states (and determinants thereof). However, this often paints an incomplete picture of the depth of COP participation18, to the extent that it misses the diversity, seniority, and cross-delegation linkages of delegation representatives. Thus far, research suggests that these omissions may in turn have significant implications for our understanding of negotiation (outcomes) at the UNFCCC’s COPs19,20,21. At least partly in response, scholars have begun to study more nuanced characteristics of delegations such as their gender and civil society compositions11,12,14,16,17. However, these commendable extensions continue to ignore additional information at the individual attendee level. Indeed, and beyond their association with a formal (national or observer group) delegation, individual attendees also commonly report their first and last names, honorifics, job titles, departmental/organizational divisions, and additional affiliations. This textual information associated with these individual attendee characteristics stands to dramatically expand researchers’ abilities to understand the drivers and consequences of climate change negotiations. Honorifics, job titles, and attendee names may, for example, facilitate more nuanced measures and understandings of minority and gender representation at the UNFCCC’s COPs. Likewise, attendee names and delegation affiliations could be leveraged to study the causes and consequences of repeat COP attendance among delegation representatives. And textual information on attendees’ delegations, divisions, and affiliations could be used to develop (i) more fine-grained measures of civil society or industry influence or (ii) measures of social networks among attendees and their associated entities."
+  },
+  {
+   "chunk": 6,
+   "loc": "para 9",
+   "section": "Background & Summary",
+   "why": [
+    "definitions",
+    "findings",
+    "method"
+   ],
+   "text": "To extract these data, we obtained PDFs of every UNFCCC COP and pre-COP attendance roster through COP 27, and then also downloaded a pair of Excel-based attendance rosters for COP 28. The former PDFs were highly heterogeneous in terms of (i) the text formatting contained within them, (ii) whether they were stored as PDF text or PDF image files, (iii) the overarching language of the attendance roster details, and (iv) overall PDF length. We accordingly developed and applied specialized text-as-data tools to extract and classify all relevant attendee information, which was then further corrected via manual (human) verification. Our subsequent validation efforts confirmed that this approach was relatively accurate and reliable, both in relation to comparable human coding and relative to the UNFCCC’s own aggregate statistics on individual delegation and attendee participation."
+  },
+  {
+   "chunk": 14,
+   "loc": "para 17",
+   "section": "Documents",
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "The pre-COP and COP attendance rosters have slightly different structures. The COP documents usually include summary statistics of all attendees on the first two pages, while pre-COP rosters do not. On the other hand, pre-COP rosters sometimes list participants by their affiliated Party, Observer State, or nonstate organization while also including an alphabetized list of all participants. To avoid duplicate records, we focus only on the initial list in these pre-COP cases. There is also variation in structure and storage formats across and within pre-COP and COP rosters, including whether information is stored as text or images, and the column structure of listings. Uniquely, COP 28 archives attendance information in a series of Microsoft Excel entries, which we merged with our data. Figures 1 and 2 summarize the document characteristics for COP and pre-COP rosters, respectively."
+  },
+  {
+   "chunk": 22,
+   "loc": "para 34",
+   "section": "Text extraction",
+   "why": [
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "For image-based PDF files, pdfplumber could not be used directly because it was designed for PDFs that already contain selectable text. For image-based PDFs, we instead developed an initial step of converting our PDF images to text using optical character recognition (OCR) before any text extraction or analysis could be performed. In these cases, and particularly for image PDFs organized into two or three columns, we first evaluated the PyTesseract Python package (https://github.com/madmaze/pytesseract). However, this OCR approach proved unable to reliably identify columns for subsequent text extraction. After considering other OCR software and Python packages, we ultimately utilized an OCR online tool (https://www.ilovepdf.com/) to convert these image PDFs into text PDFs with sufficient accuracy. This conversion enabled us to apply a similar text extraction process as we did for text-based PDFs. However, for single-column PDF files, we encountered significant challenges with OCR accuracy using the final OCR approach described above, particularly relating to the introduction of special characters and the failure to extract text effectively. In these cases, we returned to PyTesseract to convert single-column, image-based PDFs into plain text via OCR, effectively capturing the necessary text content, thereby obviating the need for additional extraction tools."
+  },
+  {
+   "chunk": 24,
+   "loc": "paras 36-37",
+   "section": "Text extraction",
+   "why": [
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "Fig. 6 Text in list [array] after extraction."
+  },
+  {
+   "chunk": 25,
+   "loc": "para 38",
+   "section": "Text classification",
+   "why": [
+    "definitions",
+    "proxies"
+   ],
+   "text": "For each COP attendee, our next objective was to classify our extracted text for that attendee into seven predefined categories associated with that attendee’s individual details. Classifying these individual details presented unique challenges due to the (often) multi-column format of attendee records in each associated attendance document, which we address in more detail below. With this constraint in mind, we can note that our target categories for classification were Group Type (that is, whether the attendee’s overall delegation was categorized as a formal UNFCCC COP party, an observer country or entity, a non-governmental organization, an inter-governmental organization, a unit to the UN, or another affiliated organization), Delegation (the name of the formal country delegation or non-state organization that the individual is representing at that COP), Honorific (as self-reported by the attendee), Person Name (the attendee’s full name), Job Title (the attendee’s optionally provided job title), Division (any additional optional information provided by the attendee for the division associated with their delegation and/or job title), and Affiliation (a secondary organization or unit affiliation, as optionally reported by the attendee)."
+  },
+  {
+   "chunk": 30,
+   "loc": "para 45",
+   "section": "Text classification",
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Given the lack of a sufficiently sized annotated dataset, we used pre-defined natural language processing (NLP) packages to address classification challenges. We combined these NLP packages with established heuristics (rules) and implemented a structured manual correction process to ensure accurate classification of the extracted text. Below, we describe these steps in detail."
+  },
+  {
+   "chunk": 32,
+   "loc": "paras 47-49",
+   "section": "Detailed classification approach",
+   "why": [
+    "definitions",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Fig. 8 Detailed process flow of text extraction and classification. To account for these issues, we adopted pre-trained named entity recognition (NER) models, specifically spaCy (https://github.com/explosion/spaCy) and flair, (https://github.com/flairNLP/flair) to categorize “Person” and “Organization” names. For our purposes, the strength of spaCy lies in its precision in identifying specific entities, ensuring accurate extraction of individual names and organizational affiliations crucial for our analysis. Complementing these strengths, flair enhances our approach with contextual embeddings, enabling deeper semantic understandings within our linguistic contexts. This dual-model strategy not only enhances the accuracy of entity recognition but also addresses challenges posed by ambiguous and/or complex entries within our attendance records. These NER models were supplemented with a series of predefined rules derived from our qualitative readings of these PDFs. To facilitate accurate data segmentation, we constructed data dictionaries containing a list of frequently occurring surnames, occupational designations, departmental divisions, and organizational affiliations. We derived these dictionaries iteratively, from a diverse array of sources, including publicly accessible internet resources, a hand-coded version of a portion of the attendees to COP 11 (Montreal), our own qualitative review of six additional COP attendance documents, and from conversational models such as ChatGPT. These dictionaries were also lemmatized to ensure that variations of a word could be recognized, allowing us to classify our attendance text to the appropriate column based on the person details present in a line."
+  },
+  {
+   "chunk": 33,
+   "loc": "para 50",
+   "section": "Detailed classification approach",
+   "why": [
+    "definitions",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "This methodology–a hybrid of manual rules (including, e.g., merging lines based on stopwords, observed list of keywords, special characters at ends or starts, line length exceeding a threshold, and lowercase starts indicating splits), data dictionaries, and the use of spaCy and flair NER tools–enabled us to accurately allocate our extracted text to its associated individuals and to reconstruct text that was split across lines in a replicable manner. Given the iterative nature of our classification process, we implemented the LRU cache (https://docs.python.org/3/library/functools.html) to optimize the performance of frequently called functions (e.g., classification functions and translation). This caching mechanism significantly reduced the computational overhead, enabling more efficient processing of all associated attendance rosters and extracted text under consideration. Additionally, to handle words present in multiple languages, we translated non-English terms into English using the argostranslate Python package, and lemmatized them temporarily for classification purposes. This allowed us to measure the similarity of even non-English words with our dictionary entries, thereby facilitating the accurate classification of words to their appropriate Job Title, Division, and Affiliation column across various languages using the argostranslate Python package (https://github.com/argosopentech/argos-translate)."
+  },
+  {
+   "chunk": 34,
+   "loc": "para 51",
+   "section": "Group Type and Delegation identification",
+   "why": [
+    "method",
+    "proxies"
+   ],
+   "text": "Differentiation between Group Type and Delegation names within our attendance rosters posed a challenge, primarily due to the lack of distinct formatting styles and the use of non-standard Group Type and Delegation names across our PDFs. Our solution involved first identifying Group Type names at the beginning of each attendance roster section (specifically in the Participants Statistics section, when present). For each associated attendance roster, these were then used to identify the Group Type(s) used throughout each attendance roster given the former’s consistent positioning as a reliable indicator. Delegations were then identified through their presentation in bold font within our text-based PDFs. In image PDFs, variations such as indentation and capitalization were key markers used in identifying each attendee’s associated delegations. Despite these methods, we also undertook manual verification to address potential errors, as described further below."
+  },
+  {
+   "chunk": 38,
+   "loc": "para 56",
+   "section": "Job title",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "A dictionary containing 930 lemmatized and unique words aided in identifying Job Titles, especially in the most common instance wherein the Job Title text follows a Person Name. To construct this dictionary, we developed a list of common job title terms from websites such as Enchanted Learning Jobs (https://www.enchantedlearning.com/wordlist/jobs.shtml), from hand-coded examples based upon our actual attendance rosters, and also from the ChatGPT. Furthermore, although NER models do not explicitly recognize Job Titles, they can identify person and organizational names, which significantly reduced the likelihood of misclassifying an attendee’s Job Title as their Person Name or Affiliation. The above features were then coupled with checks against a predefined word list of terms for Person Names, Divisions, and Affiliations. For non-English entries, temporary translation into English was performed to determine a text segment’s relevance as a Job Title, and to assist with subsequent manual review. The original, non-English Job Titles were then maintained (after adjustments and manual corrections) within one set of the final classified data."
+  },
+  {
+   "chunk": 40,
+   "loc": "para 58",
+   "section": "Affiliation",
+   "why": [
+    "definitions",
+    "method",
+    "proxies"
+   ],
+   "text": "The identification of affiliations was markedly improved by leveraging the NER capabilities of spaCy and flair. These capabilities were particularly effective in identifying text segments classified as an organization. This approach was complemented by a dedicated dictionary containing 150 specific terms. Insights gained during the classification process then further informed the development of rules that significantly enhanced the precision of Affiliation categorizations. For example, cases such as “Ministry of” or “Government of” led us to develop routines for the handling of special patterns (such as entries starting with “The”) and the recombining Affiliation names that were split due to formatting, thereby enhancing precision in Affiliation categorization."
+  },
+  {
+   "chunk": 41,
+   "loc": "para 59",
+   "section": "Manual verification",
+   "why": [
+    "definitions",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Despite the automation of our classification process, subsequent manual verification remained a critical component. Upon our manual review, we identified instances of uncertain classifications, wherein text appeared to be relevant to multiple columns. In these cases, it was unclear at the automated code-level which specific column that text should belong to. Given the free text nature of the information categories we considered, we also saw instances where two attendees from the same organization would input the same information in reverse order across the Division and Affiliation columns. Finally, there were additional rare instances where our automated steps (partially) misclassified content, especially across the Job Title, Affiliation, and Division categories–recalling that attendees could include some, all, or none of these three categories. Therefore, after generating each resultant (PDF-level) file of extracted and classified text, we manually reviewed and corrected any misclassifications or ambiguous text."
+  },
+  {
+   "chunk": 42,
+   "loc": "para 60",
+   "section": "Manual verification",
+   "why": [
+    "definitions",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "All three authors of this paper undertook components of this manual verification, and manual correction was applied to every associated COP and pre-COP. During this final manual correction phase, the presence of text in multiple languages posed a significant challenge in determining the appropriate classification due to our limitations in each manual reviewer’s language proficiency. To address this issue, we incorporated an additional step at the manual correction stage wherein text in languages other than English was translated and placed in adjacent entries to that of the original non-English text. For this translation process, we opted for the argostranslate package. This package was favored for its speed, reliability, and broad language support. Additionally, to identify the source language of the text accurately, we utilized the langdetect package in Python (https://github.com/Mimino666/langdetect). This combination of tools has proven to be highly effective in managing multilingual text, thus significantly improving the accuracy of our manual review and classification tasks. Altogether, this strategy enabled more accurate and consistent classification by ensuring a comprehensive understanding of the text content. The files that we prepared for manual verification then similarly highlighted (i) instances where excess text did not fit within our predefined categories and (ii) instances where our automated classification approach was uncertain about the intended location for a segment of identified text."
+  },
+  {
+   "chunk": 52,
+   "loc": "paras 73-74",
+   "section": "Text standardization and variable creation",
+   "why": [
+    "definitions",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Group Affiliations: These include separate indicator variables for IGO (Intergovernmental Organizations), NGO (Non-Governmental Organizations), Observer, Party, and IO (related to “United Nations Secretariat Units and Bodies” and “Specialized Agencies and Related Organizations”). These binary variables classify participants into categories reflecting the organizational affiliations and roles of their delegations at each (pre-)COP. Country Delegation Identifiers: To facilitate the merging of external country(-year) variables, two identifier variables were also included: Delegation_COW and Delegation_ISO. Each provides “country” identifiers for cases where an attendee’s delegation was either a UNFCCC COP Party or Observer. Delegation_COW specifically provides numeric Correlates of War (COW) country codes and Delegation_ISO specifically provides 3166-1 alpha-3 country codes. For attendees whose delegation type is not a Party or Observer, Delegation_COW and Delegation_ISO are coded as missing. Likewise, for the rare cases of attendees whose Party or Observer country delegation nation does not exist as a country in COW or in 3166-1 alpha-3, the corresponding country delegation identifier variable is coded as missing."
+  },
+  {
+   "chunk": 62,
+   "loc": "paras 86-87",
+   "section": "English-translated COP CSV",
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Table 2 Non-missing observations and variable details for pre-COPs and COPs. We can further note that the percentage of missing observations reported for our variables in Table 2 primarily highlights the relatively higher level of missingness among our three optionally-provided attendee fields (Job_Title, Division, and Affiliation). That being said, three of our additional variables have notable levels of missingness by design. Delegation_COW and Delegation_ISO each can only potentially include non-missing entries for attendees whose delegations are Party or Observer States, which limits the number of non-missing entries on these two variables. Likewise, Female only records a 0 or 1 for instances where an attendee’s gender was able to be determined to be Male or Female based upon their provided honorific. All other cases are coded as missing on this particular variable, ensuring a higher rate of missingness on Female than for Honorific itself. Finally, one can also observe slightly higher percentages of missingness on Group_Type, Delegation, and Honorific for our pre-COP attendees as opposed to COP attendees. This is largely attributable to the slightly lower rate of standardization of attendee information within initial pre-COP meetings and associated documentation."
+  },
+  {
+   "chunk": 64,
+   "loc": "para 89",
+   "section": "Comparison to hand-coded data",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "To evaluate the accuracy of our full text extraction-classification-standardization pipeline, we first conducted a detailed comparison of our final data against a separate human-coded version of the same data. To do so, we had an undergraduate research assistant manually extract attendee information for Group_Type, Delegation, Honorific, Person_Name, Job_Title, Division, and Affiliation for 2,006 attendees at COP 11 in Montreal. This was implemented more specifically for Part 2 of COP 11’s attendance roster PDF, which corresponds to non-state attendees such as NGOs. We then compared this human-coded data to our own extracted data for these same 2,006 attendees at COP 11. For these comparisons, all text entries in our data and in the human-coded data were normalized to removing special characters, eliminating excess white-space, and convert all text to lowercase. Treating the human-coded version as a gold standard, we report the percentage of human-assigned values that were correctly classified by our approach in Table 3. Note here, however, that even our human-coded data had a small number of transcription errors, meaning it was not perfect ground truth."
+  },
+  {
+   "chunk": 65,
+   "loc": "paras 90-91",
+   "section": "Comparison to hand-coded data",
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Table 3 Percentage of Correct Classifications for 2,006 COP 11 Attendees. As one can observe in Table 3, our approach perfectly recovers attendees’ Group_Type, Delegation, Honorific, and Person_Name information. However, our approach is less accurate in classifying attendees’ Job_Title, Division, and Affiliation, which respectively saw only 95%, 90%, and 91% of all 2,006 human-coded attendee entries correctly classified. Delving more deeply into the sources of these latter discrepancies, we found that:"
+  },
+  {
+   "chunk": 71,
+   "loc": "para 97",
+   "section": "Comparison to COP summary data.",
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Our analysis indicates that our approach achieved a high level of accuracy, recovering the total numbers of unique delegations within five delegations (or fewer) of the UNFCCC’s reported figures in 141 of 144 (98%) possible comparisons. The exceptions occurred in COPs 7-8, where discrepancies amounted to differences between six and ten unique delegations. These discrepancies are likely attributable to the challenges associated with accurately extracting data from the low-resolution PDF image files used for these particular COPs."
+  },
+  {
+   "chunk": 72,
+   "loc": "paras 98-99",
+   "section": "Comparison to COP summary data.",
+   "why": [
+    "definitions",
+    "findings",
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Overall, our approach demonstrates strong validity in estimating the number of unique delegations represented at each COP, with a 98% accuracy rate within a margin of five delegations. These findings underscore the reliability of our dataset in capturing detailed participant records from the UNFCCC’s attendance rosters. We next turn to evaluate the accuracy of our data in relation to the UNFCCC’s reported number of attendees, broken down by Group_Types and COP. Our assessment criteria here denoted “success” in any instance where our approach recovered a unique attendee total within 20 attendees of the attendee total reported in the UNFCCC’s own summary data. Given that total attendees per COPs 6–28 ranged widely from 2,932 to 36,951 with an average of 10,735, differences within this 20 attendee total range are considered reasonable."
+  },
+  {
+   "chunk": 73,
+   "loc": "para 100",
+   "section": "Comparison to COP summary data.",
+   "why": [
+    "findings",
+    "limitations",
+    "method"
+   ],
+   "text": "Upon reviewing our data, we find that our attendee counts for each COP and Group_Type typically fall within 20 attendees (or fewer) of the UNFCCC’s reported figures in 122 of 144 (85%) of all possible comparisons. This accuracy rate, while slightly lower than that observed for our comparisons of delegation-level totals, underscores the reliability of our approach in estimating unique attendee numbers across various COPs."
+  },
+  {
+   "chunk": 76,
+   "loc": "para 103",
+   "section": "Comparison to COP summary data.",
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "In sum, our approach’s ability to recover accurate numbers of COP attendees, both overall and across specific Group_Types, exhibits a notable degree of accuracy. Our findings indicate an 85% accuracy rate across all comparisons, which likely represents a conservative estimate once accounting for inconsistencies in the UNFCCC’s reported attendee-level summary data across several COPs. When potentially erroneous data for COP 20–25 is omitted, our attendee totals fall within 20 or fewer unique attendees of the UNFCCC’s corresponding totals in 122 of 131 (93%) of the remaining comparisons."
+  },
+  {
+   "chunk": 77,
+   "loc": "para 104",
+   "section": "Comparison to COP summary data.",
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "Based on these findings and our earlier validation exercises, we conclude that our datasets closely mirror the actual participant details present in the UNFCCC’s COP attendance rosters, providing compelling evidence of our approach’s accuracy and reliability."
+  },
+  {
+   "chunk": 81,
+   "loc": "para 108",
+   "section": "Usage Notes",
+   "why": [
+    "findings",
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "One central focus for data users will be extensions to, and new measures derived from, the attendee names (Person_Name) that we include. Here we provide guidance on several potential extensions in this area. First, researchers may wish to measure repeat attendance by specific attendees over time. While there is no perfect way to identify repeat attendees in the UNFCCC’s (pre-)COP attendance data, there are several potential strategies and associated tradeoffs. First, researchers can treat exact first and last name matches (via Person_Name) over different (pre-)COPs as repeat attendees. This will yield high recall in that virtually all repeat attendees will be identified based upon Person_Name matches alone. However, it will come at a cost to precision in that false positives will arise under this scenario in instances where multiple attendees share the same name. An alternative is to identify repeat attendees across (pre-)COPs based on exact matches on both Delegation and Person_Name. This will address many of the false positives mentioned earlier, and associated threats to precision. However, it will come at a cost to recall as some repeat attendees will go unrecorded under a Delegation + Person_Name approach due to changes in some attendees’ associated Delegation names over time. Researchers should favor one of these proposed strategies over the other depending on their own respective precision-recall thresholds. Or, they may wish to conduct exact matches on Person_Name while leveraging Delegation embedding within a neural similarity approach to more flexibly identify fuzzy matches according to Delegation. Doing so would strike a middle-ground in precision-vs-recall vis-à-vis the two approaches outlined above, albeit with requirements of training data and/or subjective similarity thresholds."
+  },
+  {
+   "chunk": 94,
+   "loc": "paras 158-160",
+   "section": "References",
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "Das, S. & Paik, J. H. Context-sensitive gender inference of named entities in text. Information Processing Management 58, 102423, https://doi.org/10.1016/j.ipm.2020.102423 (2021). Article Google Scholar Download references"
+  },
+  {
+   "chunk": 98,
+   "loc": "para 170",
+   "section": "Contributions",
+   "why": [
+    "definitions",
+    "method"
+   ],
+   "text": "B.B. and D.B. conceived the project. D.B. collected the original source documents. R.E. and B.B. developed and implemented data extraction, classification, and standardization. D.B., B.B., and R.E. contributed to manual verification, validation, and data summary. All authors wrote and reviewed the manuscript."
+  },
+  {
+   "chunk": 101,
+   "loc": "para 173",
+   "section": "Additional information",
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations."
+  },
+  {
+   "chunk": 102,
+   "loc": "para 174",
+   "section": "Rights and permissions",
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/."
+  },
+  {
+   "chunk": 104,
+   "loc": "paras 176-182",
+   "section": "Cite this article",
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Blinova, D., Emuru, R. & Bagozzi, B.E. Individual attendance data for over 30 years of international climate change talks. Sci Data 11, 1134 (2024). https://doi.org/10.1038/s41597-024-03978-7 Download citation Received: 23 May 2024 Accepted: 07 October 2024 Published: 16 October 2024 Version of record: 16 October 2024 DOI: https://doi.org/10.1038/s41597-024-03978-7"
+  }
+ ]
+}

@@ -17,6 +17,7 @@ tagged with its library, and says which libraries it could not search.
   uv run python -m rag citations                 fill worldwide citation counts for sources with a DOI
   uv run python -m rag openaccess [ID ...]       find legal open copies and code/data links; write processed/open-access.md
   uv run python -m rag export                    write processed/screening.json, processed/catalogue.md
+  uv run python -m rag flow                      flow counts (PRISMA shape) and search saturation; processed/flow.md
   uv run python -m rag check-quotes [ID ...]     every quote in a reading record is in its source
   uv run python -m rag chunks ID [...] [--terms "a" "b"] [--budget N]
   uv run python -m rag claims                    one search chunk per claim in the reading records
@@ -309,6 +310,16 @@ def cmd_export(a) -> None:
     print(json.dumps(screening.write(a.root) | {"raw_files": views.build(a.root)}))
 
 
+def cmd_flow(a) -> None:
+    from rag import flow
+
+    d = flow.write(a.root)
+    print(f"{d['total']} sources: {d['waiting_to_be_screened']} not yet screened, "
+          f"{d['excluded']} excluded, {d['sought']} screened in, {d['read']} read. "
+          f"Search coverage: {d['coverage'] if d['coverage'] is not None else 'not measurable'}. "
+          f"Written: {d['written']}")
+
+
 def cmd_check_quotes(a) -> None:
     from rag import quotes
 
@@ -433,6 +444,9 @@ def main(argv=None) -> None:
 
     s = sub.add_parser("export")
     s.set_defaults(fn=cmd_export)
+
+    s = sub.add_parser("flow")
+    s.set_defaults(fn=cmd_flow)
 
     s = sub.add_parser("check-quotes")
     s.add_argument("ids", nargs="*")

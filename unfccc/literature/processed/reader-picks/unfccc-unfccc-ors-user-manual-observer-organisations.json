@@ -1,0 +1,585 @@
+{
+ "id": "unfccc-unfccc-ors-user-manual-observer-organisations",
+ "title": "UNFCCC Online Registration System Admitted Observer Organizations (IGOs & NGOs) User Manual Release 3.1 September 2025",
+ "kind": "pdf",
+ "url": "https://onlinereg.unfccc.int/onlinereg/public/UNFCCC_ORS_User_Manual-Observer_Organisations.pdf",
+ "coverage": {
+  "mode": "selected",
+  "passages_given": 53,
+  "passages_total": 80,
+  "words_given": 3951,
+  "words_total": 5631,
+  "pages_given": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12,
+   13,
+   15,
+   16,
+   22,
+   23,
+   24,
+   26,
+   27,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   39,
+   40,
+   43,
+   44,
+   45,
+   46,
+   48,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56
+  ],
+  "pages_total": 56,
+  "note": "selected by code: 53 of 80 passages, 3951 of 5631 words, from pages 1-3, 5-9, 12-13, 15-16, 22-24, 26-27, 30-37, 39-40, 43-46, 48, 51-56 of 56; chosen for definitions, indicators, method, findings and limitations; the rest was not read"
+ },
+ "passages": [
+  {
+   "chunk": 0,
+   "loc": "p.1",
+   "section": null,
+   "why": [
+    "method",
+    "opening"
+   ],
+   "text": "UNFCCC Online Registration System Admitted Observer Organizations (IGOs & NGOs) User Manual Release 3.1 September 2025"
+  },
+  {
+   "chunk": 1,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "limitations",
+    "opening"
+   ],
+   "text": "1 Overview ............................................................................................................................. 3 1.1 Purpose of the UNFCCC Online Registration System .............................................. 3 1.2 What the system does for you ................................................................................... 3 1.3 What the system does not do .................................................................................... 3 2 Pre-requisites for using the System ................................................................................... 5 2.1 Admitted observer organization contact details ......................................................... 5 2.2 Supported Software Configurations ........................................................................... 5 2.2.1 Recommended Web Browser ................................................................................ 5 2.2.2 Document Format .................................................................................................. 5 3 Guidelines for using the system effectively ........................................................................ 6 3.1 Additional functions of the system ............................................................................. 6 4 Registration process for sessions ...................................................................................... 7 4.1 Participant details required ........................................................................................ 8 5 Special requirements for participation of minors ................................................................ 9 6 Instructions on using the system ...................................................................................... 10 6.1 Accessing the system for the first time .................................................................... 10 6.1.1 Web address ........................................................................................................ 10 6.1.2 Creating a new account in ORS .......................................................................... 10 6.1.3 Creating a representative account ....................................................................... 20 6.1.4 Deleting a representative account ....................................................................... 25 6.2 Overview of the user interface ................................................................................. 26 6.3 Step 1 of the registration process - Nominate Participants ..................................... 26 6.3.1 Nominating past participants ............................................................................... 28 6.3.2 Nominating a new participant .............................................................................. 32 6.3.3 Editing participant details ..................................................................................... 35 6.3.4 Removing participants from a delegation ............................................................ 35 6.4 Step 2 of the registration process - Quota Allocation .............................................. 36 6.5 Step 3 of the registration process - Confirm Participants ........................................"
+  },
+  {
+   "chunk": 2,
+   "loc": "p.2",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "opening",
+    "proxies"
+   ],
+   "text": "Table of Contents 37 6.5.1 Setting attendance dates ..................................................................................... 38 6.5.2 Confirming participants ........................................................................................ 40 6.6 Step 4 of the registration process - Download Nomination acknowledgement Letter 43 6.6.1 After the confirmation deadline has passed ........................................................ 46 6.7 Functions of the ORS .............................................................................................. 47 6.7.1 Replacing participants ......................................................................................... 47 6.7.2 Changing the badge type / validity dates of a participant .................................... 48 6.7.3 Quota Increase Request ...................................................................................... 51 6.7.4 Download the List of Participants (LOP) .............................................................. 52 6.8 Miscellaneous features ............................................................................................ 54 6.8.1 Changing your password ..................................................................................... 54 6.8.2 Resetting your password / requesting your login credentials .............................. 54 6.9 Integrated Daily Badge System ............................................................................... 55 7 Security ............................................................................................................................. 56"
+  },
+  {
+   "chunk": 4,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "The UNFCCC Online Registration System permits the DCP / Head of an admitted observer organization to: • Create a login account using the official email address registered with the UNFCCC secretariat • Create a login account for a representative, so that use of the system can be delegated if desired • Register individuals to participate in UNFCCC sessions2 • Communicate with the secretariat"
+  },
+  {
+   "chunk": 5,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "• Generate “Nomination Acknowledgement” document and download List of Participants (LOP) Use of the Online Registration System is mandatory. All admitted observer organizations wishing to participate in a UNFCCC session must nominate and confirm their participants through the ORS within the specified deadlines. 1.3 What the system does not do • Individual participants do not have access to the ORS"
+  },
+  {
+   "chunk": 6,
+   "loc": "p.3",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets"
+   ],
+   "text": "1 Quota will be calculated upon the overall number of nominations received, history of engagement, available venue capacity and any applicable health regulations, among other factors. 2 Registration for UNFCCC sessions is a 3-step process consisting of nomination of individuals, quota allocation and confirmation."
+  },
+  {
+   "chunk": 9,
+   "loc": "p.5",
+   "section": null,
+   "why": [
+    "limitations",
+    "proxies"
+   ],
+   "text": "2.2.1 Recommended Web Browser The system has been tested with the following web browsers: • Chrome • Microsoft Edge • Mozilla Firefox Other browser versions and types may also work however, if you encounter any issues, please try one of the browsers listed above. Mozilla Firefox can be downloaded free of charge from http://www.mozilla.com/firefox. Ensure that JavaScript is enabled. 2.2.2 Document Format"
+  },
+  {
+   "chunk": 11,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "3 Guidelines for using the system effectively • Please take note of the nomination and confirmation deadlines communicated by the UNFCCC secretariat for each session. All communications to observer organizations can be found here. The system will strictly enforce these deadlines. • The system is likely to be very busy shortly before a session, please confirm participants well in advance of the deadline. Last-minute confirmations may cause delays, preventing participants from joining the session until processed."
+  },
+  {
+   "chunk": 12,
+   "loc": "p.6",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "• Please ensure that the number of individuals you nominate is as accurate as possible, to ensure attendance can be shared fairly amongst all organizations wishing to participate. The system will track discrepancies between nominations and actual attendance, which may affect future quota allocations for your organization. 3.1 Additional functions of the system • Communication Tab: The Communication tab is the official channel for registration related queries. DCPs should contact the secretariat through this channel. The following options are available: - Other: For all registration related queries - Replacement request: This feature allows DCPs to replace a confirmed delegate (see 6.7.1) - Quota Increase Request: Request to increase size of delegation"
+  },
+  {
+   "chunk": 14,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets"
+   ],
+   "text": "… Admitted Observer Organizations nominate participants through the Online Registration System. Approximately two to three months prior to a session Nominations close. 2 Approximately two to three weeks later UNFCCC allocates quotas to determine the number of individuals per observer organization that can participate in the session. … Admitted observer organizations may now replace nominations, within their allocated quota. Admitted observer organizations confirm nominations, one-by-one, or all at the same time. UNFCCC processes the confirmation and an email containing a confirmation link is sent to the participant. Participants access the confirmation link to download the acknowledgement/visa letter. Depending on the conference setting, they may get prompted to provide further details before the download option is available. Admitted observer organizations and participants download “Acknowledgement of Nomination”."
+  },
+  {
+   "chunk": 15,
+   "loc": "p.7",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "Approximately one week before the session Confirmation period closes (For each session please check the deadline in the published notification to observers) UNFCCC processes confirmed participants in preparation for the conference. Admitted observer organizations and registered participants may still download “Acknowledgement of Nomination”. Registration for session open Participants arrive at the session venue with their Acknowledgement of Nomination letter and valid passport or nationally approved photo identification document."
+  },
+  {
+   "chunk": 16,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "4.1 Participant details required The DCP/Head of Organization will require the following details to nominate an individual in ORS: • Salutation • Given name • Family name • Email address • Relationship to nominator • Functional title • Department • Home organization • Home organization type3 • Funding source3 • Funding source type3 • Nationality • Residence country • Residence city"
+  },
+  {
+   "chunk": 17,
+   "loc": "p.8",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "• Badge type • Order in List of Participants Once the confirmation period begins, the DCP/ Head of Organization must provide the following details before confirming the nominee: • Date of birth • Passport number ONLY • Badge valid from • Badge valid thru 3 The UNFCCC secretariat has introduced updates to the registration of participants, with the aim to increase the transparency of participation in the UNFCCC process. Further details can be found here: https://unfccc.int/process-and-meetings/conferences/the-big-picture/changesto-the-registration-system-and-process#"
+  },
+  {
+   "chunk": 18,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "definitions",
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "Participants to UNFCCC sessions must be at least 16 years of age. An individual is considered to be a minor if they are under 16 years of age on the first day of the session. Minors may be registered subject to the following terms and conditions: 1. Anyone below 16 years of age (hereinafter referred to as the “minor”) nominated by an NGO/IGO shall be accompanied by a chaperone at all times. The chaperone must be 21 years of age or older. 2. Unaccompanied minors below the age of 16 will not be permitted access to UNFCCC venues. 3. Both the minor and the chaperone shall be part of the allotted quota of the respective NGO/IGO. No additional badges for either the chaperone or the minor will be allocated or issued. 4. At the time of registration of the minor, each chaperone must sign the appropriate “Minor Participant Release and Waiver of Liability, Assumption of Risk and Indemnity Form” assuring consent of the parent/s/legal guardian/s of the minor and assuming full responsibility of the minor during their custody at the UNFCCC venues. 5. Should the minor violate any provision of UNFCCC guidelines for participation, both the minor and the chaperone will face the same consequences. 6. Should such consequences result in confiscation of badges, the NGO/IGO will not be allowed"
+  },
+  {
+   "chunk": 19,
+   "loc": "p.9",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations"
+   ],
+   "text": "5 Special requirements for participation of minors to nominate additional individuals in place of the de-badged minor and chaperone for the remainder of the conference/meetings. 7. Should the chaperone violate any provision of UNFCCC guidelines for participation, the chaperone will face the consequences. 8. Should such consequences result in confiscation of the badge of the chaperone, then another chaperone from among the registered representatives of that NGO/IGO shall assume responsibility of the minor by signing the appropriate “Minor Participant Release and Waiver of Liability, Assumption of Risk and Indemnity Form” in order for the minor to continue participation in the conference/meetings. In the absence of a registered chaperone the minor will not be allowed to participate in the conference/meetings and the concerned NGO/IGO will be requested to remove the minor from the UNFCCC venues."
+  },
+  {
+   "chunk": 22,
+   "loc": "p.12",
+   "section": null,
+   "why": [
+    "proxies"
+   ],
+   "text": "4. Confirm the organization name listed is correct and click on ‘Select and continue’. Note that there may be more than one organization listed with a similar name, so be sure you select the correct organization. 5. Choose the option that best describes your situation and select ‘continue’. If the Head of Organization and DCP are the same person there will only be two options."
+  },
+  {
+   "chunk": 23,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "limitations",
+    "proxies"
+   ],
+   "text": "Note: If you select the option ‘I am a Designated Contact Point / Head of organization, but my name is not listed above’ you will be taken to this page. You can use the forms provided to update your contact details (see 2.1). Once UNFCCC receives your form, it can take several working days for the update to reflect in the ORS."
+  },
+  {
+   "chunk": 24,
+   "loc": "p.13",
+   "section": null,
+   "why": [
+    "limitations",
+    "proxies"
+   ],
+   "text": "6. Tick the check box to confirm your identity, enter your registered email address, type the security code displayed on the screen. Read and tick the check box to agree to the ‘Guidelines and Policies for Participation’ and select “Continue”. Note: The security code is designed to protect the system from some forms of malicious attack. If you cannot read the code that is displayed, simply refresh your browser and another code will be displayed."
+  },
+  {
+   "chunk": 26,
+   "loc": "p.15",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "7. An email, sender onlinereg@unfccc.int will be sent to the registered email address, containing an activation link (see sample email below). Please check the spam folder in case the email has populated there."
+  },
+  {
+   "chunk": 27,
+   "loc": "p.16",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "8. The link will open a dialog screen and ask you to choose a secret question. Enter the answer to the secret question and select ‘Save settings’. The system will display a message “A login account has been created. An email notification with login credentials has been sent to you”."
+  },
+  {
+   "chunk": 33,
+   "loc": "p.22",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "3. An email, sender onlinereg@unfccc.int will be sent to the representative’s chosen email address, containing an activation link (see sample email below). Please check the spam folder in case the email has populated there. Note that the DCP / Head will also receive a separate email notifying them that a representative account for their organization has been created."
+  },
+  {
+   "chunk": 34,
+   "loc": "p.23",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "4. The link will open a dialog screen as shown below and ask you to choose a secret question. Enter the answer to the secret question and select ’Save settings’. The system will display a message “A login account has been created. An email notification with login credentials has been sent to you”."
+  },
+  {
+   "chunk": 35,
+   "loc": "p.24",
+   "section": null,
+   "why": [
+    "method"
+   ],
+   "text": "5. An email, sender onlinereg@unfccc.int will be sent to the representative’s email address, containing the login credentials (see sample email below). Use the Login name (this is your email address) and password from the email to log in. Note: If an individual with a representative account becomes the DCP/Head of the organization, ensure that their representative account is deleted before the transition. Failing to do so can cause extensive delays in accessing the system, as the email address of the incoming DCP/Head will be blocked by their representative account, particularly when the same email address is used."
+  },
+  {
+   "chunk": 37,
+   "loc": "p.26",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "6.2 Overview of the user interface This section briefly introduces some key elements of the ORS by looking at the “My delegation” tab. The information banner under the “My delegation” tab, displays the allocated onsite quota and the registration timeframe. 6.3 Step 1 of the registration process - Nominate Participants The first step in the process is to nominate your participants for a session within the nomination deadline. Please ensure you only nominate the participants you wish to attend. There is no need to overestimate the size of your delegation, as participants can be replaced up until the confirmation deadline. Note: The default meeting needs to be changed manually after every UNFCCC session by using the “meeting drop-down menu” on the top right corner."
+  },
+  {
+   "chunk": 38,
+   "loc": "p.27",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "Participants can be nominated for a meeting either by using the existing records from past meetings (the system contains data from the last 5 years) or by creating a new participant. Always use existing participant records when possible."
+  },
+  {
+   "chunk": 41,
+   "loc": "p.30",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "4. The results of your request are displayed in the green banner at the top of the screen. The “Action” column in the “All participants” list now shows which of the participants have been included in your delegation."
+  },
+  {
+   "chunk": 42,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "5. Navigate to the “My delegation” tab to view your delegation. Note that: • The order of your participants in the List of Participants (LOP) will be set to 999 by default. Please update this to reflect the order in which your participants should be listed in the official list of participants that will be prepared for the sessions. • Participants given the same “Order in LOP” value will be listed in alphabetical order by last name within a badge type."
+  },
+  {
+   "chunk": 43,
+   "loc": "p.31",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "• By protocol order, the head(s) of the delegation (‘Observer - IGO head’ or ‘Observer - NGO head’) go automatically to the top of the list. This is followed by ‘Observer - IGO’ or ‘Observer - NGO’. • The red warning messages “Participant Details” under the “Incomplete details” column indicate that participant details are incomplete."
+  },
+  {
+   "chunk": 45,
+   "loc": "p.32",
+   "section": null,
+   "why": [
+    "limitations",
+    "method"
+   ],
+   "text": "• Please enter all information in mixed case, e.g., “John Smith”, not “JOHN SMITH” or “john smith” • The system also offers a “No last name in the passport” check box. • A unique email address needs to be provided for each participant in order to receive the confirmation email with the nomination acknowledgement letter. • Relationship to nominator, functional title, department, home organization, home organization type, funding source4 and funding source type are mandatory fields which enhance the overall transparency of participation in the UNFCCC process. Note that in cases where participants choose not to provide the information, that"
+  },
+  {
+   "chunk": 46,
+   "loc": "p.32",
+   "section": null,
+   "why": [
+    "definitions",
+    "limitations",
+    "method"
+   ],
+   "text": "4 Please indicate the immediate source(s) of funding for your participation in this conference. This refers to the organization or entity that directly provided your travel and/or participation support. You do not need to trace the original donor, grant, or budget line."
+  },
+  {
+   "chunk": 47,
+   "loc": "p.33",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "choice will be reflected in the LOP published for the session. FAQs on this can be found here. • For the participant’s home organization, department and functional title please enter the full official names/titles in English, if an official English name exists. Please do not use acronyms or abbreviations. Note that for visa purposes and upon arrival at the sessions, the personal details added for each participant must exactly match their official identification document. On completion, select the “Save and Continue” button at the bottom of the screen"
+  },
+  {
+   "chunk": 48,
+   "loc": "p.34",
+   "section": null,
+   "why": [
+    "limitations",
+    "method",
+    "proxies"
+   ],
+   "text": "Note: If the appropriate option is not listed in the drop-down menu for the fields Relationship to Nominator, Home Organization Type, Funding Source, and Funding Source Type, please select “Other.” A text box will then appear where you can provide the relevant details. 4. The “My delegation” tab is now displayed with the newly nominated participant."
+  },
+  {
+   "chunk": 49,
+   "loc": "p.35",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "6.3.3 Editing participant details Participant details can be edited by selecting the ’Edit’ button in the “Action” column on the “My delegation” tab. Changes to a participant’s details can be made up until the confirmation deadline of a session. If some details have not been completed, a red warning message “Participant Details” will be displayed in the “Incomplete details” column of the “My delegation” overview."
+  },
+  {
+   "chunk": 50,
+   "loc": "p.35",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "Note: All fields except the participant’s name can be updated even after the delegate has been confirmed. To update the given name and family name, please submit a request via the communication tab. The nomination acknowledgement letter will automatically reflect the changes. 6.3.4 Removing participants from a delegation Unconfirmed participants can be removed from your delegation by selecting the “Remove” button in the “Action” column on the “My delegation” tab. Note that it is not possible to remove a participant while the UNFCCC are in the process of allocating quota, or once a participant has been confirmed."
+  },
+  {
+   "chunk": 51,
+   "loc": "p.36",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "6.4 Step 2 of the registration process - Quota Allocation Once the nomination deadline has passed, the UNFCCC will allocate quota to each organization that nominated participants within the deadline. Please be informed that quota is calculated upon overall number of nominations received, history of engagement, available venue capacity, any applicable health, safety, and security regulations, among other factors. Note: The quota allocation process may take over a week. During this time, it is not possible to add or remove participants from a delegation."
+  },
+  {
+   "chunk": 52,
+   "loc": "p.37",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "6.5 Step 3 of the registration process - Confirm Participants Once quota has been allocated you are able to confirm the participants of your delegation within the confirmation deadline. Before a participant can be confirmed, the participant’s attendance dates must be selected, and personal details must be completed. The “Incomplete details” column indicates any remaining details necessary to complete a participant’s registration. The “Confirm” button is then enabled once all required tasks are completed."
+  },
+  {
+   "chunk": 54,
+   "loc": "p.39",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "3. Note that the “Attendance Dates” message in the “Incomplete details” column is no longer displayed for the first two participants. However, the “Participant details” are still incomplete, therefore the “Confirm” button remains disabled. The participant details must be completed to enable the “Confirm” button. 4. Once the participant details have been completed, the “confirm” button is enabled."
+  },
+  {
+   "chunk": 55,
+   "loc": "p.40",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "5. The screenshot below shows that the attendance dates have been set and the participant details completed, exhausting the allocated quota. 6.5.2 Confirming participants 1. To confirm a participant’s attendance, select the “Confirm” button for that participant. This will prompt a dialog box to ensure that all the details are correct before confirming, then select “OK”."
+  },
+  {
+   "chunk": 59,
+   "loc": "p.43",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "6.6 Step 4 of the registration process - Download Nomination acknowledgement Letter The DCP has the option to re-send or download a participant’s nomination acknowledgement letter at any time, via the ‘Documents’ column of the “My delegation” tab. More than one nomination acknowledgement letter can be downloaded at a time by selecting multiple participants using the checkboxes on the left of the screen and clicking the “Download nomination acknowledgements” button at the bottom of the “My delegation” tab."
+  },
+  {
+   "chunk": 60,
+   "loc": "p.44",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "Once a participant is confirmed, a registration confirmation email will be sent to the participant’s email address, guiding them to download the acknowledgement letter."
+  },
+  {
+   "chunk": 61,
+   "loc": "p.45",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "Participants will be directed to a separate page to optionally submit additional details before downloading the acknowledgement letter. Sample of the acknowledgement letter: Participants must bring their nomination acknowledgement letter, valid passport, or official photo ID to collect their badge and access the venue. This will speed up the accreditation process at the venue."
+  },
+  {
+   "chunk": 63,
+   "loc": "p.46",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "• Confirmed participants will NOT be able to participate until their status is changed to “Registered”. • Confirming participants just before the deadline may cause delays due to the high volume of traffic on the site. To avoid this, it is recommended to confirm the registrations of your participants as early as possible. • The record of a confirmed participant cannot be deleted once a badge has been issued"
+  },
+  {
+   "chunk": 65,
+   "loc": "p.48",
+   "section": null,
+   "why": [
+    "limitations",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "2. Select the confirmed participant you want to replace (1). Then, select the participant you would like to replace them with from the list of participants in draft (2). If the participant you want to appoint does not appear on this list, make sure that all participant details are completed. It also offers an optional section to post a reason for the replacement request. Once completed, select “Save and continue”."
+  },
+  {
+   "chunk": 66,
+   "loc": "p.48",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "Note: Replacement requests are approved manually and may take several working days. 6.7.2 Changing the badge type / validity dates of a participant This feature allows you to change the badge type of a participant between the badge types ‘Observer - NGO/IGO head’ and ‘Observer – NGO/IGO’. There is no limit to the number of times an organization can change the badge type of their participants before the confirmation deadline. Please note that during sessions, in case of a badge type change or validity date change, an issued badge will be immediately disabled. Hence, the disabled badge cannot be used to access the Blue Zone. The participant then needs to proceed to the registration counters to receive a new badge with the updated badge type / validity dates."
+  },
+  {
+   "chunk": 69,
+   "loc": "p.51",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets"
+   ],
+   "text": "Please note that the system will automatically send the updated confirmation email with the nomination acknowledgement letter to the participant. If the email is not received by the participant, it can be re-sent or downloaded from ORS by the DCP. Any changes to participant details will automatically be reflected in the nomination acknowledgement letter. 6.7.3 Quota Increase Request The DCP may submit a \"Quota Increase Request\" (QIR) via the Communication tab. Please be informed that quota is calculated upon overall number of nominations received, history of engagement, available venue capacity, any applicable health, safety, and security regulations, among other factors. Note that given the demand, we consider each request individually, based on the justification provided. Note: The option to select QIR is only available after the quota allocation process. 1. Go to Communication tab and under \"type” select \" Quota Increase Request”."
+  },
+  {
+   "chunk": 70,
+   "loc": "p.51",
+   "section": null,
+   "why": [
+    "findings"
+   ],
+   "text": "2. Input the number of additional quotas required and provide a reason. Once completed, select “Save and continue”."
+  },
+  {
+   "chunk": 71,
+   "loc": "p.52",
+   "section": null,
+   "why": [
+    "findings",
+    "lists_and_datasets",
+    "proxies"
+   ],
+   "text": "Please note that the reason provided in your quota increase request will be taken into consideration during the review process. The secretariat will inform you accordingly once a decision has been made. 6.7.4 Download the List of Participants (LOP) This feature allows you to generate your delegation’s LOP in excel format with the following options: • Download LOP for your delegation in Excel: Includes LOP Group, LOP Order, Full Name, Organization, Department and Func Title"
+  },
+  {
+   "chunk": 72,
+   "loc": "p.52",
+   "section": null,
+   "why": [
+    "lists_and_datasets",
+    "method"
+   ],
+   "text": "• Export full set of data to Excel: Includes all fields such as Nominator, Prefix, Full Name, Organization, Department, Func Title, Status, Nationality, ID details, Birth Date, Email, Registration Type, Badge Validity 1. Go to the \"My Delegation\" tab (1). Select either ‘Download LOP for your delegation in Excel’ or ‘Export full set of data to Excel’ button (2)."
+  },
+  {
+   "chunk": 73,
+   "loc": "p.53",
+   "section": null,
+   "why": [
+    "lists_and_datasets"
+   ],
+   "text": "2. Then, select ‘save’ to download the file (3)."
+  },
+  {
+   "chunk": 74,
+   "loc": "p.54",
+   "section": null,
+   "why": [
+    "limitations"
+   ],
+   "text": "6.8 Miscellaneous features 6.8.1 Changing your password This can be done on the “Account settings” tab, simply update the fields “New Password” and “Confirm” and select “Save Settings”. We recommend changing your password as soon as possible after you log in for the first time, or after requesting a password reset. 6.8.2 Resetting your password / requesting your login credentials"
+  },
+  {
+   "chunk": 76,
+   "loc": "p.55",
+   "section": null,
+   "why": [
+    "findings",
+    "method"
+   ],
+   "text": "2. Enter the answer to your secret question and select “Continue”. You will receive an email containing a new temporary password. Please log in and change your password as soon as you receive this email. 6.9 Integrated Daily Badge System The User Manual for the Integrated Daily Badge System can be found here: https://unfccc.int/documents/632566"
+  },
+  {
+   "chunk": 77,
+   "loc": "p.56",
+   "section": null,
+   "why": [
+    "findings",
+    "limitations",
+    "lists_and_datasets",
+    "method",
+    "proxies"
+   ],
+   "text": "7 Security To ensure the security of your data please observe the following guidelines: • When you request access to the system for the first time or reset your password you will be sent an email containing a password. Always log in to the system and change this password. • Do not share logins and passwords. The system allows you to create an account for your representative."
+  },
+  {
+   "chunk": 79,
+   "loc": "p.56",
+   "section": null,
+   "why": [
+    "findings",
+    "proxies"
+   ],
+   "text": "• Never share your password, including someone claiming to be with the UNFCCC secretariat. UNFCCC will never ask for your password. • Always log out of the system when you are finished working. • For your security, the system will automatically log you out after 60 minutes of inactivity."
+  }
+ ]
+}

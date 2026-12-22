@@ -26,6 +26,12 @@ REPORT_TABLES = DELEGATES_DOCS / "tables"      # the table behind every number i
 REPORT_CHARTS = DELEGATES_DOCS / "charts"
 REPORT_NUMBERS = DELEGATES_DOCS / "numbers.md"
 REPORT_OLD_TABLES = ARCHIVED / "outputs/report/previous-draft-v18"
+# Sections 5.3-5.7 of the report redrawn for one group of delegations (analysis/group_report.py):
+# docs/delegates/groups/<group>/{charts,tables,numbers.md}, overwritten at each run.
+GROUP_REPORTS = DELEGATES_DOCS / "groups"
+# The reference list carried into later years, its matches, review lists and re-checks
+# (analysis/carry_forward.py, decision of 2026-12-22). Names organisations; never published.
+CARRY_FORWARD = DATA / "carry-forward"
 
 
 def doc(name: str, root: Path = STUDY, topic: str = "delegates") -> Path:
