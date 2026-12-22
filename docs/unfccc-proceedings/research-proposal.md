@@ -1,8 +1,8 @@
 # Research proposal: Fossil fuel interests and negotiating positions in the Party sessions and consensus decisions at COP31
 
-Drafted 9 December 2026 (version 4)
+Drafted 9 December 2026 (version 4); extended 22 December 2026 (version 5)
 
-*Status: draft for the lead researcher, version 4, 9 December 2026. Not sent, not approved. Written by Claude Code (claude-fable-5-2). It replaces version 3 (`docs/archived/proposal-v3.md`, kept as a record) and answers an outside review of that version (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`, which lists what was done about each point). `/check-work` ran on it on 9 December 2026 (record: `docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the fixes made afterwards have not been re-checked. It contains no findings of this study and names no organisation as fossil-linked. The title and the wording of the three questions are proposals (decision 1). Every threshold is a candidate for the lead researcher to decide. Decision numbers refer to section 9.*
+*Status: draft for the lead researcher, version 5, 22 December 2026. Version 5 adds one thing at Ramsey's request (22 December 2026): items left unfinished at COP28 to COP30 and followed to COP31 (section 2.4, Q4, decision 11); the rest is version 4 unchanged, and the addition has not been checked. Not sent, not approved. Written by Claude Code (claude-fable-5-2). It replaces version 3 (`docs/archived/proposal-v3.md`, kept as a record) and answers an outside review of that version (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`, which lists what was done about each point). `/check-work` ran on it on 9 December 2026 (record: `docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the fixes made afterwards have not been re-checked. It contains no findings of this study and names no organisation as fossil-linked. The title and the wording of the three questions are proposals (decision 1). Every threshold is a candidate for the lead researcher to decide. Decision numbers refer to section 9.*
 
 Labels used: **retrieved** (what a source or file says), **verified** (checked independently, with how), **new analysis** (this proposal's own reasoning), **assumption** (stated where used).
 
@@ -16,7 +16,7 @@ The method (section 6) works on a short list of agenda items that the lead resea
 
 The study is descriptive. It can show association between representation and recorded behaviour. It cannot show that any delegate or interest caused a position or an outcome, and it reports findings that run against expectation in the same way as those that fit it.
 
-Part one's fossil flag is provisional and must be frozen and validated before the Q2 comparison is run (2.1). The Earth Negotiations Bulletin (ENB) may not be read by machine without the publisher's permission, so people code it. The adopted texts are not yet held. Section 9 asks for ten decisions, eight before the pilot; technical thresholds are in Annex C and can be approved as a block.
+Part one's fossil flag is provisional and must be frozen and validated before the Q2 comparison is run (2.1). The Earth Negotiations Bulletin (ENB) may not be read by machine without the publisher's permission, so people code it. The adopted texts are not yet held. Section 9 asks for eleven decisions, nine before the pilot; technical thresholds are in Annex C and can be approved as a block.
 
 ## 2. Background and research questions
 
@@ -71,7 +71,23 @@ The questions below are proposed wording (decision 1). Version 3's wording could
 | Q2 | Delegation flag, Party badges | Primary; overflow and state dependence beside it |
 | Q3 | State dependence (10 per cent band, with sensitivity checks) | Identifies the members compared with their group |
 
+- **Q4 Items carried forward (version 5, proposed).** Which agenda items left unfinished at COP28, COP29 or COP30, or at the sessions held with them, were carried to a later session, and what had become of each by the end of COP31? Are fossil-relevant items carried forward more often, or for longer, than other items? See 2.4.
+
 The brief's causal wording ("what part" fossil interests play) cannot be answered from the public record of one meeting. Whether every COP31 item ended in an adopted decision is not yet known; Q1 covers adopted items, and the others are reported as outcomes in their own right.
+
+### 2.4 Extension: items carried forward from COP28 to COP30 (version 5)
+
+*New analysis; added at Ramsey's request, 22 December 2026; not approved (decision 11).*
+
+**Why.** Part one found that attendance fell at COP29 and COP30 and rose again at COP28 and COP31, for every group of delegations, not only for the EU (part one's `attendance_by_year.csv`, provisional). Ramsey asked whether something in the negotiations is also delayed from one year to the next. When an item is not finished, rule 16 of the draft rules of procedure carries it to the next session. Petri and Karlas (2026, p. 3–4) note this; no source in the library counts how often it happens (literature review, "What none covers"). A deferred item at COP31 is already one of the four adoption outcomes (4.3); this extension looks back to where COP31's items came from.
+
+**What is recorded.** The unit is an agenda item at one session: COP 28 to 30, CMA 5 to 7, CMP 18 to 20, and SBI and SBSTA 58 to 63 (the June and November sessions of 2023 to 2025). For each, one outcome: concluded (a decision or conclusions adopted); carried forward (rule 16 applied, or the body agreed to continue consideration at a later session); taken up under another item; cannot be told. Each item carried forward is followed, session by session, until it is concluded or until COP31 ends. Each item gets the fossil-relevant, broader or other label of 6.6.
+
+**Sources.** The session reports and the next session's provisional agenda, which lists items carried over (retrieved from unfccc.int; not yet held). Code finds the candidate passages (rule 16, "continue its consideration"); a person confirms each against the page and records the quote. ENB is a check only.
+
+**What it adds to COP31.** Items carried into COP31 are marked in the screening table (6.6), so the short list can include items with a history of deferral. Positions are coded at COP31 only; at earlier sessions only the outcome is recorded (decision 11 (a)).
+
+**What it cannot show.** Four conferences are too few for a trend, and the host city, travel and accommodation can explain attendance on their own. A count of deferrals set beside attendance is description, not a link between them. Which Party asked for a deferral is rarely recorded; where the report or ENB names one, it is noted, otherwise "unknown".
 
 ## 3. What the literature says
 
@@ -330,11 +346,11 @@ No language model reads, shortlists or labels the negotiation record. Version 3'
 - **Groups hide members.** "No position recorded" is common and is not agreement.
 - **Thin version history.** Only 27 texts have two versions with text held, and 148 documents are unpublished.
 - **Access.** The adopted texts are not held; without ENB, Q2 rests on fewer sources.
-- **One meeting** cannot show a trend.
+- **One meeting** cannot show a trend. Q4 covers four conferences, still too few for one (2.4).
 
 ## 9. Decisions for the lead researcher
 
-Ten decisions, each with a recommendation. Decisions 1 to 4 shape the study; 6 and 7 can be approved as blocks.
+Eleven decisions, each with a recommendation. Decisions 1 to 4 and 11 shape the study; 6 and 7 can be approved as blocks.
 
 **Before the pilot.**
 
@@ -346,6 +362,8 @@ Ten decisions, each with a recommendation. Decisions 1 to 4 shape the study; 6 a
 6. **Definitions and scope, as a block.** The coding hierarchy and act types (4.1); source authority (4.2); the four adoption outcomes and three values of "reflected" (4.3); June sessions and submissions in scope where they address a short-listed item; the fifteen group lists, with the missing Like-Minded Developing Countries list built with the codebook. Recommendation: approve, marking any she would change.
 7. **Technical defaults, as a block** (Annex C): screening terms, sample sizes, pass marks, the smallest group reported as a share, and no model shortlist. Recommendation: approve before any count.
 8. **People.** Who codes ENB, who is the second coder, who is the expert, and who (not a coder) makes the first check, with hours in Annex C. Recommendation: name them before the pilot.
+
+11. **Items carried forward (2.4, version 5).** (a) Record the outcome of every item at COP28 to COP30 and follow those carried forward to COP31; positions coded at COP31 only. (b) As (a), and also code positions at the earlier sessions on items that reach the short list. (c) Leave earlier COPs out. Recommendation: (a). It uses official reports only, adds little coding, and makes the COP31 short list better informed; (b) needs ENB for three more years. Hours not yet estimated.
 
 **Before the full run.** 9. **"Partly reflected"**, decided on the two-coder result.
 

@@ -3,8 +3,8 @@
 Everything here is read-only. Nothing in this module writes, deletes or
 downloads. Three limits are built in, not left to the client:
 
-- a study's `data/` folder is never served (raw files, and tables that name people);
-- only text documents in `docs/` (which holds the proposal), `report/` and `outputs/` are served;
+- the `data/` folder is never served (raw files, and tables that name people);
+- only text documents in a study's own folders under `docs/` are served;
 - every answer says what was searched, so an empty result is not read as "does not exist".
 """
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 from mcp.server.mcpserver.exceptions import ToolError
 
-SERVED_FOLDERS = ("docs", "report", "outputs")
+DOCS = "docs"
 SERVED_TYPES = (".md", ".csv", ".json", ".txt")
 GUIDE_FILES = (
     "CLAUDE.md",
@@ -126,49 +126,53 @@ LOG = "decisions.md"
 NOT_TOPICS = ("archived",)
 
 
-def _log_folders(folder: Path) -> list[Path]:
-    """The folders of a study that hold a decision log.
+def _study_of(name: str) -> str:
+    """The study a folder under docs/ belongs to: `unfccc-delegates` and `unfccc-proceedings`
+    are two parts of `unfccc`; `eia` is the one part of `eia`."""
+    return name.split("-")[0]
 
-    A study keeps its log at docs/decisions.md. A study with more than one part keeps each
-    part's documents in a topic folder, docs/<topic>/, and the log sits with them
-    (unfccc: docs/delegates/decisions.md). Both are read; docs/archived/ never is.
-    """
-    docs = folder / "docs"
-    found = [docs] if (docs / LOG).is_file() else []
-    if docs.is_dir():
-        found += [
-            p for p in sorted(docs.iterdir())
+
+def _parts(root: Path, study: str) -> list[Path]:
+    """The folders under docs/ that hold a study's documents, one per part of the study."""
+    docs = root / DOCS
+    if not docs.is_dir():
+        return []
+    return [p for p in sorted(docs.iterdir())
             if p.is_dir() and not p.name.startswith(".") and p.name not in NOT_TOPICS
-            and (p / LOG).is_file()
-        ]
-    return found
+            and _study_of(p.name) == study]
 
 
-def _log_names(folder: Path) -> list[str]:
-    return [str((p / LOG).relative_to(folder)) for p in _log_folders(folder)]
+def _log_folders(root: Path, study: str) -> list[Path]:
+    """The parts of a study that hold a decision log (docs/<study>-<part>/decisions.md).
+    Archived folders inside a part are never read for a log."""
+    return [p for p in _parts(root, study) if (p / LOG).is_file()]
 
 
-def _logs_phrase(folder: Path) -> str:
-    return " and ".join(_log_names(folder)) or f"docs/{LOG}"
+def _log_names(root: Path, study: str) -> list[str]:
+    return [str((p / LOG).relative_to(root)) for p in _log_folders(root, study)]
+
+
+def _logs_phrase(root: Path, study: str) -> str:
+    return " and ".join(_log_names(root, study)) or f"{DOCS}/{study}/{LOG}"
 
 
 def list_studies(root: Path) -> list[dict]:
-    """Every study: a top-level folder, not starting with ".", that holds a decision log
-    (docs/decisions.md, or docs/<topic>/decisions.md)."""
-    out = []
-    for folder in sorted(p for p in root.iterdir() if p.is_dir()):
-        if folder.name.startswith("."):
-            continue
-        if _log_folders(folder):
-            out.append({"study": folder.name, "documents": len(_documents(folder))})
-    return out
+    """Every study: a name with at least one folder docs/<study>/ or docs/<study>-<part>/
+    that holds a decision log."""
+    docs = root / DOCS
+    names = sorted({_study_of(p.name) for p in docs.iterdir()
+                    if p.is_dir() and not p.name.startswith(".")}) if docs.is_dir() else []
+    return [{"study": n, "parts": [p.name for p in _parts(root, n)],
+             "documents": len(_documents(root, n))}
+            for n in names if _log_folders(root, n)]
 
 
 def _study_folder(root: Path, study: str) -> Path:
+    """Checks the study exists. Documents are named from the workspace root."""
     names = [s["study"] for s in list_studies(root)]
     if study not in names:
         raise NotAvailable(f"No study '{study}'. Studies here: {', '.join(names) or 'none'}.")
-    return root / study
+    return root
 
 
 PERSON_COLUMNS = {
@@ -194,11 +198,13 @@ def _lists_people(path: Path) -> bool:
     return any(cell.strip().lower() in PERSON_COLUMNS for cell in header)
 
 
-def _served(folder: Path, path: Path) -> bool:
-    rel = path.relative_to(folder)
+def _served(root: Path, study: str, path: Path) -> bool:
+    rel = path.relative_to(root)
     return (
-        len(rel.parts) >= 2
-        and rel.parts[0] in SERVED_FOLDERS
+        len(rel.parts) >= 3
+        and rel.parts[0] == DOCS
+        and _study_of(rel.parts[1]) == study
+        and rel.parts[1] not in NOT_TOPICS
         and path.suffix.lower() in SERVED_TYPES
         and not path.name.lower().startswith("delegates")
         and not any(part.startswith(".") for part in rel.parts)
@@ -206,11 +212,10 @@ def _served(folder: Path, path: Path) -> bool:
     )
 
 
-def _documents(folder: Path) -> list[Path]:
+def _documents(root: Path, study: str) -> list[Path]:
     found = []
-    for name in SERVED_FOLDERS:
-        if (folder / name).is_dir():
-            found += [p for p in (folder / name).rglob("*") if p.is_file() and _served(folder, p)]
+    for part in _parts(root, study):
+        found += [p for p in part.rglob("*") if p.is_file() and _served(root, study, p)]
     return sorted(found)
 
 
@@ -239,43 +244,50 @@ def _status_table(text: str) -> dict[str, dict]:
     return out
 
 
-def document_status(folder: Path) -> dict[str, dict]:
+def document_status(root: Path, study: str) -> dict[str, dict]:
     """The status of each document, from the table under '## Document status' in the log.
 
     The status is read from the decision log and nowhere else, so a client cannot take a
     draft for an approved text. A document not in the table is 'not recorded'.
 
-    A study that condensed its log keeps the older one as docs/decisions-full-log.md. A
+    A study that condensed its log keeps the older one beside it as decisions-full-log.md. A
     document the short log no longer lists (an old version, now archived) takes its status
     from that older table, marked with the file it came from. The short log wins where
     both have a row.
     """
     out = {}
-    places = _log_folders(folder)
+    places = _log_folders(root, study)
     for place in places:
         older = place / FULL_LOG
         if older.is_file():
             for name, row in _status_table(older.read_text()).items():
-                out[_placed(folder, place, name)] = {
-                    **row, "log": str(older.relative_to(folder))
-                }
+                out[_placed(root, place, name)] = {**row, "log": str(older.relative_to(root))}
     for place in places:
         for name, row in _status_table((place / LOG).read_text()).items():
-            out[_placed(folder, place, name)] = row
+            out[_placed(root, place, name)] = row
     return out
 
 
-def _placed(folder: Path, place: Path, name: str) -> str:
-    """The path of a document a log names, as the study now holds it.
+def _placed(root: Path, place: Path, name: str) -> str:
+    """The path of a document a log names, as the workspace now holds it.
 
-    A log written before its documents moved into a topic folder still says
-    docs/codebook.md for what is now docs/<topic>/codebook.md. The name is kept as written
-    when a file is there; otherwise it is read as sitting beside the log.
+    A log written before its documents moved still says docs/codebook.md or
+    docs/proceedings/brief.md for what is now docs/<study>-<part>/.... The name is kept as
+    written when a file is there. Otherwise a first folder that names another part of the
+    study is read as that part, and anything else is looked for beside the log.
     """
-    if (folder / name).is_file() or not name.startswith("docs/"):
+    if (root / name).is_file() or not name.startswith(f"{DOCS}/"):
         return name
-    beside = place / name[len("docs/"):]
-    return str(beside.relative_to(folder)) if beside.is_file() else name
+    tail = Path(name).parts[1:]
+    if len(tail) > 1:
+        other = place.parent / f"{_study_of(place.name)}-{tail[0]}"
+        if other.joinpath(*tail[1:]).is_file():
+            return str(other.joinpath(*tail[1:]).relative_to(root))
+    for i in range(len(tail)):
+        beside = place.joinpath(*tail[i:])
+        if beside.is_file():
+            return str(beside.relative_to(root))
+    return name
 
 
 THE_LOG = {
@@ -286,7 +298,7 @@ THE_LOG = {
 
 def _status_of(statuses: dict[str, dict], document: str) -> dict:
     parts = Path(document).parts
-    if parts[-1:] == (LOG,) and parts[:1] == ("docs",) and len(parts) in (2, 3):
+    if parts[-1:] == (LOG,) and parts[:1] == (DOCS,) and len(parts) == 3:
         return THE_LOG
     return statuses.get(document, NOT_RECORDED)
 
@@ -297,7 +309,7 @@ def get_study(
 ) -> dict:
     """Without `document`: what the study holds. With it: the text of that document."""
     folder = _study_folder(root, study)
-    statuses = document_status(folder)
+    statuses = document_status(root, study)
     if document is None:
         return {
             "study": study,
@@ -307,20 +319,20 @@ def get_study(
                     "characters": p.stat().st_size,
                     "status": _status_of(statuses, str(p.relative_to(folder)))["status"],
                 }
-                for p in _documents(folder)
+                for p in _documents(root, study)
             ],
             "not_served": (
-                "The study's data/ folder (raw files and tables that name people), its "
-                "code and its notebooks are not available through this server."
+                "The data/ folder (raw files and tables that name people), the code and "
+                "the notebooks are not available through this server."
             ),
             "next": "Call get_study again with one 'document' to read it. Start with "
-                    f"{_logs_phrase(folder)} and the technical requirements beside it.",
+                    f"{_logs_phrase(root, study)} and the technical requirements beside it.",
         }
     path = (folder / document).resolve()
     if not path.is_relative_to(folder.resolve()) or not path.is_file() or not _served(
-        folder.resolve(), path
+        folder.resolve(), study, path
     ):
-        listed = ", ".join(str(p.relative_to(folder)) for p in _documents(folder))
+        listed = ", ".join(str(p.relative_to(folder)) for p in _documents(root, study))
         raise NotAvailable(f"'{document}' is not a served document of '{study}'. Served: {listed}.")
     text = path.read_text(errors="replace")
     offset = max(0, offset)
@@ -334,7 +346,7 @@ def get_study(
         "next_offset": end if end < len(text) else None,
         "status": _status_of(statuses, document),
         "status_note": (
-            f"The status comes from the table 'Document status' in {_logs_phrase(folder)}. "
+            f"The status comes from the table 'Document status' in {_logs_phrase(root, study)}. "
             "Approval applies only to the version named there; a document that is not "
             "'approved' must not be quoted as the study's position."
         ),
@@ -366,21 +378,21 @@ def _parse_log(text: str) -> tuple[list[dict], list[str]]:
 def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
     """The study's decision log: the dated decisions, and what is still open.
 
-    A study may keep a short log (docs/decisions.md) beside the full record it was
-    condensed from (docs/decisions-full-log.md). The short log is always returned. The
+    A study may keep a short log (decisions.md) beside the full record it was
+    condensed from (decisions-full-log.md). The short log is always returned. The
     full record is long, so it is searched only when `contains` is given, and what it
     adds is returned apart, since an item open there may have been settled since.
     """
     folder = _study_folder(root, study)
-    places = _log_folders(folder)
+    places = _log_folders(root, study)
     decisions, still_open, searched = [], [], []
     for place in places:
         found, found_open = _parse_log((place / LOG).read_text())
-        if place.name != "docs":  # a topic's log: say which part of the study decided it
+        if len(_parts(root, study)) > 1:  # say which part of the study decided it
             found = [{**d, "log": str((place / LOG).relative_to(folder))} for d in found]
         decisions += found
         still_open += found_open
-        searched.append(f"{study}/{(place / LOG).relative_to(folder)}")
+        searched.append(str((place / LOG).relative_to(folder)))
     fulls = [p / FULL_LOG for p in places if (p / FULL_LOG).is_file()]
     full_names = " and ".join(str(f.relative_to(folder)) for f in fulls)
     out_full = None
@@ -395,7 +407,7 @@ def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
                 rows, rows_open = _parse_log(full.read_text())
                 more += rows
                 more_open += rows_open
-                searched.append(f"{study}/{full.relative_to(folder)}")
+                searched.append(str(full.relative_to(folder)))
             out_full = {
                 "decisions": [
                     d for d in more
@@ -407,14 +419,14 @@ def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
                 "note": (
                     f"From {full_names}, the older full record. A decision here may have "
                     "been superseded, and an item open here may have been settled since: "
-                    f"check {_logs_phrase(folder)}, and say which log an answer comes from."
+                    f"check {_logs_phrase(root, study)}, and say which log an answer comes from."
                 ),
             }
     out = {
         "study": study,
         "decisions": decisions,
         "open": still_open,
-        "document_status": document_status(folder),
+        "document_status": document_status(root, study),
         "searched": searched,
         "note": (
             "Only what is recorded here counts as decided. An item under 'open', or a "
@@ -466,8 +478,8 @@ def search_research(root: Path, query: str, study: str | None = None, limit: int
     hits, searched = [], []
     for name in studies:
         folder = _study_folder(root, name)
-        statuses = document_status(folder)
-        for path in _documents(folder):
+        statuses = document_status(root, name)
+        for path in _documents(root, name):
             if path.suffix.lower() != ".md":
                 continue
             searched.append(str(path.relative_to(root)))
@@ -513,8 +525,15 @@ def _record_path(lib: Path, source_id: str) -> Path:
     return lib / paths.RECORDS / f"{source_id}.json"
 
 
+def _library_name(lib: Path) -> str:
+    """The study a library folder belongs to: `unfccc` for `unfccc-literature`."""
+    from rag import paths
+
+    return lib.name.removesuffix(paths.SUFFIX)
+
+
 def _library(root: Path, library: str | None = None) -> Path:
-    """The folder of one study's library, `<study>/literature/`. With no name, the only one."""
+    """One study's library, `data/literature/<study>-literature/`. With no name, the only one."""
     from rag import paths
 
     base = root
@@ -594,8 +613,8 @@ def search_literature(
     return {
         "query": query,
         "results": results,
-        "library": lib.parent.name,
-        "searched": [f"the text of sources downloaded into {lib.parent.name}/literature/ and indexed"],
+        "library": _library_name(lib),
+        "searched": [f"the text of sources downloaded into {lib.relative_to(root)}/ and indexed"],
         "index": {
             "built": state["built"],
             "sources": state["sources"],
@@ -782,7 +801,7 @@ def get_evidence(root: Path, source_id: str, library: str | None = None) -> dict
     record = json.loads(record_path.read_text()) if record_path.is_file() else None
     state = index_state(root, library)
     return {
-        "library": lib.parent.name,
+        "library": _library_name(lib),
         "source": {k: row.get(k) for k in LEDGER_FIELDS},
         "held": bool(row.get("file")),
         "in_search_index": None if state["problem"] else source_id in state["indexed"],

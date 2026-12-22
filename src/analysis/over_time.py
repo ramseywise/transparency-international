@@ -92,9 +92,10 @@ def label_of(home, nom, sheet_group: str, m: EY.Matcher, bocc: dict, cache: dict
     return ours, bc
 
 
-def load_cop(cop: str, m: EY.Matcher, bocc: dict) -> pd.DataFrame:
+def load_cop(cop: str, m: EY.Matcher, bocc: dict, keep_home: bool = False) -> pd.DataFrame:
     """One row per delegate of one list: badge, delegation (Party sheets), label, BoCC tier and an opaque name
-    hash (blank when the name occurs more than once in the list). D6 applied to the Party sheets."""
+    hash (blank when the name occurs more than once in the list). D6 applied to the Party sheets. keep_home adds
+    the home organisation as written (for kinds; never written to a published table)."""
     x = pd.ExcelFile(EY.RAW / EY.COPS[cop])
     frames = []
     for sheet in x.sheet_names:
@@ -121,7 +122,8 @@ def load_cop(cop: str, m: EY.Matcher, bocc: dict) -> pd.DataFrame:
     d["cop"] = cop
     # organisation key (never written to a published table): lets eu_over_time split counts by organisation
     d["org_key"] = [CF.org_key(h, q) if b != "observer" else "" for h, q, b in zip(d["Home organization"], d.delegation, d.badge)]
-    return d[["cop", "badge", "sheet_group", "delegation", "label", "bocc", "name_hash", "org_key"]].reset_index(drop=True)
+    cols = ["cop", "badge", "sheet_group", "delegation", "label", "bocc", "name_hash", "org_key"]
+    return d[cols + (["Home organization"] if keep_home else [])].reset_index(drop=True)
 
 
 # --- tables --------------------------------------------------------------------------------------------
@@ -180,30 +182,43 @@ def ribbon(ax, x0, y0a, y0b, x1, y1a, y1b, colour, alpha):
     ax.add_patch(PathPatch(MPath(verts, codes), facecolor=colour, edgecolor="none", alpha=alpha, zorder=1))
 
 
-def alluvial(ax, nodes: pd.DataFrame, fl: pd.DataFrame, only_fossil: bool, gap: float, badges=None):
+def ribbon_style(label: str, cats: list[str], col: dict, all_coloured: bool) -> tuple[str, float]:
+    """Fossil labels in their colour; with a full palette (kind chart) every category in its own colour,
+    lighter; otherwise grey."""
+    if label in LABELS:
+        return col[label], 0.6
+    if all_coloured and label in cats:
+        return col[label], 0.4
+    return "#a6a6a6", 0.35
+
+
+def alluvial(ax, nodes: pd.DataFrame, fl: pd.DataFrame, only_fossil: bool, gap: float, badges=None,
+             cats: list[str] | None = None, colours: dict | None = None):
     """Columns are COPs; inside each, blocks by badge, and inside each badge the labels (fossil first, grey last).
     Ribbons join the same person in two consecutive lists, coloured by the label at the later list."""
     badges = badges or BADGES
-    order = [(b, l) for b in badges for l in LABELS + ([] if only_fossil else [GREY_L])]
+    cats = cats or LABELS + ([] if only_fossil else [GREY_L])     # categories inside a badge, top to bottom
+    col = colours or COLOUR
+    order = [(b, l) for b in badges for l in cats]
     pos, w = {}, 0.16
     for i, cop in enumerate(YEARS):
         y = 0
         for b in badges:
-            for l in LABELS + ([] if only_fossil else [GREY_L]):
+            for l in cats:
                 v = nodes.get((cop, b, l), 0)
                 pos[(cop, b, l)] = [y, y, y]             # bottom, out-cursor, in-cursor
                 if v:
-                    ax.add_patch(plt.Rectangle((i - w / 2, y), w, v, facecolor=COLOUR[l], edgecolor="white",
+                    ax.add_patch(plt.Rectangle((i - w / 2, y), w, v, facecolor=col[l], edgecolor="white",
                                                linewidth=0.4, zorder=3))
                 y += v
-            tot = sum(nodes.get((cop, b, l), 0) for l in LABELS + ([] if only_fossil else [GREY_L]))
+            tot = sum(nodes.get((cop, b, l), 0) for l in cats)
             ax.text(i + w / 2 + 0.02, y - tot / 2, f"{SHORTB[b]}\n{R.num(tot)}", fontsize=7.2, va="center",
                     color=R.MUTED, zorder=4, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1))
             y += gap
     for i, (c0, c1) in enumerate(zip(YEARS, YEARS[1:])):
         f = fl[(fl.cop_from == c0)]
         if only_fossil:
-            f = f[f.label_from.isin(LABELS) & f.label_to.isin(LABELS)]
+            f = f[f.label_from.isin(cats) & f.label_to.isin(cats)]
         f = f.assign(o0=[order.index((b, l)) for b, l in zip(f.badge_from, f.label_from)],
                      o1=[order.index((b, l)) for b, l in zip(f.badge_to, f.label_to)]).reset_index(drop=True)
         out, inn = {}, {}
@@ -216,7 +231,7 @@ def alluvial(ax, nodes: pd.DataFrame, fl: pd.DataFrame, only_fossil: bool, gap: 
         grey_first = f.assign(g=f.label_to.isin(LABELS)).sort_values("g")   # coloured ribbons on top
         for r in grey_first.itertuples():
             ribbon(ax, i + w / 2, out[r.Index], out[r.Index] + r.persons, i + 1 - w / 2, inn[r.Index],
-                   inn[r.Index] + r.persons, COLOUR[r.label_to] if r.label_to in LABELS else "#a6a6a6", 0.6 if r.label_to in LABELS else 0.35)
+                   inn[r.Index] + r.persons, *ribbon_style(r.label_to, cats, col, colours is not None))
     ax.set_xlim(-0.35, len(YEARS) - 0.45)
     ax.set_xticks(range(len(YEARS)))
     ax.set_xticklabels(YEARS, fontsize=9, fontweight="bold")

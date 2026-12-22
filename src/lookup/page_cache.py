@@ -16,7 +16,9 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
-STUDY = Path(__file__).resolve().parents[2]
+import layout
+
+STUDY = layout.STUDY
 PAGES = STUDY / "data" / "processed" / "pages"
 
 

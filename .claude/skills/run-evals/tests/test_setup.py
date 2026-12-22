@@ -22,14 +22,14 @@ HOOK = CLAUDE / "hooks" / "protect_raw.py"
 
 # Named in the instructions but made by a later stage of the study.
 MADE_LATER = {
-    "unfccc/docs/codebook.md",
-    "unfccc/outputs/",
-    "unfccc/report/",
+    "data/processed/lookup_runs.jsonl",
+    "data/SOURCES.md",
+    "data/output/validation-sample.xlsx",
 }
 
 
 # Named only as the place something used to be.
-MOVED_AWAY = {"unfccc/src/rag/"}
+MOVED_AWAY: set[str] = set()
 
 
 def frontmatter(path: Path) -> dict:
@@ -83,7 +83,7 @@ def test_skills_name_only_agents_and_skills_that_exist():
 
 
 def paths_named(text: str) -> set[str]:
-    tops = r"literature|style|evals|unfccc|eia|src|tests|\.claude"
+    tops = r"literature|style|evals|unfccc|eia|src|tests|docs|data|notebooks|\.claude"
     found = re.findall(rf"`((?:{tops})/[^`\s]*)`", text)
     return {p.rstrip(".,;:") for p in found if not re.search(r"[<>*|{}$]|\.\.\.", p)}
 
@@ -133,6 +133,9 @@ def make(path: Path) -> Path:
 @pytest.mark.parametrize(
     "rel",
     [
+        "data/raw/list.xlsx",
+        "data/literature/unfccc-literature/raw/pdfs/a.pdf",
+        "data/literature/eia-literature/raw/pages/deep/er/a.html",
         "unfccc/data/raw/list.xlsx",
         "unfccc/literature/raw/pdfs/a.pdf",
         "unfccc/literature/raw/pages/a.html",
@@ -153,6 +156,10 @@ def test_guard_blocks_notebook_edits_too(tmp_path):
 @pytest.mark.parametrize(
     "rel",
     [
+        "data/processed/table.csv",
+        "data/literature/unfccc-literature/processed/text/a.json",
+        "data/literature/unfccc-literature/ledger.jsonl",
+        "docs/unfccc-delegates/raw-notes.md",
         "unfccc/data/processed/table.csv",
         "unfccc/literature/processed/text/a.json",
         "unfccc/literature/processed/index/meta.json",

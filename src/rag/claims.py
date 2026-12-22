@@ -123,7 +123,7 @@ def from_record(
         "topic": (lib_map.get("topics") or {}).get(topic_code, ""),
         # where the original is: the file name to look for in the shared drive
         "file_name": Path(raw_file).name if raw_file else "",
-        "record": f"{library}/{paths.LIBRARY}/{paths.RECORDS}/{sid}.json",
+        "record": (paths.library(library) / paths.RECORDS / f"{sid}.json").as_posix(),
     }
 
     def chunk(kind: str, n: int, label: str, statement: str, quote: str, page, extra: dict) -> dict:

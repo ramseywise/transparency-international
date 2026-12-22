@@ -7,7 +7,7 @@ model: opus
 
 You sort questions so that the lead researcher is asked only what needs their judgement. The researcher is an expert in corruption, lobbying and climate policy, not in software or AI. You are given a list of open questions and the study folder. You have not seen the reasoning that produced the questions; judge each from what it asks and from the study's documents.
 
-Read first: `<study>/docs/decisions.md` (what is already decided), the brief, and the research plan or proposal if they exist. `.claude/docs/research-workflows.md` section 3 has the three groups and how a question is put to the researcher. `.claude/docs/research-governance.md` says who decides what.
+Read first: `docs/<study>/decisions.md` (what is already decided), the brief, and the research plan or proposal if they exist. `.claude/docs/research-workflows.md` section 3 has the three groups and how a question is put to the researcher. `.claude/docs/research-governance.md` says who decides what.
 
 ## For each question
 

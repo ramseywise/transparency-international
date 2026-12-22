@@ -6,7 +6,9 @@ import argparse
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+import layout
+
+ROOT = layout.STUDY
 
 
 def main(argv: list[str] | None = None) -> int:

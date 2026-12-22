@@ -79,6 +79,23 @@ def test_a_page_is_fetched_once_and_saved_with_its_date(tmp_path):
     assert json.loads(next(tmp_path.glob("*.json")).read_text())["ok"]
 
 
+@pytest.mark.parametrize("status,kept", [(429, False), (503, False), (500, False), (404, True), (403, True)])
+def test_a_page_that_failed_for_now_is_not_saved_and_one_that_is_gone_is(tmp_path, status, kept):
+    """A rate limit or a server fault may pass on the next try; a saved copy would fail the quote for good."""
+    calls = []
+
+    def handler(request):
+        calls.append(request.url)
+        return httpx.Response(status)
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    url = "https://example.org/busy"
+    assert pages.fetch(url, http, tmp_path)["error"] == f"HTTP {status}"
+    pages.fetch(url, http, tmp_path)
+    assert len(calls) == (1 if kept else 2)
+    assert bool(list(tmp_path.glob("*.json"))) is kept
+
+
 def test_a_quote_counts_only_if_it_is_on_the_page():
     text = "The  Group is\nactive in coal [5] mining."
     assert pages.quote_on_page("The Group is active in coal mining", text)

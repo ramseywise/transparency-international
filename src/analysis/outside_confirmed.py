@@ -25,10 +25,11 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
 from analysis import open_lookups as L
 from web.pages import _key, quote_on_page
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 DIR = ROOT / "data" / "processed" / "openai-enrichment"
 ACCEPTED_FILE = DIR / "accepted.json"
 PAGES = DIR / "pages"

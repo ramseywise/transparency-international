@@ -43,7 +43,9 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+import layout
+
+ROOT = layout.STUDY
 BASE = ROOT / "data" / "processed" / "draft-codebook"
 
 # (key, label): fossil-relevant first, then the other divisions, then what code cannot place.

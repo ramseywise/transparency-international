@@ -29,7 +29,9 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+import layout
+
+ROOT = layout.STUDY
 OUT = ROOT / "outputs" / "final"
 WORKBOOK = ROOT / "docs" / "COP31_chat_recovered_evidence_workbook.xlsx"
 SIMPLE = ROOT / "docs" / "COP31_simple_delegation_delegate_org_kind_energy_citation (1).csv"

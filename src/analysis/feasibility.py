@@ -25,7 +25,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-STUDY = Path(__file__).resolve().parents[2]
+import layout
+
+STUDY = layout.STUDY
 DERIVED = STUDY / "data" / "processed"
 FEAS = DERIVED / "feasibility"
 SCHEME = STUDY / "docs" / "old" / "feasibility-scheme-draft.md"

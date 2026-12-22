@@ -35,7 +35,7 @@ import pandas as pd
 
 import layout
 
-STUDY = Path(__file__).resolve().parents[2]
+STUDY = layout.STUDY
 DERIVED = STUDY / "data" / "processed"  # the folder was renamed from derived, 2026-11-25
 
 ORIGINAL = ["org_id", "canonical_name", "raw_spellings", "countries",

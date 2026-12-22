@@ -34,6 +34,7 @@ from pathlib import Path
 import pandas as pd
 
 import charts
+import layout
 from analysis.proposal_charts import BADGES, OUTPUT_DIR, SOURCE
 from analysis.proposal_numbers import DERIVED, _pair_ids
 from cleaning.orgs import is_acronym_like
@@ -55,7 +56,7 @@ __all__ = [
     "main",
 ]
 
-RAW_CSV = Path(__file__).resolve().parents[2] / "data" / "raw" / "unfcc-full-2026.csv"
+RAW_CSV = layout.STUDY / "data" / "raw" / "unfcc-full-2026.csv"
 
 # The form's six answers, as written in the file, with the short label used in charts.
 RELATION_OPTIONS: dict[str, str] = {

@@ -15,7 +15,7 @@ What a change touches:
 
     an agent file or its model       that agent's cases
     CLAUDE.md, run-evals, the cases  every case, three runs
-    classify skill, lookup prompts   evidence-finder, org-classifier
+    classify skill                   evidence-finder, org-classifier
     find-sources, literature-review  source-reader, citation-checker
     check-work skill                 citation-checker, numbers-checker, methods-reviewer
     chunk selection                  source-reader
@@ -49,14 +49,12 @@ SKILL_CASES = {
 EXTRA = {
     "src/rag/chunks.py": ["source-reader"],
 }
-PROMPTS = "unfccc/src/lookup/prompts"
 
 
 def tracked_files() -> list[Path]:
     files = sorted((ROOT / ".claude" / "agents").glob("*.md"))
     files += sorted((ROOT / ".claude" / "skills").glob("*/SKILL.md"))
     files += [ROOT / "CLAUDE.md"]
-    files += sorted(p for p in (ROOT / PROMPTS).glob("*") if p.is_file())
     files += [ROOT / p for p in EXTRA if (ROOT / p).exists()]
     return files
 
@@ -96,8 +94,6 @@ def cases_for(path: str) -> str | list[str]:
         return CASES.get(agent, [])
     if path.startswith(".claude/skills/"):
         return SKILL_CASES.get(Path(path).parent.name, [])
-    if path.startswith(PROMPTS + "/"):
-        return SKILL_CASES["classify"]
     return EXTRA.get(path, [])
 
 

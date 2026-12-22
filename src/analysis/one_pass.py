@@ -41,10 +41,10 @@ import pandas as pd
 
 import layout
 from analysis import name_rules as N
-from analysis.wave_save import parse
+from lookup.llm import parse
 from lookup import page_cache
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 DIR = ROOT / "data" / "processed" / "one-pass"
 RECORDS = DIR / "records"
 PAGES = page_cache.PAGES      # the study-wide cache; one-pass/pages was merged into it
@@ -195,18 +195,23 @@ def case_prompt(row: dict) -> str:
             f"delegation: {row['delegation']}")
 
 
+class NoAnswer(RuntimeError):
+    """The look-up produced no answer (a refusal, or a reply with no JSON). Not a finding: nothing is saved."""
+
+
 def lookup(row: dict, api, usage, model: str, system: str) -> dict:
-    """One look-up through the API. A refusal or a reply without JSON is saved as not identified."""
+    """One look-up through the API. A refusal or a reply without JSON raises NoAnswer: it is a failed
+    look-up, not "searched and not identified" (rule 4), so no record is written and the key runs again."""
     from lookup import llm
     msg, blocks = llm.call(api, usage, model=model, max_tokens=4000,
                            system=llm.cached_system(system), tools=API_TOOLS,
                            messages=[{"role": "user", "content": case_prompt(row)}])
     if msg.stop_reason == "refusal":
-        return {"identified": "no", "note": "the model refused this case"}
+        raise NoAnswer("the model refused this case")
     try:
         return llm.json_of(blocks)
     except ValueError:
-        return {"identified": "no", "note": "the reply held no JSON object"}
+        raise NoAnswer("the reply held no JSON object") from None
 
 
 def plan(entries: list, orgs: pd.DataFrame, records: Path = RECORDS,
@@ -346,7 +351,7 @@ def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:
         print(r["key"], r.get("error") or f"{r['fossil']} {r['renewable']} {r['check']}")
     entry = manifest(" ".join(["one_pass"] + argv), model, version, p, results,
                      usage.as_dict(), pages.today())
-    from lookup.run import append_jsonl
+    from lookup.llm import append_jsonl
     append_jsonl(RUNS, entry)
     print(f"saved {entry['saved']}, errors {entry['errors']}, quote on page "
           f"{entry['quote_on_page']}; ${entry['estimated_dollars']:.2f} "

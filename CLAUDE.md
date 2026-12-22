@@ -74,9 +74,10 @@ Start each by its own `subagent_type`, never as `general-purpose`, never with a 
 
 ## Technical notes
 
+- What can be run, in order, and whether its input is here: `uv run python -I -m pipeline list`; run one with `pipeline run <stage>`.
 - Python through `uv` only. Tests: `uv run pytest -q`. Study code from the workspace root: `PYTHONPATH=src uv run python -I -m analysis.<module>`.
 - Library: `uv run python -I -m rag crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|flow|check-quotes|openaccess|chunks|claims|weaviate`, from the workspace root; add `--library <study>`.
 - Never read `docs/unfccc-delegates/codebook.md` or `docs/unfccc-delegates/decisions-full-log.md` whole. Search them.
 - Charts: load the `dataviz` skill first.
 - Send a web search only what is needed to find the organisation.
-- More than 20 look-ups go through code, not helpers, when an API key is set: `analysis.one_pass run` or `python -m lookup`. A hook stops the 201st helper dispatch in a session. Keys in `data/processed/one-pass/held_keys.json` are never sent.
+- More than 20 look-ups go through code, not helpers, when an API key is set: `analysis.one_pass run`. A hook stops the 201st helper dispatch in a session. Keys in `data/processed/one-pass/held_keys.json` are never sent.

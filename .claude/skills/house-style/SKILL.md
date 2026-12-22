@@ -9,8 +9,8 @@ Output: `.claude/docs/house-style.md`, a short guide that every writing skill lo
 
 ## Steps
 
-1. **Choose the models.** List the TI publications in `<study>/literature/ledger.jsonl` that have extracted text. Group them by kind, because TI writes them differently: research reports and working papers (PDF), news and feature articles (web), policy positions. Ask the researcher which kind the next document should resemble, and whether any listed item is not a good model. At least three documents in total, and at least one of the target kind. If the library has fewer, say so and offer `/find-sources`.
-2. **Read the full text** of each from `<study>/literature/processed/text/<id>.json`. Do not work from search results or from memory of how TI writes.
+1. **Choose the models.** List the TI publications in `data/literature/<study>-literature/ledger.jsonl` that have extracted text. Group them by kind, because TI writes them differently: research reports and working papers (PDF), news and feature articles (web), policy positions. Ask the researcher which kind the next document should resemble, and whether any listed item is not a good model. At least three documents in total, and at least one of the target kind. If the library has fewer, say so and offer `/find-sources`.
+2. **Read the full text** of each from `data/literature/<study>-literature/processed/text/<id>.json`. Do not work from search results or from memory of how TI writes.
 3. **Record patterns, each with evidence.** A pattern goes in the guide only if it has a short verbatim example (under 25 words) with source id and page or paragraph, and appears in at least two documents. A pattern seen in one document is listed as "seen once". Cover:
    - **Structure:** the order of sections; how a report opens; where recommendations sit; how methodology and limitations are presented; length of summary.
    - **Voice and stance:** who is speaking ("we", "Transparency International", passive); how strong the claims are and how they are qualified; how companies and governments are named and criticised.

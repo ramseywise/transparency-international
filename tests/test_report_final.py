@@ -201,3 +201,11 @@ def test_delegation_profile_ranks_by_tier_1_and_2_and_adds_up_the_not_known_part
     assert (t.loc["B", "tier_1"], t.loc["B", "tier_2"], t.loc["B", "not_known"]) == (1, 1, 0)
     assert (t.loc["A", "business_open"], t.loc["A", "no_usable_organisation"], t.loc["A", "not_known"]) == (1, 1, 2)
     assert t.loc["A", "not_known_pct"] == 66.7
+
+
+def test_a_rebuild_replaces_only_the_charts_it_draws(tmp_path):
+    """Charts 13-15 are drawn by analysis.over_time: a rebuild of the report must not delete them."""
+    from analysis import report_final as R
+    for name in ("chart1_a.png", "chart12_b.png", "chart13_flow_over_time.png", "chart15_c.png", "notes.png"):
+        (tmp_path / name).write_text("x")
+    assert [p.name for p in R.own_charts(tmp_path)] == ["chart12_b.png", "chart1_a.png"]

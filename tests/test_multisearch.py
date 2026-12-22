@@ -19,7 +19,7 @@ def _doc(id_, text, title=None):
 
 def _library(base, study, docs, index=True):
     """A library at <base>/<study>/literature/ holding these (id, text) documents."""
-    lib = base / study / paths.LIBRARY
+    lib = paths.library(study, base)
     (lib / paths.TEXT).mkdir(parents=True)
     with open(lib / paths.LEDGER, "w") as fh:
         for id_, text in docs:
@@ -44,7 +44,7 @@ def base(tmp_path):
 
 
 def _folders(base, *names):
-    return {n: base / n / paths.LIBRARY for n in names}
+    return {n: paths.library(n, base) for n in names}
 
 
 def test_interleave_takes_the_best_of_each_library_first_in_name_order():
@@ -80,7 +80,7 @@ def test_a_library_without_an_index_is_named_and_the_others_are_still_searched(b
 
 
 def test_a_broken_index_is_reported_not_raised(base):
-    (base / "beta" / paths.LIBRARY / paths.PASSAGES).write_text("half written")
+    (paths.library("beta", base) / paths.PASSAGES).write_text("half written")
     out = multisearch.search_libraries("climate", _folders(base, "alpha", "beta"))
     assert out["searched"] == ["alpha"] and "beta" in out["not_searched"]
 
@@ -187,6 +187,6 @@ def _write_vectors(base, *studies):
     import pandas as pd
 
     for study in studies:
-        lib = base / study / paths.LIBRARY
+        lib = paths.library(study, base)
         n = len(pd.read_parquet(lib / paths.PASSAGES))
         np.save(lib / paths.VECTORS, np.zeros((n, 4)))

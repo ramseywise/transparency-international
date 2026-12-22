@@ -13,7 +13,9 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+import layout
+
+ROOT = layout.STUDY
 AGENTS = ROOT / ".claude" / "agents"
 MODEL_IDS = {"sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5", "opus": "claude-opus-5-5"}
 # Dollars per million tokens: input, output, cache read, cache write (5-minute).
@@ -155,3 +157,22 @@ def run_batch(client, usage: Usage, requests: dict[str, dict], poll: float = 30.
             usage.add(requests[r.custom_id]["model"], msg.usage, batch=True)
             out[r.custom_id] = msg
     return out
+
+
+FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.S)
+
+
+def parse(text: str) -> dict:
+    """The JSON object in a reply given as plain text (a helper's or a model's)."""
+    t = FENCE.sub("", text.strip())
+    start, end = t.find("{"), t.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object in the reply")
+    return json.loads(t[start : end + 1])
+
+
+def append_jsonl(path: Path, rec: dict) -> None:
+    """Add one record as one line to a log file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")

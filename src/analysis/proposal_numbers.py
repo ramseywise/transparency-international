@@ -45,6 +45,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
 from analysis.sampling import expected_margin_of_error
 from analysis.stats import wilson_interval
 from cleaning.orgs import is_acronym_like
@@ -89,7 +90,7 @@ SIZES = (20, 30, 50)
 OBSERVED_ACCURACY = 0.90  # the threshold proposed for the main categories
 _VERY_LARGE = 10**9  # stands for "group much larger than the sample"
 
-_ROOT = Path(__file__).resolve().parents[2]
+_ROOT = layout.STUDY
 DERIVED = _ROOT / "data" / "processed"
 OUTPUT = _ROOT / "outputs" / "proposal_v2_numbers.csv"
 
@@ -379,7 +380,9 @@ def sample_design_numbers(sizes: tuple[int, ...] = SIZES) -> list[dict]:
 
 def build_table(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFrame) -> pd.DataFrame:
     """All figures in one long table: section, measure, value, note."""
-    from analysis.organisation_signals import signal_numbers  # imported here: that module imports this one
+    from analysis.organisation_signals import (
+        signal_numbers,  # imported here: that module imports this one
+    )
 
     rows = (
         merge_numbers(orgs, merges)

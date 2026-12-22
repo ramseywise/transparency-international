@@ -1,6 +1,7 @@
 """Offline tests for the pure parts of rag.fetch. No network."""
 
 import json
+from pathlib import Path
 
 from rag import paths
 from rag.fetch import Fetched, Fetcher, Robots, has_secret, normalise_url, redact_url
@@ -153,6 +154,23 @@ def test_existing_returns_latest_logged_download_whose_file_exists(tmp_path):
         # fetch() on a known id returns the earlier file and touches no network
         again = f.fetch("https://example.org/a", "a")
         assert again.ok and "already downloaded" in again.note
+    finally:
+        f.close()
+
+
+def test_existing_gives_the_current_path_of_a_download_logged_before_the_library_moved(tmp_path):
+    # 2026-12-22: the log kept "unfccc/literature/raw/..." paths; fetch then failed to open them
+    f = Fetcher(tmp_path, delay=0)
+    try:
+        page = tmp_path / paths.PAGES / "Q1" / "a.html"
+        page.parent.mkdir(parents=True)
+        page.write_text("<html></html>")
+        old = Path("old-study", "literature", *page.relative_to(tmp_path).parts)
+        rec = dict(id="a", url="u", final_url="u", status=200, kind="html", content_type="text/html",
+                   path=str(old), sha256="x", bytes=13, retrieved="2026-01-01", note="")
+        f.log_path.write_text(json.dumps(rec) + "\n")
+        got = f.existing("a")
+        assert got is not None and Path(got.path) == page and Path(got.path).exists()
     finally:
         f.close()
 

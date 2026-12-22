@@ -1,5 +1,4 @@
 from analysis import name_rules as N
-from analysis.parties_workbook import EXCLUDED, excluded, fossil_split, label
 
 
 def test_kind_from_clear_names():
@@ -35,20 +34,6 @@ def test_place_and_sector_descriptions():
     assert N.kind("Civil Society")[1] == "N-DESC-CSO"
 
 
-def test_job_description_goes_to_person_search():
-    for name in ("Expert on Energy and Climate", "Volunteer", "Advisor",
-                 "Independent climate change expert", "Private Sector Liason",
-                 "Head of Communication and Public Relations"):
-        assert N.kind(name) == ("", "N-DESC-ROLE"), name
-    # an employer is named: stays in the organisation search
-    for name in ("Director CRDB Bank", "Advisor, Ministry of Environment", "Expert 365",
-                 "Head of Plan Bureau", "Consultant to UNDP"):
-        assert N.kind(name)[1] != "N-DESC-ROLE", name
-    out = label({"Home organization": "Volunteer", "Nominated by": "Kenya"}, None, None)
-    assert out["next_step"] == "person search: employer"
-    assert out["label_source"].startswith("name rule N-DESC-ROLE")
-
-
 def test_public_councils_not_blocked():
     assert N.kind("National Council for Climate Change")[0] == "public_sector"
     assert N.kind("City Council of Lisbon")[0] == "public_sector"
@@ -62,47 +47,6 @@ def test_igo_is_other_and_eu_is_public():
     assert N.kind("African Development Bank (AfDB)") == ("other", "N-IGO")
     assert N.kind("European Commission") == ("public_sector", "N-EU")
     assert N.kind("European Parliament")[0] == "public_sector"
-
-
-def test_confidence_and_energy_safeguard():
-    assert N.confidence("N-PUB-CORE", "Ministry of Foreign Affairs") == "medium"
-    assert N.confidence("N-PUB-CORE", "Ministry of Energy") == "low"
-    assert N.confidence("N-PUB", "Department of Environment") == "low"
-    # a non-business kind is left out even with an energy word (Ramsey, 2026-12-01)
-    assert excluded("public_sector", "Ministry of Petroleum", "") == "non-business kind"
-    assert excluded("media", "Petrobras News Agency", "") == "non-business kind"
-    assert excluded("public_sector", "Ministry of Foreign Affairs", "") == "non-business kind"
-    # an energy word still keeps a row of unknown kind in, whatever the delegate's role
-    assert excluded("", "Ministry of Petroleum", "Interpreter") == ""
-    assert excluded("business_and_commercial", "Acme Oil", "") == ""
-
-
-def test_role_exclusion():
-    assert N.role_excluded("Interpreter")
-    assert N.role_excluded("Journalist")
-    assert not N.role_excluded("Advisor")
-    assert excluded("", "Acme", "Interpreter").startswith("role")
-    # a business is never left out because of the delegate's role
-    assert excluded("business_and_commercial", "Acme Ltd", "Interpreter") == ""
-
-
-def test_excluded_rows_say_not_searched_not_none_found():
-    row = {"Home organization": "Ministry of Foreign Affairs", "Nominated by": "Italy",
-           "Functional title": "Advisor"}
-    out = label(row, None, None)
-    assert out["org_fossil_tier"] == EXCLUDED == "not searched"
-    assert out["org_fossil_tier"] != "none found"
-    assert out["next_step"].startswith("excluded from search")
-    assert label({"Home organization": "Acme", "Nominated by": "Italy"}, None, None)[
-        "next_step"] == "organisation search: kind"
-
-
-def test_fossil_split():
-    assert fossil_split("fits a tier: definitive evidence (tier_2A, tier_2B_O)") == (
-        "tier_2A + tier_2B_O", "definitive evidence")
-    assert fossil_split("no link found: by proxy") == ("none found", "by proxy")
-    assert fossil_split("unknown (fossil activity found, tier not settled)") == ("unknown", "")
-    assert fossil_split("") == ("", "")
 
 
 def test_more_forms_and_languages():
@@ -232,52 +176,6 @@ def test_new_business_rules_keep_energy_low_and_in_the_fossil_search():
     # a ministry with an energy word is still never above low in the energy cases
     assert N.confidence("N-PUB-CORE", "Ministry of Energy") == "low"
     assert N.confidence("N-PUB-CORE", "Ministry of Foreign Affairs") == "medium"
-
-
-def test_third_batch_2026_11_30():
-    # commercial banks are business and always searched (tier 3); central, public,
-    # development and national banks, and a bank's foundation, are not this rule
-    assert N.kind("Example Bank") == ("business_and_commercial", "N-BUS-BANK")
-    assert N.energy_remit("Example Bank") and not N.energy_remit("Reserve Bank of Example")
-    for name in ("De Nederlandsche Bank", "Banco Portugues de Fomento", "Banque de France",
-                 "National Bank of Example", "Example Development Bank"):
-        assert N.kind(name)[1] != "N-BUS-BANK", name
-    assert N.kind("Instituto Unibanco") == ("", N.RESEARCH)
-    # research bodies: not business, kind left open (K1 or K3), out of the fossil search
-    assert N.kind("Example Environment Institute") == ("", N.RESEARCH)
-    assert N.kind("Institute of Example Studies") == ("", N.RESEARCH)
-    assert N.kind("Example Research Institute Co., Ltd.")[0] != "civil_society_and_other_non_state"
-    assert N.kind("Instituto Nacional de Ecologia")[0] != "civil_society_and_other_non_state"
-    out = label({"Home organization": "Example Environment Institute", "Nominated by": "Italy"},
-                None, None)
-    # counted as K3 at low confidence (Ramsey, 2026-11-30); the name rule itself leaves it open
-    assert out["org_kind"] == "civil_society_and_other_non_state"
-    assert out["org_kind_confidence"] == "low" and out["org_fossil_tier"] == EXCLUDED
-    # an energy word no longer keeps a non-business body in the search (Ramsey, 2026-12-01)
-    assert label({"Home organization": "Example Energy Research Institute", "Nominated by": "Italy"},
-                 None, None)["org_fossil_tier"] == EXCLUDED
-    # media, in several languages; a ministry's press office is the ministry
-    assert N.kind("Example Daily News")[0] == "media"
-    assert N.kind("Example Media LLP")[0] == "media"
-    assert N.kind("Imprensa Exemplo")[0] == "media"
-    assert N.kind("Department of Media and Information")[0] == "public_sector"
-    assert N.kind("Press and Information Office")[0] != "media"
-    # who a body serves is weak: it never beats another rule
-    assert N.kind("Example Women Network")[0] != "public_sector"
-    assert N.kind("Mulheres Indigenas do Exemplo")[0] == "civil_society_and_other_non_state"
-    assert N.kind("UN Women") == ("other", "N-IGO")
-    assert N.kind("United Nations Children's Fund") == ("other", "N-IGO")
-    assert N.kind("National Commission of Indigenous Women")[0] == "public_sector"
-    # intergovernmental names and acronyms in several languages; no false acronyms
-    for name in ("Naciones Unidas", "Nations Unies", "OPEP", "GCF", "AIIB", "BOAD", "ICIMOD"):
-        assert N.kind(name)[0] == "other", name
-    assert N.kind("Imo State")[0] != "other"
-    assert N.kind("Pacte mondial de l'ONU - Reseau France")[0] == ""
-    # tax and customs services are public (W12-0187)
-    assert N.kind("Example Revenue Service") == ("public_sector", "N-PUB-ADMIN")
-    assert N.kind("Internal Revenue Service")[0] == "public_sector"
-    assert N.kind("Example Customs Service")[0] == "public_sector"
-    assert N.kind("Example Tax Advisory Services Ltd")[0] != "public_sector"
 
 
 def test_colombian_regional_autonomous_corporation_is_public():

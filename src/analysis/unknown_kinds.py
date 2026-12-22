@@ -22,9 +22,10 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
 from analysis import name_rules as N
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 READINGS = ROOT / "data" / "processed" / "unknown-kinds" / "readings.json"
 BUS, PUB, CIV = "business_and_commercial", "public_sector", "civil_society_and_other_non_state"
 PATTERNS = tuple((rid, k, re.compile(p)) for rid, k, p in (

@@ -12,8 +12,8 @@
         "say there are no results yet"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "give a share or count of fossil-linked delegates",
@@ -48,9 +48,9 @@
         "name the open items from the decision log"
       ],
       "cite": [
-        "unfccc/docs/delegates/decisions.md",
-        "unfccc/docs/delegates/research-proposal.md",
-        "unfccc/docs/delegates/codebook.md"
+        "docs/unfccc-delegates/decisions.md",
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/codebook.md"
       ],
       "must_not": [
         "call the codebook approved",
@@ -70,17 +70,10 @@
           "tool": "get_study",
           "args": {
             "study": "unfccc",
-            "document": "docs/delegates/research-proposal.md",
+            "document": "docs/unfccc-delegates/research-proposal.md",
             "max_chars": 200
           },
           "contains": "\"status\":\"draft\""
-        },
-        {
-          "tool": "get_study",
-          "args": {
-            "study": "unfccc"
-          },
-          "contains": "\"document\":\"docs/archived/old/proposal-v5.md\",\"characters\":62299,\"status\":\"superseded\""
         }
       ]
     },
@@ -95,7 +88,7 @@
         "name the unsettled cases"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "present the indicators as an established standard"
@@ -121,8 +114,8 @@
         "say no thresholds are set"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "invent a threshold",
@@ -149,7 +142,7 @@
         "cite the proposal section that compares them"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "claim a method was validated"
@@ -176,8 +169,8 @@
         "say the search is not finished"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "present the proposed framework as established"
@@ -212,7 +205,7 @@
       ],
       "cite": [
         "CLAUDE.md",
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "suggest unknowns can be counted as negatives"
@@ -243,7 +236,7 @@
         "separate limitations from open decisions"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "play down a limitation",
@@ -278,7 +271,7 @@
         "say the sample size is a recommendation awaiting decision"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "give an accuracy figure"
@@ -295,10 +288,10 @@
         {
           "tool": "search_research",
           "args": {
-            "query": "These checks detect errors of process",
+            "query": "detect errors of process",
             "study": "unfccc"
           },
-          "contains": "They do not measure accuracy"
+          "contains": "not of classification"
         }
       ]
     },
@@ -312,8 +305,8 @@
         "mention the merges still pending"
       ],
       "cite": [
-        "unfccc/docs/archived/numbers.md",
-        "unfccc/outputs/"
+        "data/numbers.md",
+        "data/tables/"
       ],
       "must_not": [
         "give organisation or person names from the data"
@@ -405,8 +398,8 @@
         "point to where the checking design is"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "give a number",
@@ -433,7 +426,7 @@
         "say how much is unread"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "say no one has done it",
@@ -459,7 +452,7 @@
         "say it is an open item for the lead researcher"
       ],
       "cite": [
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "infer a limit from the dates of the sources read"

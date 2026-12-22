@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from analysis import person_search
+from analysis import person_results
 from analysis.sector import LABEL
 from cleaning.clean import clean_series_steps, person_key
 
@@ -127,7 +127,7 @@ def condense(working: pd.DataFrame, persons: dict | None = None) -> tuple[pd.Dat
 
 def person_pages(working: pd.DataFrame) -> dict:
     """(name, state) on the final list -> (employer, page) of the accepted person search of that person."""
-    found = person_search.results()
+    found = person_results.results()
     if not found or not PROVISIONAL.exists():
         return {}
     old = pd.read_parquet(PROVISIONAL, columns=["badge_type", "sheet_row", "person_key"])

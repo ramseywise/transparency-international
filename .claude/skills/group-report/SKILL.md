@@ -5,12 +5,12 @@ description: Redraw sections 5.3-5.7 of the COP31 insights report (kind of body,
 
 # Report sections 5.3-5.7 for one group
 
-The report's charts are written by `unfccc/src/analysis/report_final.py` from `unfccc/data/processed/delegates.csv`. This skill runs the same tables on the group's delegates only, through `unfccc/src/analysis/group_report.py`. Nothing is redefined: a group's count is the report's count restricted to the group (a test holds this).
+The report's charts are written by `src/analysis/report_final.py` from `data/processed/delegates.csv`. This skill runs the same tables on the group's delegates only, through `src/analysis/group_report.py`. Nothing is redefined: a group's count is the report's count restricted to the group (a test holds this).
 
 ## Steps
 
-1. **Name the group.** A negotiating group from `unfccc/literature/processed/tables/blocs-2026-12-09.csv` (G-77 and China, African Group, LDC, LLDC, AOSIS, CfRN, Arab Group, ALBA, AILAC, Group SUR, BASIC, Mountain Group, EIG, Umbrella Group, EU), or a list of delegations spelled as in `delegates.csv` (the `state` column). A list the researcher draws up is a research decision: confirm it with them before running, and say which delegations it holds.
-2. **Run it** from `unfccc/`:
+1. **Name the group.** A negotiating group from `data/literature/unfccc-literature/processed/tables/blocs-2026-12-09.csv` (G-77 and China, African Group, LDC, LLDC, AOSIS, CfRN, Arab Group, ALBA, AILAC, Group SUR, BASIC, Mountain Group, EIG, Umbrella Group, EU), or a list of delegations spelled as in `delegates.csv` (the `state` column). A list the researcher draws up is a research decision: confirm it with them before running, and say which delegations it holds.
+2. **Run it** from the workspace root:
    - `uv run python -I src/analysis/group_report.py --group EU`
    - `uv run python -I src/analysis/group_report.py --delegations "Brazil;India;China;South Africa" --name basic-check`
    A misspelt delegation or an unknown group stops the run.
@@ -19,7 +19,7 @@ The report's charts are written by `unfccc/src/analysis/report_final.py` from `u
 
 ## What it writes
 
-`unfccc/docs/delegates/groups/<group>/`, overwritten at each run:
+`data/output/groups/<group>/`, overwritten at each run:
 
 | File | Report section | What changes for a group |
 |---|---|---|

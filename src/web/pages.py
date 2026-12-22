@@ -100,6 +100,17 @@ def json_text(value) -> str:
     return "\n".join(lines)
 
 
+RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
+
+
+def retryable(error: str | None) -> bool:
+    """A failure that may pass on another try (the network, a rate limit, a server fault). Such a page
+    is never saved: a saved copy would turn one busy minute into "the quote is not on the page" for good."""
+    if error == "network":
+        return True
+    return bool(error) and error.startswith("HTTP ") and error[5:].isdigit() and int(error[5:]) in RETRY_STATUS
+
+
 def fetch(url: str, client: httpx.Client, cache: Path | None = None) -> dict:
     """The page at `url` as {url, final_url, kind, title, text, fetched, ok, error}.
 
@@ -109,7 +120,7 @@ def fetch(url: str, client: httpx.Client, cache: Path | None = None) -> dict:
         if path.exists():
             return json.loads(path.read_text())
     page = _fetch(url, client)
-    if cache is not None and (page["ok"] or page["error"] != "network"):
+    if cache is not None and (page["ok"] or not retryable(page["error"])):
         cache.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(page, ensure_ascii=False))
     return page

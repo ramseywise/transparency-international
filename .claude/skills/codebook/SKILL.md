@@ -9,11 +9,11 @@ The codebook is the single place that says what each label means and how to deci
 
 ## Input
 
-`<study>/docs/literature-review.md`. If it does not exist, stop and say the review comes first. The brief's own definitions are the starting point, not the codebook.
+`docs/<study>/literature-review.md`. If it does not exist, stop and say the review comes first. The brief's own definitions are the starting point, not the codebook.
 
 ## What it contains
 
-Write `<study>/docs/codebook.md`:
+Write `docs/<study>/codebook.md`:
 
 1. **Label scheme.** Each field and its allowed values.
 2. **For each category:**
@@ -31,7 +31,7 @@ Write `<study>/docs/codebook.md`:
    Adjust the wording to the study, but keep it about evidence, never about how sure the model feels.
 6. **Reasons for "unknown":** blank; generic text; not an organisation; could be several entities; nothing found; sources conflict; found but not covered by the codebook.
 7. **Version and change log.**
-8. **Labels for the script**: under a heading with exactly that name, one fenced `json` block that repeats, for code, what the prose says: `version`, `label_field` (the main label), `fields` (each field and its allowed values, with `unknown` allowed for the main label), `rules` (the rule numbers), `negative_labels` (the "no link" values, which need evidence of a confirmed negative), `confidence_by_level` (for each level of evidence and lookup status, the confidence), `status_by_confidence` and `unknown_reasons`. The look-up script refuses to run without it; `<study>/src/lookup/codebook.py` shows the format. It must agree with the prose: when one changes, the other changes in the same version.
+8. **Labels for the script**: under a heading with exactly that name, one fenced `json` block that repeats, for code, what the prose says: `version`, `label_field` (the main label), `fields` (each field and its allowed values, with `unknown` allowed for the main label), `rules` (the rule numbers), `negative_labels` (the "no link" values, which need evidence of a confirmed negative), `confidence_by_level` (for each level of evidence and lookup status, the confidence), `status_by_confidence` and `unknown_reasons`. The look-up script refuses to run without it; `src/lookup/codebook.py` shows the format. It must agree with the prose: when one changes, the other changes in the same version.
 
 ## Steps
 

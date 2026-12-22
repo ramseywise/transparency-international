@@ -21,10 +21,11 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
 from analysis import name_rules as N
 from analysis import one_pass as OP
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 EXT = ROOT / "data" / "processed" / "external-findings"
 W17_INPUTS = ROOT / "data" / "processed" / "draft-codebook" / "wave17" / "inputs.json"
 RULED = ROOT / "data" / "processed" / "unknown-kinds" / "readings.json"

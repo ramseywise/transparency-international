@@ -1,7 +1,6 @@
 """Gap filling from held evidence: spellings, held kinds, sectors."""
 import pandas as pd
 
-from analysis import final_charts as C
 from analysis import gap_fill as GF
 from analysis import search_lists as SL
 
@@ -58,17 +57,6 @@ def test_name_sector_sits_beside_and_leaves_sector_final():
     got = GF.sectors(businesses())
     assert got.at[0, "sector_final"] == "unknown"
     assert (got.at[0, "sector_inferred"], got.at[0, "sector_inferred_from"]) == ("64-66", GF.SECTOR_NAME)
-
-
-def test_a_sector_from_a_name_never_moves_a_fossil_category():
-    t = GF.sectors(businesses()).assign(
-        fossil_final="unknown", renewable_final="unknown", org_fossil_proposed=pd.NA,
-        org_fossil_result="unknown", counted_once=True, delegation="X",
-        org_fossil_tiers="", org_unknown_settle="")
-    plain = t.assign(sector_inferred=pd.NA, sector_inferred_from="")
-    got, base = C.business_frame(t), C.business_frame(plain)
-    assert list(got["energy"]) == list(base["energy"])
-    assert list(got["sg"]) == ["finance"] and not got["sg_from_tier"].any()
 
 
 def test_counted_kinds_stay_in_the_search_lists():

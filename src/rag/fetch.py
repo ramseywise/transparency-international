@@ -194,14 +194,15 @@ class Fetcher:
         return self._robots[origin]
 
     def existing(self, id: str) -> Fetched | None:
-        """The earlier download of this id, if there is one."""
+        """The earlier download of this id, if there is one, with its path as it is now on disk
+        (a path logged before the library moved is not opened as logged)."""
         if not self.log_path.exists():
             return None
         found = None
         for line in self.log_path.read_text().splitlines():
             rec = json.loads(line)
-            if rec["id"] == id and rec.get("path") and Path(rec["path"]).exists():
-                found = rec
+            if rec["id"] == id and rec.get("path") and paths.on_disk(rec["path"], self.root).exists():
+                found = rec | {"path": str(paths.on_disk(rec["path"], self.root))}
         return Fetched(**found) if found else None
 
     def held(self, url: str | None = None, sha256: str | None = None, not_id: str | None = None) -> dict | None:
@@ -214,7 +215,7 @@ class Fetcher:
             rec = json.loads(line)
             if rec["id"] == not_id or not rec.get("path") or rec.get("duplicate_of"):
                 continue
-            if not Path(rec["path"]).exists():
+            if not paths.on_disk(rec["path"], self.root).exists():
                 continue
             if sha256 and rec.get("sha256") == sha256:
                 return rec

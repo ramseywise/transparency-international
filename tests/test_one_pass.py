@@ -2,8 +2,6 @@ import json
 
 import pandas as pd
 
-from analysis import final_charts as FC
-from analysis import final_dataset as F
 from analysis import one_pass as OP
 
 
@@ -12,7 +10,7 @@ def orgs():
         "delegation": ["A", "A", "B", "B", "B"],
         "organisation": ["Gas Co", "Small Co", "Ministry", "Wind Co", "Known Co"],
         "delegates": ["5", "1", "9", "3", "7"],
-        "kind_final": [F.BUSINESS, F.BUSINESS, "public_sector", F.BUSINESS, F.BUSINESS],
+        "kind_final": ["business_and_commercial", "business_and_commercial", "public_sector", "business_and_commercial", "business_and_commercial"],
         "fossil_final": ["unknown", "unknown", "", "unknown", "tier: tier_1"]})
 
 
@@ -30,7 +28,7 @@ def test_queue_leaves_out_banks_and_consultancies_that_a_search_cannot_settle():
 
 def test_clean_gives_no_claim_without_a_quote_or_an_identity():
     full = {"identified": "yes", "fossil": "tier_1", "renewable": "yes", "url": "https://x.org",
-            "quote": "produces oil", "kind": F.BUSINESS, "sector": "oil"}
+            "quote": "produces oil", "kind": "business_and_commercial", "sector": "oil"}
     assert OP.clean(full)["fossil"] == "tier_1"
     assert OP.clean(full | {"quote": ""})["fossil"] == "unknown"
     assert OP.clean(full | {"identified": "no"})["renewable"] == "unknown"
@@ -43,7 +41,7 @@ def test_save_checks_the_quote_on_the_page(tmp_path, monkeypatch):
         "ok": url != "https://down.org", "text": "We produce oil and gas in three countries."})
     row = {"key": "k1", "delegation": "A", "organisation": "Gas Co"}
     reply = {"identified": "yes", "fossil": "tier_1", "renewable": "no", "url": "https://x.org",
-             "quote": "produce oil and gas", "kind": F.BUSINESS, "sector": "oil and gas"}
+             "quote": "produce oil and gas", "kind": "business_and_commercial", "sector": "oil and gas"}
     out = OP.save(row, reply, "sonnet", "0.22", None, tmp_path, None, "2026-12-03")
     assert out["check"] == OP.ON_PAGE and out["model"] == "sonnet"
     assert json.loads((tmp_path / "k1.json").read_text())["codebook_version"] == "0.22"
@@ -51,32 +49,6 @@ def test_save_checks_the_quote_on_the_page(tmp_path, monkeypatch):
                    tmp_path, None, "2026-12-03")["check"] == OP.NOT_ON_PAGE
     assert OP.save(row, reply | {"url": "https://down.org"}, "sonnet", "0.22", None, tmp_path,
                    None, "2026-12-03")["check"] == OP.NOT_OPENED
-
-
-def test_columns_and_fill_use_only_checked_records_and_only_gaps(tmp_path):
-    o = orgs()
-    for name, dlg, check, fossil in (("Gas Co", "A", OP.ON_PAGE, "tier_1"),
-                                     ("Wind Co", "B", OP.NOT_ON_PAGE, "tier_2"),
-                                     ("Known Co", "B", OP.ON_PAGE, "none_found")):
-        k = OP.key(dlg, name)
-        (tmp_path / f"{k}.json").write_text(json.dumps({
-            "kind": F.BUSINESS, "sector": "x", "fossil": fossil, "renewable": "yes",
-            "url": "https://x.org", "quote": "q", "check": check}))
-    t = F.with_one_pass(OP.columns(o, tmp_path))
-    assert t["fossil_final"].tolist() == ["one pass: tier_1", "unknown", "", "unknown",
-                                          "tier: tier_1"]        # ours stays; unchecked unused
-    assert t["org_onepass_fossil"].tolist() == ["tier_1", "", "", "", "none_found"]
-    assert OP.columns(o, tmp_path / "none")["org_onepass_check"].eq("").all()
-
-
-def test_renewable_and_chart_category_from_one_pass():
-    d = pd.DataFrame({"kind_final": [F.BUSINESS] * 2, "case": ["", "W1-1"],
-                      "org_renewable_signal": ["", "2B-S only (solar)"],
-                      "org_onepass_renewable": ["yes", "yes"]})
-    assert F.renewable_final(d).tolist() == [F.OP_RENEWABLE, "renewables named"]
-    assert FC.outside_cat("evidence not enough", "one pass: tier_2") == "tier 2"
-    assert FC.outside_cat("evidence not enough", "one pass: none found") == "none found"
-    assert FC.outside_cat("tier 1", "one pass: none found") == "tier 1"
 
 
 def test_held_for_review():
@@ -113,14 +85,16 @@ def test_run_saves_checked_records_and_never_sends_a_held_or_saved_key(tmp_path,
     rows = [{"key": k, "delegation": "A", "organisation": k} for k in ("k1", "k2", "k3", "k4")]
     (tmp_path / "k3.json").write_text("{}")                                   # already saved
     api = _Api({"k1": {"identified": "yes", "fossil": "tier_1", "renewable": "no",
-                       "url": "https://x.org", "quote": "produce oil and gas", "kind": F.BUSINESS},
+                       "url": "https://x.org", "quote": "produce oil and gas", "kind": "business_and_commercial"},
                 "k4": _Msg("", "refusal")})
     out = OP.run(rows, api, None, llm.Usage(), "claude-sonnet-5-5", "0.22", tmp_path, None,
                  held={"k2"}, workers=1)
     sent = [p["messages"][0]["content"] for p in api.sent]
     assert [s.split("\n")[0] for s in sent] == ["case: k1", "case: k4"]      # not k2, not k3
     assert out[0]["check"] == OP.ON_PAGE and out[0]["client"] == "Anthropic API"
-    assert out[1]["identified"] == "no" and "refused" in out[1]["note"]
+    # a refusal is a failed look-up, not a negative: nothing saved, so the key runs again
+    assert out[1] == {"key": "k4", "error": "NoAnswer: the model refused this case"}
+    assert not (tmp_path / "k4.json").exists()
     assert api.sent[0]["tools"] == OP.API_TOOLS and api.sent[0]["model"] == "claude-sonnet-5-5"
     assert "Never search for or return a person's name" in api.sent[0]["system"][0]["text"]
 

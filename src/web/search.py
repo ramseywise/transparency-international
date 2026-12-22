@@ -19,10 +19,12 @@ from pathlib import Path
 
 import httpx
 
+import layout
+
 from .pages import today
 
 TAVILY = "https://api.tavily.com"
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 KEY_RE = re.compile(r"""^\s*TAVILY_API_KEY\s*=\s*["']?([^"'\s]+)""", re.M)
 OUT_OF_CREDITS = {432, 433}
 MAX_RESULTS = 5

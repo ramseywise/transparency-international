@@ -141,7 +141,7 @@ def run_batch(argv: list[str]) -> None:
         raise SystemExit("ANTHROPIC_API_KEY is not set: nothing was sent.")
     import httpx
     from lookup import llm
-    from lookup.run import append_jsonl
+    from lookup.llm import append_jsonl
     from web import pages
     model, version, usage = llm.agent_model("org-lookup"), OP.codebook_version(), llm.Usage()
     with httpx.Client(headers={"User-Agent": pages.USER_AGENT}, timeout=30, follow_redirects=True) as http:
@@ -160,7 +160,7 @@ def queued() -> dict:
 def save_replies(lines: list[str], model: str, http, rows: dict, held: set, records: Path = OP.RECORDS,
                  cache: Path | None = OP.PAGES) -> list[dict]:
     """Save helper replies for queued keys only; a reply for an unknown or held key is refused."""
-    from analysis.wave_save import parse
+    from lookup.llm import parse
     out = []
     for line in filter(str.strip, lines):
         reply = parse(line)

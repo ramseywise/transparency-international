@@ -132,7 +132,7 @@ def cmd_extract(a) -> None:
     ledger = Ledger(root)
     rows = [r for r in ledger.rows if r.get("file") and (not a.ids or r["id"] in a.ids)]
     for r in rows:
-        doc = crawl_mod.process(r["id"], r["file"], r["doi_or_url"], root, ledger)
+        doc = crawl_mod.process(r["id"], str(paths.on_disk(r["file"], root)), r["doi_or_url"], root, ledger)
         print(f"  {r['id']}: {doc['counts']}")
     ledger.save()
 

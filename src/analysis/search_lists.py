@@ -20,14 +20,15 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
 from analysis import name_rules as N
 from analysis import not_a_body as NB
 from analysis import one_pass as OP
 from analysis import outside_kinds as OK
-from analysis import person_search as PS
+from analysis import person_results as PS
 from analysis import unknown_kinds as UK
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 SRC = ROOT / "outputs" / "final" / "delegates_with_names_PROVISIONAL.csv"
 OUT = ROOT / "outputs" / "search-lists"
 QUEUE = ROOT / "data" / "processed" / "unknown-kinds" / "fossil_queue.json"

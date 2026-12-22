@@ -22,7 +22,7 @@ The assistant proposes. It does not decide a research question by building somet
 
 ## What an approval record holds
 
-Every approval is a row in `<study>/docs/decisions.md`:
+Every approval is a row in `docs/<study>/decisions.md`:
 
 - the date;
 - what was approved, with the **exact version** of the document (its version label or file name and date);

@@ -28,6 +28,7 @@ from pathlib import Path
 import pandas as pd
 
 import charts
+import layout
 from analysis.proposal_numbers import DERIVED, _pair_ids
 from cleaning.orgs import is_acronym_like
 
@@ -41,7 +42,7 @@ __all__ = [
     "main",
 ]
 
-OUTPUT_DIR = Path(__file__).resolve().parents[2] / "outputs" / "charts"
+OUTPUT_DIR = layout.STUDY / "outputs" / "charts"
 
 SOURCE = (
     "Source: UNFCCC COP31 participant list, Party and Party overflow badges, "

@@ -9,7 +9,7 @@ An eval is a test with a known answer. Each agent gets a small invented case in 
 
 ## When
 
-- After changing an agent file, a skill, a model, `CLAUDE.md`, a prompt in `unfccc/src/lookup/prompts/`, or the literature chunk selection. A model change is also logged in `<study>/docs/decisions.md`. `uv run python -I .claude/skills/run-evals/scripts/what_to_run.py` says whether anything has changed since the last tested run and which cases that touches; it costs nothing.
+- After changing an agent file, a skill, a model, `CLAUDE.md`, or the literature chunk selection. A model change is also logged in `docs/<study>/decisions.md`. `uv run python -I .claude/skills/run-evals/scripts/what_to_run.py` says whether anything has changed since the last tested run and which cases that touches; it costs nothing.
 - Before the full classification run.
 - When asked.
 

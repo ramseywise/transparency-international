@@ -45,7 +45,7 @@ from matplotlib.patches import Patch
 
 import layout
 
-STUDY = Path(__file__).resolve().parents[2]
+STUDY = layout.STUDY
 SOURCE = STUDY / "data/processed/delegates.csv"
 OLD = layout.REPORT_OLD_TABLES
 OUT = layout.REPORT_DIR
@@ -966,9 +966,19 @@ def place_labels(ax, items, dots, size=7.4, keep_clear_y=()):
         lines.extend(line)
 
 
+OWN_CHARTS = range(1, 13)   # charts 1-12 are drawn here; 13-15 belong to analysis.over_time
+
+
+def own_charts(folder: Path) -> list[Path]:
+    """The chart files this module draws, and so may replace. Another module's charts are left alone."""
+    import re
+    return sorted(p for p in folder.glob("chart*.png")
+                  if (m := re.match(r"chart(\d+)_", p.name)) and int(m.group(1)) in OWN_CHARTS)
+
+
 def build_charts(T):
     CH.mkdir(parents=True, exist_ok=True)
-    for old in CH.glob("chart*.png"):
+    for old in own_charts(CH):
         old.unlink()
     plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": INK,
                          "xtick.color": MUTED, "ytick.color": INK, "axes.edgecolor": GRID, "hatch.linewidth": 0.7})

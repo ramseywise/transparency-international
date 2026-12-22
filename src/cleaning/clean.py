@@ -31,6 +31,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import layout
+
 # Values that mean "nothing was entered" (compared after normalisation, case-insensitive).
 PLACEHOLDERS = frozenset(
     {
@@ -172,7 +174,7 @@ def add_row_ids(df: pd.DataFrame, columns: list[str], badge_col: str = "badge_ty
 
 # === The cleaning run ======================================================================
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = layout.STUDY
 RAW = ROOT / "data" / "raw" / "cop-delegates" / "Physical%20LOP%20%28all%20registered%29.xlsx"
 OUT = ROOT / "data" / "processed"
 CSV_OUT = ROOT / "data" / "raw" / "unfcc-full-2026.csv"

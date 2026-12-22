@@ -9,8 +9,8 @@ The review exists to answer the study's open questions about definitions and met
 
 ## Inputs
 
-- the list of questions in `<study>/docs/technical-requirements.md` (or the research plan)
-- reading records in `<study>/literature/processed/records/`
+- the list of questions in `docs/<study>/technical-requirements.md` (or the research plan)
+- reading records in `data/literature/<study>-literature/processed/records/`
 - passage search (`uv run python -m rag search "<question>"`) for detail the records do not hold
 
 If fewer than five sources are read, say so and offer `/find-sources` first.
@@ -26,7 +26,7 @@ If fewer than five sources are read, say so and offer `/find-sources` first.
 2. **Proxies.** For each category the study will classify, list the observable indicators the sources used to identify it (for example: listed on a named exit list; share of revenue from a named activity; industry code; membership of a named association). Note for each how easy it is to check from public information.
 3. **Published lists and datasets** the sources rely on: who compiles them, how, how often, and whether they can be reused.
 4. **Criticisms** of earlier studies of the same kind, and how this study will answer each.
-5. **Write it** to `<study>/docs/literature-review.md`. Start with a half-page summary of the recommendations.
+5. **Write it** to `docs/<study>/literature-review.md`. Start with a half-page summary of the recommendations.
 6. **Check it.** Give the draft to the `citation-checker` agent (`subagent_type: "citation-checker"`; if that type is not available, stop and say so). Fix every failure before showing the researcher.
 
 ## Rules

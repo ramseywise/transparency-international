@@ -9,7 +9,7 @@ Guide date: 2026-11-30. Derived only from these eight texts (short labels used b
 - **FD** ti-2025-fuelling-delay: research report, 37 pages.
 - **JT** ti-2024-jetps: research report, 42 pages.
 - **DR** gverdtsiteli-maslen-undue-influence-draft: book chapter draft, unpublished (paragraphs).
-- **WP** `eia/docs/Working paper on EIA_Draft.docx`: working paper draft, 5 November 2026, unpublished, author not stated (cited by section). Not in the library.
+- **WP** `docs/eia/Working paper on EIA_Draft.docx`: working paper draft, 5 November 2026, unpublished, author not stated (cited by section). Not in the library.
 
 All but TF, DL and WP share an author with the lead researcher. Typography (section 6) comes from the PDFs of JT, FD, HIT and BL. A pattern is listed only if seen in two or more texts; otherwise it is marked "seen once".
 

@@ -46,9 +46,9 @@ def slug_id(url: str) -> str:
 
 class Ledger:
     def __init__(self, root: Path | str = "literature"):
-        if Path(root) in (paths.BASE, paths.LIBRARY):
+        if Path(root) in (paths.BASE, paths.HOME):
             # the workspace root holds one library per study; it is not itself a library
-            raise ValueError(f"name the library folder, for example <study>/{paths.LIBRARY}, "
+            raise ValueError(f"name the library folder, for example {paths.HOME}/<study>{paths.SUFFIX}, "
                              f"not {root}")
         self.path = Path(root) / paths.LEDGER
         self.rows: list[dict] = []

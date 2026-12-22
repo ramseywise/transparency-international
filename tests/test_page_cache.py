@@ -1,7 +1,6 @@
 import json
 
 from lookup import page_cache
-from lookup.run import Study
 
 
 def test_choose_keeps_an_old_waves_own_cache_and_gives_new_work_the_shared_one(tmp_path):
@@ -23,19 +22,3 @@ def test_merge_copies_and_never_overwrites(tmp_path):
     assert (out["copied"], out["already_there"]) == (1, 1)
     assert json.loads((into / "b.json").read_text())["fetched"] == "2026-12-01"
     assert (src / "a.json").exists()                                  # the old copy stays
-
-
-def test_lookup_study_reads_the_shared_cache_unless_it_has_its_own(tmp_path):
-    s = Study(tmp_path)
-    assert s.pages == tmp_path / "data" / "processed" / "pages"
-    (s.cache / "pages").mkdir(parents=True)
-    assert s.pages == s.cache / "pages"
-
-
-def test_run_log_line_carries_the_code_version(tmp_path, monkeypatch):
-    from lookup import run
-    monkeypatch.setattr(run, "git_commit", lambda where: "abc1234")
-    s = Study(tmp_path)
-    run.log_run(s, {"step": "evidence"})
-    line = json.loads(s.runs.read_text().splitlines()[-1])
-    assert line["org_id"] == "_run" and line["git_commit"] == "abc1234"

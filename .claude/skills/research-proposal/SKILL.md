@@ -10,9 +10,9 @@ The proposal is the first of two points where the work goes to the lead research
 ## Before starting
 
 Needed:
-- the brief (`<study>/docs/research-brief.md`)
-- the finished literature review (`<study>/docs/literature-review.md`), checked by `citation-checker`
-- the technical requirements (`<study>/docs/technical-requirements.md`)
+- the brief (`docs/<study>/research-brief.md`)
+- the finished literature review (`docs/<study>/literature-review.md`), checked by `citation-checker`
+- the technical requirements (`docs/<study>/technical-requirements.md`)
 - the data profile and cleaning log, for the description of the data
 - `.claude/docs/house-style.md`. If it does not exist, run `/house-style` first.
 
@@ -69,8 +69,8 @@ If the material does not fit, the answer is a shorter proposal and a pointer, no
 
 1. **Outline.** One line per section and the decisions that will be requested. Agree it with whoever is running the session.
 2. **Draft** to the budgets under "Length", in the order 3, 4, 5, 6, 7, 8, 9, 10, 2, 1, following the house style in its **report** register: it should read like a TI research report. No "we" or contractions, "per cent" in words, sources in numbered endnotes, an introduction that states the gap, the aim and a roadmap, and any recommendation as a named actor plus "should".
-3. **Keep the trace.** Every statement about a source has its id and page. Every number is listed in `<study>/docs/archived/numbers.md` with the file it came from.
-4. **Count, reconcile, then save** to `<study>/docs/proposal-vN.md` (see "Before saving, check" below). Count with `uv run python -I .claude/scripts/doc_length.py <file> --max 6500`; if it is over, cut the longest sections against their budgets before anything else. Run `/check-work` on it (methods, citations, numbers). It saves its findings beside the proposal as `<study>/docs/proposal-vN-review-<date>.md`; add to that file what was done about each. Fix what it finds.
+3. **Keep the trace.** Every statement about a source has its id and page. Every number is listed in `docs/<study>/archived/numbers.md` with the file it came from.
+4. **Count, reconcile, then save** to `docs/<study>/proposal-vN.md` (see "Before saving, check" below). Count with `uv run python -I .claude/scripts/doc_length.py <file> --max 6500`; if it is over, cut the longest sections against their budgets before anything else. Run `/check-work` on it (methods, citations, numbers). It saves its findings beside the proposal as `docs/<study>/proposal-vN-review-<date>.md`; add to that file what was done about each. Fix what it finds.
 5. **Hand over.** Export a Word version with the `docx` skill if she works in Word. Export from the saved `proposal-vN.md`, never from a working file in a scratchpad, and check the exported file itself: no build markers, every section present, the status note on the first page. Only the exported file is shared; name its path in the cover note. With it, send a half-page cover note: what this is, the decisions requested (section 9, by when each is needed), what happens after she replies, and that she may rewrite any part.
 6. **Stop.** This is an approval point. Do not start the codebook.
 
@@ -98,15 +98,15 @@ If the material does not fit, the answer is a shorter proposal and a pointer, no
 
 She may approve, comment, or return a rewritten document. In each case:
 
-1. Save what she sent, unchanged, as `<study>/docs/returned-vN.<ext>` and never edit it.
-2. **Compare** it with the version she was sent, and list every difference in `<study>/docs/changes-vN.md`, in three groups:
+1. Save what she sent, unchanged, as `docs/<study>/returned-vN.<ext>` and never edit it.
+2. **Compare** it with the version she was sent, and list every difference in `docs/<study>/changes-vN.md`, in three groups:
    - **Substance:** a definition, category, scope, threshold, method step or claim changed. Each one is a decision.
    - **Style:** wording, order, tone. These go to `/house-style` as evidence of how she writes.
    - **Questions and comments** that need an answer.
 3. **Check her changes like any other text.** If a rewritten sentence now states something the cited source does not support, or a number no longer matches its table, say so plainly and propose a fix. Do not silently correct her text and do not silently accept it.
-4. **Record** each substance change and each answered decision in `<study>/docs/decisions.md` with the date and her name as approver.
+4. **Record** each substance change and each answered decision in `docs/<study>/decisions.md` with the date and her name as approver.
 5. **Carry the changes through:** update the technical requirements, and write the codebook (`/codebook`) from the approved definitions. If she changed a definition in a way the literature review does not cover, the codebook marks it as the study's own decision.
-6. If open points remain, produce `proposal-vN+1.md` by copying the last version and editing the parts that change; do not write it out again in full. Then send it back. The approved version is copied to `<study>/docs/research-proposal.md`.
+6. If open points remain, produce `proposal-vN+1.md` by copying the last version and editing the parts that change; do not write it out again in full. Then send it back. The approved version is copied to `docs/<study>/research-proposal.md`.
 
 An outside review of the proposal is handled the same way: saved unchanged, each point answered in `changes-vN.md` as accepted (and where it is carried through), declined (and why), or put to her as a decision.
 

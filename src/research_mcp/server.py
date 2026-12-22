@@ -24,7 +24,7 @@ The rules that matter most here:
 against an outside source, or is your own assumption.
 - A search that finds nothing does not show that something does not exist. Report \
 what was searched.
-- A document in a study may be a draft. Only the study's decision log (docs/decisions.md, or docs/<topic>/decisions.md) says what is approved.
+- A document in a study may be a draft. Only the study's decision log (docs/<study>/decisions.md, or docs/<study>-<part>/decisions.md) says what is approved.
 - Cite a source by its source_id and page or section, with the quote.
 - This server cannot change anything. Creating a study or running a check is done \
 in Claude Code, on the user's explicit request.

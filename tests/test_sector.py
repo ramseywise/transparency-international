@@ -1,5 +1,4 @@
 from analysis import sector as S
-from analysis import wave_progress as W
 
 
 def test_group_of_code_reads_nace_naf_and_bare_digits():
@@ -92,26 +91,6 @@ def _b(delegation, group, delegates, basis="", own="private"):
     return {"kind": "business_and_commercial", "delegation": delegation, "delegates": delegates,
             "sector_group": group, "sector_basis": basis, "state_ownership": own,
             "codebook": "0.16"}
-
-
-def test_sector_cells_unknown_last_and_counts_kept_apart():
-    data = [_b("FR", "unknown", 5), _b("FR", "64-66", 2, "business type (C4)"),
-            _b("IT", "D35.1", 3, "word match", "majority_state"),
-            {"kind": "public_sector", "delegation": "IT", "delegates": 50, "sector_group": "",
-             "sector_basis": "", "state_ownership": "", "codebook": "0.16"}]
-    groups, cols, cells = W.sector_cells(data)
-    assert groups == ["D35.1", "64-66", "unknown"]          # fossil-relevant order, unknown last
-    assert cols == ["FR", "IT"]                         # public sector does not count
-    assert cells[("D35.1", "IT")] == {"delegates": 3, "orgs": 1, "soe": 1, "basis": {"W"},
-                                      "fossil": {"unknown"}}
-
-
-def test_cell_colour_never_clears_a_mixed_cell():
-    assert W.cell_result({"none:proxy", "tier:established"}) == "tier"
-    assert W.cell_result({"none:proxy", "none:established"}) == "none"
-    assert W.cell_result({"none:proxy", "unknown"}) == "unknown"
-    assert W.cell_result({"not_run"}) == "unknown"
-    assert [W.count_step(n) for n in (1, 2, 4, 5, 11)] == [0, 1, 1, 2, 2]
 
 
 def test_fuel_groups_split_only_under_nace_2_1():

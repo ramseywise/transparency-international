@@ -18,7 +18,7 @@ The first study (`unfccc/`) counted who was listed on national delegations. Its 
 
 - Covered: COP31 (Antalya, November 2026) and the sessions held with it (CMA 8, CMP 21, SBI 65, SBSTA 65). The June 2026 sessions (SBI 64, SBSTA 64) as the earlier stage of the same texts: not yet decided.
 - Covered: Parties and negotiating groups. Work is at the level of states and groups.
-- Not covered: individual delegates. Earlier COPs, except where a comparison is agreed later.
+- Not covered: individual delegates. Earlier COPs, except one comparison: agenda items left unfinished at COP28, COP29 or COP30 and carried forward, followed to COP31 (Ramsey, 2026-12-22; proposal version 5, section 2.4; not yet approved by the lead researcher).
 - "Dissenting lobbyists" in the first request was replaced on 2026-12-09 by "fossil fuel interests in the Party sessions" (see above). The public record attributes positions to Parties and groups, not to lobbyists (see the proposal, section 7).
 
 ## Key terms
