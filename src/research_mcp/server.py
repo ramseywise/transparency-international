@@ -7,6 +7,8 @@ See .claude/docs/client-setup.md.
 
 from __future__ import annotations
 
+import os
+
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
@@ -67,6 +69,26 @@ def get_operating_guide(document: str | None = None) -> dict:
     request needs and before asking the researcher anything.
     """
     return ws.operating_guide(ws.workspace_root(), document)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def list_skills() -> dict:
+    """List the workflow skills of this workspace (plan a study, find sources,
+    literature review, proposal, codebook, draft report and so on), each with when
+    to use it. Call this when a request matches a stage of a study, then get_skill.
+    """
+    return ws.list_skills(ws.workspace_root())
+
+
+@mcp.tool(annotations=READ_ONLY)
+def get_skill(skill: str) -> dict:
+    """Return the full instructions of one workflow skill, by the name list_skills gives.
+
+    The instructions are followed by hand here: this server runs no code, helper
+    agents or checks, so say which steps could not be run and never call the
+    result checked.
+    """
+    return ws.get_skill(ws.workspace_root(), skill)
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -145,8 +167,28 @@ def get_evidence(source_id: str, library: str | None = None) -> dict:
     return ws.get_evidence(ws.workspace_root(), source_id, library)
 
 
+def transport_settings(env: dict[str, str]) -> tuple[str, dict]:
+    """How to serve: on this computer (stdio, the default) or at a web address.
+
+    TI_RESEARCH_TRANSPORT=http serves at http://<TI_RESEARCH_HOST>:<TI_RESEARCH_PORT>/mcp,
+    for a hosted copy that researchers add to Claude as a connector. The sign-in is
+    not done here: the host in front of the server (Cloudflare Access) does it.
+    """
+    kind = env.get("TI_RESEARCH_TRANSPORT", "stdio").strip().lower()
+    if kind == "stdio":
+        return "stdio", {}
+    if kind == "http":
+        return "streamable-http", {
+            "host": env.get("TI_RESEARCH_HOST", "127.0.0.1"),
+            "port": int(env.get("TI_RESEARCH_PORT", "8000")),
+            "stateless_http": True,
+        }
+    raise ValueError(f"TI_RESEARCH_TRANSPORT must be 'stdio' or 'http', not '{kind}'.")
+
+
 def main() -> None:
-    mcp.run(transport="stdio")
+    transport, settings = transport_settings(dict(os.environ))
+    mcp.run(transport=transport, **settings)
 
 
 if __name__ == "__main__":

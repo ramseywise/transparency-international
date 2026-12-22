@@ -14,6 +14,7 @@ The names below are relative to a library's folder, so the layout is defined onc
     processed/chunks/               2. that text cut into passages (passages.parquet)
     processed/index/                3. one vector per passage (vectors.npy) and meta.json
     processed/records/              reading records (quotes, pages, claims)
+    processed/claims.jsonl          the records as one chunk per claim, for search (rebuilt by `claims`)
     processed/reader-picks/         passages picked for a reader (a reading aid, not the index)
     processed/screening.json        export of the ledger with screening counts
     processed/catalogue.md          sources by topic (rebuilt on export)
@@ -48,6 +49,7 @@ VECTORS = INDEX / "vectors.npy"
 INDEX_META = INDEX / "meta.json"
 READER_PICKS = PROCESSED / "reader-picks"
 SCREENING = PROCESSED / "screening.json"
+CLAIMS = PROCESSED / "claims.jsonl"
 
 
 def libraries(base: Path | str = BASE) -> list[str]:

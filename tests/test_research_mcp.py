@@ -296,6 +296,7 @@ def test_every_tool_is_marked_read_only_and_described():
     assert {t.name for t in tools} == {
         "get_operating_guide", "list_studies", "get_study", "get_decisions",
         "search_research", "search_literature", "get_evidence",
+        "list_skills", "get_skill",
     }
     for t in tools:
         assert t.annotations.read_only_hint is True, t.name
@@ -438,3 +439,44 @@ def test_the_workflow_guide_covers_every_skill_and_names_only_real_ones():
     for name in set(re.findall(r"`([a-z]+(?:-[a-z]+)+)`", text)):
         if name.endswith(("-reviewer", "-checker", "-reader", "-finder", "-classifier", "-triage")):
             assert name in agents, name
+
+
+# ---- skills, and serving at a web address
+
+
+def test_skills_are_listed_and_served_with_the_limit_stated(root):
+    folder = root / ".claude" / "skills" / "plan-study"
+    folder.mkdir(parents=True)
+    (folder / "SKILL.md").write_text(
+        "---\nname: plan-study\ndescription: Turn a brief into a plan.\n---\n\n# Plan\n"
+    )
+    listed = ws.list_skills(root)
+    assert listed["skills"] == [
+        {"skill": "plan-study", "description": "Turn a brief into a plan."}
+    ]
+    got = ws.get_skill(root, "/plan-study")
+    assert got["text"].endswith("# Plan\n") and "runs no" in got["note"]
+
+
+def test_an_unknown_skill_is_refused_with_the_known_names(root):
+    (root / ".claude" / "skills" / "codebook").mkdir(parents=True)
+    (root / ".claude" / "skills" / "codebook" / "SKILL.md").write_text("# Codebook\n")
+    with pytest.raises(ws.NotAvailable, match="codebook"):
+        ws.get_skill(root, "../../CLAUDE")
+
+
+def test_this_workspace_lists_every_skill_folder():
+    names = {s["skill"] for s in ws.list_skills(REPO)["skills"]}
+    assert names == {p.parent.name for p in (REPO / ".claude/skills").glob("*/SKILL.md")}
+    assert all(s["description"] for s in ws.list_skills(REPO)["skills"])
+
+
+def test_the_server_runs_on_this_computer_unless_told_to_serve_the_web():
+    assert server.transport_settings({}) == ("stdio", {})
+    transport, settings = server.transport_settings(
+        {"TI_RESEARCH_TRANSPORT": "http", "TI_RESEARCH_HOST": "0.0.0.0", "TI_RESEARCH_PORT": "8080"}
+    )
+    assert transport == "streamable-http"
+    assert settings["host"] == "0.0.0.0" and settings["port"] == 8080
+    with pytest.raises(ValueError, match="stdio"):
+        server.transport_settings({"TI_RESEARCH_TRANSPORT": "ftp"})

@@ -66,14 +66,57 @@ def operating_guide(root: Path, part: str | None = None) -> dict:
         "text": (root / wanted).read_text(),
         "other_documents": [p for p in available if p != wanted],
         "note": (
-            "This server is read-only. Skills (the /commands), agents and the raw-file "
-            "safeguard named in the guide work only in Claude Code. In any other client, "
-            "follow the rules by hand and say which steps could not be run. "
+            "This server is read-only. It hands over each skill's instructions "
+            "(list_skills, get_skill) but runs nothing: code, helper agents and the "
+            "raw-file safeguard named in the guide work only in Claude Code. In any other "
+            "client, follow the rules by hand and say which steps could not be run. "
             ".claude/docs/research-workflows.md says, for each kind of request, which "
             "workflow it needs, which checks must run before the result is trusted, and "
             "how to sort open questions so the researcher is asked only the research ones."
         ),
     }
+
+
+# ---------------------------------------------------------------- the skills
+
+SKILLS = ".claude/skills"
+CANNOT_RUN_HERE = (
+    "A skill is a set of instructions. This server only hands them over: it runs no "
+    "Python, no helper agents and no checks. Follow the steps that are reading, "
+    "planning and writing; for a step that runs code, a helper or a check, say that "
+    "it could not be run here and that Ramsey or Claude Code has to run it."
+)
+
+
+def _skill_head(text: str) -> dict:
+    """The name and description from a skill file's front matter."""
+    head: dict[str, str] = {}
+    if text.startswith("---"):
+        for line in text.split("---", 2)[1].splitlines():
+            key, sep, value = line.partition(":")
+            if sep and key.strip() in ("name", "description"):
+                head[key.strip()] = value.strip()
+    return head
+
+
+def list_skills(root: Path) -> dict:
+    """Each workflow skill in the workspace, with what it is for."""
+    skills = []
+    for path in sorted((root / SKILLS).glob("*/SKILL.md")):
+        head = _skill_head(path.read_text())
+        skills.append(
+            {"skill": path.parent.name, "description": head.get("description", "")}
+        )
+    return {"skills": skills, "note": CANNOT_RUN_HERE}
+
+
+def get_skill(root: Path, skill: str) -> dict:
+    """The instructions of one skill, as written."""
+    names = [s["skill"] for s in list_skills(root)["skills"]]
+    if skill.lstrip("/") not in names:
+        raise NotAvailable(f"No skill '{skill}'. Available: {', '.join(names)}.")
+    path = root / SKILLS / skill.lstrip("/") / "SKILL.md"
+    return {"skill": path.parent.name, "text": path.read_text(), "note": CANNOT_RUN_HERE}
 
 
 # ---------------------------------------------------------------- studies

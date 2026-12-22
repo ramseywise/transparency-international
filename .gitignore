@@ -22,18 +22,38 @@ dist/
 .vscode/
 .idea/
 
-# The literature library's data (literature/<study>/data/raw and data/processed)
-# IS in git since 2026-11-25, so that the MCP server can search it from any
-# machine. Only material that is not public stays out: see literature/README.md,
-# "What is in git".
-literature/*/data/private/
+# The literature libraries (<study>/literature/raw and processed) ARE in git
+# since 2026-11-25, so that they can be searched from any machine; since 2026-12-10
+# without the PDFs (see below) and without the claim chunks, which code rebuilds.
+# Material that is not public is not kept in a library: see <study>/literature/README.md.
 
 # Participant lists: they name individual people. The source is public and
 # named in the study's docs; the scripts rebuild the derived table from it.
 unfccc/docs/archived/
 unfccc/data/
+
+# Publishers' PDFs are not republished here (decided 2026-12-10). They are shared
+# through Google Drive; the ledger keeps each source's link and file name.
+*/literature/**/*.pdf
+*/literature/processed/claims.jsonl
 unfccc/notebooks/
 unfccc/outputs/
+unfccc/archived/
+unfccc/report/
+
+# The part-one report and what the pipeline writes for it: unpublished drafts with
+# unapproved fossil labels. They were ignored under unfccc/report/ and unfccc/outputs/;
+# since 2026-12-09 they sit in docs/delegates/ (unfccc/src/layout.py), so they are named here.
+unfccc/docs/delegates/cop31-insights-report.*
+unfccc/docs/delegates/Insights.md
+unfccc/docs/delegates/numbers.md
+unfccc/docs/delegates/numbers_old_to_new.csv
+unfccc/docs/delegates/chart_counts_all_tables.csv
+unfccc/docs/delegates/tables/
+unfccc/docs/delegates/charts/
 
 # Raw eval answers: scratch. The scores are kept in .claude/skills/run-evals/results.md.
 .claude/skills/run-evals/runs/
+
+# Unpublished draft from the lead researcher; the repository is public
+eia/docs/Working paper on EIA_Draft.docx
