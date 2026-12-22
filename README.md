@@ -5,8 +5,8 @@ A workspace for doing research with Claude: from a brief, through literature and
 It has three parts:
 
 - **The assistant** (`.claude/`, `CLAUDE.md`): the instructions that tell Claude how to do each research step and which rules it may never break.
-- **The studies** (`unfccc/`, and later others): one folder per study, holding everything needed to see how its results were made: the brief, the code, the data, the decisions and the outputs.
-- **The shared tools** (`src/`, `.claude/docs/`): the code that builds each study's source library, and the writing guidance, which every study draws on. Each study keeps its own sources in `<study>/literature/`.
+- **The studies** (UNFCCC, EIA): each study's documents are in `docs/<study>-<part>/` (for example `docs/unfccc-delegates/`), its data, sources and outputs in `data/`.
+- **The code** (`src/`, `tests/`, `.claude/docs/`): the tools that build source libraries, the study code that cleans and classifies, and the writing guidance. Tools and data are kept apart: code in `src/`, what it reads and writes in `data/`.
 
 ## Two ways to use it
 
@@ -60,16 +60,20 @@ CLAUDE.md        the assistant's standing rules
 .claude/         the assistant's skills, helpers and safeguards, the template for a new study, and its own guidance in docs/
                  (governance, evidence standards, starting a new study, setting up the
                  connection, and how TI writes)
-unfccc/          a study (one folder per study): its code, data, sources (literature/), documents and outputs
-eia/             a second study
-src/             the shared tools: rag/ (the literature libraries), web/ (web search and page fetch),
-                 research_mcp/ (the read-only connection that lets the Claude app read and search this workspace)
+docs/            the documents, one folder per study part: unfccc-delegates/ (COP31 delegations: brief,
+                 proposal, codebook, decisions.md, the insights report), unfccc-proceedings/, eia/
+data/            raw/ (as downloaded, never edited), processed/ (working tables), tables/ (the table behind
+                 every number in the report), output/ (charts and group reports), literature/ (source libraries)
+notebooks/       data profiles and analysis
+src/             all code: rag/ (the literature libraries), web/ (web search and page fetch),
+                 research_mcp/ (the read-only connection for the Claude app), and the UNFCCC study's
+                 cleaning/, analysis/, lookup/, proceedings/, charts.py and layout.py (where each folder is named)
 tests/           the checks for everything in src/
 .claude/skills/run-evals/           tests of the assistant itself: made-up cases with known errors, the scorer, saved results
 pyproject.toml, uv.lock   the Python packages the code needs, and their exact versions
 ```
 
-A study folder is self-contained on purpose. The code that collected, cleaned and classified its data sits beside that data, so anyone can see how each result was made, and a later study cannot change it by accident. Only the sources, the tools that collect them, and the style guide are shared, so a source is downloaded and read once.
+Code and data are kept apart on purpose: everything that runs is in `src/` and checked by `tests/`, and everything it reads or writes is in `data/`, so the data folder can be handed over without the code and the code changed without touching the data. `src/layout.py` names every study folder once.
 
 ### The assistant
 
@@ -96,27 +100,21 @@ The library is built in separate stages, so that a problem can be traced to the 
 
 `house-style.md` describes how TI writes, derived from its own publications in the library. Proposals and reports are drafted against it.
 
-### A study folder
-
-Everything that belongs to one study. `unfccc/` is the first.
+### The study: documents in `docs/`, data in `data/`
 
 ```
-<study>/
-  docs/        the brief, research plan, technical requirements, codebook,
-               the cleaning log, and decisions.md (every approval, dated)
-  src/         the Python code (described below)
-  tests/       checks that the code in src/ does what it says
-  data/        raw files as downloaded in data/raw/ (never edited); cleaned tables in data/processed/
-  notebooks/   data profiles and analysis
-  outputs/     generated tables and charts; every number in a text comes from here
-  report/      report drafts, what the lead researcher sent back, the changes
+docs/unfccc-delegates/   brief, research proposal, technical requirements, codebook, decisions.md
+                         (every approval, dated), the COP31 insights report
+data/raw/                the UNFCCC participant lists as downloaded (never edited)
+data/processed/          the cleaned tables and one record per organisation look-up (they name people)
+data/tables/             the table behind every number in the report
+data/output/charts/      the report's charts; data/output/groups/<group>/ the same charts for one group
+data/literature/unfccc-literature/   the study's source library
 ```
 
-Folders appear as the study reaches each stage.
+### The study's code: `src/cleaning/`, `src/analysis/`, `src/lookup/`
 
-### The code: `unfccc/src/`
-
-Ordinary Python, with no AI in it. It does the jobs that must give the same answer every time. Claude runs it for you.
+Ordinary Python, with no AI in it. It does the jobs that must give the same answer every time. Claude runs it for you, from the workspace folder: `PYTHONPATH=src uv run python -I -m <module>`.
 
 **`cleaning/`: cleaning the participant list**
 
@@ -125,18 +123,13 @@ Ordinary Python, with no AI in it. It does the jobs that must give the same answ
 | `clean.py` | The cleaning step for this study, and its helpers. Tidies text, recognises placeholder values such as "n/a", loads spreadsheet sheets, and gives every row a stable identifier. Cleaned values go beside the original, never over it |
 | `orgs.py` | Works out which spellings are the same organisation. It prefers leaving one organisation as two over wrongly merging two into one |
 
-**`analysis/`: validation statistics**
-
-| File | What it does |
-|---|---|
-| `sampling.py` | Draws the sample of cases for the expert to check, and says how precise the result will be |
-| `stats.py` | Measures the classifier's accuracy from the checked sample, with margins of error |
+**`analysis/`**: classification rules, look-ups, validation statistics and the report. `report_final.py` rebuilds every number and chart of the COP31 report from `data/processed/delegates.csv`: the tables to `data/tables/`, the charts to `data/output/charts/`, the headline counts to `data/numbers.md`. `group_report.py` redraws the report's charts for one group of delegations (`data/output/groups/`). All counts are provisional: labels are not validated and the report is not approved.
 
 **`charts.py`**: one look for every chart: fixed colours that survive colour-blindness and black-and-white printing, a title that states the finding, and a table of the plotted numbers saved beside each chart.
 
 **Running the cleaning step**: `uv run python -m cleaning.clean` cleans the participant list, builds the organisation table and writes the cleaning log. `uv run python -m cleaning.clean csv` copies the raw workbook into one viewable table.
 
-**`unfccc/tests/`**: one file of checks per module above. They are run after any change to the code, together with the checks in `tests/`.
+**`tests/`**: the checks for all code in `src/`. They are run after any change to the code: `uv run pytest -q`.
 
 ## How a result can be traced
 
@@ -144,7 +137,7 @@ Every result is meant to be followed back, step by step, to what it rests on:
 
 - a **statement about the literature** to a source, a page and an exact quote, which a check finds in the source text;
 - a **label** to the codebook rule applied, the page used, the quote and the date it was retrieved;
-- a **number** in a text to a generated table in `outputs/`, and from there to the code and data that produced it;
+- a **number** in a text to a generated table in `data/tables/`, and from there to the code and data that produced it;
 - a **definition or design choice** to a dated approval in the study's `decisions.md`.
 
 ## How the assistant is tested: `.claude/skills/run-evals/`
@@ -211,10 +204,12 @@ What keeps the cost down: looking organisations up with the script rather than t
 - **The connection works only on a computer that holds this folder.** Access for colleagues elsewhere depends on decisions not yet taken: version control, and what may leave this computer.
 - **The literature search for the first study is unfinished**; its search log lists what is still to do.
 
-Planned changes that address these points are listed in section 10 of `unfccc/docs/technical-requirements.md`, each with a requirement number. Section 10 was approved on 24 November 2026, except E10 (version control); most of it is not built yet. Section 11 covers the connection and the rules for working across studies: what is built, and what is proposed and not approved. Among the section 10 changes: three runs per test case (E3), a test study taken through every step with one error planted per step (E7), a past real proposal with known problems as a test case (E8), tests that a helper cannot alter (E4), and rules that a machine can check moved from written instructions into automatic checks (E9).
+Planned changes that address these points are listed in section 10 of `docs/unfccc-delegates/technical-requirements.md`, each with a requirement number. Section 10 was approved on 24 November 2026, except E10 (version control); most of it is not built yet. Section 11 covers the connection and the rules for working across studies: what is built, and what is proposed and not approved. Among the section 10 changes: three runs per test case (E3), a test study taken through every step with one error planted per step (E7), a past real proposal with known problems as a test case (E8), tests that a helper cannot alter (E4), and rules that a machine can check moved from written instructions into automatic checks (E9).
 
 ## Studies
 
-Each top-level folder holds its own code beside what that code produces: the shared tools in `src/`, a study's cleaning and analysis in `<study>/src/`. A new study gets its own folder with the same layout, started from the empty template in `.claude/templates/project-template/` and never by copying another study's folder. It uses the literature tools as they are. It may reuse the process; it does not inherit another study's definitions, thresholds, classifications or conclusions unless they are reviewed and approved for it.
+All code is in `src/` and all data in `data/`; each study's documents are in `docs/<study>-<part>/`. A new study starts from the empty template in `.claude/templates/project-template/`, never by copying another study. It uses the literature tools as they are. It may reuse the process; it does not inherit another study's definitions, thresholds, classifications or conclusions unless they are reviewed and approved for it.
 
-- `unfccc/`: business and fossil fuel presence in country delegations at COP31. Start with `unfccc/docs/technical-requirements.md`. Status on 24 November 2026: the data are cleaned, the literature search is part done, and a second draft of the research proposal is being prepared for the lead researcher. No codebook has been written and nothing has been classified.
+- **UNFCCC, part one (delegations):** business and fossil fuel presence in country delegations at COP31, and over COP28 to COP31. Start with `docs/unfccc-delegates/decisions.md`. Status on 22 December 2026: the delegates are classified against codebook 0.26 (provisional), the insights report is drafted and not approved, and every count is provisional.
+- **UNFCCC, part two (proceedings):** what part fossil fuel interests play in the Party sessions and their texts. Drafts in `docs/unfccc-proceedings/`; nothing is collected or coded yet.
+- **EIA:** documents in `docs/eia/`.
