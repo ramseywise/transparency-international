@@ -5,15 +5,19 @@ neighbouring blocks of a PDF page). A search combines two rankings: keyword
 match (BM25) and meaning (a small multilingual embedding model that runs on
 this computer; nothing is sent anywhere). Results always carry the source id
 and the page or section, so a passage can be quoted and checked.
+
+This module is the public face and the two entry points, `build` and `search`.
+The parts live beside it, one per job, and are re-exported here under their
+old names: passages.py (cutting), embedding.py (meaning vectors), keyword.py
+(BM25), fusion.py (reciprocal rank fusion), store.py (meta.json, checksums, the
+"publishing" marker). `_embed` is looked up here at call time, so a test that
+replaces `index._embed` replaces it for both `build` and `search`.
 """
 
 from __future__ import annotations
 
 import json
-import math
-import os
-import re
-from collections import Counter
+import os  # noqa: F401  (tests patch index.os.replace; store.py and build use the same os module)
 from datetime import date
 from pathlib import Path
 
@@ -21,63 +25,19 @@ import numpy as np
 import pandas as pd
 
 from ti.tools.library import paths
+from ti.tools.library.search import embedding, fusion, keyword, store
+from ti.tools.library.search.embedding import EMBED_MODEL
+from ti.tools.library.search.passages import MAX_WORDS, MIN_WORDS, passages
+from ti.tools.library.search.store import half_published
 
-EMBED_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-MIN_WORDS, MAX_WORDS = 60, 220
-
-
-def _passages_html(doc: dict) -> list[dict]:
-    out = []
-    for section in doc["sections"]:
-        buf, first = [], None
-        last = None
-
-        def flush():
-            loc = f"para {first}" if first == last else f"paras {first}-{last}"
-            out.append({"loc": loc, "section": section["heading"], "text": " ".join(buf)})
-
-        for p in section["paragraphs"]:
-            buf.append(p["text"])
-            first, last = first or p["n"], p["n"]
-            if sum(len(t.split()) for t in buf) >= MIN_WORDS:
-                flush()
-                buf, first = [], None
-        if buf:
-            flush()
-    return out
-
-
-def _passages_pdf(doc: dict) -> list[dict]:
-    out = []
-    for page in doc["pages"]:
-        buf: list[str] = []
-        for block in page["blocks"]:
-            words = block.split()
-            while len(words) > MAX_WORDS:  # a very long block is cut
-                out.append({"loc": f"p.{page['page']}", "section": None, "text": " ".join(words[:MAX_WORDS])})
-                words = words[MAX_WORDS:]
-            buf.append(" ".join(words))
-            if sum(len(t.split()) for t in buf) >= MIN_WORDS:
-                out.append({"loc": f"p.{page['page']}", "section": None, "text": " ".join(buf)})
-                buf = []
-        if buf:
-            out.append({"loc": f"p.{page['page']}", "section": None, "text": " ".join(buf)})
-    return out
-
-
-def passages(doc: dict) -> list[dict]:
-    rows = _passages_pdf(doc) if doc["kind"] == "pdf" else _passages_html(doc)
-    for i, r in enumerate(rows):
-        r.update(source_id=doc["id"], title=doc.get("title"), chunk=i)
-    return [r for r in rows if len(r["text"].split()) >= 5]
+_bm25 = keyword.bm25
+_tokens = keyword.tokens
+_sha256 = store.sha256
+_write_meta = store.write_meta
 
 
 def _embed(texts: list[str]) -> np.ndarray:
-    from fastembed import TextEmbedding
-
-    model = TextEmbedding(EMBED_MODEL)
-    vecs = np.array(list(model.embed(texts, batch_size=64)), dtype=np.float32)
-    return vecs / np.linalg.norm(vecs, axis=1, keepdims=True)
+    return embedding.embed(texts)
 
 
 def build(root: Path | str = "literature", embed: bool = True) -> dict:
@@ -143,54 +103,9 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
     return meta
 
 
-def _sha256(path: Path) -> str:
-    import hashlib
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def _write_meta(root: Path, meta: dict) -> None:
-    """meta.json replaced in one step, so a reader sees the old one or the new one, never half of one."""
-    path = root / paths.INDEX_META
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".new")
-    tmp.write_text(json.dumps(meta, indent=1))
-    os.replace(tmp, path)
-
-
-def half_published(root: Path | str) -> bool:
-    """True when a build stopped while moving its files into place (see `build`)."""
-    path = Path(root) / paths.INDEX_META
-    try:
-        return bool(json.loads(path.read_text()).get("publishing"))
-    except (OSError, ValueError):
-        return False
-
-
-def _tokens(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9à-ÿ]+", text.lower())
-
-
-def _bm25(query: str, docs: list[list[str]], k1: float = 1.5, b: float = 0.75) -> np.ndarray:
-    n = len(docs)
-    avg = sum(map(len, docs)) / n
-    df = Counter(t for d in docs for t in set(d))
-    scores = np.zeros(n)
-    for term in set(_tokens(query)):
-        if term not in df:
-            continue
-        idf = math.log(1 + (n - df[term] + 0.5) / (df[term] + 0.5))
-        for i, d in enumerate(docs):
-            tf = d.count(term)
-            if tf:
-                scores[i] += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len(d) / avg))
-    return scores
-
-
-def search(query: str, root: Path | str = "literature", k: int = 8, source: str | None = None) -> list[dict]:
+def scored(query: str, root: Path | str = "literature") -> pd.DataFrame:
+    """Every passage of the index with its three scores: `keyword`, `meaning` (NaN when the index has no
+    vectors) and `score`, the two fused. `search` ranks on `score`; `compare` also ranks on the other two."""
     root = Path(root)
     if not (root / paths.PASSAGES).exists():
         raise SystemExit("No index yet. Run: uv run python -m ti.tools.library index")
@@ -200,7 +115,7 @@ def search(query: str, root: Path | str = "literature", k: int = 8, source: str 
                          "Rebuild it: uv run python -m ti.tools.library index")
     df = pd.read_parquet(root / paths.PASSAGES)
     kw = _bm25(query, [_tokens(t) for t in df["text"]])
-    ranks = [pd.Series(-kw).rank(method="first")]
+    score_lists = [kw]
     vec_path = root / paths.VECTORS
     sem = None
     if vec_path.exists():
@@ -209,11 +124,16 @@ def search(query: str, root: Path | str = "literature", k: int = 8, source: str 
             raise SystemExit(f"The index is out of step: {len(df)} passages but {len(vectors)} vectors. "
                              "Rebuild it: uv run python -m ti.tools.library index")
         sem = vectors @ _embed([query])[0]
-        ranks.append(pd.Series(-sem).rank(method="first"))
+        score_lists.append(sem)
     # Reciprocal rank fusion: a passage ranked well by either method rises.
-    df["score"] = sum(1.0 / (60 + r) for r in ranks).to_numpy()
+    df["score"] = fusion.fuse(*score_lists)
     df["keyword"] = kw
     df["meaning"] = sem if sem is not None else np.nan
+    return df
+
+
+def search(query: str, root: Path | str = "literature", k: int = 8, source: str | None = None) -> list[dict]:
+    df = scored(query, root)
     if source:
         df = df[df["source_id"] == source]
     top = df.sort_values("score", ascending=False).head(k)

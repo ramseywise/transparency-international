@@ -17,6 +17,8 @@ jobs:
       # The gate is on real errors (undefined names, unused imports, import order, syntax).
       # The full rule set in pyproject.toml still reports about 2,000 long lines; it is not gated.
       - run: uv run ruff check . --select F,I,E9
+      # Types: the look-up record and workflow modules and the stage list (the files named in pyproject.toml).
+      - run: uv run mypy
       # One check of the assistant's setup looks for the private data folders; it is left out here.
       - run: uv run pytest -q --deselect ".claude/skills/run-evals/tests/test_setup.py::test_paths_named_in_the_setup_exist"
       # The repository is public: fail if a file from the private folders was added by force.

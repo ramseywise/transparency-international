@@ -1,0 +1,83 @@
+"""The look-up records of this study: save one, load them, and put the checked ones beside the
+organisation table.
+
+A result whose quote is not on the page is kept in the record and never used. Nor is one held for a
+person's review (data/processed/one-pass/held_for_review.json: key -> "all" or "fossil").
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from ti.studies.unfccc_delegates import tables
+from ti.studies.unfccc_delegates.lookups.keys import key
+from ti.studies.unfccc_delegates.lookups.schema import COLS, Lookup, clean
+from ti.tools.web import lookup as web
+from ti.tools.web import page_cache
+from ti.tools.web import records as store
+from ti.tools.web.pages import ON_PAGE
+
+RECORDS = tables.ONE_PASS_RECORDS
+PAGES = page_cache.PAGES      # the study-wide cache; one-pass/pages was merged into it
+
+
+def check(rec: dict, client, cache: Path | None = PAGES) -> str:
+    """Re-open the page and test that the quote is on it."""
+    return web.check(rec["url"], rec["quote"], client, cache)
+
+
+def save(row: dict, reply: dict, model: str, codebook: str, client, records: Path = RECORDS,
+         cache: Path | None = PAGES, date: str | None = None,
+         client_name: str = "Claude Code") -> dict:
+    from ti.tools.web import pages
+    rec = clean(reply)
+    out = {"key": row["key"], "delegation": row["delegation"],
+           "organisation": row["organisation"], **rec, "check": check(rec, client, cache),
+           "model": model, "client": client_name, "codebook_version": codebook,
+           "date": date or pages.today(), "expert_checked": "no"}
+    return store.write(records, row["key"], out)
+
+
+def load(records: Path = RECORDS) -> dict:
+    return store.load(records)
+
+
+def holds(records: Path = RECORDS) -> dict:
+    """key -> "all" or "fossil": what a person has still to review (held_for_review.json)."""
+    held = records.parent / "held_for_review.json"
+    return json.loads(held.read_text()) if held.exists() else {}
+
+
+def typed(records: Path = RECORDS) -> dict[str, Lookup]:
+    """Every record as a `Lookup`, with the hold a person has put on it."""
+    held = holds(records)
+    return {k: Lookup.read(r, held.get(k, "")) for k, r in load(records).items()}
+
+
+def resting_on(url: str, records: Path = RECORDS) -> list[str]:
+    """The keys of the records whose used result rests on this page: what to look at again if the
+    page is withdrawn or its quote is found wrong. Records that are not used are not listed."""
+    return sorted(k for k, r in typed(records).items() if r.proposed.url == url and r.used())
+
+
+def held_for_review(done: dict, held: dict) -> dict:
+    """Records a person has still to review: "all" drops the record, "fossil" only its fossil result."""
+    return {k: {**r, "fossil": "unknown"} if held.get(k) == "fossil" else r
+            for k, r in done.items() if held.get(k) != "all"}
+
+
+def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
+    """COLS on the organisation table: blank except where a record's quote is on its page."""
+    orgs = orgs.assign(**{c: "" for c in COLS})
+    done = {k: r for k, r in load(records).items() if r.get("check") == ON_PAGE}
+    done = held_for_review(done, holds(records))
+    if not done:
+        return orgs
+    for i, d, o in zip(orgs.index, orgs["delegation"], orgs["organisation"], strict=False):
+        r = done.get(key(d, o))
+        if r:
+            orgs.loc[i, list(COLS)] = [r["kind"], r["sector"], r["fossil"], r["renewable"],
+                                       r["url"], r["quote"], r["check"]]
+    return orgs

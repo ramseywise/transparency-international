@@ -34,6 +34,7 @@ import textwrap
 from collections import Counter
 from pathlib import Path
 
+from ti import layout
 from ti.tools.library import paths
 from ti.tools.library.catalogue import openaccess_report, screening
 from ti.tools.library.catalogue.ledger import Ledger
@@ -198,6 +199,21 @@ def cmd_search(a) -> None:
         where = h["loc"] + (f", section: {h['section']}" if h["section"] else "")
         print(f"\n[{h['source_id']}, {where}]")
         print(textwrap.fill(h["text"], 110, initial_indent="  ", subsequent_indent="  "))
+
+
+def cmd_compare(a) -> None:
+    """Keyword only, meaning only and fused search on the benchmark questions (see search/compare.py)."""
+    from ti.tools.library.search import compare
+
+    library = a.library or Path(a.root).name.removesuffix(paths.SUFFIX)
+    questions = compare.load_questions(a.questions, library)
+    if not questions:
+        raise SystemExit(f"No questions for library '{library}' in {a.questions}.")
+    rows = compare.compare(questions, a.root)
+    print(compare.as_text(rows))
+    if a.out:
+        compare.write_csv(rows, a.out)
+        print(f"\nWritten to {a.out}")
 
 
 def cmd_search_all(a) -> None:
@@ -430,6 +446,12 @@ def main(argv=None) -> None:
     s.add_argument("--source")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_search)
+
+    s = sub.add_parser("compare", help="keyword only, meaning only and fused search on benchmark questions")
+    s.add_argument("--questions", default=str(layout.STUDY / "tests" / "fixtures" / "search-questions.json"),
+                   help="a question file (default: the frozen benchmark)")
+    s.add_argument("--out", help="write the table to this CSV file")
+    s.set_defaults(fn=cmd_compare)
 
     s = sub.add_parser("related")
     s.add_argument("queries", nargs="+")

@@ -1,0 +1,26 @@
+name: Classification
+description: An organisation looks wrongly labelled
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: Name organisations only, never individual people. All labels are provisional until people have validated them.
+  - type: input
+    id: org
+    attributes:
+      label: Organisation
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Current label and the label you think is right
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A public page, the quote that supports the label, and the date you read it.
+    validations:
+      required: true

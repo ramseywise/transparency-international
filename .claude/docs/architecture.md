@@ -14,7 +14,7 @@ data/                   what code reads and writes; not in git
   literature/<study>-literature/   each study's source library
 src/ti/                 all code, one package
   layout.py             the one place a folder is named
-  cli.py                the list of stages that can be run (`uv run ti list`, `uv run ti run <stage>`)
+  cli.py                the list of stages that can be run (`uv run ti list`, `uv run ti plan <stage>`, `uv run ti run <stage>`), each with what it reads, writes and sends
   tools/                shared by every study; knows no study
     library/            the literature libraries; one command line (cli.py), folder names in paths.py
       collect/          getting material in: fetch, crawl, openalex, codelinks, extract
@@ -139,7 +139,7 @@ A change on the left affects every study: it needs tests and a logged reason (`C
 
 ## Looking organisations up
 
-One route: one web look-up per case, with the quote checked in code. The general part is `src/ti/tools/web/one_pass.py` (the API call, the quote check, one record per case, held keys, the run log). A study supplies only what is its own, in a small module beside its other code: the prompt (an agent file in `.claude/agents/`), how a case is put to the model, and the fields and values a reply may hold. The unfccc delegates study's is `src/ti/studies/unfccc_delegates/lookups/one_pass.py`. A new study copies that shape; it does not copy the unfccc fields (rule 13).
+One route: one web look-up per case, with the quote checked in code. The general part is in `src/ti/tools/web/`: `lookup.py` (the API call, the quote check), `records.py` (one record per case, written whole or not at all, held keys) and `runs.py` (the run, the named outcome of each case, the run log); `one_pass.py` there re-exports them. A study supplies only what is its own, in a small module beside its other code: the prompt (an agent file in `.claude/agents/`), how a case is put to the model, and the fields and values a reply may hold. The unfccc delegates study's is in `src/ti/studies/unfccc_delegates/lookups/`: `keys.py`, `queue.py`, `schema.py` (the fields, and a record read as five parts: what ran, the check, what was proposed, what a person decided, what may be published), `records.py`, `workflow.py`, and `one_pass.py` (the command line and the old import path). A new study copies that shape; it does not copy the unfccc fields (rule 13).
 
 ## A study's documents
 
@@ -165,9 +165,11 @@ These work in Claude Code only.
 
 ## The MCP server
 
-`src/ti/server/` has two files that matter:
+`src/ti/server/` is split by job:
 
-- `workspace.py`: plain functions that read the workspace. The limits are here: only text documents in a study's own folders under `docs/`, and search of a study's library; never the rest of `data/`; nothing that writes.
+- `policy.py`: the limits. Only text documents in a study's own folders under `docs/`, and search of a study's library; never the rest of `data/`; nothing that writes.
+- `status.py` (studies and document status), `decisions.py` (the decision log), `reader.py` (documents and guides), `search.py` (a study's library). Plain functions that read the workspace.
+- `workspace.py`: the old import path; it re-exports the five above.
 - `server.py`: the nine tools a client sees, each marked read-only, and the short instructions sent to a client when it connects.
 
 `.claude/docs/client-setup.md` says how to connect a client and what is deliberately left out.
@@ -176,4 +178,4 @@ These work in Claude Code only.
 
 - **Most of the data, in git.** The workspace is a public git repository; what is published is Ramsey's decision. In git: the code, the documents, the UNFCCC participant lists as published (`data/raw/cop-delegates/`) and the list of where each proceedings document came from. Not in git: everything else in `data/` (working tables, the literature libraries, and the tables and charts, which wait for approval) and the notebooks. `.gitignore` gives the reason for each, and `data/README.md` says what a fresh copy lacks.
 - **Tools that write through MCP.** Proposed, not built.
-- **The refactoring sequence.** Seven steps, in order, are listed with the open items in the design page (paths and safe writes; typed look-up records; splitting the two `one_pass.py` files; a written list of studies for the server; splitting the search code; stage contracts, types and stricter checks on GitHub). One step per change, and none changes a definition, threshold or number.
+- **The rest of the refactoring sequence.** The seven steps and their state are in the design page. Still open: the table the look-up queue ranks from (a sample definition, so a decision), one formatting pass over every file, and types beyond the look-up modules. No step changes a definition, threshold or number.

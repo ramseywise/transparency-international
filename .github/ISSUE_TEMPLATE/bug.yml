@@ -1,0 +1,23 @@
+name: Bug in a tool
+description: Code, a test, a skill or a document does not do what it says
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got. Do not paste lists of people.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      placeholder: The command and the smallest input that shows the problem.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: File or tool
+      placeholder: src/...

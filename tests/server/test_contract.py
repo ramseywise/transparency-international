@@ -361,5 +361,9 @@ def test_the_server_code_names_no_data_folder_to_open():
         for forbidden in ("data/raw", "data/processed", '"raw"', '"processed"', "one-pass", "held_keys"):
             assert forbidden not in code, (path.name, forbidden)
         assert not re.search(r"""open\([^)]*["'][wax]|write_text|write_bytes|unlink|rmtree|requests|urllib|httpx""", code), path.name
-    reads = set(re.findall(r'root / "([^"]+)"|root / ([A-Z_]+)', (SERVER_SOURCE / "workspace.py").read_text()))
+    # Every server file, since workspace.py was split by job (2026-12-23); reading it alone would pass on nothing.
+    reads = set()
+    for path in SERVER_SOURCE.glob("*.py"):
+        reads |= set(re.findall(r'root / "([^"]+)"|root / ([A-Z_]+)', path.read_text()))
+    assert reads, "no path built from the workspace root was found: the check is reading the wrong files"
     assert {a or b for a, b in reads} <= {"DOCS", "SKILLS", "docs"}

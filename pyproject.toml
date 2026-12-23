@@ -25,6 +25,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy>=2.5.0",
     "nbconvert>=7.16",
     "pytest>=8.3",
     "ruff>=0.17.6",
@@ -55,6 +56,26 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM"]
 # E501: line length is the formatter's job, not a finding (same as librarian). The code has not been
 # through `ruff format` yet, so about 2,000 long lines would otherwise drown the real findings in the editor.
 ignore = ["E501"]
+
+# Types are checked on the look-up record and workflow modules and the stage list first (plan step 7); the
+# list grows as modules are annotated. `uv run mypy` checks exactly these files.
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+files = [
+    "src/ti/cli.py",
+    "src/ti/layout.py",
+    "src/ti/tools/web/lookup.py",
+    "src/ti/tools/web/records.py",
+    "src/ti/tools/web/runs.py",
+    "src/ti/tools/web/one_pass.py",
+    "src/ti/studies/unfccc_delegates/lookups/keys.py",
+    "src/ti/studies/unfccc_delegates/lookups/queue.py",
+    "src/ti/studies/unfccc_delegates/lookups/schema.py",
+    "src/ti/studies/unfccc_delegates/lookups/records.py",
+    "src/ti/studies/unfccc_delegates/lookups/workflow.py",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]  # so tests can import the evals/ folder

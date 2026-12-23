@@ -2,7 +2,7 @@
 
 The data and documents this project made are under the **Creative Commons Attribution 4.0 International** licence (CC BY 4.0): <https://creativecommons.org/licenses/by/4.0/legalcode>. You may copy, share and adapt them for any purpose, provided you give credit, link to the licence and say what you changed. How to give credit is in `CITATION.cff` and in the README.
 
-The code has its own licence (MIT): see `LICENSE`.
+The code has its own licence (MIT): see `LICENSE`. That licence covers everything in `src/`, `tests/`, `evals/` and `.claude/`.
 
 ## What this covers
 
