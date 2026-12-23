@@ -65,15 +65,16 @@ docs/            the documents, one folder per study part: unfccc-delegates/ (CO
 data/            raw/ (as downloaded, never edited), processed/ (working tables), tables/ (the table behind
                  every number in the report), output/ (charts and group reports), literature/ (source libraries)
 notebooks/       data profiles and analysis
-src/             all code: rag/ (the literature libraries), web/ (web search and page fetch),
-                 research_mcp/ (the read-only connection for the Claude app), and the UNFCCC study's
-                 cleaning/, analysis/, lookup/, proceedings/, charts.py and layout.py (where each folder is named)
-tests/           the checks for everything in src/
+src/ti/          all code: tools/ (shared: library/ for the literature libraries, web/ for web search and
+                 looking an organisation up), server/ (the read-only connection for the Claude app),
+                 studies/unfccc_delegates/ and studies/unfccc_proceedings/ (each study part's own code) and layout.py (where each
+                 folder is named). `uv run ti list` shows what can be run.
+tests/           the checks, in the same folders as the code they check
 .claude/skills/run-evals/           tests of the assistant itself: made-up cases with known errors, the scorer, saved results
 pyproject.toml, uv.lock   the Python packages the code needs, and their exact versions
 ```
 
-Code and data are kept apart on purpose: everything that runs is in `src/` and checked by `tests/`, and everything it reads or writes is in `data/`, so the data folder can be handed over without the code and the code changed without touching the data. `src/layout.py` names every study folder once.
+Code and data are kept apart on purpose: everything that runs is in `src/` and checked by `tests/`, and everything it reads or writes is in `data/`, so the data folder can be handed over without the code and the code changed without touching the data. `src/ti/layout.py` names every study folder once.
 
 ### The assistant
 
@@ -81,7 +82,7 @@ Code and data are kept apart on purpose: everything that runs is in `src/` and c
 
 The library is built in separate stages, so that a problem can be traced to the stage that caused it: **finding** candidates (references inside sources, a catalogue search, a web search); **screening** each one in or out, with a reason; **downloading** only what was screened in and approved; **reading** each source into a record whose quotes are checked against the source text; and **comparing** the sources in the literature review. A candidate is never treated as a source until it has been screened and read. The tiers used to order the reading show how much attention a source has received, not how well it fits the question.
 
-**`src/rag/`: the literature tools.** Ordinary Python, with no AI in it. They belong to the library, not to any one study, so every study uses the same ones. Claude runs them for you.
+**`src/ti/tools/library/`: the literature tools.** Ordinary Python, with no AI in it. They belong to the library, not to any one study, so every study uses the same ones. Claude runs them for you.
 
 | File | What it does |
 |---|---|
@@ -112,9 +113,9 @@ data/output/charts/      the report's charts; data/output/groups/<group>/ the sa
 data/literature/unfccc-literature/   the study's source library
 ```
 
-### The study's code: `src/cleaning/`, `src/analysis/`, `src/lookup/`
+### The study's code: `src/ti/studies/unfccc_delegates/`, `src/ti/studies/unfccc_delegates/`, `src/ti/tools/web/`
 
-Ordinary Python, with no AI in it. It does the jobs that must give the same answer every time. Claude runs it for you, from the workspace folder: `PYTHONPATH=src uv run python -I -m <module>`.
+Ordinary Python, with no AI in it. It does the jobs that must give the same answer every time. Claude runs it for you, from the workspace folder: `uv run python -I -m <module>`.
 
 **`cleaning/`: cleaning the participant list**
 
@@ -127,7 +128,7 @@ Ordinary Python, with no AI in it. It does the jobs that must give the same answ
 
 **`charts.py`**: one look for every chart: fixed colours that survive colour-blindness and black-and-white printing, a title that states the finding, and a table of the plotted numbers saved beside each chart.
 
-**Running the cleaning step**: `uv run python -m cleaning.clean` cleans the participant list, builds the organisation table and writes the cleaning log. `uv run python -m cleaning.clean csv` copies the raw workbook into one viewable table.
+**Running the cleaning step**: `uv run python -m ti.studies.unfccc_delegates.prepare.clean` cleans the participant list, builds the organisation table and writes the cleaning log. `uv run python -m ti.studies.unfccc_delegates.prepare.clean csv` copies the raw workbook into one viewable table.
 
 **`tests/`**: the checks for all code in `src/`. They are run after any change to the code: `uv run pytest -q`.
 

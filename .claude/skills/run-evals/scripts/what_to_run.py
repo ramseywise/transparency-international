@@ -47,7 +47,7 @@ SKILL_CASES = {
     "check-work": ["citation-checker", "numbers-checker", "methods-reviewer"],
 }
 EXTRA = {
-    "src/rag/chunks.py": ["source-reader"],
+    "src/ti/tools/library/search/chunks.py": ["source-reader"],
 }
 
 

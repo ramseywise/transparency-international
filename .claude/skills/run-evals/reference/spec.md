@@ -63,7 +63,7 @@ The scores of every run are in `.claude/skills/run-evals/results.md`, one row pe
 
 `uv run python -I .claude/scripts/doc_length.py <file> --max <words>` counts a document's main text against its length budget.
 
-The look-up script (`src/analysis/one_pass.py`) has code tests (`tests/test_one_pass.py`) but no eval case yet: the cases test the agents, not the script.
+The look-up script (`src/ti/studies/unfccc_delegates/lookups/one_pass.py`) has code tests (`tests/studies/unfccc_delegates/lookups/test_one_pass.py`) but no eval case yet: the cases test the agents, not the script.
 
 ## What this does not show
 

@@ -100,9 +100,9 @@ def test_paths_named_in_the_setup_exist():
 
 
 def test_literature_commands_in_the_instructions_exist():
-    listed = re.search(r"-m rag ([a-z|-]+)`", INSTRUCTIONS).group(1).split("|")
+    listed = re.search(r"-m ti.tools.library ([a-z|-]+)`", INSTRUCTIONS).group(1).split("|")
     out = subprocess.run(
-        [sys.executable, "-I", "-m", "rag", "--help"],
+        [sys.executable, "-I", "-m", "ti.tools.library", "--help"],
         cwd=ROOT,
         capture_output=True,
         text=True,

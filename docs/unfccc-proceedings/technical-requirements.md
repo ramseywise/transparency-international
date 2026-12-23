@@ -16,7 +16,7 @@ Each row traces to a file, a page and an exact quote. Code does everything code 
 
 ## 2. What is built
 
-There are four commands, under `unfccc/src/proceedings/`, run as `uv run python -I -m proceedings <command>`. Their tests are in `unfccc/tests/test_proceedings.py`: 10 tests, all passing on 2026-12-09.
+There are four commands, under `unfccc/src/proceedings/`, run as `uv run python -I -m proceedings <command>`. Their tests are in `unfccc/tests/studies/unfccc_proceedings/test_proceedings.py`: 10 tests, all passing on 2026-12-09.
 
 | Command | Does | Writes |
 |---|---|---|

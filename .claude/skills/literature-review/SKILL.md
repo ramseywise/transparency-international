@@ -11,7 +11,7 @@ The review exists to answer the study's open questions about definitions and met
 
 - the list of questions in `docs/<study>/technical-requirements.md` (or the research plan)
 - reading records in `data/literature/<study>-literature/processed/records/`
-- passage search (`uv run python -m rag search "<question>"`) for detail the records do not hold
+- passage search (`uv run python -m ti.tools.library search "<question>"`) for detail the records do not hold
 
 If fewer than five sources are read, say so and offer `/find-sources` first.
 

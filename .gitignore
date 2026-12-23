@@ -15,16 +15,37 @@ dist/
 # Secrets and personal settings
 .env
 .claude/settings.local.json
+.claude/skills/run-evals/runs/
+.claude/scripts/
 
 # Operating system and editor files
 .DS_Store
 .vscode/
 .idea/
 
-# Raw eval answers: scratch. The scores are kept in .claude/skills/run-evals/results.md.
-.claude/skills/run-evals/runs/
-.claude/scripts/
-
-# Unpublished draft from the lead researcher; the repository is public
+# Data. THE REPOSITORY IS PUBLIC: a line added below publishes that file to everyone.
+# Everything in data/ is ignored except the files named here. They name no person and hold no result:
+# they say where the raw files came from and what their checksums are.
 data/
+!data/README.md
+!data/raw/cop-delegates/*
+!data/public/
+
+# Waiting for the lead researcher's approval (CLAUDE.md rule 7): every table and chart is PROVISIONAL.
+# Remove the "# " from a line only after the approval is in docs/unfccc-delegates/decisions.md.
+# !data/numbers.md
+# !data/tables/
+# !data/output/
+# data/output/*
+# !data/output/charts/
+#
+# Waiting for a clean-up first: the library ledgers hold e-mail addresses and passages copied from
+# crawled pages, and the unfccc ledger is 22 MB.
+# !data/literature/
+# data/literature/*
+# !data/literature/*-literature/
+# data/literature/*-literature/*
+# !data/literature/*-literature/ledger.jsonl
+
+# Working notebooks
 notebooks/

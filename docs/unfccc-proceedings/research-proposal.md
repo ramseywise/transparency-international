@@ -1,8 +1,8 @@
 # Research proposal: Fossil fuel interests and negotiating positions in the Party sessions and consensus decisions at COP31
 
-Drafted 9 December 2026 (version 4); extended 22 December 2026 (version 5)
+Drafted 9 December 2026 (version 4); extended 22 December 2026 (version 5) and 23 December 2026 (version 6)
 
-*Status: draft for the lead researcher, version 5, 22 December 2026. Version 5 adds one thing at Ramsey's request (22 December 2026): items left unfinished at COP28 to COP30 and followed to COP31 (section 2.4, Q4, decision 11); the rest is version 4 unchanged, and the addition has not been checked. Not sent, not approved. Written by Claude Code (claude-fable-5-2). It replaces version 3 (`docs/archived/proposal-v3.md`, kept as a record) and answers an outside review of that version (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`, which lists what was done about each point). `/check-work` ran on it on 9 December 2026 (record: `docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the fixes made afterwards have not been re-checked. It contains no findings of this study and names no organisation as fossil-linked. The title and the wording of the three questions are proposals (decision 1). Every threshold is a candidate for the lead researcher to decide. Decision numbers refer to section 9.*
+*Status: draft for the lead researcher, version 6, 23 December 2026. Versions 5 and 6 add one extension at Ramsey's request (22 and 23 December 2026): COP31 is set beside COP28, COP29 and COP30 (section 2.4, Q4 and Q5, decisions 11 and 12). The rest is version 4 unchanged. The additions have not been checked, the technical requirements do not yet cover them, and the main text is over the agreed length. Not sent, not approved. Written by Claude Code (claude-fable-5-2). It replaces version 3 (`docs/archived/proposal-v3.md`, kept as a record) and answers an outside review of that version (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`, which lists what was done about each point). `/check-work` ran on it on 9 December 2026 (record: `docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the fixes made afterwards have not been re-checked. It contains no findings of this study and names no organisation as fossil-linked. The title and the wording of the three questions are proposals (decision 1). Every threshold is a candidate for the lead researcher to decide. Decision numbers refer to section 9.*
 
 Labels used: **retrieved** (what a source or file says), **verified** (checked independently, with how), **new analysis** (this proposal's own reasoning), **assumption** (stated where used).
 
@@ -16,7 +16,9 @@ The method (section 6) works on a short list of agenda items that the lead resea
 
 The study is descriptive. It can show association between representation and recorded behaviour. It cannot show that any delegate or interest caused a position or an outcome, and it reports findings that run against expectation in the same way as those that fit it.
 
-Part one's fossil flag is provisional and must be frozen and validated before the Q2 comparison is run (2.1). The Earth Negotiations Bulletin (ENB) may not be read by machine without the publisher's permission, so people code it. The adopted texts are not yet held. Section 9 asks for eleven decisions, nine before the pilot; technical thresholds are in Annex C and can be approved as a block.
+Two further questions set COP31 beside COP28, COP29 and COP30 (2.4): what became of each agenda item, what the adopted decisions say on fossil fuels, and who took part through which channel, with observers shown apart. This is a comparison of four cases, not a test of a trend. Positions are coded at COP31 only.
+
+Part one's fossil flag is provisional and must be frozen and validated before the Q2 comparison is run (2.1). The Earth Negotiations Bulletin (ENB) may not be read by machine without the publisher's permission, so people code it. The adopted texts are not yet held. Section 9 asks for twelve decisions, ten before the pilot; technical thresholds are in Annex C and can be approved as a block.
 
 ## 2. Background and research questions
 
@@ -72,22 +74,35 @@ The questions below are proposed wording (decision 1). Version 3's wording could
 | Q3 | State dependence (10 per cent band, with sensitivity checks) | Identifies the members compared with their group |
 
 - **Q4 Items carried forward (version 5, proposed).** Which agenda items left unfinished at COP28, COP29 or COP30, or at the sessions held with them, were carried to a later session, and what had become of each by the end of COP31? Are fossil-relevant items carried forward more often, or for longer, than other items? See 2.4.
+- **Q5 Four conferences compared (version 6, proposed).** How do COP28, COP29, COP30 and COP31 differ in their agenda, in what the adopted decisions say on fossil fuels, and in fossil-linked participation on Party, overflow and observer badges? See 2.4.
 
 The brief's causal wording ("what part" fossil interests play) cannot be answered from the public record of one meeting. Whether every COP31 item ended in an adopted decision is not yet known; Q1 covers adopted items, and the others are reported as outcomes in their own right.
 
-### 2.4 Extension: items carried forward from COP28 to COP30 (version 5)
+### 2.4 Extension: COP28 to COP31 compared (versions 5 and 6)
 
-*New analysis; added at Ramsey's request, 22 December 2026; not approved (decision 11).*
+*New analysis; added at Ramsey's request, 22 and 23 December 2026; not approved (decisions 11 and 12).*
 
-**Why.** Part one found that attendance fell at COP29 and COP30 and rose again at COP28 and COP31, for every group of delegations, not only for the EU (part one's `attendance_by_year.csv`, provisional). Ramsey asked whether something in the negotiations is also delayed from one year to the next. When an item is not finished, rule 16 of the draft rules of procedure carries it to the next session. Petri and Karlas (2026, p. 3–4) note this; no source in the library counts how often it happens (literature review, "What none covers"). A deferred item at COP31 is already one of the four adoption outcomes (4.3); this extension looks back to where COP31's items came from.
+**Why.** The three conferences before COP31 differ from it in host, agenda and size. Setting the four side by side shows what is particular to COP31, the only one at which positions are coded.
 
-**What is recorded.** The unit is an agenda item at one session: COP 28 to 30, CMA 5 to 7, CMP 18 to 20, and SBI and SBSTA 58 to 63 (the June and November sessions of 2023 to 2025). For each, one outcome: concluded (a decision or conclusions adopted); carried forward (rule 16 applied, or the body agreed to continue consideration at a later session); taken up under another item; cannot be told. Each item carried forward is followed, session by session, until it is concluded or until COP31 ends. Each item gets the fossil-relevant, broader or other label of 6.6.
+**What is recorded.**
 
-**Sources.** The session reports and the next session's provisional agenda, which lists items carried over (retrieved from unfccc.int; not yet held). Code finds the candidate passages (rule 16, "continue its consideration"); a person confirms each against the page and records the quote. ENB is a check only.
+| Layer | Unit | What is recorded | Source |
+|---|---|---|---|
+| Item outcomes (Q4) | An agenda item at one session: COP 28 to 30, CMA 5 to 7, CMP 18 to 20, SBI and SBSTA 58 to 63 | Concluded; carried forward (rule 16 of the draft rules of procedure applied, or consideration continued at a later session); taken up under another item; cannot be told. An item carried forward is followed until it is concluded or COP31 ends | Session reports and the next provisional agenda (not yet held) |
+| Agenda and wording on fossil fuels (Q5) | A conference | The main items; whether an overarching decision was adopted; every adopted paragraph that names fossil fuels, quoted with its number; whether it repeats, extends or omits the wording of the conference before | Adopted decisions (not yet held) |
+| Participation by channel (Q5) | A channel at one conference | Delegates, and fossil-linked delegates per 1,000, on Party badges, overflow badges and observer badges | Part one's participant lists |
 
-**What it adds to COP31.** Items carried into COP31 are marked in the screening table (6.6), so the short list can include items with a history of deferral. Positions are coded at COP31 only; at earlier sessions only the outcome is recorded (decision 11 (a)).
+No source in the library counts how often rule 16 is applied (literature review, "What none covers"). Code finds the candidate passages; a person confirms each against the page and records the quote. Each item gets the label of 6.6, and items carried into COP31 are marked in the screening table.
 
-**What it cannot show.** Four conferences are too few for a trend, and the host city, travel and accommodation can explain attendance on their own. A count of deferrals set beside attendance is description, not a link between them. Which Party asked for a deferral is rarely recorded; where the report or ENB names one, it is noted, otherwise "unknown".
+**Wording.** No score of "strength" is given. Two coders judge "repeats, extends or omits", and their disagreements are reported.
+
+**Observers** do not negotiate. They are a separate channel, counted at organisation level and never added to Party figures. They are included because outside counts include them.
+
+**What the participation layer waits for.** Part one's fossil labels were built on COP31. Carried back by name, they reach only organisations that also came to COP31, so a rise towards COP31 is expected from the method alone. Until part one's plan for the earlier years is approved and run (version 1, not approved), the only measure that is comparable across years is an outside company list matched by name.
+
+**Outside counts, shown beside and never merged.** Kick Big Polluters Out (KBPO) reports 503 fossil fuel lobbyists at COP26, at least 636 at COP27, at least 2,456 at COP28, at least 1,773 at COP29 and 1,602 at COP30.[^32] Its counts cover every badge type, come from the provisional lists, and include each delegate of an organisation or delegation "reasonably assumed" to lobby for the industry.[^33] At COP30 it puts 164 on government badges and about 599 on overflow badges, under half of its total (new analysis).[^34] Its COP31 release uses another method and states that its numbers "cannot accurately be used in comparison".[^35] Part one's Party and overflow figures are therefore not expected to match KBPO's totals; the difference is reported by channel.
+
+**What it cannot show.** Four conferences are too few for a trend, and the host city, travel and accommodation can explain attendance on their own. Whether participation follows the stakes of the agenda, commercial opportunity or habit cannot be told apart with four cases. Deferrals or wording set beside attendance are description, not a link. Which Party asked for a deferral is rarely recorded; otherwise it is "unknown".
 
 ## 3. What the literature says
 
@@ -223,6 +238,7 @@ Recounted in Python on 9 December 2026 from `unfccc/data/processed/proceedings/`
 - **Groups.** Fifteen membership lists from part one; five are taken from UNFCCC pages (BASIC, EIG, Group SUR, Mountain Group, Umbrella Group), two from other UN pages, the others are the groups' own or research-defined lists. The Like-Minded Developing Countries list is missing. None is approved (decision 6).
 - **State measures.** World Bank rents and a production registry are leads, not yet registered.
 - **Positions.** None coded.
+- **Earlier conferences (2.4).** Part one holds the participant lists of COP28 to COP30. The session reports, provisional agendas and adopted decisions of COP28 to COP30 are not held. Four KBPO releases (COP28 to COP31) and its method note are held as reading records.
 
 ## 6. Method
 
@@ -324,6 +340,7 @@ Other explanations (section 8) are named beside each result. Results are rerun l
 | 4. Textual outcomes | How each item's text changed, and positions reflected or not |
 | 5. Fossil-interest comparison | Outputs 1 to 4 by delegation flag, overflow representation and state dependence |
 | 6. Negotiating groups | Group positions against members', with chair and delivering Party |
+| 7. Four conferences compared | Item outcomes, agenda and wording on fossil fuels, participation by channel, beside outside counts (2.4) |
 
 ## 7. Use of language models
 
@@ -346,11 +363,12 @@ No language model reads, shortlists or labels the negotiation record. Version 3'
 - **Groups hide members.** "No position recorded" is common and is not agreement.
 - **Thin version history.** Only 27 texts have two versions with text held, and 148 documents are unpublished.
 - **Access.** The adopted texts are not held; without ENB, Q2 rests on fewer sources.
-- **One meeting** cannot show a trend. Q4 covers four conferences, still too few for one (2.4).
+- **One meeting** cannot show a trend, and neither can four (2.4).
+- **Counts across years.** Part one's labels were built on COP31, and outside counts use other lists and definitions. A difference between years or between sources may be a difference of method (2.4).
 
 ## 9. Decisions for the lead researcher
 
-Eleven decisions, each with a recommendation. Decisions 1 to 4 and 11 shape the study; 6 and 7 can be approved as blocks.
+Twelve decisions, each with a recommendation. Decisions 1 to 4, 11 and 12 shape the study; 6 and 7 can be approved as blocks.
 
 **Before the pilot.**
 
@@ -364,6 +382,7 @@ Eleven decisions, each with a recommendation. Decisions 1 to 4 and 11 shape the 
 8. **People.** Who codes ENB, who is the second coder, who is the expert, and who (not a coder) makes the first check, with hours in Annex C. Recommendation: name them before the pilot.
 
 11. **Items carried forward (2.4, version 5).** (a) Record the outcome of every item at COP28 to COP30 and follow those carried forward to COP31; positions coded at COP31 only. (b) As (a), and also code positions at the earlier sessions on items that reach the short list. (c) Leave earlier COPs out. Recommendation: (a). It uses official reports only, adds little coding, and makes the COP31 short list better informed; (b) needs ENB for three more years. Hours not yet estimated.
+12. **Four conferences compared (2.4, version 6).** (a) The three layers of 2.4, with observers as a separate channel; positions coded at COP31 only. (b) As (a), without observers. (c) Positions coded at all four conferences. (d) COP31 and decision 11 only. Recommendation: (a). It rests on official documents and on lists already held, and it shows where the gap to outside counts lies. (c) would apply to three more years a coding method not yet tested on one. The participation layer waits for approval of part one's plan for the earlier years. Hours not yet estimated.
 
 **Before the full run.** 9. **"Partly reflected"**, decided on the two-coder result.
 
@@ -377,9 +396,10 @@ Assumption: Gvantsa answers each group of decisions within a week.
 
 | Weeks | Work | Milestone |
 |---|---|---|
-| 1 | Decisions 1 to 3 and 5 to 8 | Approval of this proposal |
+| 1 | Decisions 1 to 3, 5 to 8, 11 and 12 | Approval of this proposal |
 | 2 | Codebook; screening table; short list (decision 4); first check | Codebook and short list approved |
 | 3–4 | Pilot on two items | Pilot report |
+| 2–5 | If decisions 11 and 12 are approved: item outcomes and wording table for COP28 to COP30 (hours not estimated) | Four-conference table |
 | 5 | Two-coder test; second check (adopted texts); decision 9 | Test report |
 | By week 5 | Part one's flag frozen, documented and validated | **Part-one validation: Q2 is not run without it** |
 | 6–8 | Full coding; two-coder repeat if needed (week 6); trace checked by eye; matching; counts | Validation samples sent |
@@ -452,6 +472,13 @@ If part one's validation is later than week 5, coding, Q1 and Q3 proceed and Q2 
 [^30]: Betzold, Castro and Weiler 2012 (peer reviewed), p. 22: "Our coding thus assumes that the positions and behaviour revealed in these open sessions are good proxies…". Record doi-10-1080-14693062-2012-692205.
 
 [^31]: Vihma and Kulovesi 2012 (report), p. 13: "key elements of a deal are mostly struck in various settings behind closed doors." Record doi-10-6027-an2012-902.
+[^32]: Kick Big Polluters Out 2023 (advocacy press release, not peer reviewed), para 21: "at least 636 fossil fuel lobbyists were granted access to the COP27 climate talks in Egypt, up from 503 the year before that in Glasgow"; para 3: "At least 2456 fossil fuel lobbyists have been granted access to the COP28 summit in Dubai". https://kickbigpollutersout.org/articles/release-record-number-fossil-fuel-lobbyists-attend-cop28, read 24 November 2026. Record kickbigpollutersout-release-record-number-fossil-fuel-lobbyists-attend. Kick Big Polluters Out 2024 (advocacy press release), para 1: "At least 1773 fossil fuel lobbyists have been granted access to the COP29 summit in Baku". https://kickbigpollutersout.org/COP29FossilFuelLobbyists, read 24 November 2026. Record kickbigpollutersout-cop29fossilfuellobbyists. Kick Big Polluters Out 2025 (advocacy press release), Methodology: "A full list of the 1602 fossil fuel lobbyists is available on request." https://kickbigpollutersout.org/Release-Kick-Out-The-Suits-COP30, read 24 November 2026. Record kickbigpollutersout-release-kick-out-the-suits-cop30.
+
+[^33]: Kick Big Polluters Out 2024, Methodology, para 31: "we consider a fossil fuel lobbyist any individual delegate that represents an organisation or is a member of a delegation that can be reasonably assumed to have the objective of influencing"; para 29: "The UNFCCC published a provisional list of the participants on 11th November 2024." Record kickbigpollutersout-cop29fossilfuellobbyists. That the totals are not split by badge type is the reading record's assessment.
+
+[^34]: Kick Big Polluters Out 2025, Intro: "164 fossil fuel lobbyists are gaining access through government badges"; "approximately 599 lobbyists gaining access through Party overflow badges". Record kickbigpollutersout-release-kick-out-the-suits-cop30. Whether the two figures overlap is not stated. 164 and 599 are 763 of 1,602.
+
+[^35]: Kick Big Polluters Out 2026 (advocacy press release, 13 November 2026): "the numbers cannot accurately be used in comparison as they focus on the most known egregious lobbying actors across a variety of sectors, not all actors in one sector." https://kickbigpollutersout.org/Big-Polluters-COP31, added to the library 7 December 2026. Record kbpo-2026-big-polluters-cop31.
 
 ## Annex A. Technical requirements
 

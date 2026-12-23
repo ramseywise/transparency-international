@@ -1,7 +1,7 @@
 """The study's folders are named once, in layout.py. These tests hold that the names point at
 what is on disk, and that a document is found in its topic folder or, failing that, in docs/."""
 
-import layout
+from ti import layout
 
 
 def test_the_named_folders_exist():

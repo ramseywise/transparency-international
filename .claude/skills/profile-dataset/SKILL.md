@@ -22,7 +22,7 @@ description: Register a new dataset and produce a profile notebook describing it
 
 ## Charts
 
-Load the `dataviz` skill before writing chart code. One message per chart, a title that states the finding, labelled axes with units, sorted bars. Use the chart style in `src/charts.py`.
+Load the `dataviz` skill before writing chart code. One message per chart, a title that states the finding, labelled axes with units, sorted bars. Use the chart style in `src/ti/tools/charts.py`.
 
 ## Rules
 

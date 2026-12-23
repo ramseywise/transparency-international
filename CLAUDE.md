@@ -16,7 +16,7 @@ Researchers at Transparency International: experts in corruption, lobbying and c
 
 A question answered from what is here is retrieval and changes no file. Changes happen only on explicit request, inside the agreed study folder. Start with the study's `decisions.md` (in `docs/`, or `docs/<topic>/`). Say what this environment cannot do before it matters. In a report keep apart: retrieved, independently verified, new analysis, assumption.
 
-Code and data are kept apart. All code is in `src/` (shared tools `src/rag/`, `src/web/`, `src/research_mcp/`; the unfccc study's `src/cleaning/`, `src/analysis/`, `src/lookup/`), all checks in `tests/`. Documents are in `docs/<study>-<part>/` (`docs/unfccc-delegates/`, `docs/unfccc-proceedings/`, `docs/eia/`); the unfccc log is `docs/unfccc-delegates/decisions.md`. Data in `data/`: `raw/` (never edited), `processed/`, `tables/` (behind every report number), `output/` (charts, group reports), and the libraries in `data/literature/<study>-literature/`. One file per document, overwritten at each revision; the log records the versions. Folder names are held once, in `src/layout.py`.
+Code and data are kept apart. All code is in `src/ti/`: shared tools in `tools/` (`library/` for the literature libraries, `web/` for web search and organisation look-up, `libmap/`), the read-only server in `server/`, each study's own code in `studies/<study>_<part>/` (`studies/unfccc_delegates/`, `studies/unfccc_proceedings/`). Checks are in `tests/`, in the same folders. Documents are in `docs/<study>-<part>/` (`docs/unfccc-delegates/`, `docs/unfccc-proceedings/`, `docs/eia/`); the unfccc log is `docs/unfccc-delegates/decisions.md`. Data in `data/`: `raw/` (never edited), `processed/`, `tables/` (behind every report number), `output/` (charts, group reports), and the libraries in `data/literature/<study>-literature/`. One file per document, overwritten at each revision; the log records the versions. Folder names are held once, in `src/ti/layout.py`.
 
 ## Rules
 
@@ -74,10 +74,10 @@ Start each by its own `subagent_type`, never as `general-purpose`, never with a 
 
 ## Technical notes
 
-- What can be run, in order, and whether its input is here: `uv run python -I -m pipeline list`; run one with `pipeline run <stage>`.
-- Python through `uv` only. Tests: `uv run pytest -q`. Study code from the workspace root: `PYTHONPATH=src uv run python -I -m analysis.<module>`.
-- Library: `uv run python -I -m rag crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|flow|check-quotes|openaccess|chunks|claims|weaviate`, from the workspace root; add `--library <study>`.
+- What can be run, in order, and whether its input is here: `uv run ti list`; run one with `uv run ti run <stage>`.
+- Python through `uv` only. Tests: `uv run pytest -q`. Study code from the workspace root: `uv run python -I -m ti.studies.unfccc_delegates.<folder>.<module>` (folders: `prepare`, `rules`, `lookups`, `report`, `validation`, `proposal`).
+- Library: `uv run python -I -m ti.tools.library crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|flow|check-quotes|openaccess|chunks|claims|public|weaviate`, from the workspace root; add `--library <study>`.
 - Never read `docs/unfccc-delegates/codebook.md` or `docs/unfccc-delegates/decisions-full-log.md` whole. Search them.
 - Charts: load the `dataviz` skill first.
 - Send a web search only what is needed to find the organisation.
-- More than 20 look-ups go through code, not helpers, when an API key is set: `analysis.one_pass run`. A hook stops the 201st helper dispatch in a session. Keys in `data/processed/one-pass/held_keys.json` are never sent.
+- More than 20 look-ups go through code, not helpers, when an API key is set: `ti.studies.unfccc_delegates.lookups.one_pass run`. A hook stops the 201st helper dispatch in a session. Keys in `data/processed/one-pass/held_keys.json` are never sent.
