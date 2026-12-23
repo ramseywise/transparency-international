@@ -44,4 +44,4 @@ None. Each finding above was confirmed against the file or the command.
 
 ## Status
 
-Nothing has been fixed. The list goes to Ramsey first.
+At the time of the check nothing had been fixed and the list went to Ramsey first. Ramsey, 2026-12-23: "yes fix the five points and add the decisions row and any code changes that are left to do". The five points were then corrected in `docs/unfccc-delegates/decisions.md` and on the design page (see the 2026-12-23 row "Check-work findings corrected" in the log). Those corrections, and the code changes made with them, have not themselves been through `/check-work`.
