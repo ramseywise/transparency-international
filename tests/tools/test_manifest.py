@@ -77,3 +77,27 @@ def test_codebook_version_read_from_labels_block(ws):
     cb = ws / "codebook.md"
     cb.write_text('prose\n```json\n{\n  "version": "0.23",\n  "x": 1}\n```\n')
     assert manifest.codebook_version(cb) == "0.23"
+
+
+def test_a_declared_input_that_is_missing_stops_the_build(ws):
+    with pytest.raises(FileNotFoundError, match="gone.csv"):
+        manifest.build(ws, [ws / "in.csv", ws / "gone.csv"], ws / "data/tables", ws / "data/numbers.md")
+
+
+def test_main_write_exits_1_and_writes_nothing_when_an_input_is_missing(ws, monkeypatch, capsys):
+    monkeypatch.setattr(manifest, "TABLES", ws / "data/tables")
+    assert manifest.main(["write", "--input", "in.csv", "--input", "not-here"], ws) == 1
+    assert "not-here" in capsys.readouterr().out
+    assert not (ws / "data/tables/manifest.json").exists()
+
+
+def test_a_changed_input_is_reported(ws):
+    manifest.write(build(ws), ws / "data/tables")
+    (ws / "in.csv").write_text("q\n2\n")
+    assert check(ws) == ["input in.csv: changed since the tables were built (bytes 4 -> 4)"]
+
+
+def test_a_deleted_input_is_reported(ws):
+    manifest.write(build(ws), ws / "data/tables")
+    (ws / "in.csv").unlink()
+    assert check(ws) == ["input in.csv: missing (the manifest lists it, the file is gone)"]

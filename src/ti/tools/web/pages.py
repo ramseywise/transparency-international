@@ -15,6 +15,7 @@ import hashlib
 import ipaddress
 import json
 import re
+import socket
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -69,6 +70,27 @@ def safe_url(url: str) -> bool:
     except ValueError:
         return True
     return ip.is_global
+
+
+RESOLVE = socket.getaddrinfo          # a test replaces this; nothing else should
+
+
+def resolves_public(url: str) -> bool:
+    """False when the host name of a public-looking address resolves to a local or private machine
+    (a name such as `intranet.example.org` pointing at 10.0.0.5). A name that does not resolve is left to
+    the request, which then fails as a network error. Limit: the name is looked up again when the page is
+    opened, so a server that changes its answer between the two look-ups is not caught."""
+    host = urlparse(url).hostname or ""
+    try:
+        ipaddress.ip_address(host)
+        return True                    # a literal address: safe_url has judged it
+    except ValueError:
+        pass
+    try:
+        found = RESOLVE(host, None)
+    except OSError:
+        return True
+    return all(ipaddress.ip_address(info[4][0].split("%")[0]).is_global for info in found)
 
 
 def html_text(raw: bytes, encoding: str | None = None) -> tuple[str, str | None]:
@@ -145,13 +167,13 @@ def fetch(url: str, client: httpx.Client, cache: Path | None = None) -> dict:
 def _fetch(url: str, client: httpx.Client) -> dict:
     page = {"url": url, "final_url": url, "kind": None, "title": None, "text": "",
             "fetched": today(), "ok": False, "error": None}
-    if not safe_url(url):
+    if not safe_url(url) or not resolves_public(url):
         page["error"] = "not a public web address"
         return page
     try:
         with client.stream("GET", url, follow_redirects=True, timeout=TIMEOUT) as r:
             page["final_url"] = str(r.url)
-            if not safe_url(page["final_url"]):
+            if not safe_url(page["final_url"]) or not resolves_public(page["final_url"]):
                 page["error"] = "redirected to a non-public address"
                 return page
             if r.status_code >= 400:

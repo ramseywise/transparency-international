@@ -167,3 +167,36 @@ def test_search_refuses_passages_and_vectors_of_different_lengths(root, monkeypa
     monkeypatch.setattr(index, "_embed", lambda texts: np.ones((len(texts), 3), dtype=np.float32))
     with pytest.raises(SystemExit, match="out of step"):
         search("lobbying", root)
+
+
+def test_build_that_stops_between_the_two_moves_is_refused_by_search(root, monkeypatch):
+    """Same number of passages before and after, so the length check alone would not see it."""
+    import json
+    import os
+
+    import numpy as np
+
+    from ti.tools.library.search import index
+
+    monkeypatch.setattr(index, "_embed", lambda texts: np.ones((len(texts), 3), dtype=np.float32))
+    build(root, embed=True)
+    old_passages = (root / paths.PASSAGES).read_bytes()
+    real = os.replace
+
+    def stops_after_the_vectors(src, dst):
+        if str(dst).endswith(paths.PASSAGES.name):
+            raise OSError("stopped between the two moves")
+        real(src, dst)
+
+    monkeypatch.setattr(index.os, "replace", stops_after_the_vectors)
+    with pytest.raises(OSError):
+        build(root, embed=True)
+    monkeypatch.setattr(index.os, "replace", real)
+    assert (root / paths.PASSAGES).read_bytes() == old_passages          # old passages, new vectors
+    assert index.half_published(root)
+    with pytest.raises(SystemExit, match="stopped while replacing"):
+        search("lobbying", root)
+    meta = build(root, embed=True)                                       # a full rebuild clears it
+    assert not index.half_published(root) and search("lobbying", root)
+    assert set(meta["files"]) == {"passages.parquet", "vectors.npy"} and meta["embedding_dimensions"] == 3
+    assert json.loads((root / paths.INDEX_META).read_text())["passage_words"] == [60, 220]

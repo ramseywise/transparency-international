@@ -128,7 +128,13 @@ NOT_TOPICS = ("archived",)
 
 def _study_of(name: str) -> str:
     """The study a folder under docs/ belongs to: `unfccc-delegates` and `unfccc-proceedings`
-    are two parts of `unfccc`; `eia` is the one part of `eia`."""
+    are two parts of `unfccc`; `eia` is the one part of `eia`. The register is `layout.STUDY_PARTS`;
+    a folder not in it belongs to the study named before its first hyphen."""
+    from ti import layout
+
+    for study, parts in layout.STUDY_PARTS.items():
+        if name in parts:
+            return study
     return name.split("-")[0]
 
 
@@ -804,6 +810,9 @@ def index_state(root: Path, library: str | None = None) -> dict:
         n_vectors = np.load(vectors, mmap_mode="r").shape[0]
     except Exception as e:  # noqa: BLE001 - any unreadable file means the same to the user
         state["problem"] = f"a file cannot be read: {type(e).__name__}"
+        return state
+    if meta.get("publishing"):   # a build stopped between moving the vectors and the passages into place
+        state["problem"] = "the last build stopped while replacing the index files"
         return state
     state.update(
         built=meta.get("built"), sources=meta.get("sources"), passages=meta.get("passages"),

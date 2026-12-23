@@ -404,6 +404,23 @@ def test_an_archived_folder_with_a_log_does_not_make_a_study(tmp_path):
     assert ws.list_studies(tmp_path) == []
 
 
+def test_a_registered_folder_belongs_to_its_study_whatever_its_name(tmp_path, monkeypatch):
+    from ti import layout
+    monkeypatch.setattr(layout, "STUDY_PARTS", {"eu-lobbying": ("eu-lobbying", "eu-lobbying-register")})
+    for part in ("eu-lobbying", "eu-lobbying-register", "other-part"):
+        (tmp_path / "docs" / part).mkdir(parents=True)
+        (tmp_path / "docs" / part / "decisions.md").write_text("# Decisions\n")
+    got = {s["study"]: s["parts"] for s in ws.list_studies(tmp_path)}
+    assert got == {"eu-lobbying": ["eu-lobbying", "eu-lobbying-register"], "other": ["other-part"]}
+
+
+def test_every_folder_under_docs_is_in_the_register():
+    from ti import layout
+    listed = {p for parts in layout.STUDY_PARTS.values() for p in parts}
+    on_disk = {p.name for p in (REPO / "docs").iterdir() if p.is_dir() and (p / "decisions.md").is_file()}
+    assert on_disk <= listed, f"add {sorted(on_disk - listed)} to layout.STUDY_PARTS"
+
+
 def test_this_workspace_serves_both_studies():
     assert {"eia", "unfccc"} <= {s["study"] for s in ws.list_studies(REPO)}
 

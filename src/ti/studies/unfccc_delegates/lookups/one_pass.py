@@ -16,9 +16,9 @@ A result whose quote is not on the page is kept in the record and never used. No
 person's review (data/processed/one-pass/held_for_review.json: key -> "all" or "fossil").
 
 Run from the workspace root:
-  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass queue [min_delegates]
+  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass queue [min_delegates]    (stopped, see NO_QUEUE_TABLE)
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass save <key> <reply.json> <model>
-  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass never-searched
+  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass never-searched           (stopped, same reason)
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run <keys.json> [--limit N] [--dry-run]
 `run` looks each key up through the Anthropic API (the org-lookup prompt and model, server web search
 and fetch, at most three of each), checks the quote and saves the record, four at a time. It skips
@@ -56,7 +56,16 @@ PAGES = page_cache.PAGES      # the study-wide cache; one-pass/pages was merged 
 HELD = DIR / "held_keys.json"
 RUNS = ROOT / "data" / "processed" / "lookup_runs.jsonl"
 AGENT = ROOT / ".claude" / "agents" / "org-lookup.md"
-ORGS = ROOT / "outputs" / "final" / "organisations_PROVISIONAL.csv"
+# `queue` and `never-searched` were written against outputs/final/organisations_PROVISIONAL.csv: one row per
+# organisation within a delegation, with kind_final, fossil_final, sector_final, case and next_step. The step
+# that wrote it was removed and no current table has those columns, so the two commands stop with this
+# message instead of guessing a mapping: which organisations are queued is a sample definition (rule 9).
+NO_QUEUE_TABLE = (
+    "The '{0}' command cannot run: it reads the organisation-within-delegation table of the earlier "
+    "pipeline (outputs/final/organisations_PROVISIONAL.csv: kind_final, fossil_final, case, next_step), "
+    "which is no longer written. The saved queues in data/processed/one-pass/ (inputs.json, "
+    "never_searched_inputs.json) still work with 'run'. To build a new queue, its rule has to be restated "
+    "on data/processed/delegates_working.csv and logged in decisions.md first.")
 BUSINESS = "business_and_commercial"
 MIN_DELEGATES = 2
 # A search cannot change these: banks are set from the bank table, with no paid search
@@ -102,6 +111,14 @@ def never_searched(orgs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                        for d, n in zip(q["delegation"], q["organisation"], strict=False)],
                       index=q.index, dtype=bool)
     return q[~place], q[place]
+
+
+def pairs(working: Path | None = None) -> pd.DataFrame:
+    """Each delegation and organisation as written in the final list (columns delegation, organisation):
+    what `run` and `save` need to turn a key back into a search. No labels, no people."""
+    w = tables.read(working or tables.WORKING, blanks=True, usecols=["Nominated by", "Home organization"])
+    w = w.rename(columns={"Nominated by": "delegation", "Home organization": "organisation"})
+    return w[w["organisation"] != ""].drop_duplicates().reset_index(drop=True)
 
 
 def find(orgs: pd.DataFrame, k: str) -> dict:
@@ -244,24 +261,12 @@ def past_cost_per_case(runs: Path = RUNS) -> float | None:
 
 
 def main(argv: list[str]) -> None:
-    orgs = pd.read_csv(ORGS, dtype=str).fillna("")
-    if argv[:1] == ["queue"]:
-        q = queue(orgs, int(argv[1]) if len(argv) > 1 else MIN_DELEGATES)
-        left = todo(q)
-        DIR.mkdir(parents=True, exist_ok=True)
-        (DIR / "inputs.json").write_text(json.dumps(left.to_dict("records"), indent=1,
-                                                    ensure_ascii=False))
-        print(len(q), "organisations in the queue,", int(q["delegates"].sum()), "delegates;",
-              len(left), "still to look up")
-    elif argv[:1] == ["never-searched"]:
-        q, out = never_searched(orgs)
-        left = todo(q)
-        DIR.mkdir(parents=True, exist_ok=True)
-        (DIR / "never_searched_inputs.json").write_text(
-            json.dumps(left.to_dict("records"), indent=1, ensure_ascii=False))
-        print(len(left), "organisations still to look up,", int(left["delegates"].sum()),
-              "delegates;", len(out), "left out as a place or placeholder")
-    elif argv[:1] == ["save"]:
+    if argv[:1] in (["queue"], ["never-searched"]):
+        raise SystemExit(NO_QUEUE_TABLE.format(argv[0]))
+    if argv[:1] not in (["save"], ["run"]) or len(argv) < 2:
+        raise SystemExit(__doc__)
+    orgs = pairs()
+    if argv[0] == "save":
         from ti.tools.web import pages
         k, path, model = argv[1:4]
         row = find(orgs, k)
@@ -269,10 +274,8 @@ def main(argv: list[str]) -> None:
         with pages.client() as client:
             out = save(row, parse(Path(path).read_text()), model, version, client)
         print(k, out["fossil"], out["renewable"], out["check"])
-    elif argv[:1] == ["run"] and len(argv) > 1:
-        run_command(orgs, argv)
     else:
-        raise SystemExit(__doc__)
+        run_command(orgs, argv)
 
 
 def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:

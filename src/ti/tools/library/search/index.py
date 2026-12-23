@@ -121,6 +121,10 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
         for half in (new_passages, new_vectors):
             half.unlink(missing_ok=True)
         raise
+    # Moving two files into place is two steps. meta.json says "publishing" from before the first until
+    # after the second, and `search` refuses an index that says so: a build that stops between the two
+    # moves cannot leave old passages silently paired with new vectors, even when the counts are equal.
+    _write_meta(root, {"publishing": True, "started": date.today().isoformat()})
     if embed:
         os.replace(new_vectors, root / paths.VECTORS)
     else:
@@ -128,11 +132,42 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
     os.replace(new_passages, root / paths.PASSAGES)
     meta = {"built": date.today().isoformat(), "sources": int(df["source_id"].nunique()),
             "passages": len(df), "embedding_model": EMBED_MODEL if embed else None,
+            "embedding_dimensions": int(vecs.shape[1]) if embed else None,
+            "passage_words": [MIN_WORDS, MAX_WORDS],
+            # what this pair of files is, for a later check by hand (not recomputed at each search)
+            "files": {m.name: _sha256(root / m) for m in (paths.PASSAGES, paths.VECTORS) if (root / m).exists()},
             "text_files_not_screened_in": sum(f.name not in wanted for f in files),
             # screened in, but the saved text gives no passage (an empty or script-only page)
             "screened_in_without_passages": sorted(set(ids) - set(df["source_id"]))}
-    (root / paths.INDEX_META).write_text(json.dumps(meta, indent=1))
+    _write_meta(root, meta)
     return meta
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _write_meta(root: Path, meta: dict) -> None:
+    """meta.json replaced in one step, so a reader sees the old one or the new one, never half of one."""
+    path = root / paths.INDEX_META
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".new")
+    tmp.write_text(json.dumps(meta, indent=1))
+    os.replace(tmp, path)
+
+
+def half_published(root: Path | str) -> bool:
+    """True when a build stopped while moving its files into place (see `build`)."""
+    path = Path(root) / paths.INDEX_META
+    try:
+        return bool(json.loads(path.read_text()).get("publishing"))
+    except (OSError, ValueError):
+        return False
 
 
 def _tokens(text: str) -> list[str]:
@@ -159,6 +194,10 @@ def search(query: str, root: Path | str = "literature", k: int = 8, source: str 
     root = Path(root)
     if not (root / paths.PASSAGES).exists():
         raise SystemExit("No index yet. Run: uv run python -m ti.tools.library index")
+    if half_published(root):
+        raise SystemExit("The index is out of step: the last build stopped while replacing its files, so the "
+                         "passages and vectors may not belong together. "
+                         "Rebuild it: uv run python -m ti.tools.library index")
     df = pd.read_parquet(root / paths.PASSAGES)
     kw = _bm25(query, [_tokens(t) for t in df["text"]])
     ranks = [pd.Series(-kw).rank(method="first")]

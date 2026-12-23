@@ -39,9 +39,19 @@ data/raw/*
 data/raw/proceedings/*
 !data/raw/proceedings/manifest.csv
 
-# Not yet: the cleaned copies in data/public/. The look-up records there mix findings of every confidence
-# level; only the high-confidence ones are cleared (decisions.md, 2026-12-23). Remove the "# " when split.
-# !data/public/
+# The public tables of the delegates study: one file per COP (COP28 to COP31) with the list's own columns
+# and the added ones, and one row per organisation with its evidence. A fossil link is shown only at
+# confidence high (decisions.md, 2026-12-23, version 2). PROVISIONAL.
+# The public copy of each library: the list of kept sources, the reading records, the catalogue, and a
+# search index (passages and vectors) of the sources with an open licence on file. The full index is the
+# full text of every paper and stays private.
+!data/public/
+data/public/*
+!data/public/delegates/
+!data/public/literature/
+
+# Not yet: data/public/lookups/. The look-up records there mix findings of every confidence level;
+# only the high-confidence ones are cleared (decisions.md, 2026-12-23).
 
 # Waiting for the lead researcher's approval (CLAUDE.md rule 7): every table and chart is PROVISIONAL.
 # Remove the "# " from a line only after the approval is in docs/unfccc-delegates/decisions.md.

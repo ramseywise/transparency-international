@@ -183,6 +183,11 @@ def fossil_queue(orgs: pd.DataFrame, o: pd.DataFrame, table: pd.DataFrame,
 
 
 def main() -> None:
+    if not SRC.exists():
+        raise SystemExit(
+            "search_lists cannot run: it reads outputs/final/delegates_with_names_PROVISIONAL.csv and the "
+            "organisation-within-delegation table of the earlier pipeline, which are no longer written "
+            "(see NO_QUEUE_TABLE in lookups/one_pass.py). Its functions are still used and tested.")
     d = pd.read_csv(SRC, dtype=str, keep_default_na=False)
     p, o = split(d)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -195,7 +200,7 @@ def main() -> None:
     left.to_csv(OUT / "search_2_organisation_kind.csv", index=False, encoding="utf-8-sig")
     new.to_csv(OUT / "search_3_newly_classified.csv", index=False, encoding="utf-8-sig")
     o.to_csv(OUT / "search_2_and_3_delegates.csv", index=False, encoding="utf-8-sig")
-    table = pd.read_csv(OP.ORGS, dtype=str, keep_default_na=False)
+    table = pd.read_csv(SRC.with_name("organisations_PROVISIONAL.csv"), dtype=str, keep_default_na=False)
     queue, skipped = fossil_queue(new, o, table, set(OP.load()))
     QUEUE.parent.mkdir(parents=True, exist_ok=True)
     QUEUE.write_text(json.dumps(queue, indent=1, ensure_ascii=False))

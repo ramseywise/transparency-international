@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-23",
+ "client": "Claude Code",
+ "model": "claude-fable-5-2",
+ "provisional": true,
+ "version": 2,
+ "codebook_at_reference_build": [
+  "0.26"
+ ],
+ "delegate_rows": {
+  "COP28": 43919,
+  "COP29": 26769,
+  "COP30": 16503,
+  "COP31": 28467
+ },
+ "organisation_rows": 9893,
+ "organisations_left_out": {
+  "reads like a person": 29,
+  "held key": 76,
+  "contains a delegate's name": 11
+ },
+ "organisations_with_a_fossil_link_shown": 41,
+ "organisations_open_not_settled": 962
+}

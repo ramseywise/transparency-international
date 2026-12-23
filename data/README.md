@@ -4,7 +4,7 @@ Everything the code reads and writes. The code is in `../src/ti/`; `../src/ti/la
 
 **Status.** Every classification, table and chart here is **PROVISIONAL** until the lead researcher approves it in `../docs/unfccc-delegates/decisions.md`.
 
-**Mostly not in git.** The repository is public. Only these are in it: this README, the four UNFCCC lists of participants in `raw/cop-delegates/`, and the proceedings download list `raw/proceedings/manifest.csv`. Nothing else here can be recovered from git, so keep a backup. Licences: `../LICENSE-DATA.md`.
+**Mostly not in git.** The repository is public. Only these are in it: this README, the four UNFCCC lists of participants in `raw/cop-delegates/`, the proceedings download list `raw/proceedings/manifest.csv`, the public tables in `public/delegates/`, and the public copy of each library in `public/literature/`. Nothing else here can be recovered from git, so keep a backup. Licences: `../LICENSE-DATA.md`.
 
 ## What is where
 
@@ -16,6 +16,9 @@ Everything the code reads and writes. The code is in `../src/ti/`; `../src/ti/la
 | `numbers.md` | The report's headline counts, from the same run | same |
 | `output/charts/` | The report's charts | same |
 | `output/groups/<group>/` | The group reports (`/group-report`) | private: some name organisations before approval |
+| `public/delegates/` | One file per COP (COP28 to COP31): the list's own columns, then the organisation matched, kind, sector and energy result with method and confidence. One row per organisation with a clean name, all spellings, pages and quotes, and delegates per conference. A fossil link is shown only at confidence high. Written by `ti.studies.unfccc_delegates.report.public_tables`; its own `README.md` explains each column | public, PROVISIONAL (decision of 2026-12-23) |
+| `public/literature/<study>-literature/` | Each library's list of kept sources, reading records and catalogue, and a search index (keyword and meaning) of the sources with an open licence on file. Written by `ti.tools.library public`; `summary.json` gives the counts | public (Ramsey, 2026-12-23) |
+| `public/lookups/` | Cleaned copies of the look-up records | not yet: waits for the split by confidence level |
 | `literature/<study>-literature/` | Each study's source library | private: PDFs are copyrighted |
 
 ## raw/

@@ -27,6 +27,10 @@ LIT_TABLES = LITERATURE / "processed/tables"
 PUBLIC = STUDY / "data/public"
 
 DOCS = STUDY / "docs"
+# The register of studies: each study and the folders under docs/ that are its parts. The server reads it
+# to tell which study a folder belongs to. A folder not listed here falls back to the text before its first
+# hyphen, so a new study whose own name has a hyphen ("eu-lobbying") must be listed.
+STUDY_PARTS = {"unfccc": ("unfccc-delegates", "unfccc-proceedings"), "eia": ("eia",)}
 DELEGATES_DOCS = DOCS / f"{NAME}-delegates"
 PROCEEDINGS_DOCS = DOCS / f"{NAME}-proceedings"
 # Older versions are no longer kept in the study (git history holds them); report_final skips the

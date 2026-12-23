@@ -8,6 +8,8 @@ still get round it. Here the files are compared with a checksum taken earlier.
 - Library raw files (not in git): compared with the checksum in the library's fetch-log.jsonl,
   every file, when the library is on this machine. Some logged downloads carry no checksum
   (failed downloads, files supplied by hand); they are counted in the output, not failed.
+- Library raw files the log does not cover: compared with processed/raw-checksums.json in the library,
+  written once by ti.tools.library.catalogue.raw_checksums. A raw file with neither fails.
 """
 import hashlib
 import json
@@ -17,6 +19,7 @@ from pathlib import Path
 import pytest
 
 from ti.tools.library import paths
+from ti.tools.library.catalogue import raw_checksums
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = Path(__file__).parent / "fixtures" / "raw-checksums.json"
@@ -90,3 +93,30 @@ def test_library_raw_files_match_the_fetch_log(library, record_property):
         f"{len(changed)} raw file(s) in {library.name} no longer match the checksum logged when they "
         f"were downloaded: {changed}. {SAY}"
     )
+
+
+@pytest.mark.parametrize("library", LIBRARIES or [None], ids=lambda p: p.name if p else "no-library")
+def test_library_raw_files_outside_the_log_match_their_baseline(library):
+    if library is None:
+        pytest.skip("this library is not on this machine")
+    changed = raw_checksums.changed(library)
+    assert not changed, f"{len(changed)} raw file(s) in {library.name} no longer match their baseline: {changed}. {SAY}"
+    loose = [str(p.relative_to(library)) for p in raw_checksums.uncovered(library)]
+    assert not loose, (
+        f"{len(loose)} raw file(s) in {library.name} have no checksum anywhere, e.g. {loose[:3]}. If they were "
+        "added on purpose, run: uv run python -I -m ti.tools.library.catalogue.raw_checksums"
+    )
+
+
+def test_a_baseline_entry_is_never_overwritten(tmp_path):
+    raw = tmp_path / "raw" / "pdfs"
+    raw.mkdir(parents=True)
+    (raw / "a.pdf").write_bytes(b"one")
+    (raw / "b.pdf").write_bytes(b"logged")
+    (tmp_path / "fetch-log.jsonl").write_text(
+        json.dumps({"path": "raw/pdfs/b.pdf", "sha256": sha256(raw / "b.pdf")}) + "\n")
+    assert [p.name for p in raw_checksums.uncovered(tmp_path)] == ["a.pdf"]         # b is covered by the log
+    assert raw_checksums.baseline(tmp_path, "2026-12-23") == 1 and not raw_checksums.uncovered(tmp_path)
+    (raw / "a.pdf").write_bytes(b"two")
+    assert raw_checksums.baseline(tmp_path, "2026-12-24") == 0                     # no new checksum for a changed file
+    assert raw_checksums.changed(tmp_path) == ["raw/pdfs/a.pdf"]

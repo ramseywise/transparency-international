@@ -167,3 +167,35 @@ def test_the_general_tool_serves_another_study(tmp_path, monkeypatch):
     assert tool.load(tmp_path / "records")["a1"]["year"] == "1999"
     assert tool.check("https://x.org", "", None, None) == ""
     assert pages.check_quote("anything", {"ok": False}) == pages.NOT_OPENED
+
+
+def test_pairs_reads_delegation_and_organisation_from_the_working_table(tmp_path):
+    """The canonical layout: `run` and `save` find an organisation from delegates_working.csv alone."""
+    w = tmp_path / "delegates_working.csv"
+    pd.DataFrame({"Nominated by": ["Chile", "Chile", "Peru", "Peru"], "Name": ["a", "b", "c", "d"],
+                  "Home organization": ["Acme Oil", "Acme Oil", "", "Ministry of Energy"]}).to_csv(w, index=False)
+    orgs = OP.pairs(w)
+    assert orgs.to_dict("records") == [{"delegation": "Chile", "organisation": "Acme Oil"},
+                                       {"delegation": "Peru", "organisation": "Ministry of Energy"}]
+    k = OP.key("Chile", "Acme Oil")
+    assert OP.find(orgs, k) == {"key": k, "delegation": "Chile", "organisation": "Acme Oil"}
+    p = OP.plan([k, "nokey"], orgs, tmp_path / "records", held=set())
+    assert [r["key"] for r in p["todo"]] == [k] and p["missing"] == ["nokey"]
+
+
+def test_run_dry_starts_from_the_canonical_table_and_sends_nothing(tmp_path, monkeypatch, capsys):
+    w = tmp_path / "delegates_working.csv"
+    pd.DataFrame({"Nominated by": ["Chile"], "Home organization": ["Acme Oil"]}).to_csv(w, index=False)
+    monkeypatch.setattr(OP.tables, "WORKING", w)
+    monkeypatch.setattr(OP, "RECORDS", tmp_path / "records")
+    monkeypatch.setattr(OP, "past_cost_per_case", lambda: None)
+    keys = tmp_path / "keys.json"
+    keys.write_text(json.dumps([OP.key("Chile", "Acme Oil")]))
+    OP.main(["run", str(keys), "--dry-run"])
+    assert capsys.readouterr().out.startswith("1 to look up")
+
+
+@pytest.mark.parametrize("command", ["queue", "never-searched"])
+def test_the_queue_commands_stop_with_the_reason_instead_of_a_missing_file(command):
+    with pytest.raises(SystemExit, match="no longer written"):
+        OP.main([command])

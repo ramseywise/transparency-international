@@ -1,11 +1,17 @@
-"""A recorded proof that a rerun reproduces the report's tables (rule 6).
+"""An integrity manifest for the report's tables and the files they were built from (rule 6).
 
     uv run ti run manifest     write data/tables/manifest.json: what the code was, what it read, what it wrote
-    uv run ti run verify       recompute the outputs and compare; exit 1 and say what differs if they do not
+    uv run ti run verify       hash the tables and the recorded inputs again; exit 1 and say what differs
 
 The manifest holds a checksum, a size and (for csv and parquet) a row count for every file in data/tables/
 and for data/numbers.md. It is written by code after a report run; a later `verify` shows in plain words
-whether any table has changed since. Shared tool: it knows no study, the caller names the input files.
+whether any table, or any input file it recorded, has changed since. Shared tool: it knows no study, the
+caller names the input files; a named input that is not there stops the write.
+
+What it is not: a full record of how a result was made. It shows that these files are the same bytes as when
+it was written. It records the commit and whether there were uncommitted changes, not what those changes
+were, and nothing about models, prompts or the look-ups behind a table (those are in each look-up record and
+in data/processed/lookup_runs.jsonl).
 """
 import csv
 import hashlib
@@ -89,10 +95,11 @@ def outputs(root: Path, tables: Path = TABLES, numbers: Path = NUMBERS) -> dict:
 
 def build(root: Path = layout.STUDY, inputs: list[Path] = (), tables: Path = TABLES,
           numbers: Path = NUMBERS, codebook: Path = CODEBOOK) -> dict:
-    ins = {}
-    for p in sorted(Path(x) for x in inputs):
-        if p.is_file():
-            ins[p.relative_to(root).as_posix()] = _entry(p, with_rows=False)
+    inputs = sorted(Path(x) for x in inputs)
+    if gone := [p for p in inputs if not p.is_file()]:
+        raise FileNotFoundError("declared input not found, manifest not written: "
+                                + ", ".join(_name(root, p) for p in gone))
+    ins = {_name(root, p): _entry(p, with_rows=False) for p in inputs}
     return {
         "schema_version": SCHEMA,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -101,6 +108,10 @@ def build(root: Path = layout.STUDY, inputs: list[Path] = (), tables: Path = TAB
         "inputs": ins,
         "outputs": outputs(root, tables, numbers),
     }
+
+
+def _name(root: Path, p: Path) -> str:
+    return p.relative_to(root).as_posix() if p.is_relative_to(root) else p.as_posix()
 
 
 def path_of(tables: Path = TABLES) -> Path:
@@ -119,9 +130,18 @@ def verify(root: Path = layout.STUDY, tables: Path = TABLES, numbers: Path = NUM
     p = path_of(tables)
     if not p.is_file():
         return [f"there is no manifest at {p.relative_to(root).as_posix() if p.is_relative_to(root) else p}"]
-    stored = json.loads(p.read_text(encoding="utf-8")).get("outputs", {})
+    whole = json.loads(p.read_text(encoding="utf-8"))
+    stored = whole.get("outputs", {})
     now = outputs(root, tables, numbers)
     out = []
+    # The inputs: each file the manifest recorded must still be there with the same bytes. A new file in
+    # an input folder is not seen here; the next `manifest` records it.
+    for name, was in sorted(whole.get("inputs", {}).items()):
+        f = root / name
+        if not f.is_file():
+            out.append(f"input {name}: missing (the manifest lists it, the file is gone)")
+        elif (b := f.stat().st_size) != was["bytes"] or sha256(f) != was["sha256"]:
+            out.append(f"input {name}: changed since the tables were built (bytes {was['bytes']} -> {b})")
     for name in sorted(stored.keys() | now.keys()):
         if name not in now:
             out.append(f"{name}: missing (the manifest lists it, the file is gone)")
@@ -138,7 +158,7 @@ def _expand(root: Path, names: list[str]) -> list[Path]:
     out = []
     for n in names:
         p = root / n
-        out += sorted(f for f in p.rglob("*") if f.is_file()) if p.is_dir() else [p]
+        out += sorted(f for f in p.rglob("*") if f.is_file()) if p.is_dir() else [p]   # a missing name stays: build refuses it
     return out
 
 
@@ -149,7 +169,11 @@ def main(argv: list[str], root: Path = layout.STUDY) -> int:
     ap.add_argument("--input", action="append", default=[], help="a file or folder the report reads, from the workspace root")
     a = ap.parse_args(argv)
     if a.command == "write":
-        m = build(root, _expand(root, a.input))
+        try:
+            m = build(root, _expand(root, a.input))
+        except FileNotFoundError as e:
+            print(e)
+            return 1
         p = write(m)
         print(f"manifest written: {p.relative_to(root).as_posix()} ({len(m['outputs'])} files, "
               f"{len(m['inputs'])} inputs, commit {m['code_commit']['hash']}"
@@ -160,7 +184,7 @@ def main(argv: list[str], root: Path = layout.STUDY) -> int:
         print("\n".join(f"  {d}" for d in diffs))
         return 1
     m = json.loads(path_of().read_text(encoding="utf-8"))
-    print(f"{len(m['outputs'])} files, identical to the manifest written {m['generated_at']} "
+    print(f"{len(m['outputs'])} files and {len(m.get('inputs', {}))} inputs, identical to the manifest written {m['generated_at']} "
           f"at commit {m['code_commit']['hash']}")
     return 0
 
