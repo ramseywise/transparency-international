@@ -133,3 +133,37 @@ def test_build_with_nothing_to_index_exits(tmp_path):
 def test_search_without_index_exits(tmp_path):
     with pytest.raises(SystemExit):
         search("anything", tmp_path)
+
+
+def test_build_that_fails_while_embedding_leaves_the_old_index_whole(root, monkeypatch):
+    import numpy as np
+
+    from ti.tools.library.search import index
+
+    monkeypatch.setattr(index, "_embed", lambda texts: np.ones((len(texts), 3), dtype=np.float32))
+    build(root, embed=True)
+    before = ((root / paths.PASSAGES).read_bytes(), (root / paths.VECTORS).read_bytes())
+    _write_text(root, _html_doc("new", [{"heading": None, "level": 0, "paragraphs": [
+        {"n": 1, "text": "A third source about registers of lobbyists that arrives before the next build."},
+    ]}]))
+
+    def stops(texts):
+        raise RuntimeError("the embedding step stopped")
+
+    monkeypatch.setattr(index, "_embed", stops)
+    with pytest.raises(RuntimeError):
+        build(root, embed=True)
+    assert ((root / paths.PASSAGES).read_bytes(), (root / paths.VECTORS).read_bytes()) == before
+    assert not list(root.rglob("*.new"))
+
+
+def test_search_refuses_passages_and_vectors_of_different_lengths(root, monkeypatch):
+    import numpy as np
+
+    from ti.tools.library.search import index
+
+    build(root, embed=False)
+    np.save(root / paths.VECTORS, np.ones((5, 3), dtype=np.float32))
+    monkeypatch.setattr(index, "_embed", lambda texts: np.ones((len(texts), 3), dtype=np.float32))
+    with pytest.raises(SystemExit, match="out of step"):
+        search("lobbying", root)

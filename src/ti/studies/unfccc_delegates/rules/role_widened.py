@@ -19,14 +19,13 @@ Order, first match wins:
 The Relation column decides nothing here. Every value is inferred, confidence "low", and sits beside the
 original columns; `kind` is never changed (rule 5). Sector and fossil tier are never set.
 
-    uv run python -I -m ti.studies.unfccc_delegates.rules.role_widened
+    The counts by review group are written by validation.role_widened_counts (it needs the review sheet).
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
-from pathlib import Path
 
 import pandas as pd
 
@@ -34,7 +33,6 @@ from ti.studies.unfccc_delegates.rules import role_rules as R
 
 COLS = ("wide_commercial", "wide_group", "wide_kind", "wide_confidence", "wide_rule", "wide_basis",
         "needs_human_review")
-COUNTS = Path("outputs/review/role_widened_counts.csv")
 
 NOT_COMMERCIAL = "not commercial"
 COMMERCIAL = "commercial"
@@ -125,28 +123,3 @@ def infer(df: pd.DataFrame) -> pd.DataFrame:
     rows = [infer_row(t, d, s, r, b) for t, d, s, r, b in
             zip(df["title"], df["department"], df["state"], df["relation"], named, strict=False)]
     return pd.DataFrame(rows, index=df.index, columns=list(COLS))
-
-
-def counts(sheet: pd.DataFrame) -> pd.DataFrame:
-    """Delegates by review group, result, group and rule family. `sheet` is the unknowns sheet with COLS."""
-    s = sheet[sheet["review_group"].str.startswith("kind not identified")].copy()
-    s["rule_family"] = s["wide_rule"].str.replace(r"/.*$", "", regex=True)
-    out = (s.groupby(["review_group", "wide_commercial", "wide_group", "rule_family", "needs_human_review"])
-           .size().rename("delegates").reset_index())
-    return out.sort_values(["review_group", "wide_commercial", "delegates"], ascending=[True, True, False])
-
-
-def main() -> None:
-    from ti.studies.unfccc_delegates.validation import review_sheets as S
-
-    sheet = S.build()["unknown"]
-    c = counts(sheet)
-    COUNTS.parent.mkdir(parents=True, exist_ok=True)
-    c.to_csv(COUNTS, index=False)
-    print(c.to_string(index=False))
-    print("\n", c.groupby(["wide_commercial", "needs_human_review"]).delegates.sum().to_string())
-    print(COUNTS)
-
-
-if __name__ == "__main__":
-    main()

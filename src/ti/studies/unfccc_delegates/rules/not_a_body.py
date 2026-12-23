@@ -54,6 +54,20 @@ global strategy|student|corporate security
 """.replace("\n", "|").split("|") if x.strip()}
 
 
+# Entries seen in the still-unknown group that name a place, a job or nothing (after the fact, rule 9)
+MORE = {N.norm(x) for x in """
+kinshasa/ gombe|gbadolite|mbandaka|londres|doba|dammam|damma|riyadh|jeddah|manama|jordan|turkiya
+anqarah|angarah|amqarah|anqrah|academic and researcher|academic and researchers|p|parte
+""".replace("\n", "|").split("|") if x.strip()}
+# on the older list, but it does identify a body once the country is known
+KEEP = {N.norm("chambre de commerce")}
+
+
+def no_body(home: str) -> bool:
+    n = N.norm(home)
+    return n not in KEEP and (n in MORE or is_not_a_body(home) or not n)
+
+
 def is_not_a_body(name) -> bool:
     n = N.norm(name)
     return n in NAMES or bool(PATTERN.search(n))

@@ -1,8 +1,8 @@
-"""Rules of ti.studies.unfccc_delegates.prepare.final_enrich, on small made-up tables."""
+"""Rules of ti.studies.unfccc_delegates.assemble.final_enrich, on small made-up tables."""
 import pandas as pd
 
+from ti.studies.unfccc_delegates.assemble import final_enrich as FE
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
-from ti.studies.unfccc_delegates.prepare import final_enrich as FE
 
 
 def entities():

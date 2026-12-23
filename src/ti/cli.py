@@ -25,9 +25,15 @@ class Stage:
     reads: tuple[str, ...]   # paths from the workspace root; all must exist for the stage to be ready
     writes: str
     sends: bool = False      # True: the stage calls a paid outside service (ask before running)
+    args: tuple[str, ...] = ()   # fixed arguments put before the researcher's own
 
 
 LIT = "data/literature/unfccc-literature"
+# What the report reads (named here, so the shared manifest tool knows no study): the four published
+# participant lists and the working tables.
+MANIFEST_INPUTS = ("data/raw/cop-delegates", "data/processed/delegates.csv", "data/processed/delegates.parquet",
+                   "data/processed/organisations.csv", "data/processed/organisations.parquet",
+                   f"{LIT}/processed/tables/blocs-2026-12-09.csv")
 STAGES = (
     Stage("clean", "ti.studies.unfccc_delegates.prepare.clean", "clean the participant list and build the organisation table",
           ("data/raw/cop-delegates",), "data/processed/"),
@@ -43,6 +49,11 @@ STAGES = (
           ("data/processed/earlier_cops", "data/processed/delegates.csv"), "data/output/groups/"),
     Stage("carry-forward", "ti.studies.unfccc_delegates.report.carry_forward", "carry classified organisations into later years as suggestions",
           ("data/processed/delegates_working.csv",), "data/processed/carry-forward/"),
+    Stage("manifest", "ti.tools.manifest", "record a checksum and row count of every table and number file (rule 6)",
+          ("data/tables", "data/numbers.md"), "data/tables/manifest.json",
+          args=("write", *(a for p in MANIFEST_INPUTS for a in ("--input", p)))),
+    Stage("verify", "ti.tools.manifest", "check the tables and numbers against the manifest; exit 1 and list what differs",
+          ("data/tables/manifest.json",), "nothing", args=("verify",)),
     Stage("proceedings", "ti.studies.unfccc_proceedings", "collect and segment the UNFCCC proceedings",
           ("data/raw/proceedings",), "data/processed/proceedings/"),
     Stage("library", "ti.tools.library", "build and search a study's source library (add --library <study>)",
@@ -77,8 +88,11 @@ def main(argv: list[str]) -> None:
     if gone := missing(stage):
         raise SystemExit(f"{stage.name} is not ready: missing {', '.join(gone)}")
     rest = argv[2:]
-    sys.argv = [stage.module, *(rest[1:] if rest[:1] == ["--"] else rest)]
+    sys.argv = [stage.module, *stage.args, *(rest[1:] if rest[:1] == ["--"] else rest)]
     runpy.run_module(stage.module, run_name="__main__", alter_sys=True)
+    if stage.name == "report":   # rule 6: the run that wrote the tables records them
+        sys.argv = ["ti.tools.manifest", *BY_NAME["manifest"].args]
+        runpy.run_module("ti.tools.manifest", run_name="__main__", alter_sys=True)
 
 
 def entry() -> None:

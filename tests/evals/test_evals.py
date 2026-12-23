@@ -56,3 +56,18 @@ def test_library_score_is_per_library():
 def test_report_names_each_eval_and_no_extra():
     text = report({"library": {"unfccc": {"questions": 1}}}, "2026-12-23")
     assert "## library" in text and "## lookup" not in text and set(EVALS) == {"lookup", "rules", "library"}
+
+
+def test_wilson_interval_is_the_95_percent_score_interval():
+    lo, hi = library.wilson(16, 23)
+    assert (round(lo, 3), round(hi, 3)) == (0.491, 0.844)
+    assert library.wilson(0, 0) == (0.0, 1.0)
+    lo, hi = library.wilson(5, 5)
+    assert hi == 1.0 and 0.5 < lo < 0.6
+
+
+def test_library_summary_has_intervals_and_slices_with_n():
+    q = [({"q": "a", "source": "s1", "lang": "en"}, 1), ({"q": "b", "source": "s2", "lang": "de"}, 6)]
+    s = library.slices(q, {"s1": "pdf", "s2": "web page"})
+    assert s["source_kind"]["pdf"]["n"] == 1 and s["question_language"]["de"]["first_five"]["k"] == 0
+    assert "source_language" not in s  # nothing records it

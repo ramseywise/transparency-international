@@ -1,18 +1,18 @@
 """Look-up of EU organisations at COP28 and COP29 that no earlier result covers. PROVISIONAL.
 
 Decision of 2026-12-22 (docs/unfccc-delegates/decisions.md, "Look-up of EU organisations at COP28 and COP29"),
-fixed before any look-up was sent. Same method as the COP30 look-up (ti.studies.unfccc_delegates.lookups.eu_cop30_lookup): one org-lookup
+fixed before any look-up was sent. Same method as the COP30 look-up (ti.studies.unfccc_delegates.report.eu_cop30_lookup): one org-lookup
 helper per organisation, run by Claude Code; code orders the work, saves each reply and checks its quote against
 the page. The queue holds EU Party and overflow organisations at COP28 or COP29 that are (1) business with no
 fossil result, then (2) named but of unknown kind; it leaves out held keys and every organisation already in the
 COP30 queue or records (their results reach COP28 and COP29 by name). Records sit apart from the COP30 ones;
 ti.studies.unfccc_delegates.report.eu_over_time reads both.
 
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_earlier_lookup build                   write the queue
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_earlier_lookup next <n> [business|kind] next n cases
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_earlier_lookup save <replies.jsonl>     one reply per line
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_earlier_lookup status                   counts only
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_earlier_lookup review                   fossil links to confirm
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_earlier_lookup build                   write the queue
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_earlier_lookup next <n> [business|kind] next n cases
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_earlier_lookup save <replies.jsonl>     one reply per line
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_earlier_lookup status                   counts only
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_earlier_lookup review                   fossil links to confirm
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from ti.studies.unfccc_delegates.lookups import eu_cop30_lookup as LK
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 from ti.studies.unfccc_delegates.report import earlier_years as EY
+from ti.studies.unfccc_delegates.report import eu_cop30_lookup as LK
 
 QUEUE = EY.OUT / "eu_cop28_29_search_queue.json"
 RECORDS = EY.OUT / "eu-cop28-29-records"

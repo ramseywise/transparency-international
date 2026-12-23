@@ -10,7 +10,7 @@ Reads   data/raw/COP31_Onsite_FLOP.xlsx (never written), the provisional labelle
         data/processed/delegates.parquet, data/raw COP28/29/30 on-site lists.
 Writes  data/processed/delegates_working.csv, outputs/final-list/*.csv, outputs/review-lists/10_final_list_unknown_entities.csv
         and 11_final_list_proposed_neither.csv
-Run     uv run python -I -m ti.studies.unfccc_delegates.prepare.final_list      (from the study folder)
+Run     uv run python -I -m ti.studies.unfccc_delegates.assemble.final_list      (from the study folder)
 Prints counts only, never names. Provisional: not independently checked.
 """
 from __future__ import annotations

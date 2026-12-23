@@ -1,6 +1,6 @@
 import pandas as pd
 
-from ti.studies.unfccc_delegates.prepare import delegates_share as S
+from ti.studies.unfccc_delegates.assemble import delegates_share as S
 
 
 def row(**kw):

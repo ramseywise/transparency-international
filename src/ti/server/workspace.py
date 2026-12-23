@@ -569,6 +569,16 @@ def search_literature(
     from ti.tools.library import paths
     from ti.tools.library.search import index
 
+    # An empty query used to return arbitrary passages as if they were matches; refuse it
+    # as search_research does, so both searches answer an empty query the same way.
+    if not re.findall(r"\w+", query):
+        raise NotAvailable("The query has no words to search for.")
+    # A source id is a plain name; a path-like one is unknown, and is never turned into a path.
+    if source_id and re.search(r"[\\/]|\.\.", source_id):
+        raise NotAvailable(
+            f"No source with id '{source_id}' in the ledger. Search without source_id "
+            "to find ids."
+        )
     k = max(1, min(k, 25))
     if library is None and len(paths.libraries(root)) > 1:
         return _search_all_libraries(root, query, k, source_id)
@@ -600,21 +610,16 @@ def search_literature(
     except (SystemExit, ValueError, OSError, KeyError) as e:
         raise NotAvailable(_index_message(str(e) or type(e).__name__)) from None
     results = []
-    for r in rows:
+    for n, r in enumerate(rows, start=1):
         row = ledger.get(r["source_id"]) or {}
-        results.append({
-            "source_id": r["source_id"],
-            "title": row.get("title"),
-            "year": row.get("year"),
-            "location": r["loc"],
-            "section": r.get("section"),
-            "text": r["text"],
-            "has_reading_record": _record_path(lib, r["source_id"]).is_file(),
-        })
+        results.append(_hit(_library_name(lib), n, r, row, lib))
     return {
         "query": query,
         "results": results,
         "library": _library_name(lib),
+        # Same keys as the all-libraries answer, so a client reads one shape.
+        "libraries_searched": [_library_name(lib)],
+        "libraries_not_searched": [],
         "searched": [f"the text of sources downloaded into {lib.relative_to(root)}/ and indexed"],
         "index": {
             "built": state["built"],
@@ -635,6 +640,35 @@ def search_literature(
             )
             + EMPTY_IS_NOT_ABSENT
         ),
+    }
+
+
+def _score(value) -> float | None:
+    """A score as a plain number, or None when there is none (NaN is not valid JSON)."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return None if number != number else round(number, 6)
+
+
+def _hit(library: str, rank: int, r: dict, row: dict, lib: Path) -> dict:
+    """One passage, in one shape whichever library and whether or not it was named.
+
+    `rank` is the passage's place within its own library (1 is best); scores of different
+    libraries are not comparable, so it is the rank that orders them, not the scores.
+    """
+    return {
+        "library": library,
+        "source_id": r["source_id"],
+        "title": row.get("title"),
+        "year": row.get("year"),
+        "location": r["loc"],
+        "section": r.get("section"),
+        "text": r["text"],
+        "rank": rank,
+        "scores": {"keyword": _score(r.get("keyword")), "meaning": _score(r.get("meaning"))},
+        "has_reading_record": _record_path(lib, r["source_id"]).is_file(),
     }
 
 
@@ -679,22 +713,15 @@ def _search_all_libraries(root: Path, query: str, k: int, source_id: str | None)
             f"({', '.join(found['searched'])}). Search without source_id to find ids."
         )
     ledgers: dict[str, object] = {}
+    seen: dict[str, int] = {}
     results = []
     for r in found["hits"]:
         name = r["library"]
         if name not in ledgers:
             ledgers[name] = _ledger(folders[name])
         row = ledgers[name].get(r["source_id"]) or {}
-        results.append({
-            "library": name,
-            "source_id": r["source_id"],
-            "title": row.get("title"),
-            "year": row.get("year"),
-            "location": r["loc"],
-            "section": r.get("section"),
-            "text": r["text"],
-            "has_reading_record": _record_path(folders[name], r["source_id"]).is_file(),
-        })
+        seen[name] = seen.get(name, 0) + 1
+        results.append(_hit(name, seen[name], r, row, folders[name]))
     searched = found["searched"]
     unindexed = {n: states[n]["records_not_indexed"] for n in searched
                  if states[n]["records_not_indexed"]}

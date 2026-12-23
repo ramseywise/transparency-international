@@ -23,13 +23,13 @@ dist/
 .vscode/
 .idea/
 
-# Data. THE REPOSITORY IS PUBLIC: a line added below publishes that file to everyone.
 # Everything in data/ is ignored except what is named here. Each folder on the way to a published file has
 # to be opened in turn ("data/" alone would shut git out, and no later line could let a file back in).
 data/*
 !data/README.md
 !data/raw/
 data/raw/*
+
 # The UNFCCC lists of participants as published, COP28 to COP31, with their checksums. They name people;
 # they are the UNFCCC's own public documents (decision of 2026-12-23, Ramsey).
 !data/raw/cop-delegates/

@@ -5,9 +5,9 @@ look-up was sent. The queue is ti.studies.unfccc_delegates.report.eu_over_time's
 helper per organisation, run by Claude Code; this module only orders the work and saves the replies, with the
 quote checked against its page by code (one_pass.save). Records sit apart from the COP31 ones.
 
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_cop30_lookup next <n>             next n cases, most delegates first
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_cop30_lookup save <replies.jsonl>  one helper reply (JSON) per line
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.eu_cop30_lookup status                counts only
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_cop30_lookup next <n>             next n cases, most delegates first
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_cop30_lookup save <replies.jsonl>  one helper reply (JSON) per line
+    uv run python -I -m ti.studies.unfccc_delegates.report.eu_cop30_lookup status                counts only
 
 ti.studies.unfccc_delegates.report.eu_over_time uses only records whose quote is on the page.
 """

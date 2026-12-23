@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 from collections import Counter
 from datetime import date
@@ -103,11 +104,28 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
     df = pd.DataFrame(rows)
     for made in (paths.PASSAGES, paths.VECTORS):
         (root / made).parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(root / paths.PASSAGES, index=False)
+    # Everything is made beside the old index first and moved into place only when all of it
+    # exists, so a build that stops half way (the embedding step is the slow one) leaves the
+    # old passages and the old vectors together, never new passages with old vectors.
+    new_passages = root / paths.PASSAGES.with_name(paths.PASSAGES.name + ".new")
+    new_vectors = root / paths.VECTORS.with_name(paths.VECTORS.name + ".new")
+    try:
+        df.to_parquet(new_passages, index=False)
+        if embed:
+            vecs = _embed(df["text"].tolist())
+            if len(vecs) != len(df):
+                raise RuntimeError(f"{len(vecs)} vectors for {len(df)} passages; the index was not replaced.")
+            with open(new_vectors, "wb") as fh:
+                np.save(fh, vecs)
+    except BaseException:
+        for half in (new_passages, new_vectors):
+            half.unlink(missing_ok=True)
+        raise
     if embed:
-        np.save(root / paths.VECTORS, _embed(df["text"].tolist()))
-    elif (root / paths.VECTORS).exists():
-        (root / paths.VECTORS).unlink()
+        os.replace(new_vectors, root / paths.VECTORS)
+    else:
+        (root / paths.VECTORS).unlink(missing_ok=True)
+    os.replace(new_passages, root / paths.PASSAGES)
     meta = {"built": date.today().isoformat(), "sources": int(df["source_id"].nunique()),
             "passages": len(df), "embedding_model": EMBED_MODEL if embed else None,
             "text_files_not_screened_in": sum(f.name not in wanted for f in files),
@@ -148,6 +166,9 @@ def search(query: str, root: Path | str = "literature", k: int = 8, source: str 
     sem = None
     if vec_path.exists():
         vectors = np.load(vec_path)
+        if len(vectors) != len(df):
+            raise SystemExit(f"The index is out of step: {len(df)} passages but {len(vectors)} vectors. "
+                             "Rebuild it: uv run python -m ti.tools.library index")
         sem = vectors @ _embed([query])[0]
         ranks.append(pd.Series(-sem).rank(method="first"))
     # Reciprocal rank fusion: a passage ranked well by either method rises.

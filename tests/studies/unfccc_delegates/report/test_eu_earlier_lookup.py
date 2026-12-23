@@ -1,8 +1,8 @@
-"""The COP28/COP29 EU look-up queue and its review list (ti.studies.unfccc_delegates.lookups.eu_earlier_lookup)."""
+"""The COP28/COP29 EU look-up queue and its review list (ti.studies.unfccc_delegates.report.eu_earlier_lookup)."""
 import pandas as pd
 
-from ti.studies.unfccc_delegates.lookups import eu_earlier_lookup as EL
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
+from ti.studies.unfccc_delegates.report import eu_earlier_lookup as EL
 from ti.studies.unfccc_delegates.report import eu_over_time as E
 
 

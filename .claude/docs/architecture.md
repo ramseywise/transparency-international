@@ -28,9 +28,10 @@ src/ti/                 all code, one package
   studies/              one folder per study part, named as its documents are (docs/unfccc-delegates/)
     unfccc_delegates/   in the order the work runs:
       tables.py         the name of every table the study reads and writes, and the one way to read one
-      prepare/          clean the participant lists, build the delegate and organisation tables
+      prepare/          clean the participant lists, build the organisation table
       rules/            what code decides from names, roles and stored evidence
       lookups/          this study's look-up prompt, fields and queues (one_pass.py), and their results
+      assemble/         merge the rule and look-up results into the delegate table
       report/           the report's tables and charts (report_final.py), group reports, earlier years
       validation/       the expert's sample, review sheets, accuracy
       proposal/         figures and the feasibility test behind the research proposal
@@ -50,7 +51,7 @@ pyproject.toml          the one Python project for the whole workspace
 
 Who uses the workspace, what runs, and what it reads and writes. An arrow reads "uses" or "writes to".
 
-The fuller design, with step-by-step diagrams of the library, each study and the shared tools, and the list of open items, is in [system-design.html](system-design.html); open it in a browser.
+The fuller design, with step-by-step diagrams of the library, each study and the shared tools, and the list of open items, is in [docs/system-design.html](../../docs/system-design.html); open it in a browser. It is written by `.claude/scripts/build_system_design.py`: change that file, not the page.
 
 ```mermaid
 flowchart TB
@@ -114,39 +115,14 @@ flowchart TB
 
 Two rules in the picture are checked by `tests/test_imports.py`: nothing in `tools/` or `server/` uses a study's code, and no study uses another study's code. The server reads documents directly and searches a library with the same code as the `library` command.
 
-Inside the delegates study the folders do not yet run in one direction. A solid arrow is the intended direction of use; a dotted arrow goes against it.
+Inside the delegates study each folder uses only the folders before it: `prepare`, `rules`, `lookups`, `assemble`, `report`, `validation`, `proposal`. `tests/test_imports.py` fails on any import that goes the other way.
 
 ```mermaid
 flowchart LR
-    tables["tables.py"]
-    prepare["prepare/"]
-    rules["rules/"]
-    lookups["lookups/"]
-    report["report/"]
-    validation["validation/"]
-    proposal["proposal/"]
-
-    prepare --> tables
-    rules --> prepare
-    lookups --> rules
-    lookups --> prepare
-    report --> lookups
-    report --> rules
-    report --> prepare
-    validation --> report
-    validation --> prepare
-    validation --> rules
-    proposal --> validation
-    proposal --> prepare
-
-    prepare -.-> rules
-    prepare -.-> lookups
-    rules -.-> lookups
-    rules -.-> validation
-    lookups -.-> report
+    prepare["prepare/"] --> rules["rules/"] --> lookups["lookups/"] --> assemble["assemble/"] --> report["report/"] --> validation["validation/"] --> proposal["proposal/"]
 ```
 
-The dotted arrows have two causes. `prepare/` holds both the first cleaning (`clean`, `orgs`) and the last assembly of the delegate table (`final_list`, `final_enrich`, `delegates_share`), which needs the rules and the look-up results. `rules/` holds both rules that read only a name and rules that read stored look-up records (`gap_fill`, `outside_kinds`). Splitting each in two would remove three of the five. The other two are the EU look-up queues in `lookups/`, which are built from `report/` tables, and one rule (`role_widened`) that is counted from a `validation/` review sheet which itself applies the rule. See "What is not here yet".
+Until 2026-12-23 five pairs of folders used each other. They were removed without changing any table or number (41 output files byte-identical): the three modules that build the final delegate table moved from `prepare/` to the new `assemble/`, the two EU look-up queues moved from `lookups/` to `report/`, the `role_widened` count moved to `validation/role_widened_counts.py`, and `no_body` moved to `rules/not_a_body.py`.
 
 ## Shared and study-specific
 
@@ -200,4 +176,4 @@ These work in Claude Code only.
 
 - **Most of the data, in git.** The workspace is a public git repository; what is published is Ramsey's decision. In git: the code, the documents, the UNFCCC participant lists as published (`data/raw/cop-delegates/`) and the list of where each proceedings document came from. Not in git: everything else in `data/` (working tables, the literature libraries, and the tables and charts, which wait for approval) and the notebooks. `.gitignore` gives the reason for each, and `data/README.md` says what a fresh copy lacks.
 - **Tools that write through MCP.** Proposed, not built.
-- **One direction of use inside the delegates study.** Five pairs of folders use each other (the dotted arrows above). Nothing is wrong in the results: the modules load and the tests pass. The cost is that a change in one folder can break another that looks earlier in the order. The fix is to split `prepare/` and `rules/` in two and move the EU look-up queues and the `role_widened` count, which changes module names in the skills, tests and documents.
+- **The refactoring sequence.** Seven steps, in order, are listed with the open items in the design page (paths and safe writes; typed look-up records; splitting the two `one_pass.py` files; a written list of studies for the server; splitting the search code; stage contracts, types and stricter checks on GitHub). One step per change, and none changes a definition, threshold or number.

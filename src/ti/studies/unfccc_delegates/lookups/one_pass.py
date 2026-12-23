@@ -42,6 +42,7 @@ from pathlib import Path
 import pandas as pd
 
 from ti import layout
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.rules import name_rules as N
 from ti.tools.web import one_pass as tool
 from ti.tools.web import page_cache
@@ -50,7 +51,7 @@ from ti.tools.web.one_pass import API_TOOLS, NOT_ON_PAGE, NOT_OPENED, ON_PAGE, N
 
 ROOT = layout.STUDY
 DIR = ROOT / "data" / "processed" / "one-pass"
-RECORDS = DIR / "records"
+RECORDS = tables.ONE_PASS_RECORDS
 PAGES = page_cache.PAGES      # the study-wide cache; one-pass/pages was merged into it
 HELD = DIR / "held_keys.json"
 RUNS = ROOT / "data" / "processed" / "lookup_runs.jsonl"

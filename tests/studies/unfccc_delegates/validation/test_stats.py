@@ -21,7 +21,7 @@ def test_wilson_known_values():
     assert lo == pytest.approx(0.2366, abs=5e-4)
     assert hi == pytest.approx(0.7634, abs=5e-4)
     lo, hi = wilson_interval(0, 10)
-    assert lo == 0.0
+    assert lo == pytest.approx(0.0, abs=1e-12)  # 2.8e-17 on Linux: floating point, not a bound
     assert hi == pytest.approx(3.8416 / 13.8416, abs=1e-3)  # 0.2775
     lo, hi = wilson_interval(81, 263)  # textbook example (Wikipedia/Wilson)
     assert (lo, hi) == pytest.approx((0.2553, 0.3662), abs=1e-3)

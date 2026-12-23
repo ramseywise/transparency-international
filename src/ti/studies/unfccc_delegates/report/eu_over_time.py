@@ -157,9 +157,9 @@ def name_index(records: dict, names: dict, confirmed: dict | None = None) -> dic
 def searched_names() -> dict:
     """Look-up key -> the organisation name searched, from the COP30 and COP28-29 queues and the COP31
     one-pass records (whose `organisation` is the name searched; decisions.md, 2026-12-23)."""
-    from ti.studies.unfccc_delegates.lookups import eu_cop30_lookup as LK
-    from ti.studies.unfccc_delegates.lookups import eu_earlier_lookup as EL
     from ti.studies.unfccc_delegates.lookups import one_pass as OP
+    from ti.studies.unfccc_delegates.report import eu_cop30_lookup as LK
+    from ti.studies.unfccc_delegates.report import eu_earlier_lookup as EL
     out = {k: r["organisation"] for k, r in OP.load(OP.RECORDS).items() if isinstance(r.get("organisation"), str)}
     for path in (LK.QUEUE, EL.QUEUE):
         if path.exists():
@@ -172,9 +172,9 @@ def apply_lookup(t: pd.DataFrame, records: dict | None = None, confirmed: dict |
     """Fold saved look-up records into rows that carried nothing from COP31: first by delegation and name,
     else by name alone when that name has one consistent result (name_index). Sector words from the look-up
     are free text, not a codebook sector, so the sector stays 'not established' in the charts."""
-    from ti.studies.unfccc_delegates.lookups import eu_cop30_lookup as LK
-    from ti.studies.unfccc_delegates.lookups import eu_earlier_lookup as EL
     from ti.studies.unfccc_delegates.lookups import one_pass as OP
+    from ti.studies.unfccc_delegates.report import eu_cop30_lookup as LK
+    from ti.studies.unfccc_delegates.report import eu_earlier_lookup as EL
     records = ({**OP.load(OP.RECORDS), **OP.load(EL.RECORDS), **OP.load(LK.RECORDS)} if records is None
                else records)
     confirmed = load_confirmed() if confirmed is None else confirmed

@@ -20,6 +20,8 @@ Everything the code reads and writes. The code is in `../src/ti/`; `../src/ti/la
 
 ## raw/
 
+Raw files can be made read-only with `make lock-raw` (files only, not folders, so new downloads can still be added); `tests/test_raw_unchanged.py` fails if one has changed.
+
 | Path | What it is |
 |---|---|
 | `cop-delegates/*.xlsx` | The UNFCCC lists of participants, COP28 to COP31, exactly as the UNFCCC published them: four files, in git. They name people. The download address was not recorded at the time. |

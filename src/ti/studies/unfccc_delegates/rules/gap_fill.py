@@ -21,12 +21,12 @@ import re
 
 import pandas as pd
 
-from ti.studies.unfccc_delegates.lookups.search_lists import no_body
 from ti.studies.unfccc_delegates.rules import name_rules as N
 from ti.studies.unfccc_delegates.rules import not_a_body as NB
 from ti.studies.unfccc_delegates.rules import outside_kinds as OK
 from ti.studies.unfccc_delegates.rules import sector as S
 from ti.studies.unfccc_delegates.rules import unknown_kinds as UK
+from ti.studies.unfccc_delegates.rules.not_a_body import no_body
 
 BUS = UK.BUS
 PREFIX = "held evidence: "

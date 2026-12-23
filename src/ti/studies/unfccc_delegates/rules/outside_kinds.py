@@ -22,8 +22,9 @@ from pathlib import Path
 import pandas as pd
 
 from ti import layout
-from ti.studies.unfccc_delegates.lookups import one_pass as OP
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.rules import name_rules as N
+from ti.tools.web import one_pass as tool
 
 ROOT = layout.STUDY
 EXT = ROOT / "data" / "processed" / "external-findings"
@@ -56,7 +57,7 @@ def wave17(folder: Path = EXT, inputs: Path = W17_INPUTS) -> dict:
     names = {i["case"]: i for i in json.loads(inputs.read_text())}
     out = {}
     for r in res.to_dict("records"):
-        good = r["identified"] == "yes" and checks.get(r["case"]) == OP.ON_PAGE
+        good = r["identified"] == "yes" and checks.get(r["case"]) == tool.ON_PAGE
         e = _entry(r["kind"] if good else "", r["url"], r["quote"], LOOKED_UP)
         i = names.get(r["case"], {})
         other = i.get("other_spellings") or []
@@ -67,10 +68,10 @@ def wave17(folder: Path = EXT, inputs: Path = W17_INPUTS) -> dict:
     return out
 
 
-def one_pass(records: Path = OP.RECORDS) -> dict:
+def one_pass(records: Path = tables.ONE_PASS_RECORDS) -> dict:
     out = {}
-    for r in OP.load(records).values():
-        good = r.get("identified") == "yes" and r.get("check") == OP.ON_PAGE
+    for r in tool.load(records).values():
+        good = r.get("identified") == "yes" and r.get("check") == tool.ON_PAGE
         out[(r["delegation"], N.norm(r["organisation"]))] = _entry(
             r["kind"] if good else "", r["url"], r["quote"], LOOKED_UP)
     return out

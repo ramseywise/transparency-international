@@ -18,7 +18,7 @@ One row per person: an overflow row whose person is also on the Party badge is l
 - identified_by starts with "no usable organisation: <reason>" where the list gives none.
 
 Run from the study folder (final_enrich.py runs it too):
-    uv run python -I -m ti.studies.unfccc_delegates.prepare.delegates_share
+    uv run python -I -m ti.studies.unfccc_delegates.assemble.delegates_share
 """
 import json
 import re

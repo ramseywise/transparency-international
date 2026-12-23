@@ -1,7 +1,7 @@
 """Second pass over the final-list delegate table. Rules: docs/decisions.md, 2026-12-08, "final_enrich.py".
 
 Run from the study folder, after final_list.py and final_new_orgs.py build (final_list.py rewrites the table):
-    uv run python -I -m ti.studies.unfccc_delegates.prepare.final_enrich
+    uv run python -I -m ti.studies.unfccc_delegates.assemble.final_enrich
 
 It rewrites data/processed/delegates_working.csv with
 1. earlier-year organisations matched to an entity of the provisional list by looser rules
@@ -24,8 +24,8 @@ import pandas as pd
 from rapidfuzz import fuzz, process
 
 from ti.studies.unfccc_delegates import tables
+from ti.studies.unfccc_delegates.assemble import delegates_share
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
-from ti.studies.unfccc_delegates.prepare import delegates_share
 from ti.studies.unfccc_delegates.prepare.orgs import is_country_scoped, normalise_org_name
 from ti.studies.unfccc_delegates.rules import name_rules as N
 
@@ -359,7 +359,7 @@ def respelled(prov: pd.DataFrame, fin: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------------------------------------------
 
 def main() -> None:
-    from ti.studies.unfccc_delegates.prepare import final_list as FL
+    from ti.studies.unfccc_delegates.assemble import final_list as FL
     from ti.studies.unfccc_delegates.prepare.clean import clean_series_steps, person_key
 
     d = pd.read_csv(DELEGATES, dtype=str, encoding="utf-8-sig").fillna("")

@@ -40,3 +40,48 @@ def test_no_study_imports_another():
             if others:
                 wrong[str(f.relative_to(PACKAGE))] = sorted(others)
     assert not wrong, f"a study imports another study: {wrong}"
+
+
+# The delegates study's folders, lowest first. A folder may import only from folders earlier in this list
+# (and from the study-root modules, `tables`), never from a later one. The data runs the same way:
+# prepare cleans and builds the organisation table, rules label it by name and role, lookups handle what the
+# rules leave open, assemble merges those results into the delegate table, report writes the numbers, tables
+# and charts (and the EU look-up queues that feed its over-time charts), validation samples and scores the
+# report's tables, proposal reads the organisation table and the validation sample.
+DELEGATES_ORDER = ["prepare", "rules", "lookups", "assemble", "report", "validation", "proposal"]
+# (importing folder, imported folder): reason. Empty: no exception is left.
+DELEGATES_EXCEPTIONS: dict[tuple[str, str], str] = {}
+DELEGATES = "ti.studies.unfccc_delegates."
+
+
+def delegates_folder_imports(path: Path) -> set[str]:
+    """The sibling folders of the delegates study a file imports from (inside functions too)."""
+    found = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            names = [node.module] if node.module != DELEGATES[:-1] else [DELEGATES + a.name for a in node.names]
+        elif isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        else:
+            continue
+        found |= {n[len(DELEGATES):].split(".")[0] for n in names if n.startswith(DELEGATES)}
+    return found & set(DELEGATES_ORDER)
+
+
+def test_delegates_folders_exist_in_the_order_list():
+    folders = {p.name for p in (PACKAGE / "studies" / "unfccc_delegates").iterdir()
+               if p.is_dir() and p.name != "__pycache__"}
+    assert folders == set(DELEGATES_ORDER), f"folders and DELEGATES_ORDER differ: {folders ^ set(DELEGATES_ORDER)}"
+
+
+def test_delegates_folders_import_only_downward():
+    root = PACKAGE / "studies" / "unfccc_delegates"
+    wrong = {}
+    for folder in DELEGATES_ORDER:
+        rank = DELEGATES_ORDER.index(folder)
+        for f in (root / folder).rglob("*.py"):
+            bad = {d for d in delegates_folder_imports(f)
+                   if DELEGATES_ORDER.index(d) > rank and (folder, d) not in DELEGATES_EXCEPTIONS}
+            if bad:
+                wrong[str(f.relative_to(PACKAGE))] = sorted(bad)
+    assert not wrong, f"a folder imports a later one: {wrong}"

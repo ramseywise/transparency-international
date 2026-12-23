@@ -26,6 +26,7 @@ from ti.studies.unfccc_delegates.rules import name_rules as N
 from ti.studies.unfccc_delegates.rules import not_a_body as NB
 from ti.studies.unfccc_delegates.rules import outside_kinds as OK
 from ti.studies.unfccc_delegates.rules import unknown_kinds as UK
+from ti.studies.unfccc_delegates.rules.not_a_body import no_body
 
 ROOT = layout.STUDY
 SRC = ROOT / "outputs" / "final" / "delegates_with_names_PROVISIONAL.csv"
@@ -37,21 +38,9 @@ BANK = re.compile(r"(?i)\b(bank|banque|banco)\b")   # tier from the bank table (
 KEY = ["badge", "sheet_row"]
 ORIGINAL = ["Nominated by", "Name", "Functional title", "Department", "Home organization",
             "Relation"]
-# Entries seen in the still-unknown group that name a place, a job or nothing (after the fact, rule 9)
-MORE = {N.norm(x) for x in """
-kinshasa/ gombe|gbadolite|mbandaka|londres|doba|dammam|damma|riyadh|jeddah|manama|jordan|turkiya
-anqarah|angarah|amqarah|anqrah|academic and researcher|academic and researchers|p|parte
-""".replace("\n", "|").split("|") if x.strip()}
-# on the older list, but it does identify a body once the country is known
-KEEP = {N.norm("chambre de commerce")}
 G_NEW, G_MOVED, G_DONE = ("1 not yet person-searched", "2 moved here: entry is not an organisation",
                           "3 person search already done, no employer found")
 G_ROLE = "4 employer unknown, kind inferred from the role"
-
-
-def no_body(home: str) -> bool:
-    n = N.norm(home)
-    return n not in KEEP and (n in MORE or NB.is_not_a_body(home) or not n)
 
 
 def earlier(review: str) -> dict:

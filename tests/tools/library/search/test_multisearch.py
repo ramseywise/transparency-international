@@ -165,7 +165,8 @@ def test_mcp_search_without_a_library_merges_tags_and_reports(base):
 def test_mcp_search_with_a_library_named_keeps_the_single_library_reply(base):
     _write_vectors(base, "alpha", "beta")
     out = ws.search_literature(_mcp_root(base), "climate", library="alpha")
-    assert out["library"] == "alpha" and "libraries_searched" not in out
+    # one library or all: the reply has the same fields (tests/server/test_contract.py, 2026-12-23)
+    assert out["library"] == "alpha" and out["libraries_searched"] == ["alpha"]
     assert {r["source_id"] for r in out["results"]} <= {"a-strong", "a-weak"}
 
 
