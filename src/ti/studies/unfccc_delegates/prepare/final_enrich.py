@@ -23,12 +23,13 @@ from pathlib import Path
 import pandas as pd
 from rapidfuzz import fuzz, process
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 from ti.studies.unfccc_delegates.prepare import delegates_share
 from ti.studies.unfccc_delegates.prepare.orgs import is_country_scoped, normalise_org_name
 from ti.studies.unfccc_delegates.rules import name_rules as N
 
-DELEGATES = Path("data/processed/delegates_working.csv")
+DELEGATES = tables.WORKING
 OUT = Path("outputs/final-list")
 REF = Path("data/processed/reference/bocc_expansion_companies_2026.csv")
 BIZ = "business_and_commercial"
@@ -132,29 +133,7 @@ LEGAL = {"ltd", "limited", "plc", "inc", "corp", "corporation", "co", "company",
          "bhd", "tbk", "pt", "pjsc", "ojsc", "jsc", "llc", "lp", "se", "oyj", "ab", "as", "sae", "bv", "gmbh",
          "pcl", "sarl", "saoc", "saog", "psc", "kk", "lda", "srl", "pte", "pty", "the", "public", "berhad",
          "persero", "group", "holding", "holdings"}
-GENERIC = set("""energy energies power petroleum national corporation resources international electric electricity
-mining mineral minerals coal steel industries industry investment investments development china chinese india indian
-indonesia japan korea american america africa african southern northern eastern western central pacific atlantic
-global world general united state states generation generating authority company trading shipping natural pipeline
-pipelines utilities utility infrastructure partners capital financial management services service engineering
-construction chemical chemicals heavy first great south north east west australia australian canada canadian
-british french german russian saudi arabian thailand malaysia vietnam turkey turkish brazil mexico nigeria
-enterprise enterprises commercial exploration production transmission distribution limited public holding
-midstream upstream offshore operating products marine transport transportation technology technologies thermal
-board republic federal provincial municipal bank banking union standard alliance pioneer summit frontier
-continental reliance tokyo osaka kansai beijing shanghai guangdong shandong shanxi jiangsu zhejiang hubei hunan
-texas dakota colorado oklahoma delta sierra harbour harbor vista ocean river mountain valley crescent diamond
-golden silver black white green blue cement metals metal aluminium copper nuclear renewable renewables solar
-university institute ministry agency council foundation association commission office department
-urban communications cooperative asset assets environnement agricultural special europe azerbaijan shenzhen private
-county trust paulo islands guangxi district mongolia industrial clean france hydropower markets basin supply energie
-kuwait societe terra bulgarian division dhabi banco grupo california export import grand brasileiro joint anhui
-integrated belgium tierra hebei italia tianjin argentina reform liability negara three conservancy petroleo branch
-ontario stock press overseas motor luxembourg ports companhia corridor empresa colombia equipment companies invest
-citizen material suriname wisconsin corps alberta machinery petrochemical electricite pearl harbin express nexus
-ningxia challenge range infrastructures nasional light camino commodities comision double eagle dubai elevation
-transfer plastics generacion genesis guizhou energetica jinan manufacturing metro hellas paper olympus industri
-prairie qingdao qinghai ranger revolution jilin financing yulin flame street societa trans vital zhangzhou""".split())
+GENERIC = set(["energy", "energies", "power", "petroleum", "national", "corporation", "resources", "international", "electric", "electricity", "mining", "mineral", "minerals", "coal", "steel", "industries", "industry", "investment", "investments", "development", "china", "chinese", "india", "indian", "indonesia", "japan", "korea", "american", "america", "africa", "african", "southern", "northern", "eastern", "western", "central", "pacific", "atlantic", "global", "world", "general", "united", "state", "states", "generation", "generating", "authority", "company", "trading", "shipping", "natural", "pipeline", "pipelines", "utilities", "utility", "infrastructure", "partners", "capital", "financial", "management", "services", "service", "engineering", "construction", "chemical", "chemicals", "heavy", "first", "great", "south", "north", "east", "west", "australia", "australian", "canada", "canadian", "british", "french", "german", "russian", "saudi", "arabian", "thailand", "malaysia", "vietnam", "turkey", "turkish", "brazil", "mexico", "nigeria", "enterprise", "enterprises", "commercial", "exploration", "production", "transmission", "distribution", "limited", "public", "holding", "midstream", "upstream", "offshore", "operating", "products", "marine", "transport", "transportation", "technology", "technologies", "thermal", "board", "republic", "federal", "provincial", "municipal", "bank", "banking", "union", "standard", "alliance", "pioneer", "summit", "frontier", "continental", "reliance", "tokyo", "osaka", "kansai", "beijing", "shanghai", "guangdong", "shandong", "shanxi", "jiangsu", "zhejiang", "hubei", "hunan", "texas", "dakota", "colorado", "oklahoma", "delta", "sierra", "harbour", "harbor", "vista", "ocean", "river", "mountain", "valley", "crescent", "diamond", "golden", "silver", "black", "white", "green", "blue", "cement", "metals", "metal", "aluminium", "copper", "nuclear", "renewable", "renewables", "solar", "university", "institute", "ministry", "agency", "council", "foundation", "association", "commission", "office", "department", "urban", "communications", "cooperative", "asset", "assets", "environnement", "agricultural", "special", "europe", "azerbaijan", "shenzhen", "private", "county", "trust", "paulo", "islands", "guangxi", "district", "mongolia", "industrial", "clean", "france", "hydropower", "markets", "basin", "supply", "energie", "kuwait", "societe", "terra", "bulgarian", "division", "dhabi", "banco", "grupo", "california", "export", "import", "grand", "brasileiro", "joint", "anhui", "integrated", "belgium", "tierra", "hebei", "italia", "tianjin", "argentina", "reform", "liability", "negara", "three", "conservancy", "petroleo", "branch", "ontario", "stock", "press", "overseas", "motor", "luxembourg", "ports", "companhia", "corridor", "empresa", "colombia", "equipment", "companies", "invest", "citizen", "material", "suriname", "wisconsin", "corps", "alberta", "machinery", "petrochemical", "electricite", "pearl", "harbin", "express", "nexus", "ningxia", "challenge", "range", "infrastructures", "nasional", "light", "camino", "commodities", "comision", "double", "eagle", "dubai", "elevation", "transfer", "plastics", "generacion", "genesis", "guizhou", "energetica", "jinan", "manufacturing", "metro", "hellas", "paper", "olympus", "industri", "prairie", "qingdao", "qinghai", "ranger", "revolution", "jilin", "financing", "yulin", "flame", "street", "societa", "trans", "vital", "zhangzhou"])
 
 # Candidates read by eye from the two names only (organisation as normalised by `norm`, listed issuer name).
 # Marks: "same company", "group member", "different", "unsure". Anything not listed here stays "not yet read".
@@ -386,7 +365,7 @@ def main() -> None:
     d = pd.read_csv(DELEGATES, dtype=str, encoding="utf-8-sig").fillna("")
     d["delegation"] = clean_series_steps(d["Nominated by"])["final"]
     prov = FL.load_provisional()
-    orgs = pd.read_parquet("data/processed/organisations.parquet")
+    orgs = pd.read_parquet(tables.ORGS_CLEANED)
 
     # 1 ---- entity spellings per delegation
     where = prov.dropna(subset=["org_id"])[["org_id", "delegation"]].drop_duplicates()
@@ -400,7 +379,7 @@ def main() -> None:
     lab = entity_labels(prov)
     cache: dict = {}
     hits = [cache.setdefault((a, o), ents.match(a, o)) if o else ("", "", "")
-            for a, o in zip(d.delegation, d.earlier_organisation)]
+            for a, o in zip(d.delegation, d.earlier_organisation, strict=False)]
     d["earlier_entity_id"] = [h[0] for h in hits]
     d["earlier_entity"] = d.earlier_entity_id.map(lab.name).fillna("")
     d["earlier_entity_method"] = [h[1] for h in hits]
@@ -419,7 +398,7 @@ def main() -> None:
     rules = pd.read_csv(OUT / "new_organisations_rules.csv", dtype=str, encoding="utf-8-sig").fillna("")
     rules = rules.set_index("key").to_dict("index")
     recs = OP.load(OP.RECORDS)
-    keys = pd.Series([OP.key(a, o) for a, o in zip(d.delegation[is_new], d["Home organization"][is_new])], index=d.index[is_new])
+    keys = pd.Series([OP.key(a, o) for a, o in zip(d.delegation[is_new], d["Home organization"][is_new], strict=False)], index=d.index[is_new])
     for c in ("new_lookup_fossil", "new_lookup_renewable", "new_lookup_check"):
         d[c] = ""
     filled = pd.DataFrame([new_kind(rules.get(k), recs.get(k)) for k in keys], index=keys.index)
@@ -449,7 +428,7 @@ def main() -> None:
 
     # 4 ---- dropped and added
     fin = d[d.counted_once.str.lower().eq("true")].copy()
-    fin["person_key"] = [person_key(a, b) for a, b in zip(fin.Name, fin.delegation)]
+    fin["person_key"] = [person_key(a, b) for a, b in zip(fin.Name, fin.delegation, strict=False)]
     fin["badge"] = fin.badge_type.replace({"Party overflow": "overflow"})
     fin["kind"] = fin.kind.replace("", "no usable or not yet looked up")
     fin["sector"] = fin.business_sector.where(fin.kind == BIZ, "(not a business)")
@@ -460,7 +439,7 @@ def main() -> None:
     p["energy"] = p.energy.where(p.kind == BIZ, "(not a business)")
     for by in ("badge", "delegation", "kind", "sector", "energy"):
         dropped_added(p, fin, by).to_csv(OUT / f"dropped_added_by_{by}.csv", index=False)
-    names = pd.read_parquet("data/processed/delegates.parquet", columns=["badge_type", "sheet_row", "Name"])
+    names = pd.read_parquet(tables.CLEANED, columns=["badge_type", "sheet_row", "Name"])
     names["badge"] = names.badge_type.replace({"Party overflow": "overflow"})
     rs = respelled(p.merge(names[["badge", "sheet_row", "Name"]], on=["badge", "sheet_row"], how="left"), fin)
     rs.to_csv(OUT / "dropped_added_respelled.csv", index=False)

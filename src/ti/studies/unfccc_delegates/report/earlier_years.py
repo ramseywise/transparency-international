@@ -86,7 +86,7 @@ def load(path) -> pd.DataFrame:
 def prepare(d: pd.DataFrame) -> pd.DataFrame:
     d = d.copy()
     d["party"] = [party(p) for p in d["Nominated by"]]
-    d["person_key"] = [person_key(_s(n) or None, p) for n, p in zip(d["Name"], d["party"])]
+    d["person_key"] = [person_key(_s(n) or None, p) for n, p in zip(d["Name"], d["party"], strict=False)]
     on_party = set(d.loc[d["badge"] == "Party", "person_key"].dropna())
     d = d[~((d["badge"] == "Party overflow") & d["person_key"].isin(on_party))]
     return d.drop(columns=["Name"]).reset_index(drop=True)
@@ -112,7 +112,7 @@ class Matcher:
         for k, rids in self.idx.items():
             self.sorted[sorted_key(k)].update(rids)
         self.by_initials = defaultdict(set)          # (initials, Party) -> org_ids
-        for oid, ks in zip(ref["org_id"], ref["keys"]):
+        for oid, ks in zip(ref["org_id"], ref["keys"], strict=False):
             for k in filter(None, ks.split(" ; ")):
                 ini = initials(k.rsplit("|", 1)[0])
                 if len(ini) >= 2:
@@ -164,7 +164,7 @@ class Matcher:
     def labels(self, rids: list[str]) -> dict | None:
         """One consistent organisation and label set, else None (a conflict: not used)."""
         r = self.ref.loc[rids]
-        if r["org_id"].nunique() != 1 or len({(a, b, c) for a, b, c in zip(r["kind"], r["fossil"], r["fossil_tier"])}) != 1:
+        if r["org_id"].nunique() != 1 or len({(a, b, c) for a, b, c in zip(r["kind"], r["fossil"], r["fossil_tier"], strict=False)}) != 1:
             return None
         x = r.iloc[0]
         return {"org_id": x["org_id"], "kind": x["kind"], "fossil": x["fossil"], "fossil_tier": x["fossil_tier"]}
@@ -174,7 +174,7 @@ def bocc_index(bocc: pd.DataFrame) -> dict[str, tuple[str, str]]:
     """Normalised key (and its word-order form) -> (issuer, proposed tier), from the issuer name and the
     name without brackets. A key two issuers share is left out."""
     seen = defaultdict(set)
-    for issuer, nb, tier in zip(bocc["issuer_name"], bocc["name_no_bracket"], bocc["proposed_tier"]):
+    for issuer, nb, tier in zip(bocc["issuer_name"], bocc["name_no_bracket"], bocc["proposed_tier"], strict=False):
         for n in {_s(issuer), _s(nb)} - {""}:
             k = normalise_org_name(n)
             if k:
@@ -187,7 +187,7 @@ def classify(d: pd.DataFrame, m: Matcher, bocc: dict, country_keys: set[str]) ->
     """One row per delegate: group, kind, how, entity, our fossil result and the BoCC tier."""
     cache = {}
     rows = []
-    for raw, p in zip(d["Home organization"], d["party"]):
+    for raw, p in zip(d["Home organization"], d["party"], strict=False):
         ck = (raw if isinstance(raw, str) else "", p)
         if ck not in cache:
             cache[ck] = one(ck[0], p, m, bocc, country_keys)
@@ -263,7 +263,7 @@ def summarise(all_: pd.DataFrame) -> dict[str, pd.DataFrame]:
                                    .agg(delegates="size", no_org="sum").reset_index()
                                    .assign(pct=lambda x: (100 * x.no_org / x.delegates).round(1)))
     t["nondisclosure_host_split"] = (
-        all_.assign(a=all_.group == A, host=[p == HOSTS.get(c) for p, c in zip(all_.party, all_.cop)])
+        all_.assign(a=all_.group == A, host=[p == HOSTS.get(c) for p, c in zip(all_.party, all_.cop, strict=False)])
         .groupby(["cop", "host", "badge"])["a"].agg(delegates="size", no_org="sum").reset_index()
         .assign(pct=lambda x: (100 * x.no_org / x.delegates).round(1)))
     t["kind_how_by_cop"] = all_.groupby(["cop", "kind_how"]).size().rename("delegates").reset_index()
@@ -282,7 +282,7 @@ def summarise(all_: pd.DataFrame) -> dict[str, pd.DataFrame]:
     fk = f[f.person_key.notna()]
     fcops = fk.groupby("person_key")["cop"].apply(set).to_dict()
     fent = defaultdict(lambda: defaultdict(set))          # person -> entity -> COPs
-    for k, e, c in zip(fk.person_key, fk.fe, fk.cop):
+    for k, e, c in zip(fk.person_key, fk.fe, fk.cop, strict=False):
         fent[k][e].add(c)
     prow = []
     for cop, g in fk.groupby("cop"):
@@ -305,7 +305,7 @@ def summarise(all_: pd.DataFrame) -> dict[str, pd.DataFrame]:
 def parties_of(working: pd.DataFrame) -> dict[str, set[str]]:
     w = working.fillna("")
     out = defaultdict(set)
-    for oid, p in zip(w["org_id"], w["Nominated by"]):
+    for oid, p in zip(w["org_id"], w["Nominated by"], strict=False):
         if oid:
             out[oid].add(party(p))
     return out
@@ -346,7 +346,7 @@ def load_orgs(path) -> pd.DataFrame:
 def presence_rows(d: pd.DataFrame, cop: str, country_keys: set[str]) -> pd.DataFrame:
     """One row per delegate and organisation role: pid (word-order key|scope), sheet group, role, declared type."""
     out = []
-    for nom, home, dec, g in zip(d["Nominated by"], d["Home organization"], d[DECLARED].fillna(""), d["sheet_group"]):
+    for nom, home, dec, g in zip(d["Nominated by"], d["Home organization"], d[DECLARED].fillna(""), d["sheet_group"], strict=False):
         scope = party(nom) if g == "Party" else (clean_text(_s(nom) or None) or "")
         if not no_org_reason(clean_text(_s(home) or None), _s(home) or None, country_keys):
             k = CF.org_key(home, scope)
@@ -369,7 +369,7 @@ def triangulate(all_: pd.DataFrame, pres: pd.DataFrame) -> tuple[pd.DataFrame, p
                 .apply(lambda s: " ; ".join(f"{k} ({v})" for k, v in Counter(s).most_common(3))).to_dict())
     pre = set(pres[pres.cop.isin(PRECONF)].pid)
     c = all_[all_.group == C].copy()
-    c["pid"] = [sorted_key(k) if (k := CF.org_key(h, p)) else "" for h, p in zip(c["Home organization"], c["party"])]
+    c["pid"] = [sorted_key(k) if (k := CF.org_key(h, p)) else "" for h, p in zip(c["Home organization"], c["party"], strict=False)]
     names = c.groupby(["cop", "party", "Home organization", "pid"]).size().rename("delegates").reset_index()
     names["party_cops"] = [len(party_cops.get(pid, ())) for pid in names.pid]
     names["observer_sheets"] = [obs_groups.get(pid, "") for pid in names.pid]
@@ -388,7 +388,7 @@ def triangulate(all_: pd.DataFrame, pres: pd.DataFrame) -> tuple[pd.DataFrame, p
     return names, pd.DataFrame(rows)
 
 
-def coverage(pres: pd.DataFrame, m: "Matcher") -> pd.DataFrame:
+def coverage(pres: pd.DataFrame, m: Matcher) -> pd.DataFrame:
     """Share of distinct organisations per COP and sheet group that match the carry-forward reference."""
     p = pres[pres.role == "home organisation"].drop_duplicates(["cop", "sheet_group", "pid"])
     hit = {}
@@ -405,7 +405,7 @@ def coverage(pres: pd.DataFrame, m: "Matcher") -> pd.DataFrame:
 ORDER = {c: i for i, c in enumerate(COPS)}
 
 
-def fossil_of(raw, scope: str, m: "Matcher", bocc: dict) -> tuple[str, str]:
+def fossil_of(raw, scope: str, m: Matcher, bocc: dict) -> tuple[str, str]:
     """(our org_id if fossil-linked at tier 1 or 2, BoCC issuer) for one organisation name."""
     if not clean_text(_s(raw) or None):
         return "", ""
@@ -417,11 +417,11 @@ def fossil_of(raw, scope: str, m: "Matcher", bocc: dict) -> tuple[str, str]:
     return ours, (hit[0] if hit else "")
 
 
-def fossil_sheet_rows(d: pd.DataFrame, cop: str, m: "Matcher", bocc: dict) -> pd.DataFrame:
+def fossil_sheet_rows(d: pd.DataFrame, cop: str, m: Matcher, bocc: dict) -> pd.DataFrame:
     """One row per delegate: badge and the fossil link of the home organisation, else (observer sheets) of the
     nominating body. Columns: cop, badge, via, ours, bocc."""
     cache, out = {}, []
-    for nom, home, g, badge in zip(d["Nominated by"], d["Home organization"], d["sheet_group"], d["badge"]):
+    for nom, home, g, badge in zip(d["Nominated by"], d["Home organization"], d["sheet_group"], d["badge"], strict=False):
         scope = party(nom) if g == "Party" else (clean_text(_s(nom) or None) or "")
         ck = (_s(home), scope)
         if ck not in cache:
@@ -509,7 +509,7 @@ def lead_orgs(all_: pd.DataFrame) -> pd.DataFrame:
     fos = a[a.fe != ""].groupby("person_key").o.agg(["min", "max"])
     x = a[(a.group == C)].join(fos, on="person_key", how="inner")
     x["direction"] = ["earlier COP" if o < lo else "later COP" if o > hi else ""
-                      for o, lo, hi in zip(x.o, x["min"], x["max"])]
+                      for o, lo, hi in zip(x.o, x["min"], x["max"], strict=False)]
     x = x[x.direction != ""]
     return (x.groupby(["cop", "party", "Home organization", "direction"]).size().rename("delegates").reset_index())
 
@@ -520,7 +520,7 @@ def search_queue(recurring: pd.DataFrame, leads: pd.DataFrame, held: set[str]) -
     from ti.studies.unfccc_delegates.lookups import one_pass as OP
     out, seen = [], set()
     for d in (leads, recurring):
-        for p, o, why, n in zip(d.party, d["Home organization"], d.why, d.delegates):
+        for p, o, why, n in zip(d.party, d["Home organization"], d.why, d.delegates, strict=False):
             k = OP.key(p, o)
             if k in held or k in seen:
                 continue
@@ -558,7 +558,7 @@ def main(argv: list[str]) -> None:
             rows.append(fossil_sheet_rows(d, cop, m, bocc))
         fr = pd.concat(rows, ignore_index=True)
         totals = pd.concat(totals, ignore_index=True)
-        fr["either"] = [o or (f"bocc:{b}" if b else "") for o, b in zip(fr.ours, fr.bocc)]
+        fr["either"] = [o or (f"bocc:{b}" if b else "") for o, b in zip(fr.ours, fr.bocc, strict=False)]
         by = (fr.groupby(["cop", "badge"]).agg(delegates_either=("either", "size"),
                                                delegates_ours=("ours", lambda s: int((s != "").sum())),
                                                delegates_bocc=("bocc", lambda s: int((s != "").sum())),
@@ -575,7 +575,7 @@ def main(argv: list[str]) -> None:
         share.reset_index().to_csv(OUT / "fossil_share_by_cop.csv", index=False)
         print(share.reset_index().to_string())
         pat = pd.concat([patterns(fr, c) for c in ("ours", "bocc", "either")], ignore_index=True)
-        names = dict(zip(ref.org_id, ref.organisation))
+        names = dict(zip(ref.org_id, ref.organisation, strict=False))
         pat.insert(2, "organisation", [names.get(e, e.removeprefix("bocc:")) for e in pat.entity])
         pat.to_csv(OUT / "fossil_patterns.csv", index=False)       # names organisations: never published
         summ = pat.groupby(["source", "pattern", "badges"]).agg(orgs=("entity", "size")).reset_index()

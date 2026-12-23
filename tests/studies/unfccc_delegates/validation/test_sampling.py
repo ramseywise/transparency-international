@@ -35,8 +35,8 @@ def test_sizes_sum_and_never_exceed_stratum():
     assert (alloc["n_h"] <= alloc["N_h"]).all()
     assert (alloc["n_h"] >= 10).all()
     # table agrees with the sample rows
-    assert sample.groupby("stratum").size().to_dict() == dict(zip(alloc["stratum"], alloc["n_h"]))
-    assert sample["N_h"].eq(sample["stratum"].map(dict(zip(alloc["stratum"], alloc["N_h"])))).all()
+    assert sample.groupby("stratum").size().to_dict() == dict(zip(alloc["stratum"], alloc["n_h"], strict=False))
+    assert sample["N_h"].eq(sample["stratum"].map(dict(zip(alloc["stratum"], alloc["N_h"], strict=False)))).all()
     assert sample["id"].is_unique
 
 

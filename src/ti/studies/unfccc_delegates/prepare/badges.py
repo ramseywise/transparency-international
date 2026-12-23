@@ -33,12 +33,13 @@ from pathlib import Path
 
 import pandas as pd
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.prepare.clean import _HONORIFICS, ascii_fold
 
 PARTICIPANTS = Path("data/raw/unfcc-full-2026.csv")
-ADMITTED = Path("data/processed/admitted_ngos.csv")
+ADMITTED = tables.ADMITTED
 BANKS = Path("data/literature/unfccc-literature/processed/tables/bankingonclimatechaos-sector-tables-2026.csv")
-OUT = Path("data/processed/delegates_with_references.csv")
+OUT = tables.WITH_REFERENCES
 OUT_BANKS = Path("data/processed/bank_matches.csv")
 OUT_STATS = Path("data/processed/badges_match_stats.json")
 

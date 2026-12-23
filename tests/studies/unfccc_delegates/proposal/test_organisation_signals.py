@@ -9,8 +9,8 @@ matplotlib.use("Agg")
 import pandas as pd
 import pytest
 
+from ti.studies.unfccc_delegates.proposal import organisation_signals as s
 from ti.studies.unfccc_delegates.proposal.proposal_numbers import DERIVED
-from ti.studies.unfccc_delegates.report import organisation_signals as s
 
 
 @pytest.fixture(scope="module")

@@ -24,7 +24,7 @@ Charts (``build_charts``), written to ``outputs/charts/`` by ``main``:
 * ``relation_by_delegation``: the same for each of the 28 delegations.
 
 No personal name is read into a table or chart. Run with
-``uv run python -m ti.studies.unfccc_delegates.report.organisation_signals``.
+``uv run python -m ti.studies.unfccc_delegates.proposal.organisation_signals``.
 """
 
 from __future__ import annotations
@@ -279,7 +279,7 @@ def build_charts(delegates: pd.DataFrame) -> dict:
     by_del = relation_by_delegation(delegates)
     single = single_answer_delegations(by_del)
     labelled = by_del.copy()
-    labelled.index = [f"{d} ({n})" for d, n in zip(by_del.index, by_del.sum(axis=1))]
+    labelled.index = [f"{d} ({n})" for d, n in zip(by_del.index, by_del.sum(axis=1), strict=False)]
     labelled.index.name = "row"
     fig_del = charts.stacked_bar(
         labelled,

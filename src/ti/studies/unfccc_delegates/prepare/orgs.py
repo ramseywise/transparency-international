@@ -169,7 +169,7 @@ def pass1_assign(keys: pd.Series, nominators: pd.Series) -> pd.DataFrame:
     """Pass 1 for rows that do have an organisation key. Returns org_key, org_scope, org_id."""
     scoped = keys.map(is_country_scoped)
     scope = nominators.where(scoped, "*")
-    ids = pd.Series([make_org_id(k, s) for k, s in zip(keys, scope)], index=keys.index)
+    ids = pd.Series([make_org_id(k, s) for k, s in zip(keys, scope, strict=False)], index=keys.index)
     return pd.DataFrame({"org_key": keys, "org_scope": scope, "org_id": ids})
 
 
@@ -199,7 +199,7 @@ def _guards(a: str, b: str) -> tuple[bool, str]:
     ta, tb = _tokens(a), _tokens(b)
     if len(ta) != len(tb):
         return False, "different word count"
-    diff = [(x, y) for x, y in zip(ta, tb) if x != y]
+    diff = [(x, y) for x, y in zip(ta, tb, strict=False) if x != y]
     if len(diff) != 1:
         return False, "more than one word differs" if diff else "identical tokens"
     x, y = diff[0]
@@ -269,7 +269,7 @@ def resolve_auto_merges(pairs: pd.DataFrame, sizes: dict[str, int], priority: di
     priority = priority or {}
     auto = pairs[pairs["decision"] == "auto"]
     adj: dict[str, set[str]] = {}
-    for a, b in zip(auto["org_id_a"], auto["org_id_b"]):
+    for a, b in zip(auto["org_id_a"], auto["org_id_b"], strict=False):
         adj.setdefault(a, set()).add(b)
         adj.setdefault(b, set()).add(a)
     mapping: dict[str, str] = {}

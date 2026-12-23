@@ -111,7 +111,7 @@ def list_fields(orgs: pd.DataFrame, delegates: pd.DataFrame) -> pd.DataFrame:
     out = orgs[["org_id", "canonical_name", "country_context", "acronym_like"]].merge(
         agg, left_on="org_id", right_index=True, how="left"
     )
-    out["name_cue"] = [name_cue(n, a) for n, a in zip(out["canonical_name"], out["acronym_like"])]
+    out["name_cue"] = [name_cue(n, a) for n, a in zip(out["canonical_name"], out["acronym_like"], strict=False)]
     out["list_reading"] = out.apply(_list_reading, axis=1)
     return out
 

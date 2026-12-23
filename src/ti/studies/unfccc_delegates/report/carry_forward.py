@@ -42,11 +42,12 @@ from rapidfuzz import process
 from rapidfuzz.distance import OSA
 
 from ti import layout
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.prepare.clean import clean_text
 from ti.studies.unfccc_delegates.prepare.orgs import is_country_scoped, normalise_org_name
 
-WORKING = layout.DATA / "delegates_working.csv"
-OBSERVERS = layout.DATA / "admitted_ngos.csv"
+WORKING = tables.WORKING
+OBSERVERS = tables.ADMITTED
 OUT = layout.CARRY_FORWARD
 SOURCE = "COP31 final on-site list (delegates_working.csv)"
 # Bagozzi et al., UNFCCC Attendance Data (CC BY 4.0, commit a305909): Spanish and French affiliations
@@ -126,7 +127,7 @@ def build(working: pd.DataFrame, codebook: str, date: str) -> pd.DataFrame:
     w = working.fillna("")
     w = w[w["org_id"] != ""]
     keys = defaultdict(set)                      # every spelling of an organisation, all years held
-    for oid, raw, nom in zip(w["org_id"], w["Home organization"], w["Nominated by"]):
+    for oid, raw, nom in zip(w["org_id"], w["Home organization"], w["Nominated by"], strict=False):
         k = org_key(raw, nom)
         if k:
             keys[oid].add(k)
@@ -160,7 +161,7 @@ def build(working: pd.DataFrame, codebook: str, date: str) -> pd.DataFrame:
 def index(ref: pd.DataFrame) -> dict[str, list[str]]:
     """key|scope -> ref_ids."""
     out = defaultdict(list)
-    for rid, ks in zip(ref["ref_id"], ref["keys"]):
+    for rid, ks in zip(ref["ref_id"], ref["keys"], strict=False):
         for k in filter(None, ks.split(" ; ")):
             out[k].append(rid)
     return dict(out)
@@ -170,7 +171,7 @@ def translation_pairs(original, translated) -> dict[str, set[str]]:
     """Normalised key -> the keys it was translated to or from (both directions), from two row-aligned
     columns. Rows where either key is empty, or both are equal, are skipped."""
     out = defaultdict(set)
-    for o, t in zip(original, translated):
+    for o, t in zip(original, translated, strict=False):
         ko, kt = (normalise_org_name(clean_text(_s(x) or None) or "") for x in (o, t))
         if ko and kt and ko != kt:
             out[ko].add(kt)
@@ -213,7 +214,7 @@ def index_translated(ref: pd.DataFrame) -> dict[str, list[str]]:
     out = defaultdict(list)
     if "keys_translated" not in ref:
         return {}
-    for rid, ks in zip(ref["ref_id"], ref["keys_translated"].fillna("")):
+    for rid, ks in zip(ref["ref_id"], ref["keys_translated"].fillna(""), strict=False):
         for k in filter(None, ks.split(" ; ")):
             out[k].append(rid)
     return dict(out)
@@ -237,7 +238,7 @@ def match(new: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
         key, scope = k.rsplit("|", 1)
         pools[scope].append(key)
     n = new.fillna("")
-    n = n.assign(match_key=[org_key(o, p) for o, p in zip(n["Home organization"], n["Nominated by"])])
+    n = n.assign(match_key=[org_key(o, p) for o, p in zip(n["Home organization"], n["Nominated by"], strict=False)])
     n = n[n["match_key"] != ""]
     g = n.groupby(["match_key", "Home organization", "Nominated by"]).size().reset_index(name="delegates")
     sugg, review = [], []
@@ -249,7 +250,7 @@ def match(new: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
         rids = idx.get(r["match_key"])
         if rids:
             refs = by_id.loc[rids]
-            sets = {(a, b, c) for a, b, c in zip(refs["kind"], refs["fossil"], refs["fossil_tier"])}
+            sets = {(a, b, c) for a, b, c in zip(refs["kind"], refs["fossil"], refs["fossil_tier"], strict=False)}
             if len(set(refs["org_id"])) == 1 and len(sets) == 1:
                 stats["exact"] += 1
                 sugg.append({**base, "method": "exact key", "ref_id": rids[0],
@@ -300,7 +301,7 @@ def observers(obs: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, list[
     idx = index(ref)
     b = obs[obs["constituency"].fillna("") == OBSERVER_CONSTITUENCY].fillna("")
     found, queue = [], []
-    for name, site, country in zip(b["official_name"], b["website"], b["country"]):
+    for name, site, country in zip(b["official_name"], b["website"], b["country"], strict=False):
         k = org_key(name, "")
         if k in idx:
             found.append({"official_name": name, "country": country, "match_key": k, "ref_ids": " ; ".join(idx[k])})

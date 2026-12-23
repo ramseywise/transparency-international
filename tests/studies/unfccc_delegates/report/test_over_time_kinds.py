@@ -30,7 +30,7 @@ def test_alluvial_draws_custom_categories():
     nodes = {(c, b, l): 5 for c in O.YEARS for l in cats}
     fl = pd.DataFrame([{"cop_from": c0, "cop_to": c1, "badge_from": b, "label_from": "public office",
                         "badge_to": b, "label_to": "public office", "persons": 3}
-                       for c0, c1 in zip(O.YEARS, O.YEARS[1:])])
+                       for c0, c1 in zip(O.YEARS, O.YEARS[1:], strict=False)])
     fig, ax = plt.subplots()
     O.alluvial(ax, nodes, fl, False, gap=1, badges=[b], cats=cats, colours=col)
     faces = {matplotlib.colors.to_hex(p.get_facecolor()) for p in ax.patches}

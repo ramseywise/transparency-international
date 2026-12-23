@@ -198,7 +198,7 @@ TEXT_COLS = {"Nominated by": "nominated_by_clean", "Functional title": "title_cl
 def examples(before: pd.Series, after: pd.Series, n: int = 3) -> list[tuple[str, str]]:
     """Up to n distinct (before, after) pairs where they differ, spread across the sorted list."""
     m = before.notna() & (before != after)
-    pairs = sorted(set(zip(before[m], after[m].fillna("(empty)"))))
+    pairs = sorted(set(zip(before[m], after[m].fillna("(empty)"), strict=False)))
     if not pairs:
         return []
     step = max(1, len(pairs) // n)
@@ -304,7 +304,7 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     stats["text_rules"] = rule_counts
 
     # ---- D6 duplicates (flag, never delete) --------------------------------------------------
-    df["person_key"] = [person_key(n, c) for n, c in zip(df["Name"], df["nominated_by_clean"])]
+    df["person_key"] = [person_key(n, c) for n, c in zip(df["Name"], df["nominated_by_clean"], strict=False)]
     party_keys = set(df.loc[df["badge_type"] == "Party", "person_key"].dropna())
     df["dup_on_party_badge"] = (df["badge_type"] == "Party overflow") & df["person_key"].isin(party_keys)
     grp = df.groupby(["badge_type", "person_key"])["row_id"].transform("size")
@@ -316,7 +316,7 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
 
     # ---- Organisations, pass 1 ---------------------------------------------------------------
     country_keys = {normalise_org_name(x, strip_legal=False) for x in set(full["Nominated by"].dropna()) | set(COUNTRY_ALIASES)}
-    df["no_org_reason"] = [no_org_reason(c, r, country_keys) for c, r in zip(df["home_org_clean"], df["Home organization"])]
+    df["no_org_reason"] = [no_org_reason(c, r, country_keys) for c, r in zip(df["home_org_clean"], df["Home organization"], strict=False)]
     has_org = df["no_org_reason"].isna()
     df["org_key"] = pd.Series(pd.NA, index=df.index, dtype="object")
     df["org_scope"] = pd.Series(pd.NA, index=df.index, dtype="object")
@@ -360,7 +360,7 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
 
     # ---- Pass 2 ------------------------------------------------------------------------------------
     pairs = propose_merges(orgs, PROPOSE_CUTOFF, AUTO_THRESHOLD)
-    sizes = dict(zip(orgs["org_id"], orgs["n_delegates"]))
+    sizes = dict(zip(orgs["org_id"], orgs["n_delegates"], strict=False))
     # Stable ids: when more than the EU is cleaned, an organisation with EU delegates survives a merge
     # in preference to one without, so the ids in the EU outputs (used by waves 1-5) do not change.
     priority = None
@@ -369,10 +369,10 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
         priority = eu_n.to_dict()
         # An auto pair that would join two organisations which both have EU delegates, and that no EU
         # delegation shares, is a merge the EU run never saw. Waves 1-5 refer to both ids: hold it for review.
-        ctry = dict(zip(orgs["org_id"], orgs["countries"]))
+        ctry = dict(zip(orgs["org_id"], orgs["countries"], strict=False))
         held = (pairs["decision"] == "auto") & pd.Series([
             priority.get(a, 0) > 0 and priority.get(b, 0) > 0 and not (set(ctry[a]) & set(ctry[b]) & set(EU_SCOPE))
-            for a, b in zip(pairs["org_id_a"], pairs["org_id_b"])
+            for a, b in zip(pairs["org_id_a"], pairs["org_id_b"], strict=False)
         ], index=pairs.index, dtype=bool)
         pairs.loc[held, ["decision", "note"]] = ["propose", "would join two EU organisations on non-EU evidence"]
         stats["auto_held_two_eu_orgs"] = int(held.sum())
@@ -412,14 +412,13 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     stats["orgs_acronym_like"] = int(out_orgs["acronym_like"].sum())
 
     # Auto-merge examples (organisation names only)
-    nm = dict(zip(orgs["org_id"], orgs["canonical_name"]))
     auto_pairs = pairs[pairs["decision"] == "auto"].sort_values("score", ascending=False)
     ex["auto"] = [(f"{r.name_a} ({r.country})", f"{r.name_b}", r.score) for r in auto_pairs.itertuples()]
 
     # ---- Write outputs -------------------------------------------------------------------------------
     delegates = df.drop(columns=["org_scope", "org_id_pass1"]).rename(columns={"org_key": "org_key"})
     delegates.insert(delegates.columns.get_loc("org_id") + 1, "org_canonical_name",
-                     delegates["org_id"].map(dict(zip(out_orgs["org_id"], out_orgs["canonical_name"]))))
+                     delegates["org_id"].map(dict(zip(out_orgs["org_id"], out_orgs["canonical_name"], strict=False))))
     delegates.to_parquet(out / names["delegates"], index=False)
     out_orgs.to_parquet(out / names["organisations"], index=False)
     pairs.to_csv(out / names["merges"], index=False)
@@ -480,7 +479,7 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     acr = out_orgs[out_orgs["acronym_like"]]
     stats["acronym_delegates"] = int(acr["n_delegates"].sum())
     titled = delegates.loc[delegates["no_org_reason"].isin(["person_or_title", "generic", "country_name"]), ["home_org_clean", "no_org_reason"]]
-    ex["no_org_values"] = sorted(set(zip(titled["no_org_reason"], titled["home_org_clean"])))
+    ex["no_org_values"] = sorted(set(zip(titled["no_org_reason"], titled["home_org_clean"], strict=False)))
 
     write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, out / names["log"], scope)
     (out / names["stats"]).write_text(json.dumps(stats, indent=2, default=str))

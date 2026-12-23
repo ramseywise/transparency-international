@@ -44,9 +44,10 @@ import pandas as pd
 from matplotlib.patches import Patch
 
 from ti import layout
+from ti.studies.unfccc_delegates import tables
 
 STUDY = layout.STUDY
-SOURCE = STUDY / "data/processed/delegates.csv"
+SOURCE = tables.DELEGATES
 OLD = layout.REPORT_OLD_TABLES
 OUT = layout.REPORT_DIR
 TAB, CH = layout.REPORT_TABLES, layout.REPORT_CHARTS
@@ -195,7 +196,7 @@ def load(source=None) -> pd.DataFrame:
     for k in GORDER:
         d["bloc: " + k] = d.delegation.isin(set(blocs.delegation[blocs.bloc == k]))
     d["eu"] = d["bloc: EU"]
-    d["route"] = [route(k, i) for k, i in zip(d.kind, d.identified_by.fillna(""))]
+    d["route"] = [route(k, i) for k, i in zip(d.kind, d.identified_by.fillna(""), strict=False)]
     d["declared"] = d.identified_by.fillna("").str.contains("by rule")
     assert d.route.isin(ROUTES).all()
     d["relation"] = d.relation.fillna("").map(relation_group)
@@ -236,7 +237,7 @@ def sector_order(b):
 def group_masks(d):
     """The negotiating groups (overlapping), the delegations in none of them, and everyone."""
     cols = ["bloc: " + k for k in GORDER]
-    return ([(k, d[c]) for k, c in zip(GORDER, cols)] + [(NO_BLOC, ~d[cols].any(axis=1)),
+    return ([(k, d[c]) for k, c in zip(GORDER, cols, strict=False)] + [(NO_BLOC, ~d[cols].any(axis=1)),
                                                          (ALL_ROW, pd.Series(True, index=d.index))])
 
 
@@ -322,7 +323,7 @@ def paid_fossil_by_delegation(d):
     t["paid tier 1 and 2"] = t[[c for c in t if ", " in c]].sum(axis=1)
     t["business"] = d[d.business].groupby("delegation").size().reindex(t.index).fillna(0).astype(int)
     t["tier 1 and 2"] = d[d.business & d.strict].groupby("delegation").size().reindex(t.index).fillna(0).astype(int)
-    t["paid_pct_of_tier_1_and_2"] = [pct(a, c) if c else np.nan for a, c in zip(t["paid tier 1 and 2"], t["tier 1 and 2"])]
+    t["paid_pct_of_tier_1_and_2"] = [pct(a, c) if c else np.nan for a, c in zip(t["paid tier 1 and 2"], t["tier 1 and 2"], strict=False)]
     return t.sort_values(["paid tier 1 and 2", "paid business"], ascending=False, kind="stable").rename_axis(
         "delegation").reset_index()
 
@@ -433,7 +434,7 @@ def by_delegation(d):
 
     t["no_usable_organisation"] = count(d.unusable)
     for e, c in zip(E, ["tier_1", "tier_2", "from_sector_code", "draft_tier_3", "renewables_only", "neither_full_search",
-                     "proposed_neither", "fossil_open"]):
+                     "proposed_neither", "fossil_open"], strict=False):
         t[c] = count(d.energy == e)
     t["still_open"] = count(d.energy7 == P_OPEN)
     t["strict_links"] = t.tier_1 + t.tier_2 + t.from_sector_code
@@ -523,8 +524,8 @@ def cross(b, rows, order, name):
     s.loc[ALLB] = s.sum()
     s["business"] = s.sum(axis=1)
     s["pct_of_business_delegates"] = [pct(a, len(b)) for a in s.business]
-    s["strict_pct_of_row"] = [pct(a, n_) for a, n_ in zip(s["tier 1 or 2"], s.business)]
-    s["open_pct_of_row"] = [pct(a, n_) for a, n_ in zip(s[OPEN_L], s.business)]
+    s["strict_pct_of_row"] = [pct(a, n_) for a, n_ in zip(s["tier 1 or 2"], s.business, strict=False)]
+    s["open_pct_of_row"] = [pct(a, n_) for a, n_ in zip(s[OPEN_L], s.business, strict=False)]
     return s.rename_axis(name)
 
 
@@ -638,8 +639,8 @@ def build_tables(d):
     blk = pd.crosstab(b.block, b.energy7).reindex(index=BLOCKS, columns=E7, fill_value=0)
     blk["business delegates"] = blk.sum(axis=1)
     blk["tier 1 and 2"] = blk[F1] + blk[F2] + blk[FSC]
-    blk["tier 1 and 2, pct of block"] = [pct(a, n_) for a, n_ in zip(blk["tier 1 and 2"], blk["business delegates"])]
-    blk["open, pct of block"] = [pct(a, n_) for a, n_ in zip(blk[OPEN_L], blk["business delegates"])]
+    blk["tier 1 and 2, pct of block"] = [pct(a, n_) for a, n_ in zip(blk["tier 1 and 2"], blk["business delegates"], strict=False)]
+    blk["open, pct of block"] = [pct(a, n_) for a, n_ in zip(blk[OPEN_L], blk["business delegates"], strict=False)]
     T["sector_block_by_energy"] = blk.rename_axis("block").reset_index()
     T["sector_by_energy"] = c5.rename_axis("sector").reset_index()
 
@@ -692,7 +693,7 @@ def build_tables(d):
           for k, v in b[b.proposed].energy_category.value_counts().items()]
     u += [(STRICT_OPEN + " (open and no link by sector or look-up)", "business delegates", int((op | nei).sum()), nb)]
     s7 = pd.DataFrame(u, columns=["row", "base", "count", "base_count"])
-    s7["pct_of_base"] = [pct(a, c) for a, c in zip(s7["count"], s7.base_count)]
+    s7["pct_of_base"] = [pct(a, c) for a, c in zip(s7["count"], s7.base_count, strict=False)]
     T["kinds_of_uncertainty"] = s7
 
     e = b.energy.value_counts().reindex(E, fill_value=0)
@@ -825,7 +826,7 @@ def seg2(ax, y, left, party, overflow, colour, minw=None, **k):
 
 def stack(ax, y, vals, cols, minw, fmt=num, **k):
     x = 0
-    for v, c in zip(vals, cols):
+    for v, c in zip(vals, cols, strict=False):
         seg(ax, y, x, v, c, fmt(v), minw=minw, **k)
         x += v
 
@@ -862,7 +863,7 @@ BADGE_KEY = [("Party badge: plain", "#8c8c8c"), ("Overflow badge: hatched", "#8c
 ROUTE_RULE, ROUTE_WEB = "#2a78d6", "#e8a13a"
 KCOL = ["#2a78d6", "#0aa3a3", "#b5651d", BIZ, UNK, NO_ORG]
 KSHORT = dict(zip(K6, ["Public office", "Civil society", "Intergovernmental, media, other", "Business",
-                       "Kind not identified, organisation named", "No usable organisation"]))
+                       "Kind not identified, organisation named", "No usable organisation"], strict=False))
 
 
 SC_LEG = ("Fossil link, from the sector code", PROP)
@@ -999,7 +1000,7 @@ def build_charts(T):
     ax = axes(fig, 2.3, 9.3, 0.05, 0.62)
     for i, r in db.iterrows():
         x = 0
-        for k, c in zip(D3, (IDENT, UNK, NO_ORG)):
+        for k, c in zip(D3, (IDENT, UNK, NO_ORG), strict=False):
             w = 100 * r[k] / r.delegates
             seg(ax, i, x, w, c, f"{num(r[k])} ({w:.0f}%)" if w >= 11 else f"{w:.0f}%", minw=4,
                 hatched="overflow" in r.row)
@@ -1068,7 +1069,7 @@ def build_charts(T):
     kg = T["kind_by_group"].set_index("group")
     rows = GALL + [ALL_ROW]
     fig = fig_(10.4, 0.34 * len(rows) + 2.6, "Kind of body by negotiating group",
-               "Share of each group's delegates by kind of body.", [(KSHORT[k], c) for k, c in zip(K6, KCOL)])
+               "Share of each group's delegates by kind of body.", [(KSHORT[k], c) for k, c in zip(K6, KCOL, strict=False)])
     ax = axes(fig, 3.3, 10.1, 0.05, 0.85)
     for i, k in enumerate(rows):
         r = kg.loc[k]
@@ -1271,7 +1272,7 @@ def build_charts(T):
     top = w.sort_values("strict_links", ascending=False).head(6)
     laba = pd.concat([top, hi[~hi.index.isin(top.index)].sort_values("strict_links", ascending=False)])
     place_labels(axa, [(SHORT.get(name, name), r.business, r.strict_links) for name, r in laba.iterrows()],
-                 list(zip(w.business, w.strict_links)))
+                 list(zip(w.business, w.strict_links, strict=False)))
     dots(axb, sm, "strict_pct_of_business")
     axb.axhline(HIGH_SHARE, color=INK, linewidth=0.9, linestyle=(0, (4, 2)), zorder=2)
     axb.set_ylim(-3, max(100, sm.strict_pct_of_business.max()) + 14); axb.set_yticks(range(0, 101, 20)); axb.yaxis.set_major_formatter(pc)
@@ -1282,7 +1283,7 @@ def build_charts(T):
     lab = lab.sort_values("strict_pct_of_business")   # the crowded ones by the dashed line are placed first
     place_labels(axb, [(f"{SHORT.get(name, name)} {int(r.strict_links)}/{int(r.business)}", r.business,
                         r.strict_pct_of_business) for name, r in lab.iterrows()],
-                 list(zip(sm.business, sm.strict_pct_of_business)), keep_clear_y=(HIGH_SHARE,))
+                 list(zip(sm.business, sm.strict_pct_of_business, strict=False)), keep_clear_y=(HIGH_SHARE,))
     note(fig, SRC + f"Named: delegations where tier 1 and 2 are {HIGH_SHARE:.0f}% or more of\n{SMALL_BASE} or more "
          "business delegates (dashed line); panel A adds the six largest counts, panel B the two highest EU "
          "delegations (tier 1 and 2 delegates of all business\ndelegates). A ring marks the EU and its member states. "
@@ -1340,7 +1341,7 @@ def build_charts(T):
     nr = len(dp)
     hgt = 0.3 * nr
     GCOL = dict(zip(GORDER, ["G-77", "African", "LDC", "LLDC", "AOSIS", "CfRN", "Arab", "ALBA", "AILAC", "SUR", "BASIC",
-                             "Mountain", "EIG", "Umbrella", "EU"]))
+                             "Mountain", "EIG", "Umbrella", "EU"], strict=False))
     fig = fig_(12.6, hgt + 3.75, "The delegations behind the group figures: which groups they sit in, what is known, what is not",
                f"The {nr} delegations with the most business delegates with a tier 1 or 2 fossil link. A dot marks "
                "membership of a negotiating group.", KN_LEG + NK_LEG)

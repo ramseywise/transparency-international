@@ -125,7 +125,7 @@ def build_charts(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFra
     share = unresolved_share_table(orgs, delegates, merges)
     labelled = pd.DataFrame(
         {
-            "category": [f"{d} ({n})" for d, n in zip(share.index, share["named"])],
+            "category": [f"{d} ({n})" for d, n in zip(share.index, share["named"], strict=False)],
             "value": share["share"].to_numpy(),
         }
     )

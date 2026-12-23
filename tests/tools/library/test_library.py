@@ -37,6 +37,8 @@ def _rows(root):
 
 
 def test_there_is_a_library_and_nothing_loose_beside_the_tools():
+    if not (WORKSPACE / paths.HOME).exists():
+        pytest.skip("the libraries are private data and are not here")
     assert LIBRARIES, "no library under data/literature/<study>-literature/"
     loose = [n for n in ("ledger.jsonl", "fetch-log.jsonl", "raw", "processed", "records", "reports", "literature")
              if (WORKSPACE / n).exists()]

@@ -110,7 +110,7 @@ def _pair_ids(orgs: pd.DataFrame, merges: pd.DataFrame) -> tuple[pd.Series, pd.S
     """
     pairs = merges[merges["decision"] == "propose"]
     current = {}
-    for org_id, merged in zip(orgs["org_id"], orgs["pass1_ids_merged"]):
+    for org_id, merged in zip(orgs["org_id"], orgs["pass1_ids_merged"], strict=False):
         current[org_id] = org_id
         for old in merged if merged is not None else []:
             current[old] = org_id
@@ -141,7 +141,7 @@ def merge_numbers(orgs: pd.DataFrame, merges: pd.DataFrame) -> list[dict]:
             x = parent[x]
         return x
 
-    for x, y in zip(a, b):
+    for x, y in zip(a, b, strict=False):
         parent[find(x)] = find(y)
     involved = sorted(parent)
     groups = {find(x) for x in involved}
@@ -380,7 +380,7 @@ def sample_design_numbers(sizes: tuple[int, ...] = SIZES) -> list[dict]:
 
 def build_table(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFrame) -> pd.DataFrame:
     """All figures in one long table: section, measure, value, note."""
-    from ti.studies.unfccc_delegates.report.organisation_signals import (
+    from ti.studies.unfccc_delegates.proposal.organisation_signals import (
         signal_numbers,  # imported here: that module imports this one
     )
 

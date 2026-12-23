@@ -23,11 +23,12 @@ from pathlib import Path
 import pandas as pd
 
 from ti import layout
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.report.organisations_sheet import LABELS
 from ti.studies.unfccc_delegates.report.report_final import PROPOSE_CODES
 
-DELEGATES = Path("data/processed/delegates.csv")
-ORGS = Path("data/processed/organisations.csv")
+DELEGATES = tables.DELEGATES
+ORGS = tables.ORGANISATIONS
 OUT = Path("data/processed")
 TABLES = layout.REPORT_TABLES
 KEY = ["org_id", *LABELS]
@@ -72,7 +73,7 @@ def build() -> dict[str, pd.DataFrame]:
     # leave the delegate columns as they are in the file.
     jk = [f"_{c}" for c in KEY]
     d[jk] = pd.read_csv(DELEGATES, dtype=str, usecols=KEY)[KEY].fillna("")
-    right = o[KEY + extra].rename(columns=dict(zip(KEY, jk)))
+    right = o[KEY + extra].rename(columns=dict(zip(KEY, jk, strict=False)))
     m = d.merge(right, on=jk, how="left", validate="m:1", indicator=True)
     assert ((m._merge == "both") | (m.org_id == "")).all(), "a delegate's organisation is missing from the sheet"
     d = d.drop(columns=jk)

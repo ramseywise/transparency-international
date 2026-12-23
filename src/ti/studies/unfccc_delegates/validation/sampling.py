@@ -224,13 +224,13 @@ def stratified_sample(
     rng = np.random.default_rng(seed)
     chosen: list[np.ndarray] = []
     label_values = labels.to_numpy()
-    for key, n in zip(keys, n_h):  # keys are sorted, so the draw is stable
+    for key, n in zip(keys, n_h, strict=False):  # keys are sorted, so the draw is stable
         positions = np.flatnonzero(label_values == key)
         chosen.append(rng.choice(positions, size=int(n), replace=False))
     picked = np.sort(np.concatenate(chosen)) if chosen else np.array([], int)
 
-    n_map = dict(zip(keys, n_h))
-    N_map = dict(zip(keys, counts.astype(int)))
+    n_map = dict(zip(keys, n_h, strict=False))
+    N_map = dict(zip(keys, counts.astype(int), strict=False))
     sample = df.iloc[picked].copy()
     sample[STRATUM_COL] = labels.iloc[picked].to_numpy()
     sample[POP_COL] = sample[STRATUM_COL].map(N_map).astype(int)

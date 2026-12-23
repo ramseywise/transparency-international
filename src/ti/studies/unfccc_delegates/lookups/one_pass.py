@@ -82,7 +82,7 @@ def queue(orgs: pd.DataFrame, min_delegates: int = MIN_DELEGATES) -> pd.DataFram
     q = orgs[(orgs["kind_final"] == BUSINESS) & (orgs["fossil_final"] == "unknown")
              & (n >= min_delegates) & ~skip & ~named].assign(delegates=n)
     q = q.sort_values(["delegates", "delegation", "organisation"], ascending=[False, True, True])
-    q = q.assign(key=[key(d, o) for d, o in zip(q["delegation"], q["organisation"])])
+    q = q.assign(key=[key(d, o) for d, o in zip(q["delegation"], q["organisation"], strict=False)])
     return q[["key", "delegation", "organisation", "delegates"]].drop_duplicates("key")
 
 
@@ -93,19 +93,19 @@ def never_searched(orgs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     q = o[(o["kind_final"] == "unknown") & (o["case"] == "")
           & (o["next_step"] == "organisation search: kind")]
     q = q.assign(delegates=pd.to_numeric(q["delegates"], errors="coerce").fillna(0).astype(int),
-                 key=[key(d, n) for d, n in zip(q["delegation"], q["organisation"])])
+                 key=[key(d, n) for d, n in zip(q["delegation"], q["organisation"], strict=False)])
     q = q.sort_values(["delegates", "delegation", "organisation"], ascending=[False, True, True])
     q = q.drop_duplicates("key")[["key", "delegation", "organisation", "delegates"]]
     countries = {N.norm(d) for d in o["delegation"]}
     place = pd.Series([bool(N.is_placeholder(n) or N.is_place(n, d) or N.norm(n) in countries)
-                       for d, n in zip(q["delegation"], q["organisation"])],
+                       for d, n in zip(q["delegation"], q["organisation"], strict=False)],
                       index=q.index, dtype=bool)
     return q[~place], q[place]
 
 
 def find(orgs: pd.DataFrame, k: str) -> dict:
     """The organisation behind a key, from the whole table, so a rebuild never loses it."""
-    for d, o in zip(orgs["delegation"], orgs["organisation"]):
+    for d, o in zip(orgs["delegation"], orgs["organisation"], strict=False):
         if key(d, o) == k:
             return {"key": k, "delegation": d, "organisation": o}
     raise SystemExit(f"no organisation with key {k}")
@@ -162,7 +162,7 @@ def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
     done = held_for_review(done, json.loads(held.read_text()) if held.exists() else {})
     if not done:
         return orgs
-    for i, d, o in zip(orgs.index, orgs["delegation"], orgs["organisation"]):
+    for i, d, o in zip(orgs.index, orgs["delegation"], orgs["organisation"], strict=False):
         r = done.get(key(d, o))
         if r:
             orgs.loc[i, list(COLS)] = [r["kind"], r["sector"], r["fossil"], r["renewable"],
@@ -195,7 +195,7 @@ def plan(entries: list, orgs: pd.DataFrame, records: Path = RECORDS,
     """Sort the keys of a run: to do, held, already saved, not in the organisation table."""
     held = held_keys() if held is None else held
     index = {key(d, o): {"delegation": d, "organisation": o}
-             for d, o in zip(orgs["delegation"], orgs["organisation"])}
+             for d, o in zip(orgs["delegation"], orgs["organisation"], strict=False)}
     # An entry that carries its own delegation and organisation (earlier COPs: not in the COP31 table) is used
     # when its key is the key of that pair (decisions.md 2026-12-22, section 5.12 searches).
     for e in entries:

@@ -76,7 +76,7 @@ def test_a_file_is_never_moved_over_another(tmp_path):
     led = Ledger(root)
     led.add("https://example.org/zz", id="zz", status="in", file="literature/demo/raw/pdfs/zz.pdf", question="Q1")
     led.save()
-    res = views.build(root)
+    views.build(root)
     assert (root / paths.PDFS / "Q1" / "zz.pdf").read_text() == "other"
 
 

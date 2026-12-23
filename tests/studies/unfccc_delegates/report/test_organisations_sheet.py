@@ -38,3 +38,11 @@ def test_different_labels_under_one_org_id_stay_apart_and_delegates_add_up():
 def test_no_person_columns_in_the_sheet():
     o = sheet(pd.DataFrame([row("org_a", "X")]), EVIDENCE)
     assert not {"name", "title", "department"} & set(o.columns)
+
+
+def test_every_spelling_as_written_is_kept_most_used_first():
+    rows = [row("org_a", "X"), row("org_a", "Y"), row("org_a", "Z")]
+    rows[0]["organization"] = rows[1]["organization"] = "Acme Energy Ltd"
+    rows[2]["organization"] = "ACME ENERGY"
+    o = sheet(pd.DataFrame(rows), EVIDENCE)
+    assert o.spellings.tolist() == ["Acme Energy Ltd | ACME ENERGY"]

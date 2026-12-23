@@ -23,7 +23,7 @@ def results() -> dict:
     if r is None:
         return {}
     r = r[(r["check"] == "accepted") & (r["ps_kind"] != "")]
-    return {(b, int(s)): d for b, s, d in zip(r["badge"], r["sheet_row"], r.to_dict("records"))}
+    return {(b, int(s)): d for b, s, d in zip(r["badge"], r["sheet_row"], r.to_dict("records"), strict=False)}
 
 
 def searched() -> set:
@@ -36,4 +36,4 @@ def searched() -> set:
         return set()
     r = r[~r["notes"].str.contains("search limit")
           & ~((r["check"] == "accepted") & (r["ps_kind"] != ""))]
-    return {(b, int(s)) for b, s in zip(r["badge"], r["sheet_row"])}
+    return {(b, int(s)) for b, s in zip(r["badge"], r["sheet_row"], strict=False)}

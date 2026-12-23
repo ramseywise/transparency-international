@@ -70,7 +70,7 @@ def test_pass2_auto_merges_typo_only():
     o = _orgs(["Ministry of Agriculture and Fisheries", "Ministry of Agricultre and Fisheries"])
     pairs = propose_merges(o, 88.0, 96.0)
     assert len(pairs) == 1 and pairs["decision"].iloc[0] == "auto"
-    assert len(resolve_auto_merges(pairs, dict(zip(o["org_id"], o["n_delegates"])))) == 1
+    assert len(resolve_auto_merges(pairs, dict(zip(o["org_id"], o["n_delegates"], strict=False)))) == 1
 
 
 def test_pass2_never_auto_merges_different_places():

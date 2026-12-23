@@ -50,7 +50,7 @@ def carried_fields(d31: pd.DataFrame) -> dict[str, dict]:
     """Per organisation key of the COP31 report: kind, sector and fossil category, when every COP31 row of the
     key carries the same fossil label (as section 5.12; otherwise the key is not used)."""
     x = d31[d31.organization.notna()].copy()
-    x["k"] = [CF.org_key(o, s) for o, s in zip(x.organization, x.delegation)]
+    x["k"] = [CF.org_key(o, s) for o, s in zip(x.organization, x.delegation, strict=False)]
     x = x[x.k != ""]
     x["lab"] = x.energy.fillna("")
     out = {}
@@ -85,7 +85,7 @@ def cop_table(d31: pd.DataFrame, cop: str) -> pd.DataFrame:
     d = EY.prepare(pd.concat(frames, ignore_index=True))           # rule D6; Name dropped
     ck = {normalise_org_name(x, strip_legal=False) for x in set(d["Nominated by"].dropna()) | set(COUNTRY_ALIASES)}
     cache, rows = {}, []
-    for raw, p in zip(d["Home organization"], d.party):
+    for raw, p in zip(d["Home organization"], d.party, strict=False):
         c = (EY._s(raw), p)
         if c not in cache:
             cache[c] = one_row(c[0], p, m, fields, ck, cop)
@@ -180,7 +180,7 @@ def apply_lookup(t: pd.DataFrame, records: dict | None = None, confirmed: dict |
     confirmed = load_confirmed() if confirmed is None else confirmed
     by_name = name_index(records, searched_names() if names is None else names, confirmed)
     t = t.copy()
-    for i, (org, p, car) in enumerate(zip(t["Home organization"], t.party, t.carried)):
+    for i, (org, p, car) in enumerate(zip(t["Home organization"], t.party, t.carried, strict=False)):
         if car or not isinstance(org, str):
             continue
         k = OP.key(p, org)
@@ -220,7 +220,7 @@ def one_row(raw: str, p: str, m: EY.Matcher, fields: dict, ck, cop: str = "COP30
 BIZ_OTHER = "business, not shown to be fossil-linked"
 KIND_CATS = O.LABELS + [BIZ_OTHER] + [k for k in R.K6 if k != "business"]
 KIND_COLOUR = {**{l: O.COLOUR[l] for l in O.LABELS}, BIZ_OTHER: R.BIZ,
-               **{k: c for k, c in zip(R.K6, R.KCOL) if k != "business"}}
+               **{k: c for k, c in zip(R.K6, R.KCOL, strict=False) if k != "business"}}
 KIND_SHORT = {**{l: O.SHORT[l] for l in O.LABELS}, BIZ_OTHER: "Business, not shown to be fossil-linked",
               **{k: R.KSHORT[k] for k in R.K6 if k != "business"}}
 K6_OF = {"public_sector": R.K6[0], "civil_society_and_other_non_state": R.K6[1], "other": R.K6[2],
@@ -250,14 +250,14 @@ def with_kinds(a: pd.DataFrame, m: EY.Matcher) -> pd.DataFrame:
     ck = {normalise_org_name(x, strip_legal=False) for x in set(a.delegation.dropna()) | set(COUNTRY_ALIASES)}
     cache = {}
     return a.assign(label=[kind_category(h, p, l, m, ck, cache)
-                           for h, p, l in zip(a["Home organization"], a.delegation, a.label)])
+                           for h, p, l in zip(a["Home organization"], a.delegation, a.label, strict=False)])
 
 
 def attendance(a: pd.DataFrame, eu: set) -> pd.DataFrame:
     """Delegates per COP and badge, EU member states and all other delegations, with their fossil-linked
     delegates (our labels) and BoCC matches: is the dip at COP29-COP30 an EU pattern or everyone's?"""
     a = a.assign(group=["EU" if d in eu else "other delegations" if b != "observer" else "observers"
-                        for d, b in zip(a.delegation, a.badge)])
+                        for d, b in zip(a.delegation, a.badge, strict=False)])
     g = a.groupby(["cop", "group", "badge"])
     return pd.DataFrame({"delegates": g.size(), "delegations": g.delegation.nunique(),
                          "fossil_linked": g.label.apply(lambda s: int(s.isin(O.LABELS).sum())),
@@ -331,7 +331,7 @@ def chart_members(dl: pd.DataFrame, tot: pd.DataFrame):
                  "Party and Party overflow badges, delegates. Left: our labels (the COP31 report's fossil labels, "
                  "carried by name). Right: the Banking on Climate Chaos\n(BoCC) expansion list, which does not depend "
                  "on who came to COP31. One dot per COP; delegations with none at any COP are left out.",
-                 [(c, colr) for c, colr in zip(O.YEARS, O.COPC)])
+                 [(c, colr) for c, colr in zip(O.YEARS, O.COPC, strict=False)])
     xmax = max(tab.values()) * 1.08
     for side, (l, r), title in (("ours", (2.3, 7.1), "Our labels"), ("bocc", (7.7, 12.4), "BoCC list")):
         ax = R.axes(fig, l, r, 0.3, 0.75, title, height=h)
@@ -382,8 +382,8 @@ def chart_doubling(db: pd.DataFrame):
 def unknowns(t30: pd.DataFrame, eu: list[str], d31: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     from ti.studies.unfccc_delegates.lookups import one_pass as OP
     x = t30[t30.state.isin(eu)].copy()
-    x["k"] = [CF.org_key(o, s) for o, s in zip(x.organization, x.state)]
-    k31 = {CF.org_key(o, s) for o, s in zip(d31.organization, d31.delegation) if isinstance(o, str)}
+    x["k"] = [CF.org_key(o, s) for o, s in zip(x.organization, x.state, strict=False)]
+    k31 = {CF.org_key(o, s) for o, s in zip(d31.organization, d31.delegation, strict=False) if isinstance(o, str)}
     usable = ~x.identified_by.str.startswith("no usable organisation")
     kind_unknown = usable & x.kind.isna()
     biz_open = x.energy_category.eq(NOT_SEARCHED)

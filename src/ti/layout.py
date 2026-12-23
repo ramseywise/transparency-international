@@ -4,7 +4,7 @@ Workspace layout since 2026-12-22 (Ramsey): code in src/, tests in tests/, docum
     docs/unfccc-delegates/    part one (who the COP31 delegates are): codebook, decision log, proposal,
                               the insights report
     docs/unfccc-proceedings/  part two (the proceedings): brief, proposal, literature review
-    data/raw/                 never edited
+    data/raw/                 never edited; the four UNFCCC participant lists are published (2026-12-23)
     data/processed/           the working tables (name people; never served, never published)
     data/tables/              the table behind every number in the report
     data/output/              the report's charts, and the group reports (charts, tables, numbers.md)

@@ -36,6 +36,7 @@ from collections import Counter, defaultdict
 
 import pandas as pd
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.prepare import orgs as O
 from ti.studies.unfccc_delegates.rules import name_rules as N
 from ti.studies.unfccc_delegates.rules import not_a_body as B
@@ -43,7 +44,7 @@ from ti.studies.unfccc_delegates.rules import not_a_body as B
 RECORDS = "data/processed/one-pass/records/*.json"
 INPUTS = ["data/processed/one-pass/inputs.json", "data/processed/one-pass/sector_queue_inputs.json",
           "data/processed/one-pass/never_searched_inputs.json"]
-DELEGATES = "data/processed/delegates.parquet"
+DELEGATES = tables.CLEANED
 OUT = "outputs/review-lists/7_not_declared_by_rule.csv"
 
 PLACEHOLDER = {"tbc", "tbd", "n.a", "n a", "nd", "to be confirmed", "a confirmer"}

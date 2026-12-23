@@ -1,6 +1,7 @@
 import json
 
 import pandas as pd
+import pytest
 
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 
@@ -113,10 +114,12 @@ def test_run_saves_nothing_when_the_api_fails(tmp_path):
 
 def test_plan_sorts_keys_and_the_held_file_holds_block_7():
     o = orgs()
-    k = [OP.key(d, n) for d, n in zip(o["delegation"], o["organisation"])]
+    k = [OP.key(d, n) for d, n in zip(o["delegation"], o["organisation"], strict=False)]
     p = OP.plan([k[0], {"key": k[1]}, "nokey0000000", k[0]], o, OP.RECORDS / "none", {k[1]})
     assert [r["organisation"] for r in p["todo"]] == ["Gas Co"]
     assert p["held"] == [k[1]] and p["missing"] == ["nokey0000000"]
+    if not (OP.DIR / "blocks" / "block7.json").exists():
+        pytest.skip("the held-keys files are private data and are not here")
     held = OP.held_keys()
     assert {"a5d2392ca826", "c3d57364d597"} <= held
     assert set(json.loads((OP.DIR / "blocks" / "block7.json").read_text())) <= held

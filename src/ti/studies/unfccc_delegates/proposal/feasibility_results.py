@@ -90,7 +90,7 @@ def proxies(feas: Path = FEAS) -> pd.DataFrame:
         for rule, label in PROXIES.items():
             hit = d[d[ATTRS["R7 fossil-fuel proxy"]] == rule]
             levels = [_evidence_level(c, u, feas) for c, u in
-                      zip(hit.case, hit["attributes.R7_fossil_link.source_url"])]
+                      zip(hit.case, hit["attributes.R7_fossil_link.source_url"], strict=False)]
             rows.append({
                 "run": run[-1], "rule": rule, "proxy": label, "cases": len(hit),
                 "case_codes": "|".join(hit.case) if rule != "R7.7" else "",

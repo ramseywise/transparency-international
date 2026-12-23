@@ -123,7 +123,7 @@ def infer(df: pd.DataFrame) -> pd.DataFrame:
     identified_by)."""
     named = ~df["identified_by"].str.startswith("no usable organisation")
     rows = [infer_row(t, d, s, r, b) for t, d, s, r, b in
-            zip(df["title"], df["department"], df["state"], df["relation"], named)]
+            zip(df["title"], df["department"], df["state"], df["relation"], named, strict=False)]
     return pd.DataFrame(rows, index=df.index, columns=list(COLS))
 
 

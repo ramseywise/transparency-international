@@ -544,7 +544,7 @@ def interval_chart(
     if xlim is None:
         xlim = (0.0, 1.0) if percent else (min(low.min(), 0.0), high.max() * 1.05)
     ax.set_xlim(*xlim)
-    for y, h, note in zip(ys, high, notes):
+    for y, h, note in zip(ys, high, notes, strict=False):
         ax.annotate(
             note,
             (h, y),

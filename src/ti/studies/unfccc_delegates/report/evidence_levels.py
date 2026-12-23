@@ -7,14 +7,14 @@
 Run from the study folder:
     uv run python -I -m ti.studies.unfccc_delegates.report.evidence_levels
 """
-from pathlib import Path
 
 import pandas as pd
 
 from ti import layout
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.report import report_final as RF
 
-WORKING = Path("data/processed/delegates_working.csv")
+WORKING = tables.WORKING
 OUT = layout.REPORT_TABLES
 EXPANSION = "expansion company list (name match)"
 CONFIRMED, SCREENED, OPEN = "1 documented by a source", "2 screened, not documented", "3 unresolved"

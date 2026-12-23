@@ -86,7 +86,7 @@ def build(orgs: pd.DataFrame, cases: pd.DataFrame, evidence_dir: Path,
     """The sheet for the cases given. ``cases`` has the columns ``case`` and ``org_id``."""
     by_id = orgs.set_index("org_id")
     rows = []
-    for case, org_id in zip(cases["case"], cases["org_id"]):
+    for case, org_id in zip(cases["case"], cases["org_id"], strict=False):
         org = {"org_id": org_id, **by_id.loc[org_id].to_dict()}
         ev = json.loads((evidence_dir / f"{case}.json").read_text())
         cl = json.loads((classified_dir / f"{case}.json").read_text())
@@ -264,7 +264,7 @@ def blind(orgs: pd.DataFrame, cases: pd.DataFrame, fields: dict) -> pd.DataFrame
     """
     by_id = orgs.set_index("org_id")
     rows = []
-    for case, org_id in zip(cases["case"], cases["org_id"]):
+    for case, org_id in zip(cases["case"], cases["org_id"], strict=False):
         org = {"org_id": org_id, **by_id.loc[org_id].to_dict()}
         out = {"case": case, **{c: _text(org.get(c)) for c in ORIGINAL}}
         out.update({f"{f}_expert": "" for f in expert_fields(fields)})

@@ -50,14 +50,14 @@ def tier_reference(d: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """The COP31 report's organisations as a reference for the matcher: one row per (name, delegation), with
     the report's label for a business (else blank). org_id is the matching key, so one key is one organisation."""
     x = d[d.organization.notna()].copy()
-    x["k"] = [CF.org_key(o, s) for o, s in zip(x.organization, x.delegation)]
+    x["k"] = [CF.org_key(o, s) for o, s in zip(x.organization, x.delegation, strict=False)]
     x = x[x.k != ""]
     x["lab"] = x.energy.where(x.energy.isin(LABELS), "")
     g = x.groupby("k")["lab"].agg(lambda s: " ; ".join(sorted(set(s)))).reset_index()
     ref = pd.DataFrame({"ref_id": [f"r{i}" for i in range(len(g))], "org_id": g.k, "keys": g.k, "kind": "",
                         "fossil": g.lab, "fossil_tier": g.lab, "keys_translated": "", "keys_translated_source": ""})
     parties = defaultdict(set)
-    for k, s in zip(x.k, x.delegation):
+    for k, s in zip(x.k, x.delegation, strict=False):
         parties[k].add(EY.party(s))
     return ref, parties
 
@@ -108,21 +108,21 @@ def load_cop(cop: str, m: EY.Matcher, bocc: dict, keep_home: bool = False) -> pd
         frames.append(d)
     d = pd.concat(frames, ignore_index=True)
     pk = [person_key(EY._s(n) or None, EY.party(q)) if b != "observer" else None
-          for n, q, b in zip(d.Name, d["Nominated by"], d.badge)]
-    on_party = {k for k, b in zip(pk, d.badge) if k and b == "Party"}
-    d = d[[not (b == "Party overflow" and k in on_party) for k, b in zip(pk, d.badge)]].copy()   # rule D6
+          for n, q, b in zip(d.Name, d["Nominated by"], d.badge, strict=False)]
+    on_party = {k for k, b in zip(pk, d.badge, strict=False) if k and b == "Party"}
+    d = d[[not (b == "Party overflow" and k in on_party) for k, b in zip(pk, d.badge, strict=False)]].copy()   # rule D6
     d["name_hash"] = [person_key(EY._s(n) or None, "") for n in d.Name]
     dup = d.name_hash.duplicated(keep=False)
     d.loc[dup, "name_hash"] = None
     d = d.drop(columns=["Name"])
     cache, labs = {}, []
-    for home, nom, g in zip(d["Home organization"], d["Nominated by"], d.sheet_group):
+    for home, nom, g in zip(d["Home organization"], d["Nominated by"], d.sheet_group, strict=False):
         labs.append(label_of(home, nom, g, m, bocc, cache))
-    d["label"], d["bocc"] = zip(*labs)
-    d["delegation"] = [EY.party(q) if b != "observer" else "" for q, b in zip(d["Nominated by"], d.badge)]
+    d["label"], d["bocc"] = zip(*labs, strict=False)
+    d["delegation"] = [EY.party(q) if b != "observer" else "" for q, b in zip(d["Nominated by"], d.badge, strict=False)]
     d["cop"] = cop
     # organisation key (never written to a published table): lets eu_over_time split counts by organisation
-    d["org_key"] = [CF.org_key(h, q) if b != "observer" else "" for h, q, b in zip(d["Home organization"], d.delegation, d.badge)]
+    d["org_key"] = [CF.org_key(h, q) if b != "observer" else "" for h, q, b in zip(d["Home organization"], d.delegation, d.badge, strict=False)]
     cols = ["cop", "badge", "sheet_group", "delegation", "label", "bocc", "name_hash", "org_key"]
     return d[cols + (["Home organization"] if keep_home else [])].reset_index(drop=True)
 
@@ -144,7 +144,7 @@ def by_badge(a: pd.DataFrame) -> pd.DataFrame:
 def flows(a: pd.DataFrame) -> pd.DataFrame:
     """Persons in two consecutive lists (name hash): from (badge, label) to (badge, label)."""
     out = []
-    for c0, c1 in zip(YEARS, YEARS[1:]):
+    for c0, c1 in zip(YEARS, YEARS[1:], strict=False):
         x = a[(a.cop == c0) & a.name_hash.notna()][["name_hash", "badge", "label"]]
         y = a[(a.cop == c1) & a.name_hash.notna()][["name_hash", "badge", "label"]]
         j = x.merge(y, on="name_hash", suffixes=("_from", "_to"))
@@ -216,12 +216,12 @@ def alluvial(ax, nodes: pd.DataFrame, fl: pd.DataFrame, only_fossil: bool, gap: 
             ax.text(i + w / 2 + 0.02, y - tot / 2, f"{SHORTB[b]}\n{R.num(tot)}", fontsize=7.2, va="center",
                     color=R.MUTED, zorder=4, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1))
             y += gap
-    for i, (c0, c1) in enumerate(zip(YEARS, YEARS[1:])):
+    for i, (c0, c1) in enumerate(zip(YEARS, YEARS[1:], strict=False)):
         f = fl[(fl.cop_from == c0)]
         if only_fossil:
             f = f[f.label_from.isin(cats) & f.label_to.isin(cats)]
-        f = f.assign(o0=[order.index((b, l)) for b, l in zip(f.badge_from, f.label_from)],
-                     o1=[order.index((b, l)) for b, l in zip(f.badge_to, f.label_to)]).reset_index(drop=True)
+        f = f.assign(o0=[order.index((b, l)) for b, l in zip(f.badge_from, f.label_from, strict=False)],
+                     o1=[order.index((b, l)) for b, l in zip(f.badge_to, f.label_to, strict=False)]).reset_index(drop=True)
         out, inn = {}, {}
         for r in f.sort_values(["o0", "o1"]).itertuples():          # leave a block in the order of arrival
             s = pos[(c0, r.badge_from, r.label_from)]
@@ -319,7 +319,7 @@ def dots(ax, tab: pd.DataFrame, col: str, labels: list[str], bold=()):
     for i, k in enumerate(labels):
         v = [tab.get((k, c), float("nan")) for c in YEARS]
         ax.plot([min(v), max(v)], [i, i], color=R.GRID, linewidth=2, zorder=2)
-        for c, x, colr in zip(YEARS, v, COPC):
+        for c, x, colr in zip(YEARS, v, COPC, strict=False):
             ax.scatter([x], [i], color=colr, s=28, zorder=3, edgecolor="white", linewidth=0.5,
                        label=c if i == 0 else None)
     R.ylab(ax, labels, bold=bold)
@@ -336,7 +336,7 @@ def chart_groups(gr: pd.DataFrame, dl: pd.DataFrame):
     fig = R.fig_(12.6, 8.6, "Fossil-linked delegates by negotiating group and delegation, COP28 to COP31",
                  "Party and Party overflow badges. Left: per 1,000 delegates of the group, our labels. Right: the 20 "
                  "delegations with the most fossil-linked delegates\nacross the four COPs, counts. One dot per COP.",
-                 [(c, colr) for c, colr in zip(YEARS, COPC)])
+                 [(c, colr) for c, colr in zip(YEARS, COPC, strict=False)])
     ax1 = R.axes(fig, 2.9, 6.3, 0.3, 0.75, "Negotiating groups: per 1,000 delegates", height=0.3 * len(order))
     dots(ax1, {(R.GSHORT.get(k, k), c): v for (k, c), v in g.per_1000.items()}, "per_1000", labels, bold=(0,))
     ax2 = R.axes(fig, 8.4, 12.3, 0.3, 0.75, "Delegations: fossil-linked delegates", height=0.3 * len(top))

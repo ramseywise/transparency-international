@@ -34,10 +34,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 from ti.studies.unfccc_delegates.rules import name_rules as N
 
-DELEGATES = Path("data/processed/delegates_working.csv")
+DELEGATES = tables.WORKING
 QUEUE = OP.DIR / "open_batch.json"
 BIZ = "business_and_commercial"
 MIN_DELEGATES = 2
@@ -75,7 +76,7 @@ def load() -> pd.DataFrame:
     from ti.studies.unfccc_delegates.prepare.clean import clean_series_steps
     d = pd.read_csv(DELEGATES, dtype=str, encoding="utf-8-sig").fillna("")
     return d.assign(key=[OP.key(a, o) for a, o in
-                         zip(clean_series_steps(d["Nominated by"])["final"], d["Home organization"])])
+                         zip(clean_series_steps(d["Nominated by"])["final"], d["Home organization"], strict=False)])
 
 
 def queue(d: pd.DataFrame, saved: set[str], held: set[str], min_delegates: int = MIN_DELEGATES) -> list[dict]:
@@ -107,10 +108,10 @@ def apply(d: pd.DataFrame, records: dict, queued: set[str]) -> pd.DataFrame:
     b = d.kind == BIZ
     d.loc[b, "energy_category_proposed"] = [
         reread(*t) for t in zip(d.energy_category_proposed[b], d.business_sector[b], d.fossil_result[b],
-                                d.new_lookup_fossil[b], d.new_lookup_check[b])]
+                                d.new_lookup_fossil[b], d.new_lookup_check[b], strict=False)]
     d.loc[b, "energy_category_proposed"] = [
         approved(*t) for t in zip(d.energy_category_proposed[b], d.key[b], d.new_lookup_fossil[b],
-                                  d.new_lookup_check[b])]
+                                  d.new_lookup_check[b], strict=False)]
     return d
 
 

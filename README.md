@@ -154,6 +154,14 @@ The study's accuracy is measured by your sample check in step 9. Separately, `.c
 
 In the first run (24 November 2026, one run per helper) every helper passed its case. `/run-evals` is run again after any change to a helper, a skill or a model; `uv run python -I .claude/skills/run-evals/scripts/what_to_run.py` says which cases a change needs, at no cost. `.claude/scripts/doc_length.py` counts a document's words against its budget. A result has three possible states: passed, failed, or not run. A helper that was not run in a given test run is recorded as "not run", never as passed.
 
+### How often the tools are right: `evals/`
+
+`evals/` measures the tools themselves, against lists made by others: the look-ups against the UNFCCC register of admitted observers and a published list of fossil fuel companies, the name rules against the same register, and the library search against a set of questions with known answers. `uv run python -I evals/run.py` runs all three and writes the counts to `evals/results.md`. It calls no paid service. These are agreement rates, not accuracy: accuracy comes from the expert's sample.
+
+### Checks on every change
+
+GitHub runs the code's checks on every proposed change (`.github/workflows/ci.yml`) and refuses one that would publish a private data file. A proposed change is described on the form in `.github/PULL_REQUEST_TEMPLATE.md`, which asks for the approval behind any research content. On your own computer: `make check` runs the same checks, `make setup` (once) makes them run before each commit, and the `Makefile` lists the other short commands.
+
 ## Running the helpers, and what it costs
 
 Each helper runs on a fixed model, set in its file in `.claude/agents/`. Most run on Sonnet. The methods reviewer and the question sorter (`decision-triage`) run on Opus, because their work depends on judgement. Cleaning, matching names and the statistics are ordinary code with no AI in them, so they cost nothing to run, however often.
@@ -205,6 +213,12 @@ What keeps the cost down: looking organisations up with the script rather than t
 - **The literature search for the first study is unfinished**; its search log lists what is still to do.
 
 Planned changes that address these points are listed in section 10 of `docs/unfccc-delegates/technical-requirements.md`, each with a requirement number. Section 10 was approved on 24 November 2026, except E10 (version control); most of it is not built yet. Section 11 covers the connection and the rules for working across studies: what is built, and what is proposed and not approved. Among the section 10 changes: three runs per test case (E3), a test study taken through every step with one error planted per step (E7), a past real proposal with known problems as a test case (E8), tests that a helper cannot alter (E4), and rules that a machine can check moved from written instructions into automatic checks (E9).
+
+## Licence and how to cite
+
+- **Code** (`src/`, `tests/`, `evals/`, `.claude/`): MIT, see `LICENSE`.
+- **Data and documents made by this project:** Creative Commons Attribution 4.0 (CC BY 4.0), see `LICENSE-DATA.md`. Material made by others (the UNFCCC participant lists, Bagozzi et al.'s attendance data, the sources in the libraries) stays under its own terms.
+- **To cite:** use `CITATION.cff` (on GitHub: "Cite this repository"). Until a release is tagged, cite the repository address with the date you accessed it, and say that the findings are provisional.
 
 ## Studies
 

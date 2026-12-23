@@ -34,10 +34,11 @@ import unicodedata
 from pathlib import Path
 
 from ti import layout
+from ti.studies.unfccc_delegates import tables
 
 RECORDS = layout.DATA / "one-pass/records"
 HELD = layout.DATA / "one-pass/held_keys.json"
-DELEGATES = layout.DATA / "delegates.csv"
+DELEGATES = tables.DELEGATES
 OUT = layout.PUBLIC / "lookups/records.jsonl"
 WITHHELD = layout.DATA / "one-pass/public_withheld.csv"
 

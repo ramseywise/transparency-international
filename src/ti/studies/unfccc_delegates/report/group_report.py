@@ -100,7 +100,7 @@ def chart4(T, full_T, label, put):
                  "Share of each delegation's delegates by kind of body. Grouped by the largest block: public office, civil "
                  "society and other bodies, business, kind not identified.\nThe last two rows are the group and all "
                  "delegations.",
-                 [(R.KSHORT[k], c) for k, c in zip(R.K6, R.KCOL)])
+                 [(R.KSHORT[k], c) for k, c in zip(R.K6, R.KCOL, strict=False)])
     ax = R.axes(fig, 3.3, 10.1, 0.05, 0.85)
     for i, (_, v, n) in enumerate(rows):
         R.stack(ax=ax, y=i, vals=[100 * x / n for x in v], cols=R.KCOL, minw=5, fmt=lambda x: f"{x:.0f}%", size=7.4)

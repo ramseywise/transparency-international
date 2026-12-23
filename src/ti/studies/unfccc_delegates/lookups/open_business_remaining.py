@@ -147,7 +147,7 @@ def load(folder: Path) -> dict:
 def organisations(sheet: pd.DataFrame, first: dict, second: dict, held: set[str]) -> pd.DataFrame:
     """One row per open business organisation with its route."""
     b = sheet[sheet.counted_in_v24.eq("open")].copy()
-    b["key"] = [P.key(s, str(o)) for s, o in zip(b.state, b.organization)]
+    b["key"] = [P.key(s, str(o)) for s, o in zip(b.state, b.organization, strict=False)]
     # A delegate with no organisation id is grouped by the look-up key of its own spelling.
     b["unit"] = b.org_id.where(b.org_id.notna(), "no id: " + b.key)
     rows = []

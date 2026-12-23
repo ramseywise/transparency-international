@@ -22,18 +22,18 @@ Run from the study folder (final_enrich.py runs it too):
 """
 import json
 import re
-from pathlib import Path
 
 import pandas as pd
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.lookups import person_results
 from ti.studies.unfccc_delegates.prepare.clean import clean_series_steps, person_key
 from ti.studies.unfccc_delegates.rules.sector import LABEL
 
-WORKING = Path("data/processed/delegates_working.csv")
-SHARE = Path("data/processed/delegates.csv")
-EVIDENCE = Path("data/processed/evidence.json")
-PROVISIONAL = Path("data/processed/delegates.parquet")
+WORKING = tables.WORKING
+SHARE = tables.DELEGATES
+EVIDENCE = tables.EVIDENCE
+PROVISIONAL = tables.CLEANED
 
 NO_ORG = "no usable organisation"
 EXPANSION_BASIS = "expansion company list (name match)"
@@ -118,7 +118,7 @@ def condense(working: pd.DataFrame, persons: dict | None = None) -> tuple[pd.Dat
         why, by = r.get("no_org_reason", ""), r.get("identified_by", "")
         how.append("; ".join(x for x in (f"{NO_ORG}: {why}" if why else "", by) if x))
         sectors.append(sector_cells(r))
-    group, code, name = zip(*sectors) if sectors else ((), (), ())
+    group, code, name = zip(*sectors, strict=False) if sectors else ((), (), ())
     out = d.assign(energy_category=d.energy_category_proposed).rename(columns=RENAME).assign(
         evidence_id=ids, identified_by=how, business_sector=list(group), sector_code=list(code),
         sector_name=list(name))
@@ -132,13 +132,13 @@ def person_pages(working: pd.DataFrame) -> dict:
         return {}
     old = pd.read_parquet(PROVISIONAL, columns=["badge_type", "sheet_row", "person_key"])
     by_person = {}
-    for badge, sheet_row, key in zip(old.badge_type, old.sheet_row, old.person_key):
+    for badge, sheet_row, key in zip(old.badge_type, old.sheet_row, old.person_key, strict=False):
         hit = found.get(("overflow" if badge == "Party overflow" else badge, int(sheet_row)))
         if hit and key and hit["employer_url"]:
             by_person[key] = (hit["employer"], hit["employer_url"])
     nominators = clean_series_steps(working["Nominated by"])["final"]
     return {(name, state): by_person[k]
-            for name, state, clean in zip(working.Name, working["Nominated by"], nominators)
+            for name, state, clean in zip(working.Name, working["Nominated by"], nominators, strict=False)
             if (k := person_key(name, clean)) in by_person}
 
 

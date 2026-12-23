@@ -24,12 +24,24 @@ dist/
 .idea/
 
 # Data. THE REPOSITORY IS PUBLIC: a line added below publishes that file to everyone.
-# Everything in data/ is ignored except the files named here. They name no person and hold no result:
-# they say where the raw files came from and what their checksums are.
-data/
+# Everything in data/ is ignored except what is named here. Each folder on the way to a published file has
+# to be opened in turn ("data/" alone would shut git out, and no later line could let a file back in).
+data/*
 !data/README.md
-!data/raw/cop-delegates/*
-!data/public/
+!data/raw/
+data/raw/*
+# The UNFCCC lists of participants as published, COP28 to COP31, with their checksums. They name people;
+# they are the UNFCCC's own public documents (decision of 2026-12-23, Ramsey).
+!data/raw/cop-delegates/
+
+# Where each proceedings document was downloaded from.
+!data/raw/proceedings/
+data/raw/proceedings/*
+!data/raw/proceedings/manifest.csv
+
+# Not yet: the cleaned copies in data/public/. The look-up records there mix findings of every confidence
+# level; only the high-confidence ones are cleared (decisions.md, 2026-12-23). Remove the "# " when split.
+# !data/public/
 
 # Waiting for the lead researcher's approval (CLAUDE.md rule 7): every table and chart is PROVISIONAL.
 # Remove the "# " from a line only after the approval is in docs/unfccc-delegates/decisions.md.

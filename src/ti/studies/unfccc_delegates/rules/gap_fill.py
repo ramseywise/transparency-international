@@ -63,7 +63,7 @@ def spelling_cases(delegations: list, names: list, cases: list, kinds: list, fix
     kinds: each row's own kind. fixed: rows matched by organisation id, never moved. A row with a
     known kind of its own keeps its record; a group with two known kinds is left alone."""
     groups: dict = {}
-    for i, (d, name) in enumerate(zip(delegations, names)):
+    for i, (d, name) in enumerate(zip(delegations, names, strict=False)):
         if _usable(name):
             groups.setdefault((d, key(name)), []).append(i)
     out = list(cases)
@@ -98,7 +98,7 @@ def held_kinds(full: pd.DataFrame, rows: pd.DataFrame, entries: dict,
     if todo.any():
         i = full.index[todo]
         review = [json.dumps({"evidence": (entries.get(c) or {}).get("evidence") or []})
-                  if not d else "" for c, d in zip(full.loc[i, "case"], dept[i])]
+                  if not d else "" for c, d in zip(full.loc[i, "case"], dept[i], strict=False)]
         o = pd.DataFrame({"delegation": rows.loc[i, "delegation"],
                           "organisation_to_search": home[i].where(~dept[i],
                                                                   rows.loc[i, "Department"]),
@@ -114,7 +114,7 @@ def held_kinds(full: pd.DataFrame, rows: pd.DataFrame, entries: dict,
 
 
 def _set(full, index, kind, method, rule="", confidence="low", url="", quote="") -> None:
-    for col, v in zip(KIND_COLS, (kind, method, rule, confidence, url, quote)):
+    for col, v in zip(KIND_COLS, (kind, method, rule, confidence, url, quote), strict=False):
         full.loc[index, col] = v
     full.loc[index, "kind_counted"] = kind
     full.loc[index, "kind_counted_from"] = method

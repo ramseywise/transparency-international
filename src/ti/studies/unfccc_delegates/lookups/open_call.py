@@ -64,11 +64,11 @@ def apply(d: pd.DataFrame, first: dict, second: dict, held: set[str]) -> pd.Data
         d.loc[g.index, "new_lookup_check"] = r.get("check", "")
         d.loc[g.index, "energy_category_proposed"] = [
             L.reread(*t) for t in zip(g.energy_category_proposed, g.business_sector, g.fossil_result,
-                                      d.new_lookup_fossil[g.index], d.new_lookup_check[g.index])]
+                                      d.new_lookup_fossil[g.index], d.new_lookup_check[g.index], strict=False)]
     b = d.kind == L.BIZ
     d.loc[b, "energy_category_proposed"] = [
         L.approved(*t) for t in zip(d.energy_category_proposed[b], d.key[b], d.new_lookup_fossil[b],
-                                    d.new_lookup_check[b])]
+                                    d.new_lookup_check[b], strict=False)]
     return d
 
 

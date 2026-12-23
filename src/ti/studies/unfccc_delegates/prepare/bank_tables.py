@@ -86,7 +86,7 @@ def read_tables(pdf_path: Path = PDF) -> tuple[list[dict], list[dict]]:
                     if "rank" in first.lower():
                         continue
                     numbers = [parse_number(c) for c in cells[2:10]]
-                    record = dict(zip(FIELDS[3:11], numbers))
+                    record = dict(zip(FIELDS[3:11], numbers, strict=False))
                     record.update(sector=SECTORS[sector], source_id=SOURCE_ID, page=page_no)
                     if first.lower().startswith("grand total"):
                         totals.append(record)

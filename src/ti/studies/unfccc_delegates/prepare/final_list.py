@@ -27,6 +27,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 from ti.studies.unfccc_delegates.prepare.clean import (
     COUNTRY_ALIASES,
@@ -117,7 +118,7 @@ def load_provisional() -> pd.DataFrame:
     sys.argv = ["x"]
     with contextlib.redirect_stdout(io.StringIO()):
         d = runpy.run_path("outputs/paper/figures_v18.py")["d"]
-    dp = pd.read_parquet("data/processed/delegates.parquet")
+    dp = pd.read_parquet(tables.CLEANED)
     dp["badge"] = dp.badge_type.replace({"Party overflow": "overflow"})
     d = d.merge(dp[["badge", "sheet_row", "person_key", "org_id", "org_canonical_name"]], on=["badge", "sheet_row"], how="left")
     return d
@@ -131,14 +132,14 @@ def main() -> None:
     f = add_row_ids(load_party_sheets(FINAL), RAW_COLUMNS)
     for col, new in {"Nominated by": "nominated_by_clean", "Home organization": "home_org_clean"}.items():
         f[new] = clean_series_steps(f[col])["final"]
-    f["person_key"] = [person_key(n, c) for n, c in zip(f["Name"], f["nominated_by_clean"])]
+    f["person_key"] = [person_key(n, c) for n, c in zip(f["Name"], f["nominated_by_clean"], strict=False)]
     party = set(f.loc[f.badge_type == "Party", "person_key"].dropna())
     f["dup_on_party_badge"] = (f.badge_type == "Party overflow") & f.person_key.isin(party)
     f["counted_once"] = ~f.dup_on_party_badge
     ckeys = {normalise_org_name(x, strip_legal=False) for x in set(f["Nominated by"].dropna()) | set(COUNTRY_ALIASES)}
-    f["no_org_reason"] = [no_org_reason(c, r, ckeys) for c, r in zip(f.home_org_clean, f["Home organization"])]
+    f["no_org_reason"] = [no_org_reason(c, r, ckeys) for c, r in zip(f.home_org_clean, f["Home organization"], strict=False)]
     org = f["Home organization"].fillna("").astype(str)
-    f["k"] = [OP.key(a, o) for a, o in zip(f.nominated_by_clean, org)]
+    f["k"] = [OP.key(a, o) for a, o in zip(f.nominated_by_clean, org, strict=False)]
     f["loose"] = [loose(o) for o in org]
     f["pk_k"] = f.person_key.fillna("") + "|" + f.k
 
@@ -186,7 +187,7 @@ def main() -> None:
     matched = f.kind != ""
     f["matched_entity"] = f.matched_entity_search.where(f.matched_entity_search != "", f.org_canonical_name)
     f.loc[~matched, "matched_entity"] = ""
-    f["energy_category_proposed"] = [proposed(e, e9, s) if e else "" for e, e9, s in zip(f.energy, f.energy9, f.sector)]
+    f["energy_category_proposed"] = [proposed(e, e9, s) if e else "" for e, e9, s in zip(f.energy, f.energy9, f.sector, strict=False)]
     f.loc[f.kind != BIZ, "energy_category_proposed"] = ""
     tie = f.energy.astype(str).str.contains("tier", case=False)
     has_url = (f.fossil_source_url != "") | (f.tier_source_url != "")
@@ -204,14 +205,14 @@ def main() -> None:
             if not {"Nominated by", "Name", "Home organization"} <= set(t.columns):
                 continue
             t = t.fillna("")
-            past.append(pd.DataFrame({"nk": [name_key(a, b) for a, b in zip(t.Name, t["Nominated by"])],
+            past.append(pd.DataFrame({"nk": [name_key(a, b) for a, b in zip(t.Name, t["Nominated by"], strict=False)],
                                       "org": t["Home organization"].str.strip(), "cop": cop, "sheet": sh}))
     past = pd.concat(past)
     past_all = past[past.nk.str.split("|").str[0] != ""]
     past = past_all[~past_all.org.map(N.is_placeholder) & (past_all.org != "")]
     repeated = set(map(tuple, past_all.groupby(["cop", "nk"]).size().loc[lambda s: s > 1].index))
     by = {k: g.sort_values("cop", ascending=False) for k, g in past.groupby("nk")}
-    f["nk"] = [name_key(a, b) for a, b in zip(f.Name.fillna(""), f["Nominated by"].fillna(""))]
+    f["nk"] = [name_key(a, b) for a, b in zip(f.Name.fillna(""), f["Nominated by"].fillna(""), strict=False)]
     attended = past_all.groupby("nk").cop.agg(lambda s: " ".join(str(c) for c in sorted(set(s))))
     f["earlier_cops_same_name_and_party"] = f.nk.map(attended).fillna("")
     cols = {c: [] for c in ["earlier_organisation", "earlier_cop", "earlier_years", "earlier_agree", "earlier_confidence",
@@ -236,7 +237,7 @@ def main() -> None:
     for c, v in cols.items():
         f[c] = v
     # what the earlier organisation would be labelled, if the same delegation used it on the provisional list
-    ek = [OP.key(a, o) if o else "" for a, o in zip(f.nominated_by_clean, f.earlier_organisation)]
+    ek = [OP.key(a, o) if o else "" for a, o in zip(f.nominated_by_clean, f.earlier_organisation, strict=False)]
     f["kind_if_earlier_organisation"] = [k_tab.kind.get(k, "") if k and k_n.get(k, 0) == 1 else "" for k in ek]
     f["energy_if_earlier_organisation"] = [k_tab.energy.get(k, "") if k and k_n.get(k, 0) == 1 else "" for k in ek]
     f.loc[f.kind_if_earlier_organisation != BIZ, "energy_if_earlier_organisation"] = ""
@@ -253,7 +254,7 @@ def main() -> None:
         "energy_if_earlier_organisation"]
     out = f[order].rename(columns={"energy": "energy_category", "prov_Home organization": "organisation_on_provisional_list",
                                    "sector": "business_sector", "tier": "fossil_tier"})
-    out.to_csv("data/processed/delegates_working.csv", index=False, encoding="utf-8-sig")
+    out.to_csv(tables.WORKING, index=False, encoding="utf-8-sig")
 
     # ---- summary tables (counts only) ---------------------------------------------------------------------------------
     def vc(s, name):

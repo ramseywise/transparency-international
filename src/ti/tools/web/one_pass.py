@@ -19,9 +19,9 @@ from __future__ import annotations
 
 import json
 import subprocess
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable
 
 from ti.tools.web.pages import NOT_ON_PAGE, NOT_OPENED, ON_PAGE  # noqa: F401  (one vocabulary)
 

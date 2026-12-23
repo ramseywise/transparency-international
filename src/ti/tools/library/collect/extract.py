@@ -279,10 +279,10 @@ def _order_blocks(blocks: list[tuple], width: float) -> list[tuple]:
         return "full"
 
     sides = [side(b) for b in blocks]
-    words = lambda want: sum(len(b[4].split()) for b, s in zip(blocks, sides) if s == want)
+    words = lambda want: sum(len(b[4].split()) for b, s in zip(blocks, sides, strict=False) if s == want)
     if min(words("left"), words("right")) < 40:  # not a two-column page
         return sorted(blocks, key=lambda b: (round(b[1]), b[0]))
-    top_down = sorted(zip(blocks, sides), key=lambda bs: (round(bs[0][1]), bs[0][0]))
+    top_down = sorted(zip(blocks, sides, strict=False), key=lambda bs: (round(bs[0][1]), bs[0][0]))
     out, band = [], []
 
     def flush():
@@ -327,7 +327,7 @@ def _page_blocks(page) -> list[tuple]:
             text = piece["text"].strip("\n")
             if not text.strip():
                 continue
-            xs0, ys0, xs1, ys1 = zip(*piece["boxes"])
+            xs0, ys0, xs1, ys1 = zip(*piece["boxes"], strict=False)
             box = b["bbox"] if len(pieces) == 1 else (min(xs0), min(ys0), max(xs1), max(ys1))
             blocks.append((*box, text))
     return _order_blocks(blocks, page.rect.width)
@@ -386,7 +386,7 @@ def extract_pdf(path: str | Path, url: str | None = None, source_id: str | None 
     furniture = {t for t, c in seen.items() if c >= max(4, pdf.page_count // 5)}
 
     pages, links = [], []
-    for i, (page, blocks) in enumerate(zip(pdf, raw_pages), start=1):
+    for i, (page, blocks) in enumerate(zip(pdf, raw_pages, strict=False), start=1):
         kept = []
         for b in blocks:
             text = _join_lines(b[4], fix)

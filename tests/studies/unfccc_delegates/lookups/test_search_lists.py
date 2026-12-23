@@ -23,9 +23,9 @@ def test_each_delegate_goes_to_one_list():
         row(7, kind_final="business_and_commercial", **{"Home organization": "Firm"}),
         row(9, status="done", kind_final="public_sector", next_step=NB.PERSON_STEP),
         row(8, counted_once="False", status="needs work: 5 needs person search")]))
-    assert dict(zip(p.sheet_row, p.group)) == {"1": S.G_MOVED, "3": S.G_NEW, "4": S.G_DONE,
+    assert dict(zip(p.sheet_row, p.group, strict=False)) == {"1": S.G_MOVED, "3": S.G_NEW, "4": S.G_DONE,
                                                 "9": S.G_ROLE}
-    assert dict(zip(o.sheet_row, o.organisation_to_search)) == {"2": "Example Body", "6": "Dept Body"}
+    assert dict(zip(o.sheet_row, o.organisation_to_search, strict=False)) == {"2": "Example Body", "6": "Dept Body"}
 
 
 def test_a_chamber_of_commerce_stays_an_organisation():

@@ -21,8 +21,8 @@ if not path or not os.path.exists(path):
     sys.exit(0)
 
 parts = os.path.abspath(path).split(os.sep)
-study_raw = ("data", "raw") in zip(parts, parts[1:])
-library_raw = any(b == "raw" and (a == "literature" or a.endswith("-literature")) for a, b in zip(parts, parts[1:]))
+study_raw = ("data", "raw") in zip(parts, parts[1:], strict=False)
+library_raw = any(b == "raw" and (a == "literature" or a.endswith("-literature")) for a, b in zip(parts, parts[1:], strict=False))
 if study_raw or library_raw:
     print(
         f"Blocked: {path} is a raw file and must not be changed. "

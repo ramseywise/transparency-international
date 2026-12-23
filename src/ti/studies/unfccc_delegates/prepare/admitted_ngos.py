@@ -25,10 +25,11 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from pathlib import Path
 
-RAW = Path("data/raw/unfccc-admitted-ngos-2026-11-25.json")
-OUT = Path("data/processed/admitted_ngos.csv")
+from ti.studies.unfccc_delegates import tables
+
+RAW = tables.RAW.parent / "unfccc-admitted-ngos-2026-11-25.json"
+OUT = tables.ADMITTED
 
 # feed column -> CSV column, in the order requested
 COLUMNS = {
@@ -66,7 +67,7 @@ def decode(reply: dict) -> list[dict]:
             current.append(value)
         if next(sent, None) is not None:
             raise ValueError(f"row {len(rows) + 1} has more values than columns")
-        rows.append(dict(zip(names, current)))
+        rows.append(dict(zip(names, current, strict=False)))
         previous = current
     return rows
 

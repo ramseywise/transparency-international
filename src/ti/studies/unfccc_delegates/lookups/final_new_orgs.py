@@ -32,10 +32,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 from ti.studies.unfccc_delegates.rules import name_rules as N
 
-DELEGATES = Path("data/processed/delegates_working.csv")
+DELEGATES = tables.WORKING
 TABLE = Path("outputs/final-list/new_organisations_rules.csv")
 BATCH = 200
 BIZ = "business_and_commercial"
@@ -51,21 +52,21 @@ def new_rows(d: pd.DataFrame, delegation: pd.Series) -> pd.DataFrame:
 
 def rule_table(rows: pd.DataFrame) -> pd.DataFrame:
     """One line per look-up key: the name-rule kind beside the organisation, and why it is or is not queued."""
-    rows = rows.assign(key=[OP.key(a, o) for a, o in zip(rows.delegation, rows["Home organization"])],
+    rows = rows.assign(key=[OP.key(a, o) for a, o in zip(rows.delegation, rows["Home organization"], strict=False)],
                        once=rows.counted_once.astype(str).str.lower().eq("true"))
     g = rows.groupby("key", sort=False)
     t = pd.DataFrame({"delegation": g.delegation.first(),
                       "organisation": g["Home organization"].agg(lambda s: s.value_counts().index[0]),
                       "delegates_counted_once": g.once.sum().astype(int)}).reset_index()
-    kinds = [N.kind(o, d) for o, d in zip(t.organisation, t.delegation)]
+    kinds = [N.kind(o, d) for o, d in zip(t.organisation, t.delegation, strict=False)]
     t["kind_by_name_rule"] = [k for k, _ in kinds]
     t["name_rule"] = [r for _, r in kinds]
     t["name_rule_confidence"] = [N.confidence(r, o) if k not in ("", "unknown") else ""
-                                 for (k, r), o in zip(kinds, t.organisation)]
+                                 for (k, r), o in zip(kinds, t.organisation, strict=False)]
     t["energy_remit_in_name"] = ["yes" if N.energy_remit(o) else "" for o in t.organisation]
     t["not_a_body"] = [("placeholder" if N.is_placeholder(o) else "place" if N.is_place(o, d) else
                         "role description" if N.is_role_description(o) else "")
-                       for o, d in zip(t.organisation, t.delegation)]
+                       for o, d in zip(t.organisation, t.delegation, strict=False)]
     t["search"] = [why_search(r) for r in t.itertuples()]
     return t.sort_values(["search", "delegates_counted_once"], ascending=[True, False]).reset_index(drop=True)
 

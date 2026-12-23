@@ -223,7 +223,7 @@ def infer(df: pd.DataFrame) -> pd.DataFrame:
     dele = df["delegation"] if "delegation" in df else [""] * len(df)
     rel = df["Relation"] if "Relation" in df else [""] * len(df)
     rows = [infer_row(t, d, x, r) for t, d, x, r in
-            zip(df["Functional title"], df["Department"], dele, rel)]
+            zip(df["Functional title"], df["Department"], dele, rel, strict=False)]
     return pd.concat([df, pd.DataFrame(rows, index=df.index, columns=list(ROLE_COLS))], axis=1)
 
 

@@ -66,9 +66,9 @@ def classify(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd
     reads, ruled, out = rd.get("kinds", {}), rd.get("ruled", {}), []
     stored: dict = {}
     keys = (o["delegation"] + "|" + o["organisation_to_search"].map(N.norm)).tolist()
-    for k, r in zip(keys, o["review_json"]):
+    for k, r in zip(keys, o["review_json"], strict=False):
         stored.setdefault(k, set()).update(quotes(r))
-    for k, name, dl in zip(keys, o["organisation_to_search"], o["delegation"]):
+    for k, name, dl in zip(keys, o["organisation_to_search"], o["delegation"], strict=False):
         e = ("",) * 6
         kind, rid = N.kind(name, dl)[:2]
         x = reads.get(k)
@@ -86,12 +86,12 @@ def classify(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd
         out.append(e)
     res = pd.DataFrame(out, index=o.index, columns=COLS)
     known: dict = {}
-    for name, kind in [*zip(final["Home organization"], final["kind_final"]),
-                       *zip(o["organisation_to_search"], res["kind"])]:
+    for name, kind in [*zip(final["Home organization"], final["kind_final"], strict=False),
+                       *zip(o["organisation_to_search"], res["kind"], strict=False)]:
         if kind and kind != "unknown":
             known.setdefault(same(name), set()).add(kind)
     never = set(rd.get("never_same_name", []))
-    for i, k, name in zip(o.index, keys, o["organisation_to_search"]):
+    for i, k, name in zip(o.index, keys, o["organisation_to_search"], strict=False):
         s = same(name)
         if not res.at[i, "kind"] and k not in held and len(s) > 4 and s not in never \
                 and len(known.get(s, ())) == 1:
@@ -104,13 +104,13 @@ def links(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd.Da
     rd = load() if rd is None else rd
     ren, cand = rd.get("renewable", {}), rd.get("candidates", {})
     other: dict = {}
-    for name, f, r in zip(final["Home organization"], final["fossil_final"], final["renewable_final"]):
+    for name, f, r in zip(final["Home organization"], final["fossil_final"], final["renewable_final"], strict=False):
         for label, v, ok in (("fossil", f, f not in ("", "unknown")),
                              ("renewable", r, r.startswith("renewables named"))):
             if ok and len(same(name)) > 4:
                 other.setdefault(same(name), set()).add(f"{label}: {v}")
     rows = []
-    for name, dl, kind in zip(o["organisation_to_search"], o["delegation"], o["kind"]):
+    for name, dl, kind in zip(o["organisation_to_search"], o["delegation"], o["kind"], strict=False):
         k, x = f"{dl}|{N.norm(name)}", ren.get(f"{dl}|{N.norm(name)}")
         c = [cand[k]] if k in cand else []
         c += [f"same name elsewhere in the final table, {v}" for v in sorted(other.get(same(name), ()))]

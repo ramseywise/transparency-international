@@ -93,7 +93,7 @@ def split(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         group=group[group.ne("")], kind_so_far=d["kind_final"])
     done = PS.searched()
     p["already_person_searched"] = ["yes" if (b, int(r)) in done or (b, r) in done else "no"
-                                    for b, r in zip(p["badge"], p["sheet_row"])]
+                                    for b, r in zip(p["badge"], p["sheet_row"], strict=False)]
     useful = p[["Functional title", "Department", "Home organization"]].apply(
         lambda c: c.str.strip().str.len().gt(2)).sum(axis=1)
     p = p.assign(extra_fields_filled=useful).sort_values(
@@ -174,7 +174,7 @@ def fossil_queue(orgs: pd.DataFrame, o: pd.DataFrame, table: pd.DataFrame,
     """(queue, left out): one entry per business needing a look-up, largest first. The key is a
     (delegation, spelling) the organisation table holds, so one_pass can save the reply; the other
     spellings' keys are kept in also_keys, to carry the result across later."""
-    have = {OP.key(a, b) for a, b in zip(table["delegation"], table["organisation"])}
+    have = {OP.key(a, b) for a, b in zip(table["delegation"], table["organisation"], strict=False)}
     queue, out = [], {"bank": [], "held": [], "already looked up": [], "not in the table": []}
     need = orgs[orgs["fossil_renewable_lookup_needed"].eq("yes")]
     for r in need.sort_values(["delegates", "organisation"], ascending=[False, True]).to_dict("records"):
