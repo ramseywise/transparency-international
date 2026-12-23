@@ -138,7 +138,10 @@ def search_research(query: str, study: str | None = None, limit: int = 10) -> di
 
 @mcp.tool(annotations=READ_ONLY)
 def search_literature(
-    query: str, k: int = 8, source_id: str | None = None, library: str | None = None,
+    query: str,
+    k: int = 8,
+    source_id: str | None = None,
+    library: str | None = None,
 ) -> dict:
     """Search the text of the sources in a study's library, by keyword and meaning.
 

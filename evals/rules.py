@@ -7,6 +7,7 @@ rules see only the name. Two measures:
 Agreement, not accuracy: UNFCCC's groupings are not the codebook's kinds (a public university sits in "Research
 and independent"). A fall in either figure after a rule change is the signal to look.
 """
+
 from collections import Counter
 
 import pandas as pd
@@ -18,12 +19,22 @@ from ti.studies.unfccc_delegates.rules import name_rules
 
 def score(admitted: pd.DataFrame) -> dict:
     kinds = [name_rules.kind(n)[0] for n in admitted.official_name]
-    civil = [k for k, g in zip(kinds, admitted.constituency, strict=True) if g not in NOT_CIVIL and k]
-    business = [k for k, g in zip(kinds, admitted.constituency, strict=True) if g == "Business and Industry" and k]
-    return {"names": len(kinds), "given_a_kind": sum(bool(k) for k in kinds),
-            "civil_constituency_given_a_kind": len(civil), "of_those_civil_society": Counter(civil)[CIVIL],
-            "business_constituency_given_a_kind": len(business),
-            "of_those_by_kind": dict(Counter(business).most_common())}
+    civil = [
+        k for k, g in zip(kinds, admitted.constituency, strict=True) if g not in NOT_CIVIL and k
+    ]
+    business = [
+        k
+        for k, g in zip(kinds, admitted.constituency, strict=True)
+        if g == "Business and Industry" and k
+    ]
+    return {
+        "names": len(kinds),
+        "given_a_kind": sum(bool(k) for k in kinds),
+        "civil_constituency_given_a_kind": len(civil),
+        "of_those_civil_society": Counter(civil)[CIVIL],
+        "business_constituency_given_a_kind": len(business),
+        "of_those_by_kind": dict(Counter(business).most_common()),
+    }
 
 
 def run() -> dict:

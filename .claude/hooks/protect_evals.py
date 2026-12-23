@@ -5,7 +5,9 @@ the reach of an agent under test.
 Runs before Edit, Write and NotebookEdit. When the call comes from a subagent
 (the hook input then carries "agent_id"), it blocks any change to, or new file in,
 the run-evals skill (.claude/skills/run-evals/): cases/, scripts/score.py,
-scripts/fingerprint.py, scripts/fingerprints.json, and any expected.json. The main
+scripts/fingerprint.py, scripts/fingerprints.json, and any expected.json. It also blocks
+tests/fixtures/search-questions.json, the frozen library-search benchmark (a new
+question set goes in a new file). The main
 session is not blocked: it changes a case on purpose and then re-fingerprints
 (.claude/skills/run-evals/reference/spec.md).
 
@@ -29,6 +31,13 @@ if not path:
     sys.exit(0)
 
 parts = os.path.abspath(path).split(os.sep)
+if parts[-3:] == ["tests", "fixtures", "search-questions.json"]:
+    print(
+        f"Blocked: {path} is the frozen library-search benchmark (v1). An agent cannot "
+        "change it. Put new questions in a new file and report what you wanted to change.",
+        file=sys.stderr,
+    )
+    sys.exit(2)
 skill = [i for i in range(1, len(parts)) if parts[i - 1 : i + 1] == ["skills", "run-evals"]]
 if not skill:
     sys.exit(0)

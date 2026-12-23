@@ -20,21 +20,40 @@ from ti.tools.library.collect.fetch import normalise_url, redact_url
 DOWNLOAD_EXT = (".pdf", ".xlsx", ".xls", ".csv", ".docx", ".doc", ".zip", ".pptx")
 DOWNLOAD_HOSTS = {"files.transparencycdn.org"}
 SHARE_PATTERNS = (
-    "facebook.com/sharer", "twitter.com/intent", "x.com/intent", "twitter.com/share",
-    "api.whatsapp.com", "wa.me/", "linkedin.com/share", "linkedin.com/sharing",
-    "t.me/share", "bsky.app/intent",
+    "facebook.com/sharer",
+    "twitter.com/intent",
+    "x.com/intent",
+    "twitter.com/share",
+    "api.whatsapp.com",
+    "wa.me/",
+    "linkedin.com/share",
+    "linkedin.com/sharing",
+    "t.me/share",
+    "bsky.app/intent",
 )
 SOCIAL_HOSTS = {
-    "facebook.com", "twitter.com", "x.com", "instagram.com", "linkedin.com", "youtube.com",
-    "tiktok.com", "bsky.app", "threads.net", "threads.com",
+    "facebook.com",
+    "twitter.com",
+    "x.com",
+    "instagram.com",
+    "linkedin.com",
+    "youtube.com",
+    "tiktok.com",
+    "bsky.app",
+    "threads.net",
+    "threads.com",
 }
 # Page furniture removed before reading. Generic first, then site-specific.
 DROP_TAGS = ["script", "style", "noscript", "nav", "header", "footer", "form", "svg", "button"]
 DROP_SELECTORS = [
     "article.bg-light-grey-300",  # transparency.org: related-article cards
-    "div.taxonomies",             # transparency.org: tag lists
-    "div.no-llm",                 # transparency.org: video embed block
-    "[class*=share]", "[class*=social]", "[class*=newsletter]", "[class*=cookie]", "[class*=breadcrumb]",
+    "div.taxonomies",  # transparency.org: tag lists
+    "div.no-llm",  # transparency.org: video embed block
+    "[class*=share]",
+    "[class*=social]",
+    "[class*=newsletter]",
+    "[class*=cookie]",
+    "[class*=breadcrumb]",
 ]
 TEXT_TAGS = ["p", "li", "blockquote", "td", "th", "figcaption"]
 
@@ -77,7 +96,13 @@ def _ld_json(soup: BeautifulSoup) -> dict:
             data = json.loads(tag.string or "")
         except (ValueError, TypeError):
             continue
-        items = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        items = (
+            data
+            if isinstance(data, list)
+            else data.get("@graph", [data])
+            if isinstance(data, dict)
+            else []
+        )
         for item in items:
             if not isinstance(item, dict):
                 continue
@@ -106,11 +131,15 @@ def extract_html(html: str | bytes, url: str, source_id: str | None = None) -> d
     canonical_url = canonical["href"] if canonical and canonical.get("href") else redact_url(url)
     h1 = soup.find("h1")
     title = (
-        (_clean(h1.get_text()) if h1 else "") or ld.get("headline") or _meta(soup, "og:title")
+        (_clean(h1.get_text()) if h1 else "")
+        or ld.get("headline")
+        or _meta(soup, "og:title")
         or _clean(soup.title.string if soup.title and soup.title.string else "")
     )
     authors = ld.get("author") or [_meta(soup, "author")]
-    published = ld.get("datePublished") or _meta(soup, "article:published_time", "date", "citation_publication_date")
+    published = ld.get("datePublished") or _meta(
+        soup, "article:published_time", "date", "citation_publication_date"
+    )
     doc = {
         "id": source_id,
         "kind": "html",
@@ -156,11 +185,14 @@ def extract_html(html: str | bytes, url: str, source_id: str | None = None) -> d
         if el.name == "iframe":
             src = el.get("src") or el.get("data-src")
             if src:
-                figures.append({
-                    "src": urljoin(url, src), "title": el.get("title"),
-                    "section": sections[-1]["heading"],
-                    "note": "embedded chart or media; its data is not in the page text",
-                })
+                figures.append(
+                    {
+                        "src": urljoin(url, src),
+                        "title": el.get("title"),
+                        "section": sections[-1]["heading"],
+                        "note": "embedded chart or media; its data is not in the page text",
+                    }
+                )
             continue
         if el.find(text_tags):
             continue  # a container of smaller text blocks
@@ -176,11 +208,17 @@ def extract_html(html: str | bytes, url: str, source_id: str | None = None) -> d
             kind = classify_link(href, url)
             if kind == "boilerplate":
                 continue
-            links.append({
-                "url": normalise_url(href), "host": _host(href), "kind": kind,
-                "anchor": _clean(a.get_text()), "paragraph": n,
-                "section": sections[-1]["heading"], "context": text[:600],
-            })
+            links.append(
+                {
+                    "url": normalise_url(href),
+                    "host": _host(href),
+                    "kind": kind,
+                    "anchor": _clean(a.get_text()),
+                    "paragraph": n,
+                    "section": sections[-1]["heading"],
+                    "context": text[:600],
+                }
+            )
 
     # Links that stand beside the text rather than in it, e.g. a call-out box
     # with a title and a "read more" arrow. The box's own text is the context.
@@ -195,12 +233,17 @@ def extract_html(html: str | bytes, url: str, source_id: str | None = None) -> d
         seen.add(normalise_url(href))
         box = a.find_parent(["div", "aside", "section", "figure"]) or a
         heading = a.find_previous(["h2", "h3", "h4"])
-        links.append({
-            "url": normalise_url(href), "host": _host(href), "kind": kind,
-            "anchor": _clean(a.get_text()), "paragraph": None,
-            "section": _clean(heading.get_text()) if heading else None,
-            "context": _clean(box.get_text(" "))[:600],
-        })
+        links.append(
+            {
+                "url": normalise_url(href),
+                "host": _host(href),
+                "kind": kind,
+                "anchor": _clean(a.get_text()),
+                "paragraph": None,
+                "section": _clean(heading.get_text()) if heading else None,
+                "context": _clean(box.get_text(" "))[:600],
+            }
+        )
 
     doc["sections"] = [s for s in sections if s["paragraphs"] or s["heading"]]
     doc["links"] = links
@@ -217,8 +260,28 @@ def extract_html(html: str | bytes, url: str, source_id: str | None = None) -> d
 
 # Prefixes that are normally written with a hyphen before the word they modify.
 HYPHEN_PREFIXES = {
-    "non", "pre", "post", "sub", "mid", "anti", "co", "self", "semi", "multi", "inter", "intra",
-    "pro", "quasi", "cross", "ex", "vice", "well", "long", "short", "high", "low",
+    "non",
+    "pre",
+    "post",
+    "sub",
+    "mid",
+    "anti",
+    "co",
+    "self",
+    "semi",
+    "multi",
+    "inter",
+    "intra",
+    "pro",
+    "quasi",
+    "cross",
+    "ex",
+    "vice",
+    "well",
+    "long",
+    "short",
+    "high",
+    "low",
 }
 BULLETS = "•▪◦●■‣∙"
 _WORD = r"[^\W\d_]+"
@@ -258,7 +321,11 @@ def _join_lines(text: str, fix=None) -> str:
     # Letter-spaced headings ("T A B L E   O F") stored as single letters.
     text = re.sub(
         r"(?<!\S)(?:\S ){3,}\S(?!\S)",
-        lambda m: m.group(0).replace(" ", "") if all(len(t) == 1 for t in m.group(0).split(" ")) else m.group(0),
+        lambda m: (
+            m.group(0).replace(" ", "")
+            if all(len(t) == 1 for t in m.group(0).split(" "))
+            else m.group(0)
+        ),
         text,
     )
     return _clean(text)
@@ -279,7 +346,10 @@ def _order_blocks(blocks: list[tuple], width: float) -> list[tuple]:
         return "full"
 
     sides = [side(b) for b in blocks]
-    words = lambda want: sum(len(b[4].split()) for b, s in zip(blocks, sides, strict=False) if s == want)
+
+    def words(want):
+        return sum(len(b[4].split()) for b, s in zip(blocks, sides, strict=False) if s == want)
+
     if min(words("left"), words("right")) < 40:  # not a two-column page
         return sorted(blocks, key=lambda b: (round(b[1]), b[0]))
     top_down = sorted(zip(blocks, sides, strict=False), key=lambda bs: (round(bs[0][1]), bs[0][0]))
@@ -339,9 +409,12 @@ def _merge_broken_paragraphs(kept: list[dict]) -> list[dict]:
     out: list[dict] = []
     for k in kept:
         prev = out[-1] if out else None
-        if (prev and prev["text"][-1:].isalnum() or prev and prev["text"][-1:] == ",") \
-                and k["text"][:1].islower() and len(prev["text"].split()) >= 8 \
-                and prev["text"][:1] not in BULLETS + "0123456789":
+        if (
+            (prev and prev["text"][-1:].isalnum() or prev and prev["text"][-1:] == ",")
+            and k["text"][:1].islower()
+            and len(prev["text"].split()) >= 8
+            and prev["text"][:1] not in BULLETS + "0123456789"
+        ):
             x0, y0, x1, y1 = prev["bbox"]
             a0, b0, a1, b1 = k["bbox"]
             prev["text"] += " " + k["text"]
@@ -406,10 +479,16 @@ def extract_pdf(path: str | Path, url: str | None = None, source_id: str | None 
             kind = classify_link(uri, url or "https://invalid.example/")
             if kind == "boilerplate":
                 continue
-            links.append({
-                "url": normalise_url(uri), "host": _host(uri), "kind": kind,
-                "anchor": _join_lines(page.get_textbox(rect), fix), "page": i, "context": context[:600],
-            })
+            links.append(
+                {
+                    "url": normalise_url(uri),
+                    "host": _host(uri),
+                    "kind": kind,
+                    "anchor": _join_lines(page.get_textbox(rect), fix),
+                    "page": i,
+                    "context": context[:600],
+                }
+            )
 
     # A wrapped link is several rectangles with one address: keep one per page.
     unique, seen_links = [], set()
@@ -434,7 +513,9 @@ def extract_pdf(path: str | Path, url: str | None = None, source_id: str | None 
         "pages": pages,
         "links": unique,
         "counts": {
-            "pages": pdf.page_count, "words": words, "links": len(unique),
+            "pages": pdf.page_count,
+            "words": words,
+            "links": len(unique),
             "links_by_kind": dict(Counter(l["kind"] for l in unique)),
             "tables": sum(len(p["tables"]) for p in pages),
             "pages_without_text": [p["page"] for p in pages if not p["blocks"]],

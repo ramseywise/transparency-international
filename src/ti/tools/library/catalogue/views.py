@@ -130,7 +130,11 @@ def sort(root: Path | str = "literature") -> dict:
             for d in (root / kind).iterdir():
                 if d.is_dir() and not any(d.iterdir()):
                     d.rmdir()
-    return {"moved": dict(sorted(counts.items())), "file_missing": missing, "not_moved_target_exists": blocked}
+    return {
+        "moved": dict(sorted(counts.items())),
+        "file_missing": missing,
+        "not_moved_target_exists": blocked,
+    }
 
 
 def _rewrite_log(root: Path, moved: dict[str, str]) -> None:
@@ -177,8 +181,10 @@ def build(root: Path | str = "literature") -> dict:
             listed.setdefault(topic, {}).setdefault(state, []).append(row)
     kinds = source_kinds(listed)
     _catalogue(root, listed, kinds)
-    return res | {"catalogue": {t: {k: len(v) for k, v in s.items()} for t, s in sorted(listed.items())},
-                  "source_kind": kinds}
+    return res | {
+        "catalogue": {t: {k: len(v) for k, v in s.items()} for t, s in sorted(listed.items())},
+        "source_kind": kinds,
+    }
 
 
 STATES = [("read", "Read"), ("to-read", "To read"), ("no-file", "No file yet")]
@@ -188,9 +194,16 @@ STATES = [("read", "Read"), ("to-read", "To read"), ("no-file", "No file yet")]
 # "scholarly" is not "peer reviewed": a preprint or a working paper is scholarly too. Peer review
 # is counted from the ledger's own ``peer_reviewed`` field, and where that is empty it is
 # "not recorded", never inferred from the source type.
-SOURCE_KINDS = [("scholarly", "Scholarly"), ("ti", "TI publication"), ("report", "Other report (NGO, think tank)"),
-                ("official", "Official"), ("data", "Data"), ("news", "News"), ("other", "Other"),
-                (None, "Not recorded")]
+SOURCE_KINDS = [
+    ("scholarly", "Scholarly"),
+    ("ti", "TI publication"),
+    ("report", "Other report (NGO, think tank)"),
+    ("official", "Official"),
+    ("data", "Data"),
+    ("news", "News"),
+    ("other", "Other"),
+    (None, "Not recorded"),
+]
 PEER = [(True, "yes"), (False, "no"), (None, "not recorded")]
 
 
@@ -200,11 +213,18 @@ def source_kinds(listed: dict) -> dict:
     out = {}
     for topic, states in listed.items():
         rows = states.get("read", [])
-        kind = Counter(r.get("source_type") if r.get("source_type") in known else None for r in rows)
-        peer = Counter(r.get("peer_reviewed") if isinstance(r.get("peer_reviewed"), bool) else None for r in rows)
-        out[topic] = {"read": len(rows),
-                      "kind": {label: kind.get(k, 0) for k, label in SOURCE_KINDS},
-                      "peer_reviewed": {label: peer.get(k, 0) for k, label in PEER}}
+        kind = Counter(
+            r.get("source_type") if r.get("source_type") in known else None for r in rows
+        )
+        peer = Counter(
+            r.get("peer_reviewed") if isinstance(r.get("peer_reviewed"), bool) else None
+            for r in rows
+        )
+        out[topic] = {
+            "read": len(rows),
+            "kind": {label: kind.get(k, 0) for k, label in SOURCE_KINDS},
+            "peer_reviewed": {label: peer.get(k, 0) for k, label in PEER},
+        }
     return dict(sorted(out.items()))
 
 
@@ -215,34 +235,55 @@ def _cell(text) -> str:
 def _catalogue(root: Path, listed: dict, kinds: dict | None = None) -> Path:
     """Write ``processed/catalogue.md``: every screened-in source by topic and reading state."""
     topics = sorted(listed, key=lambda t: (t == UNSORTED, t))
-    L = ["# Library catalogue", "",
-         "Every source screened in, by topic and by how far it has got. Rebuilt from `ledger.jsonl` "
-         "by `rag export`; do not edit by hand. The topics are the study's questions, set out in "
-         "`search-log.md`. A source screened for two topics is listed under both; its file is in the "
-         "folder of the first. Files are in `raw/pdfs/<topic>/` and `raw/pages/<topic>/`.", "",
-         "- **Read**: has a reading record in `records/` (quotes, pages, claims).",
-         "- **To read**: the file is downloaded, no reading record yet.",
-         "- **No file yet**: not downloaded, usually because no open copy was found; "
-         "`open-access.md` lists where to look.", "",
-         "| Topic | Read | To read | No file yet |", "|---|---|---|---|"]
+    L = [
+        "# Library catalogue",
+        "",
+        "Every source screened in, by topic and by how far it has got. Rebuilt from `ledger.jsonl` "
+        "by `rag export`; do not edit by hand. The topics are the study's questions, set out in "
+        "`search-log.md`. A source screened for two topics is listed under both; its file is in the "
+        "folder of the first. Files are in `raw/pdfs/<topic>/` and `raw/pages/<topic>/`.",
+        "",
+        "- **Read**: has a reading record in `records/` (quotes, pages, claims).",
+        "- **To read**: the file is downloaded, no reading record yet.",
+        "- **No file yet**: not downloaded, usually because no open copy was found; "
+        "`open-access.md` lists where to look.",
+        "",
+        "| Topic | Read | To read | No file yet |",
+        "|---|---|---|---|",
+    ]
     for t in topics:
         L.append(f"| {t} | " + " | ".join(str(len(listed[t].get(k, []))) for k, _ in STATES) + " |")
     kinds = kinds if kinds is not None else source_kinds(listed)
-    L += ["", "## Kind of source read", "",
-          "The read sources of each topic by kind, as recorded in the ledger (`source_type`), and by whether "
-          "peer review is recorded (`peer_reviewed`). This is a separate question from how much has been read: "
-          "the table above. \"Scholarly\" includes preprints and working papers; it does not mean peer reviewed.", "",
-          "| Topic | Read | " + " | ".join(label for _, label in SOURCE_KINDS)
-          + " | Peer reviewed: " + " / ".join(label for _, label in PEER) + " |",
-          "|---|---|" + "---|" * len(SOURCE_KINDS) + "---|"]
+    L += [
+        "",
+        "## Kind of source read",
+        "",
+        "The read sources of each topic by kind, as recorded in the ledger (`source_type`), and by whether "
+        "peer review is recorded (`peer_reviewed`). This is a separate question from how much has been read: "
+        'the table above. "Scholarly" includes preprints and working papers; it does not mean peer reviewed.',
+        "",
+        "| Topic | Read | "
+        + " | ".join(label for _, label in SOURCE_KINDS)
+        + " | Peer reviewed: "
+        + " / ".join(label for _, label in PEER)
+        + " |",
+        "|---|---|" + "---|" * len(SOURCE_KINDS) + "---|",
+    ]
     for t in topics:
         k = kinds[t]
-        L.append(f"| {t} | {k['read']} | " + " | ".join(str(k["kind"][label]) for _, label in SOURCE_KINDS)
-                 + " | " + " / ".join(str(k["peer_reviewed"][label]) for _, label in PEER) + " |")
+        L.append(
+            f"| {t} | {k['read']} | "
+            + " | ".join(str(k["kind"][label]) for _, label in SOURCE_KINDS)
+            + " | "
+            + " / ".join(str(k["peer_reviewed"][label]) for _, label in PEER)
+            + " |"
+        )
     for t in topics:
         L += ["", f"## {t}"]
         for key, label in STATES:
-            rows = sorted(listed[t].get(key, []), key=lambda r: (_cell(r.get("title")) or r["id"]).lower())
+            rows = sorted(
+                listed[t].get(key, []), key=lambda r: (_cell(r.get("title")) or r["id"]).lower()
+            )
             if not rows:
                 continue
             L += ["", f"### {label} ({len(rows)})", "", "| Source | Year | Id |", "|---|---|---|"]

@@ -14,6 +14,7 @@ Fossil and renewable links are never set from a name, a sector or another delega
 renewable link is read from a stored quote; anything else is a candidate in its own column.
 READINGS also lists what stays open on purpose ("held", "open", "read_unknown", "not_a_body").
 """
+
 from __future__ import annotations
 
 import json
@@ -28,17 +29,29 @@ from ti.studies.unfccc_delegates.rules import name_rules as N
 ROOT = layout.STUDY
 READINGS = ROOT / "data" / "processed" / "unknown-kinds" / "readings.json"
 BUS, PUB, CIV = "business_and_commercial", "public_sector", "civil_society_and_other_non_state"
-PATTERNS = tuple((rid, k, re.compile(p)) for rid, k, p in (
-    ("U-BUS", BUS, r"limited sirketi|ltd\.? ?sti\b|\bsac$|\bcompany( -.*)?$|\bco\.?$|\bgroup of companies\b"
-     r"|\bentreprise$|\bgroupe$|^group\b|\bsolutions\b|\bservices$|\bcapital$|\btravel agency\b"
-     r"|\bphoto & video agency\b|\brestaurant\b|\bentertainment\b|\bhospitality$|\badvocates$"
-     r"|\barac kiralama\b"),
-    ("U-PUB", PUB, r"^assemblee? nationale?$|^commune\b|\bmunicipal chamber\b"),
-    ("U-CIV", CIV, r"\borgani[sz]ation( \([^)]*\))?$|\bdernegi\b")))
+PATTERNS = tuple(
+    (rid, k, re.compile(p))
+    for rid, k, p in (
+        (
+            "U-BUS",
+            BUS,
+            r"limited sirketi|ltd\.? ?sti\b|\bsac$|\bcompany( -.*)?$|\bco\.?$|\bgroup of companies\b"
+            r"|\bentreprise$|\bgroupe$|^group\b|\bsolutions\b|\bservices$|\bcapital$|\btravel agency\b"
+            r"|\bphoto & video agency\b|\brestaurant\b|\bentertainment\b|\bhospitality$|\badvocates$"
+            r"|\barac kiralama\b",
+        ),
+        ("U-PUB", PUB, r"^assemblee? nationale?$|^commune\b|\bmunicipal chamber\b"),
+        ("U-CIV", CIV, r"\borgani[sz]ation( \([^)]*\))?$|\bdernegi\b"),
+    )
+)
 COLS = ["kind", "kind_method", "kind_rule", "kind_confidence", "quote", "source_url"]
 M_RULING = "0 ruling on a codebook question"
-M_RULE, M_QUOTE, M_PATTERN, M_SAME = ("1 name rule", "2 stored quote, read by the assistant",
-                                      "3 name pattern (new)", "4 same name has one known kind")
+M_RULE, M_QUOTE, M_PATTERN, M_SAME = (
+    "1 name rule",
+    "2 stored quote, read by the assistant",
+    "3 name pattern (new)",
+    "4 same name has one known kind",
+)
 LAW = re.compile(r"\b(consult\w*|advisory|advocates|law|legal|attorneys|avocats?|abogados)\b")
 
 
@@ -56,7 +69,11 @@ def load(path: Path = READINGS) -> dict:
 
 def quotes(review: str) -> set:
     d = json.loads(review) if review else {}
-    return {(e.get("quote"), e.get("source_url")) for e in d.get("evidence") or [] if isinstance(e, dict)}
+    return {
+        (e.get("quote"), e.get("source_url"))
+        for e in d.get("evidence") or []
+        if isinstance(e, dict)
+    }
 
 
 def classify(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd.DataFrame:
@@ -86,15 +103,22 @@ def classify(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd
         out.append(e)
     res = pd.DataFrame(out, index=o.index, columns=COLS)
     known: dict = {}
-    for name, kind in [*zip(final["Home organization"], final["kind_final"], strict=False),
-                       *zip(o["organisation_to_search"], res["kind"], strict=False)]:
+    for name, kind in [
+        *zip(final["Home organization"], final["kind_final"], strict=False),
+        *zip(o["organisation_to_search"], res["kind"], strict=False),
+    ]:
         if kind and kind != "unknown":
             known.setdefault(same(name), set()).add(kind)
     never = set(rd.get("never_same_name", []))
     for i, k, name in zip(o.index, keys, o["organisation_to_search"], strict=False):
         s = same(name)
-        if not res.at[i, "kind"] and k not in held and len(s) > 4 and s not in never \
-                and len(known.get(s, ())) == 1:
+        if (
+            not res.at[i, "kind"]
+            and k not in held
+            and len(s) > 4
+            and s not in never
+            and len(known.get(s, ())) == 1
+        ):
             res.loc[i, COLS[:4]] = [next(iter(known[s])), M_SAME, "", "low"]
     return res
 
@@ -104,19 +128,32 @@ def links(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd.Da
     rd = load() if rd is None else rd
     ren, cand = rd.get("renewable", {}), rd.get("candidates", {})
     other: dict = {}
-    for name, f, r in zip(final["Home organization"], final["fossil_final"], final["renewable_final"], strict=False):
-        for label, v, ok in (("fossil", f, f not in ("", "unknown")),
-                             ("renewable", r, r.startswith("renewables named"))):
+    for name, f, r in zip(
+        final["Home organization"], final["fossil_final"], final["renewable_final"], strict=False
+    ):
+        for label, v, ok in (
+            ("fossil", f, f not in ("", "unknown")),
+            ("renewable", r, r.startswith("renewables named")),
+        ):
             if ok and len(same(name)) > 4:
                 other.setdefault(same(name), set()).add(f"{label}: {v}")
     rows = []
-    for name, dl, kind in zip(o["organisation_to_search"], o["delegation"], o["kind"], strict=False):
+    for name, dl, kind in zip(
+        o["organisation_to_search"], o["delegation"], o["kind"], strict=False
+    ):
         k, x = f"{dl}|{N.norm(name)}", ren.get(f"{dl}|{N.norm(name)}")
         c = [cand[k]] if k in cand else []
-        c += [f"same name elsewhere in the final table, {v}" for v in sorted(other.get(same(name), ()))]
+        c += [
+            f"same name elsewhere in the final table, {v}"
+            for v in sorted(other.get(same(name), ()))
+        ]
         if kind == BUS:
             law = bool(LAW.search(N.norm(name)))
-            f = "not assessed by rule (consultancy or law firm)" if law else "unknown, look-up needed"
+            f = (
+                "not assessed by rule (consultancy or law firm)"
+                if law
+                else "unknown, look-up needed"
+            )
             r = "renewables named (stored quote)" if x else f
             need = "no" if law else "yes"
         elif kind:
@@ -126,6 +163,15 @@ def links(o: pd.DataFrame, final: pd.DataFrame, rd: dict | None = None) -> pd.Da
             f = r = "unknown"
             need = "yes, after the kind"
         rows.append((f, r, x["quote"] if x else "", x["url"] if x else "", " ; ".join(c), need))
-    return pd.DataFrame(rows, index=o.index, columns=[
-        "fossil", "renewable", "renewable_quote", "renewable_url", "link_candidate_to_check",
-        "fossil_renewable_lookup_needed"])
+    return pd.DataFrame(
+        rows,
+        index=o.index,
+        columns=[
+            "fossil",
+            "renewable",
+            "renewable_quote",
+            "renewable_url",
+            "link_candidate_to_check",
+            "fossil_renewable_lookup_needed",
+        ],
+    )

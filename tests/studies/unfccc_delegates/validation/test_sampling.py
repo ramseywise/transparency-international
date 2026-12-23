@@ -35,8 +35,14 @@ def test_sizes_sum_and_never_exceed_stratum():
     assert (alloc["n_h"] <= alloc["N_h"]).all()
     assert (alloc["n_h"] >= 10).all()
     # table agrees with the sample rows
-    assert sample.groupby("stratum").size().to_dict() == dict(zip(alloc["stratum"], alloc["n_h"], strict=False))
-    assert sample["N_h"].eq(sample["stratum"].map(dict(zip(alloc["stratum"], alloc["N_h"], strict=False)))).all()
+    assert sample.groupby("stratum").size().to_dict() == dict(
+        zip(alloc["stratum"], alloc["n_h"], strict=False)
+    )
+    assert (
+        sample["N_h"]
+        .eq(sample["stratum"].map(dict(zip(alloc["stratum"], alloc["N_h"], strict=False))))
+        .all()
+    )
     assert sample["id"].is_unique
 
 
@@ -67,7 +73,11 @@ def test_oversample_raises_share():
     pop = make_population()
     _, base = stratified_sample(pop, ["pred", "conf"], 250, seed=3, min_per_stratum=5)
     _, over = stratified_sample(
-        pop, ["pred", "conf"], 250, seed=3, min_per_stratum=5,
+        pop,
+        ["pred", "conf"],
+        250,
+        seed=3,
+        min_per_stratum=5,
         oversample={("business", "low"): 4, "other|low": 3},
     )
     b = base.set_index("stratum")["n_h"]
@@ -118,7 +128,9 @@ def test_margin_of_error_known_values():
     # one stratum, N=1000, n=250: 1.96*sqrt(.25/250*(1-.25)) = 0.0536
     alloc = pd.DataFrame({"stratum": ["a"], "N_h": [1000], "n_h": [250]})
     moe = expected_margin_of_error(alloc)
-    assert moe.loc[0, "margin_of_error"] == pytest.approx(1.959964 * np.sqrt(0.25 / 250 * 0.75), rel=1e-5)
+    assert moe.loc[0, "margin_of_error"] == pytest.approx(
+        1.959964 * np.sqrt(0.25 / 250 * 0.75), rel=1e-5
+    )
     assert moe.loc[1, "stratum"] == "ALL"
     assert moe.loc[1, "margin_of_error"] == pytest.approx(moe.loc[0, "margin_of_error"])
 

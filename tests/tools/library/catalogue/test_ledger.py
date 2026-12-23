@@ -63,10 +63,24 @@ def test_found_via_appended_without_duplicates(tmp_path):
 
 def test_fields_fill_only_when_empty_except_overwrite_set(tmp_path):
     led = Ledger(tmp_path)
-    led.add("https://example.org/a", title="First", year=2020, status="in", reason="r1", file="f1", text="t1")
+    led.add(
+        "https://example.org/a",
+        title="First",
+        year=2020,
+        status="in",
+        reason="r1",
+        file="f1",
+        text="t1",
+    )
     row = led.add(
-        "https://example.org/a", title="Second", year=2021, anchor="anch",
-        status="out", reason="r2", file="f2", text="t2",
+        "https://example.org/a",
+        title="Second",
+        year=2021,
+        anchor="anch",
+        status="out",
+        reason="r2",
+        file="f2",
+        text="t2",
     )
     assert row["title"] == "First" and row["year"] == 2020
     assert row["anchor"] == "anch"  # was empty, so filled
@@ -138,4 +152,6 @@ def test_a_full_stop_printed_after_a_link_is_not_part_of_the_address(tmp_path):
     assert again is first and len(led.rows) == 1
     new = led.add("https://other.example.org/x/y.pdf.")
     assert new["doi_or_url"] == "https://other.example.org/x/y.pdf"
-    assert led.add("https://doi.org/10.1044/1058-0360(2002/007)")["doi_or_url"].endswith("(2002/007)")
+    assert led.add("https://doi.org/10.1044/1058-0360(2002/007)")["doi_or_url"].endswith(
+        "(2002/007)"
+    )

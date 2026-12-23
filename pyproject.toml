@@ -25,6 +25,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy>=2.5.0",
     "nbconvert>=7.16",
     "pytest>=8.3",
     "ruff>=0.17.6",
@@ -52,9 +53,70 @@ src = ["src", "tests", ".claude/skills/run-evals", ".claude/scripts"]
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade, SIM simplify
 select = ["E", "W", "F", "I", "B", "UP", "SIM"]
-# E501: line length is the formatter's job, not a finding (same as librarian). The code has not been
-# through `ruff format` yet, so about 2,000 long lines would otherwise drown the real findings in the editor.
-ignore = ["E501"]
+# E501: line length is the formatter's job, not a finding (same as librarian).
+# E741: one-letter names (`l` for a label, a line) are the habit of the report and table code; 49 places on
+# 2026-12-23, none a defect. Renaming them all would touch the code behind every report number for no gain.
+ignore = ["E501", "E741"]
+
+# The guards and the eval harness are left as written: the scorer is fingerprinted and an agent may not edit it.
+[tool.ruff.format]
+exclude = [".claude/hooks/**", ".claude/skills/**"]
+
+# Types: all of src/ti is checked, except the modules listed below, which had type errors on 2026-12-23
+# (43 modules). A new module is checked from the start. To close one: fix its errors and take it off the list.
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+files = ["src/ti"]
+
+[[tool.mypy.overrides]]
+ignore_errors = true
+module = [
+    "ti.server.search",
+    "ti.server.server",
+    "ti.studies.unfccc_delegates.assemble.delegates_share",
+    "ti.studies.unfccc_delegates.assemble.final_enrich",
+    "ti.studies.unfccc_delegates.assemble.final_list",
+    "ti.studies.unfccc_delegates.lookups.final_new_orgs",
+    "ti.studies.unfccc_delegates.lookups.open_call",
+    "ti.studies.unfccc_delegates.lookups.search_lists",
+    "ti.studies.unfccc_delegates.lookups.sort_fossil_unknown",
+    "ti.studies.unfccc_delegates.prepare.admitted_ngos",
+    "ti.studies.unfccc_delegates.prepare.badges",
+    "ti.studies.unfccc_delegates.prepare.bank_tables",
+    "ti.studies.unfccc_delegates.prepare.clean",
+    "ti.studies.unfccc_delegates.report.carry_forward",
+    "ti.studies.unfccc_delegates.report.earlier_years",
+    "ti.studies.unfccc_delegates.report.eu_over_time",
+    "ti.studies.unfccc_delegates.report.group_report",
+    "ti.studies.unfccc_delegates.report.over_time",
+    "ti.studies.unfccc_delegates.report.public_tables",
+    "ti.studies.unfccc_delegates.report.report_final",
+    "ti.studies.unfccc_delegates.rules.not_declared",
+    "ti.studies.unfccc_delegates.rules.sector",
+    "ti.studies.unfccc_delegates.validation.stats",
+    "ti.studies.unfccc_proceedings.collect",
+    "ti.studies.unfccc_proceedings.diff",
+    "ti.studies.unfccc_proceedings.extract",
+    "ti.tools.charts",
+    "ti.tools.libmap.graph",
+    "ti.tools.libmap.topics",
+    "ti.tools.library.catalogue.flow",
+    "ti.tools.library.catalogue.ledger",
+    "ti.tools.library.catalogue.public",
+    "ti.tools.library.catalogue.screening",
+    "ti.tools.library.catalogue.views",
+    "ti.tools.library.cli",
+    "ti.tools.library.collect.crawl",
+    "ti.tools.library.collect.extract",
+    "ti.tools.library.search.chunks",
+    "ti.tools.library.search.claims",
+    "ti.tools.library.search.fusion",
+    "ti.tools.library.search.index",
+    "ti.tools.web.llm",
+    "ti.tools.web.pages",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]  # so tests can import the evals/ folder

@@ -8,13 +8,17 @@ organisation. Ids and keys only besides that name. Labels and evidence columns a
 Applied by ti.studies.unfccc_delegates.lookups.open_call, after final_enrich.py (which rewrites the table) and before delegates_share.py.
 Applying it twice changes nothing.
 """
+
 from __future__ import annotations
 
 import pandas as pd
 
 MERGES = {
-    "org_1a45f50932d5": {"ids": ("org_590df26b10f7",), "keys": ("0178ba662e9a",),
-                         "name": "Emirates National Oil Company (ENOC)"},
+    "org_1a45f50932d5": {
+        "ids": ("org_590df26b10f7",),
+        "keys": ("0178ba662e9a",),
+        "name": "Emirates National Oil Company (ENOC)",
+    },
 }
 
 

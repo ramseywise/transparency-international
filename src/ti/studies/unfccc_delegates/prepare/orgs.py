@@ -25,13 +25,86 @@ from ti.studies.unfccc_delegates.prepare.clean import ascii_fold
 LEGAL_SUFFIXES: tuple[tuple[str, ...], ...] = tuple(
     tuple(s.split())
     for s in [
-        "ltd", "limited", "llc", "llp", "lp", "plc", "inc", "incorporated", "corp", "corporation", "co",
-        "company", "gmbh", "ag", "kg", "ug", "ohg", "mbh", "gmbh co kg", "e v", "ev", "eg",
-        "sa", "s a", "sas", "sarl", "s a r l", "sl", "slu", "sau", "sgps", "spa", "s p a", "srl", "s r l",
-        "snc", "sc", "scpa", "bv", "b v", "nv", "n v", "vof", "cv", "as", "a s", "asa", "ab", "aps", "a p s",
-        "oy", "oyj", "ay", "sp z o o", "spzoo", "sp z oo", "zoo", "sro", "s r o", "spol s r o", "as", "kft",
-        "zrt", "nyrt", "doo", "d o o", "dd", "d d", "ood", "ead", "eood", "ou", "uab", "sia", "ltda", "lda", "unipessoal lda",
-        "sociedade anonima", "societe anonyme", "aktiengesellschaft",
+        "ltd",
+        "limited",
+        "llc",
+        "llp",
+        "lp",
+        "plc",
+        "inc",
+        "incorporated",
+        "corp",
+        "corporation",
+        "co",
+        "company",
+        "gmbh",
+        "ag",
+        "kg",
+        "ug",
+        "ohg",
+        "mbh",
+        "gmbh co kg",
+        "e v",
+        "ev",
+        "eg",
+        "sa",
+        "s a",
+        "sas",
+        "sarl",
+        "s a r l",
+        "sl",
+        "slu",
+        "sau",
+        "sgps",
+        "spa",
+        "s p a",
+        "srl",
+        "s r l",
+        "snc",
+        "sc",
+        "scpa",
+        "bv",
+        "b v",
+        "nv",
+        "n v",
+        "vof",
+        "cv",
+        "as",
+        "a s",
+        "asa",
+        "ab",
+        "aps",
+        "a p s",
+        "oy",
+        "oyj",
+        "ay",
+        "sp z o o",
+        "spzoo",
+        "sp z oo",
+        "zoo",
+        "sro",
+        "s r o",
+        "spol s r o",
+        "as",
+        "kft",
+        "zrt",
+        "nyrt",
+        "doo",
+        "d o o",
+        "dd",
+        "d d",
+        "ood",
+        "ead",
+        "eood",
+        "ou",
+        "uab",
+        "sia",
+        "ltda",
+        "lda",
+        "unipessoal lda",
+        "sociedade anonima",
+        "societe anonyme",
+        "aktiengesellschaft",
     ]
 )
 _SUFFIX_SET = sorted(set(LEGAL_SUFFIXES), key=len, reverse=True)
@@ -81,18 +154,65 @@ REASON_PLACEHOLDER = "placeholder"
 REASON_GENERIC = "generic"
 REASON_COUNTRY = "country_name"
 REASON_PERSON_TITLE = "person_or_title"
-NO_ORG_REASONS = (REASON_BLANK, REASON_PLACEHOLDER, REASON_GENERIC, REASON_COUNTRY, REASON_PERSON_TITLE)
+NO_ORG_REASONS = (
+    REASON_BLANK,
+    REASON_PLACEHOLDER,
+    REASON_GENERIC,
+    REASON_COUNTRY,
+    REASON_PERSON_TITLE,
+)
 
 GENERIC_KEYS = frozenset(
     normalise_org_name(x, strip_legal=False)
     for x in [
-        "private", "private sector", "private company", "private business", "privat", "secteur prive",
-        "self", "self employed", "selfemployed", "self-employed", "individual", "freelance", "freelancer",
-        "independent", "independent consultant", "student", "consultant", "consultancy", "consulting",
-        "media", "press", "journalist", "ngo", "ong", "civil society", "government", "gouvernement",
-        "gobierno", "regierung", "governo", "business", "industry", "company", "unemployed", "retired",
-        "other", "others", "delegate", "delegation", "party", "member", "observer", "no affiliation",
-        "no organisation", "no organization", "none", "not affiliated", "n a",
+        "private",
+        "private sector",
+        "private company",
+        "private business",
+        "privat",
+        "secteur prive",
+        "self",
+        "self employed",
+        "selfemployed",
+        "self-employed",
+        "individual",
+        "freelance",
+        "freelancer",
+        "independent",
+        "independent consultant",
+        "student",
+        "consultant",
+        "consultancy",
+        "consulting",
+        "media",
+        "press",
+        "journalist",
+        "ngo",
+        "ong",
+        "civil society",
+        "government",
+        "gouvernement",
+        "gobierno",
+        "regierung",
+        "governo",
+        "business",
+        "industry",
+        "company",
+        "unemployed",
+        "retired",
+        "other",
+        "others",
+        "delegate",
+        "delegation",
+        "party",
+        "member",
+        "observer",
+        "no affiliation",
+        "no organisation",
+        "no organization",
+        "none",
+        "not affiliated",
+        "n a",
     ]
 )
 
@@ -105,10 +225,15 @@ _TITLE = re.compile(
 )
 
 
-_INSTITUTION = re.compile(r"\b(?:school|university|college|institute|academy|hospital|foundation|centre|center)\b", re.IGNORECASE)
+_INSTITUTION = re.compile(
+    r"\b(?:school|university|college|institute|academy|hospital|foundation|centre|center)\b",
+    re.IGNORECASE,
+)
 
 
-def no_org_reason(cleaned: str | None, raw: str | None, country_keys: frozenset[str] | set[str]) -> str | None:
+def no_org_reason(
+    cleaned: str | None, raw: str | None, country_keys: frozenset[str] | set[str]
+) -> str | None:
     """Reason code if the value is not an organisation, else None.
 
     `cleaned` is the output of clean_text (None when blank/placeholder); `raw` is the original.
@@ -169,13 +294,20 @@ def pass1_assign(keys: pd.Series, nominators: pd.Series) -> pd.DataFrame:
     """Pass 1 for rows that do have an organisation key. Returns org_key, org_scope, org_id."""
     scoped = keys.map(is_country_scoped)
     scope = nominators.where(scoped, "*")
-    ids = pd.Series([make_org_id(k, s) for k, s in zip(keys, scope, strict=False)], index=keys.index)
+    ids = pd.Series(
+        [make_org_id(k, s) for k, s in zip(keys, scope, strict=False)], index=keys.index
+    )
     return pd.DataFrame({"org_key": keys, "org_scope": scope, "org_id": ids})
 
 
 def is_acronym_like(name: str) -> bool:
     """Short all-capital single token, e.g. BMUKN. Candidates for acronym resolution (pass 3)."""
-    return " " not in name and 2 <= len(name) <= 8 and name.upper() == name and any(c.isalpha() for c in name)
+    return (
+        " " not in name
+        and 2 <= len(name) <= 8
+        and name.upper() == name
+        and any(c.isalpha() for c in name)
+    )
 
 
 # --- Pass 2: similar names within one nominating country -----------------------------------
@@ -212,7 +344,9 @@ def _guards(a: str, b: str) -> tuple[bool, str]:
     return True, ""
 
 
-def propose_merges(orgs: pd.DataFrame, cutoff: float = PROPOSE_CUTOFF, auto_threshold: float = AUTO_THRESHOLD) -> pd.DataFrame:
+def propose_merges(
+    orgs: pd.DataFrame, cutoff: float = PROPOSE_CUTOFF, auto_threshold: float = AUTO_THRESHOLD
+) -> pd.DataFrame:
     """Score name pairs within each nominating country.
 
     `orgs` needs: org_id, org_key, canonical_name, countries (list of nominators), n_delegates.
@@ -230,7 +364,9 @@ def propose_merges(orgs: pd.DataFrame, cutoff: float = PROPOSE_CUTOFF, auto_thre
             continue
         sub = [keys[i] for i in idxs]
         ratio = process.cdist(sub, sub, scorer=fuzz.ratio, score_cutoff=cutoff, workers=1)
-        tsort = process.cdist(sub, sub, scorer=fuzz.token_sort_ratio, score_cutoff=cutoff, workers=1)
+        tsort = process.cdist(
+            sub, sub, scorer=fuzz.token_sort_ratio, score_cutoff=cutoff, workers=1
+        )
         for a in range(len(sub)):
             for b in range(a + 1, len(sub)):
                 s_ratio, s_sort = float(ratio[a][b]), float(tsort[a][b])
@@ -243,21 +379,48 @@ def propose_merges(orgs: pd.DataFrame, cutoff: float = PROPOSE_CUTOFF, auto_thre
                 if pair in seen:
                     continue
                 ok, why = _guards(keys[ia], keys[ib])
-                auto = ok and s_ratio >= auto_threshold  # plain ratio only: word-order swaps are never automatic
+                auto = (
+                    ok and s_ratio >= auto_threshold
+                )  # plain ratio only: word-order swaps are never automatic
                 seen[pair] = {
                     "country": country,
-                    "org_id_a": id_a, "name_a": orgs.iloc[ia]["canonical_name"], "n_a": int(orgs.iloc[ia]["n_delegates"]),
-                    "org_id_b": id_b, "name_b": orgs.iloc[ib]["canonical_name"], "n_b": int(orgs.iloc[ib]["n_delegates"]),
-                    "score": round(score, 1), "score_ratio": round(s_ratio, 1), "score_token_sort": round(s_sort, 1),
+                    "org_id_a": id_a,
+                    "name_a": orgs.iloc[ia]["canonical_name"],
+                    "n_a": int(orgs.iloc[ia]["n_delegates"]),
+                    "org_id_b": id_b,
+                    "name_b": orgs.iloc[ib]["canonical_name"],
+                    "n_b": int(orgs.iloc[ib]["n_delegates"]),
+                    "score": round(score, 1),
+                    "score_ratio": round(s_ratio, 1),
+                    "score_token_sort": round(s_sort, 1),
                     "decision": "auto" if auto else "propose",
                     "note": "" if auto else (why or "below auto threshold"),
                 }
-    cols = ["country", "org_id_a", "name_a", "n_a", "org_id_b", "name_b", "n_b", "score", "score_ratio", "score_token_sort", "decision", "note"]
+    cols = [
+        "country",
+        "org_id_a",
+        "name_a",
+        "n_a",
+        "org_id_b",
+        "name_b",
+        "n_b",
+        "score",
+        "score_ratio",
+        "score_token_sort",
+        "decision",
+        "note",
+    ]
     out = pd.DataFrame(list(seen.values()), columns=cols)
-    return out.sort_values(["decision", "score", "country", "name_a"], ascending=[True, False, True, True], ignore_index=True)
+    return out.sort_values(
+        ["decision", "score", "country", "name_a"],
+        ascending=[True, False, True, True],
+        ignore_index=True,
+    )
 
 
-def resolve_auto_merges(pairs: pd.DataFrame, sizes: dict[str, int], priority: dict[str, int] | None = None) -> dict[str, str]:
+def resolve_auto_merges(
+    pairs: pd.DataFrame, sizes: dict[str, int], priority: dict[str, int] | None = None
+) -> dict[str, str]:
     """Map merged org_id -> surviving org_id using only `auto` pairs.
 
     A connected group is merged only if every two members are themselves an auto pair (a clique),
@@ -291,7 +454,12 @@ def resolve_auto_merges(pairs: pd.DataFrame, sizes: dict[str, int], priority: di
                 if m != survivor:
                     mapping[m] = survivor
         else:
-            pairs.loc[pairs["org_id_a"].isin(comp) & pairs["org_id_b"].isin(comp) & (pairs["decision"] == "auto"), ["decision", "note"]] = ["propose", "group not fully similar (chain)"]
+            pairs.loc[
+                pairs["org_id_a"].isin(comp)
+                & pairs["org_id_b"].isin(comp)
+                & (pairs["decision"] == "auto"),
+                ["decision", "note"],
+            ] = ["propose", "group not fully similar (chain)"]
     return mapping
 
 
@@ -321,5 +489,5 @@ def split_acting_for(value: str | None) -> tuple[str | None, str | None]:
     if not m:
         return value, None
     employer = value[: m.start()].strip(" -,;/") or None
-    principal = value[m.end():].strip(" -,;/") or None
+    principal = value[m.end() :].strip(" -,;/") or None
     return employer, principal

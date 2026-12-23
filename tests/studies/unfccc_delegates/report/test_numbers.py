@@ -23,7 +23,6 @@ HEADING = "## Literature counts regenerated"
 NOT_COMPUTED = ("Sources this draft rests on", "Supplied by hand and read")
 
 
-
 def computed(study: str) -> dict[str, str]:
     """Each figure of the study's own library, keyed by the start of its row label in the table."""
     LIB = paths.library(study, ROOT)
@@ -84,8 +83,12 @@ def differences(text: str, figures: dict[str, str]) -> list[str]:
 
 def numbers_files() -> list[Path]:
     """Numbers files with the table, for studies whose library is in this copy."""
-    return [p for p in sorted(ROOT.glob("docs/*/archived/numbers.md"))
-            if HEADING in p.read_text() and (paths.library(p.parents[2].name, ROOT) / paths.SCREENING).exists()]
+    return [
+        p
+        for p in sorted(ROOT.glob("docs/*/archived/numbers.md"))
+        if HEADING in p.read_text()
+        and (paths.library(p.parents[2].name, ROOT) / paths.SCREENING).exists()
+    ]
 
 
 @pytest.mark.parametrize("path", numbers_files(), ids=lambda p: p.parents[2].name)
@@ -93,10 +96,14 @@ def test_allows_the_written_literature_counts_when_they_match_the_library(path):
     assert differences(path.read_text(), computed(path.parents[2].name)) == []
 
 
-@pytest.mark.skipif(not any((ROOT / paths.HOME).glob(f"*/{paths.SCREENING}")), reason="no literature library here")
+@pytest.mark.skipif(
+    not any((ROOT / paths.HOME).glob(f"*/{paths.SCREENING}")), reason="no literature library here"
+)
 def test_at_least_one_numbers_file_is_checked():
     if not numbers_files():
-        pytest.skip("no numbers file holds the regenerated literature table: the folder move of 2026-12-22 dropped docs/archived/ and with it this file; the report's numbers are checked from data/tables by tests/studies/unfccc_delegates/report/test_report_final.py")
+        pytest.skip(
+            "no numbers file holds the regenerated literature table: the folder move of 2026-12-22 dropped docs/archived/ and with it this file; the report's numbers are checked from data/tables by tests/studies/unfccc_delegates/report/test_report_final.py"
+        )
 
 
 # The same comparison on an invented table, to show that it blocks and that it allows.

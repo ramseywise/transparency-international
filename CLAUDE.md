@@ -74,9 +74,9 @@ Start each by its own `subagent_type`, never as `general-purpose`, never with a 
 
 ## Technical notes
 
-- What can be run, in order, and whether its input is here: `uv run ti list`; run one with `uv run ti run <stage>`.
-- Python through `uv` only. Tests: `uv run pytest -q`. Study code from the workspace root: `uv run python -I -m ti.studies.unfccc_delegates.<folder>.<module>` (folders: `prepare`, `rules`, `lookups`, `report`, `validation`, `proposal`).
-- Library: `uv run python -I -m ti.tools.library crawl|fetch|add|extract|links|rank|screen|index|search|related|citations|export|flow|check-quotes|openaccess|chunks|claims|public|weaviate`, from the workspace root; add `--library <study>`.
+- What can be run, in order, and whether its input is here: `uv run ti list`; what one would read, write and send, without running it: `uv run ti plan <stage>`; run one with `uv run ti run <stage>`.
+- Python through `uv` only. Tests: `uv run pytest -q`. Study code from the workspace root: `uv run python -I -m ti.studies.unfccc_delegates.<folder>.<module>` (folders: `prepare`, `rules`, `lookups`, `assemble`, `report`, `validation`, `proposal`).
+- Library: `uv run python -I -m ti.tools.library crawl|fetch|add|extract|links|rank|screen|index|search|compare|related|citations|export|flow|check-quotes|openaccess|chunks|claims|public|weaviate`, from the workspace root; add `--library <study>`.
 - Never read `docs/unfccc-delegates/codebook.md` or `docs/unfccc-delegates/decisions-full-log.md` whole. Search them.
 - Charts: load the `dataviz` skill first.
 - Send a web search only what is needed to find the organisation.

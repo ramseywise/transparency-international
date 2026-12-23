@@ -189,6 +189,67 @@ def test_guard_is_switched_on_in_the_settings():
     assert HOOK.exists()
 
 
+def run_bash_hook(command: str) -> subprocess.CompletedProcess:
+    payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": command}})
+    return subprocess.run([sys.executable, str(HOOK)], input=payload, capture_output=True, text=True)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "echo x > data/raw/cop-delegates/COP31_Onsite_FLOP.xlsx",
+        "cat a.csv >> data/raw/proceedings/manifest.csv",
+        "rm data/raw/proceedings/manifest.csv",
+        "rm -rf data/literature/unfccc-literature/raw/pdfs",
+        "mv data/raw/a.xlsx /tmp/a.xlsx",
+        "cp /tmp/new.pdf data/literature/eia-literature/raw/pdfs/Q1/a.pdf",
+        "sed -i 's/a/b/' data/raw/proceedings/manifest.csv",
+        "echo hi | tee data/raw/x.txt",
+        "truncate -s 0 data/raw/x.csv",
+        "chmod u+w data/raw/cop-delegates/COP28.xlsx",
+        "chmod 644 data/literature/unfccc-literature/raw/pdfs/a.pdf",
+        "dd if=/dev/zero of=data/raw/x.bin",
+        "ls data/raw && rm data/raw/y.csv",
+    ],
+)
+def test_guard_blocks_shell_writes_to_raw_files(command):
+    result = run_bash_hook(command)
+    assert result.returncode == 2
+    assert "Blocked" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "cat data/raw/proceedings/manifest.csv",
+        "ls -la data/raw/cop-delegates",
+        "shasum -a 256 data/raw/cop-delegates/*.xlsx",
+        "git add data/raw/proceedings/manifest.csv",
+        "git ls-files data/raw",
+        "cp data/raw/proceedings/manifest.csv data/processed/manifest.csv",
+        "head -n 5 data/literature/unfccc-literature/raw/pages/a.html > data/processed/head.txt",
+        "grep -r climate data/literature/eia-literature/raw/pages | wc -l",
+        "uv run python -I -c \"print(open('data/raw/x.csv').read())\"",
+        "chmod a-w data/raw/proceedings/manifest.csv",
+        "find data/raw -type f -exec chmod a-w {} +",
+        "echo done 2>&1 > /dev/null",
+        "rm data/processed/old.csv",
+        "echo 'data/raw is never edited' > notes.txt",
+        "uv run pytest -q tests/test_raw_unchanged.py",
+    ],
+)
+def test_guard_lets_shell_reads_through(command):
+    assert run_bash_hook(command).returncode == 0
+
+
+def test_guard_covers_the_shell_in_the_settings():
+    entries = json.loads((CLAUDE / "settings.json").read_text())["hooks"]["PreToolUse"]
+    assert any(
+        "Bash" in e["matcher"].split("|") and any("protect_raw.py" in h["command"] for h in e["hooks"])
+        for e in entries
+    )
+
+
 # ---- the guard on the test cases ----
 
 EVALS_HOOK = CLAUDE / "hooks" / "protect_evals.py"

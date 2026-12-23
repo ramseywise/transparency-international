@@ -62,6 +62,7 @@ def test_redacted_url_has_no_secret():
 
 # --- Robots ---------------------------------------------------------------
 
+
 def test_robots_no_text_follows_allow_all():
     assert Robots(None).allowed("https://x.org/anything")
     assert not Robots(None, allow_all=False).allowed("https://x.org/anything")
@@ -104,9 +105,19 @@ def test_robots_query_is_part_of_the_match_target():
 
 # --- Fetched / Fetcher without network ------------------------------------
 
+
 def test_fetched_ok_depends_on_path():
-    base = dict(id="a", url="u", final_url="u", status=200, kind="html", content_type="text/html",
-                sha256="x", bytes=1, retrieved="2026-01-01")
+    base = dict(
+        id="a",
+        url="u",
+        final_url="u",
+        status=200,
+        kind="html",
+        content_type="text/html",
+        sha256="x",
+        bytes=1,
+        retrieved="2026-01-01",
+    )
     assert Fetched(path="p.html", **base).ok
     assert not Fetched(path=None, **base).ok
 
@@ -147,8 +158,17 @@ def test_existing_returns_latest_logged_download_whose_file_exists(tmp_path):
         page = tmp_path / paths.PAGES / "a.html"
         page.parent.mkdir(parents=True)
         page.write_text("<html></html>")
-        base = dict(url="u", final_url="u", status=200, kind="html", content_type="text/html",
-                    sha256="x", bytes=13, retrieved="2026-01-01", note="")
+        base = dict(
+            url="u",
+            final_url="u",
+            status=200,
+            kind="html",
+            content_type="text/html",
+            sha256="x",
+            bytes=13,
+            retrieved="2026-01-01",
+            note="",
+        )
         recs = [
             dict(id="a", path=str(page), **base),
             dict(id="a", path=str(tmp_path / "missing.html"), **base),  # file gone: ignored
@@ -173,8 +193,19 @@ def test_existing_gives_the_current_path_of_a_download_logged_before_the_library
         page.parent.mkdir(parents=True)
         page.write_text("<html></html>")
         old = Path("old-study", "literature", *page.relative_to(tmp_path).parts)
-        rec = dict(id="a", url="u", final_url="u", status=200, kind="html", content_type="text/html",
-                   path=str(old), sha256="x", bytes=13, retrieved="2026-01-01", note="")
+        rec = dict(
+            id="a",
+            url="u",
+            final_url="u",
+            status=200,
+            kind="html",
+            content_type="text/html",
+            path=str(old),
+            sha256="x",
+            bytes=13,
+            retrieved="2026-01-01",
+            note="",
+        )
         f.log_path.write_text(json.dumps(rec) + "\n")
         got = f.existing("a")
         assert got is not None and Path(got.path) == page and Path(got.path).exists()
@@ -188,9 +219,19 @@ def test_held_skips_a_hand_supplied_download_that_has_no_address(tmp_path):
         pdf = tmp_path / paths.PDFS / "b.pdf"
         pdf.parent.mkdir(parents=True)
         pdf.write_bytes(b"%PDF")
-        rec = dict(id="b", url=None, final_url=None, status=None, kind="pdf",
-                   content_type="application/pdf", path=str(pdf), sha256="y", bytes=4,
-                   retrieved="2026-01-01", note="supplied by hand")
+        rec = dict(
+            id="b",
+            url=None,
+            final_url=None,
+            status=None,
+            kind="pdf",
+            content_type="application/pdf",
+            path=str(pdf),
+            sha256="y",
+            bytes=4,
+            retrieved="2026-01-01",
+            note="supplied by hand",
+        )
         f.log_path.write_text(json.dumps(rec) + "\n")
         assert f.held(url="https://example.org/a", not_id="a") is None
         assert f.held(sha256="y", not_id="a")["id"] == "b"

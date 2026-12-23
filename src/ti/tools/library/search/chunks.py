@@ -36,21 +36,21 @@ FRONT_PASSAGES = 3  # title page, abstract or opening: who wrote it and what it 
 # French forms, since some sources are in those languages.
 FIELD_QUERIES = {
     "definitions": "define defined definition definitions means refers term terms category "
-                   "categories criteria classify classified classification glossary "
-                   "definiert bezeichnet définition désigne",
+    "categories criteria classify classified classification glossary "
+    "definiert bezeichnet définition désigne",
     "proxies": "indicator indicators proxy measure measured identified identify threshold "
-               "revenue share list listed membership member code codes criterion "
-               "affiliation affiliated",
+    "revenue share list listed membership member code codes criterion "
+    "affiliation affiliated",
     "method": "method methods methodology approach data dataset database sample coded coding "
-              "collected source sources compiled analysis analysed analyzed manual matched "
-              "methode méthode daten données",
+    "collected source sources compiled analysis analysed analyzed manual matched "
+    "methode méthode daten données",
     "findings": "find found finding findings result results show shows showed evidence "
-                "percent per cent share increase rose number largest most",
+    "percent per cent share increase rose number largest most",
     "limitations": "limitation limitations caveat caveats bias biased however cannot unable "
-                   "incomplete underestimate overestimate uncertain uncertainty not possible "
-                   "missing excluded",
+    "incomplete underestimate overestimate uncertain uncertainty not possible "
+    "missing excluded",
     "lists_and_datasets": "dataset database list register registry published available "
-                          "compiled maintained open access download",
+    "compiled maintained open access download",
 }
 HEADING_CUES = {
     "definitions": r"defin|glossar|terminolog|begriff",
@@ -85,8 +85,12 @@ def _ranges(nums: list[int]) -> str:
     return ", ".join(out)
 
 
-def select(doc: dict, terms: list[str] | None = None, budget: int = BUDGET_WORDS,
-           per_field: int | None = None) -> dict:
+def select(
+    doc: dict,
+    terms: list[str] | None = None,
+    budget: int = BUDGET_WORDS,
+    per_field: int | None = None,
+) -> dict:
     """The passages of `doc` a reader needs, with a statement of coverage.
 
     `terms` are the study's key terms (for example "fossil fuel", "lobbyist"): they are
@@ -134,28 +138,47 @@ def select(doc: dict, terms: list[str] | None = None, budget: int = BUDGET_WORDS
         note = f"whole source ({total_words} words)"
     else:
         where = f"pages {_ranges(pages)}" if pages else "sections listed in the passages"
-        note = (f"selected by code: {len(chosen)} of {len(rows)} passages, {given_words} of "
-                f"{total_words} words, from {where}"
-                + (f" of {pages_total}" if pages and pages_total else "")
-                + "; chosen for definitions, indicators, method, findings and limitations;"
-                " the rest was not read")
+        note = (
+            f"selected by code: {len(chosen)} of {len(rows)} passages, {given_words} of "
+            f"{total_words} words, from {where}"
+            + (f" of {pages_total}" if pages and pages_total else "")
+            + "; chosen for definitions, indicators, method, findings and limitations;"
+            " the rest was not read"
+        )
     return {
         "id": doc["id"],
         "title": doc.get("title"),
         "kind": doc["kind"],
         "url": doc.get("url"),
-        "coverage": {"mode": mode, "passages_given": len(chosen), "passages_total": len(rows),
-                     "words_given": given_words, "words_total": total_words,
-                     "pages_given": sorted(set(pages)), "pages_total": pages_total,
-                     "note": note},
-        "passages": [{"chunk": rows[i]["chunk"], "loc": rows[i]["loc"],
-                      "section": rows[i].get("section"), "why": sorted(why[i]),
-                      "text": rows[i]["text"]} for i in chosen],
+        "coverage": {
+            "mode": mode,
+            "passages_given": len(chosen),
+            "passages_total": len(rows),
+            "words_given": given_words,
+            "words_total": total_words,
+            "pages_given": sorted(set(pages)),
+            "pages_total": pages_total,
+            "note": note,
+        },
+        "passages": [
+            {
+                "chunk": rows[i]["chunk"],
+                "loc": rows[i]["loc"],
+                "section": rows[i].get("section"),
+                "why": sorted(why[i]),
+                "text": rows[i]["text"],
+            }
+            for i in chosen
+        ],
     }
 
 
-def write(ids: list[str], root: Path | str = "literature", terms: list[str] | None = None,
-          budget: int = BUDGET_WORDS) -> list[dict]:
+def write(
+    ids: list[str],
+    root: Path | str = "literature",
+    terms: list[str] | None = None,
+    budget: int = BUDGET_WORDS,
+) -> list[dict]:
     """Write `processed/reader-picks/<id>.json` for each source and return their coverage."""
     root = Path(root)
     out = root / paths.READER_PICKS

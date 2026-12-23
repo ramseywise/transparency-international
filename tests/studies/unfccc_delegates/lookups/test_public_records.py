@@ -7,12 +7,29 @@ import json
 from ti.studies.unfccc_delegates.lookups import public_records as pr
 
 
-def _record(key, organisation="Acme Energy Ltd", quote="Acme Energy is an oil company.", note="", **extra):
-    return {"key": key, "delegation": "Testland", "organisation": organisation, "identified": "yes",
-            "kind": "business_and_commercial", "sector": "oil", "fossil": "tier_1", "renewable": "no",
-            "url": "https://acme.example/about", "quote": quote, "note": note, "check": "found",
-            "model": "m", "client": "c", "codebook_version": "0.22", "date": "2026-12-03",
-            "expert_checked": "no", **extra}
+def _record(
+    key, organisation="Acme Energy Ltd", quote="Acme Energy is an oil company.", note="", **extra
+):
+    return {
+        "key": key,
+        "delegation": "Testland",
+        "organisation": organisation,
+        "identified": "yes",
+        "kind": "business_and_commercial",
+        "sector": "oil",
+        "fossil": "tier_1",
+        "renewable": "no",
+        "url": "https://acme.example/about",
+        "quote": quote,
+        "note": note,
+        "check": "found",
+        "model": "m",
+        "client": "c",
+        "codebook_version": "0.22",
+        "date": "2026-12-03",
+        "expert_checked": "no",
+        **extra,
+    }
 
 
 def _setup(tmp_path):
@@ -37,7 +54,11 @@ def _setup(tmp_path):
         w.writerow(["Party", "H.E. Mr. Ilse Martenstrom", "Ministry"])
         w.writerow(["Party", "Varnell, Quint", "Ministry"])
     held = tmp_path / "held.json"
-    held.write_text(json.dumps({"date": "x", "note": "x", "held": [{"key": "k5", "reason": "r", "release": "never"}]}))
+    held.write_text(
+        json.dumps(
+            {"date": "x", "note": "x", "held": [{"key": "k5", "reason": "r", "release": "never"}]}
+        )
+    )
     return records, delegates, held
 
 

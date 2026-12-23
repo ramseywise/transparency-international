@@ -16,6 +16,7 @@ The files name people and carry fossil labels that are not approved: study team 
 Run from the study folder:
     uv run python -I -m ti.studies.unfccc_delegates.validation.review_sheets
 """
+
 import csv
 from datetime import datetime
 from pathlib import Path
@@ -49,17 +50,46 @@ def groups(d: pd.DataFrame) -> pd.DataFrame:
         g.loc[mask, "review_group"] = group[mask] if isinstance(group, pd.Series) else group
         g.loc[mask, "counted_in_v24"] = counted
 
-    put(biz & (e == "fossil link, tier 1"), "fossil", "1 tier 1, documented by a source", "yes: in the 611")
-    put(biz & (e == "fossil link, tier 2"), "fossil", "2 tier 2, documented by a source", "yes: in the 611")
+    put(
+        biz & (e == "fossil link, tier 1"),
+        "fossil",
+        "1 tier 1, documented by a source",
+        "yes: in the 611",
+    )
+    put(
+        biz & (e == "fossil link, tier 2"),
+        "fossil",
+        "2 tier 2, documented by a source",
+        "yes: in the 611",
+    )
     put(code, "fossil", "3 from the sector code alone, no page read", "yes: the 56 beside the 611")
-    put(biz & (e == "fossil link, draft tier 3"), "fossil", "4 draft tier 3", "no: shown beside the count")
-    put(opened & ~code & e.str.contains("points to a fossil link"), "fossil",
-        "5 look-up points to a fossil link, to confirm", "no: counted as open")
+    put(
+        biz & (e == "fossil link, draft tier 3"),
+        "fossil",
+        "4 draft tier 3",
+        "no: shown beside the count",
+    )
+    put(
+        opened & ~code & e.str.contains("points to a fossil link"),
+        "fossil",
+        "5 look-up points to a fossil link, to confirm",
+        "no: counted as open",
+    )
     put(opened & (g.review_sheet == ""), "unknown", "business, fossil question " + e, "open")
     no_org = d.identified_by.str.startswith("no usable organisation")
     kind_open = d.kind.isin(["unknown", ""])
-    put(kind_open & ~no_org, "unknown", "kind not identified, organisation named", "kind not identified")
-    put(kind_open & no_org, "unknown", "kind not identified, no usable organisation", "kind not identified")
+    put(
+        kind_open & ~no_org,
+        "unknown",
+        "kind not identified, organisation named",
+        "kind not identified",
+    )
+    put(
+        kind_open & no_org,
+        "unknown",
+        "kind not identified, no usable organisation",
+        "kind not identified",
+    )
     return g
 
 
@@ -75,7 +105,9 @@ def build() -> dict[str, pd.DataFrame]:
     d[jk] = pd.read_csv(DELEGATES, dtype=str, usecols=KEY)[KEY].fillna("")
     right = o[KEY + extra].rename(columns=dict(zip(KEY, jk, strict=False)))
     m = d.merge(right, on=jk, how="left", validate="m:1", indicator=True)
-    assert ((m._merge == "both") | (m.org_id == "")).all(), "a delegate's organisation is missing from the sheet"
+    assert ((m._merge == "both") | (m.org_id == "")).all(), (
+        "a delegate's organisation is missing from the sheet"
+    )
     d = d.drop(columns=jk)
     m = pd.concat([groups(d), m.drop(columns=["_merge", *jk]).fillna("")], axis=1)
     # Codebook 0.25, provisional: commercial or not from title and department, beside `kind`, only for
@@ -87,8 +119,10 @@ def build() -> dict[str, pd.DataFrame]:
     at = m.columns.get_loc("counted_in_v24") + 1
     m = pd.concat([m.iloc[:, :at], wide, m.iloc[:, at:]], axis=1)
     order = ["review_group", "state", "organisation", "organization", "badge"]
-    return {s: m[m.review_sheet == s].drop(columns="review_sheet").sort_values(order, kind="stable")
-            for s in ("fossil", "unknown")}
+    return {
+        s: m[m.review_sheet == s].drop(columns="review_sheet").sort_values(order, kind="stable")
+        for s in ("fossil", "unknown")
+    }
 
 
 def chart_counts() -> Path:
@@ -123,9 +157,17 @@ def main() -> None:
     for name, file in (("fossil", "review_fossil_linked.csv"), ("unknown", "review_unknowns.csv")):
         t = sheets[name]
         t.to_csv(OUT / file, index=False)
-        print(f"\n{file}: {len(t)} delegates, {t.org_id[t.org_id != ''].nunique()} organisations, {t.shape[1]} columns")
-        print(t.groupby(["review_group", "counted_in_v24"]).agg(
-            delegates=("badge", "size"), organisations=("org_id", lambda s: s[s != ""].nunique())).to_string())
+        print(
+            f"\n{file}: {len(t)} delegates, {t.org_id[t.org_id != ''].nunique()} organisations, {t.shape[1]} columns"
+        )
+        print(
+            t.groupby(["review_group", "counted_in_v24"])
+            .agg(
+                delegates=("badge", "size"),
+                organisations=("org_id", lambda s: s[s != ""].nunique()),
+            )
+            .to_string()
+        )
 
 
 if __name__ == "__main__":

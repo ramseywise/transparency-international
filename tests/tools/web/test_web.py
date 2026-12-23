@@ -10,16 +10,83 @@ from ti.tools.web import pages
 
 
 def test_the_web_code_lives_in_src_web_not_in_a_study():
-    assert importlib.util.find_spec("ti.tools.web.pages") and importlib.util.find_spec("ti.tools.web.one_pass")
+    assert importlib.util.find_spec("ti.tools.web.pages") and importlib.util.find_spec(
+        "ti.tools.web.one_pass"
+    )
     with pytest.raises(ModuleNotFoundError):
         importlib.import_module("lookup.pages")
 
 
-@pytest.mark.parametrize("url,ok", [
-    ("https://example.org/a", True), ("http://localhost/x", False), ("file:///etc/passwd", False),
-    ("http://10.0.0.1/", False), ("https://intranet.local/", False)])
+@pytest.mark.parametrize(
+    "url,ok",
+    [
+        ("https://example.org/a", True),
+        ("http://localhost/x", False),
+        ("file:///etc/passwd", False),
+        ("http://10.0.0.1/", False),
+        ("https://intranet.local/", False),
+    ],
+)
 def test_only_public_addresses_are_opened(url, ok):
     assert pages.safe_url(url) is ok
+
+
+@pytest.mark.parametrize(
+    "address,ok",
+    [
+        ("93.184.216.34", True),
+        ("10.0.0.5", False),
+        ("127.0.0.1", False),
+        ("169.254.169.254", False),
+        ("::1", False),
+    ],
+)
+def test_a_public_name_that_points_at_a_private_machine_is_not_opened(monkeypatch, address, ok):
+    monkeypatch.setattr(pages, "RESOLVE", lambda host, port: [(2, 1, 6, "", (address, 0))])
+    assert pages.resolves_public("https://intranet.example.org/") is ok
+    called = []
+
+    def handler(request):
+        called.append(1)
+        return httpx.Response(200, text="<p>x</p>", headers={"content-type": "text/html"})
+
+    page = pages.fetch(
+        "https://intranet.example.org/", httpx.Client(transport=httpx.MockTransport(handler)), None
+    )
+    assert page["ok"] is ok and bool(called) is ok
+    assert ok or page["error"] == "not a public web address"
+
+
+def test_a_redirect_to_a_name_on_a_private_machine_is_refused(monkeypatch):
+    monkeypatch.setattr(
+        pages,
+        "RESOLVE",
+        lambda host, port: [
+            (2, 1, 6, "", ("10.0.0.5" if host == "inside.example.org" else "93.184.216.34", 0))
+        ],
+    )
+
+    def handler(request):
+        if request.url.host == "example.org":
+            return httpx.Response(302, headers={"location": "https://inside.example.org/secret"})
+        return httpx.Response(200, text="<p>secret</p>", headers={"content-type": "text/html"})
+
+    page = pages.fetch(
+        "https://example.org/a", httpx.Client(transport=httpx.MockTransport(handler)), None
+    )
+    assert (
+        not page["ok"]
+        and page["error"] == "redirected to a non-public address"
+        and "secret" not in page["text"]
+    )
+
+
+def test_a_name_that_does_not_resolve_is_left_to_the_request(monkeypatch):
+    def fail(host, port):
+        raise OSError("no such host")
+
+    monkeypatch.setattr(pages, "RESOLVE", fail)
+    assert pages.resolves_public("https://nowhere.example.org/") is True
 
 
 def test_a_page_is_fetched_once_and_saved_with_its_date(tmp_path):
@@ -38,7 +105,9 @@ def test_a_page_is_fetched_once_and_saved_with_its_date(tmp_path):
     assert json.loads(next(tmp_path.glob("*.json")).read_text())["ok"]
 
 
-@pytest.mark.parametrize("status,kept", [(429, False), (503, False), (500, False), (404, True), (403, True)])
+@pytest.mark.parametrize(
+    "status,kept", [(429, False), (503, False), (500, False), (404, True), (403, True)]
+)
 def test_a_page_that_failed_for_now_is_not_saved_and_one_that_is_gone_is(tmp_path, status, kept):
     """A rate limit or a server fault may pass on the next try; a saved copy would fail the quote for good."""
     calls = []

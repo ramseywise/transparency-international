@@ -44,5 +44,6 @@ Statuses: draft, sent (to the lead researcher, awaiting reply), approved (for th
 |---|---|---|---|
 | `docs/proposal-v1.md` | draft | v1, 2026-11-30; checked and revised; no approval on record | 2026-11-30 rows above |
 | `docs/proposal-v2.md` | draft | v2, 2026-11-30; checked and revised; no approval on record | 2026-11-30 rows above |
+| `docs/eia/research-proposal.md` | draft | v2, 2026-11-30; the one proposal file, as `proposal-v2.md` is now named; checked and revised; no approval on record. Row added 2026-12-23, when the check `tests/test_milestone_versions.py` found none | 2026-11-30 row "Proposal v2 checked and revised" above |
 | `docs/literature-review.md` | draft | 2026-11-30; provisional; no approval on record | 2026-11-30 rows above |
 | `docs/brief.md` | draft | 2026-11-30; not confirmed by the lead researcher | 2026-11-30 row above; Open |

@@ -12,16 +12,39 @@ from ti.tools.library.catalogue.quotes import (
     source_text,
 )
 
-PDF = {"pages": [
-    {"page": 1, "blocks": ["Fossil fuel interests are defined as people and organisations.", "The first page ends with a"],
-     "tables": [{"rows": [["Badge", "Delegates"], ["Party overflow", "2,440"]]}]},
-    {"page": 2, "blocks": ["sentence that runs over the break.", "Undue influence is “not defined” – anywhere."], "tables": []},
-    {"page": 3, "blocks": ["A closing remark."], "tables": []},
-]}
-WEB = {"title": "A web page", "description": "About badges",
-       "sections": [{"heading": "Method", "level": 2,
-                     "paragraphs": [{"n": 1, "text": "Every line was checked by hand."}]}],
-       "figures": []}
+PDF = {
+    "pages": [
+        {
+            "page": 1,
+            "blocks": [
+                "Fossil fuel interests are defined as people and organisations.",
+                "The first page ends with a",
+            ],
+            "tables": [{"rows": [["Badge", "Delegates"], ["Party overflow", "2,440"]]}],
+        },
+        {
+            "page": 2,
+            "blocks": [
+                "sentence that runs over the break.",
+                "Undue influence is “not defined” – anywhere.",
+            ],
+            "tables": [],
+        },
+        {"page": 3, "blocks": ["A closing remark."], "tables": []},
+    ]
+}
+WEB = {
+    "title": "A web page",
+    "description": "About badges",
+    "sections": [
+        {
+            "heading": "Method",
+            "level": 2,
+            "paragraphs": [{"n": 1, "text": "Every line was checked by hand."}],
+        }
+    ],
+    "figures": [],
+}
 
 
 def _check(quote, page, doc=PDF):
@@ -34,8 +57,18 @@ def test_normalise_plain_quotes_dashes_spaces_case():
 
 
 def test_zero_width_characters_in_the_source_are_ignored():
-    z = chr(0x200B)  # zero-width space, written as a number so the test file has no invisible character
-    doc = {"pages": [{"page": 1, "blocks": [f"{z}Below is a list{z} {z}of the 859 companies{z}"], "tables": []}]}
+    z = chr(
+        0x200B
+    )  # zero-width space, written as a number so the test file has no invisible character
+    doc = {
+        "pages": [
+            {
+                "page": 1,
+                "blocks": [f"{z}Below is a list{z} {z}of the 859 companies{z}"],
+                "tables": [],
+            }
+        ]
+    }
     assert z in doc["pages"][0]["blocks"][0]
     assert _check("Below is a list of the 859 companies", 1, doc) == "ok"
     assert _check("Below is a list of the 858 companies", 1, doc) == "not_found"
@@ -79,11 +112,17 @@ def test_web_page_has_no_page_check():
 
 
 def test_check_record_reads_the_four_quote_fields():
-    record = {"id": "s", "definitions": [{"quote": "A closing remark.", "page": 3}],
-              "findings": [{"quote": "invented", "page": 1}, {"note": "no quote here"}],
-              "summary": "A closing remark that is never checked."}
+    record = {
+        "id": "s",
+        "definitions": [{"quote": "A closing remark.", "page": 3}],
+        "findings": [{"quote": "invented", "page": 1}, {"note": "no quote here"}],
+        "summary": "A closing remark that is never checked.",
+    }
     out = check_record(record, PDF)
-    assert [(r["field"], r["result"]) for r in out] == [("definitions", "ok"), ("findings", "not_found")]
+    assert [(r["field"], r["result"]) for r in out] == [
+        ("definitions", "ok"),
+        ("findings", "not_found"),
+    ]
 
 
 def _library(tmp_path):
@@ -91,14 +130,18 @@ def _library(tmp_path):
     (root / "processed" / "records").mkdir(parents=True)
     (root / paths.TEXT).mkdir(parents=True)
     (root / paths.TEXT / "good.json").write_text(json.dumps(PDF))
-    (root / "processed" / "records" / "good.json").write_text(json.dumps({"findings": [{"quote": "A closing remark.", "page": 3}]}))
+    (root / "processed" / "records" / "good.json").write_text(
+        json.dumps({"findings": [{"quote": "A closing remark.", "page": 3}]})
+    )
     return root
 
 
 def test_check_all_tally_and_problems(tmp_path):
     root = _library(tmp_path)
     (root / "processed" / "records" / "broken.json").write_text("{not json")
-    (root / "processed" / "records" / "orphan.json").write_text(json.dumps({"findings": [{"quote": "x y z", "page": 1}]}))
+    (root / "processed" / "records" / "orphan.json").write_text(
+        json.dumps({"findings": [{"quote": "x y z", "page": 1}]})
+    )
     res = check_all(root)
     assert (res["records"], res["quotes"], res["ok"], res["share_ok"]) == (1, 1, 1, 1.0)
     assert {p["id"] for p in res["problems"]} == {"broken", "orphan"}
@@ -109,7 +152,9 @@ def test_cli_exits_with_an_error_only_when_a_quote_fails(tmp_path, capsys):
     root = _library(tmp_path)
     lit.main(["--root", str(root), "check-quotes"])
     assert "1 quotes in 1 records: 1 found" in capsys.readouterr().out
-    (root / "processed" / "records" / "good.json").write_text(json.dumps({"findings": [{"quote": "made up words", "page": 3}]}))
+    (root / "processed" / "records" / "good.json").write_text(
+        json.dumps({"findings": [{"quote": "made up words", "page": 3}]})
+    )
     try:
         lit.main(["--root", str(root), "check-quotes"])
     except SystemExit as e:

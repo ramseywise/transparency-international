@@ -10,11 +10,13 @@ organisation's name, not the whole page; the check still uses the whole text.
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import hashlib
 import ipaddress
 import json
 import re
+import socket
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -71,6 +73,27 @@ def safe_url(url: str) -> bool:
     return ip.is_global
 
 
+RESOLVE = socket.getaddrinfo  # a test replaces this; nothing else should
+
+
+def resolves_public(url: str) -> bool:
+    """False when the host name of a public-looking address resolves to a local or private machine
+    (a name such as `intranet.example.org` pointing at 10.0.0.5). A name that does not resolve is left to
+    the request, which then fails as a network error. Limit: the name is looked up again when the page is
+    opened, so a server that changes its answer between the two look-ups is not caught."""
+    host = urlparse(url).hostname or ""
+    try:
+        ipaddress.ip_address(host)
+        return True  # a literal address: safe_url has judged it
+    except ValueError:
+        pass
+    try:
+        found = RESOLVE(host, None)
+    except OSError:
+        return True
+    return all(ipaddress.ip_address(info[4][0].split("%")[0]).is_global for info in found)
+
+
 def html_text(raw: bytes, encoding: str | None = None) -> tuple[str, str | None]:
     from bs4 import BeautifulSoup
 
@@ -94,8 +117,9 @@ def looks_like_login(url: str, text: str) -> bool:
     if LOGIN.search(urlparse(url).path):
         return True
     head = text[:3000].lower()
-    return ("password" in head and ("sign in" in head or "log in" in head)
-            and len(text.split()) < 400)
+    return (
+        "password" in head and ("sign in" in head or "log in" in head) and len(text.split()) < 400
+    )
 
 
 def json_text(value) -> str:
@@ -124,7 +148,12 @@ def retryable(error: str | None) -> bool:
     is never saved: a saved copy would turn one busy minute into "the quote is not on the page" for good."""
     if error == "network":
         return True
-    return bool(error) and error.startswith("HTTP ") and error[5:].isdigit() and int(error[5:]) in RETRY_STATUS
+    return (
+        bool(error)
+        and error.startswith("HTTP ")
+        and error[5:].isdigit()
+        and int(error[5:]) in RETRY_STATUS
+    )
 
 
 def fetch(url: str, client: httpx.Client, cache: Path | None = None) -> dict:
@@ -143,15 +172,23 @@ def fetch(url: str, client: httpx.Client, cache: Path | None = None) -> dict:
 
 
 def _fetch(url: str, client: httpx.Client) -> dict:
-    page = {"url": url, "final_url": url, "kind": None, "title": None, "text": "",
-            "fetched": today(), "ok": False, "error": None}
-    if not safe_url(url):
+    page = {
+        "url": url,
+        "final_url": url,
+        "kind": None,
+        "title": None,
+        "text": "",
+        "fetched": today(),
+        "ok": False,
+        "error": None,
+    }
+    if not safe_url(url) or not resolves_public(url):
         page["error"] = "not a public web address"
         return page
     try:
         with client.stream("GET", url, follow_redirects=True, timeout=TIMEOUT) as r:
             page["final_url"] = str(r.url)
-            if not safe_url(page["final_url"]):
+            if not safe_url(page["final_url"]) or not resolves_public(page["final_url"]):
                 page["error"] = "redirected to a non-public address"
                 return page
             if r.status_code >= 400:
@@ -185,10 +222,8 @@ def _fetch(url: str, client: httpx.Client) -> dict:
         page["kind"] = "data"
         text = raw.decode(encoding or "utf-8", errors="replace")
         if "json" in ctype:
-            try:
+            with contextlib.suppress(ValueError):
                 text = json_text(json.loads(text))
-            except ValueError:
-                pass
         page["text"] = text
     else:
         page["error"] = f"not a page or PDF ({ctype})"
@@ -211,13 +246,30 @@ def _name_tokens(names: list[str]) -> list[str]:
         for w in re.findall(r"[^\W\d_][\w&'-]*", n):
             if len(w) >= 4 or (len(w) >= 2 and w.isupper()):
                 out.add(w.lower())
-    stop = {"gmbh", "group", "company", "limited", "association", "international", "the",
-            "national", "foundation", "institute", "and", "for"}
+    stop = {
+        "gmbh",
+        "group",
+        "company",
+        "limited",
+        "association",
+        "international",
+        "the",
+        "national",
+        "foundation",
+        "institute",
+        "and",
+        "for",
+    }
     return sorted(out - stop)
 
 
-def excerpt(text: str, names: list[str], head: int = HEAD_WORDS, limit: int = PAGE_WORDS,
-            terms: tuple[str, ...] = ()) -> str:
+def excerpt(
+    text: str,
+    names: list[str],
+    head: int = HEAD_WORDS,
+    limit: int = PAGE_WORDS,
+    terms: tuple[str, ...] = (),
+) -> str:
     """The opening `head` words, then the paragraphs that name the organisation, then (room
     left) the paragraphs with one of `terms`, to `limit`; shown in page order. Annual reports and
     statutes say "the Group" or "the Company" where they state an activity or an owner, so the
@@ -287,14 +339,24 @@ def quote_on_page(quote: str, page_text: str) -> bool:
     page = normalise(page_text)
     if q in page:
         return True
+
     # HTML breaks lines inside inline markup ("\nName\n", "LEGMC\n)"): same characters, spacing ignored
-    tight = lambda s: re.sub(r"\s+", "", s)
+    def tight(s):
+        return re.sub(r"\s+", "", s)
+
     if tight(q) in tight(page):
         return True
+
     # Encyclopaedia footnote markers inside a sentence ("party [5] [6] ."), which a quote leaves out
     # and the pronunciation an encyclopaedia puts after a name ("s.a. ( french pronunciation:
     # [ sɛ̃ ɡɔbɛ̃ ] ) is a"), which a quote of the sentence leaves out (wave 2, 2026-11-26)
-    unmark = lambda s: tight(re.sub(
-        r"\[\s*(\d+|[a-z]|note \d+|citation needed)\s*\]|\(\s*[^()]{0,40}pronunciation:\s*\[[^\]]*\]\s*\)",
-        "", s))
+    def unmark(s):
+        return tight(
+            re.sub(
+                r"\[\s*(\d+|[a-z]|note \d+|citation needed)\s*\]|\(\s*[^()]{0,40}pronunciation:\s*\[[^\]]*\]\s*\)",
+                "",
+                s,
+            )
+        )
+
     return unmark(q) in unmark(page)

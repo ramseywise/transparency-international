@@ -37,7 +37,10 @@ def _reason(e: BaseException) -> str:
 
 
 def search_libraries(
-    query: str, libraries: dict[str, Path | str], k: int = 8, source: str | None = None,
+    query: str,
+    libraries: dict[str, Path | str],
+    k: int = 8,
+    source: str | None = None,
     skip: dict[str, str] | None = None,
 ) -> dict:
     """Search each library and merge. ``libraries`` maps a study name to its library folder.

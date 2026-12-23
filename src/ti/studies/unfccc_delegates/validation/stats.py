@@ -163,7 +163,9 @@ def _stratified_core(
         p_hat = float(np.sum(W * p_h))
         pbar = float(np.sum(W * p_t))
         lo, hi, se = interval(p_hat, pbar, var)
-        return dict(estimate=p_hat, ci_low=lo, ci_high=hi, se=se, unobserved_weight=0.0, notes=notes)
+        return dict(
+            estimate=p_hat, ci_low=lo, ci_high=hi, se=se, unobserved_weight=0.0, notes=notes
+        )
 
     # empty_strata == "bound": unobserved strata are set to all-wrong (lower
     # scenario) and all-right (upper scenario); their variance is taken as 0
@@ -177,7 +179,9 @@ def _stratified_core(
         f"{int(empty.sum())} stratum/strata unobserved ({w_empty:.1%} of the "
         "population): estimate withheld, interval spans all-wrong to all-right for them"
     )
-    return dict(estimate=float("nan"), ci_low=lo, ci_high=hi, se=se, unobserved_weight=w_empty, notes=notes)
+    return dict(
+        estimate=float("nan"), ci_low=lo, ci_high=hi, se=se, unobserved_weight=w_empty, notes=notes
+    )
 
 
 def stratified_proportion(
@@ -290,8 +294,15 @@ def accuracy_by_group(
     for grp in sorted(stratum_group.unique(), key=str):
         sub = sample[sample[group_col] == grp]
         pop = pop_all[stratum_group[stratum_group == grp].index]
-        rows.append((grp, stratified_proportion(sub, stratum_col, correct_col, pop, conf, empty_strata)))
-    rows.append(("ALL", stratified_proportion(sample, stratum_col, correct_col, pop_all, conf, empty_strata)))
+        rows.append(
+            (grp, stratified_proportion(sub, stratum_col, correct_col, pop, conf, empty_strata))
+        )
+    rows.append(
+        (
+            "ALL",
+            stratified_proportion(sample, stratum_col, correct_col, pop_all, conf, empty_strata),
+        )
+    )
     out = pd.DataFrame(
         {
             group_col: [g for g, _ in rows],
@@ -304,7 +315,9 @@ def accuracy_by_group(
         }
     )
     out["margin"] = (out["ci_high"] - out["ci_low"]) / 2
-    return out[[group_col, "n_checked", "N_population", "accuracy", "ci_low", "ci_high", "margin", "notes"]]
+    return out[
+        [group_col, "n_checked", "N_population", "accuracy", "ci_low", "ci_high", "margin", "notes"]
+    ]
 
 
 # ----------------------------------------------- precision and recall
@@ -380,8 +393,10 @@ def precision_recall_by_category(
     pred_of = sample.groupby(stratum_col)[pred_col].first().reindex(pop.index)
     n_h = sample.groupby(stratum_col).size().reindex(pop.index).fillna(0)
     _check_sizes(pop, n_h)
-    cats = list(categories) if categories is not None else sorted(
-        set(sample[pred_col]) | set(sample[truth_col]), key=str
+    cats = (
+        list(categories)
+        if categories is not None
+        else sorted(set(sample[pred_col]) | set(sample[truth_col]), key=str)
     )
     rng = np.random.default_rng(seed)
     N = pop.to_numpy()
@@ -394,7 +409,7 @@ def precision_recall_by_category(
         notes: list[str] = []
         prec = dict(estimate=np.nan, ci_low=np.nan, ci_high=np.nan)
         if len(sub):
-            flag = (sub[truth_col] == c)
+            flag = sub[truth_col] == c
             tmp = sub.assign(_hit=flag)
             prec = stratified_proportion(tmp, stratum_col, "_hit", pop[pop.index[is_pred]], conf)
             notes += prec["notes"]
@@ -426,7 +441,9 @@ def precision_recall_by_category(
         n_true = int(x.sum())
         if t_hat <= 0:
             rec = rlo = rhi = np.nan
-            notes.append("no true members of this category were found in the sample: recall undefined")
+            notes.append(
+                "no true members of this category were found in the sample: recall undefined"
+            )
         else:
             rec = tp_hat / t_hat
             boot_x = rng.binomial(n[:, None].astype(int), share[:, None], size=(len(N), n_boot))
@@ -440,7 +457,9 @@ def precision_recall_by_category(
             if n_true < 10:
                 notes.append(f"only {n_true} true members checked: recall interval is unreliable")
             if (n == 1).any():
-                notes.append("strata with n_h = 1 add no resampling variation to the recall interval")
+                notes.append(
+                    "strata with n_h = 1 add no resampling variation to the recall interval"
+                )
         rows.append(
             dict(
                 category=c,
@@ -495,9 +514,7 @@ def weighted_confusion_table(
     if (n_h == 0).any():
         raise ValueError(f"strata {list(pop.index[n_h == 0])} have no checked records")
     w = (pop / n_h).reindex(sample[stratum_col]).to_numpy()
-    tab = pd.crosstab(
-        sample[pred_col], sample[truth_col], values=w, aggfunc="sum"
-    ).fillna(0.0)
+    tab = pd.crosstab(sample[pred_col], sample[truth_col], values=w, aggfunc="sum").fillna(0.0)
     labels = sorted(set(tab.index) | set(tab.columns), key=str)
     tab = tab.reindex(index=labels, columns=labels, fill_value=0.0)
     tab.index.name, tab.columns.name = "predicted", "expert"

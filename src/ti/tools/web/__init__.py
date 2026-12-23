@@ -5,8 +5,10 @@ its text as the dated snapshot, and checks that a quote is on it: it holds the o
 checked quote (ON_PAGE, NOT_ON_PAGE, NOT_OPENED) and the one HTTP client. `page_cache.py` is the
 study-wide store of fetched pages.
 
-`one_pass.py` looks one case up: one API call with web search, the quote checked against its page in
-code, one JSON record per case, held keys never sent, one line per run in the run log. `llm.py` is its
+A look-up of one case is three modules: `lookup.py` (one API call with web search, the quote checked
+against its page in code), `records.py` (one JSON record per case, written whole or not at all; held keys
+never sent) and `runs.py` (the run, the named outcome of each case, one line per run in the run log).
+`one_pass.py` is the old import path and re-exports them. `llm.py` is the
 model call (retries, token and cost count, the model an agent file pins); `codebook.py` reads a
 study's codebook.
 

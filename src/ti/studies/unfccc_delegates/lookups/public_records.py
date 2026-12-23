@@ -43,16 +43,62 @@ OUT = layout.PUBLIC / "lookups/records.jsonl"
 WITHHELD = layout.DATA / "one-pass/public_withheld.csv"
 
 # Fields with no free text written from a person's details; not searched for names.
-NOT_SEARCHED = {"key", "url", "model", "client", "codebook_version", "date", "expert_checked", "check",
-                "identified", "kind", "fossil", "renewable", "lookup"}
+NOT_SEARCHED = {
+    "key",
+    "url",
+    "model",
+    "client",
+    "codebook_version",
+    "date",
+    "expert_checked",
+    "check",
+    "identified",
+    "kind",
+    "fossil",
+    "renewable",
+    "lookup",
+}
 # An organisation that reads like a person rather than a body.
-PERSON_LIKE = re.compile(r"self[- ]?employ|\bindependent\b|personal capacity|freelanc|\bindividual\b|"
-                         r"own account|private (?:consultant|person|individual)|\bsole (?:trader|proprietor)",
-                         re.I)
+PERSON_LIKE = re.compile(
+    r"self[- ]?employ|\bindependent\b|personal capacity|freelanc|\bindividual\b|"
+    r"own account|private (?:consultant|person|individual)|\bsole (?:trader|proprietor)",
+    re.I,
+)
 # Titles that open a name in the lists of participants, compared after normalising (dots removed).
-HONORIFICS = {"mr", "ms", "mrs", "miss", "mx", "dr", "prof", "he", "se", "m", "mme", "mlle", "sr", "sra",
-              "srta", "sir", "dame", "hon", "rev", "lord", "lady", "sheikh", "shaikh", "excmo", "excma",
-              "dna", "don", "dona", "herr", "frau", "pr", "me"}
+HONORIFICS = {
+    "mr",
+    "ms",
+    "mrs",
+    "miss",
+    "mx",
+    "dr",
+    "prof",
+    "he",
+    "se",
+    "m",
+    "mme",
+    "mlle",
+    "sr",
+    "sra",
+    "srta",
+    "sir",
+    "dame",
+    "hon",
+    "rev",
+    "lord",
+    "lady",
+    "sheikh",
+    "shaikh",
+    "excmo",
+    "excma",
+    "dna",
+    "don",
+    "dona",
+    "herr",
+    "frau",
+    "pr",
+    "me",
+}
 MAX_WORDS = 8
 
 
@@ -67,8 +113,10 @@ def name_forms(raw: str) -> set[str]:
     """The normalised forms of one participant name, honorifics removed; only forms of two words or more.
     'Surname, Given' gives both orders."""
     words = raw.split()
-    while words and (words[0].replace(".", "").casefold() in HONORIFICS
-                     or (words[0].endswith(".") and len(words[0]) <= 5)):
+    while words and (
+        words[0].replace(".", "").casefold() in HONORIFICS
+        or (words[0].endswith(".") and len(words[0]) <= 5)
+    ):
         words = words[1:]
     rest = " ".join(words)
     forms = {norm(rest)}
@@ -108,7 +156,7 @@ def contains_name(text: str, names: set[str]) -> bool:
     words = norm(text).split()
     for size in range(2, MAX_WORDS + 1):
         for i in range(len(words) - size + 1):
-            if " ".join(words[i:i + size]) in names:
+            if " ".join(words[i : i + size]) in names:
                 return True
     return False
 
@@ -132,8 +180,13 @@ def review(record: dict, names: set[str], held: set[str]) -> tuple[str, list[str
     return None
 
 
-def run(records: Path = RECORDS, delegates: Path = DELEGATES, held: Path = HELD,
-        out: Path = OUT, withheld: Path = WITHHELD) -> dict:
+def run(
+    records: Path = RECORDS,
+    delegates: Path = DELEGATES,
+    held: Path = HELD,
+    out: Path = OUT,
+    withheld: Path = WITHHELD,
+) -> dict:
     names = load_names(delegates)
     keys = held_keys(held)
     kept, flagged = [], []
@@ -141,7 +194,9 @@ def run(records: Path = RECORDS, delegates: Path = DELEGATES, held: Path = HELD,
         record = json.loads(f.read_text(encoding="utf-8"))
         why = review(record, names, keys)
         if why:
-            flagged.append({"key": record.get("key", f.stem), "reason": why[0], "fields": " ".join(why[1])})
+            flagged.append(
+                {"key": record.get("key", f.stem), "reason": why[0], "fields": " ".join(why[1])}
+            )
         else:
             kept.append(record)
     kept.sort(key=lambda r: r.get("key", ""))
@@ -159,13 +214,21 @@ def run(records: Path = RECORDS, delegates: Path = DELEGATES, held: Path = HELD,
     reasons: dict[str, int] = {}
     for row in flagged:
         reasons[row["reason"]] = reasons.get(row["reason"], 0) + 1
-    return {"records": len(kept) + len(flagged), "public": len(kept), "withheld": len(flagged),
-            "withheld_by_reason": reasons, "participant_name_forms": len(names),
-            "out": str(out), "withheld_list": str(withheld)}
+    return {
+        "records": len(kept) + len(flagged),
+        "public": len(kept),
+        "withheld": len(flagged),
+        "withheld_by_reason": reasons,
+        "participant_name_forms": len(names),
+        "out": str(out),
+        "withheld_list": str(withheld),
+    }
 
 
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.parse_args(argv)
     print(json.dumps(run(), ensure_ascii=False, indent=1))
 

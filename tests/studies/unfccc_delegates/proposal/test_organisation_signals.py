@@ -81,7 +81,11 @@ def test_missing_information_counts_and_status(tables):
     orgs, dels, merges = tables
     status = s.delegate_status(orgs, dels, merges)
     assert len(status) == len(dels)
-    assert int(status.str.startswith("no organisation").sum()) == int(dels["org_id"].isna().sum()) == 22
+    assert (
+        int(status.str.startswith("no organisation").sum())
+        == int(dels["org_id"].isna().sum())
+        == 22
+    )
     t = s.missing_information(orgs, dels, merges)
     assert t.loc[t["gap"].str.startswith("Organisation type"), "affected"].item() == len(orgs)
     assert set(t["status"]) == {"not run"}
@@ -100,7 +104,9 @@ def test_chart_data_has_no_personal_names(tables):
 def test_signal_numbers_on_the_cleaned_tables(tables):
     orgs, dels, _ = tables
     v = {r["measure"]: r["value"] for r in s.signal_numbers(orgs, dels)}
-    assert v["relation_guest_party_overflow"] + v["relation_paid_by_delegation_party_overflow"] <= 2440
+    assert (
+        v["relation_guest_party_overflow"] + v["relation_paid_by_delegation_party_overflow"] <= 2440
+    )
     assert v["relation_delegations"] == 28
     assert v["relation_delegations_single_answer"] == 4
     assert v["organisations_shared_across_delegations"] == 16

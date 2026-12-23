@@ -1,0 +1,23 @@
+name: Method question
+description: A question or suggestion about a definition, a threshold, the sampling or the statistics
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: The lead researcher decides method questions. An issue starts the discussion; it does not change the codebook.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question or suggestion
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which rule, definition or document
+      placeholder: Codebook section, decisions.md entry or README step
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sources
+      description: Published work or data that supports the suggestion.

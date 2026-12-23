@@ -7,18 +7,27 @@ from ti.studies.unfccc_delegates.rules import unknown_kinds as U
 
 QUOTE, URL = "We are an agency of the state.", "https://example.org/a"
 REVIEW = json.dumps({"evidence": [{"quote": QUOTE, "source_url": URL}]})
-RD = {"kinds": {"X|zorvex": {"kind": U.PUB, "quote": QUOTE, "url": URL, "weak": False},
-                "X|blimpo": {"kind": U.PUB, "quote": "not in the record", "url": URL, "weak": False}},
-      "open": ["X|held thing solutions"]}
+RD = {
+    "kinds": {
+        "X|zorvex": {"kind": U.PUB, "quote": QUOTE, "url": URL, "weak": False},
+        "X|blimpo": {"kind": U.PUB, "quote": "not in the record", "url": URL, "weak": False},
+    },
+    "open": ["X|held thing solutions"],
+}
 
 
 def orgs(*names, dl="X", review=REVIEW):
     return pd.DataFrame({"organisation_to_search": names, "delegation": dl, "review_json": review})
 
 
-FINAL = pd.DataFrame({"Home organization": ["Quandrilla", "Twokinds", "Twokinds", "ABCD"],
-                      "kind_final": [U.CIV, U.CIV, U.BUS, U.BUS], "fossil_final": ["", "", "tier: tier_1", ""],
-                      "renewable_final": ["", "", "unknown", ""]})
+FINAL = pd.DataFrame(
+    {
+        "Home organization": ["Quandrilla", "Twokinds", "Twokinds", "ABCD"],
+        "kind_final": [U.CIV, U.CIV, U.BUS, U.BUS],
+        "fossil_final": ["", "", "tier: tier_1", ""],
+        "renewable_final": ["", "", "unknown", ""],
+    }
+)
 
 
 def kinds(*names, **kw):
@@ -51,19 +60,43 @@ def test_links_are_never_set_from_a_name_or_another_delegation():
 
 def test_one_row_per_organisation_and_department_rows_lose_the_other_search():
     d = pd.DataFrame({"review_json": [REVIEW] * 3})
-    o = orgs("Zorvex", "ZORVEX", "Nimble").drop(columns="review_json").assign(
-        organisation_taken_from=["Home organization"] * 2 + ["Department"],
-        **{c: "text" for c in ("why_unknown", "earlier_status", "earlier_match", "earlier_note", "earlier_pages")})
-    o = S.with_kinds(o, d.assign(**{"Home organization": "", "kind_final": "", "fossil_final": "",
-                                    "renewable_final": ""}), RD)
+    o = (
+        orgs("Zorvex", "ZORVEX", "Nimble")
+        .drop(columns="review_json")
+        .assign(
+            organisation_taken_from=["Home organization"] * 2 + ["Department"],
+            **{
+                c: "text"
+                for c in (
+                    "why_unknown",
+                    "earlier_status",
+                    "earlier_match",
+                    "earlier_note",
+                    "earlier_pages",
+                )
+            },
+        )
+    )
+    o = S.with_kinds(
+        o,
+        d.assign(
+            **{"Home organization": "", "kind_final": "", "fossil_final": "", "renewable_final": ""}
+        ),
+        RD,
+    )
     t = S.organisations(o, RD).set_index("organisation")
     assert t["delegates"].to_dict() == {"Zorvex": 2, "Nimble": 1}
     assert t.loc["Nimble", "earlier_match"] == "" and t.loc["Zorvex", "kind"] == U.PUB
 
 
 def test_a_ruling_beats_the_held_list():
-    o = pd.DataFrame([{"organisation_to_search": "Union of Towns", "delegation": "X", "review_json": ""}])
+    o = pd.DataFrame(
+        [{"organisation_to_search": "Union of Towns", "delegation": "X", "review_json": ""}]
+    )
     final = pd.DataFrame(columns=["Home organization", "kind_final"])
-    rd = {"open": ["X|union of towns"], "ruled": {"X|union of towns": {"kind": U.PUB, "rule": "B18"}}}
+    rd = {
+        "open": ["X|union of towns"],
+        "ruled": {"X|union of towns": {"kind": U.PUB, "rule": "B18"}},
+    }
     r = U.classify(o, final, rd).iloc[0]
     assert (r.kind, r.kind_method, r.kind_rule) == (U.PUB, U.M_RULING, "B18")

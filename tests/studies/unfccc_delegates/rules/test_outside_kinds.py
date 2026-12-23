@@ -7,14 +7,23 @@ STEP = "organisation search: kind"
 
 
 def frames():
-    rows = pd.DataFrame({
-        "delegation": ["A"] * 6,
-        "Home organization": ["Gas Co", "riyadh", "Nobody", "Ministry", "Guard", "Oil Co"],
-        "Department": ["", "MoEn", "", "", "", ""]})
-    full = pd.DataFrame({
-        "kind_counted": ["", "", "", "public_sector", "", "unknown"], "kind_counted_from": "",
-        "org_fossil_result": ["", "", "", "", "", "tier"], "case": "", "role_rule": "",
-        "next_step": [STEP, STEP, STEP, "", "excluded from search: security", STEP]})
+    rows = pd.DataFrame(
+        {
+            "delegation": ["A"] * 6,
+            "Home organization": ["Gas Co", "riyadh", "Nobody", "Ministry", "Guard", "Oil Co"],
+            "Department": ["", "MoEn", "", "", "", ""],
+        }
+    )
+    full = pd.DataFrame(
+        {
+            "kind_counted": ["", "", "", "public_sector", "", "unknown"],
+            "kind_counted_from": "",
+            "org_fossil_result": ["", "", "", "", "", "tier"],
+            "case": "",
+            "role_rule": "",
+            "next_step": [STEP, STEP, STEP, "", "excluded from search: security", STEP],
+        }
+    )
     return full, rows
 
 
@@ -33,10 +42,16 @@ def test_a_kind_needs_a_page_and_a_quote():
 
 
 def test_never_searched_queue_and_find():
-    o = pd.DataFrame({
-        "delegation": ["Aland", "Aland", "Bland", "Bland"],
-        "organisation": ["TVM", "Big Body", "Aland", "Searched"], "delegates": ["1", "4", "2", "3"],
-        "kind_final": ["unknown"] * 4, "case": ["", "", "", "W1-1"], "next_step": [STEP] * 4})
+    o = pd.DataFrame(
+        {
+            "delegation": ["Aland", "Aland", "Bland", "Bland"],
+            "organisation": ["TVM", "Big Body", "Aland", "Searched"],
+            "delegates": ["1", "4", "2", "3"],
+            "kind_final": ["unknown"] * 4,
+            "case": ["", "", "", "W1-1"],
+            "next_step": [STEP] * 4,
+        }
+    )
     q, out = OP.never_searched(o)
     assert q["organisation"].tolist() == ["Big Body", "TVM"]
     assert out["organisation"].tolist() == ["Aland"]

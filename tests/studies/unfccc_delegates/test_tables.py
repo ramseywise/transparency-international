@@ -1,11 +1,21 @@
 """The shared table names and reader: one place for every path, one way to read a table."""
+
 from ti import layout
 from ti.studies.unfccc_delegates import tables
 
 
 def test_every_table_is_inside_the_data_folder_and_absolute():
-    for p in (tables.RAW, tables.CLEANED, tables.ORGS_CLEANED, tables.ADMITTED, tables.WITH_REFERENCES,
-              tables.WORKING, tables.EVIDENCE, tables.DELEGATES, tables.ORGANISATIONS):
+    for p in (
+        tables.RAW,
+        tables.CLEANED,
+        tables.ORGS_CLEANED,
+        tables.ADMITTED,
+        tables.WITH_REFERENCES,
+        tables.WORKING,
+        tables.EVIDENCE,
+        tables.DELEGATES,
+        tables.ORGANISATIONS,
+    ):
         assert p.is_absolute()
         assert layout.STUDY / "data" in p.parents
 

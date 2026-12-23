@@ -25,11 +25,23 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-REQUIRED = ("version", "label_field", "fields", "rules", "negative_labels",
-            "confidence_by_level", "status_by_confidence", "unknown_reasons")
+REQUIRED = (
+    "version",
+    "label_field",
+    "fields",
+    "rules",
+    "negative_labels",
+    "confidence_by_level",
+    "status_by_confidence",
+    "unknown_reasons",
+)
 # Reasons the script itself sets, whatever the codebook lists.
-SCRIPT_REASONS = {"lookup failed", "not covered by the codebook", "nothing found",
-                  "could be several entities"}
+SCRIPT_REASONS = {
+    "lookup failed",
+    "not covered by the codebook",
+    "nothing found",
+    "could be several entities",
+}
 
 
 @dataclass
@@ -76,8 +88,10 @@ def labels_block(text: str) -> dict:
             if "unknown" not in data["fields"][data["label_field"]]:
                 raise ValueError("The label field must allow 'unknown'.")
             return data
-    raise ValueError("The codebook has no labels block (a ```json block with a 'fields' key, "
-                     "under 'Labels for the script'). The codebook skill says how to write it.")
+    raise ValueError(
+        "The codebook has no labels block (a ```json block with a 'fields' key, "
+        "under 'Labels for the script'). The codebook skill says how to write it."
+    )
 
 
 def major(version: str) -> int:
@@ -89,13 +103,17 @@ def load(path: Path | str, draft: bool = False) -> Codebook:
     """The codebook at `path`. A version below 1.0 is a draft, refused unless `draft`."""
     path = Path(path)
     if not path.exists():
-        raise SystemExit(f"No codebook at {path}. The codebook must be written and approved "
-                         "before classification (/codebook).")
+        raise SystemExit(
+            f"No codebook at {path}. The codebook must be written and approved "
+            "before classification (/codebook)."
+        )
     text = path.read_text()
     labels = labels_block(text)
     if major(labels["version"]) < 1 and not draft:
-        raise SystemExit(f"The codebook is version {labels['version']}, a draft. Classification "
-                         "needs an approved version 1.0 or later. Use --draft only for the "
-                         "codebook's own test on 20 organisations; its results go to a "
-                         "separate folder.")
+        raise SystemExit(
+            f"The codebook is version {labels['version']}, a draft. Classification "
+            "needs an approved version 1.0 or later. Use --draft only for the "
+            "codebook's own test on 20 organisations; its results go to a "
+            "separate folder."
+        )
     return Codebook(path=path, text=text, labels=labels)

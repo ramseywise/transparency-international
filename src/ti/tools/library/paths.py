@@ -60,9 +60,15 @@ def libraries(base: Path | str = BASE) -> list[str]:
     home = Path(base) / HOME
     if not home.is_dir():
         return []
-    return sorted(p.name.removesuffix(SUFFIX) for p in home.iterdir()
-                  if p.is_dir() and p.name.endswith(SUFFIX) and p.name != SUFFIX
-                  and not p.name.startswith(".") and (p / LEDGER).is_file())
+    return sorted(
+        p.name.removesuffix(SUFFIX)
+        for p in home.iterdir()
+        if p.is_dir()
+        and p.name.endswith(SUFFIX)
+        and p.name != SUFFIX
+        and not p.name.startswith(".")
+        and (p / LEDGER).is_file()
+    )
 
 
 def library(name: str | None = None, base: Path | str = BASE) -> Path:
@@ -80,7 +86,9 @@ def library(name: str | None = None, base: Path | str = BASE) -> Path:
     if len(found) == 1:
         return base / HOME / f"{found[0]}{SUFFIX}"
     raise ValueError(
-        f"name the library: {', '.join(found)}" if found else f"no library found under {base / HOME}/"
+        f"name the library: {', '.join(found)}"
+        if found
+        else f"no library found under {base / HOME}/"
     )
 
 
@@ -97,5 +105,5 @@ def on_disk(stored: str | Path, root: Path | str) -> Path:
         return p
     for marker in (RAW.name, PROCESSED.name):
         if marker in p.parts:
-            return Path(root).joinpath(*p.parts[p.parts.index(marker):])
+            return Path(root).joinpath(*p.parts[p.parts.index(marker) :])
     return p

@@ -26,14 +26,22 @@ from ti import layout
 ROOT = layout.STUDY
 REGISTER = "docs/archived/provisional-numbers.md"
 LABEL = re.compile(r"(?<![\w/-])provisional(?!\w|\.\w)", re.IGNORECASE)  # the word, not a file name
-COMPANIONS = {"numbers.md", "named-organisations.md"}  # records beside a report draft, not the draft
+COMPANIONS = {
+    "numbers.md",
+    "named-organisations.md",
+}  # records beside a report draft, not the draft
 
 
 def register_rows(text: str) -> list[list[str]]:
     rows = []
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if line.startswith("|") and len(cells) >= 3 and not set(cells[0]) <= set("-") and cells[0] != "Figure as written":
+        if (
+            line.startswith("|")
+            and len(cells) >= 3
+            and not set(cells[0]) <= set("-")
+            and cells[0] != "Figure as written"
+        ):
             rows.append(cells)
     return rows
 
@@ -115,7 +123,9 @@ def test_provisional_numbers_stay_out_of_unlabelled_formal_outputs(study):
 
 def test_at_least_one_register_is_checked():
     if not studies():
-        pytest.skip(f"no study has {REGISTER}: the folder move of 2026-12-22 dropped docs/archived/ and with it this file; the report's numbers are checked from data/tables by tests/studies/unfccc_delegates/report/test_report_final.py")
+        pytest.skip(
+            f"no study has {REGISTER}: the folder move of 2026-12-22 dropped docs/archived/ and with it this file; the report's numbers are checked from data/tables by tests/studies/unfccc_delegates/report/test_report_final.py"
+        )
 
 
 # The same check on an invented study, to show that it blocks and that it allows.
@@ -138,20 +148,26 @@ def invented(tmp_path):
 
 
 def test_allows_a_clean_proposal_and_a_labelled_draft(invented):
-    (invented / "report" / "draft.md").write_text("# Draft\n\n*PROVISIONAL. Not for publication.*\n\n1234 delegates.\n")
+    (invented / "report" / "draft.md").write_text(
+        "# Draft\n\n*PROVISIONAL. Not for publication.*\n\n1234 delegates.\n"
+    )
     (invented / "report" / "numbers.md").write_text("# Numbers\n\n`test_PROVISIONAL.csv`\n")
     assert problems(invented, invented.parent) == []
 
 
 def test_blocks_a_registered_figure_in_an_unlabelled_proposal(invented):
-    (invented / "docs" / "research-proposal.md").write_text("# Proposal\n\nA test found 1,234  Delegates.\n")
+    (invented / "docs" / "research-proposal.md").write_text(
+        "# Proposal\n\nA test found 1,234  Delegates.\n"
+    )
     assert problems(invented, invented.parent) == [
         "harbour/docs/research-proposal.md writes 1,234 delegates and is not labelled provisional"
     ]
 
 
 def test_does_not_match_a_longer_number(invented):
-    (invented / "docs" / "research-proposal.md").write_text("# Proposal\n\nThere were 134 delegates.\n")
+    (invented / "docs" / "research-proposal.md").write_text(
+        "# Proposal\n\nThere were 134 delegates.\n"
+    )
     assert problems(invented, invented.parent) == []
 
 

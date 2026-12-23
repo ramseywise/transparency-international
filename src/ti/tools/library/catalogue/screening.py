@@ -29,7 +29,7 @@ CRITERIA = {
         "off topic for the study's questions",
     ],
     "note": "Tiers order the reading; they do not decide inclusion. Citation counts measure attention, not fit. "
-            "citations_worldwide comes from OpenAlex and is empty where the source has no DOI there.",
+    "citations_worldwide comes from OpenAlex and is empty where the source has no DOI there.",
 }
 
 
@@ -61,38 +61,46 @@ def build(root: Path | str = "literature") -> dict:
     rank.rank(ledger.rows)  # fills tier and tier_reason on cited rows; not saved here
     # Every row with a decision is listed, so a screened-out link stays visible even
     # when no held source mentions it any more. An undecided, unmentioned link is not.
-    rows = [r for r in ledger.rows
-            if r["status"] != "candidate" or r.get("file") or r.get("tier")]
+    rows = [r for r in ledger.rows if r["status"] != "candidate" or r.get("file") or r.get("tier")]
     sources = []
     for r in rows:
         outcome = _outcome(r, root)
         words = _words(r, root)
-        sources.append({
-            "id": r["id"],
-            "title": r.get("title") or r.get("anchor"),
-            "authors": r.get("authors"),
-            "year": r.get("year"),
-            "address": r.get("doi_or_url"),
-            "tier": r.get("tier"),
-            "tier_name": rank.TIER_NAMES.get(r.get("tier")),
-            "tier_reason": r.get("tier_reason"),
-            "signals": {
-                "mentions_in_our_sources": len(r.get("found_via") or []),
-                "cited_by": rank.citing_sources(r),
-                "found_by_search": r.get("found_by_search") or [],
-                "source_type": r.get("source_type") or (rank.source_type(r["doi_or_url"]) if r.get("doi_or_url") else None),
-                "peer_reviewed": r.get("peer_reviewed"),
-                "citations_worldwide": r.get("cited_by_count"),
-            },
-            "decision": r["status"],
-            "reason": r.get("reason"),
-            "question": r.get("question"),
-            "outcome": outcome,
-            "words_held": words,
-            "thin": bool(outcome in ("held", "read") and words is not None and words < 400),
-        })
-    sources.sort(key=lambda s: (s["tier"] or 9, -s["signals"]["mentions_in_our_sources"],
-                                -(s["signals"]["citations_worldwide"] or 0), s["id"]))
+        sources.append(
+            {
+                "id": r["id"],
+                "title": r.get("title") or r.get("anchor"),
+                "authors": r.get("authors"),
+                "year": r.get("year"),
+                "address": r.get("doi_or_url"),
+                "tier": r.get("tier"),
+                "tier_name": rank.TIER_NAMES.get(r.get("tier")),
+                "tier_reason": r.get("tier_reason"),
+                "signals": {
+                    "mentions_in_our_sources": len(r.get("found_via") or []),
+                    "cited_by": rank.citing_sources(r),
+                    "found_by_search": r.get("found_by_search") or [],
+                    "source_type": r.get("source_type")
+                    or (rank.source_type(r["doi_or_url"]) if r.get("doi_or_url") else None),
+                    "peer_reviewed": r.get("peer_reviewed"),
+                    "citations_worldwide": r.get("cited_by_count"),
+                },
+                "decision": r["status"],
+                "reason": r.get("reason"),
+                "question": r.get("question"),
+                "outcome": outcome,
+                "words_held": words,
+                "thin": bool(outcome in ("held", "read") and words is not None and words < 400),
+            }
+        )
+    sources.sort(
+        key=lambda s: (
+            s["tier"] or 9,
+            -s["signals"]["mentions_in_our_sources"],
+            -(s["signals"]["citations_worldwide"] or 0),
+            s["id"],
+        )
+    )
     return {
         "generated": dt.date.today().isoformat(),
         "ledger_rows": len(ledger.rows),

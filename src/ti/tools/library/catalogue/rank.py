@@ -24,17 +24,55 @@ TIER_NAMES = {1: "primary", 2: "core", 3: "supporting", 4: "news", 5: "low signa
 PRIMARY_SOURCES, PRIMARY_MENTIONS = 2, 3
 
 SCHOLARLY = ("doi.org", "global.oup.com", "academic.oup.com", "sites.uef.fi")
-OFFICIAL = ("unfccc.int", "un.org", "ipcc.ch", "oecd.org", "unep.org", "cop30.br", "europa.eu",
-            "unglobalcompact.org")
-DATA = ("lobbymap.org", "influencemap.org", "influencemap.net", "zerotracker.net", "edcdn.com",
-        "bankingonclimatechaos.org")
+OFFICIAL = (
+    "unfccc.int",
+    "un.org",
+    "ipcc.ch",
+    "oecd.org",
+    "unep.org",
+    "cop30.br",
+    "europa.eu",
+    "unglobalcompact.org",
+)
+DATA = (
+    "lobbymap.org",
+    "influencemap.org",
+    "influencemap.net",
+    "zerotracker.net",
+    "edcdn.com",
+    "bankingonclimatechaos.org",
+)
 TI = ("transparency.org", "transparencycdn.org", "transparency.eu")
-NEWS = ("theguardian.com", "reuters.com", "bloomberg.com", "bbc.com", "bbc.co.uk", "france24.com",
-        "climatechangenews.com", "carbonbrief.org", "eenews.net", "grist.org", "theintercept.com",
-        "hbr.org", "desmog.com", "politico.eu", "ft.com", "nytimes.com")
-REPORT = ("globalwitness.org", "kickbigpollutersout.org", "fossilfreepolitics.org", "newclimate.org",
-          "corporateaccountability.org", "caad.info", "forestdeclaration.org", "ecbi.org", "ucs.org",
-          "opecfund.org")
+NEWS = (
+    "theguardian.com",
+    "reuters.com",
+    "bloomberg.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "france24.com",
+    "climatechangenews.com",
+    "carbonbrief.org",
+    "eenews.net",
+    "grist.org",
+    "theintercept.com",
+    "hbr.org",
+    "desmog.com",
+    "politico.eu",
+    "ft.com",
+    "nytimes.com",
+)
+REPORT = (
+    "globalwitness.org",
+    "kickbigpollutersout.org",
+    "fossilfreepolitics.org",
+    "newclimate.org",
+    "corporateaccountability.org",
+    "caad.info",
+    "forestdeclaration.org",
+    "ecbi.org",
+    "ucs.org",
+    "opecfund.org",
+)
 TYPE_TIER = {"scholarly": 2, "official": 2, "data": 2, "ti": 3, "report": 3, "news": 4, "other": 5}
 
 
@@ -51,8 +89,14 @@ def source_type(url: str | None) -> str:
     if not url:
         return "other"
     host = _host(url)
-    for name, sites in (("scholarly", SCHOLARLY), ("official", OFFICIAL), ("data", DATA),
-                        ("ti", TI), ("news", NEWS), ("report", REPORT)):
+    for name, sites in (
+        ("scholarly", SCHOLARLY),
+        ("official", OFFICIAL),
+        ("data", DATA),
+        ("ti", TI),
+        ("news", NEWS),
+        ("report", REPORT),
+    ):
         if _on(host, sites):
             return name
     return "other"
@@ -90,5 +134,13 @@ def rank(rows: list[dict]) -> list[dict]:
     for r in cited:
         r["source_type"] = r.get("source_type") or source_type(r.get("doi_or_url"))
         r["tier"], r["tier_reason"] = tier(r)
-    return sorted(cited, key=lambda r: (r["tier"], -len(citing_sources(r)), -len(r.get("found_via") or []),
-                                        -(r.get("cited_by_count") or 0), r["id"]))
+    return sorted(
+        cited,
+        key=lambda r: (
+            r["tier"],
+            -len(citing_sources(r)),
+            -len(r.get("found_via") or []),
+            -(r.get("cited_by_count") or 0),
+            r["id"],
+        ),
+    )

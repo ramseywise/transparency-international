@@ -14,8 +14,12 @@ from ti.tools.library.search.index import build
 
 
 def _doc(id_, text, title=None):
-    return {"id": id_, "kind": "html", "title": title or id_.title(), "sections": [
-        {"heading": None, "level": 0, "paragraphs": [{"n": 1, "text": text}]}]}
+    return {
+        "id": id_,
+        "kind": "html",
+        "title": title or id_.title(),
+        "sections": [{"heading": None, "level": 0, "paragraphs": [{"n": 1, "text": text}]}],
+    }
 
 
 def _library(base, study, docs, index=True):
@@ -25,8 +29,17 @@ def _library(base, study, docs, index=True):
     with open(lib / paths.LEDGER, "w") as fh:
         for id_, text in docs:
             (lib / paths.TEXT / f"{id_}.json").write_text(json.dumps(_doc(id_, text)))
-            fh.write(json.dumps({"id": id_, "title": id_.title(), "status": "in",
-                                 "text": f"{study}/literature/{paths.TEXT}/{id_}.json"}) + "\n")
+            fh.write(
+                json.dumps(
+                    {
+                        "id": id_,
+                        "title": id_.title(),
+                        "status": "in",
+                        "text": f"{study}/literature/{paths.TEXT}/{id_}.json",
+                    }
+                )
+                + "\n"
+            )
     if index:
         build(lib, embed=False)
     return lib
@@ -39,8 +52,9 @@ WEAKER = "Budgets and annexes are listed here."
 @pytest.fixture
 def base(tmp_path):
     _library(tmp_path, "alpha", [("a-strong", CLIMATE), ("a-weak", WEAKER)])
-    _library(tmp_path, "beta",
-             [("b-strong", CLIMATE + " Beta adds ethics rules."), ("b-weak", WEAKER)])
+    _library(
+        tmp_path, "beta", [("b-strong", CLIMATE + " Beta adds ethics rules."), ("b-weak", WEAKER)]
+    )
     return tmp_path
 
 
@@ -55,7 +69,12 @@ def test_interleave_takes_the_best_of_each_library_first_in_name_order():
     }
     merged = multisearch.interleave(by_library, k=10)
     assert [(h["library"], h["id"]) for h in merged] == [
-        ("alpha", "a1"), ("beta", "b1"), ("alpha", "a2"), ("beta", "b2"), ("beta", "b3")]
+        ("alpha", "a1"),
+        ("beta", "b1"),
+        ("alpha", "a2"),
+        ("beta", "b2"),
+        ("beta", "b3"),
+    ]
     assert [h["id"] for h in multisearch.interleave(by_library, k=3)] == ["a1", "b1", "a2"]
     assert multisearch.interleave({}, k=3) == []
 
@@ -64,7 +83,9 @@ def test_every_hit_is_tagged_with_its_library_and_the_order_is_stable(base):
     out = multisearch.search_libraries("climate lobbying", _folders(base, "beta", "alpha"), k=4)
     assert out["searched"] == ["alpha", "beta"] and out["not_searched"] == {}
     assert [(h["library"], h["source_id"]) for h in out["hits"]][:2] == [
-        ("alpha", "a-strong"), ("beta", "b-strong")]
+        ("alpha", "a-strong"),
+        ("beta", "b-strong"),
+    ]
     assert {h["library"] for h in out["hits"]} == {"alpha", "beta"}
     assert len(out["hits"]) == 4
     again = multisearch.search_libraries("climate lobbying", _folders(base, "alpha", "beta"), k=4)
@@ -93,7 +114,8 @@ def test_a_source_filter_is_looked_for_in_each_library(base):
 
 
 def test_cli_search_without_a_library_searches_all_and_says_what_it_could_not(
-        base, monkeypatch, capsys):
+    base, monkeypatch, capsys
+):
     _library(base, "gamma", [("g1", CLIMATE)], index=False)
     monkeypatch.chdir(base)
     cli.main(["search", "climate lobbying", "-k", "3"])
@@ -153,7 +175,9 @@ def test_mcp_search_without_a_library_merges_tags_and_reports(base):
     out = ws.search_literature(_mcp_root(base), "climate lobbying", k=4)
     assert out["library"] is None
     assert [(r["library"], r["source_id"]) for r in out["results"]][:2] == [
-        ("alpha", "a-strong"), ("beta", "b-strong")]
+        ("alpha", "a-strong"),
+        ("beta", "b-strong"),
+    ]
     assert out["results"][0]["title"] == "A-Strong"
     assert out["libraries_searched"] == ["alpha", "beta"]
     assert [x["library"] for x in out["libraries_not_searched"]] == ["gamma"]
@@ -165,7 +189,8 @@ def test_mcp_search_without_a_library_merges_tags_and_reports(base):
 def test_mcp_search_with_a_library_named_keeps_the_single_library_reply(base):
     _write_vectors(base, "alpha", "beta")
     out = ws.search_literature(_mcp_root(base), "climate", library="alpha")
-    assert out["library"] == "alpha" and "libraries_searched" not in out
+    # one library or all: the reply has the same fields (tests/server/test_contract.py, 2026-12-23)
+    assert out["library"] == "alpha" and out["libraries_searched"] == ["alpha"]
     assert {r["source_id"] for r in out["results"]} <= {"a-strong", "a-weak"}
 
 

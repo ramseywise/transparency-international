@@ -54,7 +54,9 @@ from ti.studies.unfccc_delegates.prepare.badges import (
 SAMPLE = Path("data/processed/organisations_eu.parquet")
 OUT = Path("data/processed/sample_references.csv")
 OUT_STATS = Path("data/processed/sample_references_stats.json")
-TOP12 = Path("data/literature/unfccc-literature/processed/tables/bankingonclimatechaos-top12-2026.csv")
+TOP12 = Path(
+    "data/literature/unfccc-literature/processed/tables/bankingonclimatechaos-top12-2026.csv"
+)
 
 _KIND_ORDER = [OWN_NAME, CONTAINS, UNCONFIRMED]
 
@@ -105,15 +107,23 @@ def bank_scale(figures: pd.DataFrame, top12: pd.DataFrame | None = None) -> pd.D
     if top12 is not None:
         missing = set(top12["bank"]) - set(wide["bank"])
         if missing:
-            raise ValueError(f"banks of the top-twelve table not in the sector table: {sorted(missing)}")
+            raise ValueError(
+                f"banks of the top-twelve table not in the sector table: {sorted(missing)}"
+            )
         own = top12.set_index("bank")["usd_bn_all_fossil_2021_2025"]
-        wide["in_report_top_12_2021_2025"] = wide["bank"].map(lambda b: "yes" if b in own.index else "no")
+        wide["in_report_top_12_2021_2025"] = wide["bank"].map(
+            lambda b: "yes" if b in own.index else "no"
+        )
         wide["usd_bn_all_fossil_2021_2025_top_12_only"] = wide["bank"].map(own)
     return wide
 
 
-def map_sample(sample: pd.DataFrame, admitted: pd.DataFrame, figures: pd.DataFrame,
-               top12: pd.DataFrame | None = None) -> pd.DataFrame:
+def map_sample(
+    sample: pd.DataFrame,
+    admitted: pd.DataFrame,
+    figures: pd.DataFrame,
+    top12: pd.DataFrame | None = None,
+) -> pd.DataFrame:
     """One row per sample organisation, with the admitted-list and bank-table matches beside it."""
     exact, loose = admitted_index(admitted)
     out = []
@@ -123,11 +133,21 @@ def map_sample(sample: pd.DataFrame, admitted: pd.DataFrame, figures: pd.DataFra
             "org_id": row["org_id"],
             "canonical_name": row["canonical_name"],
             "n_delegates": row["n_delegates"],
-            "admitted_match": "none", "admitted_official_name": "", "admitted_constituency": "",
-            "admitted_country": "", "admitted_rows_with_this_name": 0, "admitted_matched_spelling": "",
-            "bank": "", "bank_match_kind": "", "bank_matched_term": "", "bank_matched_spelling": "",
+            "admitted_match": "none",
+            "admitted_official_name": "",
+            "admitted_constituency": "",
+            "admitted_country": "",
+            "admitted_rows_with_this_name": 0,
+            "admitted_matched_spelling": "",
+            "bank": "",
+            "bank_match_kind": "",
+            "bank_matched_term": "",
+            "bank_matched_spelling": "",
         }
-        for label, index, key in (("name", exact, words), ("name ignoring brackets", loose, org_key)):
+        for label, index, key in (
+            ("name", exact, words),
+            ("name ignoring brackets", loose, org_key),
+        ):
             hit = next((n for n in names if key(n) in index), None)
             if hit:
                 rows = admitted.iloc[index[key(hit)]]
@@ -145,13 +165,17 @@ def map_sample(sample: pd.DataFrame, admitted: pd.DataFrame, figures: pd.DataFra
         found = sorted((f for f in found if f[1]), key=lambda f: _KIND_ORDER.index(f[3]))
         if found:
             n, bank, term, kind = found[0]
-            rec.update(bank=bank, bank_match_kind=kind, bank_matched_term=term, bank_matched_spelling=n)
+            rec.update(
+                bank=bank, bank_match_kind=kind, bank_matched_term=term, bank_matched_spelling=n
+            )
         out.append(rec)
     result = pd.DataFrame(out)
     result = result.merge(bank_scale(figures, top12), on="bank", how="left")
     if top12 is not None:
         result["in_report_top_12_2021_2025"] = result["in_report_top_12_2021_2025"].fillna("")
-    result["figures_source_id"] = result["bank"].map(lambda b: figures["source_id"].iloc[0] if b else "")
+    result["figures_source_id"] = result["bank"].map(
+        lambda b: figures["source_id"].iloc[0] if b else ""
+    )
     return result
 
 
@@ -161,7 +185,9 @@ def main() -> int:
     figures = pd.read_csv(BANKS)
     result = map_sample(sample, admitted, figures, pd.read_csv(TOP12))
     if len(result) != len(sample) or result["org_id"].duplicated().any():
-        print("PROBLEM: the result does not have exactly one row per sample organisation. Nothing written.")
+        print(
+            "PROBLEM: the result does not have exactly one row per sample organisation. Nothing written."
+        )
         return 1
     result.to_csv(OUT, index=False, encoding="utf-8")
     on_list = result[result["admitted_match"] != "none"]
@@ -174,25 +200,39 @@ def main() -> int:
             "organisations": len(on_list),
             "badges": int(on_list["n_delegates"].sum()),
             "by_kind_of_match": on_list["admitted_match"].value_counts().to_dict(),
-            "name_shared_by_two_or_more_admitted_rows": int((on_list["admitted_rows_with_this_name"] > 1).sum()),
-            "organisations_by_constituency": on_list["admitted_constituency"].value_counts().to_dict(),
+            "name_shared_by_two_or_more_admitted_rows": int(
+                (on_list["admitted_rows_with_this_name"] > 1).sum()
+            ),
+            "organisations_by_constituency": on_list["admitted_constituency"]
+            .value_counts()
+            .to_dict(),
         },
         "bank_table": {
             "organisations": len(banks),
             "badges": int(banks["n_delegates"].sum()),
             "distinct_banks": int(banks["bank"].nunique()),
-            "all_banks_three_sector_sum_usd_bn": round(float(figures["usd_bn_total_2021_2025"].sum()), 1),
+            "all_banks_three_sector_sum_usd_bn": round(
+                float(figures["usd_bn_total_2021_2025"].sum()), 1
+            ),
             "scale_of_each_bank_found": {
-                b: {"usd_bn_2021_2025_three_sectors": float(g["usd_bn_2021_2025_three_sectors"].iloc[0]),
+                b: {
+                    "usd_bn_2021_2025_three_sectors": float(
+                        g["usd_bn_2021_2025_three_sectors"].iloc[0]
+                    ),
                     "rank_in_table": int(g["bank_rank_in_table"].iloc[0]),
                     "banks_in_table": int(g["banks_in_table"].iloc[0]),
                     "quarter": g["bank_quarter_of_table"].iloc[0],
                     "in_report_top_12_2021_2025": g["in_report_top_12_2021_2025"].iloc[0],
-                    "found_as": sorted(set(g["bank_match_kind"]))}
+                    "found_as": sorted(set(g["bank_match_kind"])),
+                }
                 for b, g in banks.sort_values("bank_rank_in_table").groupby("bank", sort=False)
             },
             "by_kind_of_match": {
-                k: {"organisations": int(len(g)), "badges": int(g["n_delegates"].sum()), "banks": int(g["bank"].nunique())}
+                k: {
+                    "organisations": int(len(g)),
+                    "badges": int(g["n_delegates"].sum()),
+                    "banks": int(g["bank"].nunique()),
+                }
                 for k, g in banks.groupby("bank_match_kind")
             },
         },

@@ -39,7 +39,10 @@ def test_parse_number_refuses_what_it_cannot_read():
 def test_clean_name_joins_cut_words_and_keeps_real_spaces():
     assert clean_name("Toronto-Dominio\nn Bank") == "Toronto-Dominion Bank"
     assert clean_name("Bank of\nCommunication\ns") == "Bank of Communications"
-    assert clean_name("Industrial and\nCommercial Bank\nof China") == "Industrial and Commercial Bank of China"
+    assert (
+        clean_name("Industrial and\nCommercial Bank\nof China")
+        == "Industrial and Commercial Bank of China"
+    )
 
 
 @pytest.mark.skipif(not PDF.exists(), reason="the source PDF is not in this checkout")
@@ -51,6 +54,11 @@ def test_tables_agree_with_their_own_totals():
 
 
 def test_check_reports_a_row_that_does_not_add_up():
-    row = {"sector": SECTORS[0], "rank_2025": 1, "bank": "Example Bank", "usd_bn_total_2021_2025": 9.0}
+    row = {
+        "sector": SECTORS[0],
+        "rank_2025": 1,
+        "bank": "Example Bank",
+        "usd_bn_total_2021_2025": 9.0,
+    }
     row.update({f"usd_bn_{y}": 1.0 for y in ("2021", "2022", "2023", "2024", "2025")})
     assert any("do not add up" in p for p in check([row], []))

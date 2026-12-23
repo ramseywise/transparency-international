@@ -14,6 +14,7 @@ Columns (COLS) on the delegate rows: kind_outside, its page, its quote and its s
 was looked up with no usable kind gets a source and no kind, so that the countdown shows it as
 searched and not as never searched. Nothing here is expert-checked.
 """
+
 from __future__ import annotations
 
 import json
@@ -22,8 +23,9 @@ from pathlib import Path
 import pandas as pd
 
 from ti import layout
-from ti.studies.unfccc_delegates.lookups import one_pass as OP
+from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.rules import name_rules as N
+from ti.tools.web import one_pass as tool
 
 ROOT = layout.STUDY
 EXT = ROOT / "data" / "processed" / "external-findings"
@@ -34,10 +36,16 @@ LOOKED_UP = "organisation look-up (quote on page)"
 OUTSIDE = "outside model's kind (page checked, unverified)"
 NOT_FOUND = "organisation look-up: no kind found"
 RULING = "ruling on a codebook question (inferred, low)"
-KINDS = {"public_sector": "public_sector", "business_and_commercial": "business_and_commercial",
-         "commercial": "business_and_commercial", "media": "media", "other": "other",
-         "civil_society_and_other_non_state": "civil_society_and_other_non_state",
-         "civil_society": "civil_society_and_other_non_state", "intergovernmental": "other"}
+KINDS = {
+    "public_sector": "public_sector",
+    "business_and_commercial": "business_and_commercial",
+    "commercial": "business_and_commercial",
+    "media": "media",
+    "other": "other",
+    "civil_society_and_other_non_state": "civil_society_and_other_non_state",
+    "civil_society": "civil_society_and_other_non_state",
+    "intergovernmental": "other",
+}
 FOUND_STEP = "organisation search: sector and fossil"
 NOT_FOUND_STEP = "looked up once: no kind found"
 
@@ -56,7 +64,7 @@ def wave17(folder: Path = EXT, inputs: Path = W17_INPUTS) -> dict:
     names = {i["case"]: i for i in json.loads(inputs.read_text())}
     out = {}
     for r in res.to_dict("records"):
-        good = r["identified"] == "yes" and checks.get(r["case"]) == OP.ON_PAGE
+        good = r["identified"] == "yes" and checks.get(r["case"]) == tool.ON_PAGE
         e = _entry(r["kind"] if good else "", r["url"], r["quote"], LOOKED_UP)
         i = names.get(r["case"], {})
         other = i.get("other_spellings") or []
@@ -67,12 +75,13 @@ def wave17(folder: Path = EXT, inputs: Path = W17_INPUTS) -> dict:
     return out
 
 
-def one_pass(records: Path = OP.RECORDS) -> dict:
+def one_pass(records: Path = tables.ONE_PASS_RECORDS) -> dict:
     out = {}
-    for r in OP.load(records).values():
-        good = r.get("identified") == "yes" and r.get("check") == OP.ON_PAGE
+    for r in tool.load(records).values():
+        good = r.get("identified") == "yes" and r.get("check") == tool.ON_PAGE
         out[(r["delegation"], N.norm(r["organisation"]))] = _entry(
-            r["kind"] if good else "", r["url"], r["quote"], LOOKED_UP)
+            r["kind"] if good else "", r["url"], r["quote"], LOOKED_UP
+        )
     return out
 
 
@@ -101,9 +110,14 @@ def outside_model(folder: Path = EXT) -> dict:
     return out
 
 
-def apply(full: pd.DataFrame, rows: pd.DataFrame, w17: dict | None = None,
-          op: dict | None = None, ext: dict | None = None,
-          rul: dict | None = None) -> pd.DataFrame:
+def apply(
+    full: pd.DataFrame,
+    rows: pd.DataFrame,
+    w17: dict | None = None,
+    op: dict | None = None,
+    ext: dict | None = None,
+    rul: dict | None = None,
+) -> pd.DataFrame:
     """COLS, and kind_counted / kind_counted_from / next_step where no kind was known. Own look-ups
     come before the outside model's. Only wave 17 also matches on Department (its Saudi bodies were
     queued from that column); rows settled by a rule or left out of the search are not touched."""
@@ -112,14 +126,19 @@ def apply(full: pd.DataFrame, rows: pd.DataFrame, w17: dict | None = None,
     ext = outside_model() if ext is None else ext
     rul = ruled() if rul is None else rul
     full = full.assign(**{c: "" for c in COLS})
-    open_ = full["kind_counted"].fillna("").isin(["", "unknown"]) \
-        & ~full["next_step"].fillna("").str.startswith("excluded from search") \
-        & (full["org_fossil_result"].fillna("") != "tier")   # a tier already says business (B1)
+    open_ = (
+        full["kind_counted"].fillna("").isin(["", "unknown"])
+        & ~full["next_step"].fillna("").str.startswith("excluded from search")
+        & (full["org_fossil_result"].fillna("") != "tier")
+    )  # a tier already says business (B1)
     for i in full.index[open_]:
         d = rows.at[i, "delegation"]
         home, dept = N.norm(rows.at[i, "Home organization"]), N.norm(rows.at[i, "Department"])
-        found = [t[(d, n)] for t, n in ((w17, home), (w17, dept), (op, home), (rul, home), (ext, home))
-                 if (d, n) in t]
+        found = [
+            t[(d, n)]
+            for t, n in ((w17, home), (w17, dept), (op, home), (rul, home), (ext, home))
+            if (d, n) in t
+        ]
         if not found:
             continue
         e = next((x for x in found if x[0]), found[0])

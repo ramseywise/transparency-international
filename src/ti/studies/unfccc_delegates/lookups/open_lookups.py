@@ -26,6 +26,7 @@ Run from the study folder:
     uv run python -I -m ti.studies.unfccc_delegates.lookups.open_lookups save <replies.jsonl> <model>
 Prints counts only. Provisional: not independently checked.
 """
+
 from __future__ import annotations
 
 import json
@@ -46,10 +47,23 @@ NEITHER = "proposed neither: look-up found no fossil activity"
 TIER_OPEN = "open: look-up points to a fossil link, to confirm"
 ONE_PASS_NONE = "one pass: none found"
 ENERGY_SECTORS = ("fossil", "electricity")
-APPROVED = {"2bb8b4a452b9": "tier_1", "2df305775e6b": "tier_1", "27113abd4694": "tier_1", "b6cf6cfb092f": "tier_2",
-            "fa1fd344c725": "tier_3", "c338a88870cc": "tier_3", "674bfd28d977": "tier_3",
-            "914a5d8460cb": "tier_1", "a9381bc7f790": "tier_1", "0178ba662e9a": "tier_1"}
-TIER_LABEL = {"tier_1": "fossil link, tier 1", "tier_2": "fossil link, tier 2", "tier_3": "fossil link, draft tier 3"}
+APPROVED = {
+    "2bb8b4a452b9": "tier_1",
+    "2df305775e6b": "tier_1",
+    "27113abd4694": "tier_1",
+    "b6cf6cfb092f": "tier_2",
+    "fa1fd344c725": "tier_3",
+    "c338a88870cc": "tier_3",
+    "674bfd28d977": "tier_3",
+    "914a5d8460cb": "tier_1",
+    "a9381bc7f790": "tier_1",
+    "0178ba662e9a": "tier_1",
+}
+TIER_LABEL = {
+    "tier_1": "fossil link, tier 1",
+    "tier_2": "fossil link, tier 2",
+    "tier_3": "fossil link, draft tier 3",
+}
 
 
 def approved(proposed: str, key: str, lookup_fossil: str, lookup_check: str) -> str:
@@ -59,7 +73,9 @@ def approved(proposed: str, key: str, lookup_fossil: str, lookup_check: str) -> 
     return proposed
 
 
-def reread(proposed: str, sector: str, strict_result: str, lookup_fossil: str, lookup_check: str) -> str:
+def reread(
+    proposed: str, sector: str, strict_result: str, lookup_fossil: str, lookup_check: str
+) -> str:
     """The proposed reading of one business row after look-up results are taken in."""
     if not proposed.startswith("open"):
         return proposed
@@ -74,20 +90,39 @@ def reread(proposed: str, sector: str, strict_result: str, lookup_fossil: str, l
 
 def load() -> pd.DataFrame:
     from ti.studies.unfccc_delegates.prepare.clean import clean_series_steps
+
     d = pd.read_csv(DELEGATES, dtype=str, encoding="utf-8-sig").fillna("")
-    return d.assign(key=[OP.key(a, o) for a, o in
-                         zip(clean_series_steps(d["Nominated by"])["final"], d["Home organization"], strict=False)])
+    return d.assign(
+        key=[
+            OP.key(a, o)
+            for a, o in zip(
+                clean_series_steps(d["Nominated by"])["final"], d["Home organization"], strict=False
+            )
+        ]
+    )
 
 
-def queue(d: pd.DataFrame, saved: set[str], held: set[str], min_delegates: int = MIN_DELEGATES) -> list[dict]:
-    op = d[(d.kind == BIZ) & d.energy_category_proposed.str.startswith("open") & (d["Home organization"] != "")]
+def queue(
+    d: pd.DataFrame, saved: set[str], held: set[str], min_delegates: int = MIN_DELEGATES
+) -> list[dict]:
+    op = d[
+        (d.kind == BIZ)
+        & d.energy_category_proposed.str.startswith("open")
+        & (d["Home organization"] != "")
+    ]
     covered = set(op.org_id[op.key.isin(saved) & (op.org_id != "")])
     names = {N.norm(x) for x in d["Name"]}
     op = op[~op.key.isin(saved | held) & ~op.org_id.isin(covered) & (op.new_lookup_fossil == "")]
-    g = op.groupby("key", sort=False).agg(delegation=("Nominated by", "first"),
-                                          organisation=("Home organization", "first"), delegates=("key", "size"))
-    g = g[(g.organisation.str.split().str.len() > 1) & ~g.organisation.map(N.norm).isin(names)
-          & (g.delegates >= min_delegates)]
+    g = op.groupby("key", sort=False).agg(
+        delegation=("Nominated by", "first"),
+        organisation=("Home organization", "first"),
+        delegates=("key", "size"),
+    )
+    g = g[
+        (g.organisation.str.split().str.len() > 1)
+        & ~g.organisation.map(N.norm).isin(names)
+        & (g.delegates >= min_delegates)
+    ]
     g = g.sort_values(["delegates", "delegation", "organisation"], ascending=[False, True, True])
     return g.reset_index().to_dict("records")
 
@@ -107,11 +142,26 @@ def apply(d: pd.DataFrame, records: dict, queued: set[str]) -> pd.DataFrame:
         d.loc[m, "new_lookup_check"] = r.get("check", "") or "no quote given"
     b = d.kind == BIZ
     d.loc[b, "energy_category_proposed"] = [
-        reread(*t) for t in zip(d.energy_category_proposed[b], d.business_sector[b], d.fossil_result[b],
-                                d.new_lookup_fossil[b], d.new_lookup_check[b], strict=False)]
+        reread(*t)
+        for t in zip(
+            d.energy_category_proposed[b],
+            d.business_sector[b],
+            d.fossil_result[b],
+            d.new_lookup_fossil[b],
+            d.new_lookup_check[b],
+            strict=False,
+        )
+    ]
     d.loc[b, "energy_category_proposed"] = [
-        approved(*t) for t in zip(d.energy_category_proposed[b], d.key[b], d.new_lookup_fossil[b],
-                                  d.new_lookup_check[b], strict=False)]
+        approved(*t)
+        for t in zip(
+            d.energy_category_proposed[b],
+            d.key[b],
+            d.new_lookup_fossil[b],
+            d.new_lookup_check[b],
+            strict=False,
+        )
+    ]
     return d
 
 
@@ -122,15 +172,28 @@ def main(argv: list[str]) -> None:
         q = queue(d, {p.stem for p in OP.RECORDS.glob("*.json")}, OP.held_keys(), least)
         old = json.loads(QUEUE.read_text()) if QUEUE.exists() else []
         QUEUE.write_text(json.dumps(merge(old, q), indent=1, ensure_ascii=False))
-        print(len(q), "organisations to look up,", sum(r["delegates"] for r in q), "delegates;",
-              len(merge(old, q)), "in the queue file")
+        print(
+            len(q),
+            "organisations to look up,",
+            sum(r["delegates"] for r in q),
+            "delegates;",
+            len(merge(old, q)),
+            "in the queue file",
+        )
     elif argv[:1] == ["save"] and len(argv) > 2:
         from ti.studies.unfccc_delegates.lookups.final_new_orgs import save_replies
         from ti.tools.web import pages
+
         rows = {r["key"]: r for r in json.loads(QUEUE.read_text())}
         with pages.client() as http:
-            out = save_replies(Path(argv[1]).read_text().splitlines(), argv[2], http, rows, OP.held_keys())
-        print(len(out), "saved;", pd.Series([r["check"] or "no quote given" for r in out]).value_counts().to_dict())
+            out = save_replies(
+                Path(argv[1]).read_text().splitlines(), argv[2], http, rows, OP.held_keys()
+            )
+        print(
+            len(out),
+            "saved;",
+            pd.Series([r["check"] or "no quote given" for r in out]).value_counts().to_dict(),
+        )
     elif argv[:1] == ["apply"]:
         queued = {r["key"] for r in json.loads(QUEUE.read_text())} if QUEUE.exists() else set()
         before = d.energy_category_proposed.copy()

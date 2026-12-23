@@ -1,5 +1,6 @@
 """group_report redraws report sections 5.3-5.7 for one group. These tests hold that the group's numbers are
 the report's numbers restricted to the group (nothing redefined), and that a bad group stops the run."""
+
 import pandas as pd
 import pytest
 
@@ -31,9 +32,21 @@ def test_group_counts_equal_the_report_restricted_to_the_group(tmp_path):
     mine = pd.read_csv(out / "tables/by_delegation.csv").set_index("delegation")
     eu = sorted(d.delegation[d["bloc: EU"]].unique())
     assert sorted(mine.index) == eu
-    cols = ["delegates", "business", "business_party", "business_overflow", "tier_1", "tier_2", "from_sector_code",
-            "draft_tier_3", "renewables_only", "fossil_open"]
-    pd.testing.assert_frame_equal(mine.loc[eu, cols], full.loc[eu, cols], check_dtype=False, check_names=False)
+    cols = [
+        "delegates",
+        "business",
+        "business_party",
+        "business_overflow",
+        "tier_1",
+        "tier_2",
+        "from_sector_code",
+        "draft_tier_3",
+        "renewables_only",
+        "fossil_open",
+    ]
+    pd.testing.assert_frame_equal(
+        mine.loc[eu, cols], full.loc[eu, cols], check_dtype=False, check_names=False
+    )
     for c in G.CHARTS:
         assert (out / "charts" / c).stat().st_size > 10_000
     assert "Section 5.6" in (out / "numbers.md").read_text()
@@ -70,9 +83,18 @@ def test_count_axes_tick_only_whole_numbers(group):
 def _toy():
     """Five delegations of 10 delegates: two mostly public office, one civil society, one business, one unknown."""
     cols = R.K6
-    rows = {"A": [6, 2, 0, 1, 1, 0], "B": [8, 1, 0, 1, 0, 0], "C": [2, 5, 1, 2, 0, 0],
-            "D": [1, 1, 0, 7, 1, 0], "E": [1, 1, 0, 2, 3, 3]}
-    t = pd.DataFrame.from_dict(rows, orient="index", columns=cols).rename_axis("delegation").reset_index()
+    rows = {
+        "A": [6, 2, 0, 1, 1, 0],
+        "B": [8, 1, 0, 1, 0, 0],
+        "C": [2, 5, 1, 2, 0, 0],
+        "D": [1, 1, 0, 7, 1, 0],
+        "E": [1, 1, 0, 2, 3, 3],
+    }
+    t = (
+        pd.DataFrame.from_dict(rows, orient="index", columns=cols)
+        .rename_axis("delegation")
+        .reset_index()
+    )
     t["delegates"] = t[cols].sum(axis=1)
     t["business"] = t["business"]
     t["business_party"] = [1, 1, 2, 2, 2]

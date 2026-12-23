@@ -1,0 +1,22 @@
+{
+ "library": "unfccc-literature",
+ "ledger_entries": 988,
+ "ledger_by_status": {
+  "candidate": 2132,
+  "in": 637,
+  "out": 20380,
+  "read": 351
+ },
+ "reading_records": 370,
+ "catalogue": true,
+ "index_sources": 42,
+ "index_passages": 5865,
+ "index_vectors": true,
+ "index_sources_left_out": 351,
+ "emails_removed": 41,
+ "home_folders_shortened": 2,
+ "fields_dropped": [
+  "context"
+ ],
+ "ledger_mb": 1.0
+}

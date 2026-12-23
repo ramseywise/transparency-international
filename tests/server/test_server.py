@@ -36,6 +36,22 @@ DECISIONS = """# Decisions
 """
 
 
+@pytest.fixture(autouse=True)
+def made_up_studies(monkeypatch):
+    """The made-up studies these tests build in parts are on the written list, as a real one must be."""
+    from ti import layout
+
+    monkeypatch.setattr(
+        layout,
+        "STUDY_PARTS",
+        {
+            **layout.STUDY_PARTS,
+            "other": ("other-partone", "other-parttwo"),
+            "s": ("s-delegates", "s-proceedings"),
+        },
+    )
+
+
 @pytest.fixture
 def root(tmp_path):
     (tmp_path / "CLAUDE.md").write_text("# Guide\nThe rules.\n")
@@ -57,10 +73,21 @@ def root(tmp_path):
     lit = paths.library("demo", tmp_path)
     (lit / "processed" / "records").mkdir(parents=True)
     rows = [
-        {"id": "read-2020", "title": "A read source", "year": 2020, "status": "in",
-         "file": "pdfs/read-2020.pdf", "doi_or_url": "https://example.org/a"},
-        {"id": "cand-2021", "title": "A candidate", "year": 2021, "status": "candidate",
-         "doi_or_url": "https://example.org/b"},
+        {
+            "id": "read-2020",
+            "title": "A read source",
+            "year": 2020,
+            "status": "in",
+            "file": "pdfs/read-2020.pdf",
+            "doi_or_url": "https://example.org/a",
+        },
+        {
+            "id": "cand-2021",
+            "title": "A candidate",
+            "year": 2021,
+            "status": "candidate",
+            "doi_or_url": "https://example.org/b",
+        },
     ]
     (lit / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (lit / "processed" / "records" / "read-2020.json").write_text(
@@ -88,6 +115,7 @@ def test_the_workspace_root_is_found_from_the_installed_code(monkeypatch):
     assert ws.workspace_root() == REPO
     assert (ws.workspace_root() / "CLAUDE.md").is_file()
 
+
 def test_guide_is_served_and_names_the_other_documents(root):
     out = ws.operating_guide(root)
     assert out["text"].startswith("# Guide")
@@ -106,10 +134,18 @@ def test_study_listing_leaves_out_data_code_and_files_named_for_delegates(root):
     assert listed == ["docs/demo/decisions.md", "docs/demo/plan.md", "docs/demo/tables/table.csv"]
 
 
-@pytest.mark.parametrize("document", [
-    "data/raw/list.csv", "src/code.py", "docs/demo/tables/delegates_all.csv", "CLAUDE.md",
-    "../CLAUDE.md", "docs/demo/../../data/raw/list.csv", "docs/demo/missing.md",
-])
+@pytest.mark.parametrize(
+    "document",
+    [
+        "data/raw/list.csv",
+        "src/code.py",
+        "docs/demo/tables/delegates_all.csv",
+        "CLAUDE.md",
+        "../CLAUDE.md",
+        "docs/demo/../../data/raw/list.csv",
+        "docs/demo/missing.md",
+    ],
+)
 def test_documents_outside_the_served_set_are_refused(root, document):
     with pytest.raises(ws.NotAvailable):
         ws.get_study(root, "demo", document)
@@ -186,15 +222,28 @@ def _write_index(root, ids, vectors=None, passages=None, built="2026-01-10"):
         chunks / "passages.parquet"
     )
     np.save(folder / "vectors.npy", np.zeros((len(ids) if vectors is None else vectors, 4)))
-    (folder / "meta.json").write_text(json.dumps({
-        "built": built, "sources": len(set(ids)),
-        "passages": len(ids) if passages is None else passages,
-    }))
+    (folder / "meta.json").write_text(
+        json.dumps(
+            {
+                "built": built,
+                "sources": len(set(ids)),
+                "passages": len(ids) if passages is None else passages,
+            }
+        )
+    )
 
 
 def _found(query, root, k, source):
-    return [{"source_id": "read-2020", "loc": "p.3", "section": None, "text": "q",
-             "keyword": 1.0, "meaning": 0.5}]
+    return [
+        {
+            "source_id": "read-2020",
+            "loc": "p.3",
+            "section": None,
+            "text": "q",
+            "keyword": 1.0,
+            "meaning": 0.5,
+        }
+    ]
 
 
 def test_literature_search_adds_titles_and_says_how_fresh_the_index_is(root, monkeypatch):
@@ -237,7 +286,9 @@ def test_a_missing_or_half_built_index_gives_a_plain_message(root, monkeypatch, 
         _write_index(root, ["read-2020"], passages=5)
     elif setup == "unreadable":
         _write_index(root, ["read-2020"])
-        (paths.library("demo", root) / "processed" / "chunks" / "passages.parquet").write_text("half written")
+        (paths.library("demo", root) / "processed" / "chunks" / "passages.parquet").write_text(
+            "half written"
+        )
     elif setup == "raises":
         _write_index(root, ["read-2020"])
 
@@ -255,7 +306,8 @@ def test_a_missing_or_half_built_index_gives_a_plain_message(root, monkeypatch, 
 def test_each_document_carries_its_status_from_the_decision_log(root):
     listed = {d["document"]: d["status"] for d in ws.get_study(root, "demo")["documents"]}
     assert listed == {
-        "docs/demo/decisions.md": "record", "docs/demo/plan.md": "approved",
+        "docs/demo/decisions.md": "record",
+        "docs/demo/plan.md": "approved",
         "docs/demo/tables/table.csv": "not recorded",
     }
     plan = ws.get_study(root, "demo", "docs/demo/plan.md")["status"]
@@ -296,9 +348,15 @@ def test_nothing_in_the_module_writes(root):
 def test_every_tool_is_marked_read_only_and_described():
     tools = asyncio.run(server.mcp.list_tools())
     assert {t.name for t in tools} == {
-        "get_operating_guide", "list_studies", "get_study", "get_decisions",
-        "search_research", "search_literature", "get_evidence",
-        "list_skills", "get_skill",
+        "get_operating_guide",
+        "list_studies",
+        "get_study",
+        "get_decisions",
+        "search_research",
+        "search_literature",
+        "get_evidence",
+        "list_skills",
+        "get_skill",
     }
     for t in tools:
         assert t.annotations.read_only_hint is True, t.name
@@ -309,9 +367,9 @@ def test_every_tool_is_marked_read_only_and_described():
 def test_a_refusal_reaches_the_client_as_a_readable_message(root, monkeypatch):
     monkeypatch.setenv("TI_RESEARCH_ROOT", str(root))
     with pytest.raises(ws.ToolError, match="not a served document"):
-        asyncio.run(server.mcp.call_tool(
-            "get_study", {"study": "demo", "document": "data/raw/list.csv"}
-        ))
+        asyncio.run(
+            server.mcp.call_tool("get_study", {"study": "demo", "document": "data/raw/list.csv"})
+        )
     ok = asyncio.run(server.mcp.call_tool("list_studies", {}))
     assert ok.is_error is False and "demo" in str(ok.content)
 
@@ -332,7 +390,9 @@ def test_a_table_of_people_is_not_served_whatever_its_file_is_called(tmp_path):
     docs = tmp_path / "docs" / "s"
     docs.mkdir(parents=True)
     (docs / "decisions.md").write_text("# Decisions\n")
-    (docs / "1_review_list.csv").write_text("delegation,Name,functional title\nX,A Person,Adviser\n")
+    (docs / "1_review_list.csv").write_text(
+        "delegation,Name,functional title\nX,A Person,Adviser\n"
+    )
     (docs / "counts.csv").write_text("organisation,delegates\nX,3\n")
     names = [d["document"] for d in ws.get_study(tmp_path, "s")["documents"]]
     assert "docs/s/counts.csv" in names
@@ -342,15 +402,24 @@ def test_a_table_of_people_is_not_served_whatever_its_file_is_called(tmp_path):
 def test_a_document_only_the_older_log_lists_takes_its_status_from_there(tmp_path):
     docs = tmp_path / "docs" / "s"
     docs.mkdir(parents=True)
-    head = "\n## Document status\n\n| Document | Status | Version | Recorded in |\n|---|---|---|---|\n"
-    (docs / "decisions.md").write_text("# Decisions\n" + head + "| `docs/a.md` | draft | v2 | here |\n")
+    head = (
+        "\n## Document status\n\n| Document | Status | Version | Recorded in |\n|---|---|---|---|\n"
+    )
+    (docs / "decisions.md").write_text(
+        "# Decisions\n" + head + "| `docs/a.md` | draft | v2 | here |\n"
+    )
     (docs / "decisions-full-log.md").write_text(
-        "# Decisions\n" + head + "| `docs/a.md` | approved | v1 | then |\n| `docs/old.md` | superseded | v1 | then |\n"
+        "# Decisions\n"
+        + head
+        + "| `docs/a.md` | approved | v1 | then |\n| `docs/old.md` | superseded | v1 | then |\n"
     )
     got = ws.document_status(tmp_path, "s")
     assert got["docs/a.md"]["status"] == "draft" and "log" not in got["docs/a.md"]
     assert got["docs/old.md"] == {
-        "status": "superseded", "version": "v1", "recorded": "then", "log": "docs/s/decisions-full-log.md",
+        "status": "superseded",
+        "version": "v1",
+        "recorded": "then",
+        "log": "docs/s/decisions-full-log.md",
     }
 
 
@@ -360,7 +429,9 @@ def _topic_study(tmp_path):
     (docs / "s-delegates").mkdir(parents=True)
     (docs / "s-proceedings").mkdir()
     (docs / "archived").mkdir()
-    head = "\n## Document status\n\n| Document | Status | Version | Recorded in |\n|---|---|---|---|\n"
+    head = (
+        "\n## Document status\n\n| Document | Status | Version | Recorded in |\n|---|---|---|---|\n"
+    )
     (docs / "s-delegates" / "decisions.md").write_text(
         "# Decisions\n\n| Date | Decision | By |\n|---|---|---|\n| 2026-12-01 | Tier rule kept | lead |\n"
         + head
@@ -380,10 +451,14 @@ def test_a_study_in_parts_keeps_its_log_in_one_part(tmp_path):
     assert [s["study"] for s in ws.list_studies(root)] == ["s"]
     got = ws.get_decisions(root, "s")
     assert got["searched"] == ["docs/s-delegates/decisions.md"]
-    assert got["decisions"] == [{
-        "date": "2026-12-01", "decision": "Tier rule kept", "decided_by": "lead",
-        "log": "docs/s-delegates/decisions.md",
-    }]
+    assert got["decisions"] == [
+        {
+            "date": "2026-12-01",
+            "decision": "Tier rule kept",
+            "decided_by": "lead",
+            "log": "docs/s-delegates/decisions.md",
+        }
+    ]
     assert got["open"] == ["Threshold for part two"]
 
 
@@ -404,12 +479,44 @@ def test_an_archived_folder_with_a_log_does_not_make_a_study(tmp_path):
     assert ws.list_studies(tmp_path) == []
 
 
+def test_a_registered_folder_belongs_to_its_study_whatever_its_name(tmp_path, monkeypatch):
+    from ti import layout
+
+    monkeypatch.setattr(
+        layout, "STUDY_PARTS", {"eu-lobbying": ("eu-lobbying", "eu-lobbying-register")}
+    )
+    for part in ("eu-lobbying", "eu-lobbying-register", "other-part"):
+        (tmp_path / "docs" / part).mkdir(parents=True)
+        (tmp_path / "docs" / part / "decisions.md").write_text("# Decisions\n")
+    got = {s["study"]: s["parts"] for s in ws.list_studies(tmp_path)}
+    assert got == {
+        "eu-lobbying": ["eu-lobbying", "eu-lobbying-register"],
+        "other-part": ["other-part"],  # not on the list: a study of its own, not a part of "other"
+    }
+
+
+def test_an_unlisted_folder_is_never_joined_to_another_study_by_its_name(tmp_path):
+    for part in ("unfccc-delegates", "unfccc-sidework"):
+        (tmp_path / "docs" / part).mkdir(parents=True)
+        (tmp_path / "docs" / part / "decisions.md").write_text("# Decisions\n")
+    got = {s["study"]: s["parts"] for s in ws.list_studies(tmp_path)}
+    assert got == {"unfccc": ["unfccc-delegates"], "unfccc-sidework": ["unfccc-sidework"]}
+
+
+def test_every_folder_under_docs_is_in_the_register():
+    from ti import layout
+
+    listed = {p for parts in layout.STUDY_PARTS.values() for p in parts}
+    on_disk = {
+        p.name for p in (REPO / "docs").iterdir() if p.is_dir() and (p / "decisions.md").is_file()
+    }
+    assert on_disk <= listed, f"add {sorted(on_disk - listed)} to layout.STUDY_PARTS"
+
+
 def test_this_workspace_serves_both_studies():
     assert {"eia", "unfccc"} <= {s["study"] for s in ws.list_studies(REPO)}
 
 
-@pytest.mark.xfail(strict=True, reason="docs/eia/decisions.md still lists proposal-v1/v2, which "
-                   "became research-proposal.md in the folder move; the log needs a status row")
 def test_every_proposal_and_report_in_this_workspace_has_a_recorded_status():
     for study in ws.list_studies(REPO):
         for doc in ws.get_study(REPO, study["study"])["documents"]:
@@ -456,9 +563,7 @@ def test_skills_are_listed_and_served_with_the_limit_stated(root):
         "---\nname: plan-study\ndescription: Turn a brief into a plan.\n---\n\n# Plan\n"
     )
     listed = ws.list_skills(root)
-    assert listed["skills"] == [
-        {"skill": "plan-study", "description": "Turn a brief into a plan."}
-    ]
+    assert listed["skills"] == [{"skill": "plan-study", "description": "Turn a brief into a plan."}]
     got = ws.get_skill(root, "/plan-study")
     assert got["text"].endswith("# Plan\n") and "runs no" in got["note"]
 

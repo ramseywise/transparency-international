@@ -20,6 +20,7 @@ Run from the study folder, after final_enrich.py and before delegates_share.py:
     uv run python -I -m ti.studies.unfccc_delegates.lookups.open_call
 Prints counts only.
 """
+
 from __future__ import annotations
 
 import pandas as pd
@@ -63,12 +64,27 @@ def apply(d: pd.DataFrame, first: dict, second: dict, held: set[str]) -> pd.Data
         d.loc[g.index, "new_lookup_renewable"] = r.get("renewable", "")
         d.loc[g.index, "new_lookup_check"] = r.get("check", "")
         d.loc[g.index, "energy_category_proposed"] = [
-            L.reread(*t) for t in zip(g.energy_category_proposed, g.business_sector, g.fossil_result,
-                                      d.new_lookup_fossil[g.index], d.new_lookup_check[g.index], strict=False)]
+            L.reread(*t)
+            for t in zip(
+                g.energy_category_proposed,
+                g.business_sector,
+                g.fossil_result,
+                d.new_lookup_fossil[g.index],
+                d.new_lookup_check[g.index],
+                strict=False,
+            )
+        ]
     b = d.kind == L.BIZ
     d.loc[b, "energy_category_proposed"] = [
-        L.approved(*t) for t in zip(d.energy_category_proposed[b], d.key[b], d.new_lookup_fossil[b],
-                                    d.new_lookup_check[b], strict=False)]
+        L.approved(*t)
+        for t in zip(
+            d.energy_category_proposed[b],
+            d.key[b],
+            d.new_lookup_fossil[b],
+            d.new_lookup_check[b],
+            strict=False,
+        )
+    ]
     return d
 
 
@@ -77,7 +93,12 @@ def main() -> None:
     before = d.energy_category_proposed.copy()
     d = M.apply(apply(d, *records(), P.held_keys()))
     moved = d[before != d.energy_category_proposed]
-    print(len(moved), "delegates re-read,", moved.org_id.where(moved.org_id != "", moved.key).nunique(), "organisations")
+    print(
+        len(moved),
+        "delegates re-read,",
+        moved.org_id.where(moved.org_id != "", moved.key).nunique(),
+        "organisations",
+    )
     print(pd.crosstab(before[moved.index], moved.energy_category_proposed).to_string())
     d.drop(columns="key").to_csv(L.DELEGATES, index=False, encoding="utf-8-sig")
 

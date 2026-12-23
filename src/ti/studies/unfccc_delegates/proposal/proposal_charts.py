@@ -99,7 +99,9 @@ def organisation_size_table(orgs: pd.DataFrame) -> pd.DataFrame:
     n = orgs["n_delegates"]
     for label, lo, hi in SIZE_BANDS:
         mask = (n >= lo) & (n <= hi) if hi is not None else (n >= lo)
-        rows.append({"band": label, "organisations": int(mask.sum()), "delegates": int(n[mask].sum())})
+        rows.append(
+            {"band": label, "organisations": int(mask.sum()), "delegates": int(n[mask].sum())}
+        )
     t = pd.DataFrame(rows)
     if t["organisations"].sum() != len(orgs):
         raise ValueError("some organisations fall outside every band")

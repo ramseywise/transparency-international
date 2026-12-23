@@ -21,4 +21,4 @@ def test_merge_copies_and_never_overwrites(tmp_path):
     out = page_cache.merge(src, into)
     assert (out["copied"], out["already_there"]) == (1, 1)
     assert json.loads((into / "b.json").read_text())["fetched"] == "2026-12-01"
-    assert (src / "a.json").exists()                                  # the old copy stays
+    assert (src / "a.json").exists()  # the old copy stays

@@ -38,8 +38,11 @@ def register_links(doc: dict, ledger: Ledger) -> list[dict]:
         where = f"p.{link['page']}" if "page" in link else f"para {link.get('paragraph')}"
         via = f"{doc['id']} ({where})"
         row = ledger.add(
-            link["url"], found_via=via,
-            link_kind=link["kind"], anchor=link["anchor"] or None, context=link["context"] or None,
+            link["url"],
+            found_via=via,
+            link_kind=link["kind"],
+            anchor=link["anchor"] or None,
+            context=link["context"] or None,
         )
         if row["found_via"][0] == via:  # the first mention supplies the anchor and sentence
             row["anchor"], row["context"] = link["anchor"] or None, link["context"] or None
@@ -53,10 +56,13 @@ def process(id: str, path: str, url: str | None, root: Path, ledger: Ledger, **e
     out = write_text(doc, root)
     year = (doc.get("published") or "")[:4]
     fields = {
-        "title": doc.get("title"), "authors": doc.get("authors") or None,
+        "title": doc.get("title"),
+        "authors": doc.get("authors") or None,
         "year": int(year) if year.isdigit() else None,
     }
-    fields.update({k: v for k, v in entry.items() if v is not None})  # what the researcher gave wins
+    fields.update(
+        {k: v for k, v in entry.items() if v is not None}
+    )  # what the researcher gave wins
     ledger.add(doc.get("canonical_url") or url, id=id, file=str(path), text=str(out), **fields)
     register_links(doc, ledger)
     return doc
@@ -85,7 +91,13 @@ def crawl(
             done.add(key)
             row = ledger.add(url, id=id, found_via=via if level else None)
             got = fetcher.fetch(url, row["id"])
-            summary = {"id": row["id"], "url": got.url, "depth": level, "ok": got.ok, "note": got.note}
+            summary = {
+                "id": row["id"],
+                "url": got.url,
+                "depth": level,
+                "ok": got.ok,
+                "note": got.note,
+            }
             if not got.ok:
                 ledger.add(url, id=row["id"], reason=f"download failed: {got.note}")
                 log(f"  FAILED {row['id']}: {got.note}")

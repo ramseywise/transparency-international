@@ -1,0 +1,22 @@
+{
+ "library": "eia-literature",
+ "ledger_entries": 944,
+ "ledger_by_status": {
+  "candidate": 1480,
+  "in": 816,
+  "out": 1274,
+  "read": 128
+ },
+ "reading_records": 128,
+ "catalogue": true,
+ "index_sources": 21,
+ "index_passages": 1514,
+ "index_vectors": true,
+ "index_sources_left_out": 107,
+ "emails_removed": 68,
+ "home_folders_shortened": 0,
+ "fields_dropped": [
+  "context"
+ ],
+ "ledger_mb": 0.8
+}

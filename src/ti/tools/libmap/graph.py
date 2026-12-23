@@ -115,8 +115,12 @@ def link(raw: object) -> str | None:
         return None
     if URL.match(s):
         return URL.match(s).group(0).rstrip(".")
-    for rx, fmt in ((DOI, "https://doi.org/{}"), (URL, "{}"), (ARXIV, "https://arxiv.org/abs/{}"),
-                    (DOMAIN, "https://{}")):
+    for rx, fmt in (
+        (DOI, "https://doi.org/{}"),
+        (URL, "{}"),
+        (ARXIV, "https://arxiv.org/abs/{}"),
+        (DOMAIN, "https://{}"),
+    ):
         m = rx.search(s) if rx is not DOMAIN else rx.match(s)
         if m:
             return fmt.format((m.group(1) if m.groups() else m.group(0)).rstrip("."))
@@ -131,8 +135,9 @@ def mean_vectors(df: pd.DataFrame, vec: np.ndarray, ids: list[str]) -> np.ndarra
     return V / np.linalg.norm(V, axis=1, keepdims=True)
 
 
-def build_library(base: Path, study: str, k: int = K,
-                  only_read: bool = False) -> tuple[list, list, dict]:
+def build_library(
+    base: Path, study: str, k: int = K, only_read: bool = False
+) -> tuple[list, list, dict]:
     lib = paths.library(study, base)
     cfg = study_config(lib, study)
     df = pd.read_parquet(lib / paths.PASSAGES)
@@ -140,8 +145,9 @@ def build_library(base: Path, study: str, k: int = K,
     if len(df) != len(vec):
         raise ValueError(f"{study}: {len(df)} passages but {len(vec)} vectors; rebuild the index")
     ledger = read_jsonl(lib / paths.LEDGER)
-    records = {p.stem: json.loads(p.read_text())
-               for p in sorted((lib / paths.RECORDS).glob("*.json"))}
+    records = {
+        p.stem: json.loads(p.read_text()) for p in sorted((lib / paths.RECORDS).glob("*.json"))
+    }
     if only_read:  # drop sources with no reading record before any neighbours are found
         keep = df.source_id.isin(records).to_numpy()
         df, vec = df[keep].reset_index(drop=True), vec[keep]
@@ -155,26 +161,30 @@ def build_library(base: Path, study: str, k: int = K,
     for i in ids:
         L, R = ledger.get(i, {}), records.get(i, {})
         c = R.get("citation") or {}
-        nodes.append({
-            "id": i, "study": study,
-            "title": c.get("title") or L.get("title") or first_title.get(i) or i,
-            "year": c.get("year") or L.get("year"),
-            "kind": L.get("source_type") or UNKNOWN,
-            "topic": topic(L.get("question"), cfg["questions"]),
-            "read": bool(R),
-            "question": (R.get("question") or "")[:400],
-            "terms": [d["term"] for d in R.get("definitions", []) if d.get("term")][:12],
-            "method": clip(R.get("method"), 600),
-            "data": clip(R.get("data"), 400),
-            "findings": items(R.get("findings"), "claim", 6, 300),
-            "nfindings": len(R.get("findings") or []),
-            "limitations": items(R.get("limitations"), "point", 4, 250),
-            "url": link(c.get("doi_or_url")) or link(L.get("doi_or_url")),
-            "pdf": oa_pdf(L),
-            "passages": int(count[i]),
-            "lead": any("lead researcher" in f for f in (L.get("found_via") or [])),
-            "lt": lt[i], "lt_near": i in placed,
-        })
+        nodes.append(
+            {
+                "id": i,
+                "study": study,
+                "title": c.get("title") or L.get("title") or first_title.get(i) or i,
+                "year": c.get("year") or L.get("year"),
+                "kind": L.get("source_type") or UNKNOWN,
+                "topic": topic(L.get("question"), cfg["questions"]),
+                "read": bool(R),
+                "question": (R.get("question") or "")[:400],
+                "terms": [d["term"] for d in R.get("definitions", []) if d.get("term")][:12],
+                "method": clip(R.get("method"), 600),
+                "data": clip(R.get("data"), 400),
+                "findings": items(R.get("findings"), "claim", 6, 300),
+                "nfindings": len(R.get("findings") or []),
+                "limitations": items(R.get("limitations"), "point", 4, 250),
+                "url": link(c.get("doi_or_url")) or link(L.get("doi_or_url")),
+                "pdf": oa_pdf(L),
+                "passages": int(count[i]),
+                "lead": any("lead researcher" in f for f in (L.get("found_via") or [])),
+                "lt": lt[i],
+                "lt_near": i in placed,
+            }
+        )
 
     idset, edges = set(ids), {}
     for i in ids:
@@ -188,14 +198,23 @@ def build_library(base: Path, study: str, k: int = K,
         for b in np.argsort(-S[a], kind="stable")[: min(k, len(ids) - 1)]:
             key = tuple(sorted((i, ids[b])))
             if key not in edges:
-                edges[key] = {"source": i, "target": ids[b], "type": "similar",
-                              "score": round(float(S[a, b]), 3)}
+                edges[key] = {
+                    "source": i,
+                    "target": ids[b],
+                    "type": "similar",
+                    "score": round(float(S[a, b]), 3),
+                }
 
     used = {n["lt"] for n in nodes}
     info = {
-        "name": cfg["name"], "sources": len(ids), "read": sum(n["read"] for n in nodes),
-        "questions": {**cfg["questions"], MULTI: "More than one question",
-                      UNKNOWN: "No question assigned"},
+        "name": cfg["name"],
+        "sources": len(ids),
+        "read": sum(n["read"] for n in nodes),
+        "questions": {
+            **cfg["questions"],
+            MULTI: "More than one question",
+            UNKNOWN: "No question assigned",
+        },
         "topics": {t: lab for t, lab in cfg["topics"].items() if t in used},
         "placed": len(placed),
     }
@@ -217,13 +236,23 @@ def build(base: Path | str = paths.BASE, k: int = K, only_read: bool = False) ->
         nodes += n
         edges += e
         studies[study] = info
-    return {"nodes": nodes, "edges": edges, "meta": {
-        "sources": len(nodes), "read": sum(n["read"] for n in nodes), "k": k,
-        "built": date.today().isoformat(), "only_read": only_read, "studies": studies}}
+    return {
+        "nodes": nodes,
+        "edges": edges,
+        "meta": {
+            "sources": len(nodes),
+            "read": sum(n["read"] for n in nodes),
+            "k": k,
+            "built": date.today().isoformat(),
+            "only_read": only_read,
+            "studies": studies,
+        },
+    }
 
 
-def write(out: Path | str, base: Path | str = paths.BASE, k: int = K,
-          only_read: bool = True) -> dict:
+def write(
+    out: Path | str, base: Path | str = paths.BASE, k: int = K, only_read: bool = True
+) -> dict:
     """graph.json and the page into ``out``, ready to publish together.
 
     The published page shows only sources with a reading record, since its

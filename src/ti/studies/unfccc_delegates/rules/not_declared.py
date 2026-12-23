@@ -26,6 +26,7 @@ Run from the study folder:
     uv run python -I -m ti.studies.unfccc_delegates.rules.not_declared
 Output: outputs/review-lists/7_not_declared_by_rule.csv
 """
+
 from __future__ import annotations
 
 import csv
@@ -42,14 +43,19 @@ from ti.studies.unfccc_delegates.rules import name_rules as N
 from ti.studies.unfccc_delegates.rules import not_a_body as B
 
 RECORDS = "data/processed/one-pass/records/*.json"
-INPUTS = ["data/processed/one-pass/inputs.json", "data/processed/one-pass/sector_queue_inputs.json",
-          "data/processed/one-pass/never_searched_inputs.json"]
+INPUTS = [
+    "data/processed/one-pass/inputs.json",
+    "data/processed/one-pass/sector_queue_inputs.json",
+    "data/processed/one-pass/never_searched_inputs.json",
+]
 DELEGATES = tables.CLEANED
 OUT = "outputs/review-lists/7_not_declared_by_rule.csv"
 
 PLACEHOLDER = {"tbc", "tbd", "n.a", "n a", "nd", "to be confirmed", "a confirmer"}
 
-GENERIC = {N.norm(x) for x in """
+GENERIC = {
+    N.norm(x)
+    for x in """
 farmer|community|business|business man|businessman|companie|company|infrastracture|infrastructure
 environment|environnement|environnementale|mitigation|sustainability|diaspora|partners|partnership
 synergies|private sector|secteur prive|prive|societe civle|sociate civile|societe civile
@@ -59,25 +65,54 @@ acdemic|academic|engeneer|engineer|n.g.o|ngo|cbo|international relations|nationa
 independent private sector|independent public policy sector|private sector liason
 private sector liaison|works as an expert with organizations|organisation des producteurs
 delegacion chilena|estructura regional|wildlife conservation organisation
-""".replace("\n", "|").split("|") if x.strip()}
+""".replace("\n", "|").split("|")
+    if x.strip()
+}
 
-UNIT = re.compile(r"^(public relations (department|service)|environment unit"
-                  r"|community engagement and development)$")
+UNIT = re.compile(
+    r"^(public relations (department|service)|environment unit"
+    r"|community engagement and development)$"
+)
 
 ROLE = re.compile(
     r"^(deputy head|senior advis[eo]r|external advis[eo]r|secretary of party|protocol officer"
     r"|special envoy|personal assistant|private secretary)\b"
-    r"|\b(youth representative|traditional owner)$")
+    r"|\b(youth representative|traditional owner)$"
+)
 
 # Towns and regions seen as the whole entry. A country is caught by the cleaning rule.
-PLACES = {N.norm(x) for x in """
+PLACES = {
+    N.norm(x)
+    for x in """
 banjul|minneapolis|baghdad|beni/ nord kivu|beni / nord kivu|nord kivu|ulaanbaatar|abidjan|dakar
 cotonou|ndjamena|n'djamena|lagos|abuja|kampala|bujumbura|tunis|amman|dubai|abu dhabi|doha|riyadh
-""".replace("\n", "|").split("|") if x.strip()}
+""".replace("\n", "|").split("|")
+    if x.strip()
+}
 
-LEGAL = {"ltd", "limited", "llc", "inc", "co", "gmbh", "sarl", "sa", "fop", "ip", "ooo", "pty",
-         "plc", "company", "consulting", "consultancy", "sustainability", "advisory", "group",
-         "and", "the"}
+LEGAL = {
+    "ltd",
+    "limited",
+    "llc",
+    "inc",
+    "co",
+    "gmbh",
+    "sarl",
+    "sa",
+    "fop",
+    "ip",
+    "ooo",
+    "pty",
+    "plc",
+    "company",
+    "consulting",
+    "consultancy",
+    "sustainability",
+    "advisory",
+    "group",
+    "and",
+    "the",
+}
 
 
 # A title that goes on to name a body ("Head of X", "Advisor for Y", "(ACRONYM)"): the body may
@@ -87,8 +122,11 @@ HONORIFIC = re.compile(r"^(mr|mrs|ms|dr|prof|sir|madam|mme|m)\b\.?\s")
 
 
 def body_in_title(entry, got) -> bool:
-    return got[0] == O.REASON_PERSON_TITLE and not got[1].startswith("8") \
+    return (
+        got[0] == O.REASON_PERSON_TITLE
+        and not got[1].startswith("8")
         and bool(BODY_IN_TITLE.search(N.norm(entry)))
+    )
 
 
 def tokens(s) -> list[str]:
@@ -128,26 +166,44 @@ def reason(entry, countries=frozenset(), people=()) -> tuple[str, str] | None:
 
 def main() -> None:
     d = pd.read_parquet(DELEGATES, columns=["Nominated by", "Name", "Home organization"])
-    countries = frozenset(O.normalise_org_name(re.sub(r"\s*\(.*\)$", "", x), strip_legal=False)
-                          for x in d["Nominated by"].dropna().unique())
+    countries = frozenset(
+        O.normalise_org_name(re.sub(r"\s*\(.*\)$", "", x), strip_legal=False)
+        for x in d["Nominated by"].dropna().unique()
+    )
     people = defaultdict(set)
     for deleg, name, home in d.itertuples(index=False):
         people[(deleg, N.norm(home))].add(name)
 
     entries = {}
     for path in INPUTS:
-        for e in json.load(open(path)):
-            entries.setdefault(e["key"], {"key": e["key"], "delegation": e["delegation"],
-                                          "organisation": e["organisation"],
-                                          "delegates": e.get("delegates", ""),
-                                          "lookup": "not looked up"})
+        with open(path) as fh:
+            queued = json.load(fh)
+        for e in queued:
+            entries.setdefault(
+                e["key"],
+                {
+                    "key": e["key"],
+                    "delegation": e["delegation"],
+                    "organisation": e["organisation"],
+                    "delegates": e.get("delegates", ""),
+                    "lookup": "not looked up",
+                },
+            )
     asked = {}  # the look-up may return a corrected name; the rule reads the name as entered
     for k, e in entries.items():
         asked[k] = e["organisation"]
     for f in glob.glob(RECORDS):
-        r = json.load(open(f))
-        e = entries.setdefault(r["key"], {"key": r["key"], "delegation": r.get("delegation"),
-                                          "organisation": r.get("organisation"), "delegates": ""})
+        with open(f) as fh:
+            r = json.load(fh)
+        e = entries.setdefault(
+            r["key"],
+            {
+                "key": r["key"],
+                "delegation": r.get("delegation"),
+                "organisation": r.get("organisation"),
+                "delegates": "",
+            },
+        )
         e["lookup"] = "identified" if r.get("identified") == "yes" else "not identified"
         asked.setdefault(r["key"], r.get("organisation"))
 
@@ -161,12 +217,19 @@ def main() -> None:
         if not got:
             continue
         own = got[1].startswith("8") or bool(HONORIFIC.search(N.norm(name)))
-        rows.append({"key": k, "delegation": e["delegation"],
-                     "entry": "(withheld: a person's name)" if own else name,
-                     "delegates": e["delegates"], "lookup_result": e["lookup"],
-                     "no_org_reason_proposed": got[0], "rule": got[1],
-                     "title_may_name_a_body": "yes: review" if body_in_title(name, got) else "",
-                     "method": "hard rule on the entry's text; provisional"})
+        rows.append(
+            {
+                "key": k,
+                "delegation": e["delegation"],
+                "entry": "(withheld: a person's name)" if own else name,
+                "delegates": e["delegates"],
+                "lookup_result": e["lookup"],
+                "no_org_reason_proposed": got[0],
+                "rule": got[1],
+                "title_may_name_a_body": "yes: review" if body_in_title(name, got) else "",
+                "method": "hard rule on the entry's text; provisional",
+            }
+        )
         tally[(got[1], e["lookup"])] += 1
     rows.sort(key=lambda r: (r["rule"], r["delegation"] or "", r["entry"] or ""))
     with open(OUT, "w", newline="") as fh:
@@ -174,8 +237,12 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     print(dict(n))
-    print(len(rows), "entries name no organisation by rule;",
-          sum(int(r["delegates"] or 0) for r in rows), "delegates where a count is known")
+    print(
+        len(rows),
+        "entries name no organisation by rule;",
+        sum(int(r["delegates"] or 0) for r in rows),
+        "delegates where a count is known",
+    )
     print(sum(1 for r in rows if r["title_may_name_a_body"]), "titles that may name a body")
     for (rule, look), c in sorted(tally.items()):
         print(f"{c:4d}  {rule}  ({look})")

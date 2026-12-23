@@ -9,18 +9,27 @@ FILLER = "The weather in the region was mild and the harvest was ordinary that y
 
 
 def pdf(pages: list[str]) -> dict:
-    return {"id": "src1", "title": "A report", "kind": "pdf", "url": "https://example.org/r.pdf",
-            "page_count": len(pages),
-            "pages": [{"page": i + 1, "blocks": [t]} for i, t in enumerate(pages)]}
+    return {
+        "id": "src1",
+        "title": "A report",
+        "kind": "pdf",
+        "url": "https://example.org/r.pdf",
+        "page_count": len(pages),
+        "pages": [{"page": i + 1, "blocks": [t]} for i, t in enumerate(pages)],
+    }
 
 
 def long_doc() -> dict:
     pages = [FILLER] * 60
     pages[0] = "Title page. This report examines lobbying at climate conferences. " * 6
-    pages[30] = ("We define a fossil fuel company as one whose revenue share from coal oil and gas "
-                 "exceeds the threshold. This definition follows the published list. ") * 3
-    pages[45] = ("A limitation of this method is that it cannot identify subsidiaries and may "
-                 "underestimate the number of delegates. ") * 3
+    pages[30] = (
+        "We define a fossil fuel company as one whose revenue share from coal oil and gas "
+        "exceeds the threshold. This definition follows the published list. "
+    ) * 3
+    pages[45] = (
+        "A limitation of this method is that it cannot identify subsidiaries and may "
+        "underestimate the number of delegates. "
+    ) * 3
     return pdf(pages)
 
 

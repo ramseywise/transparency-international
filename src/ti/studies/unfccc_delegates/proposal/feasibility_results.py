@@ -55,7 +55,8 @@ def case_table(feas: Path = FEAS) -> pd.DataFrame:
     recs = read_records(feas)
     sample = pd.read_csv(feas / "sample.csv")[["case", "name_cue", "list_reading", "delegates"]]
     ev = recs["evidence"][["case", "status", "best_level"]].rename(
-        columns={"status": "evidence_status"})
+        columns={"status": "evidence_status"}
+    )
     out = sample.rename(columns={"name_cue": "stratum"}).merge(ev, on="case")
     for run in ("run1", "run2"):
         d = recs[run].set_index("case")
@@ -71,7 +72,8 @@ def case_table(feas: Path = FEAS) -> pd.DataFrame:
 def list_vs_evidence(ct: pd.DataFrame, run: str = "1") -> pd.DataFrame:
     """Counts: what the list fields suggest (rows) against R4 from evidence (columns)."""
     t = pd.crosstab(ct.list_reading, ct[f"R4_{run}"]).reindex(
-        columns=["yes", "no", "unknown"], fill_value=0)
+        columns=["yes", "no", "unknown"], fill_value=0
+    )
     t.columns = [f"evidence: business {c}" for c in t.columns]
     return t
 
@@ -89,14 +91,23 @@ def proxies(feas: Path = FEAS) -> pd.DataFrame:
         d = recs[run]
         for rule, label in PROXIES.items():
             hit = d[d[ATTRS["R7 fossil-fuel proxy"]] == rule]
-            levels = [_evidence_level(c, u, feas) for c, u in
-                      zip(hit.case, hit["attributes.R7_fossil_link.source_url"], strict=False)]
-            rows.append({
-                "run": run[-1], "rule": rule, "proxy": label, "cases": len(hit),
-                "case_codes": "|".join(hit.case) if rule != "R7.7" else "",
-                "levels_cited": "|".join(sorted({str(l) for l in levels if l is not None})),
-                "confidence": "|".join(sorted(set(hit["attributes.R7_fossil_link.confidence"].dropna()))),
-            })
+            levels = [
+                _evidence_level(c, u, feas)
+                for c, u in zip(hit.case, hit["attributes.R7_fossil_link.source_url"], strict=False)
+            ]
+            rows.append(
+                {
+                    "run": run[-1],
+                    "rule": rule,
+                    "proxy": label,
+                    "cases": len(hit),
+                    "case_codes": "|".join(hit.case) if rule != "R7.7" else "",
+                    "levels_cited": "|".join(sorted({str(l) for l in levels if l is not None})),
+                    "confidence": "|".join(
+                        sorted(set(hit["attributes.R7_fossil_link.confidence"].dropna()))
+                    ),
+                }
+            )
     return pd.DataFrame(rows)
 
 
@@ -117,12 +128,18 @@ def agreement(feas: Path = FEAS) -> pd.DataFrame:
     rows = []
     for name, col in ATTRS.items():
         a, b = r1[col], r2[col]
-        same = (a.fillna("") == b.fillna(""))
+        same = a.fillna("") == b.fillna("")
         k = cohen_kappa(a, b)
-        rows.append({"attribute": name, "agree": int(same.sum()), "of": len(same),
-                     "percent": round(100 * same.mean(), 1),
-                     "kappa": None if k is None else round(k, 2),
-                     "differ_on": "|".join(same.index[~same])})
+        rows.append(
+            {
+                "attribute": name,
+                "agree": int(same.sum()),
+                "of": len(same),
+                "percent": round(100 * same.mean(), 1),
+                "kappa": None if k is None else round(k, 2),
+                "differ_on": "|".join(same.index[~same]),
+            }
+        )
     return pd.DataFrame(rows)
 
 
@@ -130,9 +147,13 @@ def cost(feas: Path = FEAS) -> pd.DataFrame:
     """Tokens, tool calls and time per step, in total and per organisation."""
     log = pd.read_csv(feas / "run_log.csv")
     log["n_cases"] = log.cases.str.count(r"\|") + 1
-    t = log.groupby("step").agg(calls=("batch", "count"), cases=("n_cases", "sum"),
-                                tokens=("tokens", "sum"), tool_uses=("tool_uses", "sum"),
-                                minutes=("duration_ms", lambda s: s.sum() / 60000))
+    t = log.groupby("step").agg(
+        calls=("batch", "count"),
+        cases=("n_cases", "sum"),
+        tokens=("tokens", "sum"),
+        tool_uses=("tool_uses", "sum"),
+        minutes=("duration_ms", lambda s: s.sum() / 60000),
+    )
     t["tokens_per_org"] = (t.tokens / t.cases).round(0)
     t["seconds_per_org"] = (t.minutes * 60 / t.cases).round(1)
     t["minutes"] = t.minutes.round(1)

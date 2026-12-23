@@ -1,4 +1,5 @@
 """The routes of ti.studies.unfccc_delegates.lookups.open_business_remaining: what would settle an open business."""
+
 import pandas as pd
 
 from ti.studies.unfccc_delegates.lookups import one_pass as P
@@ -25,22 +26,31 @@ def test_no_record_and_not_identified_are_kept_apart():
 
 def test_described_sector_settles_by_rule_or_asks_for_a_look_up():
     assert R.route({**ON, "sector": "law firm"}, None, False) == (
-        R.BY_RULE, "professional services (advice, law, audit, events)")
+        R.BY_RULE,
+        "professional services (advice, law, audit, events)",
+    )
     assert R.route({**ON, "sector": "oil and gas exploration"}, None, False)[0] == R.LOOKUP
     assert R.route({**ON, "sector": "electricity generation"}, None, False)[0] == R.LOOKUP
 
 
 def test_unverified_or_missing_description_needs_a_look_up():
-    assert R.route({"identified": "yes", "check": P.NOT_ON_PAGE, "sector": "law firm"}, None, False)[0] == R.UNVERIFIED
+    assert (
+        R.route({"identified": "yes", "check": P.NOT_ON_PAGE, "sector": "law firm"}, None, False)[0]
+        == R.UNVERIFIED
+    )
     assert R.route({**ON, "sector": "unknown"}, None, False)[0] == R.NOTHING
 
 
 def test_organisations_counts_each_org_once_and_groups_rows_without_an_id_by_spelling():
-    sheet = pd.DataFrame({
-        "counted_in_v24": ["open", "open", "open", "open", "kind not identified"],
-        "org_id": ["org_a", "org_a", None, None, "org_b"],
-        "state": ["X", "X", "X", "X", "X"], "organization": ["Acme", "Acme", "Other", "Other", "B"],
-        "review_group": ["g"] * 5})
+    sheet = pd.DataFrame(
+        {
+            "counted_in_v24": ["open", "open", "open", "open", "kind not identified"],
+            "org_id": ["org_a", "org_a", None, None, "org_b"],
+            "state": ["X", "X", "X", "X", "X"],
+            "organization": ["Acme", "Acme", "Other", "Other", "B"],
+            "review_group": ["g"] * 5,
+        }
+    )
     first = {P.key("X", "Acme"): {**ON, "sector": "law firm"}}
     orgs = R.organisations(sheet, first, {}, set()).set_index("has_org_id")
     assert orgs.loc["yes", "org_id"] == "org_a" and orgs.loc["yes", "delegates"] == 2
@@ -68,11 +78,20 @@ def test_report_line_is_never_a_tier_and_electricity_comes_before_the_sector_lin
 
 
 def test_owed_first_look_up_is_a_result_to_approve_only_with_a_quote_on_the_page():
-    rec = {"identified": "yes", "sector": "wind turbines", "fossil": "none_found",
-           "kind": "business_and_commercial", "check": P.ON_PAGE, "owed": True}
+    rec = {
+        "identified": "yes",
+        "sector": "wind turbines",
+        "fossil": "none_found",
+        "kind": "business_and_commercial",
+        "check": P.ON_PAGE,
+        "owed": True,
+    }
     assert R.route(rec, None, False)[0] == R.FIRST_SETTLED
     assert R.line(R.FIRST_SETTLED, "") == R.L_APPROVE_FIRST
     assert R.route({**rec, "check": P.NOT_ON_PAGE}, None, False)[0] != R.FIRST_SETTLED
     assert R.route({**rec, "owed": False}, None, False)[0] != R.FIRST_SETTLED
     assert R.route({**rec, "fossil": "unknown"}, None, False)[0] != R.FIRST_SETTLED
-    assert R.route({**rec, "fossil": "unknown", "kind": "public_sector"}, None, False)[0] == R.FIRST_SETTLED
+    assert (
+        R.route({**rec, "fossil": "unknown", "kind": "public_sector"}, None, False)[0]
+        == R.FIRST_SETTLED
+    )

@@ -1,4 +1,5 @@
 """Spellings decided to be one organisation take one id (decisions.md, 2026-12-09)."""
+
 import pandas as pd
 
 from ti.studies.unfccc_delegates.prepare import org_merges as M
@@ -7,8 +8,14 @@ MERGES = {"o1": {"ids": ("o2",), "keys": ("k3",), "name": "One Company"}}
 
 
 def frame():
-    return pd.DataFrame({"org_id": ["o1", "o2", "", "", "o9"], "key": ["k1", "k2", "k3", "k4", "k3"],
-                         "matched_entity": ["A", "B", "", "", "Other"], "energy_category_proposed": list("vwxyz")})
+    return pd.DataFrame(
+        {
+            "org_id": ["o1", "o2", "", "", "o9"],
+            "key": ["k1", "k2", "k3", "k4", "k3"],
+            "matched_entity": ["A", "B", "", "", "Other"],
+            "energy_category_proposed": list("vwxyz"),
+        }
+    )
 
 
 def test_other_ids_and_keyed_rows_with_no_id_take_the_kept_id_and_name():

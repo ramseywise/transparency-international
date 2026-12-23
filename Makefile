@@ -5,26 +5,31 @@
 #   make lint-all  every rule in pyproject.toml; reports style findings too, refuses nothing
 #   make fix       let the linter correct what it safely can (import order, unused imports)
 #   make test      every test
+#   make lock-raw  remove write permission from the raw files held now (data/raw, each library's raw/); new files can still be added
 #   make evals     how often the tools are right; writes evals/results.md; nothing is paid for
 #   make check     lint, then test: what GitHub runs on a proposed change
 
-.PHONY: setup lint lint-all fix test evals check
+.PHONY: setup lint lint-all fix test lock-raw evals check
 
 setup:
 	uv sync --group dev
 	uvx pre-commit install
 
 lint:
-	uv run ruff check . --select F,I,E9
+	uv run ruff check .
+	uv run ruff format --check .
 
-lint-all:
-	uv run ruff check . --statistics --exit-zero
+lint-all: lint
 
 fix:
-	uv run ruff check . --select F,I,E9 --fix
+	uv run ruff check . --fix
+	uv run ruff format .
 
 test:
 	uv run pytest -q
+
+lock-raw:
+	find data/raw data/literature/*/raw -type f -exec chmod a-w {} +
 
 evals:
 	uv run python -I evals/run.py
