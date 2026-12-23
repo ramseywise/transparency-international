@@ -4,6 +4,7 @@
 and fetch, at most three of each), checks the quote and saves the record, four at a time. It skips
 keys that already have a record and every held key, so it resumes where it stopped.
 """
+
 from __future__ import annotations
 
 import re
@@ -27,8 +28,9 @@ def system_prompt(agent: Path = AGENT) -> str:
 
 
 def case_prompt(row: dict) -> str:
-    return (f"case: {row['key']}\norganisation: {row['organisation']}\n"
-            f"delegation: {row['delegation']}")
+    return (
+        f"case: {row['key']}\norganisation: {row['organisation']}\ndelegation: {row['delegation']}"
+    )
 
 
 def lookup(row: dict, api, usage, model: str, system: str) -> dict:
@@ -36,17 +38,26 @@ def lookup(row: dict, api, usage, model: str, system: str) -> dict:
     return web.ask(case_prompt(row), api, usage, model, system)
 
 
-def plan(entries: list, orgs: pd.DataFrame, records: Path = RECORDS,
-         held: set[str] | None = None) -> dict:
+def plan(
+    entries: list, orgs: pd.DataFrame, records: Path = RECORDS, held: set[str] | None = None
+) -> dict:
     """Sort the keys of a run: to do, held, already saved, not in the organisation table."""
     held = held_keys() if held is None else held
-    index = {key(d, o): {"delegation": d, "organisation": o}
-             for d, o in zip(orgs["delegation"], orgs["organisation"], strict=False)}
+    index = {
+        key(d, o): {"delegation": d, "organisation": o}
+        for d, o in zip(orgs["delegation"], orgs["organisation"], strict=False)
+    }
     # An entry that carries its own delegation and organisation (earlier COPs: not in the COP31 table) is used
     # when its key is the key of that pair (decisions.md 2026-12-22, section 5.12 searches).
     for e in entries:
-        if isinstance(e, dict) and e.get("organisation") and key(e.get("delegation", ""), e["organisation"]) == e.get("key"):
-            index.setdefault(e["key"], {"delegation": e.get("delegation", ""), "organisation": e["organisation"]})
+        if (
+            isinstance(e, dict)
+            and e.get("organisation")
+            and key(e.get("delegation", ""), e["organisation"]) == e.get("key")
+        ):
+            index.setdefault(
+                e["key"], {"delegation": e.get("delegation", ""), "organisation": e["organisation"]}
+            )
     keys = list(dict.fromkeys(e["key"] if isinstance(e, dict) else e for e in entries))
     out: dict[str, list] = {"todo": [], "held": [], "saved": [], "missing": []}
     for k in keys:
@@ -61,8 +72,18 @@ def plan(entries: list, orgs: pd.DataFrame, records: Path = RECORDS,
     return out
 
 
-def run(rows: list[dict], api, http, usage, model: str, codebook: str, records: Path = RECORDS,
-        cache: Path | None = PAGES, held: set[str] | None = None, workers: int = 4) -> list[dict]:
+def run(
+    rows: list[dict],
+    api,
+    http,
+    usage,
+    model: str,
+    codebook: str,
+    records: Path = RECORDS,
+    cache: Path | None = PAGES,
+    held: set[str] | None = None,
+    workers: int = 4,
+) -> list[dict]:
     """Look up, check and save each row. Held keys are refused here too, whatever the caller sent."""
     system = system_prompt()
 
@@ -73,8 +94,9 @@ def run(rows: list[dict], api, http, usage, model: str, codebook: str, records: 
     return runs.run_all(rows, one, records, held_keys() if held is None else held, workers)
 
 
-def manifest(command: str, model: str, codebook: str, p: dict, results: list[dict],
-             usage: dict, date: str) -> dict:
+def manifest(
+    command: str, model: str, codebook: str, p: dict, results: list[dict], usage: dict, date: str
+) -> dict:
     return runs.manifest(command, model, codebook, p, results, usage, date, ROOT)
 
 

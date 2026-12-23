@@ -73,8 +73,16 @@ def test_benchmark_v1_is_frozen():
 def test_the_frozen_file_is_protected_from_agents(tmp_path):
     hook = layout.STUDY / ".claude" / "hooks" / "protect_evals.py"
     run = lambda rel, agent: subprocess.run(  # noqa: E731
-        [sys.executable, str(hook)], capture_output=True, text=True,
-        input=json.dumps({"tool_input": {"file_path": str(tmp_path / rel)}, **({"agent_id": "a1"} if agent else {})}))
+        [sys.executable, str(hook)],
+        capture_output=True,
+        text=True,
+        input=json.dumps(
+            {
+                "tool_input": {"file_path": str(tmp_path / rel)},
+                **({"agent_id": "a1"} if agent else {}),
+            }
+        ),
+    )
     assert run("tests/fixtures/search-questions.json", agent=True).returncode == 2
     assert run("tests/fixtures/search-questions.json", agent=False).returncode == 0
     assert run("tests/fixtures/search-questions-candidates.json", agent=True).returncode == 0
@@ -101,7 +109,9 @@ def test_candidate_phrases_occur_in_their_source():
             df = pd.read_parquet(f, columns=["source_id", "text"])
             passages[lib] = df.groupby("source_id")["text"].apply(list).to_dict()
         texts = passages[lib].get(t["source"], [])
-        assert any(t["phrase"] in x for x in texts), f"phrase not in any passage of {t['source']}: {t['phrase']}"
+        assert any(t["phrase"] in x for x in texts), (
+            f"phrase not in any passage of {t['source']}: {t['phrase']}"
+        )
 
 
 @needs_index
@@ -109,8 +119,10 @@ def test_candidates_are_reported_not_gated():
     result = ranks(questions=CANDIDATES) if CANDIDATES.exists() else []
     for lib in sorted({t.get("library", "unfccc") for t, _ in result}):
         rs = [r for t, r in result if t.get("library", "unfccc") == lib]
-        print(f"\ncandidates [{lib}, not gated]: {sum(r == 1 for r in rs)} of {len(rs)} first, "
-              f"{sum(bool(r and r <= 5) for r in rs)} in the first five")
+        print(
+            f"\ncandidates [{lib}, not gated]: {sum(r == 1 for r in rs)} of {len(rs)} first, "
+            f"{sum(bool(r and r <= 5) for r in rs)} in the first five"
+        )
 
 
 @needs_index
@@ -126,10 +138,14 @@ def test_search_finds_the_answering_passage():
         missed = [t["q"] for t, r in result if not r or r > 5]
         n = len(result)
         gated = n >= MIN_GATED
-        print(f"\nsearch quality, benchmark {BENCHMARK_VERSION} [{lib}{'' if gated else ', not gated'}]: "
-              f"{first} of {n} first, {top5} of {n} in the first five; missed: {missed}")
+        print(
+            f"\nsearch quality, benchmark {BENCHMARK_VERSION} [{lib}{'' if gated else ', not gated'}]: "
+            f"{first} of {n} first, {top5} of {n} in the first five; missed: {missed}"
+        )
         if gated and top5 < FLOOR_FIRST_FIVE:
-            failures.append(f"{lib}: only {top5} of {n} in the first five (floor {FLOOR_FIRST_FIVE}); missed: {missed}")
+            failures.append(
+                f"{lib}: only {top5} of {n} in the first five (floor {FLOOR_FIRST_FIVE}); missed: {missed}"
+            )
         if gated and first < FLOOR_FIRST:
             failures.append(f"{lib}: only {first} of {n} ranked first (floor {FLOOR_FIRST})")
     assert not failures, "; ".join(failures)

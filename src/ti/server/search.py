@@ -15,8 +15,19 @@ from pathlib import Path
 from ti.server.policy import EMPTY_IS_NOT_ABSENT, NotAvailable
 
 LEDGER_FIELDS = (
-    "id", "title", "authors", "year", "type", "peer_reviewed", "doi_or_url", "status",
-    "reason", "source_type", "tier", "tier_reason", "cited_by_count",
+    "id",
+    "title",
+    "authors",
+    "year",
+    "type",
+    "peer_reviewed",
+    "doi_or_url",
+    "status",
+    "reason",
+    "source_type",
+    "tier",
+    "tier_reason",
+    "cited_by_count",
 )
 
 
@@ -48,8 +59,9 @@ def _library(root: Path, library: str | None = None) -> Path:
         return paths.library(library, base)
     except ValueError:
         raise NotAvailable(
-            "There is more than one library; pass `library`. Libraries held: "
-            f"{', '.join(found)}." if found else "No literature library is held in this workspace."
+            f"There is more than one library; pass `library`. Libraries held: {', '.join(found)}."
+            if found
+            else "No literature library is held in this workspace."
         ) from None
 
 
@@ -60,7 +72,10 @@ def _ledger(lib: Path):
 
 
 def search_literature(
-    root: Path, query: str, k: int = 8, source_id: str | None = None,
+    root: Path,
+    query: str,
+    k: int = 8,
+    source_id: str | None = None,
     library: str | None = None,
 ) -> dict:
     """Search the text of the sources held in the library, by keyword and by meaning.
@@ -78,8 +93,7 @@ def search_literature(
     # A source id is a plain name; a path-like one is unknown, and is never turned into a path.
     if source_id and re.search(r"[\\/]|\.\.", source_id):
         raise NotAvailable(
-            f"No source with id '{source_id}' in the ledger. Search without source_id "
-            "to find ids."
+            f"No source with id '{source_id}' in the ledger. Search without source_id to find ids."
         )
     k = max(1, min(k, 25))
     if library is None and len(paths.libraries(root)) > 1:
@@ -185,16 +199,18 @@ def _search_all_libraries(root: Path, query: str, k: int, source_id: str | None)
 
     names = paths.libraries(root)
     states = {n: index_state(root, n) for n in names}
-    skip = {n: f"search index unusable: {st['problem']}"
-            for n, st in states.items() if st["problem"]}
+    skip = {
+        n: f"search index unusable: {st['problem']}" for n, st in states.items() if st["problem"]
+    }
     folders = {n: paths.library(n, root) for n in names}
     # The index may print progress; on a stdio server, stdout belongs to the protocol.
     with contextlib.redirect_stdout(sys.stderr):
         found = multisearch.search_libraries(query, folders, k, source_id, skip)
     not_searched = [{"library": n, "reason": r} for n, r in found["not_searched"].items()]
     if not found["searched"]:
-        raise NotAvailable(_index_message(
-            "; ".join(f"{x['library']}: {x['reason']}" for x in not_searched)))
+        raise NotAvailable(
+            _index_message("; ".join(f"{x['library']}: {x['reason']}" for x in not_searched))
+        )
     if source_id and len(found["without_source"]) == len(found["searched"]):
         recorded = [n for n in names if _record_path(folders[n], source_id).is_file()]
         listed = [n for n in names if _ledger(folders[n]).get(source_id) is not None]
@@ -225,8 +241,9 @@ def _search_all_libraries(root: Path, query: str, k: int, source_id: str | None)
         seen[name] = seen.get(name, 0) + 1
         results.append(_hit(name, seen[name], r, row, folders[name]))
     searched = found["searched"]
-    unindexed = {n: states[n]["records_not_indexed"] for n in searched
-                 if states[n]["records_not_indexed"]}
+    unindexed = {
+        n: states[n]["records_not_indexed"] for n in searched if states[n]["records_not_indexed"]
+    }
     return {
         "query": query,
         "results": results,
@@ -237,8 +254,11 @@ def _search_all_libraries(root: Path, query: str, k: int, source_id: str | None)
             f"the text of sources downloaded into {n}/literature/ and indexed" for n in searched
         ],
         "index": {
-            n: {"built": states[n]["built"], "sources": states[n]["sources"],
-                "passages": states[n]["passages"]}
+            n: {
+                "built": states[n]["built"],
+                "sources": states[n]["sources"],
+                "passages": states[n]["passages"],
+            }
             for n in searched
         },
         "records_not_indexed": unindexed,
@@ -287,11 +307,17 @@ def index_state(root: Path, library: str | None = None) -> dict:
     lib = _library(root, library)
     records = sorted(p.stem for p in (lib / paths.RECORDS).glob("*.json"))
     state = {
-        "built": None, "sources": None, "passages": None, "indexed": set(),
-        "records_not_indexed": records, "problem": None,
+        "built": None,
+        "sources": None,
+        "passages": None,
+        "indexed": set(),
+        "records_not_indexed": records,
+        "problem": None,
     }
     parquet, vectors, meta_path = (
-        lib / paths.PASSAGES, lib / paths.VECTORS, lib / paths.INDEX_META
+        lib / paths.PASSAGES,
+        lib / paths.VECTORS,
+        lib / paths.INDEX_META,
     )
     missing = [p.name for p in (parquet, vectors, meta_path) if not p.is_file()]
     if missing:
@@ -307,11 +333,15 @@ def index_state(root: Path, library: str | None = None) -> dict:
     except Exception as e:  # noqa: BLE001 - any unreadable file means the same to the user
         state["problem"] = f"a file cannot be read: {type(e).__name__}"
         return state
-    if meta.get("publishing"):   # a build stopped between moving the vectors and the passages into place
+    if meta.get(
+        "publishing"
+    ):  # a build stopped between moving the vectors and the passages into place
         state["problem"] = "the last build stopped while replacing the index files"
         return state
     state.update(
-        built=meta.get("built"), sources=meta.get("sources"), passages=meta.get("passages"),
+        built=meta.get("built"),
+        sources=meta.get("sources"),
+        passages=meta.get("passages"),
         indexed=set(ids),
     )
     state["records_not_indexed"] = [r for r in records if r not in state["indexed"]]
@@ -342,10 +372,9 @@ def get_evidence(root: Path, source_id: str, library: str | None = None) -> dict
         "index_built": state["built"],
         "reading_record": record,
         "note": (
-            "The reading record holds quotes with page numbers, checked against the "
-            "source text."
+            "The reading record holds quotes with page numbers, checked against the source text."
             if record
             else "This source has no reading record: it has not been read. Its ledger "
-                 "entry shows only that it was considered. Do not cite it as read."
+            "entry shows only that it was considered. Do not cite it as read."
         ),
     }

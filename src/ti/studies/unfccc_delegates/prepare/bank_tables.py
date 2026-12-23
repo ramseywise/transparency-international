@@ -32,7 +32,13 @@ YEARS = ["2021", "2022", "2023", "2024", "2025"]
 FIELDS = (
     ["sector", "rank_2025", "bank"]
     + [f"usd_bn_{y}" for y in YEARS]
-    + ["usd_bn_total_2021_2025", "change_2024_2025_usd_bn", "pct_change_2024_2025", "source_id", "page"]
+    + [
+        "usd_bn_total_2021_2025",
+        "change_2024_2025_usd_bn",
+        "pct_change_2024_2025",
+        "source_id",
+        "page",
+    ]
 )
 
 
@@ -118,7 +124,9 @@ def check(rows: list[dict], totals: list[dict]) -> list[str]:
                 printed, summed = totals[s][col], sum(r[col] or 0 for r in part)
                 # rounding of up to 0.05 per bank
                 if printed is None or abs(printed - summed) > 0.05 * len(part) + 0.1:
-                    problems.append(f"{sector}: {col} sums to {summed:.1f}, grand total says {printed}")
+                    problems.append(
+                        f"{sector}: {col} sums to {summed:.1f}, grand total says {printed}"
+                    )
     return problems
 
 

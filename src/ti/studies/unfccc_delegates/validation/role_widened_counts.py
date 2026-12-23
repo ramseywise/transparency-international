@@ -5,6 +5,7 @@ rule; the rule module stays free of the sheet. It used to be `main` in rules.rol
 
     uv run python -I -m ti.studies.unfccc_delegates.validation.role_widened_counts
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -20,9 +21,17 @@ def counts(sheet: pd.DataFrame) -> pd.DataFrame:
     """Delegates by review group, result, group and rule family. `sheet` is the unknowns sheet with COLS."""
     s = sheet[sheet["review_group"].str.startswith("kind not identified")].copy()
     s["rule_family"] = s["wide_rule"].str.replace(r"/.*$", "", regex=True)
-    out = (s.groupby(["review_group", "wide_commercial", "wide_group", "rule_family", "needs_human_review"])
-           .size().rename("delegates").reset_index())
-    return out.sort_values(["review_group", "wide_commercial", "delegates"], ascending=[True, True, False])
+    out = (
+        s.groupby(
+            ["review_group", "wide_commercial", "wide_group", "rule_family", "needs_human_review"]
+        )
+        .size()
+        .rename("delegates")
+        .reset_index()
+    )
+    return out.sort_values(
+        ["review_group", "wide_commercial", "delegates"], ascending=[True, True, False]
+    )
 
 
 def main() -> None:

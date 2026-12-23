@@ -71,9 +71,7 @@ def list_skills(root: Path) -> dict:
     skills = []
     for path in sorted((root / SKILLS).glob("*/SKILL.md")):
         head = _skill_head(path.read_text())
-        skills.append(
-            {"skill": path.parent.name, "description": head.get("description", "")}
-        )
+        skills.append({"skill": path.parent.name, "description": head.get("description", "")})
     return {"skills": skills, "note": CANNOT_RUN_HERE}
 
 
@@ -87,7 +85,10 @@ def get_skill(root: Path, skill: str) -> dict:
 
 
 def get_study(
-    root: Path, study: str, document: str | None = None, offset: int = 0,
+    root: Path,
+    study: str,
+    document: str | None = None,
+    offset: int = 0,
     max_chars: int = MAX_CHARS,
 ) -> dict:
     """Without `document`: what the study holds. With it: the text of that document."""
@@ -109,11 +110,13 @@ def get_study(
                 "the notebooks are not available through this server."
             ),
             "next": "Call get_study again with one 'document' to read it. Start with "
-                    f"{_logs_phrase(root, study)} and the technical requirements beside it.",
+            f"{_logs_phrase(root, study)} and the technical requirements beside it.",
         }
     path = (folder / document).resolve()
-    if not path.is_relative_to(folder.resolve()) or not path.is_file() or not _served(
-        folder.resolve(), study, path
+    if (
+        not path.is_relative_to(folder.resolve())
+        or not path.is_file()
+        or not _served(folder.resolve(), study, path)
     ):
         listed = ", ".join(str(p.relative_to(folder)) for p in _documents(root, study))
         raise NotAvailable(f"'{document}' is not a served document of '{study}'. Served: {listed}.")
@@ -143,7 +146,8 @@ def _units(text: str) -> list[tuple[int, str]]:
     long table, and matching it whole would return it for almost any query.
     """
     units: list[tuple[int, str]] = []
-    start, held = 0, []
+    start = 0
+    held: list[str] = []
     for number, line in enumerate([*text.splitlines(), ""], start=1):
         is_row = line.lstrip().startswith("|")
         if held and (not line.strip() or is_row):
@@ -176,14 +180,16 @@ def search_research(root: Path, query: str, study: str | None = None, limit: int
             for line, unit in _units(path.read_text(errors="replace")):
                 low = unit.lower()
                 if all(w in low for w in words):
-                    hits.append({
-                        "study": name,
-                        "document": str(path.relative_to(folder)),
-                        "status": _status_of(statuses, str(path.relative_to(folder)))["status"],
-                        "line": line,
-                        "text": unit.strip()[:1200],
-                        "score": sum(low.count(w) for w in words),
-                    })
+                    hits.append(
+                        {
+                            "study": name,
+                            "document": str(path.relative_to(folder)),
+                            "status": _status_of(statuses, str(path.relative_to(folder)))["status"],
+                            "line": line,
+                            "text": unit.strip()[:1200],
+                            "score": sum(low.count(w) for w in words),
+                        }
+                    )
     hits.sort(key=lambda h: -h["score"])
     limit = max(1, min(limit, 50))
     return {

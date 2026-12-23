@@ -45,10 +45,15 @@ def _rank_of(question: dict, ordered: pd.DataFrame) -> int | None:
 def ranks(question: dict, root: Path | str) -> dict[str, int | None]:
     """Rank (1-10, or None) of the answering passage under each method."""
     df = index.scored(question["q"], root)
-    out = {"keyword": _rank_of(question, df.sort_values("keyword", ascending=False, kind="stable")),
-           "meaning": None, "fused": None}
+    out = {
+        "keyword": _rank_of(question, df.sort_values("keyword", ascending=False, kind="stable")),
+        "meaning": None,
+        "fused": None,
+    }
     if df["meaning"].notna().any():
-        out["meaning"] = _rank_of(question, df.sort_values("meaning", ascending=False, kind="stable"))
+        out["meaning"] = _rank_of(
+            question, df.sort_values("meaning", ascending=False, kind="stable")
+        )
     # the same ordering `index.search` uses
     out["fused"] = _rank_of(question, df.sort_values("score", ascending=False))
     return out
@@ -61,18 +66,28 @@ def compare(questions: list[dict], root: Path | str) -> list[dict]:
     rows = []
     for key, label in METHODS.items():
         rs = [r[key] for r in per_question]
-        rows.append({"method": label, "questions": n,
-                     "first": sum(r == 1 for r in rs),
-                     "first_5": sum(bool(r and r <= 5) for r in rs),
-                     "first_10": sum(bool(r and r <= 10) for r in rs),
-                     "mrr": round(sum(1 / r for r in rs if r) / n, 3) if n else 0.0})
+        rows.append(
+            {
+                "method": label,
+                "questions": n,
+                "first": sum(r == 1 for r in rs),
+                "first_5": sum(bool(r and r <= 5) for r in rs),
+                "first_10": sum(bool(r and r <= 10) for r in rs),
+                "mrr": round(sum(1 / r for r in rs if r) / n, 3) if n else 0.0,
+            }
+        )
     return rows
 
 
 def as_text(rows: list[dict]) -> str:
     widths = {c: max(len(c), *(len(str(r[c])) for r in rows)) for c in COLUMNS}
-    line = lambda vals: "  ".join(str(v).ljust(widths[c]) if c == "method" else str(v).rjust(widths[c])  # noqa: E731
-                                  for c, v in zip(COLUMNS, vals))
+
+    def line(vals):
+        return "  ".join(
+            str(v).ljust(widths[c]) if c == "method" else str(v).rjust(widths[c])
+            for c, v in zip(COLUMNS, vals, strict=True)
+        )
+
     return "\n".join([line(COLUMNS), *(line([r[c] for c in COLUMNS]) for r in rows)])
 
 

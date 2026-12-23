@@ -38,12 +38,25 @@ from ti import layout
 STUDY = layout.STUDY
 DERIVED = STUDY / "data" / "processed"  # the folder was renamed from derived, 2026-11-25
 
-ORIGINAL = ["org_id", "canonical_name", "raw_spellings", "countries",
-            "n_delegates", "n_delegates_party", "n_delegates_party_overflow"]
+ORIGINAL = [
+    "org_id",
+    "canonical_name",
+    "raw_spellings",
+    "countries",
+    "n_delegates",
+    "n_delegates_party",
+    "n_delegates_party_overflow",
+]
 FIELDS = ["confidence", "unknown_reason", "source_url", "page", "quote"]
 REVIEW_END = ["review_identity", "review_notes", "reviewer", "review_date"]
-BLIND_END = ["expert_entity", "expert_source", "expert_notes", "expert_minutes", "reviewer",
-             "review_date"]
+BLIND_END = [
+    "expert_entity",
+    "expert_source",
+    "expert_notes",
+    "expert_minutes",
+    "reviewer",
+    "review_date",
+]
 
 
 def _text(v) -> str:
@@ -81,8 +94,9 @@ def row(org: dict, evidence: dict, classified: dict) -> dict:
     return out
 
 
-def build(orgs: pd.DataFrame, cases: pd.DataFrame, evidence_dir: Path,
-          classified_dir: Path) -> pd.DataFrame:
+def build(
+    orgs: pd.DataFrame, cases: pd.DataFrame, evidence_dir: Path, classified_dir: Path
+) -> pd.DataFrame:
     """The sheet for the cases given. ``cases`` has the columns ``case`` and ``org_id``."""
     by_id = orgs.set_index("org_id")
     rows = []
@@ -96,9 +110,12 @@ def build(orgs: pd.DataFrame, cases: pd.DataFrame, evidence_dir: Path,
 
 def main(derived: Path = DERIVED) -> Path:
     feas = derived / "feasibility"
-    sheet = build(pd.read_parquet(derived / "organisations_eu.parquet"),
-                  pd.read_csv(feas / "sample.csv"), feas / "evidence",
-                  feas / "classification_run1")
+    sheet = build(
+        pd.read_parquet(derived / "organisations_eu.parquet"),
+        pd.read_csv(feas / "sample.csv"),
+        feas / "evidence",
+        feas / "classification_run1",
+    )
     out = feas / "review_sheet_PROVISIONAL.csv"
     sheet.to_csv(out, index=False, encoding="utf-8-sig")  # opens cleanly in Excel
     print(f"{out}: {len(sheet)} organisations, {sheet.shape[1]} columns")
@@ -109,9 +126,12 @@ def codebook_test_main(derived: Path = DERIVED) -> Path:
     """The same sheet for the 20 organisations the draft codebook was tested on."""
     base = derived / "draft-codebook"
     test = base / "codebook-test"
-    sheet = build(pd.read_parquet(derived / "organisations_eu.parquet"),
-                  pd.read_csv(base / "codebook_test_draw.csv"), test / "evidence",
-                  test / "classified")
+    sheet = build(
+        pd.read_parquet(derived / "organisations_eu.parquet"),
+        pd.read_csv(base / "codebook_test_draw.csv"),
+        test / "evidence",
+        test / "classified",
+    )
     out = test / "review_sheet_PROVISIONAL.csv"
     sheet.to_csv(out, index=False, encoding="utf-8-sig")
     print(f"{out}: {len(sheet)} organisations, {sheet.shape[1]} columns")
@@ -120,27 +140,51 @@ def codebook_test_main(derived: Path = DERIVED) -> Path:
 
 # The column groups: where each column comes from, and what a reviewer does with it.
 GROUPS = {
-    "reference": ("Reference", "D9D9D9", "A code we added so that rows can be found again.",
-                  "nothing to approve"),
-    "given": ("From the Excel (given)", "BDD7EE",
-              "The organisation exactly as written on the participant list.", "nothing to approve"),
-    "counted": ("Counted from the Excel", "DDEBF7",
-                "Counted from the list with no judgement: delegations and badges.",
-                "nothing to approve"),
-    "cleaned": ("Cleaned by us", "FFE699",
-                "One name chosen for spellings we took to be the same organisation.",
-                "the merges of spellings need approval"),
-    "inferred": ("Found and inferred (to confirm)", "F8CBAD",
-                 "Not in the Excel. Found on the web and decided by the codebook's rules, "
-                 "each with confidence, reason and source.",
-                 "confirm or change each value; the rules themselves are approved in the codebook"),
-    "review": ("Your review (fill in)", "C6E0B4", "Empty. Only the reviewer writes here.",
-               "this is where the approval is given"),
+    "reference": (
+        "Reference",
+        "D9D9D9",
+        "A code we added so that rows can be found again.",
+        "nothing to approve",
+    ),
+    "given": (
+        "From the Excel (given)",
+        "BDD7EE",
+        "The organisation exactly as written on the participant list.",
+        "nothing to approve",
+    ),
+    "counted": (
+        "Counted from the Excel",
+        "DDEBF7",
+        "Counted from the list with no judgement: delegations and badges.",
+        "nothing to approve",
+    ),
+    "cleaned": (
+        "Cleaned by us",
+        "FFE699",
+        "One name chosen for spellings we took to be the same organisation.",
+        "the merges of spellings need approval",
+    ),
+    "inferred": (
+        "Found and inferred (to confirm)",
+        "F8CBAD",
+        "Not in the Excel. Found on the web and decided by the codebook's rules, "
+        "each with confidence, reason and source.",
+        "confirm or change each value; the rules themselves are approved in the codebook",
+    ),
+    "review": (
+        "Your review (fill in)",
+        "C6E0B4",
+        "Empty. Only the reviewer writes here.",
+        "this is where the approval is given",
+    ),
 }
 # The answers the two research questions need, by the names used in either test.
-HEADLINES = [("business", ("business_status", "business")), ("sector", ("sector",)),
-             ("state_ownership", ("state_ownership",)),
-             ("fossil_link", ("fossil_link_kind", "fossil_link"))]
+HEADLINES = [
+    ("business", ("business_status", "business")),
+    ("sector", ("sector",)),
+    ("state_ownership", ("state_ownership",)),
+    ("fossil_link", ("fossil_link_kind", "fossil_link")),
+]
 TIERS = ("tier_1", "tier_2A", "tier_2B_O", "tier_2B_S", "tier_3")
 HOW_TO = [
     "PROVISIONAL test of 20 organisations. Nothing here is a result of the study.",
@@ -175,9 +219,17 @@ def group(column: str) -> str:
 
 def column_guide(columns) -> pd.DataFrame:
     """One line per column: its group, what the group is, and what needs approval."""
-    return pd.DataFrame([{"column": c, "group": GROUPS[group(c)][0],
-                          "what it is": GROUPS[group(c)][2],
-                          "what needs approval": GROUPS[group(c)][3]} for c in columns])
+    return pd.DataFrame(
+        [
+            {
+                "column": c,
+                "group": GROUPS[group(c)][0],
+                "what it is": GROUPS[group(c)][2],
+                "what needs approval": GROUPS[group(c)][3],
+            }
+            for c in columns
+        ]
+    )
 
 
 def simple(sheet: pd.DataFrame) -> pd.DataFrame:
@@ -214,11 +266,17 @@ def workbook(sheet: pd.DataFrame, path: Path) -> Path:
 
     review = simple(sheet)
     with pd.ExcelWriter(path, engine="openpyxl") as xl:
-        pd.DataFrame({"How to review": HOW_TO}).to_excel(xl, sheet_name="How to review", index=False)
+        pd.DataFrame({"How to review": HOW_TO}).to_excel(
+            xl, sheet_name="How to review", index=False
+        )
         review.to_excel(xl, sheet_name="Review", index=False, startrow=1)
         sheet.to_excel(xl, sheet_name="All detail", index=False, startrow=1)
-        guide = pd.concat([column_guide(review.columns).assign(tab="Review"),
-                           column_guide(sheet.columns).assign(tab="All detail")])
+        guide = pd.concat(
+            [
+                column_guide(review.columns).assign(tab="Review"),
+                column_guide(sheet.columns).assign(tab="All detail"),
+            ]
+        )
         guide.to_excel(xl, sheet_name="Columns", index=False)
         xl.sheets["How to review"].column_dimensions["A"].width = 110
         for tab, frame in (("Review", review), ("All detail", sheet)):
@@ -239,8 +297,9 @@ def workbook_main(derived: Path = DERIVED) -> list[Path]:
     """A workbook beside each of the two provisional review sheets."""
     made = []
     for folder in (derived / "feasibility", derived / "draft-codebook" / "codebook-test"):
-        sheet = pd.read_csv(folder / "review_sheet_PROVISIONAL.csv", encoding="utf-8-sig",
-                            dtype=str).fillna("")
+        sheet = pd.read_csv(
+            folder / "review_sheet_PROVISIONAL.csv", encoding="utf-8-sig", dtype=str
+        ).fillna("")
         made.append(workbook(sheet, folder / "review_workbook_PROVISIONAL.xlsx"))
         print(f"{made[-1]}: {len(sheet)} organisations")
     return made
@@ -252,8 +311,11 @@ def expert_fields(fields: dict) -> dict:
     Left out: the confidence fields and the class of an unknown (set by rule from the
     evidence, not judged), and a field whose only allowed value is "unknown".
     """
-    return {f: v for f, v in fields.items()
-            if not f.endswith("_confidence") and f != "unknown_class" and len(v) > 1}
+    return {
+        f: v
+        for f, v in fields.items()
+        if not f.endswith("_confidence") and f != "unknown_class" and len(v) > 1
+    }
 
 
 def blind(orgs: pd.DataFrame, cases: pd.DataFrame, fields: dict) -> pd.DataFrame:
@@ -273,27 +335,40 @@ def blind(orgs: pd.DataFrame, cases: pd.DataFrame, fields: dict) -> pd.DataFrame
     return pd.DataFrame(rows).fillna("")
 
 
-def blind_main(derived: Path = DERIVED, codebook_path: Path = layout.doc("codebook.md")) -> Path:
+CODEBOOK = layout.doc("codebook.md")
+
+
+def blind_main(derived: Path = DERIVED, codebook_path: Path = CODEBOOK) -> Path:
     """The blind sheet for the pilot draw, with the allowed values in a second file."""
     from ti.tools.web import codebook
 
     cb = codebook.load(codebook_path, draft=True)
     base = derived / "draft-codebook"
     fields = expert_fields(cb.labels["fields"])
-    sheet = blind(pd.read_parquet(derived / "organisations_eu.parquet"),
-                  pd.read_csv(base / "pilot_draw.csv"), cb.labels["fields"])
+    sheet = blind(
+        pd.read_parquet(derived / "organisations_eu.parquet"),
+        pd.read_csv(base / "pilot_draw.csv"),
+        cb.labels["fields"],
+    )
     out = base / "pilot_blind_sheet_DRAFT.csv"
     sheet.to_csv(out, index=False, encoding="utf-8-sig")
-    pd.DataFrame([{"column": f"{f}_expert", "allowed_values": " | ".join(v),
-                   "codebook_version": cb.version} for f, v in fields.items()]
-                 ).to_csv(base / "pilot_blind_sheet_values_DRAFT.csv", index=False,
-                          encoding="utf-8-sig")
+    pd.DataFrame(
+        [
+            {
+                "column": f"{f}_expert",
+                "allowed_values": " | ".join(v),
+                "codebook_version": cb.version,
+            }
+            for f, v in fields.items()
+        ]
+    ).to_csv(base / "pilot_blind_sheet_values_DRAFT.csv", index=False, encoding="utf-8-sig")
     print(f"{out}: {len(sheet)} organisations, {sheet.shape[1]} columns, codebook {cb.version}")
     return out
 
 
 if __name__ == "__main__":
     import sys
+
     if "--workbook" in sys.argv:
         workbook_main()
     elif "--blind" in sys.argv:

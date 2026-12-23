@@ -27,8 +27,11 @@ def _all_text(fig):
 
 
 def _assert_text_is_ink(fig):
-    bad = [(t.get_text(), _hex(t.get_color())) for t in _all_text(fig)
-           if _hex(t.get_color()) not in {c.lower() for c in INK_COLOURS}]
+    bad = [
+        (t.get_text(), _hex(t.get_color()))
+        for t in _all_text(fig)
+        if _hex(t.get_color()) not in {c.lower() for c in INK_COLOURS}
+    ]
     assert not bad, f"text not in an ink colour: {bad}"
 
 
@@ -111,7 +114,9 @@ def test_bar_chart_marks_sorting_and_labels():
 
 def test_bar_chart_accepts_lists_and_dataframes_and_share():
     a = charts.bar_chart([("x", 0.5), ("y", 0.25)], "t", "s", share=True)
-    b = charts.bar_chart(pd.DataFrame({"category": ["x", "y"], "value": [0.5, 0.25]}), "t", "s", share=True)
+    b = charts.bar_chart(
+        pd.DataFrame({"category": ["x", "y"], "value": [0.5, 0.25]}), "t", "s", share=True
+    )
     assert {t.get_text() for t in _all_text(a)} >= {"50%", "25%"}
     assert len(b.axes[0].patches) == 2
 
@@ -203,10 +208,13 @@ def test_interval_rejects_estimate_outside_interval():
 # ------------------------------------------------------------ general
 
 
-@pytest.mark.parametrize("make", [
-    lambda: charts.bar_chart(BARS, "", "s"),
-    lambda: charts.bar_chart(BARS, "t", " "),
-])
+@pytest.mark.parametrize(
+    "make",
+    [
+        lambda: charts.bar_chart(BARS, "", "s"),
+        lambda: charts.bar_chart(BARS, "t", " "),
+    ],
+)
 def test_title_and_source_are_required(make):
     with pytest.raises(ValueError, match="must not be empty"):
         make()
@@ -215,7 +223,9 @@ def test_title_and_source_are_required(make):
 def test_no_helper_offers_a_second_axis():
     for fn in (charts.bar_chart, charts.stacked_bar, charts.interval_chart):
         for name in inspect.signature(fn).parameters:
-            assert not any(w in name.lower() for w in ("twin", "secondary", "second", "right_axis", "dual"))
+            assert not any(
+                w in name.lower() for w in ("twin", "secondary", "second", "right_axis", "dual")
+            )
 
 
 def test_style_is_applied():

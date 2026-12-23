@@ -19,9 +19,14 @@ def _parts(root: Path, study: str) -> list[Path]:
     docs = root / DOCS
     if not docs.is_dir():
         return []
-    return [p for p in sorted(docs.iterdir())
-            if p.is_dir() and not p.name.startswith(".") and p.name not in NOT_TOPICS
-            and _study_of(p.name) == study]
+    return [
+        p
+        for p in sorted(docs.iterdir())
+        if p.is_dir()
+        and not p.name.startswith(".")
+        and p.name not in NOT_TOPICS
+        and _study_of(p.name) == study
+    ]
 
 
 def _log_folders(root: Path, study: str) -> list[Path]:
@@ -42,11 +47,22 @@ def list_studies(root: Path) -> list[dict]:
     """Every study: a name with at least one folder docs/<study>/ or docs/<study>-<part>/
     that holds a decision log."""
     docs = root / DOCS
-    names = sorted({_study_of(p.name) for p in docs.iterdir()
-                    if p.is_dir() and not p.name.startswith(".")}) if docs.is_dir() else []
-    return [{"study": n, "parts": [p.name for p in _parts(root, n)],
-             "documents": len(_documents(root, n))}
-            for n in names if _log_folders(root, n)]
+    names = (
+        sorted(
+            {_study_of(p.name) for p in docs.iterdir() if p.is_dir() and not p.name.startswith(".")}
+        )
+        if docs.is_dir()
+        else []
+    )
+    return [
+        {
+            "study": n,
+            "parts": [p.name for p in _parts(root, n)],
+            "documents": len(_documents(root, n)),
+        }
+        for n in names
+        if _log_folders(root, n)
+    ]
 
 
 def _study_folder(root: Path, study: str) -> Path:

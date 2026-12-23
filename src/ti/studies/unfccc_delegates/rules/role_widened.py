@@ -31,8 +31,15 @@ import pandas as pd
 
 from ti.studies.unfccc_delegates.rules import role_rules as R
 
-COLS = ("wide_commercial", "wide_group", "wide_kind", "wide_confidence", "wide_rule", "wide_basis",
-        "needs_human_review")
+COLS = (
+    "wide_commercial",
+    "wide_group",
+    "wide_kind",
+    "wide_confidence",
+    "wide_rule",
+    "wide_basis",
+    "needs_human_review",
+)
 
 NOT_COMMERCIAL = "not commercial"
 COMMERCIAL = "commercial"
@@ -40,36 +47,68 @@ BUSINESS = "business_and_commercial"
 
 # rule id, group shown to the reviewer, kind (K1-K5 or "" where the rule sets none), commercial, pattern
 RULES = (
-    ("W-SUPPORT", "support or service role", "", NOT_COMMERCIAL,
-     r"\b(interpret\w*|translat\w*|traduct\w*|tradut\w*|driver|chauffeur|chofer|bodyguard|garde du corps|"
-     r"(?<!food )(?<!energy )(?<!water )(?<!social )(?<!climate )(?<!cyber )security (officer|guard|agent|detail|personnel|staff)|agent de securite|close protection|"
-     r"protocol\w? (officer|staff|assistant|service|agent)|(chief|head|officer|agent|chef|jefe) (of|du|de) "
-     r"protocol\w?|crew|technician|technicien\w*|tecnico|photograph\w*|fotograf\w*|camera ?(man|woman|"
-     r"operator)|videographer)\b|^protocol\w?$|^security$"),
-    ("W-MEDIA", "media role", "media", NOT_COMMERCIAL,
-     r"\b(journalist\w*|periodista|jornalista|reporter|correspondent|correspondant\w*|editor|redacteur|"
-     r"broadcaster|news anchor)\b"),
-    ("W-STUDENT", "student, volunteer, youth delegate or artist", "", NOT_COMMERCIAL,
-     r"\b(student\w*|etudiant\w*|estudiante|estudante|doctorant\w*|phd candidate|volunteer\w*|benevole|"
-     r"voluntari[oa]|youth (delegate|representative|ambassador|advocate|activist|leader)|jeune delegue\w*|"
-     r"artist\w*|musician|intern|stagiaire)\b"),
-    ("W-PUBLIC", "public office", "public_sector", NOT_COMMERCIAL,
-     r"\b(minist\w+|government\w*|gouvernement\w*|gobierno|governo|parliament\w*|parlement\w*|senator|"
-     r"senateur|ambassador|ambassadeur|ambassadrice|embassy|ambassade|embajad\w+|mayor|maire|municipal\w*|"
-     r"governor|gouverneur|civil servant|fonctionnaire|member of parliament|state secretary|"
-     r"permanent secretary|presidency|presidence|diplomat\w*|commissioner)\b"),
-    ("W-NGO", "civil society body or role", "civil_society_and_other_non_state", NOT_COMMERCIAL,
-     r"\b(ngo|ong|non[- ]governmental|association|foundation|fondation|fundacion|fundacao|charity|"
-     r"non[- ]?profit|civil society|societe civile|sociedad civil|activist\w*|campaigner|trade union|"
-     r"syndicat|sindicato)\b"),
-    ("W-COMPANY", "company role, organisation not known", BUSINESS, COMMERCIAL,
-     r"\b(ceo|chief executive|founder|co-?founder|fondateur|fondatrice|fundador\w*|owner|proprietor|"
-     r"managing director|entrepreneur\w*|empresari[oa]|pdg)\b"),
+    (
+        "W-SUPPORT",
+        "support or service role",
+        "",
+        NOT_COMMERCIAL,
+        r"\b(interpret\w*|translat\w*|traduct\w*|tradut\w*|driver|chauffeur|chofer|bodyguard|garde du corps|"
+        r"(?<!food )(?<!energy )(?<!water )(?<!social )(?<!climate )(?<!cyber )security (officer|guard|agent|detail|personnel|staff)|agent de securite|close protection|"
+        r"protocol\w? (officer|staff|assistant|service|agent)|(chief|head|officer|agent|chef|jefe) (of|du|de) "
+        r"protocol\w?|crew|technician|technicien\w*|tecnico|photograph\w*|fotograf\w*|camera ?(man|woman|"
+        r"operator)|videographer)\b|^protocol\w?$|^security$",
+    ),
+    (
+        "W-MEDIA",
+        "media role",
+        "media",
+        NOT_COMMERCIAL,
+        r"\b(journalist\w*|periodista|jornalista|reporter|correspondent|correspondant\w*|editor|redacteur|"
+        r"broadcaster|news anchor)\b",
+    ),
+    (
+        "W-STUDENT",
+        "student, volunteer, youth delegate or artist",
+        "",
+        NOT_COMMERCIAL,
+        r"\b(student\w*|etudiant\w*|estudiante|estudante|doctorant\w*|phd candidate|volunteer\w*|benevole|"
+        r"voluntari[oa]|youth (delegate|representative|ambassador|advocate|activist|leader)|jeune delegue\w*|"
+        r"artist\w*|musician|intern|stagiaire)\b",
+    ),
+    (
+        "W-PUBLIC",
+        "public office",
+        "public_sector",
+        NOT_COMMERCIAL,
+        r"\b(minist\w+|government\w*|gouvernement\w*|gobierno|governo|parliament\w*|parlement\w*|senator|"
+        r"senateur|ambassador|ambassadeur|ambassadrice|embassy|ambassade|embajad\w+|mayor|maire|municipal\w*|"
+        r"governor|gouverneur|civil servant|fonctionnaire|member of parliament|state secretary|"
+        r"permanent secretary|presidency|presidence|diplomat\w*|commissioner)\b",
+    ),
+    (
+        "W-NGO",
+        "civil society body or role",
+        "civil_society_and_other_non_state",
+        NOT_COMMERCIAL,
+        r"\b(ngo|ong|non[- ]governmental|association|foundation|fondation|fundacion|fundacao|charity|"
+        r"non[- ]?profit|civil society|societe civile|sociedad civil|activist\w*|campaigner|trade union|"
+        r"syndicat|sindicato)\b",
+    ),
+    (
+        "W-COMPANY",
+        "company role, organisation not known",
+        BUSINESS,
+        COMMERCIAL,
+        r"\b(ceo|chief executive|founder|co-?founder|fondateur|fondatrice|fundador\w*|owner|proprietor|"
+        r"managing director|entrepreneur\w*|empresari[oa]|pdg)\b",
+    ),
 )
 COMPILED = tuple((r, g, k, c, re.compile(p)) for r, g, k, c, p in RULES)
 
-EXPERT = re.compile(r"\b(expert\w*|consult\w+|advis[eo]r\w*|conseill\w+|asesor\w*|independent|independant\w*|"
-                    r"independiente|freelance\w*|self[- ]employed)\b")
+EXPERT = re.compile(
+    r"\b(expert\w*|consult\w+|advis[eo]r\w*|conseill\w+|asesor\w*|independent|independant\w*|"
+    r"independiente|freelance\w*|self[- ]employed)\b"
+)
 EXPERT_GROUP = "individual expert or consultant, employer not stated"
 
 KIND_GROUP = {
@@ -90,17 +129,31 @@ def _empty() -> dict:
 
 
 def _hit(rule, group, kind, commercial, basis) -> dict:
-    return {"wide_commercial": commercial, "wide_group": group, "wide_kind": kind, "wide_confidence": "low",
-            "wide_rule": rule, "wide_basis": basis, "needs_human_review": "no"}
+    return {
+        "wide_commercial": commercial,
+        "wide_group": group,
+        "wide_kind": kind,
+        "wide_confidence": "low",
+        "wide_rule": rule,
+        "wide_basis": basis,
+        "needs_human_review": "no",
+    }
 
 
-def infer_row(title, department, delegation: str = "", relation: str = "", body_named: bool = False) -> dict:
+def infer_row(
+    title, department, delegation: str = "", relation: str = "", body_named: bool = False
+) -> dict:
     """One delegate. `body_named` is True where the list gives a usable organisation name."""
     base = R.infer_row(title, department, delegation, relation)
     if base["role_kind"]:
         k = base["role_kind"]
-        return _hit(base["role_rule"], KIND_GROUP.get(k, "other body"), k,
-                    COMMERCIAL if k == BUSINESS else NOT_COMMERCIAL, base["role_basis"])
+        return _hit(
+            base["role_rule"],
+            KIND_GROUP.get(k, "other body"),
+            k,
+            COMMERCIAL if k == BUSINESS else NOT_COMMERCIAL,
+            base["role_basis"],
+        )
     t, d = _norm(title), _norm(department)
     for rule, group, kind, commercial, pat in COMPILED:
         for col, text in (("Functional title", t), ("Department", d)):
@@ -111,8 +164,13 @@ def infer_row(title, department, delegation: str = "", relation: str = "", body_
         for col, text in (("Functional title", t), ("Department", d)):
             m = EXPERT.search(text)
             if m:
-                return _hit("W-EXPERT", EXPERT_GROUP, "", NOT_COMMERCIAL,
-                            f'{col}: "{m.group(0)}", no body named')
+                return _hit(
+                    "W-EXPERT",
+                    EXPERT_GROUP,
+                    "",
+                    NOT_COMMERCIAL,
+                    f'{col}: "{m.group(0)}", no body named',
+                )
     return _empty()
 
 
@@ -120,6 +178,10 @@ def infer(df: pd.DataFrame) -> pd.DataFrame:
     """COLS for a frame with the columns of delegates.csv (title, department, state, relation,
     identified_by)."""
     named = ~df["identified_by"].str.startswith("no usable organisation")
-    rows = [infer_row(t, d, s, r, b) for t, d, s, r, b in
-            zip(df["title"], df["department"], df["state"], df["relation"], named, strict=False)]
+    rows = [
+        infer_row(t, d, s, r, b)
+        for t, d, s, r, b in zip(
+            df["title"], df["department"], df["state"], df["relation"], named, strict=False
+        )
+    ]
     return pd.DataFrame(rows, index=df.index, columns=list(COLS))

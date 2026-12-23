@@ -98,7 +98,9 @@ def relation_by_badge(delegates: pd.DataFrame) -> pd.DataFrame:
 def relation_by_delegation(delegates: pd.DataFrame) -> pd.DataFrame:
     """Delegates by answer, one row per delegation (counts), most "paid" first."""
     t = _relation_counts(delegates, "nominated_by_clean")
-    paid = t[["Paid by the delegation", "Paid by an affiliate or member"]].sum(axis=1) / t.sum(axis=1)
+    paid = t[["Paid by the delegation", "Paid by an affiliate or member"]].sum(axis=1) / t.sum(
+        axis=1
+    )
     t = t.loc[paid.sort_values(ascending=False, kind="stable").index]
     t.index.name = "row"
     return t
@@ -164,7 +166,9 @@ def delegate_status(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.Data
     return status
 
 
-def missing_information(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFrame) -> pd.DataFrame:
+def missing_information(
+    orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFrame
+) -> pd.DataFrame:
     """Each gap, how many it affects, how the plan would fill it, and how that is measured.
 
     Status and accuracy are "not run" and "unknown" for every row: no lookup,
@@ -225,16 +229,25 @@ def missing_information(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.
     return t
 
 
-def signal_numbers(orgs: pd.DataFrame, delegates: pd.DataFrame, raw_csv: Path = RAW_CSV) -> list[dict]:
+def signal_numbers(
+    orgs: pd.DataFrame, delegates: pd.DataFrame, raw_csv: Path = RAW_CSV
+) -> list[dict]:
     """The figures above as rows for ``proposal_v2_numbers.csv`` (section ``organisation_signals``)."""
     sec = "organisation_signals"
 
     def row(measure, value, note):
         return {"section": sec, "measure": measure, "value": value, "note": note}
 
-    badge = relation_by_badge(delegates).reindex(
-        index=["Party", "Party overflow"], columns=["Guest", "Paid by the delegation"], fill_value=0
-    ).join(relation_by_badge(delegates).sum(axis=1).rename("total")).fillna(0)
+    badge = (
+        relation_by_badge(delegates)
+        .reindex(
+            index=["Party", "Party overflow"],
+            columns=["Guest", "Paid by the delegation"],
+            fill_value=0,
+        )
+        .join(relation_by_badge(delegates).sum(axis=1).rename("total"))
+        .fillna(0)
+    )
     share = 100 * badge.div(badge["total"].where(badge["total"] > 0), axis=0)
     by_del = relation_by_delegation(delegates)
     shared = shared_organisations(orgs)
@@ -242,22 +255,59 @@ def signal_numbers(orgs: pd.DataFrame, delegates: pd.DataFrame, raw_csv: Path = 
     rows = []
     for b, key in (("Party", "party"), ("Party overflow", "party_overflow")):
         for label, short in (("Guest", "guest"), ("Paid by the delegation", "paid_by_delegation")):
-            rows.append(row(f"relation_{short}_{key}", int(badge.loc[b, label]), f"delegates, {b} badge"))
+            rows.append(
+                row(f"relation_{short}_{key}", int(badge.loc[b, label]), f"delegates, {b} badge")
+            )
             if badge.loc[b, "total"] > 0:
-                rows.append(row(f"relation_{short}_share_{key}_pct", round(float(share.loc[b, label]), 1), f"per cent of {b} badge"))
+                rows.append(
+                    row(
+                        f"relation_{short}_share_{key}_pct",
+                        round(float(share.loc[b, label]), 1),
+                        f"per cent of {b} badge",
+                    )
+                )
     rows += [
         row("relation_delegations", int(len(by_del)), "delegations"),
-        row("relation_delegations_single_answer", int(len(single_answer_delegations(by_del))), "every delegate gives the same relation answer"),
-        row("organisations_shared_across_delegations", int(len(shared)), "organisations whose delegates come with more than one delegation"),
-        row("delegates_of_shared_organisations", int(shared["n_delegates"].sum()), "their delegates"),
-        row("delegation_organisation_links", int(len(edges)), "pairs of delegation and organisation with at least one delegate"),
+        row(
+            "relation_delegations_single_answer",
+            int(len(single_answer_delegations(by_del))),
+            "every delegate gives the same relation answer",
+        ),
+        row(
+            "organisations_shared_across_delegations",
+            int(len(shared)),
+            "organisations whose delegates come with more than one delegation",
+        ),
+        row(
+            "delegates_of_shared_organisations", int(shared["n_delegates"].sum()), "their delegates"
+        ),
+        row(
+            "delegation_organisation_links",
+            int(len(edges)),
+            "pairs of delegation and organisation with at least one delegate",
+        ),
     ]
     if raw_csv.exists():
         raw = pd.read_csv(raw_csv, usecols=["sheet", "Nominated by", *DECLARED_COLUMNS], dtype=str)
-        scope = raw[raw["Nominated by"].isin(set(delegates["Nominated by"])) & raw["sheet"].isin(["Parties", "Party overflow"])]
+        scope = raw[
+            raw["Nominated by"].isin(set(delegates["Nominated by"]))
+            & raw["sheet"].isin(["Parties", "Party overflow"])
+        ]
         filled = int(scope[list(DECLARED_COLUMNS)].notna().any(axis=1).sum())
-        rows.append(row("declared_type_rows_checked", int(len(scope)), "in-scope rows of the raw list (Parties and Party overflow sheets)"))
-        rows.append(row("declared_type_rows_filled", filled, "in-scope rows with any of the four declared-type columns filled"))
+        rows.append(
+            row(
+                "declared_type_rows_checked",
+                int(len(scope)),
+                "in-scope rows of the raw list (Parties and Party overflow sheets)",
+            )
+        )
+        rows.append(
+            row(
+                "declared_type_rows_filled",
+                filled,
+                "in-scope rows with any of the four declared-type columns filled",
+            )
+        )
     return rows
 
 
@@ -271,7 +321,8 @@ def build_charts(delegates: pd.DataFrame) -> dict:
         badge,
         f"Guests are {100 * guest_over:.0f}% of overflow delegates but "
         f"{100 * guest_party:.0f}% of Party delegates",
-        SOURCE + " Relation as stated in the list. Other: text typed in instead of one of the form's six answers.",
+        SOURCE
+        + " Relation as stated in the list. Other: text typed in instead of one of the form's six answers.",
         order=RELATION_ORDER,
         x_label="Share of delegates",
     )
@@ -285,7 +336,8 @@ def build_charts(delegates: pd.DataFrame) -> dict:
         labelled,
         f"Delegations answer the relation question very differently: in {len(single)} of "
         f"{len(by_del)}, every delegate gives the same answer",
-        SOURCE + " Delegates in brackets. Ordered by the share paid by the delegation or an affiliate. "
+        SOURCE
+        + " Delegates in brackets. Ordered by the share paid by the delegation or an affiliate. "
         "Other: text typed in instead of one of the form's six answers.",
         order=RELATION_ORDER,
         x_label="Share of the delegation's delegates",

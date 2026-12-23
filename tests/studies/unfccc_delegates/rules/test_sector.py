@@ -2,7 +2,7 @@ from ti.studies.unfccc_delegates.rules import sector as S
 
 
 def test_group_of_code_reads_nace_naf_and_bare_digits():
-    assert S.group_of_code("06.10Z") == "B06"               # version unknown: not split
+    assert S.group_of_code("06.10Z") == "B06"  # version unknown: not split
     assert S.group_of_code("06.10", "2.1") == "B06.1"
     assert S.group_of_code("7010") == "holding"
     assert S.group_of_code("64.20Z") == "holding"
@@ -13,15 +13,27 @@ def test_group_of_code_reads_nace_naf_and_bare_digits():
 
 
 def test_electricity_split_only_under_nace_2_1():
-    assert S.group_of_code("35.11Z") == "D35.1"             # older version: source not known
+    assert S.group_of_code("35.11Z") == "D35.1"  # older version: source not known
     assert S.group_of_code("35.11Y", "2.1") == "D35.1F"
     assert S.group_of_code("35.12", "2.1") == "D35.1R"
     assert S.group_of_code("35.14", "2.1") == "D35.1N"
-    reg = {"activite_principale": "35.11Z", "activite_principale_naf25": "35.12Y",
-           "source_url": "r", "confidence": "high"}
-    assert S.sector("company", {}, reg)["group"] == "D35.1R"   # NAF 2025 is read first
-    coded = {"activity": {"code": {"system": "ATECO", "version": "ATECO 2025", "value": "35.11",
-                                   "source_url": "c"}}}
+    reg = {
+        "activite_principale": "35.11Z",
+        "activite_principale_naf25": "35.12Y",
+        "source_url": "r",
+        "confidence": "high",
+    }
+    assert S.sector("company", {}, reg)["group"] == "D35.1R"  # NAF 2025 is read first
+    coded = {
+        "activity": {
+            "code": {
+                "system": "ATECO",
+                "version": "ATECO 2025",
+                "value": "35.11",
+                "source_url": "c",
+            }
+        }
+    }
     assert S.sector("company", coded, None)["group"] == "D35.1F"
     assert S.nace_version("ATECO 2007") == ""
 
@@ -29,25 +41,39 @@ def test_electricity_split_only_under_nace_2_1():
 def test_renewable_words_and_general_power_words():
     assert S.from_text([("operates wind farms in the Baltic", "u")])["group"] == "D35.1R"
     out = S.from_text([("power generation including solar parks", "u")])
-    assert out["group"] == "D35.1"                          # the rest of its power: source unknown
+    assert out["group"] == "D35.1"  # the rest of its power: source unknown
     assert S.from_text([("supplier of hydropower turbines and generators", "u")]) is None
 
 
 def test_name_variants_cover_acronyms_brackets_and_legal_forms():
     v = S.variants("Électricité de France (EDF) SA")
     assert {"ELECTRICITE DE FRANCE", "EDF"} <= v
-    assert "EF" in v                                        # initials of the main words
-    hit, why = S.pick(["EDF"], "", [{"siren": "552081317", "nom_complet": "ELECTRICITE DE FRANCE",
-                                     "nom_raison_sociale": "ELECTRICITE DE FRANCE", "sigle": "EDF",
-                                     "etat_administratif": "A"}])
+    assert "EF" in v  # initials of the main words
+    hit, why = S.pick(
+        ["EDF"],
+        "",
+        [
+            {
+                "siren": "552081317",
+                "nom_complet": "ELECTRICITE DE FRANCE",
+                "nom_raison_sociale": "ELECTRICITE DE FRANCE",
+                "sigle": "EDF",
+                "etat_administratif": "A",
+            }
+        ],
+    )
     assert hit["siren"] == "552081317" and "EDF" in why
     hit, _ = S.pick(["TotalEnergies SE"], "", [_hit("1", "TOTALENERGIES")])
-    assert hit["siren"] == "1"                              # legal form ignored
+    assert hit["siren"] == "1"  # legal form ignored
 
 
 def _hit(siren, name, state="A"):
-    return {"siren": siren, "nom_complet": name, "nom_raison_sociale": name,
-            "etat_administratif": state}
+    return {
+        "siren": siren,
+        "nom_complet": name,
+        "nom_raison_sociale": name,
+        "etat_administratif": state,
+    }
 
 
 def test_pick_by_siren_then_only_one_exact_active_name():
@@ -55,11 +81,24 @@ def test_pick_by_siren_then_only_one_exact_active_name():
     assert S.pick("ACME", "222222222", res)[0]["siren"] == "222222222"
     assert S.pick("ACME", "999999999", res)[0] is None
     hit, why = S.pick("Acme", "", res)
-    assert hit is None and "several" in why            # two entities: never guess
+    assert hit is None and "several" in why  # two entities: never guess
     hit, _ = S.pick("Acme", "", [_hit("1", "ACME"), _hit("2", "ACME", state="C")])
-    assert hit["siren"] == "1"                          # the closed one does not count
-    assert S.pick("Acme", "", [{"siren": "3", "nom_complet": "ACME", "nom_raison_sociale": None,
-                                "etat_administratif": "A"}])[0]["siren"] == "3"
+    assert hit["siren"] == "1"  # the closed one does not count
+    assert (
+        S.pick(
+            "Acme",
+            "",
+            [
+                {
+                    "siren": "3",
+                    "nom_complet": "ACME",
+                    "nom_raison_sociale": None,
+                    "etat_administratif": "A",
+                }
+            ],
+        )[0]["siren"]
+        == "3"
+    )
 
 
 def test_from_text_several_groups_is_unknown_not_a_pick():
@@ -76,9 +115,10 @@ def test_sector_order_register_then_type_then_words():
     s = S.sector("company", ev, None)
     assert s["group"] == "H49.5" and s["confidence"] == "low"
     assert S.sector("company", {}, None)["reason"] == "no evidence record"
-    coded = {"activity": {"text": "x", "code": {"system": "ATECO", "value": "35.21",
-                                                 "source_url": "c"}}}
-    s = S.sector("company", coded, None)            # a code the evidence step copied (wave 2 on)
+    coded = {
+        "activity": {"text": "x", "code": {"system": "ATECO", "value": "35.21", "source_url": "c"}}
+    }
+    s = S.sector("company", coded, None)  # a code the evidence step copied (wave 2 on)
     assert (s["group"], s["basis"], s["source_url"]) == ("D35.2", "register code", "c")
 
 
@@ -88,9 +128,15 @@ def test_columns_blank_when_not_business():
 
 
 def _b(delegation, group, delegates, basis="", own="private"):
-    return {"kind": "business_and_commercial", "delegation": delegation, "delegates": delegates,
-            "sector_group": group, "sector_basis": basis, "state_ownership": own,
-            "codebook": "0.16"}
+    return {
+        "kind": "business_and_commercial",
+        "delegation": delegation,
+        "delegates": delegates,
+        "sector_group": group,
+        "sector_basis": basis,
+        "state_ownership": own,
+        "codebook": "0.16",
+    }
 
 
 def test_fuel_groups_split_only_under_nace_2_1():
@@ -154,47 +200,65 @@ def _q(*quotes):
 
 def test_codes_quoted_in_the_form_a_register_prints():
     assert S.sector("company", _q("SIC 64999: Financial intermediation"), None)["group"] == "64-66"
-    s = S.sector("company", _q("Creation date : 2002", "73.110 Activités des agences de publicité"),
-                 None)
-    assert (s["group"], s["basis"], s["confidence"], s["code"]) == ("69-75", "code in quote",
-                                                                    "medium", "73.110")
-    assert S.sector("company", _q("Computer programming activities (62.01.Z)"), None)["group"] \
+    s = S.sector(
+        "company", _q("Creation date : 2002", "73.110 Activités des agences de publicité"), None
+    )
+    assert (s["group"], s["basis"], s["confidence"], s["code"]) == (
+        "69-75",
+        "code in quote",
+        "medium",
+        "73.110",
+    )
+    assert (
+        S.sector("company", _q("Computer programming activities (62.01.Z)"), None)["group"]
         == "61-63"
-    assert S.sector("company", _q("operating 4.61 GW since 2019, 12.50 per share"), None)["group"] \
-        == "unknown"                                    # a bare number is not a code
+    )
+    assert (
+        S.sector("company", _q("operating 4.61 GW since 2019, 12.50 per share"), None)["group"]
+        == "unknown"
+    )  # a bare number is not a code
     # the quoted code comes before the business type
     assert S.sector("consultancy", _q("SIC 64999"), None)["group"] == "64-66"
 
 
 def test_a_whole_nace_class_title_in_a_quote():
     if not S.class_titles():
-        return                                          # library text not present
+        return  # library text not present
     assert S.sector("company", _q("Extraction of Peat"), None)["group"] == "07-08"
-    assert S.sector("company", _q("Sea and Coastal Freight Water Transport"), None)["group"] \
-        == "49-53"
+    assert (
+        S.sector("company", _q("Sea and Coastal Freight Water Transport"), None)["group"] == "49-53"
+    )
     assert S.sector("company", _q("We extract peat and sea freight"), None)["group"] == "unknown"
 
 
 def test_other_words_are_self_descriptions_and_mixed_stays_unknown():
     assert S.from_text([("is a German multinational software company", "u")])["group"] == "61-63"
-    assert S.from_text([("one of the world's leading integrated steel and mining companies", "u")]
-                       )["group"] == "10-33"
-    assert S.from_text([("It is a venture capital fund focused on agtech", "u")])["group"] \
-        == "64-66"
+    assert (
+        S.from_text([("one of the world's leading integrated steel and mining companies", "u")])[
+            "group"
+        ]
+        == "10-33"
+    )
+    assert (
+        S.from_text([("It is a venture capital fund focused on agtech", "u")])["group"] == "64-66"
+    )
     assert S.from_text([("a venture capital and advisory firm focused on Africa", "u")]) is None
     assert S.from_text([("a regional leader in power engineering", "u")]) is None
     assert S.from_text([("targeting smaller renewable energy investments", "u")]) is None
     out = S.from_text([("a software company", "u"), ("operates a gas pipeline", "u")])
-    assert out["group"] == "H49.5"                      # fossil tier first (2026-11-30)
+    assert out["group"] == "H49.5"  # fossil tier first (2026-11-30)
     out = S.from_text([("a software company", "u"), ("an airline", "u")])
-    assert out["group"] == "unknown"                    # two groups in one tier: never a pick
+    assert out["group"] == "unknown"  # two groups in one tier: never a pick
 
 
 def test_us_sic_is_not_read_as_nace():
-    us = {"activity": {"code": {"system": "SIC", "version": None, "value": "6021",
-                                "source_url": "sec"}}}
+    us = {
+        "activity": {
+            "code": {"system": "SIC", "version": None, "value": "6021", "source_url": "sec"}
+        }
+    }
     s = S.sector("financial_institution", us, None)
-    assert (s["group"], s["basis"]) == ("64-66", "business type (C4)")   # not 60.21 publishing
+    assert (s["group"], s["basis"]) == ("64-66", "business type (C4)")  # not 60.21 publishing
     assert S.sector("company", us, None)["group"] == "unknown"
     assert S.sector("company", _q("SIC 6021 National Commercial Banks"), None)["group"] == "unknown"
     naics = {"activity": {"code": {"system": "NAICS", "value": "211120", "source_url": "x"}}}
@@ -202,12 +266,14 @@ def test_us_sic_is_not_read_as_nace():
 
 
 def test_widened_words_place_self_descriptions():
-    g = lambda t: (S.from_text([(t, "u")]) or {}).get("group")
+    def g(t):
+        return (S.from_text([(t, "u")]) or {}).get("group")
+
     assert g("Malaysian state-owned oil and gas company") == "B06"
     assert g("SMH is a national oil company") == "B06"
     assert g("Chinese state-owned electric utility corporation") == "D35.1"
     assert g("is the largest diamond mining company") == "07-08"
-    assert g("is a coal mining company") == "B05"                 # coal kept out of 07-08
+    assert g("is a coal mining company") == "B05"  # coal kept out of 07-08
     assert g("Indonesia's largest aluminium producer") == "10-33"
     assert g("national flag-carrier airline of Turkey") == "49-53"
     assert g("is a chamber of commerce and industry") == "94.1"
@@ -215,7 +281,9 @@ def test_widened_words_place_self_descriptions():
 
 
 def test_widened_words_skip_topics():
-    g = lambda t: (S.from_text([(t, "u")]) or {}).get("group")
+    def g(t):
+        return (S.from_text([(t, "u")]) or {}).get("group")
+
     assert g("reforço da produção de energia elétrica verde") is None
     assert g("instrument engineering for water utilities") is None
     assert g("testing and certification for civil engineering works") is None
@@ -230,4 +298,6 @@ def test_tiers_fossil_words_before_others_and_holding_last():
     assert S.from_text([("the holding company of a retail chain", "u")])["group"] == "45-47"
     assert S.from_text([("an investment holding", "u")])["group"] == "holding"
     # several groups within one tier stay unknown
-    assert S.from_text([("integrated oil and gas company with a refinery", "u")])["group"] == "unknown"
+    assert (
+        S.from_text([("integrated oil and gas company with a refinery", "u")])["group"] == "unknown"
+    )

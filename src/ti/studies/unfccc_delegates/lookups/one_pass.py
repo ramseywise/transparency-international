@@ -14,7 +14,8 @@ this study's own sits in five modules beside it, one job each:
                what a person decided, whether it may be published
   records.py   save (one JSON record per organisation, with model, date and codebook version),
                columns (the checked results beside the organisation table, blank except where
-               the quote is on its page), resting_on (the records that rest on one page)
+               the quote is on its page), resting_on (the records that rest on one page),
+               behind (the records behind one label of the final list)
   workflow.py  plan, run and the run line
 
 A result whose quote is not on the page is kept in the record and never used. Nor is one held for a
@@ -26,6 +27,7 @@ Run from the workspace root:
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass never-searched           (stopped, same reason)
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run <keys.json> [--limit N] [--dry-run]
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass source <url>              (which records rest on a page)
+  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass finding <column> <value>  (which records are behind a label, e.g. fossil_tier "tier 1")
 `run` looks each key up through the Anthropic API (the org-lookup prompt and model, server web search
 and fetch, at most three of each), checks the quote and saves the record, four at a time. It skips
 keys that already have a record and every key in held_keys.json, so it resumes where it stopped.
@@ -37,6 +39,7 @@ a kind found for one is counted by ti.studies.unfccc_delegates.rules.outside_kin
 Writes data/processed/one-pass/inputs.json (organisation names only, no people) and
 data/processed/one-pass/records/<key>.json.
 """
+
 from __future__ import annotations
 
 import json
@@ -59,6 +62,7 @@ from ti.studies.unfccc_delegates.lookups.queue import (  # noqa: F401
 from ti.studies.unfccc_delegates.lookups.records import (  # noqa: F401
     PAGES,
     RECORDS,
+    behind,
     check,
     columns,
     held_for_review,
@@ -89,15 +93,30 @@ from ti.tools.web.one_pass import API_TOOLS, NOT_ON_PAGE, NOT_OPENED, ON_PAGE, N
 def main(argv: list[str]) -> None:
     if argv[:1] in (["queue"], ["never-searched"]):
         raise SystemExit(NO_QUEUE_TABLE.format(argv[0]))
-    if argv[:1] not in (["save"], ["run"], ["source"]) or len(argv) < 2:
+    if argv[:1] not in (["save"], ["run"], ["source"], ["finding"]) or len(argv) < 2:
         raise SystemExit(__doc__)
-    if argv[0] == "source":      # organisation level only: keys and a count, no names of people
+    if argv[0] == "finding":  # organisation level only: counts and keys
+        if len(argv) != 3:
+            raise SystemExit(__doc__)
+        got = behind(argv[1], argv[2], records=RECORDS)
+        print(
+            f"{argv[1]} = {argv[2]}: {got['delegates']} delegate(s), {got['organisations']} "
+            f"organisation(s); {len(got['keys'])} with a used look-up record, "
+            f"{got['without_record']} without (a rule, a list or no look-up)"
+            + (": " + " ".join(got["keys"]) if got["keys"] else "")
+        )
+        return
+    if argv[0] == "source":  # organisation level only: keys and a count, no names of people
         keys = resting_on(argv[1], RECORDS)
-        print(f"{len(keys)} used record(s) rest on {argv[1]}" + (": " + " ".join(keys) if keys else ""))
+        print(
+            f"{len(keys)} used record(s) rest on {argv[1]}"
+            + (": " + " ".join(keys) if keys else "")
+        )
         return
     orgs = pairs()
     if argv[0] == "save":
         from ti.tools.web import pages
+
         k, path, model = argv[1:4]
         row = find(orgs, k)
         version = codebook_version()
@@ -116,28 +135,42 @@ def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:
     p = plan(json.loads(path.read_text()), orgs, RECORDS)
     rows = p["todo"][:limit]
     per = past_cost_per_case()
-    est = f"about ${per * len(rows):.2f} at ${per:.3f} a case" if per else \
-        "no estimate yet (no earlier run logged): try --limit 20 first"
-    print(f"{len(rows)} to look up ({len(p['todo'])} not yet saved); {len(p['held'])} held, "
-          f"{len(p['saved'])} already saved, {len(p['missing'])} not in the table; {est}")
+    est = (
+        f"about ${per * len(rows):.2f} at ${per:.3f} a case"
+        if per
+        else "no estimate yet (no earlier run logged): try --limit 20 first"
+    )
+    print(
+        f"{len(rows)} to look up ({len(p['todo'])} not yet saved); {len(p['held'])} held, "
+        f"{len(p['saved'])} already saved, {len(p['missing'])} not in the table; {est}"
+    )
     if p["missing"]:
         print("not in the table:", " ".join(p["missing"][:20]))
     if dry or not rows:
         return
     from ti.tools.web import llm, pages
+
     model, version = llm.agent_model("org-lookup"), codebook_version()
     usage = llm.Usage()
     with pages.client() as http:
         results = run(rows, llm.make_client(), http, usage, model, version, RECORDS)
     for r in results:
-        print(r["key"], runs.outcome(r), r.get("error") or f"{r['fossil']} {r['renewable']} {r['check']}")
-    entry = manifest(" ".join(["one_pass"] + argv), model, version, p, results,
-                     usage.as_dict(), pages.today())
+        print(
+            r["key"],
+            runs.outcome(r),
+            r.get("error") or f"{r['fossil']} {r['renewable']} {r['check']}",
+        )
+    entry = manifest(
+        " ".join(["one_pass"] + argv), model, version, p, results, usage.as_dict(), pages.today()
+    )
     from ti.tools.web.llm import append_jsonl
+
     append_jsonl(RUNS, entry)
-    print(f"saved {entry['saved']}, errors {entry['errors']}, quote on page "
-          f"{entry['quote_on_page']}; ${entry['estimated_dollars']:.2f} "
-          f"(${entry['dollars_per_case']} a case)")
+    print(
+        f"saved {entry['saved']}, errors {entry['errors']}, quote on page "
+        f"{entry['quote_on_page']}; ${entry['estimated_dollars']:.2f} "
+        f"(${entry['dollars_per_case']} a case)"
+    )
 
 
 if __name__ == "__main__":

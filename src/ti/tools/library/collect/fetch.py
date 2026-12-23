@@ -73,12 +73,19 @@ def match_key(url: str) -> str:
 def redact_url(url: str) -> str:
     """The URL with any access token removed, safe to store and cite."""
     parts = urlsplit(url)
-    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k.lower() not in SECRET_PARAMS]
+    query = [
+        (k, v)
+        for k, v in parse_qsl(parts.query, keep_blank_values=True)
+        if k.lower() not in SECRET_PARAMS
+    ]
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
 
 
 def has_secret(url: str) -> bool:
-    return any(k.lower() in SECRET_PARAMS for k, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True))
+    return any(
+        k.lower() in SECRET_PARAMS
+        for k, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True)
+    )
 
 
 class Robots:
@@ -153,13 +160,20 @@ class Fetched:
 
 
 class Fetcher:
-    def __init__(self, root: Path | str = "literature", delay: float = MIN_DELAY_SECONDS,
-                 transport: httpx.BaseTransport | None = None):
+    def __init__(
+        self,
+        root: Path | str = "literature",
+        delay: float = MIN_DELAY_SECONDS,
+        transport: httpx.BaseTransport | None = None,
+    ):
         self.root = Path(root)
         self.delay = delay
         # transport is only for tests (httpx.MockTransport); None means the real network
         self.client = httpx.Client(
-            headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.5"},
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.5",
+            },
             follow_redirects=True,
             timeout=40,
             transport=transport,
@@ -202,11 +216,17 @@ class Fetcher:
         found = None
         for line in self.log_path.read_text().splitlines():
             rec = json.loads(line)
-            if rec["id"] == id and rec.get("path") and paths.on_disk(rec["path"], self.root).exists():
+            if (
+                rec["id"] == id
+                and rec.get("path")
+                and paths.on_disk(rec["path"], self.root).exists()
+            ):
                 found = rec | {"path": str(paths.on_disk(rec["path"], self.root))}
         return Fetched(**found) if found else None
 
-    def held(self, url: str | None = None, sha256: str | None = None, not_id: str | None = None) -> dict | None:
+    def held(
+        self, url: str | None = None, sha256: str | None = None, not_id: str | None = None
+    ) -> dict | None:
         """A download already in the library under another id: the same address
         (as given or after redirects, compared loosely) or the same bytes."""
         if not self.log_path.exists():
@@ -239,8 +259,20 @@ class Fetcher:
             return rec
 
         def duplicate(of: dict, why: str, status=None, final=safe, ctype=None) -> Fetched:
-            rec = Fetched(id, safe, final, status, of.get("kind"), ctype, of["path"], of.get("sha256"),
-                          of.get("bytes"), today, f"{why} as {of['id']}; not stored twice", of["id"])
+            rec = Fetched(
+                id,
+                safe,
+                final,
+                status,
+                of.get("kind"),
+                ctype,
+                of["path"],
+                of.get("sha256"),
+                of.get("bytes"),
+                today,
+                f"{why} as {of['id']}; not stored twice",
+                of["id"],
+            )
             self._log(rec)
             return rec
 
@@ -274,7 +306,9 @@ class Fetcher:
             return duplicate(same, "the same document is already in the library", 200, final, ctype)
         if body[:5] == b"%PDF-" or ctype == "application/pdf":
             kind, path = "pdf", self.root / paths.PDFS / f"{id}.pdf"
-        elif "html" in ctype or body[:200].lstrip().lower().startswith((b"<!doctype html", b"<html")):
+        elif "html" in ctype or body[:200].lstrip().lower().startswith(
+            (b"<!doctype html", b"<html")
+        ):
             kind, path = "html", self.root / paths.PAGES / f"{id}.html"
         else:
             return fail(f"unsupported content type {ctype or 'unknown'}", 200, final, ctype)
@@ -283,11 +317,23 @@ class Fetcher:
             with open(path, "xb") as f:  # x: never overwrite a raw file
                 f.write(body)
         except FileExistsError:
-            return fail(f"{path} already exists and is not in the fetch log; not overwritten", 200, final, ctype)
+            return fail(
+                f"{path} already exists and is not in the fetch log; not overwritten",
+                200,
+                final,
+                ctype,
+            )
         rec = Fetched(
-            id, safe, final, 200, kind, ctype,
+            id,
+            safe,
+            final,
+            200,
+            kind,
+            ctype,
             str(path),
-            hashlib.sha256(body).hexdigest(), len(body), today,
+            hashlib.sha256(body).hexdigest(),
+            len(body),
+            today,
             "fetched with an access token that is not stored" if has_secret(url) else "",
         )
         self._log(rec)

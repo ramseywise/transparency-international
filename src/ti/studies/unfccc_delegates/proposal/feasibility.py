@@ -111,7 +111,9 @@ def list_fields(orgs: pd.DataFrame, delegates: pd.DataFrame) -> pd.DataFrame:
     out = orgs[["org_id", "canonical_name", "country_context", "acronym_like"]].merge(
         agg, left_on="org_id", right_index=True, how="left"
     )
-    out["name_cue"] = [name_cue(n, a) for n, a in zip(out["canonical_name"], out["acronym_like"], strict=False)]
+    out["name_cue"] = [
+        name_cue(n, a) for n, a in zip(out["canonical_name"], out["acronym_like"], strict=False)
+    ]
     out["list_reading"] = out.apply(_list_reading, axis=1)
     return out
 
@@ -129,7 +131,9 @@ def _list_reading(r: pd.Series) -> str:
     return "cannot tell"
 
 
-def draw_sample(table: pd.DataFrame, per_stratum: dict = PER_STRATUM, seed: int = SEED) -> pd.DataFrame:
+def draw_sample(
+    table: pd.DataFrame, per_stratum: dict = PER_STRATUM, seed: int = SEED
+) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     parts = []
     for cue in sorted(per_stratum):  # sorted, so the draw is stable
@@ -146,7 +150,9 @@ def draw_sample(table: pd.DataFrame, per_stratum: dict = PER_STRATUM, seed: int 
 def other_spellings(orgs: pd.DataFrame, org_id: str) -> list[str]:
     row = orgs.loc[orgs["org_id"] == org_id].iloc[0]
     name = row["canonical_name"]
-    return sorted({s for s in row["raw_spellings"] if s and s.strip().lower() != name.strip().lower()})
+    return sorted(
+        {s for s in row["raw_spellings"] if s and s.strip().lower() != name.strip().lower()}
+    )
 
 
 def write_inputs(feas: Path = FEAS, derived: Path = DERIVED) -> pd.DataFrame:
@@ -155,9 +161,9 @@ def write_inputs(feas: Path = FEAS, derived: Path = DERIVED) -> pd.DataFrame:
     table = list_fields(orgs, delegates)
     sample = draw_sample(table)
     feas.mkdir(parents=True, exist_ok=True)
-    table.groupby("name_cue").agg(organisations=("org_id", "size"), delegates=("delegates", "sum")).to_csv(
-        feas / "strata.csv"
-    )
+    table.groupby("name_cue").agg(
+        organisations=("org_id", "size"), delegates=("delegates", "sum")
+    ).to_csv(feas / "strata.csv")
     sample.to_csv(feas / "sample.csv", index=False)
     inputs = [
         {
@@ -202,7 +208,10 @@ def read_records(feas: Path = FEAS) -> dict[str, pd.DataFrame]:
         for e in ev
     )
     for run in (1, 2):
-        recs = [json.loads(p.read_text()) for p in sorted((feas / f"classification_run{run}").glob("F*.json"))]
+        recs = [
+            json.loads(p.read_text())
+            for p in sorted((feas / f"classification_run{run}").glob("F*.json"))
+        ]
         out[f"run{run}"] = pd.json_normalize(recs) if recs else pd.DataFrame()
     return out
 

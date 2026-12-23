@@ -43,7 +43,7 @@ def test_agreement_shape(have_runs):
 
 def test_proxies_cover_every_rule_and_case(have_runs):
     p = R.proxies()
-    for run, d in p.groupby("run"):
+    for _run, d in p.groupby("run"):
         assert list(d.rule) == list(R.PROXIES)
         assert d.cases.sum() == 20
     # case codes are never given for "unknown"

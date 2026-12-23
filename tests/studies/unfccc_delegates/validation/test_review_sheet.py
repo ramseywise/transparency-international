@@ -8,26 +8,60 @@ from ti.studies.unfccc_delegates.validation import review_sheet as rs
 
 
 def _write(tmp_path):
-    orgs = pd.DataFrame([{
-        "org_id": "org_1", "canonical_name": "Example Works", "raw_spellings": ["Example Works", "EW"],
-        "countries": ["Atlantis"], "n_delegates": 3, "n_delegates_party": 1,
-        "n_delegates_party_overflow": 2,
-    }])
+    orgs = pd.DataFrame(
+        [
+            {
+                "org_id": "org_1",
+                "canonical_name": "Example Works",
+                "raw_spellings": ["Example Works", "EW"],
+                "countries": ["Atlantis"],
+                "n_delegates": 3,
+                "n_delegates_party": 1,
+                "n_delegates_party_overflow": 2,
+            }
+        ]
+    )
     cases = pd.DataFrame([{"case": "T01", "org_id": "org_1"}])
     ev, cl = tmp_path / "evidence", tmp_path / "classified"
     ev.mkdir()
     cl.mkdir()
-    (ev / "T01.json").write_text(json.dumps({
-        "matched_entity": "Example Works Ltd", "status": "confident", "status_reason": "register entry"}))
-    (cl / "T01.json").write_text(json.dumps({
-        "status": "uncertain", "reasoning": "one register entry",
-        "attributes": {
-            "R4_business": {"label": "yes", "rule": "R4", "confidence": "high", "unknown_reason": None,
-                            "source_url": "https://example.org/r", "page": "entry", "quote": "Ltd"},
-            "R7_fossil_link": {"labels": ["unknown"], "rule": "R7.7", "confidence": None,
-                               "unknown_reason": "nothing found", "source_url": None, "page": None,
-                               "quote": None},
-        }}))
+    (ev / "T01.json").write_text(
+        json.dumps(
+            {
+                "matched_entity": "Example Works Ltd",
+                "status": "confident",
+                "status_reason": "register entry",
+            }
+        )
+    )
+    (cl / "T01.json").write_text(
+        json.dumps(
+            {
+                "status": "uncertain",
+                "reasoning": "one register entry",
+                "attributes": {
+                    "R4_business": {
+                        "label": "yes",
+                        "rule": "R4",
+                        "confidence": "high",
+                        "unknown_reason": None,
+                        "source_url": "https://example.org/r",
+                        "page": "entry",
+                        "quote": "Ltd",
+                    },
+                    "R7_fossil_link": {
+                        "labels": ["unknown"],
+                        "rule": "R7.7",
+                        "confidence": None,
+                        "unknown_reason": "nothing found",
+                        "source_url": None,
+                        "page": None,
+                        "quote": None,
+                    },
+                },
+            }
+        )
+    )
     return rs.build(orgs, cases, ev, cl)
 
 
@@ -61,14 +95,26 @@ def test_review_columns_exist_and_are_empty(tmp_path):
 
 
 def _blind():
-    orgs = pd.DataFrame([{
-        "org_id": "org_1", "canonical_name": "Example Works", "raw_spellings": ["Example Works", "EW"],
-        "countries": ["Atlantis"], "n_delegates": 3, "n_delegates_party": 1,
-        "n_delegates_party_overflow": 2,
-    }])
-    fields = {"business_status": ["business", "not_business", "unknown"], "tier_3": ["unknown"],
-              "tier_1": ["met", "not_met", "unknown"], "rule_confidence": ["high", "low"],
-              "unknown_class": ["none", "technical"]}
+    orgs = pd.DataFrame(
+        [
+            {
+                "org_id": "org_1",
+                "canonical_name": "Example Works",
+                "raw_spellings": ["Example Works", "EW"],
+                "countries": ["Atlantis"],
+                "n_delegates": 3,
+                "n_delegates_party": 1,
+                "n_delegates_party_overflow": 2,
+            }
+        ]
+    )
+    fields = {
+        "business_status": ["business", "not_business", "unknown"],
+        "tier_3": ["unknown"],
+        "tier_1": ["met", "not_met", "unknown"],
+        "rule_confidence": ["high", "low"],
+        "unknown_class": ["none", "technical"],
+    }
     return rs.blind(orgs, pd.DataFrame([{"case": "P01", "org_id": "org_1"}]), fields)
 
 
@@ -85,9 +131,15 @@ def test_blind_sheet_holds_nothing_the_model_produced():
     cols = set(_blind().columns)
     model_made = {"matched_entity", "evidence_status", "evidence_status_reason", "status", "reason"}
     assert not cols & model_made
-    assert not [c for c in cols if c.endswith(("_rule", "_confidence", "_quote", "_source_url",
-                                               "_unknown_reason", "_review"))]
+    assert not [
+        c
+        for c in cols
+        if c.endswith(
+            ("_rule", "_confidence", "_quote", "_source_url", "_unknown_reason", "_review")
+        )
+    ]
     import inspect
+
     src = inspect.getsource(rs.blind)
     assert "evidence_dir" not in src and "classified" not in src
 
@@ -108,7 +160,9 @@ def test_simple_sheet_copies_the_headline_answers_and_leaves_review_empty(tmp_pa
     s = rs.simple(sheet)
     assert s.loc[0, "business"] == "yes" and s.loc[0, "business_confidence"] == "high"
     assert s.loc[0, "business_source"] == "https://example.org/r"
-    assert s.loc[0, "fossil_link"] == "unknown" and s.loc[0, "fossil_link_reason"] == "nothing found"
+    assert (
+        s.loc[0, "fossil_link"] == "unknown" and s.loc[0, "fossil_link_reason"] == "nothing found"
+    )
     assert s.loc[0, "raw_spellings"] == sheet.loc[0, "raw_spellings"]
     assert (s[[c for c in s.columns if rs.group(c) == "review"]] == "").all().all()
 

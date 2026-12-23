@@ -20,14 +20,32 @@ def make_orgs():
     return pd.DataFrame(
         {
             "org_id": ["a", "b", "c", "d", "e"],
-            "canonical_name": ["Ministry of Energy", "Ministry of Energie", "MoE", "BMUKN", "Bank X"],
+            "canonical_name": [
+                "Ministry of Energy",
+                "Ministry of Energie",
+                "MoE",
+                "BMUKN",
+                "Bank X",
+            ],
             "n_delegates": [10, 3, 2, 4, 1],
             "n_delegates_party": [6, 1, 2, 0, 1],
             "n_delegates_party_overflow": [4, 2, 0, 4, 0],
             # "old" was folded into "c" by an automatic merge
-            "pass1_ids_merged": [np.array(["a"]), np.array(["b"]), np.array(["c", "old"]), np.array(["d"]), None],
+            "pass1_ids_merged": [
+                np.array(["a"]),
+                np.array(["b"]),
+                np.array(["c", "old"]),
+                np.array(["d"]),
+                None,
+            ],
             "acronym_like": [False, False, False, True, False],
-            "countries": [np.array(["FR"]), np.array(["FR"]), np.array(["DE"]), np.array(["DE", "IT"]), np.array(["IT"])],
+            "countries": [
+                np.array(["FR"]),
+                np.array(["FR"]),
+                np.array(["DE"]),
+                np.array(["DE", "IT"]),
+                np.array(["IT"]),
+            ],
         }
     )
 
@@ -48,7 +66,10 @@ def test_merges_count_each_organisation_once_and_follow_merged_ids():
     # a, b, c (through "old") and e; "a" is in three pairs but counted once; d is only in an auto pair
     assert v["organisations_in_pairs"] == 4
     assert v["delegates_in_pairs"] == 10 + 3 + 2 + 1
-    assert v["delegates_in_pairs_party"] + v["delegates_in_pairs_party_overflow"] == v["delegates_in_pairs"]
+    assert (
+        v["delegates_in_pairs_party"] + v["delegates_in_pairs_party_overflow"]
+        == v["delegates_in_pairs"]
+    )
     # one chained group of four organisations becomes one
     assert v["organisations_if_all_pairs_accepted"] == 5 - 3
     assert v["organisations_removed_if_all_accepted"] == 3
@@ -121,10 +142,14 @@ def test_overlap_counts_each_organisation_once_and_spreads_by_delegation():
     assert v["delegations"] == 3
     assert v["delegations_with_pairs"] == 3 and v["delegations_with_acronym_like"] == 2
     # pairs: FR 13, DE 2, IT 1 of 16
-    assert v["largest_delegation_share_of_pairs_delegates_pct"] == pytest.approx(100 * 13 / 16, abs=0.06)
+    assert v["largest_delegation_share_of_pairs_delegates_pct"] == pytest.approx(
+        100 * 13 / 16, abs=0.06
+    )
     # acronyms: DE 4 of 6 delegates, IT 1 of 1, FR 0 of 13
     assert v["highest_share_within_a_delegation_acronym_like_pct"] == 100.0
-    assert v["median_share_within_a_delegation_acronym_like_pct"] == pytest.approx(100 * 4 / 6, abs=0.06)
+    assert v["median_share_within_a_delegation_acronym_like_pct"] == pytest.approx(
+        100 * 4 / 6, abs=0.06
+    )
 
 
 def test_sample_design_arithmetic():
@@ -137,8 +162,14 @@ def test_sample_design_arithmetic():
     assert v["cost_sampled_strata_n50"] == 150
     # worst case, no finite population correction: 1.96 * sqrt(0.25 / n)
     for n in (20, 30, 50):
-        assert v[f"margin_ceiling_pct_points_n{n}"] == pytest.approx(100 * 1.959964 * (0.25 / n) ** 0.5, abs=0.06)
-    assert v["margin_ceiling_pct_points_n20"] > v["margin_ceiling_pct_points_n30"] > v["margin_ceiling_pct_points_n50"]
+        assert v[f"margin_ceiling_pct_points_n{n}"] == pytest.approx(
+            100 * 1.959964 * (0.25 / n) ** 0.5, abs=0.06
+        )
+    assert (
+        v["margin_ceiling_pct_points_n20"]
+        > v["margin_ceiling_pct_points_n30"]
+        > v["margin_ceiling_pct_points_n50"]
+    )
     assert v["wilson_low_pct_at_90pct_n30"] < 90 < v["wilson_high_pct_at_90pct_n30"]
     assert v["per_stratum_if_250_over_six"] == 41 and v["per_stratum_if_250_over_three"] == 83
     assert v["correct_nearest_90pct_250_over_three"] == 75
@@ -148,5 +179,12 @@ def test_sample_design_arithmetic():
 def test_build_table_shape():
     t = build_table(make_orgs(), make_delegates(), make_merges())
     assert list(t.columns) == ["section", "measure", "value", "note"]
-    assert set(t["section"]) == {"merges", "acronyms", "duplicates", "overlap", "sample_design", "organisation_signals"}
+    assert set(t["section"]) == {
+        "merges",
+        "acronyms",
+        "duplicates",
+        "overlap",
+        "sample_design",
+        "organisation_signals",
+    }
     assert t["measure"].is_unique

@@ -80,8 +80,9 @@ def place(ids: list[str], V: np.ndarray, topic_of: dict[str, str]) -> tuple[dict
     placed: set[str] = set()
     if not letters:
         return {i: out.get(i, UNPLACED) for i in ids}, placed
-    C = np.stack([V[[row[i] for i, t in named.items() if t == x and i in row]].mean(0)
-                  for x in letters])
+    C = np.stack(
+        [V[[row[i] for i, t in named.items() if t == x and i in row]].mean(0) for x in letters]
+    )
     C /= np.linalg.norm(C, axis=1, keepdims=True)
     for i in ids:
         if i not in out:

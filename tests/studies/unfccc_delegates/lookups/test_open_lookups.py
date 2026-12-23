@@ -1,4 +1,5 @@
 """Open business organisations: the look-up queue and the reading of results (docs/decisions.md, 2026-12-08)."""
+
 import pandas as pd
 
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
@@ -8,8 +9,14 @@ OPEN = "open: still unknown"
 
 
 def test_reread_leaves_settled_rows_alone():
-    assert O.reread("fossil link, tier 1", "fossil", "", "none_found", OP.ON_PAGE) == "fossil link, tier 1"
-    assert O.reread("proposed neither: finance", "finance", "", "tier_3", OP.ON_PAGE) == "proposed neither: finance"
+    assert (
+        O.reread("fossil link, tier 1", "fossil", "", "none_found", OP.ON_PAGE)
+        == "fossil link, tier 1"
+    )
+    assert (
+        O.reread("proposed neither: finance", "finance", "", "tier_3", OP.ON_PAGE)
+        == "proposed neither: finance"
+    )
 
 
 def test_reread_none_found_needs_the_quote_on_the_page():
@@ -41,8 +48,20 @@ def test_reread_unknown_changes_nothing():
 
 
 def table(rows):
-    cols = ["Name", "Nominated by", "Home organization", "kind", "org_id", "energy_category_proposed",
-            "business_sector", "fossil_result", "new_lookup_fossil", "new_lookup_renewable", "new_lookup_check", "key"]
+    cols = [
+        "Name",
+        "Nominated by",
+        "Home organization",
+        "kind",
+        "org_id",
+        "energy_category_proposed",
+        "business_sector",
+        "fossil_result",
+        "new_lookup_fossil",
+        "new_lookup_renewable",
+        "new_lookup_check",
+        "key",
+    ]
     return pd.DataFrame(rows, columns=cols)
 
 
@@ -51,43 +70,81 @@ def row(key, org, proposed=OPEN, kind=O.BIZ, name="A Person", org_id="", looked=
 
 
 def test_queue_keeps_open_business_with_enough_delegates():
-    d = table([row("k1", "Alpha Works"), row("k1", "Alpha Works"), row("k2", "Beta Works"),
-               row("k3", "Gamma Works", proposed="proposed neither: finance"),
-               row("k3", "Gamma Works", proposed="proposed neither: finance"),
-               row("k4", "Delta Works", kind="public_sector"), row("k4", "Delta Works", kind="public_sector")])
+    d = table(
+        [
+            row("k1", "Alpha Works"),
+            row("k1", "Alpha Works"),
+            row("k2", "Beta Works"),
+            row("k3", "Gamma Works", proposed="proposed neither: finance"),
+            row("k3", "Gamma Works", proposed="proposed neither: finance"),
+            row("k4", "Delta Works", kind="public_sector"),
+            row("k4", "Delta Works", kind="public_sector"),
+        ]
+    )
     q = O.queue(d, set(), set())
     assert [(r["key"], r["delegates"]) for r in q] == [("k1", 2)]
     assert {r["key"] for r in O.queue(d, set(), set(), min_delegates=1)} == {"k1", "k2"}
 
 
 def test_queue_skips_saved_held_looked_up_single_word_and_person_names():
-    d = table([row("k1", "Alpha Works"), row("k1", "Alpha Works"),
-               row("k2", "Beta Works"), row("k2", "Beta Works"),
-               row("k3", "Gamma Works", looked="unknown"), row("k3", "Gamma Works", looked="unknown"),
-               row("k4", "Solo"), row("k4", "Solo"),
-               row("k5", "Jo Bloggs", name="Jo Bloggs"), row("k5", "Jo Bloggs"),
-               row("k6", "Zeta Works", org_id="e1"), row("k6", "Zeta Works", org_id="e1"),
-               row("k7", "Zeta Works Ltd", org_id="e1"), row("k7", "Zeta Works Ltd", org_id="e1")])
+    d = table(
+        [
+            row("k1", "Alpha Works"),
+            row("k1", "Alpha Works"),
+            row("k2", "Beta Works"),
+            row("k2", "Beta Works"),
+            row("k3", "Gamma Works", looked="unknown"),
+            row("k3", "Gamma Works", looked="unknown"),
+            row("k4", "Solo"),
+            row("k4", "Solo"),
+            row("k5", "Jo Bloggs", name="Jo Bloggs"),
+            row("k5", "Jo Bloggs"),
+            row("k6", "Zeta Works", org_id="e1"),
+            row("k6", "Zeta Works", org_id="e1"),
+            row("k7", "Zeta Works Ltd", org_id="e1"),
+            row("k7", "Zeta Works Ltd", org_id="e1"),
+        ]
+    )
     assert O.queue(d, saved={"k1", "k6"}, held={"k2"}) == []
 
 
 def test_merge_keeps_earlier_queue_and_adds_only_new_keys():
     old = [{"key": "a", "delegates": 3}]
     assert O.merge(old, [{"key": "a", "delegates": 1}, {"key": "b", "delegates": 1}]) == [
-        {"key": "a", "delegates": 3}, {"key": "b", "delegates": 1}]
+        {"key": "a", "delegates": 3},
+        {"key": "b", "delegates": 1},
+    ]
     assert O.merge([], []) == []
 
 
 def test_apply_fills_only_queued_keys_and_rereads():
-    d = table([row("k1", "Alpha Works"), row("k2", "Beta Works"), row("k3", "Gamma Works"),
-               row("k4", "Delta Works", kind="public_sector")])
-    records = {"k1": dict(fossil="none_found", renewable="unknown", check=OP.ON_PAGE),
-               "k2": dict(fossil="tier_1", renewable="no", check=OP.ON_PAGE),
-               "k3": dict(fossil="none_found", renewable="no", check=OP.ON_PAGE),
-               "k4": dict(fossil="none_found", renewable="no", check=OP.ON_PAGE)}
+    d = table(
+        [
+            row("k1", "Alpha Works"),
+            row("k2", "Beta Works"),
+            row("k3", "Gamma Works"),
+            row("k4", "Delta Works", kind="public_sector"),
+        ]
+    )
+    records = {
+        "k1": dict(fossil="none_found", renewable="unknown", check=OP.ON_PAGE),
+        "k2": dict(fossil="tier_1", renewable="no", check=OP.ON_PAGE),
+        "k3": dict(fossil="none_found", renewable="no", check=OP.ON_PAGE),
+        "k4": dict(fossil="none_found", renewable="no", check=OP.ON_PAGE),
+    }
     out = O.apply(d, records, queued={"k1", "k2", "k4"}).set_index("key")
-    assert out.energy_category_proposed.to_dict() == {"k1": O.NEITHER, "k2": O.TIER_OPEN, "k3": OPEN, "k4": OPEN}
-    assert out.new_lookup_fossil.to_dict() == {"k1": "none_found", "k2": "tier_1", "k3": "", "k4": "none_found"}
+    assert out.energy_category_proposed.to_dict() == {
+        "k1": O.NEITHER,
+        "k2": O.TIER_OPEN,
+        "k3": OPEN,
+        "k4": OPEN,
+    }
+    assert out.new_lookup_fossil.to_dict() == {
+        "k1": "none_found",
+        "k2": "tier_1",
+        "k3": "",
+        "k4": "none_found",
+    }
     assert d.energy_category_proposed.eq(OPEN).all()
 
 

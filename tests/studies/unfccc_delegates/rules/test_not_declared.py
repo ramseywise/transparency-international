@@ -36,13 +36,19 @@ def test_own_name_with_or_without_a_company_form():
     people = ("Zed Quux Example",)
     assert rule("Zed Example LLC", people) == ("person_or_title", "8")
     assert rule("FOP Zed Example", people) == ("person_or_title", "8")
-    assert rule("Example Holdings", people) is None      # one word of the name is not enough
+    assert rule("Example Holdings", people) is None  # one word of the name is not enough
     assert rule("Zed Example Foundation", people) is None  # a word outside the name
 
 
 def test_real_bodies_and_abbreviations_are_left_alone():
-    for e in ("MIB", "APC", "Leydi Energies", "Korea Emissions Market Association",
-              "Fertilizer Export Company", "National Committee on Energy Efficiency"):
+    for e in (
+        "MIB",
+        "APC",
+        "Leydi Energies",
+        "Korea Emissions Market Association",
+        "Fertilizer Export Company",
+        "National Committee on Energy Efficiency",
+    ):
         assert rule(e) is None, e
 
 

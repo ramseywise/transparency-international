@@ -17,7 +17,11 @@ def test_every_name_server_py_takes_from_workspace_still_resolves():
 
 
 def test_no_server_module_is_longer_than_400_lines():
-    long = {p.name: n for p in SERVER_DIR.glob("*.py") if (n := len(p.read_text().splitlines())) > MAX_LINES}
+    long = {
+        p.name: n
+        for p in SERVER_DIR.glob("*.py")
+        if (n := len(p.read_text().splitlines())) > MAX_LINES
+    }
     assert not long
 
 

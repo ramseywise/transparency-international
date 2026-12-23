@@ -34,7 +34,13 @@ def pdf_file(tmp_path):
     pdf = pymupdf.open()
     pg = pdf.new_page()
     pg.insert_text((72, 100), "Lobbying disclosure in practice", fontsize=12)
-    pg.insert_link({"kind": pymupdf.LINK_URI, "from": pymupdf.Rect(72, 88, 300, 104), "uri": "https://other.org/report"})
+    pg.insert_link(
+        {
+            "kind": pymupdf.LINK_URI,
+            "from": pymupdf.Rect(72, 88, 300, 104),
+            "uri": "https://other.org/report",
+        }
+    )
     p = tmp_path / "src" / "doc.pdf"
     p.parent.mkdir(exist_ok=True)
     pdf.save(str(p))
@@ -52,6 +58,7 @@ def run(root, *args):
 
 
 # --- extract_file ---------------------------------------------------------
+
 
 def test_extract_file_html(html_file):
     doc = extract_file(html_file, URL, "post-1")
@@ -90,8 +97,21 @@ def test_extract_file_missing_raises(tmp_path):
 
 # --- add ------------------------------------------------------------------
 
+
 def test_add_local_html_file(root, html_file, capsys):
-    run(root, "add", str(html_file), "--id", "post", "--url", URL, "--title", "My title", "--type", "report")
+    run(
+        root,
+        "add",
+        str(html_file),
+        "--id",
+        "post",
+        "--url",
+        URL,
+        "--title",
+        "My title",
+        "--type",
+        "report",
+    )
     out = capsys.readouterr().out
     assert out.startswith("post: ") and "paragraphs" in out
     row = Ledger(root).get("post")
@@ -151,6 +171,7 @@ def test_add_does_not_modify_the_source_file(root, html_file):
 
 # --- extract --------------------------------------------------------------
 
+
 def test_extract_rebuilds_text_for_rows_with_files(root, html_file, capsys):
     run(root, "add", str(html_file), "--id", "post", "--url", URL)
     (root / paths.TEXT / "post.json").unlink()
@@ -197,6 +218,7 @@ def test_extract_keeps_researcher_status(root, html_file):
 
 # --- links ----------------------------------------------------------------
 
+
 @pytest.fixture
 def populated(root, html_file, pdf_file):
     run(root, "add", str(html_file), "--id", "post", "--url", URL)
@@ -214,13 +236,17 @@ def test_links_json_lists_only_link_rows(populated, capsys):
     rows = links_json(populated, capsys)
     assert rows and all(r["link_kind"] for r in rows)
     assert {r["id"] for r in rows}.isdisjoint({"post", "doc"})
-    assert {"https://other.org/study", "https://other.org/report"} <= {r["doi_or_url"] for r in rows}
+    assert {"https://other.org/study", "https://other.org/report"} <= {
+        r["doi_or_url"] for r in rows
+    }
 
 
 def test_links_filter_kind(populated, capsys):
     rows = links_json(populated, capsys, "--kind", "download")
     assert [r["doi_or_url"] for r in rows] == ["https://example.org/files/data.xlsx"]
-    assert {r["link_kind"] for r in links_json(populated, capsys, "--kind", "external")} == {"external"}
+    assert {r["link_kind"] for r in links_json(populated, capsys, "--kind", "external")} == {
+        "external"
+    }
 
 
 def test_links_filter_host(populated, capsys):
@@ -240,12 +266,16 @@ def test_links_via_matches_whole_id_not_prefix(populated, capsys):
 
 
 def test_links_filter_status(populated, capsys):
-    assert len(links_json(populated, capsys, "--status", "candidate")) == len(links_json(populated, capsys))
+    assert len(links_json(populated, capsys, "--status", "candidate")) == len(
+        links_json(populated, capsys)
+    )
     assert links_json(populated, capsys, "--status", "out") == []
 
 
 def test_links_filters_combine(populated, capsys):
-    rows = links_json(populated, capsys, "--kind", "external", "--via", "post", "--host", "other.org")
+    rows = links_json(
+        populated, capsys, "--kind", "external", "--via", "post", "--host", "other.org"
+    )
     assert [r["doi_or_url"] for r in rows] == ["https://other.org/study"]
 
 
@@ -294,8 +324,10 @@ def test_unknown_subcommand_and_missing_subcommand_exit():
 
 # --- fetch: only screened-in sources, and only those with an address ----------
 
+
 def _ledger_with(root, **rows):
     from ti.tools.library.catalogue.ledger import Ledger
+
     led = Ledger(root)
     for id, (url, status) in rows.items():
         led.add(url, id=id, status=status)
@@ -303,7 +335,9 @@ def _ledger_with(root, **rows):
 
 
 def test_fetch_refuses_sources_not_screened_in(root, capsys, monkeypatch):
-    _ledger_with(root, cand=("https://example.org/c", "candidate"), gone=("https://example.org/o", "out"))
+    _ledger_with(
+        root, cand=("https://example.org/c", "candidate"), gone=("https://example.org/o", "out")
+    )
     monkeypatch.setattr(lit.Fetcher, "fetch", lambda *a, **k: pytest.fail("must not download"))
     lit.main(["--root", str(root), "fetch", "cand", "gone", "missing-id"])
     out = capsys.readouterr().out

@@ -52,19 +52,33 @@ NOT_TOPICS = ("archived",)
 def _study_of(name: str) -> str:
     """The study a folder under docs/ belongs to: `unfccc-delegates` and `unfccc-proceedings`
     are two parts of `unfccc`; `eia` is the one part of `eia`. The register is `layout.STUDY_PARTS`;
-    a folder not in it belongs to the study named before its first hyphen."""
+    a folder not in it is a study of its own, under its whole name, never part of another."""
     from ti import layout
 
     for study, parts in layout.STUDY_PARTS.items():
         if name in parts:
             return study
-    return name.split("-")[0]
+    return name
 
 
 PERSON_COLUMNS = {
-    "name", "full name", "full_name", "first name", "first_name", "last name", "last_name",
-    "surname", "given name", "given_name", "delegate", "delegate name", "delegate_name",
-    "person", "honorific", "functional title", "functional_title",
+    "name",
+    "full name",
+    "full_name",
+    "first name",
+    "first_name",
+    "last name",
+    "last_name",
+    "surname",
+    "given name",
+    "given_name",
+    "delegate",
+    "delegate name",
+    "delegate_name",
+    "person",
+    "honorific",
+    "functional title",
+    "functional_title",
 }
 
 

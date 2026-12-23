@@ -13,12 +13,13 @@ it was written. It records the commit and whether there were uncommitted changes
 were, and nothing about models, prompts or the look-ups behind a table (those are in each look-up record and
 in data/processed/lookup_runs.jsonl).
 """
+
 import csv
 import hashlib
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ti import layout
@@ -47,6 +48,7 @@ def rows(path: Path) -> int | None:
         return max(n - 1, 0)
     if suffix == ".parquet":
         import pyarrow.parquet as pq
+
         return pq.ParquetFile(path).metadata.num_rows
     return None
 
@@ -60,7 +62,9 @@ def _entry(path: Path, with_rows: bool = True) -> dict:
 
 def _git(root: Path, *args: str) -> str | None:
     try:
-        r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=20)
+        r = subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, text=True, timeout=20
+        )
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout.strip() if r.returncode == 0 else None
@@ -83,26 +87,37 @@ def codebook_version(path: Path = CODEBOOK) -> str | None:
 
 
 def output_files(tables: Path = TABLES, numbers: Path = NUMBERS) -> list[Path]:
-    files = [p for p in tables.glob("*") if p.is_file() and p.name != NAME] if tables.is_dir() else []
+    files = (
+        [p for p in tables.glob("*") if p.is_file() and p.name != NAME] if tables.is_dir() else []
+    )
     if numbers.is_file():
         files.append(numbers)
     return sorted(files, key=lambda p: (p.parent.name, p.name))
 
 
 def outputs(root: Path, tables: Path = TABLES, numbers: Path = NUMBERS) -> dict:
-    return {p.relative_to(root).as_posix(): _entry(p) for p in sorted(output_files(tables, numbers))}
+    return {
+        p.relative_to(root).as_posix(): _entry(p) for p in sorted(output_files(tables, numbers))
+    }
 
 
-def build(root: Path = layout.STUDY, inputs: list[Path] = (), tables: Path = TABLES,
-          numbers: Path = NUMBERS, codebook: Path = CODEBOOK) -> dict:
+def build(
+    root: Path = layout.STUDY,
+    inputs: tuple[Path, ...] | list[Path] = (),
+    tables: Path = TABLES,
+    numbers: Path = NUMBERS,
+    codebook: Path = CODEBOOK,
+) -> dict:
     inputs = sorted(Path(x) for x in inputs)
     if gone := [p for p in inputs if not p.is_file()]:
-        raise FileNotFoundError("declared input not found, manifest not written: "
-                                + ", ".join(_name(root, p) for p in gone))
+        raise FileNotFoundError(
+            "declared input not found, manifest not written: "
+            + ", ".join(_name(root, p) for p in gone)
+        )
     ins = {_name(root, p): _entry(p, with_rows=False) for p in inputs}
     return {
         "schema_version": SCHEMA,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "code_commit": code_state(root),
         "codebook_version": codebook_version(codebook),
         "inputs": ins,
@@ -129,7 +144,9 @@ def verify(root: Path = layout.STUDY, tables: Path = TABLES, numbers: Path = NUM
     """Plain-language differences between the stored manifest and the files now; empty means identical."""
     p = path_of(tables)
     if not p.is_file():
-        return [f"there is no manifest at {p.relative_to(root).as_posix() if p.is_relative_to(root) else p}"]
+        return [
+            f"there is no manifest at {p.relative_to(root).as_posix() if p.is_relative_to(root) else p}"
+        ]
     whole = json.loads(p.read_text(encoding="utf-8"))
     stored = whole.get("outputs", {})
     now = outputs(root, tables, numbers)
@@ -141,7 +158,9 @@ def verify(root: Path = layout.STUDY, tables: Path = TABLES, numbers: Path = NUM
         if not f.is_file():
             out.append(f"input {name}: missing (the manifest lists it, the file is gone)")
         elif (b := f.stat().st_size) != was["bytes"] or sha256(f) != was["sha256"]:
-            out.append(f"input {name}: changed since the tables were built (bytes {was['bytes']} -> {b})")
+            out.append(
+                f"input {name}: changed since the tables were built (bytes {was['bytes']} -> {b})"
+            )
     for name in sorted(stored.keys() | now.keys()):
         if name not in now:
             out.append(f"{name}: missing (the manifest lists it, the file is gone)")
@@ -149,7 +168,9 @@ def verify(root: Path = layout.STUDY, tables: Path = TABLES, numbers: Path = NUM
             out.append(f"{name}: new file, not in the manifest")
         elif stored[name]["sha256"] != now[name]["sha256"]:
             a, b = stored[name], now[name]
-            note = f"rows {a.get('rows')} -> {b.get('rows')}, " if "rows" in a or "rows" in b else ""
+            note = (
+                f"rows {a.get('rows')} -> {b.get('rows')}, " if "rows" in a or "rows" in b else ""
+            )
             out.append(f"{name}: changed ({note}bytes {a['bytes']} -> {b['bytes']})")
     return out
 
@@ -158,15 +179,23 @@ def _expand(root: Path, names: list[str]) -> list[Path]:
     out = []
     for n in names:
         p = root / n
-        out += sorted(f for f in p.rglob("*") if f.is_file()) if p.is_dir() else [p]   # a missing name stays: build refuses it
+        out += (
+            sorted(f for f in p.rglob("*") if f.is_file()) if p.is_dir() else [p]
+        )  # a missing name stays: build refuses it
     return out
 
 
 def main(argv: list[str], root: Path = layout.STUDY) -> int:
     import argparse
+
     ap = argparse.ArgumentParser(prog="ti.tools.manifest")
     ap.add_argument("command", choices=("write", "verify"))
-    ap.add_argument("--input", action="append", default=[], help="a file or folder the report reads, from the workspace root")
+    ap.add_argument(
+        "--input",
+        action="append",
+        default=[],
+        help="a file or folder the report reads, from the workspace root",
+    )
     a = ap.parse_args(argv)
     if a.command == "write":
         try:
@@ -175,17 +204,21 @@ def main(argv: list[str], root: Path = layout.STUDY) -> int:
             print(e)
             return 1
         p = write(m)
-        print(f"manifest written: {p.relative_to(root).as_posix()} ({len(m['outputs'])} files, "
-              f"{len(m['inputs'])} inputs, commit {m['code_commit']['hash']}"
-              f"{' dirty' if m['code_commit']['dirty'] else ''}, codebook {m['codebook_version']})")
+        print(
+            f"manifest written: {p.relative_to(root).as_posix()} ({len(m['outputs'])} files, "
+            f"{len(m['inputs'])} inputs, commit {m['code_commit']['hash']}"
+            f"{' dirty' if m['code_commit']['dirty'] else ''}, codebook {m['codebook_version']})"
+        )
         return 0
     if diffs := verify(root):
         print(f"{len(diffs)} difference(s) from the manifest:")
         print("\n".join(f"  {d}" for d in diffs))
         return 1
     m = json.loads(path_of().read_text(encoding="utf-8"))
-    print(f"{len(m['outputs'])} files and {len(m.get('inputs', {}))} inputs, identical to the manifest written {m['generated_at']} "
-          f"at commit {m['code_commit']['hash']}")
+    print(
+        f"{len(m['outputs'])} files and {len(m.get('inputs', {}))} inputs, identical to the manifest written {m['generated_at']} "
+        f"at commit {m['code_commit']['hash']}"
+    )
     return 0
 
 

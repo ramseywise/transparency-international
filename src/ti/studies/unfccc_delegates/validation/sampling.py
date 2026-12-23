@@ -76,9 +76,7 @@ def stratum_labels(df: pd.DataFrame, strata_cols: Sequence[str]) -> pd.Series:
     return df[cols].astype(str).agg("|".join, axis=1)
 
 
-def _allocate(
-    pop: np.ndarray, weight: np.ndarray, n_total: int, floor: int
-) -> np.ndarray:
+def _allocate(pop: np.ndarray, weight: np.ndarray, n_total: int, floor: int) -> np.ndarray:
     """Whole-number sample sizes: proportional to pop*weight, with a floor,
     capped at pop, summing to n_total."""
     k = len(pop)
@@ -90,8 +88,7 @@ def _allocate(
         )
     if n_total > pop.sum():
         raise ValueError(
-            f"n_total={n_total} is larger than the whole population "
-            f"({int(pop.sum())})"
+            f"n_total={n_total} is larger than the whole population ({int(pop.sum())})"
         )
     target = pop * weight
     fixed = np.zeros(k, dtype=bool)
@@ -212,8 +209,7 @@ def stratified_sample(
             key = _label(raw_key)
             if key not in counts.index:
                 raise ValueError(
-                    f"oversample key {raw_key!r} matches no stratum; "
-                    f"strata are {keys}"
+                    f"oversample key {raw_key!r} matches no stratum; strata are {keys}"
                 )
             if w <= 0:
                 raise ValueError("oversample weights must be positive")
@@ -249,9 +245,7 @@ def stratified_sample(
     return sample, allocation
 
 
-def expected_margin_of_error(
-    allocation: pd.DataFrame, conf: float = 0.95
-) -> pd.DataFrame:
+def expected_margin_of_error(allocation: pd.DataFrame, conf: float = 0.95) -> pd.DataFrame:
     """Margin of error to expect from a design, before any expert answers.
 
     Worst case: we assume the true proportion being estimated is 0.5 (the case

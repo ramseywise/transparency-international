@@ -14,7 +14,7 @@ def _passages_html(doc: dict) -> list[dict]:
         buf, first = [], None
         last = None
 
-        def flush():
+        def flush(buf, first, last, section=section):
             loc = f"para {first}" if first == last else f"paras {first}-{last}"
             out.append({"loc": loc, "section": section["heading"], "text": " ".join(buf)})
 
@@ -22,10 +22,10 @@ def _passages_html(doc: dict) -> list[dict]:
             buf.append(p["text"])
             first, last = first or p["n"], p["n"]
             if sum(len(t.split()) for t in buf) >= MIN_WORDS:
-                flush()
+                flush(buf, first, last)
                 buf, first = [], None
         if buf:
-            flush()
+            flush(buf, first, last)
     return out
 
 
@@ -36,7 +36,13 @@ def _passages_pdf(doc: dict) -> list[dict]:
         for block in page["blocks"]:
             words = block.split()
             while len(words) > MAX_WORDS:  # a very long block is cut
-                out.append({"loc": f"p.{page['page']}", "section": None, "text": " ".join(words[:MAX_WORDS])})
+                out.append(
+                    {
+                        "loc": f"p.{page['page']}",
+                        "section": None,
+                        "text": " ".join(words[:MAX_WORDS]),
+                    }
+                )
                 words = words[MAX_WORDS:]
             buf.append(" ".join(words))
             if sum(len(t.split()) for t in buf) >= MIN_WORDS:

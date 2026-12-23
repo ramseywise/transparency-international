@@ -14,7 +14,11 @@ from ti.tools.library.search import compare, index
 TEXTS = [
     ("s1", "p.1", "lobbying register disclosure rules for lobbyists " + "filler " * 8),
     ("s2", "p.2", "carbon budget emissions scenario temperature pathways " + "filler " * 8),
-    ("s3", "p.3", "accreditation of observer organisations at the climate conference " + "filler " * 8),
+    (
+        "s3",
+        "p.3",
+        "accreditation of observer organisations at the climate conference " + "filler " * 8,
+    ),
     ("s4", "p.4", "delegations badges party overflow registration " + "filler " * 8),
     ("s1", "p.5", "lobbying meetings transparency of contacts with officials " + "filler " * 8),
     ("s5", "p.6", "fossil fuel industry presence at negotiations " + "filler " * 8),
@@ -24,15 +28,22 @@ TEXTS = [
 def _fake_embed(texts):
     """A tiny deterministic 'meaning': counts of a few topic words, so meaning and keyword can disagree."""
     topics = ["lobbying", "carbon", "accreditation", "badges", "fossil", "transparency"]
-    v = np.array([[t.lower().count(w) + 0.1 * (i + 1) for i, w in enumerate(topics)] for t in texts], dtype=np.float32)
+    v = np.array(
+        [[t.lower().count(w) + 0.1 * (i + 1) for i, w in enumerate(topics)] for t in texts],
+        dtype=np.float32,
+    )
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
 @pytest.fixture
 def root(tmp_path, monkeypatch):
     monkeypatch.setattr(index, "_embed", _fake_embed)
-    df = pd.DataFrame([{"source_id": s, "loc": loc, "section": None, "text": t, "title": None, "chunk": i}
-                       for i, (s, loc, t) in enumerate(TEXTS)])
+    df = pd.DataFrame(
+        [
+            {"source_id": s, "loc": loc, "section": None, "text": t, "title": None, "chunk": i}
+            for i, (s, loc, t) in enumerate(TEXTS)
+        ]
+    )
     for made in (paths.PASSAGES, paths.VECTORS):
         (tmp_path / made).parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(tmp_path / paths.PASSAGES, index=False)
@@ -43,7 +54,11 @@ def root(tmp_path, monkeypatch):
 
 QUESTIONS = [
     {"q": "register of lobbyists", "source": "s1", "phrase": "lobbying register"},
-    {"q": "transparency of meetings with officials", "source": "s1", "phrase": "transparency of contacts"},
+    {
+        "q": "transparency of meetings with officials",
+        "source": "s1",
+        "phrase": "transparency of contacts",
+    },
     {"q": "who is accredited", "source": "s3", "phrase": "accreditation of observer"},
     {"q": "badges for delegations", "source": "s4", "phrase": "party overflow"},
     {"q": "an answer that is not there", "source": "s2", "phrase": "no such phrase"},
@@ -114,7 +129,9 @@ def test_split_modules_depend_one_way():
     only index (and compare, which reads index) pull the parts together."""
     parts = {"passages", "embedding", "keyword", "fusion", "store", "index", "compare", "chunks"}
     for pure in ("keyword", "fusion", "passages", "embedding", "store"):
-        assert not _imports(pure) & parts, f"{pure} imports another search module: {_imports(pure) & parts}"
+        assert not _imports(pure) & parts, (
+            f"{pure} imports another search module: {_imports(pure) & parts}"
+        )
     assert not _imports("fusion") & {"store", "embedding", "fastembed"}
     assert not _imports("keyword") & {"store", "embedding", "fastembed", "pandas"}
     assert {"keyword", "fusion", "store", "embedding"} <= _imports("index")
@@ -122,6 +139,19 @@ def test_split_modules_depend_one_way():
 
 
 def test_old_index_names_still_resolve():
-    for name in ("build", "search", "passages", "half_published", "EMBED_MODEL", "MIN_WORDS", "MAX_WORDS",
-                 "_embed", "_bm25", "_tokens", "_write_meta", "_sha256", "os"):
+    for name in (
+        "build",
+        "search",
+        "passages",
+        "half_published",
+        "EMBED_MODEL",
+        "MIN_WORDS",
+        "MAX_WORDS",
+        "_embed",
+        "_bm25",
+        "_tokens",
+        "_write_meta",
+        "_sha256",
+        "os",
+    ):
         assert hasattr(index, name), name

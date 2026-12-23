@@ -38,8 +38,14 @@ def test_unresolved_share_matches_numbers(tables):
     assert int(t["unresolved"].sum()) == nums["delegates_in_pairs_or_acronym_like"]
     assert int(t["named"].sum()) == nums["delegates_with_organisation"]
     assert int((t["unresolved"] > 0).sum()) == nums["delegations_with_pairs_or_acronym_like"]
-    assert round(100 * t["share"].max(), 1) == nums["highest_share_within_a_delegation_pairs_or_acronym_like_pct"]
-    assert round(100 * t["share"].median(), 1) == nums["median_share_within_a_delegation_pairs_or_acronym_like_pct"]
+    assert (
+        round(100 * t["share"].max(), 1)
+        == nums["highest_share_within_a_delegation_pairs_or_acronym_like_pct"]
+    )
+    assert (
+        round(100 * t["share"].median(), 1)
+        == nums["median_share_within_a_delegation_pairs_or_acronym_like_pct"]
+    )
 
 
 def test_organisation_size_covers_every_organisation(tables):

@@ -49,8 +49,11 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
     from ti.tools.library.catalogue.ledger import Ledger
 
     root = Path(root)
-    ids = {Path(r["text"]).stem: r["id"] for r in Ledger(root).rows
-           if r.get("status") in ("in", "read") and r.get("text")}
+    ids = {
+        Path(r["text"]).stem: r["id"]
+        for r in Ledger(root).rows
+        if r.get("status") in ("in", "read") and r.get("text")
+    }
     wanted = {f"{stem}.json" for stem in ids}
     ids = list(ids.values())
     files = sorted((root / paths.TEXT).glob("*.json"))
@@ -59,8 +62,10 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
         if f.name in wanted:
             rows += passages(json.loads(f.read_text()))
     if not rows:
-        raise SystemExit("Nothing to index: no source screened in has text in processed/text/. "
-                         "Run the crawl or extract step first.")
+        raise SystemExit(
+            "Nothing to index: no source screened in has text in processed/text/. "
+            "Run the crawl or extract step first."
+        )
     df = pd.DataFrame(rows)
     for made in (paths.PASSAGES, paths.VECTORS):
         (root / made).parent.mkdir(parents=True, exist_ok=True)
@@ -74,7 +79,9 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
         if embed:
             vecs = _embed(df["text"].tolist())
             if len(vecs) != len(df):
-                raise RuntimeError(f"{len(vecs)} vectors for {len(df)} passages; the index was not replaced.")
+                raise RuntimeError(
+                    f"{len(vecs)} vectors for {len(df)} passages; the index was not replaced."
+                )
             with open(new_vectors, "wb") as fh:
                 np.save(fh, vecs)
     except BaseException:
@@ -90,15 +97,23 @@ def build(root: Path | str = "literature", embed: bool = True) -> dict:
     else:
         (root / paths.VECTORS).unlink(missing_ok=True)
     os.replace(new_passages, root / paths.PASSAGES)
-    meta = {"built": date.today().isoformat(), "sources": int(df["source_id"].nunique()),
-            "passages": len(df), "embedding_model": EMBED_MODEL if embed else None,
-            "embedding_dimensions": int(vecs.shape[1]) if embed else None,
-            "passage_words": [MIN_WORDS, MAX_WORDS],
-            # what this pair of files is, for a later check by hand (not recomputed at each search)
-            "files": {m.name: _sha256(root / m) for m in (paths.PASSAGES, paths.VECTORS) if (root / m).exists()},
-            "text_files_not_screened_in": sum(f.name not in wanted for f in files),
-            # screened in, but the saved text gives no passage (an empty or script-only page)
-            "screened_in_without_passages": sorted(set(ids) - set(df["source_id"]))}
+    meta = {
+        "built": date.today().isoformat(),
+        "sources": int(df["source_id"].nunique()),
+        "passages": len(df),
+        "embedding_model": EMBED_MODEL if embed else None,
+        "embedding_dimensions": int(vecs.shape[1]) if embed else None,
+        "passage_words": [MIN_WORDS, MAX_WORDS],
+        # what this pair of files is, for a later check by hand (not recomputed at each search)
+        "files": {
+            m.name: _sha256(root / m)
+            for m in (paths.PASSAGES, paths.VECTORS)
+            if (root / m).exists()
+        },
+        "text_files_not_screened_in": sum(f.name not in wanted for f in files),
+        # screened in, but the saved text gives no passage (an empty or script-only page)
+        "screened_in_without_passages": sorted(set(ids) - set(df["source_id"])),
+    }
     _write_meta(root, meta)
     return meta
 
@@ -110,9 +125,11 @@ def scored(query: str, root: Path | str = "literature") -> pd.DataFrame:
     if not (root / paths.PASSAGES).exists():
         raise SystemExit("No index yet. Run: uv run python -m ti.tools.library index")
     if half_published(root):
-        raise SystemExit("The index is out of step: the last build stopped while replacing its files, so the "
-                         "passages and vectors may not belong together. "
-                         "Rebuild it: uv run python -m ti.tools.library index")
+        raise SystemExit(
+            "The index is out of step: the last build stopped while replacing its files, so the "
+            "passages and vectors may not belong together. "
+            "Rebuild it: uv run python -m ti.tools.library index"
+        )
     df = pd.read_parquet(root / paths.PASSAGES)
     kw = _bm25(query, [_tokens(t) for t in df["text"]])
     score_lists = [kw]
@@ -121,8 +138,10 @@ def scored(query: str, root: Path | str = "literature") -> pd.DataFrame:
     if vec_path.exists():
         vectors = np.load(vec_path)
         if len(vectors) != len(df):
-            raise SystemExit(f"The index is out of step: {len(df)} passages but {len(vectors)} vectors. "
-                             "Rebuild it: uv run python -m ti.tools.library index")
+            raise SystemExit(
+                f"The index is out of step: {len(df)} passages but {len(vectors)} vectors. "
+                "Rebuild it: uv run python -m ti.tools.library index"
+            )
         sem = vectors @ _embed([query])[0]
         score_lists.append(sem)
     # Reciprocal rank fusion: a passage ranked well by either method rises.
@@ -132,7 +151,9 @@ def scored(query: str, root: Path | str = "literature") -> pd.DataFrame:
     return df
 
 
-def search(query: str, root: Path | str = "literature", k: int = 8, source: str | None = None) -> list[dict]:
+def search(
+    query: str, root: Path | str = "literature", k: int = 8, source: str | None = None
+) -> list[dict]:
     df = scored(query, root)
     if source:
         df = df[df["source_id"] == source]

@@ -38,15 +38,25 @@ from ti.studies.unfccc_delegates.prepare.clean import _HONORIFICS, ascii_fold
 
 PARTICIPANTS = Path("data/raw/unfcc-full-2026.csv")
 ADMITTED = tables.ADMITTED
-BANKS = Path("data/literature/unfccc-literature/processed/tables/bankingonclimatechaos-sector-tables-2026.csv")
+BANKS = Path(
+    "data/literature/unfccc-literature/processed/tables/bankingonclimatechaos-sector-tables-2026.csv"
+)
 OUT = tables.WITH_REFERENCES
 OUT_BANKS = Path("data/processed/bank_matches.csv")
 OUT_STATS = Path("data/processed/badges_match_stats.json")
 
 NGO_SHEET = "Non-governmental organizations"
 KEEP = [
-    "sheet", "Nominated by", "Name", "Functional title", "Department", "Home organization",
-    "Relation", "Type of home organization", "Funding source", "Type of funding source",
+    "sheet",
+    "Nominated by",
+    "Name",
+    "Functional title",
+    "Department",
+    "Home organization",
+    "Relation",
+    "Type of home organization",
+    "Funding source",
+    "Type of funding source",
 ]
 
 # Search terms for each bank in the league tables, written by the assistant on 2026-11-25 for
@@ -89,7 +99,14 @@ BANK_TERMS = {
     "Industrial Bank Company": ["^industrial bank co", "china industrial bank"],
     "Industrial and Commercial Bank of China": ["industrial and commercial bank of china", "icbc"],
     "Intesa Sanpaolo": ["intesa sanpaolo"],
-    "JPMorgan Chase": ["jpmorgan chase", "jp morgan chase", "j p morgan chase", "jpmorgan", "jp morgan", "j p morgan"],
+    "JPMorgan Chase": [
+        "jpmorgan chase",
+        "jp morgan chase",
+        "j p morgan chase",
+        "jpmorgan",
+        "jp morgan",
+        "j p morgan",
+    ],
     "KB Financial Group": ["kb financial", "kookmin bank"],
     "La Banque Postale": ["la banque postale", "^banque postale"],
     "La Caixa Group": ["la caixa", "caixabank"],
@@ -140,8 +157,27 @@ UNCONFIRMED = "possible related entity, no source yet (confirm or reject)"
 
 # Words that may stand beside a bank's name without making it a different organisation.
 _GENERIC = {
-    "the", "bank", "banking", "group", "groep", "groupe", "holding", "holdings", "financial",
-    "plc", "ag", "sa", "nv", "ltd", "limited", "inc", "co", "corp", "corporation", "as", "dac",
+    "the",
+    "bank",
+    "banking",
+    "group",
+    "groep",
+    "groupe",
+    "holding",
+    "holdings",
+    "financial",
+    "plc",
+    "ag",
+    "sa",
+    "nv",
+    "ltd",
+    "limited",
+    "inc",
+    "co",
+    "corp",
+    "corporation",
+    "as",
+    "dac",
 }
 
 
@@ -236,14 +272,29 @@ def match_admitted(delegates: pd.DataFrame, admitted: pd.DataFrame) -> pd.DataFr
             org_rows[nominator] = (by_short[org_key(nominator)], "name ignoring brackets")
     # 2. where the name finds nothing: a delegate who is the contact person of exactly one admitted NGO
     for nominator, group in ngo[~ngo["Nominated by"].isin(org_rows)].groupby("Nominated by"):
-        found = {i for idx in group.index for i in by_contact.get(names[idx], []) if len(by_contact[names[idx]]) == 1}
+        found = {
+            i
+            for idx in group.index
+            for i in by_contact.get(names[idx], [])
+            if len(by_contact[names[idx]]) == 1
+        }
         if len(found) == 1:
             org_rows[nominator] = (list(found), "contact person")
 
-    out = pd.DataFrame("", index=delegates.index, columns=[
-        "admitted_match", "admitted_official_name", "admitted_constituency", "admitted_city",
-        "admitted_country", "admitted_website", "admitted_rows_with_this_name", "is_contact_person",
-    ])
+    out = pd.DataFrame(
+        "",
+        index=delegates.index,
+        columns=[
+            "admitted_match",
+            "admitted_official_name",
+            "admitted_constituency",
+            "admitted_city",
+            "admitted_country",
+            "admitted_website",
+            "admitted_rows_with_this_name",
+            "is_contact_person",
+        ],
+    )
     for idx, nominator in ngo["Nominated by"].items():
         if nominator not in org_rows:
             out.at[idx, "admitted_match"] = "none"
@@ -252,8 +303,14 @@ def match_admitted(delegates: pd.DataFrame, admitted: pd.DataFrame) -> pd.DataFr
         is_contact = [i for i in rows if same_person(names[idx], contact[i])]
         row = admitted.iloc[(is_contact or rows)[0]]
         out.loc[idx] = [
-            how, row["official_name"], row["constituency"], row["city"], row["country"],
-            row["website"], str(len(rows)), "yes" if is_contact else "no",
+            how,
+            row["official_name"],
+            row["constituency"],
+            row["city"],
+            row["country"],
+            row["website"],
+            str(len(rows)),
+            "yes" if is_contact else "no",
         ]
     return out
 
@@ -268,23 +325,42 @@ def main() -> int:
         return 1
 
     merged = pd.concat([delegates, match_admitted(delegates, admitted)], axis=1)
-    for column, prefix in (("Home organization", "bank_in_home_org"), ("Nominated by", "bank_in_nominator")):
+    for column, prefix in (
+        ("Home organization", "bank_in_home_org"),
+        ("Nominated by", "bank_in_nominator"),
+    ):
         found = {v: find_bank_kind(v) for v in merged[column].dropna().unique()}
         for n, suffix in enumerate(("", "_term", "_kind")):
-            merged[prefix + suffix] = merged[column].map(lambda v, n=n: found.get(v, ("", "", ""))[n])
+            merged[prefix + suffix] = merged[column].map(
+                lambda v, n=n, found=found: found.get(v, ("", "", ""))[n]
+            )
     merged.to_csv(OUT, index=False, encoding="utf-8")
 
     parts = []
-    for column, prefix in (("Home organization", "bank_in_home_org"), ("Nominated by", "bank_in_nominator")):
+    for column, prefix in (
+        ("Home organization", "bank_in_home_org"),
+        ("Nominated by", "bank_in_nominator"),
+    ):
         hit = merged[merged[prefix] != ""]
         keys = [prefix, prefix + "_kind", prefix + "_term", column, "sheet"]
         part = hit.groupby(keys).size().reset_index(name="n_badges")
-        part.columns = ["bank", "match_kind", "matched_term", "organisation_as_written", "sheet", "n_badges"]
+        part.columns = [
+            "bank",
+            "match_kind",
+            "matched_term",
+            "organisation_as_written",
+            "sheet",
+            "n_badges",
+        ]
         part.insert(3, "found_in", column)
         parts.append(part)
-    banks = pd.concat(parts).sort_values(["bank", "match_kind", "found_in", "organisation_as_written", "sheet"])
+    banks = pd.concat(parts).sort_values(
+        ["bank", "match_kind", "found_in", "organisation_as_written", "sheet"]
+    )
     # the figures that make the link visible: financing of oil and gas expansion, 2021 to 2025
-    league = pd.read_csv(BANKS).pivot(index="bank", columns="sector", values="usd_bn_total_2021_2025")
+    league = pd.read_csv(BANKS).pivot(
+        index="bank", columns="sector", values="usd_bn_total_2021_2025"
+    )
     league.columns = [f"usd_bn_2021_2025_{c}" for c in league.columns]
     banks = banks.merge(league.reset_index(), on="bank", how="left")
     banks["figures_source_id"] = "bankingonclimatechaos-sector-tables-2026"
@@ -300,12 +376,22 @@ def main() -> int:
         "ngo_sheet_nominating_organisations": len(orgs),
         "nominating_organisations_by_match": orgs["admitted_match"].value_counts().to_dict(),
         "ngo_sheet_badges_by_match": ngo["admitted_match"].value_counts().to_dict(),
-        "ngo_sheet_badges_by_constituency": ngo["admitted_constituency"].replace("", "no match").value_counts().to_dict(),
-        "ngo_sheet_badges_held_by_the_contact_person": int((ngo["is_contact_person"] == "yes").sum()),
-        "nominators_matching_a_name_used_by_two_admitted_rows": int((orgs["admitted_rows_with_this_name"] == "2").sum()),
+        "ngo_sheet_badges_by_constituency": ngo["admitted_constituency"]
+        .replace("", "no match")
+        .value_counts()
+        .to_dict(),
+        "ngo_sheet_badges_held_by_the_contact_person": int(
+            (ngo["is_contact_person"] == "yes").sum()
+        ),
+        "nominators_matching_a_name_used_by_two_admitted_rows": int(
+            (orgs["admitted_rows_with_this_name"] == "2").sum()
+        ),
         "badges_with_a_bank_name": int(any_bank.sum()),
         "badges_by_kind_of_bank_match_in_home_organisation": merged.loc[
-            merged["bank_in_home_org"] != "", "bank_in_home_org_kind"].value_counts().to_dict(),
+            merged["bank_in_home_org"] != "", "bank_in_home_org_kind"
+        ]
+        .value_counts()
+        .to_dict(),
         "banks_found_by_kind_of_match": banks.groupby("match_kind")["bank"].nunique().to_dict(),
         "banks_found": int(banks["bank"].nunique()),
         "badges_with_a_bank_name_by_sheet": merged[any_bank]["sheet"].value_counts().to_dict(),

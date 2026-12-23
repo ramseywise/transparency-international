@@ -100,16 +100,25 @@ def write_index(root: Path, out: Path, licences: dict[str, str], counter: list[i
     if not vectors:
         (out / paths.VECTORS).unlink(missing_ok=True)
     kept = sorted(set(part["source_id"]))
-    public_meta = {"built": meta.get("built"), "sources": len(kept), "passages": len(part),
-                   "embedding_model": meta.get("embedding_model") if vectors else None,
-                   "embedding_dimensions": meta.get("embedding_dimensions") if vectors else None,
-                   "passage_words": meta.get("passage_words"),
-                   "subset": "sources with an open licence on file; the full index is not published",
-                   "sources_in_full_index": int(df["source_id"].nunique()), "passages_in_full_index": len(df),
-                   "licences": {s: licences[s] for s in kept}}
+    public_meta = {
+        "built": meta.get("built"),
+        "sources": len(kept),
+        "passages": len(part),
+        "embedding_model": meta.get("embedding_model") if vectors else None,
+        "embedding_dimensions": meta.get("embedding_dimensions") if vectors else None,
+        "passage_words": meta.get("passage_words"),
+        "subset": "sources with an open licence on file; the full index is not published",
+        "sources_in_full_index": int(df["source_id"].nunique()),
+        "passages_in_full_index": len(df),
+        "licences": {s: licences[s] for s in kept},
+    }
     (out / paths.INDEX_META).write_text(json.dumps(public_meta, indent=1), encoding="utf-8")
-    return {"index_sources": len(kept), "index_passages": len(part), "index_vectors": vectors,
-            "index_sources_left_out": int(df["source_id"].nunique()) - len(kept)}
+    return {
+        "index_sources": len(kept),
+        "index_passages": len(part),
+        "index_vectors": vectors,
+        "index_sources_left_out": int(df["source_id"].nunique()) - len(kept),
+    }
 
 
 def public_dir(root: Path) -> Path:
@@ -129,7 +138,10 @@ def write(root: Path | str, out: Path | str | None = None) -> dict:
     n = 0
     statuses: dict[str, int] = {}
     licences: dict[str, str] = {}
-    with ledger.open(encoding="utf-8") as src, (out / "ledger.jsonl").open("w", encoding="utf-8") as dst:
+    with (
+        ledger.open(encoding="utf-8") as src,
+        (out / "ledger.jsonl").open("w", encoding="utf-8") as dst,
+    ):
         for line in src:
             if not line.strip():
                 continue
@@ -156,8 +168,9 @@ def write(root: Path | str, out: Path | str | None = None) -> dict:
 
     catalogue = root / paths.CATALOGUE
     if catalogue.is_file():
-        (out / "catalogue.md").write_text(scrub(catalogue.read_text(encoding="utf-8"), emails),
-                                          encoding="utf-8")
+        (out / "catalogue.md").write_text(
+            scrub(catalogue.read_text(encoding="utf-8"), emails), encoding="utf-8"
+        )
     counts["catalogue"] = catalogue.is_file()
 
     counts.update(write_index(root, out, licences, emails))
@@ -165,6 +178,7 @@ def write(root: Path | str, out: Path | str | None = None) -> dict:
     counts["home_folders_shortened"] = emails[1]
     counts["fields_dropped"] = sorted(DROPPED)
     counts["ledger_mb"] = round((out / "ledger.jsonl").stat().st_size / 1e6, 1)
-    (out / "summary.json").write_text(json.dumps({k: v for k, v in counts.items() if k != "out"}, indent=1),
-                                      encoding="utf-8")
+    (out / "summary.json").write_text(
+        json.dumps({k: v for k, v in counts.items() if k != "out"}, indent=1), encoding="utf-8"
+    )
     return counts

@@ -84,27 +84,53 @@ def test_html_saved_under_pages_and_logged(make, tmp_path):
 
 
 def test_pdf_saved_under_pdfs(make, tmp_path):
-    f = make(Site({"/r.pdf": httpx.Response(200, content=PDF, headers={"content-type": "application/pdf"})}))
+    f = make(
+        Site(
+            {
+                "/r.pdf": httpx.Response(
+                    200, content=PDF, headers={"content-type": "application/pdf"}
+                )
+            }
+        )
+    )
     rec = f.fetch("https://example.org/r.pdf", "r-1")
     assert rec.ok and rec.kind == "pdf"
     assert (tmp_path / paths.PDFS / "r-1.pdf").read_bytes() == PDF
 
 
 def test_pdf_recognised_by_magic_bytes_despite_wrong_content_type(make, tmp_path):
-    f = make(Site({"/r": httpx.Response(200, content=PDF, headers={"content-type": "application/octet-stream"})}))
+    f = make(
+        Site(
+            {
+                "/r": httpx.Response(
+                    200, content=PDF, headers={"content-type": "application/octet-stream"}
+                )
+            }
+        )
+    )
     rec = f.fetch("https://example.org/r", "r-2")
     assert rec.ok and rec.kind == "pdf" and (tmp_path / paths.PDFS / "r-2.pdf").exists()
 
 
 def test_html_recognised_by_sniffing_when_content_type_missing(make, tmp_path):
-    f = make(Site({"/h": httpx.Response(200, content=HTML, headers={"content-type": "application/octet-stream"})}))
+    f = make(
+        Site(
+            {
+                "/h": httpx.Response(
+                    200, content=HTML, headers={"content-type": "application/octet-stream"}
+                )
+            }
+        )
+    )
     rec = f.fetch("https://example.org/h", "h-1")
     assert rec.ok and rec.kind == "html"
 
 
 @pytest.mark.parametrize("status", [404, 500, 403, 429])
 def test_non_200_fails_and_is_logged_without_file(make, tmp_path, status):
-    f = make(Site({"/x": httpx.Response(status, content=b"nope", headers={"content-type": "text/html"})}))
+    f = make(
+        Site({"/x": httpx.Response(status, content=b"nope", headers={"content-type": "text/html"})})
+    )
     rec = f.fetch("https://example.org/x", "x-1")
     assert not rec.ok and rec.status == status and rec.note == f"HTTP {status}"
     assert rec.path is None
@@ -178,7 +204,15 @@ def test_connection_error_is_a_logged_failure(make):
 
 def test_oversized_response_rejected(make, monkeypatch, tmp_path):
     monkeypatch.setattr(fetch_mod, "MAX_BYTES", 50)
-    f = make(Site({"/big": httpx.Response(200, content=b"<html>" + b"x" * 100, headers={"content-type": "text/html"})}))
+    f = make(
+        Site(
+            {
+                "/big": httpx.Response(
+                    200, content=b"<html>" + b"x" * 100, headers={"content-type": "text/html"}
+                )
+            }
+        )
+    )
     rec = f.fetch("https://example.org/big", "big")
     assert not rec.ok and rec.note == "file larger than 60 MB" and rec.status == 200
     assert not (tmp_path / paths.PAGES).exists()
@@ -190,7 +224,15 @@ def test_body_exactly_at_limit_is_accepted(make, monkeypatch):
 
 
 def test_unsupported_content_type(make, tmp_path):
-    f = make(Site({"/i.png": httpx.Response(200, content=b"\x89PNG\r\n", headers={"content-type": "image/png"})}))
+    f = make(
+        Site(
+            {
+                "/i.png": httpx.Response(
+                    200, content=b"\x89PNG\r\n", headers={"content-type": "image/png"}
+                )
+            }
+        )
+    )
     rec = f.fetch("https://example.org/i.png", "img")
     assert not rec.ok and rec.note == "unsupported content type image/png" and rec.status == 200
     assert not (tmp_path / paths.PAGES).exists() and not (tmp_path / paths.PDFS).exists()
@@ -203,10 +245,14 @@ def test_unsupported_json_without_content_type(make):
 
 
 def test_redirect_followed_and_final_url_recorded(make, tmp_path):
-    site = Site({
-        "/old": httpx.Response(301, headers={"location": "https://example.org/new?token=SECRET&id=1"}),
-        "/new": html_resp(),
-    })
+    site = Site(
+        {
+            "/old": httpx.Response(
+                301, headers={"location": "https://example.org/new?token=SECRET&id=1"}
+            ),
+            "/new": html_resp(),
+        }
+    )
     f = make(site)
     rec = f.fetch("https://example.org/old", "r")
     assert rec.ok
@@ -281,6 +327,7 @@ def test_user_agent_sent(make):
 
 # --- delay between requests ---------------------------------------------
 
+
 def test_delay_requested_between_requests_to_same_host(make, sleeps):
     f = make(Site({"/a": html_resp(), "/b": html_resp()}), delay=2.0)
     f.fetch("https://example.org/a", "a")
@@ -324,11 +371,24 @@ def test_failure_records_have_all_log_fields(make):
     f = make(Site({"/a": httpx.Response(404)}))
     f.fetch("https://example.org/a", "a")
     rec = log_lines(f)[0]
-    assert set(rec) == {"id", "url", "final_url", "status", "kind", "content_type", "path",
-                        "sha256", "bytes", "retrieved", "note", "duplicate_of"}
+    assert set(rec) == {
+        "id",
+        "url",
+        "final_url",
+        "status",
+        "kind",
+        "content_type",
+        "path",
+        "sha256",
+        "bytes",
+        "retrieved",
+        "note",
+        "duplicate_of",
+    }
 
 
 # --- "do we already hold this?" checks ---------------------------------------
+
 
 def test_match_key_ignores_scheme_www_and_trailing_slash():
     k = fetch_mod.match_key
@@ -351,10 +411,12 @@ def test_same_address_under_another_id_is_not_requested(make):
 
 
 def test_redirect_to_a_held_document_is_not_stored_twice(make, tmp_path):
-    site = Site({
-        "/a": html_resp(),
-        "/old": httpx.Response(301, headers={"location": "https://example.org/a"}),
-    })
+    site = Site(
+        {
+            "/a": html_resp(),
+            "/old": httpx.Response(301, headers={"location": "https://example.org/a"}),
+        }
+    )
     f = make(site)
     f.fetch("https://example.org/a", "a")
     got = f.fetch("https://example.org/old", "old")
@@ -363,8 +425,14 @@ def test_redirect_to_a_held_document_is_not_stored_twice(make, tmp_path):
 
 
 def test_identical_bytes_at_a_different_address_are_not_stored_twice(make, tmp_path):
-    site = Site({"/a.pdf": httpx.Response(200, content=PDF, headers={"content-type": "application/pdf"}),
-                 "/mirror.pdf": httpx.Response(200, content=PDF, headers={"content-type": "application/pdf"})})
+    site = Site(
+        {
+            "/a.pdf": httpx.Response(200, content=PDF, headers={"content-type": "application/pdf"}),
+            "/mirror.pdf": httpx.Response(
+                200, content=PDF, headers={"content-type": "application/pdf"}
+            ),
+        }
+    )
     f = make(site)
     f.fetch("https://example.org/a.pdf", "a")
     got = f.fetch("https://example.org/mirror.pdf", "m")

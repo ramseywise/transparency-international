@@ -17,14 +17,20 @@ def _html_doc(id_="d1", sections=None):
 
 
 def test_passages_html_groups_paragraphs_and_keeps_section_and_ids():
-    doc = _html_doc(sections=[
-        {"heading": None, "level": 0, "paragraphs": [{"n": 1, "text": _words("a", 70)}]},
-        {"heading": "Methods", "level": 2, "paragraphs": [
-            {"n": 2, "text": _words("b", 40)},
-            {"n": 3, "text": _words("c", 40)},
-            {"n": 4, "text": _words("d", 8)},
-        ]},
-    ])
+    doc = _html_doc(
+        sections=[
+            {"heading": None, "level": 0, "paragraphs": [{"n": 1, "text": _words("a", 70)}]},
+            {
+                "heading": "Methods",
+                "level": 2,
+                "paragraphs": [
+                    {"n": 2, "text": _words("b", 40)},
+                    {"n": 3, "text": _words("c", 40)},
+                    {"n": 4, "text": _words("d", 8)},
+                ],
+            },
+        ]
+    )
     out = passages(doc)
     assert [p["loc"] for p in out] == ["para 1", "paras 2-3", "para 4"]
     assert [p["section"] for p in out] == [None, "Methods", "Methods"]
@@ -33,15 +39,22 @@ def test_passages_html_groups_paragraphs_and_keeps_section_and_ids():
 
 
 def test_passages_drop_tiny_fragments():
-    doc = _html_doc(sections=[{"heading": "H", "level": 2, "paragraphs": [{"n": 1, "text": "too short"}]}])
+    doc = _html_doc(
+        sections=[{"heading": "H", "level": 2, "paragraphs": [{"n": 1, "text": "too short"}]}]
+    )
     assert passages(doc) == []
 
 
 def test_passages_pdf_cuts_long_block_and_keeps_page_loc():
-    doc = {"id": "p1", "kind": "pdf", "title": None, "pages": [
-        {"page": 1, "blocks": [_words("w", 250)]},
-        {"page": 2, "blocks": ["one two three four five six", "short", _words("x", 70)]},
-    ]}
+    doc = {
+        "id": "p1",
+        "kind": "pdf",
+        "title": None,
+        "pages": [
+            {"page": 1, "blocks": [_words("w", 250)]},
+            {"page": 2, "blocks": ["one two three four five six", "short", _words("x", 70)]},
+        ],
+    }
     out = passages(doc)
     assert all(p["source_id"] == "p1" for p in out)
     page1 = [p for p in out if p["loc"] == "p.1"]
@@ -64,13 +77,46 @@ def _write_text(root, doc, status="in"):
 
 @pytest.fixture
 def root(tmp_path):
-    _write_text(tmp_path, _html_doc("lobby", [{"heading": "Rules", "level": 2, "paragraphs": [
-        {"n": 1, "text": "Lobbying disclosure rules for climate policy require public registers of meetings."},
-    ]}]))
-    _write_text(tmp_path, _html_doc("sport", [{"heading": None, "level": 0, "paragraphs": [
-        {"n": 1, "text": "Football results from the weekend league matches were announced today."},
-        {"n": 2, "text": "The climate was warm during the football match on Sunday afternoon."},
-    ]}]))
+    _write_text(
+        tmp_path,
+        _html_doc(
+            "lobby",
+            [
+                {
+                    "heading": "Rules",
+                    "level": 2,
+                    "paragraphs": [
+                        {
+                            "n": 1,
+                            "text": "Lobbying disclosure rules for climate policy require public registers of meetings.",
+                        },
+                    ],
+                }
+            ],
+        ),
+    )
+    _write_text(
+        tmp_path,
+        _html_doc(
+            "sport",
+            [
+                {
+                    "heading": None,
+                    "level": 0,
+                    "paragraphs": [
+                        {
+                            "n": 1,
+                            "text": "Football results from the weekend league matches were announced today.",
+                        },
+                        {
+                            "n": 2,
+                            "text": "The climate was warm during the football match on Sunday afternoon.",
+                        },
+                    ],
+                }
+            ],
+        ),
+    )
     return tmp_path
 
 
@@ -104,16 +150,37 @@ def test_search_source_filter_and_k(root):
 
 
 def test_build_indexes_only_sources_screened_in(root):
-    _write_text(root, _html_doc("dropped", [{"heading": None, "level": 0, "paragraphs": [
-        {"n": 1, "text": "Lobbying registers were screened out of this study for being off topic entirely."},
-    ]}]), status="out")
+    _write_text(
+        root,
+        _html_doc(
+            "dropped",
+            [
+                {
+                    "heading": None,
+                    "level": 0,
+                    "paragraphs": [
+                        {
+                            "n": 1,
+                            "text": "Lobbying registers were screened out of this study for being off topic entirely.",
+                        },
+                    ],
+                }
+            ],
+        ),
+        status="out",
+    )
     meta = build(root, embed=False)
     assert meta["sources"] == 2 and meta["text_files_not_screened_in"] == 1
     assert meta["screened_in_without_passages"] == []
 
 
 def test_build_names_sources_screened_in_whose_text_gives_no_passage(root):
-    _write_text(root, _html_doc("shell", [{"heading": None, "level": 0, "paragraphs": [{"n": 1, "text": "Loading"}]}]))
+    _write_text(
+        root,
+        _html_doc(
+            "shell", [{"heading": None, "level": 0, "paragraphs": [{"n": 1, "text": "Loading"}]}]
+        ),
+    )
     assert build(root, embed=False)["screened_in_without_passages"] == ["shell"]
     assert "dropped" not in {h["source_id"] for h in search("lobbying registers", root, k=10)}
 
@@ -143,9 +210,24 @@ def test_build_that_fails_while_embedding_leaves_the_old_index_whole(root, monke
     monkeypatch.setattr(index, "_embed", lambda texts: np.ones((len(texts), 3), dtype=np.float32))
     build(root, embed=True)
     before = ((root / paths.PASSAGES).read_bytes(), (root / paths.VECTORS).read_bytes())
-    _write_text(root, _html_doc("new", [{"heading": None, "level": 0, "paragraphs": [
-        {"n": 1, "text": "A third source about registers of lobbyists that arrives before the next build."},
-    ]}]))
+    _write_text(
+        root,
+        _html_doc(
+            "new",
+            [
+                {
+                    "heading": None,
+                    "level": 0,
+                    "paragraphs": [
+                        {
+                            "n": 1,
+                            "text": "A third source about registers of lobbyists that arrives before the next build.",
+                        },
+                    ],
+                }
+            ],
+        ),
+    )
 
     def stops(texts):
         raise RuntimeError("the embedding step stopped")
@@ -192,11 +274,14 @@ def test_build_that_stops_between_the_two_moves_is_refused_by_search(root, monke
     with pytest.raises(OSError):
         build(root, embed=True)
     monkeypatch.setattr(index.os, "replace", real)
-    assert (root / paths.PASSAGES).read_bytes() == old_passages          # old passages, new vectors
+    assert (root / paths.PASSAGES).read_bytes() == old_passages  # old passages, new vectors
     assert index.half_published(root)
     with pytest.raises(SystemExit, match="stopped while replacing"):
         search("lobbying", root)
-    meta = build(root, embed=True)                                       # a full rebuild clears it
+    meta = build(root, embed=True)  # a full rebuild clears it
     assert not index.half_published(root) and search("lobbying", root)
-    assert set(meta["files"]) == {"passages.parquet", "vectors.npy"} and meta["embedding_dimensions"] == 3
+    assert (
+        set(meta["files"]) == {"passages.parquet", "vectors.npy"}
+        and meta["embedding_dimensions"] == 3
+    )
     assert json.loads((root / paths.INDEX_META).read_text())["passage_words"] == [60, 220]

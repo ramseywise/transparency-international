@@ -17,7 +17,9 @@ from ti.server import server
 from ti.server import workspace as ws
 
 REPO = layout.STUDY
-QUESTIONS = json.loads((REPO / "tests" / "fixtures" / "demo-questions.json").read_text())["questions"]
+QUESTIONS = json.loads((REPO / "tests" / "fixtures" / "demo-questions.json").read_text())[
+    "questions"
+]
 KINDS = {"answerable", "partial", "not recorded", "restricted", "research required"}
 CHECKS = [(q["id"], i, c) for q in QUESTIONS for i, c in enumerate(q["checks"], 1)]
 

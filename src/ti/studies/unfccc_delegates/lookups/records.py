@@ -4,6 +4,7 @@ organisation table.
 A result whose quote is not on the page is kept in the record and never used. Nor is one held for a
 person's review (data/processed/one-pass/held_for_review.json: key -> "all" or "fossil").
 """
+
 from __future__ import annotations
 
 import json
@@ -20,7 +21,7 @@ from ti.tools.web import records as store
 from ti.tools.web.pages import ON_PAGE
 
 RECORDS = tables.ONE_PASS_RECORDS
-PAGES = page_cache.PAGES      # the study-wide cache; one-pass/pages was merged into it
+PAGES = page_cache.PAGES  # the study-wide cache; one-pass/pages was merged into it
 
 
 def check(rec: dict, client, cache: Path | None = PAGES) -> str:
@@ -28,15 +29,32 @@ def check(rec: dict, client, cache: Path | None = PAGES) -> str:
     return web.check(rec["url"], rec["quote"], client, cache)
 
 
-def save(row: dict, reply: dict, model: str, codebook: str, client, records: Path = RECORDS,
-         cache: Path | None = PAGES, date: str | None = None,
-         client_name: str = "Claude Code") -> dict:
+def save(
+    row: dict,
+    reply: dict,
+    model: str,
+    codebook: str,
+    client,
+    records: Path = RECORDS,
+    cache: Path | None = PAGES,
+    date: str | None = None,
+    client_name: str = "Claude Code",
+) -> dict:
     from ti.tools.web import pages
+
     rec = clean(reply)
-    out = {"key": row["key"], "delegation": row["delegation"],
-           "organisation": row["organisation"], **rec, "check": check(rec, client, cache),
-           "model": model, "client": client_name, "codebook_version": codebook,
-           "date": date or pages.today(), "expert_checked": "no"}
+    out = {
+        "key": row["key"],
+        "delegation": row["delegation"],
+        "organisation": row["organisation"],
+        **rec,
+        "check": check(rec, client, cache),
+        "model": model,
+        "client": client_name,
+        "codebook_version": codebook,
+        "date": date or pages.today(),
+        "expert_checked": "no",
+    }
     return store.write(records, row["key"], out)
 
 
@@ -62,10 +80,37 @@ def resting_on(url: str, records: Path = RECORDS) -> list[str]:
     return sorted(k for k, r in typed(records).items() if r.proposed.url == url and r.used())
 
 
+def behind(column: str, value: str, working: Path | None = None, records: Path = RECORDS) -> dict:
+    """From a finding back to its records: the organisations the final list labels `value` in
+    `column` (for example fossil_tier, "tier 1"), and the look-up records in use for them.
+
+    Organisation level only: counts and keys, no names. A label can also rest on a rule or a
+    published list and need no look-up, so `without_record` is not a fault; the row's basis and
+    source columns say which. Only the main record folder is read, not the second-opinion ones.
+    """
+    w = tables.read(
+        working or tables.WORKING,
+        blanks=True,
+        usecols=["Nominated by", "Home organization", column],
+    )
+    rows = w[(w[column] == value) & (w["Home organization"] != "")]
+    ks = {key(d, o) for d, o in zip(rows["Nominated by"], rows["Home organization"], strict=True)}
+    used = {k for k, r in typed(records).items() if k in ks and r.used()}
+    return {
+        "delegates": len(rows),
+        "organisations": len(ks),
+        "keys": sorted(used),
+        "without_record": len(ks - used),
+    }
+
+
 def held_for_review(done: dict, held: dict) -> dict:
     """Records a person has still to review: "all" drops the record, "fossil" only its fossil result."""
-    return {k: {**r, "fossil": "unknown"} if held.get(k) == "fossil" else r
-            for k, r in done.items() if held.get(k) != "all"}
+    return {
+        k: {**r, "fossil": "unknown"} if held.get(k) == "fossil" else r
+        for k, r in done.items()
+        if held.get(k) != "all"
+    }
 
 
 def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
@@ -78,6 +123,13 @@ def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
     for i, d, o in zip(orgs.index, orgs["delegation"], orgs["organisation"], strict=False):
         r = done.get(key(d, o))
         if r:
-            orgs.loc[i, list(COLS)] = [r["kind"], r["sector"], r["fossil"], r["renewable"],
-                                       r["url"], r["quote"], r["check"]]
+            orgs.loc[i, list(COLS)] = [
+                r["kind"],
+                r["sector"],
+                r["fossil"],
+                r["renewable"],
+                r["url"],
+                r["quote"],
+                r["check"],
+            ]
     return orgs

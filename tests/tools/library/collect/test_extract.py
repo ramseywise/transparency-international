@@ -3,29 +3,40 @@
 import pymupdf
 import pytest
 
-from ti.tools.library.collect.extract import classify_link, extract_html, extract_pdf
+from ti.tools.library.collect.extract import (
+    _hyphen_fixer,
+    _join_lines,
+    _merge_broken_paragraphs,
+    _order_blocks,
+    classify_link,
+    extract_html,
+    extract_pdf,
+)
 
 PAGE = "https://www.example.org/news/post"
 
 
-@pytest.mark.parametrize("url,expected", [
-    ("https://www.example.org/other", "internal"),
-    ("https://blog.example.org/x", "internal"),
-    ("https://example.org/x?y=1", "internal"),
-    ("https://example.org/files/report.PDF", "download"),
-    ("https://other.org/data.xlsx", "download"),
-    ("https://files.transparencycdn.org/images/pic", "download"),
-    ("https://other.com/study", "external"),
-    ("mailto:a@example.org", "boilerplate"),
-    ("tel:+4912345", "boilerplate"),
-    ("https://twitter.com/intent/tweet?url=x", "boilerplate"),
-    ("https://www.facebook.com/sharer/sharer.php?u=x", "boilerplate"),
-    ("https://wa.me/123", "boilerplate"),
-    ("https://www.linkedin.com/company/example", "boilerplate"),
-    ("https://www.youtube.com/watch?v=1", "boilerplate"),
-    ("https://www.example.org/news/post", "boilerplate"),
-    ("https://www.example.org/news/post?utm_source=x#top", "boilerplate"),
-])
+@pytest.mark.parametrize(
+    "url,expected",
+    [
+        ("https://www.example.org/other", "internal"),
+        ("https://blog.example.org/x", "internal"),
+        ("https://example.org/x?y=1", "internal"),
+        ("https://example.org/files/report.PDF", "download"),
+        ("https://other.org/data.xlsx", "download"),
+        ("https://files.transparencycdn.org/images/pic", "download"),
+        ("https://other.com/study", "external"),
+        ("mailto:a@example.org", "boilerplate"),
+        ("tel:+4912345", "boilerplate"),
+        ("https://twitter.com/intent/tweet?url=x", "boilerplate"),
+        ("https://www.facebook.com/sharer/sharer.php?u=x", "boilerplate"),
+        ("https://wa.me/123", "boilerplate"),
+        ("https://www.linkedin.com/company/example", "boilerplate"),
+        ("https://www.youtube.com/watch?v=1", "boilerplate"),
+        ("https://www.example.org/news/post", "boilerplate"),
+        ("https://www.example.org/news/post?utm_source=x#top", "boilerplate"),
+    ],
+)
 def test_classify_link(url, expected):
     assert classify_link(url, PAGE) == expected
 
@@ -79,7 +90,9 @@ def test_metadata(doc):
 def test_title_falls_back_to_ld_json_then_title_tag():
     no_h1 = '<html><head><title>Tab</title><script type="application/ld+json">{"headline":"LD"}</script></head><body><main><p>Some text here for you.</p></main></body></html>'
     assert extract_html(no_h1, PAGE)["title"] == "LD"
-    only_tab = "<html><head><title>Tab</title></head><body><main><p>Some text.</p></main></body></html>"
+    only_tab = (
+        "<html><head><title>Tab</title></head><body><main><p>Some text.</p></main></body></html>"
+    )
     assert extract_html(only_tab, PAGE)["title"] == "Tab"
 
 
@@ -113,10 +126,19 @@ def test_sections_and_paragraph_numbers(doc):
 def test_inline_paragraph_links(doc):
     by_url = {l["url"]: l for l in doc["links"]}
     study = by_url["https://other.org/study"]
-    assert (study["kind"], study["paragraph"], study["section"], study["anchor"]) == ("external", 1, None, "a study")
+    assert (study["kind"], study["paragraph"], study["section"], study["anchor"]) == (
+        "external",
+        1,
+        None,
+        "a study",
+    )
     assert study["context"] == "The first paragraph has a study inside."
     internal = by_url["https://www.example.org/internal/page"]
-    assert (internal["kind"], internal["paragraph"], internal["section"]) == ("internal", 2, "Section Two")
+    assert (internal["kind"], internal["paragraph"], internal["section"]) == (
+        "internal",
+        2,
+        "Section Two",
+    )
     assert "Second paragraph" in internal["context"]
     assert not any(u.startswith("mailto") for u in by_url)
 
@@ -163,12 +185,15 @@ def test_counts_consistent_with_lists(doc):
 
 
 def test_secret_token_not_kept_in_url():
-    out = extract_html("<html><body><main><p>Some text here.</p></main></body></html>",
-                       "https://www.example.org/a?x-craft-preview=SECRET&id=1")
+    out = extract_html(
+        "<html><body><main><p>Some text here.</p></main></body></html>",
+        "https://www.example.org/a?x-craft-preview=SECRET&id=1",
+    )
     assert "SECRET" not in out["url"] and "SECRET" not in out["canonical_url"]
 
 
 # --- PDF -----------------------------------------------------------------
+
 
 @pytest.fixture
 def pdf_path(tmp_path):
@@ -178,12 +203,29 @@ def pdf_path(tmp_path):
     # a wrapped link: two rectangles, one address
     for rect in (pymupdf.Rect(72, 88, 300, 104), pymupdf.Rect(72, 106, 150, 120)):
         p1.insert_link({"kind": pymupdf.LINK_URI, "from": rect, "uri": "https://other.org/report"})
-    p1.insert_link({"kind": pymupdf.LINK_URI, "from": pymupdf.Rect(72, 200, 150, 215),
-                    "uri": "https://twitter.com/intent/tweet?text=x"})  # boilerplate: skipped
+    p1.insert_link(
+        {
+            "kind": pymupdf.LINK_URI,
+            "from": pymupdf.Rect(72, 200, 150, 215),
+            "uri": "https://twitter.com/intent/tweet?text=x",
+        }
+    )  # boilerplate: skipped
     p2 = pdf.new_page()
     p2.insert_text((72, 100), "Second page about lobbying registers", fontsize=12)
-    p2.insert_link({"kind": pymupdf.LINK_URI, "from": pymupdf.Rect(72, 88, 300, 104), "uri": "https://other.org/report"})
-    p2.insert_link({"kind": pymupdf.LINK_URI, "from": pymupdf.Rect(72, 300, 150, 315), "uri": "https://www.example.org/page"})
+    p2.insert_link(
+        {
+            "kind": pymupdf.LINK_URI,
+            "from": pymupdf.Rect(72, 88, 300, 104),
+            "uri": "https://other.org/report",
+        }
+    )
+    p2.insert_link(
+        {
+            "kind": pymupdf.LINK_URI,
+            "from": pymupdf.Rect(72, 300, 150, 315),
+            "uri": "https://www.example.org/page",
+        }
+    )
     path = tmp_path / "tiny.pdf"
     pdf.save(str(path))
     pdf.close()
@@ -211,17 +253,12 @@ def test_extract_pdf_pages_text_and_links(pdf_path):
 
 # --- PDF: line breaks, columns, broken paragraphs ---------------------------
 
-from ti.tools.library.collect.extract import (
-    _hyphen_fixer,
-    _join_lines,
-    _merge_broken_paragraphs,
-    _order_blocks,
-)
-
 
 def test_hyphen_at_a_line_break_follows_the_documents_own_spelling():
-    raw = ("The most vulnerable states spoke.\nA fossil fuel-linked firm.\n"
-           "vulnera-\nble and fuel-\nlinked and non-\nstate and COP-\n29 and Nether-\nlands")
+    raw = (
+        "The most vulnerable states spoke.\nA fossil fuel-linked firm.\n"
+        "vulnera-\nble and fuel-\nlinked and non-\nstate and COP-\n29 and Nether-\nlands"
+    )
     out = _join_lines(raw, _hyphen_fixer(raw))
     assert "vulnerable and fuel-linked and non-state and COP-29 and Netherlands" in out
 
@@ -242,9 +279,11 @@ def _b(x0, y0, x1, text):
 def test_two_column_page_reads_left_column_first_inside_each_band():
     words = " ".join(["word"] * 30)
     blocks = [
-        _b(320, 100, 560, "R1 " + words), _b(40, 100, 280, "L1 " + words),
+        _b(320, 100, 560, "R1 " + words),
+        _b(40, 100, 280, "L1 " + words),
         _b(40, 300, 560, "HEADING across both columns"),
-        _b(320, 400, 560, "R2 " + words), _b(40, 420, 280, "L2 " + words),
+        _b(320, 400, 560, "R2 " + words),
+        _b(40, 420, 280, "L2 " + words),
         _b(40, 200, 280, "L1b " + words),
     ]
     order = [b[4].split()[0] for b in _order_blocks(blocks, 600)]
@@ -257,18 +296,28 @@ def test_single_column_page_reads_top_to_bottom():
 
 
 def test_paragraph_split_in_two_blocks_is_joined():
-    kept = [{"bbox": [40, 100, 280, 150], "text": "The report finds that most delegates on overflow badges came from"},
-            {"bbox": [40, 160, 280, 200], "text": "the private sector and from state firms."},
-            {"bbox": [40, 210, 280, 220], "text": "A new paragraph."}]
+    kept = [
+        {
+            "bbox": [40, 100, 280, 150],
+            "text": "The report finds that most delegates on overflow badges came from",
+        },
+        {"bbox": [40, 160, 280, 200], "text": "the private sector and from state firms."},
+        {"bbox": [40, 210, 280, 220], "text": "A new paragraph."},
+    ]
     out = _merge_broken_paragraphs(kept)
-    assert [o["text"] for o in out][0].endswith("came from the private sector and from state firms.")
+    assert [o["text"] for o in out][0].endswith(
+        "came from the private sector and from state firms."
+    )
     assert len(out) == 2 and out[0]["bbox"] == [40, 100, 280, 200]
 
 
 def test_short_heading_and_bullets_are_not_joined_to_what_follows():
-    kept = [{"bbox": [0, 0, 1, 1], "text": "Key findings"}, {"bbox": [0, 2, 1, 3], "text": "delegates were counted."},
-            {"bbox": [0, 4, 1, 5], "text": "• one two three four five six seven eight nine"},
-            {"bbox": [0, 6, 1, 7], "text": "another line"}]
+    kept = [
+        {"bbox": [0, 0, 1, 1], "text": "Key findings"},
+        {"bbox": [0, 2, 1, 3], "text": "delegates were counted."},
+        {"bbox": [0, 4, 1, 5], "text": "• one two three four five six seven eight nine"},
+        {"bbox": [0, 6, 1, 7], "text": "another line"},
+    ]
     assert len(_merge_broken_paragraphs(kept)) == 4
 
 

@@ -33,14 +33,16 @@ def doi_of(url: str | None) -> str | None:
 
 
 def _work(w: dict) -> dict | None:
-    source = ((w.get("primary_location") or {}).get("source") or {})
+    source = (w.get("primary_location") or {}).get("source") or {}
     url = w.get("doi") or (w.get("primary_location") or {}).get("landing_page_url")
     if not url or not w.get("title"):
         return None
     return {
         "url": url,
         "title": w["title"],
-        "authors": [a["author"]["display_name"] for a in w.get("authorships") or [] if a.get("author")][:12],
+        "authors": [
+            a["author"]["display_name"] for a in w.get("authorships") or [] if a.get("author")
+        ][:12],
         "year": w.get("publication_year"),
         # OpenAlex does not say whether a work was peer reviewed, so that field is left empty
         "type": w.get("type"),
@@ -49,13 +51,22 @@ def _work(w: dict) -> dict | None:
     }
 
 
-def search(query: str, since: int = 2015, n: int = 25, c: httpx.Client | None = None) -> tuple[int, list[dict]]:
+def search(
+    query: str, since: int = 2015, n: int = 25, c: httpx.Client | None = None
+) -> tuple[int, list[dict]]:
     """(number of matches, the n best matches) for works published since a year."""
     own = c is None
     c = c or client()
     try:
-        r = c.get(API, params={"search": query, "filter": f"from_publication_date:{since}-01-01",
-                               "per-page": min(n, 200), "select": SELECT})
+        r = c.get(
+            API,
+            params={
+                "search": query,
+                "filter": f"from_publication_date:{since}-01-01",
+                "per-page": min(n, 200),
+                "select": SELECT,
+            },
+        )
         r.raise_for_status()
         data = r.json()
     finally:
@@ -72,9 +83,15 @@ def citation_counts(dois: list[str], c: httpx.Client | None = None) -> dict[str,
     out: dict[str, int] = {}
     try:
         for i in range(0, len(dois), 40):
-            batch = dois[i:i + 40]
-            r = c.get(API, params={"filter": "doi:" + "|".join(batch), "per-page": 200,
-                                   "select": "doi,cited_by_count"})
+            batch = dois[i : i + 40]
+            r = c.get(
+                API,
+                params={
+                    "filter": "doi:" + "|".join(batch),
+                    "per-page": 200,
+                    "select": "doi,cited_by_count",
+                },
+            )
             r.raise_for_status()
             asked = set(batch)
             for w in r.json().get("results") or []:
@@ -106,8 +123,14 @@ def _copy(loc: dict | None) -> dict | None:
 
 def _open_access(w: dict) -> dict:
     oa = w.get("open_access") or {}
-    copies = [c for c in map(_copy, [w.get("best_oa_location")] + [
-        l for l in w.get("locations") or [] if l.get("is_oa")]) if c]
+    copies = [
+        c
+        for c in map(
+            _copy,
+            [w.get("best_oa_location")] + [l for l in w.get("locations") or [] if l.get("is_oa")],
+        )
+        if c
+    ]
     by_key: dict[str, dict] = {}  # one entry per copy; the same page with a PDF link wins
     for c in copies:
         key = c["landing"] or c["pdf"]
@@ -128,8 +151,14 @@ def open_access(dois: list[str], c: httpx.Client | None = None) -> dict[str, dic
     out: dict[str, dict] = {}
     try:
         for i in range(0, len(dois), 40):
-            r = c.get(API, params={"filter": "doi:" + "|".join(dois[i:i + 40]), "per-page": 200,
-                                   "select": OA_SELECT})
+            r = c.get(
+                API,
+                params={
+                    "filter": "doi:" + "|".join(dois[i : i + 40]),
+                    "per-page": 200,
+                    "select": OA_SELECT,
+                },
+            )
             r.raise_for_status()
             for w in r.json().get("results") or []:
                 doi = doi_of(w.get("doi"))
@@ -155,8 +184,9 @@ def open_access_by_title(title: str, c: httpx.Client | None = None) -> dict | No
     own = c is None
     c = c or client()
     try:
-        r = c.get(API, params={"filter": "title.search:" + want, "per-page": 10,
-                               "select": OA_SELECT})
+        r = c.get(
+            API, params={"filter": "title.search:" + want, "per-page": 10, "select": OA_SELECT}
+        )
         r.raise_for_status()
         hits = [w for w in r.json().get("results") or [] if norm_title(w.get("title")) == want]
     finally:

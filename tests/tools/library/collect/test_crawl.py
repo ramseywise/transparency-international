@@ -47,7 +47,8 @@ def web(monkeypatch):
     def install(pages):
         w = Web(pages)
         monkeypatch.setattr(
-            crawl_mod, "Fetcher",
+            crawl_mod,
+            "Fetcher",
             lambda root: Fetcher(root, delay=0, transport=httpx.MockTransport(w)),
         )
         return w
@@ -64,7 +65,12 @@ def test_depth_zero_downloads_only_given_pages(web, tmp_path):
     logs = []
     results = crawl_mod.crawl([("https://example.org/", "home")], tmp_path, log=logs.append)
     assert w.fetched() == ["https://example.org/"]
-    assert len(results) == 1 and results[0]["ok"] and results[0]["id"] == "home" and results[0]["depth"] == 0
+    assert (
+        len(results) == 1
+        and results[0]["ok"]
+        and results[0]["id"] == "home"
+        and results[0]["depth"] == 0
+    )
     assert (tmp_path / paths.PAGES / "home.html").exists()
     assert (tmp_path / paths.TEXT / "home.json").exists()
     assert not (tmp_path / paths.PAGES / "about.html").exists()
@@ -94,14 +100,21 @@ def test_depth_zero_registers_links_as_candidates_with_metadata(web, tmp_path):
 
 
 def test_depth_one_follows_internal_links_only(web, tmp_path):
-    w = web({
-        "/": HOME,
-        "/about": page("About"),
-        "/second": page("Second"),
-        "/broken": 500,
-    })
-    results = crawl_mod.crawl([("https://example.org/", "home")], tmp_path, depth=1, follow=("internal",),
-                              log=lambda *_: None)
+    w = web(
+        {
+            "/": HOME,
+            "/about": page("About"),
+            "/second": page("Second"),
+            "/broken": 500,
+        }
+    )
+    results = crawl_mod.crawl(
+        [("https://example.org/", "home")],
+        tmp_path,
+        depth=1,
+        follow=("internal",),
+        log=lambda *_: None,
+    )
     fetched = w.fetched()
     assert "https://other.org/study" not in fetched  # external: never followed
     assert not any(u.endswith("report.pdf") for u in fetched)  # download: not in follow
@@ -117,22 +130,34 @@ def test_depth_one_follows_internal_links_only(web, tmp_path):
 
 def test_external_never_followed_even_when_not_listed(web, tmp_path):
     w = web({"/": HOME})
-    crawl_mod.crawl([("https://example.org/", "home")], tmp_path, depth=1, follow=("internal",),
-                    log=lambda *_: None)
+    crawl_mod.crawl(
+        [("https://example.org/", "home")],
+        tmp_path,
+        depth=1,
+        follow=("internal",),
+        log=lambda *_: None,
+    )
     assert all("other.org" not in u for u in w.requests)
 
 
 def test_follow_download_adds_downloads(web, tmp_path):
     w = web({"/": HOME})
-    crawl_mod.crawl([("https://example.org/", "home")], tmp_path, depth=1, follow=("download",),
-                    log=lambda *_: None)
+    crawl_mod.crawl(
+        [("https://example.org/", "home")],
+        tmp_path,
+        depth=1,
+        follow=("download",),
+        log=lambda *_: None,
+    )
     assert "https://example.org/files/report.pdf" in w.fetched()
     assert "https://example.org/about" not in w.fetched()
 
 
 def test_depth_one_does_not_go_to_depth_two(web, tmp_path):
     deeper = page("About", '<p>See <a href="/deep">deep</a>.</p>')
-    w = web({"/": HOME, "/about": deeper, "/second": page("S"), "/broken": 404, "/deep": page("Deep")})
+    w = web(
+        {"/": HOME, "/about": deeper, "/second": page("S"), "/broken": 404, "/deep": page("Deep")}
+    )
     crawl_mod.crawl([("https://example.org/", "home")], tmp_path, depth=1, log=lambda *_: None)
     assert "https://example.org/deep" not in w.fetched()
     # but the deeper link is still recorded as a candidate
@@ -141,8 +166,9 @@ def test_depth_one_does_not_go_to_depth_two(web, tmp_path):
 
 def test_max_pages_is_respected(web, tmp_path):
     w = web({"/": HOME, "/about": page("A"), "/second": page("S"), "/broken": page("B")})
-    results = crawl_mod.crawl([("https://example.org/", "home")], tmp_path, depth=1, max_pages=2,
-                              log=lambda *_: None)
+    results = crawl_mod.crawl(
+        [("https://example.org/", "home")], tmp_path, depth=1, max_pages=2, log=lambda *_: None
+    )
     assert len(results) == 2
     assert len(w.fetched()) == 2
 
@@ -171,7 +197,9 @@ def test_one_failing_page_does_not_stop_the_others_and_is_reported(web, tmp_path
 
 def test_failure_in_followed_page_does_not_stop_crawl(web, tmp_path):
     web({"/": HOME, "/about": page("About"), "/broken": 500, "/second": page("Second")})
-    results = crawl_mod.crawl([("https://example.org/", "home")], tmp_path, depth=1, log=lambda *_: None)
+    results = crawl_mod.crawl(
+        [("https://example.org/", "home")], tmp_path, depth=1, log=lambda *_: None
+    )
     ok = [r["ok"] for r in results]
     assert ok.count(False) == 1 and ok.count(True) == 3
 
@@ -185,7 +213,9 @@ def test_same_page_twice_is_fetched_once(web, tmp_path):
 
 def test_secret_preview_link_is_not_stored(web, tmp_path):
     web({"/p": page("Preview")})
-    crawl_mod.crawl([("https://example.org/p?x-craft-preview=SECRET", "p")], tmp_path, log=lambda *_: None)
+    crawl_mod.crawl(
+        [("https://example.org/p?x-craft-preview=SECRET", "p")], tmp_path, log=lambda *_: None
+    )
     for f in tmp_path.rglob("*"):
         if f.is_file():
             assert "SECRET" not in f.read_text(errors="ignore"), f

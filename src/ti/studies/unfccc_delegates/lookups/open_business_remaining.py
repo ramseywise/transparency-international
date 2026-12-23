@@ -47,6 +47,7 @@ Output: outputs/review/open_business_remaining.csv (counts by route),
 outputs/review/open_business_lines.csv (counts by report line) and
 data/processed/open_business_remaining_orgs.csv (one row per organisation; study team only).
 """
+
 from __future__ import annotations
 
 import json
@@ -91,9 +92,14 @@ L_NO_ACTIVITY = "no fossil activity in the description"
 L_OWED = "look-up owed"
 POWER_CODES = ("D35.1", "D35.1N", "D35.3")
 POWER_GROUPS = ("electricity or heat", "grid only")
-BY_GROUP = [("professional", L_PROF), ("finance", L_FINANCE), ("heavy industry", L_INDUSTRY),
-            ("association: heavy", L_INDUSTRY), ("association: other", L_ASSOC),
-            ("association: renewable", L_RENEW)]
+BY_GROUP = [
+    ("professional", L_PROF),
+    ("finance", L_FINANCE),
+    ("heavy industry", L_INDUSTRY),
+    ("association: heavy", L_INDUSTRY),
+    ("association: other", L_ASSOC),
+    ("association: renewable", L_RENEW),
+]
 
 
 def line(route_: str, group: str, sector_code: str = "", second_identified: str = "") -> str:
@@ -122,7 +128,9 @@ def route(first: dict | None, second: dict | None, held: bool) -> tuple[str, str
         return HELD, ""
     if second:
         fossil = (second.get("fossil") or "").strip()
-        settled = second.get("check") == P.ON_PAGE and (fossil.startswith("tier") or fossil == "none_found")
+        settled = second.get("check") == P.ON_PAGE and (
+            fossil.startswith("tier") or fossil == "none_found"
+        )
         return (TWICE_SETTLED if settled else TWICE_OPEN), ""
     if not first:
         return NO_RECORD, ""
@@ -130,7 +138,11 @@ def route(first: dict | None, second: dict | None, held: bool) -> tuple[str, str
         return NOT_IDENTIFIED, ""
     if first.get("owed") and first.get("check") == P.ON_PAGE:
         fossil, kind = ((first.get(c) or "").strip() for c in ("fossil", "kind"))
-        if fossil.startswith("tier") or fossil == "none_found" or kind not in ("", "unknown", "business_and_commercial"):
+        if (
+            fossil.startswith("tier")
+            or fossil == "none_found"
+            or kind not in ("", "unknown", "business_and_commercial")
+        ):
             return FIRST_SETTLED, ""
     group = S.group(first.get("sector") or "")
     if group == "sector not described":
@@ -158,18 +170,29 @@ def organisations(sheet: pd.DataFrame, first: dict, second: dict, held: set[str]
         r, group = route(f, s, any(k in held for k in keys))
         code = next((str(c) for c in g.sector_code.dropna()), "") if "sector_code" in g else ""
         ln = line(r, group, code, ((s or {}).get("identified") or "").strip())
-        rows.append({"org_id": oid, "has_org_id": "no" if str(oid).startswith("no id: ") else "yes",
-                     "delegates": len(g), "review_group": g.review_group.iloc[0],
-                     "route": r, "sector_group": group, "sector_code": code, "report_line": ln,
-                     "further_lookup": "yes" if ln == L_OWED else "no",
-                     "proposed_by_rule": S.proposed(group)[0] if r == BY_RULE else "",
-                     "needs_lookup": "yes" if r in NEEDS_LOOKUP else "no", "key": keys[0]})
+        rows.append(
+            {
+                "org_id": oid,
+                "has_org_id": "no" if str(oid).startswith("no id: ") else "yes",
+                "delegates": len(g),
+                "review_group": g.review_group.iloc[0],
+                "route": r,
+                "sector_group": group,
+                "sector_code": code,
+                "report_line": ln,
+                "further_lookup": "yes" if ln == L_OWED else "no",
+                "proposed_by_rule": S.proposed(group)[0] if r == BY_RULE else "",
+                "needs_lookup": "yes" if r in NEEDS_LOOKUP else "no",
+                "key": keys[0],
+            }
+        )
     return pd.DataFrame(rows)
 
 
 def counts(orgs: pd.DataFrame) -> pd.DataFrame:
-    t = (orgs.groupby(["needs_lookup", "route", "sector_group"], as_index=False)
-         .agg(organisations=("org_id", "size"), delegates=("delegates", "sum")))
+    t = orgs.groupby(["needs_lookup", "route", "sector_group"], as_index=False).agg(
+        organisations=("org_id", "size"), delegates=("delegates", "sum")
+    )
     return t.sort_values(["needs_lookup", "route", "organisations"], ascending=[True, True, False])
 
 
@@ -191,18 +214,34 @@ def main() -> None:
     orgs.to_csv(ORGS, index=False)
     t = counts(orgs)
     t.to_csv(COUNTS, index=False)
-    by_line = (orgs.groupby(["report_line", "further_lookup"], as_index=False)
-               .agg(organisations=("org_id", "size"), delegates=("delegates", "sum"))
-               .sort_values("delegates", ascending=False))
+    by_line = (
+        orgs.groupby(["report_line", "further_lookup"], as_index=False)
+        .agg(organisations=("org_id", "size"), delegates=("delegates", "sum"))
+        .sort_values("delegates", ascending=False)
+    )
     by_line["status"] = "provisional, codebook 0.26, not approved by the lead researcher"
     by_line.to_csv(LINES, index=False)
     print(by_line.drop(columns="status").to_string(index=False))
     no_id = int((sheet.counted_in_v24.eq("open") & sheet.org_id.isna()).sum())
     print(t.to_string(index=False))
-    print(orgs.groupby("route").agg(organisations=("org_id", "size"), delegates=("delegates", "sum")).to_string())
-    print(orgs.groupby("needs_lookup").agg(organisations=("org_id", "size"), delegates=("delegates", "sum")).to_string())
-    print(orgs.groupby(["has_org_id", "needs_lookup"]).agg(organisations=("org_id", "size"), delegates=("delegates", "sum")).to_string())
-    print(f"open business delegates with no organisation id (in these counts, grouped by spelling): {no_id}")
+    print(
+        orgs.groupby("route")
+        .agg(organisations=("org_id", "size"), delegates=("delegates", "sum"))
+        .to_string()
+    )
+    print(
+        orgs.groupby("needs_lookup")
+        .agg(organisations=("org_id", "size"), delegates=("delegates", "sum"))
+        .to_string()
+    )
+    print(
+        orgs.groupby(["has_org_id", "needs_lookup"])
+        .agg(organisations=("org_id", "size"), delegates=("delegates", "sum"))
+        .to_string()
+    )
+    print(
+        f"open business delegates with no organisation id (in these counts, grouped by spelling): {no_id}"
+    )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """The manifest records every table and number file, and verify says in words what changed."""
+
 import pandas as pd
 import pytest
 
@@ -17,7 +18,9 @@ def ws(tmp_path):
 
 
 def build(ws):
-    return manifest.build(ws, [ws / "in.csv"], ws / "data/tables", ws / "data/numbers.md", ws / "no-codebook.md")
+    return manifest.build(
+        ws, [ws / "in.csv"], ws / "data/tables", ws / "data/numbers.md", ws / "no-codebook.md"
+    )
 
 
 def check(ws):
@@ -81,7 +84,9 @@ def test_codebook_version_read_from_labels_block(ws):
 
 def test_a_declared_input_that_is_missing_stops_the_build(ws):
     with pytest.raises(FileNotFoundError, match="gone.csv"):
-        manifest.build(ws, [ws / "in.csv", ws / "gone.csv"], ws / "data/tables", ws / "data/numbers.md")
+        manifest.build(
+            ws, [ws / "in.csv", ws / "gone.csv"], ws / "data/tables", ws / "data/numbers.md"
+        )
 
 
 def test_main_write_exits_1_and_writes_nothing_when_an_input_is_missing(ws, monkeypatch, capsys):

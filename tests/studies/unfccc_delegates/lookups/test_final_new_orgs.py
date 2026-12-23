@@ -5,12 +5,28 @@ from ti.studies.unfccc_delegates.lookups import one_pass as OP
 
 
 def delegates():
-    return pd.DataFrame({
-        "Home organization": ["Ministry of Environment", "Acme Oil Ltd", "Acme Oil Ltd", "Zzyx Qwv", "Old Co", ""],
-        "counted_once": ["True", "True", "False", "True", "True", "True"],
-        "match_method": [F.NEW[0], F.NEW[0], F.NEW[0], F.NEW[1], "same delegation, same organisation as written",
-                         F.NEW[0]],
-        "no_org_reason": ["", "", "", "", "", "blank"]})
+    return pd.DataFrame(
+        {
+            "Home organization": [
+                "Ministry of Environment",
+                "Acme Oil Ltd",
+                "Acme Oil Ltd",
+                "Zzyx Qwv",
+                "Old Co",
+                "",
+            ],
+            "counted_once": ["True", "True", "False", "True", "True", "True"],
+            "match_method": [
+                F.NEW[0],
+                F.NEW[0],
+                F.NEW[0],
+                F.NEW[1],
+                "same delegation, same organisation as written",
+                F.NEW[0],
+            ],
+            "no_org_reason": ["", "", "", "", "", "blank"],
+        }
+    )
 
 
 def table():
@@ -54,12 +70,29 @@ def test_helper_replies_are_saved_only_for_queued_keys(tmp_path):
     import json
 
     import pytest
+
     rows = {"k1": {"key": "k1", "delegation": "Kenya", "organisation": "Acme Ltd"}}
-    reply = {"case": "k1", "organisation": "Someone Else", "identified": "no", "kind": "unknown", "sector": "unknown",
-             "fossil": "unknown", "renewable": "unknown", "url": "", "quote": "", "note": ""}
+    reply = {
+        "case": "k1",
+        "organisation": "Someone Else",
+        "identified": "no",
+        "kind": "unknown",
+        "sector": "unknown",
+        "fossil": "unknown",
+        "renewable": "unknown",
+        "url": "",
+        "quote": "",
+        "note": "",
+    }
     saved = F.save_replies([json.dumps(reply), ""], "m", None, rows, set(), tmp_path, None)
-    assert len(saved) == 1 and saved[0]["organisation"] == "Acme Ltd" and (tmp_path / "k1.json").exists()
+    assert (
+        len(saved) == 1
+        and saved[0]["organisation"] == "Acme Ltd"
+        and (tmp_path / "k1.json").exists()
+    )
     with pytest.raises(SystemExit):
         F.save_replies([json.dumps(reply)], "m", None, rows, {"k1"}, tmp_path, None)
     with pytest.raises(SystemExit):
-        F.save_replies([json.dumps({**reply, "case": "zz"})], "m", None, rows, set(), tmp_path, None)
+        F.save_replies(
+            [json.dumps({**reply, "case": "zz"})], "m", None, rows, set(), tmp_path, None
+        )

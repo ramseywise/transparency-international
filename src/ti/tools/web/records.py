@@ -4,6 +4,7 @@ A record is written beside its final place, read back, and only then moved in. S
 either the whole old one or the whole new one: a run that stops while writing, or a disk that fills,
 cannot leave half a record that a later run would take as "already saved" and never look up again.
 """
+
 from __future__ import annotations
 
 import json
@@ -32,8 +33,11 @@ def write(records: Path, key: str, record: dict) -> dict:
 
 
 def load(records: Path) -> dict:
-    return {p.stem: json.loads(p.read_text()) for p in sorted(records.glob("*.json"))} \
-        if records.exists() else {}
+    return (
+        {p.stem: json.loads(p.read_text()) for p in sorted(records.glob("*.json"))}
+        if records.exists()
+        else {}
+    )
 
 
 def saved(records: Path, key: str) -> bool:

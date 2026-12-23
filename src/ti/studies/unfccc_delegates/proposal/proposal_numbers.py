@@ -117,7 +117,9 @@ def _pair_ids(orgs: pd.DataFrame, merges: pd.DataFrame) -> tuple[pd.Series, pd.S
     a = pairs["org_id_a"].map(current)
     b = pairs["org_id_b"].map(current)
     if a.isna().any() or b.isna().any():
-        raise ValueError("a proposed pair names an organisation that is not in the organisation table")
+        raise ValueError(
+            "a proposed pair names an organisation that is not in the organisation table"
+        )
     return a, b
 
 
@@ -151,21 +153,33 @@ def merge_numbers(orgs: pd.DataFrame, merges: pd.DataFrame) -> list[dict]:
     after = n_orgs - (len(involved) - len(groups))
     total = int(orgs["n_delegates"].sum())
     n_del = int(sub["n_delegates"].sum())
-    smaller = pd.concat(
-        [a.rename("a"), b.rename("b")], axis=1
-    ).apply(lambda r: min(_delegates(orgs, r["a"]), _delegates(orgs, r["b"])), axis=1)
+    smaller = pd.concat([a.rename("a"), b.rename("b")], axis=1).apply(
+        lambda r: min(_delegates(orgs, r["a"]), _delegates(orgs, r["b"])), axis=1
+    )
     return [
         _row("merges", "pairs_awaiting_review", len(pairs), "rows with decision 'propose'"),
         _row("merges", "organisations_in_pairs", len(involved), "each organisation counted once"),
-        _row("merges", "delegates_in_pairs", n_del, "delegates of those organisations, each organisation once"),
-        _row("merges", "delegates_in_pairs_party", int(sub["n_delegates_party"].sum()), "Party badge"),
+        _row(
+            "merges",
+            "delegates_in_pairs",
+            n_del,
+            "delegates of those organisations, each organisation once",
+        ),
+        _row(
+            "merges", "delegates_in_pairs_party", int(sub["n_delegates_party"].sum()), "Party badge"
+        ),
         _row(
             "merges",
             "delegates_in_pairs_party_overflow",
             int(sub["n_delegates_party_overflow"].sum()),
             "Party overflow badge",
         ),
-        _row("merges", "delegates_with_organisation", total, "all delegates that name an organisation"),
+        _row(
+            "merges",
+            "delegates_with_organisation",
+            total,
+            "all delegates that name an organisation",
+        ),
         _row(
             "merges",
             "share_of_delegates_in_pairs_pct",
@@ -173,8 +187,18 @@ def merge_numbers(orgs: pd.DataFrame, merges: pd.DataFrame) -> list[dict]:
             "delegates_in_pairs / delegates_with_organisation",
         ),
         _row("merges", "organisations_now", n_orgs, "organisations after cleaning"),
-        _row("merges", "organisations_if_all_pairs_accepted", after, "lowest possible count; if none is accepted the count stays"),
-        _row("merges", "organisations_removed_if_all_accepted", n_orgs - after, "organisations_now minus the line above"),
+        _row(
+            "merges",
+            "organisations_if_all_pairs_accepted",
+            after,
+            "lowest possible count; if none is accepted the count stays",
+        ),
+        _row(
+            "merges",
+            "organisations_removed_if_all_accepted",
+            n_orgs - after,
+            "organisations_now minus the line above",
+        ),
         _row(
             "merges",
             "delegates_that_would_change_organisation",
@@ -196,9 +220,24 @@ def acronym_numbers(orgs: pd.DataFrame) -> list[dict]:
     flag = orgs["canonical_name"].map(is_acronym_like)
     sub = orgs[flag]
     rows = [
-        _row("acronyms", "organisations_acronym_like", int(flag.sum()), "rule applied again to canonical_name"),
-        _row("acronyms", "delegates_of_acronym_like", int(sub["n_delegates"].sum()), "their delegates"),
-        _row("acronyms", "delegates_of_acronym_like_party", int(sub["n_delegates_party"].sum()), "Party badge"),
+        _row(
+            "acronyms",
+            "organisations_acronym_like",
+            int(flag.sum()),
+            "rule applied again to canonical_name",
+        ),
+        _row(
+            "acronyms",
+            "delegates_of_acronym_like",
+            int(sub["n_delegates"].sum()),
+            "their delegates",
+        ),
+        _row(
+            "acronyms",
+            "delegates_of_acronym_like_party",
+            int(sub["n_delegates_party"].sum()),
+            "Party badge",
+        ),
         _row(
             "acronyms",
             "delegates_of_acronym_like_party_overflow",
@@ -257,14 +296,21 @@ def duplicate_numbers(delegates: pd.DataFrame) -> list[dict]:
             int(delegates["dup_within_sheet"].sum()),
             "flag stored by the cleaning step (every row of such a pair is flagged)",
         ),
-        _row("duplicates", "rows_counted_once", int(delegates["counted_once"].sum()), "rows kept in the count"),
+        _row(
+            "duplicates",
+            "rows_counted_once",
+            int(delegates["counted_once"].sum()),
+            "rows kept in the count",
+        ),
     ]
 
 
 # ----------------------------------------------------------------- overlap
 
 
-def overlap_numbers(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFrame) -> list[dict]:
+def overlap_numbers(
+    orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.DataFrame
+) -> list[dict]:
     """Do the similar-name pairs and the acronym-like names concern the same organisations?
 
     Also how both sets spread over the nominating delegations, counted from the
@@ -282,10 +328,25 @@ def overlap_numbers(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.Data
         return int(n.reindex(sorted(ids)).sum())
 
     rows = [
-        _row(s, "organisations_in_pairs_and_acronym_like", len(both), "in a pair awaiting review and named only by something like an acronym"),
+        _row(
+            s,
+            "organisations_in_pairs_and_acronym_like",
+            len(both),
+            "in a pair awaiting review and named only by something like an acronym",
+        ),
         _row(s, "delegates_in_pairs_and_acronym_like", count(both), "their delegates"),
-        _row(s, "organisations_in_pairs_or_acronym_like", len(either), "in either set, each organisation counted once"),
-        _row(s, "delegates_in_pairs_or_acronym_like", count(either), "their delegates, each counted once"),
+        _row(
+            s,
+            "organisations_in_pairs_or_acronym_like",
+            len(either),
+            "in either set, each organisation counted once",
+        ),
+        _row(
+            s,
+            "delegates_in_pairs_or_acronym_like",
+            count(either),
+            "their delegates, each counted once",
+        ),
         _row(
             s,
             "share_of_delegates_in_pairs_or_acronym_like_pct",
@@ -295,12 +356,28 @@ def overlap_numbers(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.Data
     ]
     named = delegates[delegates["org_id"].notna()]
     per_delegation = named.groupby("nominated_by_clean").size()
-    rows.append(_row(s, "delegations", int(per_delegation.size), "nominating delegations with at least one delegate that names an organisation"))
-    for label, ids in (("pairs", in_pairs), ("acronym_like", acronym), ("pairs_or_acronym_like", either)):
+    rows.append(
+        _row(
+            s,
+            "delegations",
+            int(per_delegation.size),
+            "nominating delegations with at least one delegate that names an organisation",
+        )
+    )
+    for label, ids in (
+        ("pairs", in_pairs),
+        ("acronym_like", acronym),
+        ("pairs_or_acronym_like", either),
+    ):
         hit = named[named["org_id"].isin(ids)].groupby("nominated_by_clean").size()
         share = (hit / per_delegation).dropna()
         rows += [
-            _row(s, f"delegations_with_{label}", int(hit.size), "delegations with at least one such delegate"),
+            _row(
+                s,
+                f"delegations_with_{label}",
+                int(hit.size),
+                "delegations with at least one such delegate",
+            ),
             _row(
                 s,
                 f"largest_delegation_share_of_{label}_delegates_pct",
@@ -328,7 +405,9 @@ def overlap_numbers(orgs: pd.DataFrame, delegates: pd.DataFrame, merges: pd.Data
 
 def _ceiling_margin(n: int) -> float:
     """Worst-case margin for one group of n checked, when the group is very large."""
-    table = expected_margin_of_error(pd.DataFrame({"stratum": ["x"], "N_h": [_VERY_LARGE], "n_h": [n]}))
+    table = expected_margin_of_error(
+        pd.DataFrame({"stratum": ["x"], "N_h": [_VERY_LARGE], "n_h": [n]})
+    )
     return float(table.loc[table["stratum"] == "x", "margin_of_error"].iloc[0])
 
 
@@ -340,37 +419,107 @@ def sample_design_numbers(sizes: tuple[int, ...] = SIZES) -> list[dict]:
     n_strata = len(V2_STRATA)
     n_sampled = n_strata - len(V2_CENSUS_STRATA)
     rows = [
-        _row(s, "v1_groups", v1_groups, f"{V1_CATEGORIES} categories x {V1_CONFIDENCE_LEVELS} confidence levels"),
+        _row(
+            s,
+            "v1_groups",
+            v1_groups,
+            f"{V1_CATEGORIES} categories x {V1_CONFIDENCE_LEVELS} confidence levels",
+        ),
         _row(s, "v1_minimum_needed", v1_need, f"v1_groups x {V1_MIN_PER_GROUP}"),
         _row(s, "v1_sample_size", V1_SAMPLE_SIZE, "size stated in draft v1"),
-        _row(s, "v1_shortfall", v1_need - V1_SAMPLE_SIZE, "needed minus stated; upper figure, some groups may be empty or smaller than the minimum"),
+        _row(
+            s,
+            "v1_shortfall",
+            v1_need - V1_SAMPLE_SIZE,
+            "needed minus stated; upper figure, some groups may be empty or smaller than the minimum",
+        ),
         _row(s, "v2_strata", n_strata, "; ".join(V2_STRATA)),
-        _row(s, "v2_strata_reviewed_in_full", len(V2_CENSUS_STRATA), "the three tier groups: every organisation reviewed, no sampling margin"),
+        _row(
+            s,
+            "v2_strata_reviewed_in_full",
+            len(V2_CENSUS_STRATA),
+            "the three tier groups: every organisation reviewed, no sampling margin",
+        ),
         _row(s, "v2_strata_sampled", n_sampled, "groups from which a random sample is drawn"),
     ]
     for n in sizes:
         m = _ceiling_margin(n)
         lo, hi = wilson_interval(round(OBSERVED_ACCURACY * n), n)
         rows += [
-            _row(s, f"margin_ceiling_pct_points_n{n}", round(100 * m, 1), "worst case (share 50%), group much larger than the sample, 95%"),
-            _row(s, f"correct_at_90pct_n{n}", round(OBSERVED_ACCURACY * n), f"organisations correct if 90% of {n} are"),
-            _row(s, f"wilson_low_pct_at_90pct_n{n}", round(100 * lo, 1), "lower end of the 95% interval when 90% of those checked are correct"),
-            _row(s, f"wilson_high_pct_at_90pct_n{n}", round(100 * hi, 1), "upper end of the same interval"),
-            _row(s, f"cost_all_six_strata_n{n}", n_strata * n, "if every group were sampled at this size"),
-            _row(s, f"cost_sampled_strata_n{n}", n_sampled * n, "random part only; the tier groups, reviewed in full, come on top and their size is not yet known"),
+            _row(
+                s,
+                f"margin_ceiling_pct_points_n{n}",
+                round(100 * m, 1),
+                "worst case (share 50%), group much larger than the sample, 95%",
+            ),
+            _row(
+                s,
+                f"correct_at_90pct_n{n}",
+                round(OBSERVED_ACCURACY * n),
+                f"organisations correct if 90% of {n} are",
+            ),
+            _row(
+                s,
+                f"wilson_low_pct_at_90pct_n{n}",
+                round(100 * lo, 1),
+                "lower end of the 95% interval when 90% of those checked are correct",
+            ),
+            _row(
+                s,
+                f"wilson_high_pct_at_90pct_n{n}",
+                round(100 * hi, 1),
+                "upper end of the same interval",
+            ),
+            _row(
+                s,
+                f"cost_all_six_strata_n{n}",
+                n_strata * n,
+                "if every group were sampled at this size",
+            ),
+            _row(
+                s,
+                f"cost_sampled_strata_n{n}",
+                n_sampled * n,
+                "random part only; the tier groups, reviewed in full, come on top and their size is not yet known",
+            ),
         ]
     for label, k in (("six", n_strata), ("three", n_sampled)):
         per = V1_SAMPLE_SIZE // k
         rows += [
-            _row(s, f"per_stratum_if_250_over_{label}", per, f"{V1_SAMPLE_SIZE} divided equally over {k} groups, rounded down"),
-            _row(s, f"margin_ceiling_pct_points_250_over_{label}", round(100 * _ceiling_margin(per), 1), "worst case at that size, 95%"),
+            _row(
+                s,
+                f"per_stratum_if_250_over_{label}",
+                per,
+                f"{V1_SAMPLE_SIZE} divided equally over {k} groups, rounded down",
+            ),
+            _row(
+                s,
+                f"margin_ceiling_pct_points_250_over_{label}",
+                round(100 * _ceiling_margin(per), 1),
+                "worst case at that size, 95%",
+            ),
         ]
         correct = round(OBSERVED_ACCURACY * per)
         lo, hi = wilson_interval(correct, per)
         rows += [
-            _row(s, f"correct_nearest_90pct_250_over_{label}", correct, f"whole number of organisations nearest to 90% of {per}"),
-            _row(s, f"wilson_low_pct_250_over_{label}", round(100 * lo, 1), f"lower end of the 95% interval when {correct} of {per} are correct"),
-            _row(s, f"wilson_high_pct_250_over_{label}", round(100 * hi, 1), "upper end of the same interval"),
+            _row(
+                s,
+                f"correct_nearest_90pct_250_over_{label}",
+                correct,
+                f"whole number of organisations nearest to 90% of {per}",
+            ),
+            _row(
+                s,
+                f"wilson_low_pct_250_over_{label}",
+                round(100 * lo, 1),
+                f"lower end of the 95% interval when {correct} of {per} are correct",
+            ),
+            _row(
+                s,
+                f"wilson_high_pct_250_over_{label}",
+                round(100 * hi, 1),
+                "upper end of the same interval",
+            ),
         ]
     return rows
 

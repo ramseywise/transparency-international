@@ -29,9 +29,7 @@ def _parse_log(text: str) -> tuple[list[dict], list[str]]:
                 {"date": cells[0], "decision": " | ".join(cells[1:-1]), "decided_by": cells[-1]}
             )
     open_part = re.split(r"\n## ", open_part, maxsplit=1)[0]
-    still_open = [
-        m.group(1).strip() for m in re.finditer(r"^- (.+)$", open_part, flags=re.M)
-    ]
+    still_open = [m.group(1).strip() for m in re.finditer(r"^- (.+)$", open_part, flags=re.M)]
     return decisions, still_open
 
 
@@ -70,7 +68,8 @@ def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
                 searched.append(str(full.relative_to(folder)))
             out_full = {
                 "decisions": [
-                    d for d in more
+                    d
+                    for d in more
                     if needle in json.dumps(d).lower() and (d["date"], d["decision"]) not in seen
                 ],
                 "open_when_written": [
@@ -98,6 +97,6 @@ def get_decisions(root: Path, study: str, contains: str | None = None) -> dict:
     elif fulls:
         out["full_log"] = {
             "note": f"{full_names} holds the older full record. It is searched only "
-                    "when 'contains' is given."
+            "when 'contains' is given."
         }
     return out

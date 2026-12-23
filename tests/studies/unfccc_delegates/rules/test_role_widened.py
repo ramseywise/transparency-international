@@ -1,4 +1,5 @@
 """Tests for ti.studies.unfccc_delegates.rules.role_widened: commercial or not from title and department (codebook 0.25, provisional)."""
+
 import pandas as pd
 
 from ti.studies.unfccc_delegates.rules import role_widened as W
@@ -17,13 +18,28 @@ def test_role_rules_result_is_kept_first():
 
 
 def test_support_roles_are_not_commercial_and_set_no_kind():
-    for t in ["Interpreter", "Chauffeur", "Security Officer", "Chief of Protocol", "Film crew", "Photographer"]:
+    for t in [
+        "Interpreter",
+        "Chauffeur",
+        "Security Officer",
+        "Chief of Protocol",
+        "Film crew",
+        "Photographer",
+    ]:
         r = row(title=t)
-        assert (r["wide_rule"], r["wide_commercial"], r["wide_kind"]) == ("W-SUPPORT", "not commercial", ""), t
+        assert (r["wide_rule"], r["wide_commercial"], r["wide_kind"]) == (
+            "W-SUPPORT",
+            "not commercial",
+            "",
+        ), t
 
 
 def test_treaty_and_topic_words_are_not_support_roles():
-    for t in ["Kyoto Protocol analyst", "Food security officer of the region", "Energy security lead"]:
+    for t in [
+        "Kyoto Protocol analyst",
+        "Food security officer of the region",
+        "Energy security lead",
+    ]:
         assert row(title=t, named=True)["wide_rule"] != "W-SUPPORT", t
 
 
@@ -57,7 +73,11 @@ def test_expert_only_where_no_body_is_named():
 
 
 def test_relation_decides_nothing():
-    for rel in ["Guest", "Paid relationship/contract with the nominating entity", "Choose not to disclose"]:
+    for rel in [
+        "Guest",
+        "Paid relationship/contract with the nominating entity",
+        "Choose not to disclose",
+    ]:
         r = row(rel=rel)
         assert r["wide_commercial"] == "not known", rel
         assert r["needs_human_review"] == "yes"
@@ -77,10 +97,16 @@ def test_every_hit_is_low_confidence_with_a_basis():
 
 
 def test_infer_keeps_index_and_uses_identified_by():
-    df = pd.DataFrame({"title": ["Consultant", "Consultant"], "department": ["-", "-"], "state": ["", ""],
-                       "relation": ["", ""],
-                       "identified_by": ["no usable organisation in the list", "4 not identified"]},
-                      index=[7, 9])
+    df = pd.DataFrame(
+        {
+            "title": ["Consultant", "Consultant"],
+            "department": ["-", "-"],
+            "state": ["", ""],
+            "relation": ["", ""],
+            "identified_by": ["no usable organisation in the list", "4 not identified"],
+        },
+        index=[7, 9],
+    )
     out = W.infer(df)
     assert list(out.index) == [7, 9]
     assert list(out["wide_commercial"]) == ["not commercial", "not known"]

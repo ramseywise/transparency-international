@@ -22,10 +22,25 @@ from ti.tools.library import paths
 
 QUOTE_FIELDS = ("definitions", "proxies", "findings", "limitations")
 _ELLIPSIS = re.compile(r"\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\(\s*(?:\.\.\.|…)\s*\)|\.\.\.|…)\s*")
-_TRANSLATE = str.maketrans({
-    "‘": "'", "’": "'", "‚": "'", "“": '"', "”": '"', "„": '"', "«": '"', "»": '"',
-    "–": "-", "—": "-", "‐": "-", "‑": "-", "−": "-", "­": "", " ": " ",
-})
+_TRANSLATE = str.maketrans(
+    {
+        "‘": "'",
+        "’": "'",
+        "‚": "'",
+        "“": '"',
+        "”": '"',
+        "„": '"',
+        "«": '"',
+        "»": '"',
+        "–": "-",
+        "—": "-",
+        "‐": "-",
+        "‑": "-",
+        "−": "-",
+        "­": "",
+        " ": " ",
+    }
+)
 
 
 # zero-width space, non-joiner, joiner, word joiner, byte-order mark: written as numbers so
@@ -56,9 +71,13 @@ def source_text(doc: dict) -> tuple[str, dict[int, tuple[str, str]]]:
     if doc.get("pages"):
         # running text and table cells are kept apart, so that a table at the foot of a
         # page does not sit between the two halves of a sentence that crosses the page break
-        pages = {p["page"]: (normalise(" ".join(_strings(p.get("blocks")))),
-                             normalise(" ".join(_strings(p.get("tables")))))
-                 for p in doc["pages"]}
+        pages = {
+            p["page"]: (
+                normalise(" ".join(_strings(p.get("blocks")))),
+                normalise(" ".join(_strings(p.get("tables")))),
+            )
+            for p in doc["pages"]
+        }
         whole = " ".join([t for t, _ in pages.values()] + [t for _, t in pages.values()])
         return whole, pages
     parts = [doc.get("title") or "", doc.get("description") or ""]
@@ -86,7 +105,10 @@ def check_quote(quote: str, page, whole: str, pages: dict) -> str:
     n = _page_number(page)
     if pages and n is not None:
         # a quote may run over a page break, so the next page counts as well
-        (text, tables), (next_text, next_tables) = pages.get(n, ("", "")), pages.get(n + 1, ("", ""))
+        (text, tables), (next_text, next_tables) = (
+            pages.get(n, ("", "")),
+            pages.get(n + 1, ("", "")),
+        )
         here = " ".join((text, next_text, tables, next_tables))
         if not all(s in here for s in segs):
             return "wrong_page"
@@ -101,8 +123,16 @@ def check_record(record: dict, doc: dict) -> list[dict]:
             quote = (item or {}).get("quote")
             if not quote:
                 continue
-            out.append({"id": record.get("id"), "field": field, "item": i, "page": item.get("page"),
-                        "quote": quote, "result": check_quote(quote, item.get("page"), whole, pages)})
+            out.append(
+                {
+                    "id": record.get("id"),
+                    "field": field,
+                    "item": i,
+                    "page": item.get("page"),
+                    "quote": quote,
+                    "result": check_quote(quote, item.get("page"), whole, pages),
+                }
+            )
     return out
 
 

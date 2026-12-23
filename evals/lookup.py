@@ -8,6 +8,7 @@ Three measures, weakest claim first:
   expert     accuracy against an expert's answers, with a 95% interval, once evals/cases/lookup_expert.csv
              exists (columns: key, kind, fossil). Until then this part says so.
 """
+
 import json
 import re
 from collections import Counter
@@ -50,18 +51,30 @@ def admitted_names(admitted: pd.DataFrame) -> dict:
 
 def kind_against_register(records: list[dict], names: dict) -> dict:
     """Look-ups whose name is on the UNFCCC register in a civil-society constituency: what kind they were given."""
-    hit = [r for r in records if names.get(normalise_org_name(r["organisation"]), "NONE") not in NOT_CIVIL]
+    hit = [
+        r
+        for r in records
+        if names.get(normalise_org_name(r["organisation"]), "NONE") not in NOT_CIVIL
+    ]
     kinds = Counter(r.get("kind") or "unknown" for r in hit)
-    return {"matched": len(hit), "civil_society": kinds[CIVIL], "unknown": kinds["unknown"],
-            "another_kind": len(hit) - kinds[CIVIL] - kinds["unknown"]}
+    return {
+        "matched": len(hit),
+        "civil_society": kinds[CIVIL],
+        "unknown": kinds["unknown"],
+        "another_kind": len(hit) - kinds[CIVIL] - kinds["unknown"],
+    }
 
 
 def fossil_against_list(records: list[dict], companies: set) -> dict:
     """Look-ups whose name is a listed fossil expansion company: how many came back with a fossil tier."""
     hit = [r for r in records if normalise_org_name(r["organisation"]) in companies]
     f = Counter(r.get("fossil") or "unknown" for r in hit)
-    return {"matched": len(hit), "fossil_tier": sum(f[t] for t in FOSSIL), "unknown": f["unknown"],
-            "none_found": f["none_found"]}
+    return {
+        "matched": len(hit),
+        "fossil_tier": sum(f[t] for t in FOSSIL),
+        "unknown": f["unknown"],
+        "none_found": f["none_found"],
+    }
 
 
 def against_expert(records: list[dict], expert: pd.DataFrame) -> dict:
@@ -69,8 +82,11 @@ def against_expert(records: list[dict], expert: pd.DataFrame) -> dict:
     by_key = {r["key"]: r for r in records}
     out = {}
     for field in ("kind", "fossil"):
-        pairs = [(by_key[k].get(field), v) for k, v in zip(expert.key, expert[field], strict=True)
-                 if k in by_key and isinstance(v, str) and v]
+        pairs = [
+            (by_key[k].get(field), v)
+            for k, v in zip(expert.key, expert[field], strict=True)
+            if k in by_key and isinstance(v, str) and v
+        ]
         right = sum(a == b for a, b in pairs)
         low, high = wilson_interval(right, len(pairs)) if pairs else (None, None)
         out[field] = {"checked": len(pairs), "agree": right, "low": low, "high": high}
@@ -81,11 +97,20 @@ def run() -> dict:
     records = load()
     result = {"evidence": evidence(records)}
     if tables.ADMITTED.exists():
-        result["kind_vs_unfccc_register"] = kind_against_register(records, admitted_names(tables.read(tables.ADMITTED)))
+        result["kind_vs_unfccc_register"] = kind_against_register(
+            records, admitted_names(tables.read(tables.ADMITTED))
+        )
     if BOCC.exists():
         b = tables.read(BOCC)
-        names = {normalise_org_name(x) for c in ("issuer_name", "short_name", "name_no_bracket") for x in b[c].dropna()}
+        names = {
+            normalise_org_name(x)
+            for c in ("issuer_name", "short_name", "name_no_bracket")
+            for x in b[c].dropna()
+        }
         result["fossil_vs_expansion_list"] = fossil_against_list(records, names)
-    result["expert"] = (against_expert(records, tables.read(EXPERT)) if EXPERT.exists()
-                        else "no expert answers yet: the validation sample has not come back")
+    result["expert"] = (
+        against_expert(records, tables.read(EXPERT))
+        if EXPERT.exists()
+        else "no expert answers yet: the validation sample has not come back"
+    )
     return result

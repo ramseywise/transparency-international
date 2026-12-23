@@ -36,16 +36,55 @@ from ti import layout
 # Values that mean "nothing was entered" (compared after normalisation, case-insensitive).
 PLACEHOLDERS = frozenset(
     {
-        "", "-", "--", "---", ".", "..", "...", ",", "/", "//", "?", "??", "x", "xx",
-        "n/a", "n.a.", "n.a", "na", "n a", "none", "nil", "null", "not applicable",
-        "not available", "unknown", "tbc", "tbd", "to be confirmed", "to be determined",
+        "",
+        "-",
+        "--",
+        "---",
+        ".",
+        "..",
+        "...",
+        ",",
+        "/",
+        "//",
+        "?",
+        "??",
+        "x",
+        "xx",
+        "n/a",
+        "n.a.",
+        "n.a",
+        "na",
+        "n a",
+        "none",
+        "nil",
+        "null",
+        "not applicable",
+        "not available",
+        "unknown",
+        "tbc",
+        "tbd",
+        "to be confirmed",
+        "to be determined",
     }
 )
 
 _QUOTES = {
-    "‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "´": "'",
-    "“": '"', "”": '"', "„": '"', "‟": '"',
-    "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-",
+    "‘": "'",
+    "’": "'",
+    "‚": "'",
+    "‛": "'",
+    "′": "'",
+    "´": "'",
+    "“": '"',
+    "”": '"',
+    "„": '"',
+    "‟": '"',
+    "‐": "-",
+    "‑": "-",
+    "‒": "-",
+    "–": "-",
+    "—": "-",
+    "−": "-",
 }
 _QUOTE_TABLE = str.maketrans(_QUOTES)
 # Zero-width and invisible characters, soft hyphen, BOM, bidi marks.
@@ -91,8 +130,12 @@ def clean_series_steps(raw: pd.Series) -> pd.DataFrame:
     Returns columns: unicode, whitespace, final (placeholder applied). Missing stays missing.
     """
     present = raw.notna()
-    step1 = raw.where(~present, raw.map(lambda v: normalise_unicode(v) if isinstance(v, str) else v))
-    step2 = step1.where(~present, step1.map(lambda v: collapse_whitespace(v) if isinstance(v, str) else v))
+    step1 = raw.where(
+        ~present, raw.map(lambda v: normalise_unicode(v) if isinstance(v, str) else v)
+    )
+    step2 = step1.where(
+        ~present, step1.map(lambda v: collapse_whitespace(v) if isinstance(v, str) else v)
+    )
     final = step2.map(lambda v: None if (isinstance(v, str) and is_placeholder(v)) else v)
     return pd.DataFrame({"unicode": step1, "whitespace": step2, "final": final})
 
@@ -102,7 +145,22 @@ def ascii_fold(value: str) -> str:
     s = unicodedata.normalize("NFKD", value)
     s = "".join(c for c in s if not unicodedata.combining(c))
     # Letters NFKD does not decompose.
-    return s.translate(str.maketrans({"ø": "o", "Ø": "O", "ł": "l", "Ł": "L", "đ": "d", "ß": "ss", "æ": "ae", "Æ": "AE", "œ": "oe", "ı": "i"}))
+    return s.translate(
+        str.maketrans(
+            {
+                "ø": "o",
+                "Ø": "O",
+                "ł": "l",
+                "Ł": "L",
+                "đ": "d",
+                "ß": "ss",
+                "æ": "ae",
+                "Æ": "AE",
+                "œ": "oe",
+                "ı": "i",
+            }
+        )
+    )
 
 
 _HONORIFICS = re.compile(
@@ -126,7 +184,14 @@ def person_key(name: str | None, nominator: str | None) -> str | None:
 
 # --- Loading -------------------------------------------------------------------------------
 
-RAW_COLUMNS = ["Nominated by", "Name", "Functional title", "Department", "Home organization", "Relation"]
+RAW_COLUMNS = [
+    "Nominated by",
+    "Name",
+    "Functional title",
+    "Department",
+    "Home organization",
+    "Relation",
+]
 SCOPE_SHEETS = ("Parties", "Party overflow")
 BADGE_TYPES = {"Parties": "Party", "Party overflow": "Party overflow"}
 
@@ -154,7 +219,9 @@ def load_party_sheets(path: str | Path) -> pd.DataFrame:
 # --- Stable row id -------------------------------------------------------------------------
 
 
-def add_row_ids(df: pd.DataFrame, columns: list[str], badge_col: str = "badge_type") -> pd.DataFrame:
+def add_row_ids(
+    df: pd.DataFrame, columns: list[str], badge_col: str = "badge_type"
+) -> pd.DataFrame:
     """Add `row_id`: hash of badge type + the raw field values + an occurrence counter.
 
     The id does not depend on row order or on cleaning rules, so it survives re-runs and
@@ -183,16 +250,62 @@ CSV_OUT = ROOT / "data" / "raw" / "unfcc-full-2026.csv"
 LOG_DIR = OUT
 
 # D7: the fixed list of 28 nominators, as spelled in the file.
-EU27 = ["Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland",
-        "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg",
-        "Malta", "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden"]
+EU27 = [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czechia",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+]
 EU_SCOPE = EU27 + ["European Union"]
 # Extra spellings of country names that people type as an "organisation".
-COUNTRY_ALIASES = ["Czech Republic", "Turkey", "Russia", "Korea", "South Korea", "UK", "USA", "United States",
-                   "United States of America", "The Netherlands", "Holland", "Deutschland", "Italia", "Espana", "Polska"]
+COUNTRY_ALIASES = [
+    "Czech Republic",
+    "Turkey",
+    "Russia",
+    "Korea",
+    "South Korea",
+    "UK",
+    "USA",
+    "United States",
+    "United States of America",
+    "The Netherlands",
+    "Holland",
+    "Deutschland",
+    "Italia",
+    "Espana",
+    "Polska",
+]
 NOTEBOOK = {"total": 3821, "Party": 1381, "Party overflow": 2440}
-TEXT_COLS = {"Nominated by": "nominated_by_clean", "Functional title": "title_clean", "Department": "department_clean",
-             "Home organization": "home_org_clean", "Relation": "relation_clean"}
+TEXT_COLS = {
+    "Nominated by": "nominated_by_clean",
+    "Functional title": "title_clean",
+    "Department": "department_clean",
+    "Home organization": "home_org_clean",
+    "Relation": "relation_clean",
+}
 
 
 def examples(before: pd.Series, after: pd.Series, n: int = 3) -> list[tuple[str, str]]:
@@ -274,13 +387,20 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     else:
         # All delegations. A row with no nominator cannot be placed in one: none exist today, stop if one appears.
         if full["nominated_by_clean"].isna().any():
-            raise SystemExit("rows without a nominator on the Parties sheets; decide how to treat them")
+            raise SystemExit(
+                "rows without a nominator on the Parties sheets; decide how to treat them"
+            )
         delegations = sorted(full["nominated_by_clean"].unique())
         in_scope = pd.Series(True, index=full.index)
     df = full[in_scope].reset_index(drop=True)
     stats["rows_out_of_scope"] = int((~in_scope).sum())
     stats["rows_scoped"] = len(df)
-    raw_counts = full[full["Nominated by"].isin(delegations)].groupby(["Nominated by", "badge_type"]).size().unstack(fill_value=0)
+    raw_counts = (
+        full[full["Nominated by"].isin(delegations)]
+        .groupby(["Nominated by", "badge_type"])
+        .size()
+        .unstack(fill_value=0)
+    )
 
     # ---- Row ids (from raw values, before cleaning) ----------------------------------------
     df = add_row_ids(df, RAW_COLUMNS)
@@ -292,8 +412,12 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
         raw = df[col]
         rule_counts[col] = {
             "unicode": int((raw.notna() & (raw != steps["unicode"])).sum()),
-            "whitespace": int((steps["unicode"].notna() & (steps["unicode"] != steps["whitespace"])).sum()),
-            "placeholder_or_blank_to_empty": int((steps["whitespace"].notna() & steps["final"].isna()).sum()),
+            "whitespace": int(
+                (steps["unicode"].notna() & (steps["unicode"] != steps["whitespace"])).sum()
+            ),
+            "placeholder_or_blank_to_empty": int(
+                (steps["whitespace"].notna() & steps["final"].isna()).sum()
+            ),
             "already_blank": int(raw.isna().sum()),
         }
         df[new] = steps["final"]
@@ -304,9 +428,13 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     stats["text_rules"] = rule_counts
 
     # ---- D6 duplicates (flag, never delete) --------------------------------------------------
-    df["person_key"] = [person_key(n, c) for n, c in zip(df["Name"], df["nominated_by_clean"], strict=False)]
+    df["person_key"] = [
+        person_key(n, c) for n, c in zip(df["Name"], df["nominated_by_clean"], strict=False)
+    ]
     party_keys = set(df.loc[df["badge_type"] == "Party", "person_key"].dropna())
-    df["dup_on_party_badge"] = (df["badge_type"] == "Party overflow") & df["person_key"].isin(party_keys)
+    df["dup_on_party_badge"] = (df["badge_type"] == "Party overflow") & df["person_key"].isin(
+        party_keys
+    )
     grp = df.groupby(["badge_type", "person_key"])["row_id"].transform("size")
     df["dup_within_sheet"] = df["person_key"].notna() & (grp > 1)
     df["counted_once"] = ~df["dup_on_party_badge"]
@@ -315,8 +443,14 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     stats["no_name_key"] = int(df["person_key"].isna().sum())
 
     # ---- Organisations, pass 1 ---------------------------------------------------------------
-    country_keys = {normalise_org_name(x, strip_legal=False) for x in set(full["Nominated by"].dropna()) | set(COUNTRY_ALIASES)}
-    df["no_org_reason"] = [no_org_reason(c, r, country_keys) for c, r in zip(df["home_org_clean"], df["Home organization"], strict=False)]
+    country_keys = {
+        normalise_org_name(x, strip_legal=False)
+        for x in set(full["Nominated by"].dropna()) | set(COUNTRY_ALIASES)
+    }
+    df["no_org_reason"] = [
+        no_org_reason(c, r, country_keys)
+        for c, r in zip(df["home_org_clean"], df["Home organization"], strict=False)
+    ]
     has_org = df["no_org_reason"].isna()
     df["org_key"] = pd.Series(pd.NA, index=df.index, dtype="object")
     df["org_scope"] = pd.Series(pd.NA, index=df.index, dtype="object")
@@ -333,29 +467,37 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     stats["keys_pass1"] = int(df["org_key"].nunique())
 
     # Cleaned-name and legal-suffix rule counts (home org, distinct strings and rows)
-    nosuf = df.loc[has_org, "home_org_clean"].map(lambda s: normalise_org_name(s, strip_legal=False))
+    nosuf = df.loc[has_org, "home_org_clean"].map(
+        lambda s: normalise_org_name(s, strip_legal=False)
+    )
     stats["rows_key_differs_from_name_nolegal"] = int((nosuf != keys).sum())
-    ex["legal"] = examples(df.loc[has_org, "home_org_clean"].where(nosuf != keys), keys.where(nosuf != keys))
+    ex["legal"] = examples(
+        df.loc[has_org, "home_org_clean"].where(nosuf != keys), keys.where(nosuf != keys)
+    )
 
     # ---- Pass 1 org table ----------------------------------------------------------------------
     org_rows = df[has_org]
     g = org_rows.groupby("org_id")
-    orgs = pd.DataFrame({
-        "org_key": g["org_key"].first(),
-        "org_scope": g["org_scope"].first(),
-        "countries": g["nominated_by_clean"].agg(lambda s: sorted(set(s))),
-        "spellings": g["home_org_clean"].agg(lambda s: Counter(s)),
-        "raw_spellings": g["Home organization"].agg(lambda s: sorted(set(s))),
-        "n_party": g["badge_type"].agg(lambda s: int((s == "Party").sum())),
-        "n_party_overflow": g["badge_type"].agg(lambda s: int((s == "Party overflow").sum())),
-    }).reset_index()
+    orgs = pd.DataFrame(
+        {
+            "org_key": g["org_key"].first(),
+            "org_scope": g["org_scope"].first(),
+            "countries": g["nominated_by_clean"].agg(lambda s: sorted(set(s))),
+            "spellings": g["home_org_clean"].agg(lambda s: Counter(s)),
+            "raw_spellings": g["Home organization"].agg(lambda s: sorted(set(s))),
+            "n_party": g["badge_type"].agg(lambda s: int((s == "Party").sum())),
+            "n_party_overflow": g["badge_type"].agg(lambda s: int((s == "Party overflow").sum())),
+        }
+    ).reset_index()
     orgs["canonical_name"] = orgs["spellings"].map(canonical_name)
     orgs["n_delegates"] = orgs["n_party"] + orgs["n_party_overflow"]
     ex["pass1"] = []
     multi = orgs[orgs["spellings"].map(len) > 1].sort_values("n_delegates", ascending=False)
     stats["pass1_orgs_with_several_spellings"] = len(multi)
     stats["pass1_spellings_collapsed"] = int(multi["spellings"].map(len).sum() - len(multi))
-    for _, r in multi.iloc[[0, len(multi) // 2, len(multi) - 1]].iterrows() if len(multi) >= 3 else []:
+    for _, r in (
+        multi.iloc[[0, len(multi) // 2, len(multi) - 1]].iterrows() if len(multi) >= 3 else []
+    ):
         ex["pass1"].append((" / ".join(sorted(r["spellings"])), r["canonical_name"]))
 
     # ---- Pass 2 ------------------------------------------------------------------------------------
@@ -370,11 +512,20 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
         # An auto pair that would join two organisations which both have EU delegates, and that no EU
         # delegation shares, is a merge the EU run never saw. Waves 1-5 refer to both ids: hold it for review.
         ctry = dict(zip(orgs["org_id"], orgs["countries"], strict=False))
-        held = (pairs["decision"] == "auto") & pd.Series([
-            priority.get(a, 0) > 0 and priority.get(b, 0) > 0 and not (set(ctry[a]) & set(ctry[b]) & set(EU_SCOPE))
-            for a, b in zip(pairs["org_id_a"], pairs["org_id_b"], strict=False)
-        ], index=pairs.index, dtype=bool)
-        pairs.loc[held, ["decision", "note"]] = ["propose", "would join two EU organisations on non-EU evidence"]
+        held = (pairs["decision"] == "auto") & pd.Series(
+            [
+                priority.get(a, 0) > 0
+                and priority.get(b, 0) > 0
+                and not (set(ctry[a]) & set(ctry[b]) & set(EU_SCOPE))
+                for a, b in zip(pairs["org_id_a"], pairs["org_id_b"], strict=False)
+            ],
+            index=pairs.index,
+            dtype=bool,
+        )
+        pairs.loc[held, ["decision", "note"]] = [
+            "propose",
+            "would join two EU organisations on non-EU evidence",
+        ]
         stats["auto_held_two_eu_orgs"] = int(held.sum())
     mapping = resolve_auto_merges(pairs, sizes, priority)
     stats["pairs_scored"] = len(pairs)
@@ -382,21 +533,31 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     stats["proposed_left"] = int((pairs["decision"] == "propose").sum())
     df["org_id_pass1"] = df["org_id"]
     df["org_id"] = df["org_id"].map(lambda i: mapping.get(i, i) if isinstance(i, str) else i)
-    df["org_merge_pass"] = df["org_id_pass1"].map(lambda i: "pass2_auto" if isinstance(i, str) and i in mapping else ("pass1" if isinstance(i, str) else None))
+    df["org_merge_pass"] = df["org_id_pass1"].map(
+        lambda i: (
+            "pass2_auto"
+            if isinstance(i, str) and i in mapping
+            else ("pass1" if isinstance(i, str) else None)
+        )
+    )
     stats["orgs_final"] = int(df["org_id"].nunique())
 
     # Final organisation table
     org_rows = df[df["org_id"].notna()]
     g = org_rows.groupby("org_id")
-    final = pd.DataFrame({
-        "countries": g["nominated_by_clean"].agg(lambda s: sorted(set(s))),
-        "spellings": g["home_org_clean"].agg(lambda s: Counter(s)),
-        "raw_spellings": g["Home organization"].agg(lambda s: sorted(set(s))),
-        "n_delegates_party": g["badge_type"].agg(lambda s: int((s == "Party").sum())),
-        "n_delegates_party_overflow": g["badge_type"].agg(lambda s: int((s == "Party overflow").sum())),
-        "pass1_ids_merged": g["org_id_pass1"].agg(lambda s: sorted(set(s))),
-        "scope": g["org_scope"].first(),
-    }).reset_index()
+    final = pd.DataFrame(
+        {
+            "countries": g["nominated_by_clean"].agg(lambda s: sorted(set(s))),
+            "spellings": g["home_org_clean"].agg(lambda s: Counter(s)),
+            "raw_spellings": g["Home organization"].agg(lambda s: sorted(set(s))),
+            "n_delegates_party": g["badge_type"].agg(lambda s: int((s == "Party").sum())),
+            "n_delegates_party_overflow": g["badge_type"].agg(
+                lambda s: int((s == "Party overflow").sum())
+            ),
+            "pass1_ids_merged": g["org_id_pass1"].agg(lambda s: sorted(set(s))),
+            "scope": g["org_scope"].first(),
+        }
+    ).reset_index()
     final["canonical_name"] = final["spellings"].map(canonical_name)
     final["n_delegates"] = final["n_delegates_party"] + final["n_delegates_party_overflow"]
     final["country_context"] = [c[0] if len(c) == 1 else "; ".join(c) for c in final["countries"]]
@@ -405,20 +566,43 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     final["acronym_like"] = final["canonical_name"].map(is_acronym_like)
     final["clean_spellings"] = final["spellings"].map(lambda c: sorted(c))
     final["raw_spellings"] = final["raw_spellings"].map(list)
-    out_orgs = final[["org_id", "canonical_name", "country_context", "countries", "country_scoped", "raw_spellings",
-                      "clean_spellings", "n_delegates", "n_delegates_party", "n_delegates_party_overflow",
-                      "pass1_ids_merged", "merged_in_pass2", "acronym_like"]].sort_values(["n_delegates", "canonical_name"], ascending=[False, True], ignore_index=True)
+    out_orgs = final[
+        [
+            "org_id",
+            "canonical_name",
+            "country_context",
+            "countries",
+            "country_scoped",
+            "raw_spellings",
+            "clean_spellings",
+            "n_delegates",
+            "n_delegates_party",
+            "n_delegates_party_overflow",
+            "pass1_ids_merged",
+            "merged_in_pass2",
+            "acronym_like",
+        ]
+    ].sort_values(["n_delegates", "canonical_name"], ascending=[False, True], ignore_index=True)
     stats["orgs_single_delegate"] = int((out_orgs["n_delegates"] == 1).sum())
     stats["orgs_acronym_like"] = int(out_orgs["acronym_like"].sum())
 
     # Auto-merge examples (organisation names only)
     auto_pairs = pairs[pairs["decision"] == "auto"].sort_values("score", ascending=False)
-    ex["auto"] = [(f"{r.name_a} ({r.country})", f"{r.name_b}", r.score) for r in auto_pairs.itertuples()]
+    ex["auto"] = [
+        (f"{r.name_a} ({r.country})", f"{r.name_b}", r.score) for r in auto_pairs.itertuples()
+    ]
 
     # ---- Write outputs -------------------------------------------------------------------------------
-    delegates = df.drop(columns=["org_scope", "org_id_pass1"]).rename(columns={"org_key": "org_key"})
-    delegates.insert(delegates.columns.get_loc("org_id") + 1, "org_canonical_name",
-                     delegates["org_id"].map(dict(zip(out_orgs["org_id"], out_orgs["canonical_name"], strict=False))))
+    delegates = df.drop(columns=["org_scope", "org_id_pass1"]).rename(
+        columns={"org_key": "org_key"}
+    )
+    delegates.insert(
+        delegates.columns.get_loc("org_id") + 1,
+        "org_canonical_name",
+        delegates["org_id"].map(
+            dict(zip(out_orgs["org_id"], out_orgs["canonical_name"], strict=False))
+        ),
+    )
     delegates.to_parquet(out / names["delegates"], index=False)
     out_orgs.to_parquet(out / names["organisations"], index=False)
     pairs.to_csv(out / names["merges"], index=False)
@@ -428,46 +612,82 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
         # The EU pairs keep their reviewed sheet (merge_review_eu.csv; the module that made it was removed 2026-12-23).
         eu_pair = pairs["country"].isin(EU_SCOPE)
         stats["pairs_eu_countries"] = int(eu_pair.sum())
-        stats["proposed_left_eu_countries"] = int((eu_pair & (pairs["decision"] == "propose")).sum())
+        stats["proposed_left_eu_countries"] = int(
+            (eu_pair & (pairs["decision"] == "propose")).sum()
+        )
         stats["proposed_left_other"] = int((~eu_pair & (pairs["decision"] == "propose")).sum())
         stats["auto_merges_other"] = int((~eu_pair & (pairs["decision"] == "auto")).sum())
         pend = pairs[~eu_pair].copy()
-        pend["decision"] = pend["decision"].map({"propose": "proposed_not_merged", "auto": "auto_merged_unreviewed"})
+        pend["decision"] = pend["decision"].map(
+            {"propose": "proposed_not_merged", "auto": "auto_merged_unreviewed"}
+        )
         pend["expert_decision"] = ""
         pend["expert_note"] = ""
         pend.to_csv(out / "merge_review_pending.csv", index=False)
 
     # ---- Reconciliation --------------------------------------------------------------------------------
     rec = raw_counts.copy()
-    out_counts = delegates.groupby(["nominated_by_clean", "badge_type"]).size().unstack(fill_value=0)
+    out_counts = (
+        delegates.groupby(["nominated_by_clean", "badge_type"]).size().unstack(fill_value=0)
+    )
     rec = rec.reindex(delegations).fillna(0).astype(int)
     out_counts = out_counts.reindex(delegations).fillna(0).astype(int)
     for b in ("Party", "Party overflow"):
         for c in (rec, out_counts):
             if b not in c:
                 c[b] = 0
-    mismatch = int((rec[["Party", "Party overflow"]] != out_counts[["Party", "Party overflow"]]).sum().sum())
+    mismatch = int(
+        (rec[["Party", "Party overflow"]] != out_counts[["Party", "Party overflow"]]).sum().sum()
+    )
     stats["reconciliation_mismatches"] = mismatch
     if mismatch:
         raise SystemExit("per-delegation counts differ from the raw file")
-    recon = pd.DataFrame({
-        "Delegation": delegations,
-        "Raw Party": rec["Party"].values, "Out Party": out_counts["Party"].values,
-        "Raw overflow": rec["Party overflow"].values, "Out overflow": out_counts["Party overflow"].values,
-        "Counted once (D6)": delegates.groupby("nominated_by_clean")["counted_once"].sum().reindex(delegations).fillna(0).astype(int).values,
-    })
-    recon.loc[len(recon)] = ["Total", recon["Raw Party"].sum(), recon["Out Party"].sum(), recon["Raw overflow"].sum(),
-                             recon["Out overflow"].sum(), recon["Counted once (D6)"].sum()]
+    recon = pd.DataFrame(
+        {
+            "Delegation": delegations,
+            "Raw Party": rec["Party"].values,
+            "Out Party": out_counts["Party"].values,
+            "Raw overflow": rec["Party overflow"].values,
+            "Out overflow": out_counts["Party overflow"].values,
+            "Counted once (D6)": delegates.groupby("nominated_by_clean")["counted_once"]
+            .sum()
+            .reindex(delegations)
+            .fillna(0)
+            .astype(int)
+            .values,
+        }
+    )
+    recon.loc[len(recon)] = [
+        "Total",
+        recon["Raw Party"].sum(),
+        recon["Out Party"].sum(),
+        recon["Raw overflow"].sum(),
+        recon["Out overflow"].sum(),
+        recon["Counted once (D6)"].sum(),
+    ]
     stats["total"] = int(len(delegates))
     stats["by_badge"] = delegates["badge_type"].value_counts().to_dict()
     stats["delegations"] = len(delegations)
     if scope == "eu":  # the keys the EU outputs always had
         stats["eu_total"], stats["eu_by_badge"] = stats["total"], stats["by_badge"]
 
-    reasons = delegates["no_org_reason"].value_counts().reindex(list(NO_ORG_REASONS)).fillna(0).astype(int)
+    reasons = (
+        delegates["no_org_reason"]
+        .value_counts()
+        .reindex(list(NO_ORG_REASONS))
+        .fillna(0)
+        .astype(int)
+    )
     stats["no_org_by_reason"] = reasons.to_dict()
-    by_deleg = (delegates[delegates["no_org_reason"].notna()].groupby(["nominated_by_clean", "no_org_reason"]).size()
-                .unstack(fill_value=0).reindex(delegations).fillna(0).astype(int))
+    by_deleg = (
+        delegates[delegates["no_org_reason"].notna()]
+        .groupby(["nominated_by_clean", "no_org_reason"])
+        .size()
+        .unstack(fill_value=0)
+        .reindex(delegations)
+        .fillna(0)
+        .astype(int)
+    )
     for r in NO_ORG_REASONS:
         if r not in by_deleg:
             by_deleg[r] = 0
@@ -478,8 +698,13 @@ def run_cleaning(scope: str = "all", out: Path | None = None, raw: Path | None =
     # Items that are organisation-like but unresolved (for the log): acronyms and country-scoped names
     acr = out_orgs[out_orgs["acronym_like"]]
     stats["acronym_delegates"] = int(acr["n_delegates"].sum())
-    titled = delegates.loc[delegates["no_org_reason"].isin(["person_or_title", "generic", "country_name"]), ["home_org_clean", "no_org_reason"]]
-    ex["no_org_values"] = sorted(set(zip(titled["no_org_reason"], titled["home_org_clean"], strict=False)))
+    titled = delegates.loc[
+        delegates["no_org_reason"].isin(["person_or_title", "generic", "country_name"]),
+        ["home_org_clean", "no_org_reason"],
+    ]
+    ex["no_org_values"] = sorted(
+        set(zip(titled["no_org_reason"], titled["home_org_clean"], strict=False))
+    )
 
     write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, out / names["log"], scope)
     (out / names["stats"]).write_text(json.dumps(stats, indent=2, default=str))
@@ -493,7 +718,9 @@ def fmt_ex(items: list, empty: str = "none in this data") -> str:
     return "".join(f"- `{b}` -> `{a}`\n" for b, a in items)
 
 
-def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, scope: str = "eu") -> None:
+def write_log(
+    stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, scope: str = "eu"
+) -> None:
     from ti.studies.unfccc_delegates.prepare.orgs import AUTO_THRESHOLD, PROPOSE_CUTOFF
 
     tr = stats["text_rules"]
@@ -510,9 +737,11 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, 
         "## Scope",
         "",
         f"- Sheets read: Parties and Party overflow, {stats['rows_in']:,} rows ({stats['rows_in_by_sheet'].get('Party', 0):,} and {stats['rows_in_by_sheet'].get('Party overflow', 0):,}).",
-        ("- Scope rule (D7): `Nominated by` is one of the 27 EU member states or `European Union` (28 nominators). All 28 are present in the file (checked by the script, which stops if one is missing)."
-         if scope == "eu" else
-         f"- Scope rule: every delegation on the two sheets ({stats['delegations']} nominators). The EU run (`eu` scope) is kept beside it; the 28 EU nominators are checked present in both."),
+        (
+            "- Scope rule (D7): `Nominated by` is one of the 27 EU member states or `European Union` (28 nominators). All 28 are present in the file (checked by the script, which stops if one is missing)."
+            if scope == "eu"
+            else f"- Scope rule: every delegation on the two sheets ({stats['delegations']} nominators). The EU run (`eu` scope) is kept beside it; the 28 EU nominators are checked present in both."
+        ),
         f"- Rows outside the scope: {stats['rows_out_of_scope']:,}. Rows kept: {stats['rows_scoped']:,}.",
         "",
         "## Rules and what they changed",
@@ -524,9 +753,15 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, 
     ]
     for col in TEXT_COLS:
         t = tr[col]
-        lines.append(f"| R1 Unicode: NFKC, remove invisible/control characters, straighten curly quotes and dashes | {col} | {t['unicode']:,} |")
-        lines.append(f"| R2 Whitespace: non-breaking spaces to spaces, collapse runs, trim | {col} | {t['whitespace']:,} |")
-        lines.append(f"| R3 Placeholder to empty (\"-\", \"//\", \"n/a\", no letters or digits ...) | {col} | {t['placeholder_or_blank_to_empty']:,} |")
+        lines.append(
+            f"| R1 Unicode: NFKC, remove invisible/control characters, straighten curly quotes and dashes | {col} | {t['unicode']:,} |"
+        )
+        lines.append(
+            f"| R2 Whitespace: non-breaking spaces to spaces, collapse runs, trim | {col} | {t['whitespace']:,} |"
+        )
+        lines.append(
+            f'| R3 Placeholder to empty ("-", "//", "n/a", no letters or digits ...) | {col} | {t["placeholder_or_blank_to_empty"]:,} |'
+        )
     lines += [
         f"| (already empty in the raw file) | Home organization | {ho['already_blank']:,} |",
         f"| R4 Matching key: remove diacritics, case, punctuation; drop trailing legal forms (Ltd, GmbH, S.A., S.p.A., A/S ...) | Home organization (rows where the legal-form step alone changed the key) | {stats['rows_key_differs_from_name_nolegal']:,} |",
@@ -537,15 +772,20 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, 
         "",
         "### Before and after, organisation names only",
         "",
-        "R1 Unicode (home organisation)", fmt_ex(ex["unicode"]).rstrip(),
+        "R1 Unicode (home organisation)",
+        fmt_ex(ex["unicode"]).rstrip(),
         "",
-        "R2 Whitespace", fmt_ex(ex["whitespace"]).rstrip(),
+        "R2 Whitespace",
+        fmt_ex(ex["whitespace"]).rstrip(),
         "",
-        "R3 Placeholder to empty", fmt_ex(ex["placeholder"]).rstrip(),
+        "R3 Placeholder to empty",
+        fmt_ex(ex["placeholder"]).rstrip(),
         "",
-        "R4 Matching key (legal form dropped; keys are for matching, not display)", fmt_ex(ex["legal"]).rstrip(),
+        "R4 Matching key (legal form dropped; keys are for matching, not display)",
+        fmt_ex(ex["legal"]).rstrip(),
         "",
-        "R5 Pass 1: spellings that share a key become one organisation (spellings -> canonical name)", fmt_ex(ex["pass1"]).rstrip(),
+        "R5 Pass 1: spellings that share a key become one organisation (spellings -> canonical name)",
+        fmt_ex(ex["pass1"]).rstrip(),
         "",
         "R6 Pass 2 auto-merges: see the list under Pass 2.",
         "",
@@ -557,8 +797,16 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, 
         f"Rows in (both sheets, all delegations): {stats['rows_in']:,}. Rows dropped as out of scope: {stats['rows_out_of_scope']:,} (nominator outside the scope). Rows out: {stats['total']:,}. "
         f"No in-scope row was dropped by any rule; D6 duplicates are flagged in `dup_on_party_badge` and kept, so `counted_once` is False for {stats['dup_on_party_badge']:,} rows.",
         "",
-        (f"Comparison with the profile notebook (EU scope only): total {stats['total']:,} (notebook 3,821), Party {stats['by_badge'].get('Party')} (1,381), Party overflow {stats['by_badge'].get('Party overflow')} (2,440)." if scope == "eu" else ""),
-        (f"The notebook's \"about 1,559 distinct organisation strings\" is its own normalised count; this script counts {stats['distinct_org_strings_raw']:,} distinct strings as typed and {stats['distinct_org_strings_clean']:,} after R1 to R3 (among rows with an organisation), and {stats['keys_pass1']:,} distinct matching keys after R4." if scope == "eu" else f"This script counts {stats['distinct_org_strings_raw']:,} distinct organisation strings as typed and {stats['distinct_org_strings_clean']:,} after R1 to R3 (among rows with an organisation), and {stats['keys_pass1']:,} distinct matching keys after R4."),
+        (
+            f"Comparison with the profile notebook (EU scope only): total {stats['total']:,} (notebook 3,821), Party {stats['by_badge'].get('Party')} (1,381), Party overflow {stats['by_badge'].get('Party overflow')} (2,440)."
+            if scope == "eu"
+            else ""
+        ),
+        (
+            f'The notebook\'s "about 1,559 distinct organisation strings" is its own normalised count; this script counts {stats["distinct_org_strings_raw"]:,} distinct strings as typed and {stats["distinct_org_strings_clean"]:,} after R1 to R3 (among rows with an organisation), and {stats["keys_pass1"]:,} distinct matching keys after R4.'
+            if scope == "eu"
+            else f"This script counts {stats['distinct_org_strings_raw']:,} distinct organisation strings as typed and {stats['distinct_org_strings_clean']:,} after R1 to R3 (among rows with an organisation), and {stats['keys_pass1']:,} distinct matching keys after R4."
+        ),
         "",
         "Per delegation, raw file versus output (the script stops if any cell differs):",
         "",
@@ -581,13 +829,21 @@ def write_log(stats, ex, recon, by_deleg, reasons, pairs, out_orgs, path: Path, 
         "",
         "Auto-merges applied (score, name kept first; the second is merged into the organisation with more delegates):",
         "",
-        "".join(f"- {s}: `{a}` and `{b}`\n" for a, b, s in ex["auto"]).rstrip() if ex["auto"] else "- none",
+        "".join(f"- {s}: `{a}` and `{b}`\n" for a, b, s in ex["auto"]).rstrip()
+        if ex["auto"]
+        else "- none",
         "",
         "## Delegates with no usable organisation",
         "",
-        "Reason codes: `blank` (empty in the raw file), `placeholder` (only punctuation or a placeholder word), `generic` (e.g. \"Independent\"), `country_name` (a country typed as the organisation), `person_or_title` (a job title typed instead of an organisation). No organisation is inferred from other fields in this pass.",
+        'Reason codes: `blank` (empty in the raw file), `placeholder` (only punctuation or a placeholder word), `generic` (e.g. "Independent"), `country_name` (a country typed as the organisation), `person_or_title` (a job title typed instead of an organisation). No organisation is inferred from other fields in this pass.',
         "",
-        md_table(pd.DataFrame({"Reason": reasons.index, "Delegates": reasons.values}).pipe(lambda d: pd.concat([d, pd.DataFrame({"Reason": ["Total"], "Delegates": [int(reasons.sum())]})]))),
+        md_table(
+            pd.DataFrame({"Reason": reasons.index, "Delegates": reasons.values}).pipe(
+                lambda d: pd.concat(
+                    [d, pd.DataFrame({"Reason": ["Total"], "Delegates": [int(reasons.sum())]})]
+                )
+            )
+        ),
         "",
         "By delegation:",
         "",
@@ -622,7 +878,9 @@ def workbook_to_csv() -> None:
     CSV_OUT.parent.mkdir(parents=True, exist_ok=True)
     # utf-8-sig so Excel shows accented names correctly
     combined.to_csv(CSV_OUT, index=False, encoding="utf-8-sig")
-    print(f"total: {len(combined)} rows, {combined.shape[1]} columns -> {CSV_OUT.relative_to(ROOT)}")
+    print(
+        f"total: {len(combined)} rows, {combined.shape[1]} columns -> {CSV_OUT.relative_to(ROOT)}"
+    )
 
 
 def main(argv: list[str] | None = None) -> None:

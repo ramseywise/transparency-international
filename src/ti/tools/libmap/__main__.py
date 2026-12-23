@@ -34,8 +34,11 @@ def main() -> None:
     b = sub.add_parser("build", help="write graph.json and index.html into a folder")
     b.add_argument("--out", required=True)
     b.add_argument("--k", type=int, default=K)
-    b.add_argument("--all-indexed", action="store_true",
-                   help="also draw indexed sources that have no reading record yet")
+    b.add_argument(
+        "--all-indexed",
+        action="store_true",
+        help="also draw indexed sources that have no reading record yet",
+    )
     t = sub.add_parser("topics", help="draft clusters of one study's library, to name")
     t.add_argument("study")
     t.add_argument("--cut", type=float, default=0.25)
@@ -43,8 +46,10 @@ def main() -> None:
     if a.cmd == "build":
         G = write(a.out, k=a.k, only_read=not a.all_indexed)
         for s, info in G["meta"]["studies"].items():
-            print(f"{s}: {info['sources']} sources, {info['read']} read, "
-                  f"{info['placed']} placed by nearest topic")
+            print(
+                f"{s}: {info['sources']} sources, {info['read']} read, "
+                f"{info['placed']} placed by nearest topic"
+            )
         cites = sum(e["type"] == "cites" for e in G["edges"])
         print(f"total: {G['meta']['sources']} sources, {len(G['edges'])} edges ({cites} cites)")
     else:

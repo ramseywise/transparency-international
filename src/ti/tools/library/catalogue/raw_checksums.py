@@ -10,6 +10,7 @@ that changed later must fail the test, not get a new checksum.
 Run from the workspace root:
     uv run python -I -m ti.tools.library.catalogue.raw_checksums [--library <study>]    (all libraries if none named)
 """
+
 from __future__ import annotations
 
 import datetime as dt
@@ -54,7 +55,11 @@ def uncovered(library: Path) -> list[Path]:
     """Raw files with neither a logged checksum nor a baseline entry."""
     have, held = logged(library), read(library)
     raw = library / paths.RAW
-    files = sorted(p for p in raw.rglob("*") if p.is_file() and not p.name.startswith(".")) if raw.is_dir() else []
+    files = (
+        sorted(p for p in raw.rglob("*") if p.is_file() and not p.name.startswith("."))
+        if raw.is_dir()
+        else []
+    )
     return [p for p in files if p.resolve() not in have and str(p.relative_to(library)) not in held]
 
 
@@ -67,14 +72,19 @@ def baseline(library: Path, today: str | None = None) -> int:
         held[str(p.relative_to(library))] = {"sha256": sha256(p), "taken": today}
     if new:
         (library / BASELINE).parent.mkdir(parents=True, exist_ok=True)
-        (library / BASELINE).write_text(json.dumps(dict(sorted(held.items())), indent=1), encoding="utf-8")
+        (library / BASELINE).write_text(
+            json.dumps(dict(sorted(held.items())), indent=1), encoding="utf-8"
+        )
     return len(new)
 
 
 def changed(library: Path) -> list[str]:
     """Baseline entries whose file is still there and no longer matches."""
-    return sorted(rel for rel, e in read(library).items()
-                  if (library / rel).exists() and sha256(library / rel) != e["sha256"])
+    return sorted(
+        rel
+        for rel, e in read(library).items()
+        if (library / rel).exists() and sha256(library / rel) != e["sha256"]
+    )
 
 
 def main(argv: list[str]) -> None:

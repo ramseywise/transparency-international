@@ -16,13 +16,14 @@ setup:
 	uvx pre-commit install
 
 lint:
-	uv run ruff check . --select F,I,E9
+	uv run ruff check .
+	uv run ruff format --check .
 
-lint-all:
-	uv run ruff check . --statistics --exit-zero
+lint-all: lint
 
 fix:
-	uv run ruff check . --select F,I,E9 --fix
+	uv run ruff check . --fix
+	uv run ruff format .
 
 test:
 	uv run pytest -q

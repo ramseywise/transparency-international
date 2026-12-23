@@ -11,6 +11,7 @@ still get round it. Here the files are compared with a checksum taken earlier.
 - Library raw files the log does not cover: compared with processed/raw-checksums.json in the library,
   written once by ti.tools.library.catalogue.raw_checksums. A raw file with neither fails.
 """
+
 import hashlib
 import json
 import subprocess
@@ -51,9 +52,7 @@ def test_tracked_raw_files_are_unchanged():
         f"{len(unlisted)} raw file(s) in git have no stored checksum: {unlisted}. "
         "If a new raw file was added on purpose, add its sha256 to tests/fixtures/raw-checksums.json."
     )
-    changed = [
-        f for f in tracked if (ROOT / f).exists() and sha256(ROOT / f) != stored[f]
-    ]
+    changed = [f for f in tracked if (ROOT / f).exists() and sha256(ROOT / f) != stored[f]]
     assert not changed, f"The raw file(s) {changed} have changed since they were downloaded. {SAY}"
 
 
@@ -76,18 +75,25 @@ def logged_checksums(library: Path) -> tuple[dict[Path, str], int]:
     return held, without
 
 
-LIBRARIES = sorted(p for p in (ROOT / "data" / "literature").glob("*-literature") if (p / "raw").is_dir()) \
-    if (ROOT / "data" / "literature").is_dir() else []
+LIBRARIES = (
+    sorted(p for p in (ROOT / "data" / "literature").glob("*-literature") if (p / "raw").is_dir())
+    if (ROOT / "data" / "literature").is_dir()
+    else []
+)
 
 
-@pytest.mark.parametrize("library", LIBRARIES or [None], ids=lambda p: p.name if p else "no-library")
+@pytest.mark.parametrize(
+    "library", LIBRARIES or [None], ids=lambda p: p.name if p else "no-library"
+)
 def test_library_raw_files_match_the_fetch_log(library, record_property):
     """Every logged file still on disk is read in full and compared with its logged checksum."""
     if library is None or not (library / paths.FETCH_LOG).exists():
         pytest.skip("this library is not on this machine")
     held, without = logged_checksums(library)
     record_property("logged_without_checksum", without)
-    print(f"{library.name}: {len(held)} files checked, {without} log lines carry no checksum (not checked)")
+    print(
+        f"{library.name}: {len(held)} files checked, {without} log lines carry no checksum (not checked)"
+    )
     changed = sorted(str(p.relative_to(library)) for p, want in held.items() if sha256(p) != want)
     assert not changed, (
         f"{len(changed)} raw file(s) in {library.name} no longer match the checksum logged when they "
@@ -95,12 +101,16 @@ def test_library_raw_files_match_the_fetch_log(library, record_property):
     )
 
 
-@pytest.mark.parametrize("library", LIBRARIES or [None], ids=lambda p: p.name if p else "no-library")
+@pytest.mark.parametrize(
+    "library", LIBRARIES or [None], ids=lambda p: p.name if p else "no-library"
+)
 def test_library_raw_files_outside_the_log_match_their_baseline(library):
     if library is None:
         pytest.skip("this library is not on this machine")
     changed = raw_checksums.changed(library)
-    assert not changed, f"{len(changed)} raw file(s) in {library.name} no longer match their baseline: {changed}. {SAY}"
+    assert not changed, (
+        f"{len(changed)} raw file(s) in {library.name} no longer match their baseline: {changed}. {SAY}"
+    )
     loose = [str(p.relative_to(library)) for p in raw_checksums.uncovered(library)]
     assert not loose, (
         f"{len(loose)} raw file(s) in {library.name} have no checksum anywhere, e.g. {loose[:3]}. If they were "
@@ -114,9 +124,14 @@ def test_a_baseline_entry_is_never_overwritten(tmp_path):
     (raw / "a.pdf").write_bytes(b"one")
     (raw / "b.pdf").write_bytes(b"logged")
     (tmp_path / "fetch-log.jsonl").write_text(
-        json.dumps({"path": "raw/pdfs/b.pdf", "sha256": sha256(raw / "b.pdf")}) + "\n")
-    assert [p.name for p in raw_checksums.uncovered(tmp_path)] == ["a.pdf"]         # b is covered by the log
-    assert raw_checksums.baseline(tmp_path, "2026-12-23") == 1 and not raw_checksums.uncovered(tmp_path)
+        json.dumps({"path": "raw/pdfs/b.pdf", "sha256": sha256(raw / "b.pdf")}) + "\n"
+    )
+    assert [p.name for p in raw_checksums.uncovered(tmp_path)] == [
+        "a.pdf"
+    ]  # b is covered by the log
+    assert raw_checksums.baseline(tmp_path, "2026-12-23") == 1 and not raw_checksums.uncovered(
+        tmp_path
+    )
     (raw / "a.pdf").write_bytes(b"two")
-    assert raw_checksums.baseline(tmp_path, "2026-12-24") == 0                     # no new checksum for a changed file
+    assert raw_checksums.baseline(tmp_path, "2026-12-24") == 0  # no new checksum for a changed file
     assert raw_checksums.changed(tmp_path) == ["raw/pdfs/a.pdf"]

@@ -34,15 +34,26 @@ def _rows(root):
     return Ledger(root).rows
 
 
-
-
 def test_there_is_a_library_and_nothing_loose_beside_the_tools():
     if not (WORKSPACE / paths.HOME).exists():
         pytest.skip("the libraries are private data and are not here")
     assert LIBRARIES, "no library under data/literature/<study>-literature/"
-    loose = [n for n in ("ledger.jsonl", "fetch-log.jsonl", "raw", "processed", "records", "reports", "literature")
-             if (WORKSPACE / n).exists()]
-    assert loose == [], "library files at the workspace root: they belong in data/literature/<study>-literature/"
+    loose = [
+        n
+        for n in (
+            "ledger.jsonl",
+            "fetch-log.jsonl",
+            "raw",
+            "processed",
+            "records",
+            "reports",
+            "literature",
+        )
+        if (WORKSPACE / n).exists()
+    ]
+    assert loose == [], (
+        "library files at the workspace root: they belong in data/literature/<study>-literature/"
+    )
 
 
 def test_the_tools_refuse_to_use_literature_itself_as_a_library():
@@ -55,8 +66,12 @@ def test_every_stored_path_is_inside_its_own_library(ROOT):
     2026-12-22, ``data/literature/<study>-literature/...`` after it."""
     study = ROOT.name.removesuffix(paths.SUFFIX)
     prefixes = (f"{study}/literature/", f"{paths.HOME.as_posix()}/{ROOT.name}/")
-    stray = [(r["id"], r[k]) for r in _rows(ROOT) for k in ("file", "original", "text")
-             if r.get(k) and not r[k].startswith(prefixes)]
+    stray = [
+        (r["id"], r[k])
+        for r in _rows(ROOT)
+        for k in ("file", "original", "text")
+        if r.get(k) and not r[k].startswith(prefixes)
+    ]
     assert stray == []
 
 
@@ -64,11 +79,14 @@ def _rows(ROOT):
     return Ledger(ROOT).rows
 
 
-
-
 def _raw_files(root):
-    return [p for d in (paths.PDFS, paths.PAGES) if (root / d).is_dir()
-            for p in (root / d).rglob("*") if p.is_file() and not p.name.startswith(".")]
+    return [
+        p
+        for d in (paths.PDFS, paths.PAGES)
+        if (root / d).is_dir()
+        for p in (root / d).rglob("*")
+        if p.is_file() and not p.name.startswith(".")
+    ]
 
 
 @pytest.mark.usefixtures("needs_data")
@@ -96,8 +114,12 @@ def test_no_raw_file_is_held_twice(ROOT):
 
 @pytest.mark.usefixtures("needs_data")
 def test_every_path_in_the_ledger_exists(ROOT):
-    missing = [(r["id"], k, r[k]) for r in _rows(ROOT) for k in ("file", "original", "text")
-               if r.get(k) and not paths.on_disk(WORKSPACE / r[k], ROOT).exists()]
+    missing = [
+        (r["id"], k, r[k])
+        for r in _rows(ROOT)
+        for k in ("file", "original", "text")
+        if r.get(k) and not paths.on_disk(WORKSPACE / r[k], ROOT).exists()
+    ]
     assert missing == []
 
 
@@ -106,13 +128,23 @@ def test_every_download_still_on_disk_unless_marked_removed(ROOT):
     # A library built only from local files (``add``) has downloaded nothing, so has no log.
     text = (ROOT / paths.FETCH_LOG).read_text() if (ROOT / paths.FETCH_LOG).exists() else ""
     log = [json.loads(l) for l in text.splitlines() if l.strip()]
-    missing = [e["id"] for e in log if e.get("path") and not e.get("removed") and not paths.on_disk(WORKSPACE / e["path"], ROOT).exists()]
+    missing = [
+        e["id"]
+        for e in log
+        if e.get("path")
+        and not e.get("removed")
+        and not paths.on_disk(WORKSPACE / e["path"], ROOT).exists()
+    ]
     assert missing == []
 
 
 def test_every_reading_record_belongs_to_a_source_screened_in(ROOT):
     status = {r["id"]: r.get("status") for r in _rows(ROOT)}
-    stray = [p.stem for p in (ROOT / paths.RECORDS).glob("*.json") if status.get(p.stem) not in ("in", "read")]
+    stray = [
+        p.stem
+        for p in (ROOT / paths.RECORDS).glob("*.json")
+        if status.get(p.stem) not in ("in", "read")
+    ]
     assert stray == []
 
 
@@ -134,7 +166,7 @@ def test_a_library_is_a_study_folder_with_a_ledger_and_code_folder_names_are_ref
     (home / "a-literature").mkdir(parents=True)
     (home / "a-literature" / "ledger.jsonl").write_text("")
     (home / "b-literature").mkdir(parents=True)  # no ledger: not yet a library
-    (home / "loose").mkdir(parents=True)          # not named as a library
+    (home / "loose").mkdir(parents=True)  # not named as a library
     (home / "loose" / "ledger.jsonl").write_text("")
     assert paths.libraries(tmp_path) == ["a"]
     assert paths.library("a", tmp_path) == home / "a-literature"

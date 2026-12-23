@@ -27,10 +27,17 @@ def make_library(base: Path, study: str, sources: dict, cfg: dict | None = None)
     with open(lib / paths.LEDGER, "w") as f:
         for i, (v, fields) in sources.items():
             f.write(json.dumps({"id": i, **fields}) + "\n")
-            (lib / paths.RECORDS / f"{i}.json").write_text(json.dumps(
-                {"citation": {"title": f"Title {i}", "year": 2020}, "question": f"asks {i}",
-                 "definitions": [{"term": "lobbying"}], "method": f"method {i}",
-                 "findings": [{"claim": f"claim {i}", "page": 3}, "plain claim"]}))
+            (lib / paths.RECORDS / f"{i}.json").write_text(
+                json.dumps(
+                    {
+                        "citation": {"title": f"Title {i}", "year": 2020},
+                        "question": f"asks {i}",
+                        "definitions": [{"term": "lobbying"}],
+                        "method": f"method {i}",
+                        "findings": [{"claim": f"claim {i}", "page": 3}, "plain claim"],
+                    }
+                )
+            )
             for _ in range(2):
                 rows.append({"source_id": i, "title": f"t {i}", "text": "lobbying text"})
                 vecs.append(v)
@@ -40,15 +47,18 @@ def make_library(base: Path, study: str, sources: dict, cfg: dict | None = None)
         (lib / "map.json").write_text(json.dumps(cfg))
 
 
-@pytest.mark.parametrize("tags,expected", [
-    ("Q2", "Q2"),
-    ("Q2, context", "Q2"),
-    ("Q2, Q1", "Q1+Q2"),
-    ("Q1, Q3", MULTI),
-    ("context, method", "context"),
-    ("other", UNKNOWN),
-    (None, UNKNOWN),
-])
+@pytest.mark.parametrize(
+    "tags,expected",
+    [
+        ("Q2", "Q2"),
+        ("Q2, context", "Q2"),
+        ("Q2, Q1", "Q1+Q2"),
+        ("Q1, Q3", MULTI),
+        ("context, method", "context"),
+        ("other", UNKNOWN),
+        (None, UNKNOWN),
+    ],
+)
 def test_topic(tags, expected):
     labels = {"Q1": "", "Q2": "", "Q1+Q2": "", "method": "", "context": ""}
     assert topic(tags, labels) == expected
@@ -75,17 +85,41 @@ def test_clusters_largest_first():
 
 
 def two_studies(base: Path) -> None:
-    make_library(base, "alpha", {
-        "a1": ([1, 0, 0], {"question": "Q1", "source_type": "academic", "open_access": {
-            "copies": [{"pdf": None, "landing": "https://x.org"}, {"pdf": "https://x.org/a1.pdf"}]}}),
-        "a2": ([0.9, 0.1, 0], {"question": "Q1, Q2", "found_via": ["a1 (references)"]}),
-        "a3": ([0, 1, 0], {"question": "method", "found_via": ["lead researcher"]}),
-    }, {"name": "Alpha", "questions": {"Q1": "q one", "Q2": "q two", "method": "Method"},
-        "topics": {"A": "first", "B": "second"}, "topic_of": {"a1": "A", "a3": "B"}})
-    make_library(base, "beta", {
-        "b1": ([1, 0, 0], {"question": "Q1", "found_via": ["a1 (references)"]}),
-        "b2": ([0, 0, 1], {}),
-    })
+    make_library(
+        base,
+        "alpha",
+        {
+            "a1": (
+                [1, 0, 0],
+                {
+                    "question": "Q1",
+                    "source_type": "academic",
+                    "open_access": {
+                        "copies": [
+                            {"pdf": None, "landing": "https://x.org"},
+                            {"pdf": "https://x.org/a1.pdf"},
+                        ]
+                    },
+                },
+            ),
+            "a2": ([0.9, 0.1, 0], {"question": "Q1, Q2", "found_via": ["a1 (references)"]}),
+            "a3": ([0, 1, 0], {"question": "method", "found_via": ["lead researcher"]}),
+        },
+        {
+            "name": "Alpha",
+            "questions": {"Q1": "q one", "Q2": "q two", "method": "Method"},
+            "topics": {"A": "first", "B": "second"},
+            "topic_of": {"a1": "A", "a3": "B"},
+        },
+    )
+    make_library(
+        base,
+        "beta",
+        {
+            "b1": ([1, 0, 0], {"question": "Q1", "found_via": ["a1 (references)"]}),
+            "b2": ([0, 0, 1], {}),
+        },
+    )
 
 
 def test_build_two_studies(tmp_path):
@@ -137,19 +171,33 @@ def test_clip():
 def test_items_takes_dicts_and_strings_and_caps():
     rows = [{"claim": "one", "page": 2}, "two", {"claim": ""}, {"claim": "four"}]
     assert items(rows, "claim", 10, 50) == [
-        {"text": "one", "page": 2}, {"text": "two", "page": None}, {"text": "four", "page": None}]
+        {"text": "one", "page": 2},
+        {"text": "two", "page": None},
+        {"text": "four", "page": None},
+    ]
     assert len(items(rows, "claim", 1, 50)) == 1 and items(None, "claim", 3, 50) == []
 
 
-@pytest.mark.parametrize("row,expected", [
-    ({}, None),
-    ({"open_access": None}, None),
-    ({"open_access": "yes"}, None),
-    ({"open_access": {"copies": [{"pdf": None}, {"pdf": "https://p.pdf"}]}}, "https://p.pdf"),
-    ({"open_access": {"copies": [{"pdf": "https://pub.pdf", "version": "publishedVersion"},
-                                 {"pdf": "https://repo.pdf", "version": "acceptedVersion"}]}},
-     "https://repo.pdf"),
-])
+@pytest.mark.parametrize(
+    "row,expected",
+    [
+        ({}, None),
+        ({"open_access": None}, None),
+        ({"open_access": "yes"}, None),
+        ({"open_access": {"copies": [{"pdf": None}, {"pdf": "https://p.pdf"}]}}, "https://p.pdf"),
+        (
+            {
+                "open_access": {
+                    "copies": [
+                        {"pdf": "https://pub.pdf", "version": "publishedVersion"},
+                        {"pdf": "https://repo.pdf", "version": "acceptedVersion"},
+                    ]
+                }
+            },
+            "https://repo.pdf",
+        ),
+    ],
+)
 def test_oa_pdf(row, expected):
     assert oa_pdf(row) == expected
 
@@ -163,19 +211,25 @@ def test_build_carries_record_detail(tmp_path):
     assert by["a1"]["limitations"] == [] and by["a1"]["data"] == ""
 
 
-@pytest.mark.parametrize("raw,expected", [
-    ("https://doi.org/10.1/x", "https://doi.org/10.1/x"),
-    ("https://a.org/p; also https://b.org", "https://a.org/p"),
-    ("doi:10.1016/j.eiar.2006.12.001", "https://doi.org/10.1016/j.eiar.2006.12.001"),
-    ("10.1002/wcc.497 (taken from the source id)", "https://doi.org/10.1002/wcc.497"),
-    ("10.1080/0707.25; https://shs.hal.science/h", "https://doi.org/10.1080/0707.25"),
-    ("arXiv:2307.13106v1", "https://arxiv.org/abs/2307.13106v1"),
-    ("www.u4.no/r/BR2505", "https://www.u4.no/r/BR2505"),
-    ("climateintegrity.org/big-oil-lies-report", "https://climateintegrity.org/big-oil-lies-report"),
-    ("PII: S0195-9255(00)00036-6 (DOI not printed in text)", None),
-    ("ISBN 978-3-96076-292-8", None),
-    (None, None),
-])
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("https://doi.org/10.1/x", "https://doi.org/10.1/x"),
+        ("https://a.org/p; also https://b.org", "https://a.org/p"),
+        ("doi:10.1016/j.eiar.2006.12.001", "https://doi.org/10.1016/j.eiar.2006.12.001"),
+        ("10.1002/wcc.497 (taken from the source id)", "https://doi.org/10.1002/wcc.497"),
+        ("10.1080/0707.25; https://shs.hal.science/h", "https://doi.org/10.1080/0707.25"),
+        ("arXiv:2307.13106v1", "https://arxiv.org/abs/2307.13106v1"),
+        ("www.u4.no/r/BR2505", "https://www.u4.no/r/BR2505"),
+        (
+            "climateintegrity.org/big-oil-lies-report",
+            "https://climateintegrity.org/big-oil-lies-report",
+        ),
+        ("PII: S0195-9255(00)00036-6 (DOI not printed in text)", None),
+        ("ISBN 978-3-96076-292-8", None),
+        (None, None),
+    ],
+)
 def test_link(raw, expected):
     assert link(raw) == expected
 

@@ -20,6 +20,7 @@ One row per person: an overflow row whose person is also on the Party badge is l
 Run from the study folder (final_enrich.py runs it too):
     uv run python -I -m ti.studies.unfccc_delegates.assemble.delegates_share
 """
+
 import json
 import re
 
@@ -39,12 +40,38 @@ NO_ORG = "no usable organisation"
 EXPANSION_BASIS = "expansion company list (name match)"
 PERSON_BASIS = "person search"
 EXPANSION_URL = "https://www.bankingonclimatechaos.org/companies-2026"
-RENAME = {"badge_type": "badge", "Nominated by": "state", "Name": "name", "Functional title": "title",
-          "Department": "department", "Home organization": "organization", "Relation": "relation"}
-COLUMNS = ["badge", "state", "name", "title", "department", "organization", "relation", "matched_entity", "org_id",
-           "identified_by", "evidence_id", "kind", "business_sector", "sector_code", "sector_name", "energy_category"]
-PARTS = [("kind", "kind_source_url", "kind_quote"), ("sector", "sector_source_url", None),
-         ("fossil", "fossil_source_url", "fossil_quote")]
+RENAME = {
+    "badge_type": "badge",
+    "Nominated by": "state",
+    "Name": "name",
+    "Functional title": "title",
+    "Department": "department",
+    "Home organization": "organization",
+    "Relation": "relation",
+}
+COLUMNS = [
+    "badge",
+    "state",
+    "name",
+    "title",
+    "department",
+    "organization",
+    "relation",
+    "matched_entity",
+    "org_id",
+    "identified_by",
+    "evidence_id",
+    "kind",
+    "business_sector",
+    "sector_code",
+    "sector_name",
+    "energy_category",
+]
+PARTS = [
+    ("kind", "kind_source_url", "kind_quote"),
+    ("sector", "sector_source_url", None),
+    ("fossil", "fossil_source_url", "fossil_quote"),
+]
 BUSINESS = "business_and_commercial"
 NOT_APPLICABLE, MISSING = "NaN", "null"
 
@@ -56,7 +83,7 @@ def public(text: str) -> str:
 
 
 def by_tier(text: str) -> dict:
-    """"tier_1: x | tier_2A: y" -> {"tier_1": "x", "tier_2A": "y"}."""
+    """ "tier_1: x | tier_2A: y" -> {"tier_1": "x", "tier_2A": "y"}."""
     pieces = (p.partition(": ") for p in re.split(r" \| (?=tier_)", text) if p)
     return {tier: value for tier, _, value in pieces}
 
@@ -73,16 +100,25 @@ def evidence_of(row: dict, persons: dict) -> dict:
         if found:
             out[label] = [found]
     urls, quotes = by_tier(row.get("tier_source_url", "")), by_tier(row.get("tier_quote", ""))
-    tiers = [entry(urls.get(t, ""), quotes.get(t, ""), tier=t) for t in dict.fromkeys([*urls, *quotes])]
+    tiers = [
+        entry(urls.get(t, ""), quotes.get(t, ""), tier=t) for t in dict.fromkeys([*urls, *quotes])
+    ]
     if row.get("basis") == EXPANSION_BASIS:
-        tiers.append(entry(EXPANSION_URL, "", note=f"name match: {row.get('expansion_list_company', '')}"))
+        tiers.append(
+            entry(EXPANSION_URL, "", note=f"name match: {row.get('expansion_list_company', '')}")
+        )
     if tiers:
         out["tier"] = tiers
     found = persons.get((row.get("Name"), row.get("Nominated by")))
     if found and row.get("basis", "").startswith(PERSON_BASIS):
         employer, page = found
-        out["person"] = [entry(page, "", note=f"employer: {employer}; found by an outside search model, "
-                                              "not re-checked")]
+        out["person"] = [
+            entry(
+                page,
+                "",
+                note=f"employer: {employer}; found by an outside search model, not re-checked",
+            )
+        ]
     return out
 
 
@@ -91,7 +127,10 @@ def sector_cells(row: dict) -> tuple[str, str, str]:
     if row.get("kind") != BUSINESS:
         blank = MISSING if row.get("kind") in ("", "unknown") else NOT_APPLICABLE
         return blank, blank, blank
-    group, code = (MISSING if row.get(c, "") in ("", "unknown") else row[c] for c in ("business_sector", "sector_code"))
+    group, code = (
+        MISSING if row.get(c, "") in ("", "unknown") else row[c]
+        for c in ("business_sector", "sector_code")
+    )
     return group, code, LABEL.get(code, MISSING)
 
 
@@ -119,9 +158,17 @@ def condense(working: pd.DataFrame, persons: dict | None = None) -> tuple[pd.Dat
         how.append("; ".join(x for x in (f"{NO_ORG}: {why}" if why else "", by) if x))
         sectors.append(sector_cells(r))
     group, code, name = zip(*sectors, strict=False) if sectors else ((), (), ())
-    out = d.assign(energy_category=d.energy_category_proposed).rename(columns=RENAME).assign(
-        evidence_id=ids, identified_by=how, business_sector=list(group), sector_code=list(code),
-        sector_name=list(name))
+    out = (
+        d.assign(energy_category=d.energy_category_proposed)
+        .rename(columns=RENAME)
+        .assign(
+            evidence_id=ids,
+            identified_by=how,
+            business_sector=list(group),
+            sector_code=list(code),
+            sector_name=list(name),
+        )
+    )
     return out[COLUMNS].reset_index(drop=True), store
 
 
@@ -137,9 +184,13 @@ def person_pages(working: pd.DataFrame) -> dict:
         if hit and key and hit["employer_url"]:
             by_person[key] = (hit["employer"], hit["employer_url"])
     nominators = clean_series_steps(working["Nominated by"])["final"]
-    return {(name, state): by_person[k]
-            for name, state, clean in zip(working.Name, working["Nominated by"], nominators, strict=False)
-            if (k := person_key(name, clean)) in by_person}
+    return {
+        (name, state): by_person[k]
+        for name, state, clean in zip(
+            working.Name, working["Nominated by"], nominators, strict=False
+        )
+        if (k := person_key(name, clean)) in by_person
+    }
 
 
 def main() -> None:
@@ -147,7 +198,9 @@ def main() -> None:
     out, store = condense(working, person_pages(working))
     out.to_csv(SHARE, index=False, encoding="utf-8-sig")
     EVIDENCE.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"{len(out)} delegates, {len(out.columns)} columns -> {SHARE}; {len(store)} entries -> {EVIDENCE}")
+    print(
+        f"{len(out)} delegates, {len(out.columns)} columns -> {SHARE}; {len(store)} entries -> {EVIDENCE}"
+    )
 
 
 if __name__ == "__main__":

@@ -13,14 +13,31 @@ def _library(tmp_path):
     led.add("https://a.org/2", id="s-both", status="in", file="pdfs/2.pdf", found_by_search="q1")
     led.add("https://a.org/2", found_by_search="q2")
     led.add("https://a.org/3", id="s-one", status="in", found_by_search="q1")
-    led.add("https://a.org/4", id="s-off", status="out", found_by_search="q2",
-            reason="screened on title and context, 2026-11-24: off topic")
-    led.add("https://a.org/5", id="link-off", status="out", found_via="given (p.3)", reason="off topic")
+    led.add(
+        "https://a.org/4",
+        id="s-off",
+        status="out",
+        found_by_search="q2",
+        reason="screened on title and context, 2026-11-24: off topic",
+    )
+    led.add(
+        "https://a.org/5", id="link-off", status="out", found_via="given (p.3)", reason="off topic"
+    )
     led.add("https://a.org/6", id="link-wait", found_via="given (p.4)")
-    led.add("https://a.org/7", id="twin", status="out", found_via="given (p.5)",
-            reason="duplicate: already held")
-    led.add("https://a.org/8", id="gone", status="in", found_via="given (p.6)",
-            reason="download failed: HTTP 403")
+    led.add(
+        "https://a.org/7",
+        id="twin",
+        status="out",
+        found_via="given (p.5)",
+        reason="duplicate: already held",
+    )
+    led.add(
+        "https://a.org/8",
+        id="gone",
+        status="in",
+        found_via="given (p.6)",
+        reason="download failed: HTTP 403",
+    )
     led.save()
     (root / paths.RECORDS).mkdir(parents=True)
     (root / paths.RECORDS / "given.json").write_text("{}")
@@ -29,8 +46,12 @@ def _library(tmp_path):
 
 def test_flow_counts(tmp_path):
     d = flow.build(_library(tmp_path))
-    assert d["identified"] == {"supplied by the researcher": 1, "logged searches": 3,
-                               "links in held sources": 4, "other": 0}
+    assert d["identified"] == {
+        "supplied by the researcher": 1,
+        "logged searches": 3,
+        "links in held sources": 4,
+        "other": 0,
+    }
     assert d["total"] == 8 and d["duplicates_removed"] == 1
     assert d["waiting_to_be_screened"] == 1  # never counted as excluded
     assert (d["screened"], d["excluded"], d["sought"]) == (6, 2, 4)

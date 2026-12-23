@@ -16,12 +16,31 @@ from ti.tools.library import paths
 from ti.tools.library.collect.fetch import match_key, redact_url, tidy_url
 
 FIELDS = [
-    "id", "title", "authors", "year", "type", "peer_reviewed", "doi_or_url",
-    "found_via", "status", "reason", "file", "text", "link_kind", "anchor", "context",
-    "source_type", "tier", "tier_reason", "question", "found_by_search", "cited_by_count",
+    "id",
+    "title",
+    "authors",
+    "year",
+    "type",
+    "peer_reviewed",
+    "doi_or_url",
+    "found_via",
+    "status",
+    "reason",
+    "file",
+    "text",
+    "link_kind",
+    "anchor",
+    "context",
+    "source_type",
+    "tier",
+    "tier_reason",
+    "question",
+    "found_by_search",
+    "cited_by_count",
     # written by `rag openaccess`: legal open copies known to OpenAlex, and code or data
     # links printed in the source's own text
-    "open_access", "code_links",
+    "open_access",
+    "code_links",
 ]
 
 
@@ -48,8 +67,10 @@ class Ledger:
     def __init__(self, root: Path | str = "literature"):
         if Path(root) in (paths.BASE, paths.HOME):
             # the workspace root holds one library per study; it is not itself a library
-            raise ValueError(f"name the library folder, for example {paths.HOME}/<study>{paths.SUFFIX}, "
-                             f"not {root}")
+            raise ValueError(
+                f"name the library folder, for example {paths.HOME}/<study>{paths.SUFFIX}, "
+                f"not {root}"
+            )
         self.path = Path(root) / paths.LEDGER
         self.rows: list[dict] = []
         if self.path.exists():
@@ -93,8 +114,10 @@ class Ledger:
             if query not in row["found_by_search"]:
                 row["found_by_search"].append(query)
         for k, v in fields.items():
-            if v is not None and (row.get(k) is None
-                                  or k in ("status", "reason", "file", "text", "question", "cited_by_count")):
+            if v is not None and (
+                row.get(k) is None
+                or k in ("status", "reason", "file", "text", "question", "cited_by_count")
+            ):
                 row[k] = v
         return row
 

@@ -28,6 +28,7 @@ Run from unfccc/:
   uv run python -I -m ti.studies.unfccc_delegates.report.carry_forward observers
 Writes layout.CARRY_FORWARD/. Prints counts only, never names.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -53,23 +54,38 @@ SOURCE = "COP31 final on-site list (delegates_working.csv)"
 # Bagozzi et al., UNFCCC Attendance Data (CC BY 4.0, commit a305909): Spanish and French affiliations
 # machine-translated to English (googletrans). Used only for organisation spellings, never for people.
 BAGOZZI = layout.STUDY / "data/raw/bagozzi-2025"
-BAGOZZI_NOTE = "machine translation (googletrans) from Bagozzi et al., commit a305909, CC BY 4.0; unchecked"
+BAGOZZI_NOTE = (
+    "machine translation (googletrans) from Bagozzi et al., commit a305909, CC BY 4.0; unchecked"
+)
 
 # Fixed on 2026-12-22 before any match was run (rule 9).
-MAX_DIST = 2          # optimal string alignment distance; the fuzzyjoin default Global Witness used
-MIN_MATCH_CHAR = 5    # a reference key shorter than this never makes a near match
-MAX_MATCH_N = 10      # a name with more near matches than this is dropped as too generic
-SAMPLE_N = 200        # re-check sample for the test on held data
+MAX_DIST = 2  # optimal string alignment distance; the fuzzyjoin default Global Witness used
+MIN_MATCH_CHAR = 5  # a reference key shorter than this never makes a near match
+MAX_MATCH_N = 10  # a name with more near matches than this is dropped as too generic
+SAMPLE_N = 200  # re-check sample for the test on held data
 SEED = 20261222
 OBSERVER_CONSTITUENCY = "Business and Industry"
 OBSERVER_DELEGATION = "UNFCCC admitted observer (Business and Industry)"
 
 # Fossil results carried: our own searches and checked look-ups, never an outside model or "unknown".
 FOSSIL_CARRIED = ("tier:", "none found", "one pass:")
-KIND_NOT_CARRIED = ("name rule", "role", "held evidence: 1", "held evidence: 3", "held evidence: 4",
-                    "held evidence: spelling", "outside model", "none yet", "left out")
+KIND_NOT_CARRIED = (
+    "name rule",
+    "role",
+    "held evidence: 1",
+    "held evidence: 3",
+    "held evidence: 4",
+    "held evidence: spelling",
+    "outside model",
+    "none yet",
+    "left out",
+)
 
-USABLE, BACK_TO_LOOKUP, CODEBOOK_CHANGED = "usable", "back to look-up", "re-classify: codebook changed"
+USABLE, BACK_TO_LOOKUP, CODEBOOK_CHANGED = (
+    "usable",
+    "back to look-up",
+    "re-classify: codebook changed",
+)
 from ti.tools.web.pages import NOT_ON_PAGE, NOT_OPENED, ON_PAGE  # noqa: E402,F401
 
 
@@ -78,7 +94,7 @@ def _s(v) -> str:
 
 
 def org_key(raw, nominator) -> str:
-    """"key|scope", the matching key: scope is the nominating Party for a country-scoped name, else "*".
+    """ "key|scope", the matching key: scope is the nominating Party for a country-scoped name, else "*".
     "" when the value is blank or a placeholder."""
     cleaned = clean_text(_s(raw) or None)
     if not cleaned:
@@ -92,6 +108,7 @@ def org_key(raw, nominator) -> str:
 
 def tier_items(urls: str, quotes: str) -> list[dict]:
     """'tier_1: url | tier_2A: url' and 'tier_1: quote | ...' as [{part, url, quote}]."""
+
     def split(s):
         out = {}
         for piece in _s(s).split(" | "):
@@ -99,25 +116,50 @@ def tier_items(urls: str, quotes: str) -> list[dict]:
             if t and v:
                 out[t.strip()] = v.strip()
         return out
+
     u, q = split(urls), split(quotes)
     return [{"part": t, "url": u[t], "quote": q[t]} for t in u if t in q]
 
 
 def carried(row: dict) -> dict:
     """The labels of one working row that may be carried, each with its pages and quotes."""
-    out = {"kind": "", "kind_method": "", "fossil": "", "fossil_tier": "", "fossil_link": "", "quotes": []}
+    out = {
+        "kind": "",
+        "kind_method": "",
+        "fossil": "",
+        "fossil_tier": "",
+        "fossil_link": "",
+        "quotes": [],
+    }
     method = _s(row.get("kind_method"))
-    if (_s(row.get("kind_quote")) and _s(row.get("kind_source_url")) and _s(row.get("kind"))
-            and _s(row.get("kind")) != "unknown" and not method.startswith(KIND_NOT_CARRIED)):
+    if (
+        _s(row.get("kind_quote"))
+        and _s(row.get("kind_source_url"))
+        and _s(row.get("kind"))
+        and _s(row.get("kind")) != "unknown"
+        and not method.startswith(KIND_NOT_CARRIED)
+    ):
         out.update(kind=_s(row["kind"]), kind_method=method)
-        out["quotes"].append({"part": "kind", "url": _s(row["kind_source_url"]), "quote": _s(row["kind_quote"])})
+        out["quotes"].append(
+            {"part": "kind", "url": _s(row["kind_source_url"]), "quote": _s(row["kind_quote"])}
+        )
     result = _s(row.get("fossil_result"))
     fossil_quotes = []
     if _s(row.get("fossil_quote")) and _s(row.get("fossil_source_url")):
-        fossil_quotes.append({"part": "fossil", "url": _s(row["fossil_source_url"]), "quote": _s(row["fossil_quote"])})
+        fossil_quotes.append(
+            {
+                "part": "fossil",
+                "url": _s(row["fossil_source_url"]),
+                "quote": _s(row["fossil_quote"]),
+            }
+        )
     fossil_quotes += tier_items(row.get("tier_source_url"), row.get("tier_quote"))
     if result.startswith(FOSSIL_CARRIED) and fossil_quotes:
-        out.update(fossil=result, fossil_tier=_s(row.get("fossil_tier")), fossil_link=_s(row.get("fossil_link")))
+        out.update(
+            fossil=result,
+            fossil_tier=_s(row.get("fossil_tier")),
+            fossil_link=_s(row.get("fossil_link")),
+        )
         out["quotes"] += fossil_quotes
     return out
 
@@ -126,7 +168,7 @@ def build(working: pd.DataFrame, codebook: str, date: str) -> pd.DataFrame:
     """One row per organisation and label set; only rows with at least one carried label."""
     w = working.fillna("")
     w = w[w["org_id"] != ""]
-    keys = defaultdict(set)                      # every spelling of an organisation, all years held
+    keys = defaultdict(set)  # every spelling of an organisation, all years held
     for oid, raw, nom in zip(w["org_id"], w["Home organization"], w["Nominated by"], strict=False):
         k = org_key(raw, nom)
         if k:
@@ -137,9 +179,17 @@ def build(working: pd.DataFrame, codebook: str, date: str) -> pd.DataFrame:
         if not (c["kind"] or c["fossil"]):
             continue
         g = (r["org_id"], c["kind"], c["fossil"], c["fossil_tier"])
-        e = groups.setdefault(g, {"org_id": r["org_id"], **{k: v for k, v in c.items() if k != "quotes"},
-                                  "organisation": _s(r.get("matched_entity")) or _s(r["Home organization"]),
-                                  "quotes": [], "delegates": 0, "delegations": set()})
+        e = groups.setdefault(
+            g,
+            {
+                "org_id": r["org_id"],
+                **{k: v for k, v in c.items() if k != "quotes"},
+                "organisation": _s(r.get("matched_entity")) or _s(r["Home organization"]),
+                "quotes": [],
+                "delegates": 0,
+                "delegations": set(),
+            },
+        )
         for q in c["quotes"]:
             if q not in e["quotes"]:
                 e["quotes"].append(q)
@@ -148,13 +198,26 @@ def build(working: pd.DataFrame, codebook: str, date: str) -> pd.DataFrame:
     rows = []
     for e in groups.values():
         labels = f"{e['org_id']}|{e['kind']}|{e['fossil']}|{e['fossil_tier']}"
-        rows.append({"ref_id": "ref_" + hashlib.sha1(labels.encode()).hexdigest()[:12], "org_id": e["org_id"],
-                     "organisation": e["organisation"], "keys": " ; ".join(sorted(keys[e["org_id"]])),
-                     "kind": e["kind"], "kind_method": e["kind_method"], "fossil": e["fossil"],
-                     "fossil_tier": e["fossil_tier"], "fossil_link": e["fossil_link"],
-                     "quotes": json.dumps(e["quotes"], ensure_ascii=False), "n_quotes": len(e["quotes"]),
-                     "delegates": e["delegates"], "delegations": len(e["delegations"]),
-                     "source": SOURCE, "codebook_at_build": codebook, "built": date})
+        rows.append(
+            {
+                "ref_id": "ref_" + hashlib.sha1(labels.encode()).hexdigest()[:12],
+                "org_id": e["org_id"],
+                "organisation": e["organisation"],
+                "keys": " ; ".join(sorted(keys[e["org_id"]])),
+                "kind": e["kind"],
+                "kind_method": e["kind_method"],
+                "fossil": e["fossil"],
+                "fossil_tier": e["fossil_tier"],
+                "fossil_link": e["fossil_link"],
+                "quotes": json.dumps(e["quotes"], ensure_ascii=False),
+                "n_quotes": len(e["quotes"]),
+                "delegates": e["delegates"],
+                "delegations": len(e["delegations"]),
+                "source": SOURCE,
+                "codebook_at_build": codebook,
+                "built": date,
+            }
+        )
     return pd.DataFrame(rows).sort_values("ref_id").reset_index(drop=True)
 
 
@@ -181,7 +244,9 @@ def translation_pairs(original, translated) -> dict[str, set[str]]:
 
 def load_translations(folder: Path = BAGOZZI) -> dict[str, set[str]]:
     o = pd.read_csv(folder / "cops.cleaned.csv", usecols=["Year", "Affiliation"], dtype=str)
-    t = pd.read_csv(folder / "cops.cleaned.translated.csv", usecols=["Year", "Affiliation"], dtype=str)
+    t = pd.read_csv(
+        folder / "cops.cleaned.translated.csv", usecols=["Year", "Affiliation"], dtype=str
+    )
     if len(o) != len(t) or not (o["Year"].values == t["Year"].values).all():
         raise ValueError("the Bagozzi files are not row-aligned")
     m = o["Affiliation"].fillna("") != t["Affiliation"].fillna("")
@@ -206,7 +271,9 @@ def add_translated(ref: pd.DataFrame, pairs: dict[str, set[str]]) -> pd.DataFram
                 if nk not in have:
                     new.add(nk)
         col.append(" ; ".join(sorted(new)))
-    return ref.assign(keys_translated=col, keys_translated_source=[BAGOZZI_NOTE if c else "" for c in col])
+    return ref.assign(
+        keys_translated=col, keys_translated_source=[BAGOZZI_NOTE if c else "" for c in col]
+    )
 
 
 def index_translated(ref: pd.DataFrame) -> dict[str, list[str]]:
@@ -222,8 +289,13 @@ def index_translated(ref: pd.DataFrame) -> dict[str, list[str]]:
 
 def near(key: str, pool: list[str]) -> tuple[list[tuple[str, int]], bool]:
     """Near matches of one key within its scope's pool: (matches kept, dropped as too many)."""
-    hits = [(m, int(d)) for m, d, _ in process.extract(key, pool, scorer=OSA.distance,
-                                                         score_cutoff=MAX_DIST, limit=None) if d > 0]
+    hits = [
+        (m, int(d))
+        for m, d, _ in process.extract(
+            key, pool, scorer=OSA.distance, score_cutoff=MAX_DIST, limit=None
+        )
+        if d > 0
+    ]
     if len(hits) > MAX_MATCH_N:
         return [], True
     return [(m, d) for m, d in hits if len(m) >= MIN_MATCH_CHAR], False
@@ -238,28 +310,71 @@ def match(new: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
         key, scope = k.rsplit("|", 1)
         pools[scope].append(key)
     n = new.fillna("")
-    n = n.assign(match_key=[org_key(o, p) for o, p in zip(n["Home organization"], n["Nominated by"], strict=False)])
+    n = n.assign(
+        match_key=[
+            org_key(o, p) for o, p in zip(n["Home organization"], n["Nominated by"], strict=False)
+        ]
+    )
     n = n[n["match_key"] != ""]
-    g = n.groupby(["match_key", "Home organization", "Nominated by"]).size().reset_index(name="delegates")
+    g = (
+        n.groupby(["match_key", "Home organization", "Nominated by"])
+        .size()
+        .reset_index(name="delegates")
+    )
     sugg, review = [], []
-    stats = {"rows_with_organisation": int(len(n)), "names": int(len(g)), "exact": 0, "conflict": 0,
-             "near": 0, "near_dropped_too_many": 0, "no_match": 0}
+    stats = {
+        "rows_with_organisation": int(len(n)),
+        "names": int(len(g)),
+        "exact": 0,
+        "conflict": 0,
+        "near": 0,
+        "near_dropped_too_many": 0,
+        "no_match": 0,
+    }
     for r in g.to_dict("records"):
-        base = {"as_written": r["Home organization"], "nominated_by": r["Nominated by"],
-                "match_key": r["match_key"], "delegates": r["delegates"]}
+        base = {
+            "as_written": r["Home organization"],
+            "nominated_by": r["Nominated by"],
+            "match_key": r["match_key"],
+            "delegates": r["delegates"],
+        }
         rids = idx.get(r["match_key"])
         if rids:
             refs = by_id.loc[rids]
-            sets = {(a, b, c) for a, b, c in zip(refs["kind"], refs["fossil"], refs["fossil_tier"], strict=False)}
+            sets = {
+                (a, b, c)
+                for a, b, c in zip(refs["kind"], refs["fossil"], refs["fossil_tier"], strict=False)
+            }
             if len(set(refs["org_id"])) == 1 and len(sets) == 1:
                 stats["exact"] += 1
-                sugg.append({**base, "method": "exact key", "ref_id": rids[0],
-                             **refs.iloc[0][["org_id", "organisation", "kind", "fossil", "fossil_tier", "quotes",
-                                             "codebook_at_build"]].to_dict()})
+                sugg.append(
+                    {
+                        **base,
+                        "method": "exact key",
+                        "ref_id": rids[0],
+                        **refs.iloc[0][
+                            [
+                                "org_id",
+                                "organisation",
+                                "kind",
+                                "fossil",
+                                "fossil_tier",
+                                "quotes",
+                                "codebook_at_build",
+                            ]
+                        ].to_dict(),
+                    }
+                )
             else:
                 stats["conflict"] += 1
-                review.append({**base, "method": "exact key, reference rows disagree",
-                               "ref_ids": " ; ".join(rids), "distance": 0})
+                review.append(
+                    {
+                        **base,
+                        "method": "exact key, reference rows disagree",
+                        "ref_ids": " ; ".join(rids),
+                        "distance": 0,
+                    }
+                )
             continue
         key, scope = r["match_key"].rsplit("|", 1)
         hits, dropped = near(key, pools.get(scope, []))
@@ -268,8 +383,15 @@ def match(new: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
         elif hits:
             stats["near"] += 1
             for m, d in hits:
-                review.append({**base, "method": "near match, review only", "distance": d,
-                               "ref_ids": " ; ".join(idx[f"{m}|{scope}"]), "reference_key": m})
+                review.append(
+                    {
+                        **base,
+                        "method": "near match, review only",
+                        "distance": d,
+                        "ref_ids": " ; ".join(idx[f"{m}|{scope}"]),
+                        "reference_key": m,
+                    }
+                )
         else:
             stats["no_match"] += 1
     s = pd.DataFrame(sugg)
@@ -280,6 +402,7 @@ def match(new: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
 def check_quotes(quotes: list[dict], client) -> list[str]:
     """Re-open each page live and test its quote."""
     from ti.tools.web import pages
+
     out, seen = [], {}
     for q in quotes:
         if q["url"] not in seen:
@@ -298,22 +421,38 @@ def observers(obs: pd.DataFrame, ref: pd.DataFrame) -> tuple[pd.DataFrame, list[
     """Business and Industry observers: exact matches to the reference, and a look-up queue of the rest.
     A country-scoped name has no nominating Party here, so it never matches and is queued."""
     from ti.studies.unfccc_delegates.lookups import one_pass as OP
+
     idx = index(ref)
     b = obs[obs["constituency"].fillna("") == OBSERVER_CONSTITUENCY].fillna("")
     found, queue = [], []
     for name, site, country in zip(b["official_name"], b["website"], b["country"], strict=False):
         k = org_key(name, "")
         if k in idx:
-            found.append({"official_name": name, "country": country, "match_key": k, "ref_ids": " ; ".join(idx[k])})
+            found.append(
+                {
+                    "official_name": name,
+                    "country": country,
+                    "match_key": k,
+                    "ref_ids": " ; ".join(idx[k]),
+                }
+            )
         else:
-            queue.append({"key": OP.key(OBSERVER_DELEGATION, name), "delegation": OBSERVER_DELEGATION,
-                          "organisation": name, "website": site, "country": country})
+            queue.append(
+                {
+                    "key": OP.key(OBSERVER_DELEGATION, name),
+                    "delegation": OBSERVER_DELEGATION,
+                    "organisation": name,
+                    "website": site,
+                    "country": country,
+                }
+            )
     return pd.DataFrame(found), queue
 
 
 def main(argv: list[str]) -> None:
     from ti.studies.unfccc_delegates.lookups import one_pass as OP
     from ti.tools.web import pages
+
     cmd = argv[0] if argv else ""
     OUT.mkdir(parents=True, exist_ok=True)
     if cmd == "build":
@@ -321,13 +460,26 @@ def main(argv: list[str]) -> None:
         if (BAGOZZI / "cops.cleaned.translated.csv").exists():
             ref = add_translated(ref, load_translations())
         ref.to_csv(OUT / "reference.csv", index=False)
-        print(json.dumps({"reference_rows": len(ref), "organisations": int(ref.org_id.nunique()),
-                          "with_kind": int((ref.kind != "").sum()), "with_fossil": int((ref.fossil != "").sum()),
-                          "keys": len(index(ref)), "translated_keys": len(index_translated(ref)), "codebook": ref.codebook_at_build.iloc[0]}))
+        print(
+            json.dumps(
+                {
+                    "reference_rows": len(ref),
+                    "organisations": int(ref.org_id.nunique()),
+                    "with_kind": int((ref.kind != "").sum()),
+                    "with_fossil": int((ref.fossil != "").sum()),
+                    "keys": len(index(ref)),
+                    "translated_keys": len(index_translated(ref)),
+                    "codebook": ref.codebook_at_build.iloc[0],
+                }
+            )
+        )
     elif cmd == "match":
         from ti.studies.unfccc_delegates.prepare.clean import load_party_sheets
+
         path, label = argv[1], argv[2]
-        sugg, review, stats = match(load_party_sheets(path), pd.read_csv(OUT / "reference.csv", dtype=str).fillna(""))
+        sugg, review, stats = match(
+            load_party_sheets(path), pd.read_csv(OUT / "reference.csv", dtype=str).fillna("")
+        )
         sugg.to_csv(OUT / f"suggestions_{label}.csv", index=False)
         review.to_csv(OUT / f"review_{label}.csv", index=False)
         stats["list"] = Path(path).name
@@ -343,22 +495,48 @@ def main(argv: list[str]) -> None:
         with pages.client() as client:
             for r in s.to_dict("records"):
                 checks = check_quotes(json.loads(r["quotes"]), client)
-                rows.append({**{k: r[k] for k in ("ref_id", "org_id", "kind", "fossil", "delegates")},
-                             "checks": " ; ".join(checks), "verdict": verdict(checks, r["codebook_at_build"], now),
-                             "codebook_now": now, "checked": pages.today()})
+                rows.append(
+                    {
+                        **{k: r[k] for k in ("ref_id", "org_id", "kind", "fossil", "delegates")},
+                        "checks": " ; ".join(checks),
+                        "verdict": verdict(checks, r["codebook_at_build"], now),
+                        "codebook_now": now,
+                        "checked": pages.today(),
+                    }
+                )
         out = pd.DataFrame(rows)
         out.to_csv(OUT / f"recheck_{label}.csv", index=False)
-        print(json.dumps({"checked": len(out), "sample_seed": SEED if n else None,
-                          **out.verdict.value_counts().to_dict(),
-                          "fossil_checked": int((out.fossil != "").sum()),
-                          "fossil_usable": int(((out.fossil != "") & (out.verdict == USABLE)).sum())}))
+        print(
+            json.dumps(
+                {
+                    "checked": len(out),
+                    "sample_seed": SEED if n else None,
+                    **out.verdict.value_counts().to_dict(),
+                    "fossil_checked": int((out.fossil != "").sum()),
+                    "fossil_usable": int(((out.fossil != "") & (out.verdict == USABLE)).sum()),
+                }
+            )
+        )
     elif cmd == "observers":
-        found, queue = observers(pd.read_csv(OBSERVERS, dtype=str), pd.read_csv(OUT / "reference.csv", dtype=str).fillna(""))
+        found, queue = observers(
+            pd.read_csv(OBSERVERS, dtype=str),
+            pd.read_csv(OUT / "reference.csv", dtype=str).fillna(""),
+        )
         found.to_csv(OUT / "observers_in_reference.csv", index=False)
-        (OUT / "observer_lookup_queue.json").write_text(json.dumps(queue, indent=1, ensure_ascii=False))
+        (OUT / "observer_lookup_queue.json").write_text(
+            json.dumps(queue, indent=1, ensure_ascii=False)
+        )
         cost = OP.past_cost_per_case()
-        print(json.dumps({"constituency": OBSERVER_CONSTITUENCY, "in_reference": len(found), "queued": len(queue),
-                          "estimated_dollars": round(cost * len(queue), 2) if cost else None}))
+        print(
+            json.dumps(
+                {
+                    "constituency": OBSERVER_CONSTITUENCY,
+                    "in_reference": len(found),
+                    "queued": len(queue),
+                    "estimated_dollars": round(cost * len(queue), 2) if cost else None,
+                }
+            )
+        )
     else:
         print(__doc__)
 

@@ -24,6 +24,7 @@ a delegate's name, or sit under a held key. E-mail addresses are replaced.
 Run from the workspace root:
     uv run python -I -m ti.studies.unfccc_delegates.report.public_tables
 """
+
 from __future__ import annotations
 
 import datetime as dt
@@ -54,18 +55,72 @@ SIDES = ("party", "overflow", "observer", "other_sheets")
 MODEL = "claude-fable-5-2"
 JOIN = " | "
 
-LIST_COLUMNS = ["Nominated by", "Name", "Functional title", "Department", "Home organization", "Relation"]
-ADDED_COLUMNS = ["party", "no_org_reason", "org_id", "entity", "match_how", "kind", "kind_how", "kind_confidence",
-                 "business_sector", "sector_code", "sector_name", "sector_how", "energy_category",
-                 "energy_confidence"]
+LIST_COLUMNS = [
+    "Nominated by",
+    "Name",
+    "Functional title",
+    "Department",
+    "Home organization",
+    "Relation",
+]
+ADDED_COLUMNS = [
+    "party",
+    "no_org_reason",
+    "org_id",
+    "entity",
+    "match_how",
+    "kind",
+    "kind_how",
+    "kind_confidence",
+    "business_sector",
+    "sector_code",
+    "sector_name",
+    "sector_how",
+    "energy_category",
+    "energy_confidence",
+]
 DELEGATE_COLUMNS = ["cop", "sheet", "sheet_row", "badge", *LIST_COLUMNS, *ADDED_COLUMNS]
-EVIDENCE_COLUMNS = ["kind_url", "kind_quote", "sector_url", "fossil_url", "fossil_quote", "evidence_tier", "tier_url",
-                    "tier_quote", "sources_on_file"]
-HIDDEN_WHEN_OPEN = ("sector_url", "fossil_url", "fossil_quote", "evidence_tier", "tier_url", "tier_quote")
-ORG_COLUMNS = ["org_id", "entity", "entity_how", "organisation_as_identified", "spellings", "n_spellings", "kind",
-               "kind_how", "kind_confidence", "identified_by", "business_sector", "sector_code", "sector_name",
-               "sector_how", "energy_category", "energy_confidence", *EVIDENCE_COLUMNS, "states", "rows_disagree",
-               "matched_across_years"]
+EVIDENCE_COLUMNS = [
+    "kind_url",
+    "kind_quote",
+    "sector_url",
+    "fossil_url",
+    "fossil_quote",
+    "evidence_tier",
+    "tier_url",
+    "tier_quote",
+    "sources_on_file",
+]
+HIDDEN_WHEN_OPEN = (
+    "sector_url",
+    "fossil_url",
+    "fossil_quote",
+    "evidence_tier",
+    "tier_url",
+    "tier_quote",
+)
+ORG_COLUMNS = [
+    "org_id",
+    "entity",
+    "entity_how",
+    "organisation_as_identified",
+    "spellings",
+    "n_spellings",
+    "kind",
+    "kind_how",
+    "kind_confidence",
+    "identified_by",
+    "business_sector",
+    "sector_code",
+    "sector_name",
+    "sector_how",
+    "energy_category",
+    "energy_confidence",
+    *EVIDENCE_COLUMNS,
+    "states",
+    "rows_disagree",
+    "matched_across_years",
+]
 
 # --- what is shown of the energy result -------------------------------------------------------------------
 LINKS = ("fossil link, tier 1", "fossil link, tier 2")
@@ -74,8 +129,17 @@ HIGH = "high"
 NOT_CARRIED = "no: no stored quote for this organisation, so it is not matched in other years"
 DISAGREE = "not carried: the organisation's COP31 rows disagree"
 CONFLICT = "the name matched COP31 organisations with different labels; none was used"
-FACT_COLUMNS = ("kind", "kind_method", "kind_confidence", "business_sector", "sector_code", "sector_name",
-                "sector_basis", "energy", "fossil_confidence")
+FACT_COLUMNS = (
+    "kind",
+    "kind_method",
+    "kind_confidence",
+    "business_sector",
+    "sector_code",
+    "sector_name",
+    "sector_basis",
+    "energy",
+    "fossil_confidence",
+)
 
 
 def sensitive(category: str) -> bool:
@@ -100,8 +164,13 @@ def org_facts(working: pd.DataFrame) -> dict[str, dict]:
     values: dict[str, dict[str, list[str]]] = defaultdict(lambda: {c: [] for c in FACT_COLUMNS})
     pairs: dict[str, set[tuple[str, str]]] = defaultdict(set)
     for r, (group, code, name) in zip(rows, cells, strict=True):
-        got = {**r, "business_sector": group, "sector_code": code, "sector_name": name,
-               "energy": r.get("energy_category_proposed", "")}
+        got = {
+            **r,
+            "business_sector": group,
+            "sector_code": code,
+            "sector_name": name,
+            "energy": r.get("energy_category_proposed", ""),
+        }
         v = values[r["org_id"]]
         for c in FACT_COLUMNS:
             x = got.get(c, "")
@@ -111,7 +180,11 @@ def org_facts(working: pd.DataFrame) -> dict[str, dict]:
     out = {}
     for oid, v in values.items():
         cats = {c for c, _ in pairs[oid]}
-        if len(cats) == 1 and next(iter(cats)) in LINKS and all(conf == HIGH for _, conf in pairs[oid]):
+        if (
+            len(cats) == 1
+            and next(iter(cats)) in LINKS
+            and all(conf == HIGH for _, conf in pairs[oid])
+        ):
             shown = next(iter(cats))
         elif any(sensitive(c) for c in cats):
             shown = OPEN
@@ -133,10 +206,26 @@ def joined(values) -> str:
 # --- the clean name ---------------------------------------------------------------------------------------
 DESCRIBING = "a|an|the|its|which|formerly|listed|operator|registered|business name|short name|UEN|EDRPOU|Companies House"
 CUT = re.compile(rf"\s+\(|\s[-–—]\s|:\s|;\s|,\s+(?=(?:{DESCRIBING})\b)")
-DOUBLE_QUOTES = re.compile("[\"“”„«»‹›]")
+DOUBLE_QUOTES = re.compile('["“”„«»‹›]')
 EDGE = " \t,;:"
 SINGLE_QUOTES = "'‘’"
-SMALL = E.STOP | {"for", "in", "on", "to", "at", "by", "van", "von", "der", "den", "das", "dos", "el", "al", "ve"}
+SMALL = E.STOP | {
+    "for",
+    "in",
+    "on",
+    "to",
+    "at",
+    "by",
+    "van",
+    "von",
+    "der",
+    "den",
+    "das",
+    "dos",
+    "el",
+    "al",
+    "ve",
+}
 WEB = "2 identified by web search"
 
 
@@ -150,7 +239,9 @@ def tidy(text: str) -> str:
 
 def one_case(text: str) -> bool:
     letters = [c for c in text if c.isalpha()]
-    return bool(letters) and (all(c.isupper() for c in letters) or all(c.islower() for c in letters))
+    return bool(letters) and (
+        all(c.isupper() for c in letters) or all(c.islower() for c in letters)
+    )
 
 
 def recase(text: str) -> str:
@@ -189,8 +280,8 @@ def clean_entity(name: str, spellings: list[str], from_web: bool) -> tuple[str, 
     text = name.strip()
     if from_web:
         m = CUT.search(text)
-        if m and len(tidy(text[:m.start()])) >= 2:
-            text = text[:m.start()]
+        if m and len(tidy(text[: m.start()])) >= 2:
+            text = text[: m.start()]
             how.append("description after the name cut")
     t = tidy(text)
     if t != text.strip():
@@ -199,12 +290,20 @@ def clean_entity(name: str, spellings: list[str], from_web: bool) -> tuple[str, 
     if E.ACRONYM.match(text):
         full = longer_form(text, spellings)
         if full:
-            return f"{full} ({text})", "; ".join([*how, "acronym spelled out from a spelling on file"])
+            return f"{full} ({text})", "; ".join(
+                [*how, "acronym spelled out from a spelling on file"]
+            )
         return text, "; ".join([*how, "acronym: no longer spelling on file"])
     if one_case(text) and (" " in text or len(text) > 8):
-        same = [s2 for s in spellings if (s2 := tidy(s)).casefold() == text.casefold() and not one_case(s2)]
+        same = [
+            s2
+            for s in spellings
+            if (s2 := tidy(s)).casefold() == text.casefold() and not one_case(s2)
+        ]
         if same:
-            return Counter(same).most_common(1)[0][0], "; ".join([*how, "case from a spelling on file"])
+            return Counter(same).most_common(1)[0][0], "; ".join(
+                [*how, "case from a spelling on file"]
+            )
         return recase(text), "; ".join([*how, "re-cased by rule"])
     return text, "; ".join(how) or "as identified"
 
@@ -223,11 +322,11 @@ def load_rows(path) -> pd.DataFrame:
         d = d.reindex(columns=LIST_COLUMNS).copy()
         d.insert(0, "badge", badge)
         d.insert(1, "sheet", sheet)
-        d.insert(2, "sheet_row", range(2, len(d) + 2))     # row 1 of the sheet is the header
+        d.insert(2, "sheet_row", range(2, len(d) + 2))  # row 1 of the sheet is the header
         frames.append(d)
     raw = pd.concat(frames, ignore_index=True)
     names = raw["Name"]
-    kept = E.prepare(raw.assign(_row=range(len(raw))))     # prepare drops Name; put it back by row
+    kept = E.prepare(raw.assign(_row=range(len(raw))))  # prepare drops Name; put it back by row
     return kept.assign(Name=names.loc[kept["_row"]].to_numpy()).drop(columns=["_row"])
 
 
@@ -249,7 +348,9 @@ def earlier_table(classified: pd.DataFrame, cop: str, facts: dict[str, dict]) ->
     list's columns, sheet and sheet_row."""
     d = classified.copy()
     added = []
-    for oid, kind, how, conflict in zip(d["entity"], d["kind"], d["kind_how"], d["conflict"], strict=True):
+    for oid, kind, how, conflict in zip(
+        d["entity"], d["kind"], d["kind_how"], d["conflict"], strict=True
+    ):
         f = facts.get(oid) if oid else None
         row = dict.fromkeys(ADDED_COLUMNS, "")
         row.update(org_id=oid, kind=kind, match_how=CONFLICT if conflict else "")
@@ -257,11 +358,14 @@ def earlier_table(classified: pd.DataFrame, cop: str, facts: dict[str, dict]) ->
             row.update(kind_how="name rule", kind_confidence="low")
         elif how:
             method = (one_value(f["kind_method"]) if f else None) or "differs between its rows"
-            row.update(kind_how=f"carried from COP31 ({how.removeprefix('reference: ')}); COP31 method: {method}",
-                       kind_confidence=(one_value(f["kind_confidence"]) if f else None) or "")
+            row.update(
+                kind_how=f"carried from COP31 ({how.removeprefix('reference: ')}); COP31 method: {method}",
+                kind_confidence=(one_value(f["kind_confidence"]) if f else None) or "",
+            )
         if f:
             row["match_how"] = "name match to a COP31 organisation" + (
-                f" ({how.removeprefix('reference: ')})" if how.startswith("reference: ") else "")
+                f" ({how.removeprefix('reference: ')})" if how.startswith("reference: ") else ""
+            )
             shown = f["energy_shown"]
             if shown is None:
                 shown = one_value(f["energy"])
@@ -269,14 +373,22 @@ def earlier_table(classified: pd.DataFrame, cop: str, facts: dict[str, dict]) ->
             else:
                 conf = HIGH if shown in LINKS else ""
             group, code, name, s_how = sector_of(kind, f, shown or "")
-            row.update(business_sector=group, sector_code=code, sector_name=name, sector_how=s_how,
-                       energy_category=shown if shown is not None else "",
-                       energy_confidence=conf if shown else "")
+            row.update(
+                business_sector=group,
+                sector_code=code,
+                sector_name=name,
+                sector_how=s_how,
+                energy_category=shown if shown is not None else "",
+                energy_confidence=conf if shown else "",
+            )
             if shown is None:
                 row["sector_how"] = row["sector_how"] or DISAGREE
         added.append(row)
     new = pd.DataFrame(added, columns=ADDED_COLUMNS).drop(columns=["party", "no_org_reason"])
-    out = pd.concat([d.drop(columns=[c for c in new.columns if c in d.columns]).reset_index(drop=True), new], axis=1)
+    out = pd.concat(
+        [d.drop(columns=[c for c in new.columns if c in d.columns]).reset_index(drop=True), new],
+        axis=1,
+    )
     out["cop"] = cop
     return finish(out)
 
@@ -292,14 +404,26 @@ def latest_table(working: pd.DataFrame, facts: dict[str, dict]) -> pd.DataFrame:
         shown = own if not f or f["energy_shown"] is None or not own else f["energy_shown"]
         energy.append(shown)
         conf.append("" if shown in ("", OPEN) else r.get("fossil_confidence", ""))
-        sectors.append((OPEN, OPEN, OPEN, "") if shown == OPEN else (*sector_cells(r), r.get("sector_basis", "")))
+        sectors.append(
+            (OPEN, OPEN, OPEN, "")
+            if shown == OPEN
+            else (*sector_cells(r), r.get("sector_basis", ""))
+        )
     group, code, name, basis = zip(*sectors, strict=True) if sectors else ((), (), (), ())
     out = d.assign(
-        cop=LATEST, badge=d["badge_type"], sheet=d["badge_type"].map({v: k for k, v in E.SHEETS.items()}),
-        party=[E.party(p) for p in d["Nominated by"]], kind_how=d["kind_method"],
+        cop=LATEST,
+        badge=d["badge_type"],
+        sheet=d["badge_type"].map({v: k for k, v in E.SHEETS.items()}),
+        party=[E.party(p) for p in d["Nominated by"]],
+        kind_how=d["kind_method"],
         match_how=["organisation key of the COP31 list" if o else "" for o in d["org_id"]],
-        business_sector=list(group), sector_code=list(code), sector_name=list(name), sector_how=list(basis),
-        energy_category=energy, energy_confidence=conf)
+        business_sector=list(group),
+        sector_code=list(code),
+        sector_name=list(name),
+        sector_how=list(basis),
+        energy_category=energy,
+        energy_confidence=conf,
+    )
     return finish(out)
 
 
@@ -324,13 +448,17 @@ def sheet_entity(home, nom, m: E.Matcher) -> tuple[str, str]:
     return "", ""
 
 
-def sheet_counts(d: pd.DataFrame, cop: str, m: E.Matcher) -> tuple[pd.DataFrame, dict[str, set[str]]]:
+def sheet_counts(
+    d: pd.DataFrame, cop: str, m: E.Matcher
+) -> tuple[pd.DataFrame, dict[str, set[str]]]:
     """org_id, cop, side (observer / other_sheets), delegates: the rows of every sheet but the Party ones;
     and the texts that matched each organisation."""
     cache: dict[tuple[str, str], tuple[str, str]] = {}
     out, seen = [], defaultdict(set)
     obs = d[d["sheet_group"] != "Party"]
-    for nom, home, g in zip(obs["Nominated by"], obs["Home organization"], obs["sheet_group"], strict=False):
+    for nom, home, g in zip(
+        obs["Nominated by"], obs["Home organization"], obs["sheet_group"], strict=False
+    ):
         ck = (E._s(home), E._s(nom))
         if ck not in cache:
             cache[ck] = sheet_entity(home, nom, m)
@@ -346,11 +474,19 @@ def badge_counts(d: pd.DataFrame) -> pd.DataFrame:
     """org_id, cop, side (party / overflow), delegates: the matched Party-badge rows, each person once."""
     c = d[d["org_id"] != ""]
     side = c["badge"].map({"Party": "party", "Party overflow": "overflow"})
-    return c.assign(side=side).groupby(["org_id", "cop", "side"]).size().rename("delegates").reset_index()
+    return (
+        c.assign(side=side)
+        .groupby(["org_id", "cop", "side"])
+        .size()
+        .rename("delegates")
+        .reset_index()
+    )
 
 
 def held_row(states: str, texts: list[str], held: set[str]) -> bool:
-    return any(OP.key(s.strip(), t) in held for s in states.split(";") for t in texts if s.strip() and t)
+    return any(
+        OP.key(s.strip(), t) in held for s in states.split(";") for t in texts if s.strip() and t
+    )
 
 
 def withheld_reason(r: dict, names: set[str], held: set[str]) -> str:
@@ -359,14 +495,22 @@ def withheld_reason(r: dict, names: set[str], held: set[str]) -> str:
         return "held key"
     if any(PR.PERSON_LIKE.search(t) for t in (r["organisation"], r["spellings"])):
         return "reads like a person"
-    if any(PR.contains_name(t, names) for t in (r["organisation"], r["spellings"], r["kind_quote"])):
+    if any(
+        PR.contains_name(t, names) for t in (r["organisation"], r["spellings"], r["kind_quote"])
+    ):
         return "contains a delegate's name"
     return ""
 
 
-def organisations_table(orgs: pd.DataFrame, facts: dict[str, dict], counts: pd.DataFrame,
-                        spellings: dict[str, set[str]], in_reference: set[str], names: set[str],
-                        held: set[str]) -> tuple[pd.DataFrame, dict[str, int]]:
+def organisations_table(
+    orgs: pd.DataFrame,
+    facts: dict[str, dict],
+    counts: pd.DataFrame,
+    spellings: dict[str, set[str]],
+    in_reference: set[str],
+    names: set[str],
+    held: set[str],
+) -> tuple[pd.DataFrame, dict[str, int]]:
     """One row per organisation, and how many organisations were left out, by reason."""
     rows, reasons = [], []
     for oid, g in orgs.fillna("").groupby("org_id", sort=False):
@@ -378,22 +522,36 @@ def organisations_table(orgs: pd.DataFrame, facts: dict[str, dict], counts: pd.D
         f = facts.get(oid) or {**{c: [] for c in FACT_COLUMNS}, "energy_shown": None}
         shown = f["energy_shown"]
         opened = shown == OPEN
-        forms = sorted({s.strip() for r in recs for s in r["spellings"].split("|")} | spellings.get(oid, set()) - {""})
+        forms = sorted(
+            {s.strip() for r in recs for s in r["spellings"].split("|")}
+            | spellings.get(oid, set()) - {""}
+        )
         forms = [s for s in forms if s]
         first = recs[0]
-        entity, how = clean_entity(first["organisation"], forms, first["identified_by"].startswith(WEB))
-        row = {"org_id": oid, "entity": entity, "entity_how": how,
-               "organisation_as_identified": joined(r["organisation"] for r in recs),
-               "spellings": JOIN.join(forms), "n_spellings": len(forms),
-               "kind": joined(f["kind"]) or joined(r["kind"] for r in recs), "kind_how": joined(f["kind_method"]),
-               "kind_confidence": joined(f["kind_confidence"]),
-               "identified_by": joined(r["identified_by"] for r in recs),
-               "energy_category": shown if shown is not None else joined(f["energy"]),
-               "energy_confidence": "" if opened else joined(f["fossil_confidence"]),
-               "states": "; ".join(dict.fromkeys(s.strip() for r in recs for s in r["states"].split(";") if s.strip())),
-               "rows_disagree": ", ".join(c for c in ("kind", "business_sector", "sector_code", "energy")
-                                          if len(f[c]) > 1),
-               "matched_across_years": "yes" if oid in in_reference else NOT_CARRIED}
+        entity, how = clean_entity(
+            first["organisation"], forms, first["identified_by"].startswith(WEB)
+        )
+        row = {
+            "org_id": oid,
+            "entity": entity,
+            "entity_how": how,
+            "organisation_as_identified": joined(r["organisation"] for r in recs),
+            "spellings": JOIN.join(forms),
+            "n_spellings": len(forms),
+            "kind": joined(f["kind"]) or joined(r["kind"] for r in recs),
+            "kind_how": joined(f["kind_method"]),
+            "kind_confidence": joined(f["kind_confidence"]),
+            "identified_by": joined(r["identified_by"] for r in recs),
+            "energy_category": shown if shown is not None else joined(f["energy"]),
+            "energy_confidence": "" if opened else joined(f["fossil_confidence"]),
+            "states": "; ".join(
+                dict.fromkeys(s.strip() for r in recs for s in r["states"].split(";") if s.strip())
+            ),
+            "rows_disagree": ", ".join(
+                c for c in ("kind", "business_sector", "sector_code", "energy") if len(f[c]) > 1
+            ),
+            "matched_across_years": "yes" if oid in in_reference else NOT_CARRIED,
+        }
         for c in ("business_sector", "sector_code", "sector_name"):
             row[c] = OPEN if opened else joined(f[c])
         row["sector_how"] = "" if opened else joined(f["sector_basis"])
@@ -404,70 +562,83 @@ def organisations_table(orgs: pd.DataFrame, facts: dict[str, dict], counts: pd.D
     for c in out.columns:
         if c != "n_spellings":
             out[c] = scrub(out[c])
-    wide = counts.pivot_table(index="org_id", columns=["cop", "side"], values="delegates", aggfunc="sum")
+    wide = counts.pivot_table(
+        index="org_id", columns=["cop", "side"], values="delegates", aggfunc="sum"
+    )
     matched = out["org_id"].isin(in_reference)
     for cop in (*EARLIER, LATEST):
         for side in SIDES:
             col = wide[(cop, side)] if (cop, side) in wide.columns else pd.Series(dtype=float)
             n = out["org_id"].map(col).fillna(0).astype(int).astype(str)
-            always = cop == LATEST and side in ("party", "overflow")       # counted on the organisation's own list
-            out[f"{cop.lower()}_{side}"] = n if always else n.where(matched, "")   # blank, not zero, if unmatched
+            always = cop == LATEST and side in (
+                "party",
+                "overflow",
+            )  # counted on the organisation's own list
+            out[f"{cop.lower()}_{side}"] = (
+                n if always else n.where(matched, "")
+            )  # blank, not zero, if unmatched
     return out, dict(Counter(reasons))
 
 
 # --- the folder -------------------------------------------------------------------------------------------
-def readme(frames: dict[str, pd.DataFrame], o: pd.DataFrame, withheld: dict[str, int], today: str) -> str:
+def readme(
+    frames: dict[str, pd.DataFrame], o: pd.DataFrame, withheld: dict[str, int], today: str
+) -> str:
     links = o[o["energy_category"].isin(LINKS)]
     matched = int((o["matched_across_years"] == "yes").sum())
     per_cop = "; ".join(f"{c} {len(d):,}" for c, d in frames.items())
-    return "\n".join([
-        "# Delegates study: public tables",
-        "",
-        f"Written {today} by `src/ti/studies/unfccc_delegates/report/public_tables.py` ({MODEL}). "
-        "PROVISIONAL: not approved by the lead researcher, not checked by a second reader. "
-        "Definitions: `docs/unfccc-delegates/decisions.md`, rows of 2026-12-23.",
-        "",
-        "## delegates_cop28.csv, delegates_cop29.csv, delegates_cop30.csv, delegates_cop31.csv",
-        "",
-        f"One row per person on the Parties and Party overflow sheets, each person once per conference: {per_cop}.",
-        "",
-        "- `Nominated by` to `Relation`: the list as UNFCCC published it. `sheet` and `sheet_row` give the row. "
-        "The only change: an e-mail address is replaced by `[e-mail removed]`.",
-        "- Every column after `Relation` was added by the study. None was stated by the delegate.",
-        "- `org_id` points to `organisations.csv`, where the name, spellings, pages and quotes are. A few "
-        "`org_id` have no row there (see below).",
-        "- `kind`, `kind_how`, `kind_confidence`: the kind of body, the method and the confidence.",
-        "- `business_sector`, `sector_code`, `sector_name`, `sector_how`: for businesses. `NaN` = not a business, "
-        "`null` = a business with no sector found.",
-        "- `energy_category`, `energy_confidence`: fossil link (tier 1 or 2), renewables named only, no link found, "
-        f"proposed neither, or `{OPEN}`.",
-        f"- A fossil link is shown only at confidence high. `{OPEN}` covers everything not decided: no result "
-        "yet, a result waiting for review, a draft. It says nothing about the organisation either way.",
-        "- COP28 to COP30: the values are those of the COP31 organisation with the same name (`match_how`). "
-        "They were not checked again for that year, and an organisation can change. Blank = no match, so nothing "
-        "is known; it does not mean no link.",
-        "",
-        "## organisations.csv",
-        "",
-        f"{len(o):,} organisations, one row each.",
-        "",
-        "- `entity`: a clean name for display. `entity_how` says what was changed; `organisation_as_identified` "
-        "keeps the text it came from. `spellings`: every form found on the lists, separated by ` | `.",
-        "- `kind_url`, `kind_quote`, `sector_url`, `fossil_url`, `fossil_quote`, `tier_url`, `tier_quote`: the pages "
-        "and exact words on file. Several are separated by ` | `. Quotes were stored at look-up time.",
-        "- `rows_disagree`: the organisation had several rows at COP31 that differ in these columns; all values "
-        "are given.",
-        f"- {len(links):,} organisations carry a fossil link here. For `{OPEN}` the sector and the fossil pages "
-        "are left out.",
-        "- `cop28_party` ... `cop31_other_sheets`: delegates matched to the organisation by name. `observer`: "
-        "sheets for observer States, UN bodies, agencies, intergovernmental and non-governmental organisations. "
-        "`other_sheets`: media, global climate action, host country guests, invitees, temporary passes.",
-        f"- Matching across years is possible for {matched:,} organisations (`matched_across_years`). For the "
-        "others those cells are blank: not matched, which is not the same as not there.",
-        "- A 0 means no row matched the spellings on file. Another spelling would not be found.",
-        "- Left out: " + ("; ".join(f"{n:,} ({r})" for r, n in sorted(withheld.items())) or "none") + ".",
-        "",
-    ])
+    return "\n".join(
+        [
+            "# Delegates study: public tables",
+            "",
+            f"Written {today} by `src/ti/studies/unfccc_delegates/report/public_tables.py` ({MODEL}). "
+            "PROVISIONAL: not approved by the lead researcher, not checked by a second reader. "
+            "Definitions: `docs/unfccc-delegates/decisions.md`, rows of 2026-12-23.",
+            "",
+            "## delegates_cop28.csv, delegates_cop29.csv, delegates_cop30.csv, delegates_cop31.csv",
+            "",
+            f"One row per person on the Parties and Party overflow sheets, each person once per conference: {per_cop}.",
+            "",
+            "- `Nominated by` to `Relation`: the list as UNFCCC published it. `sheet` and `sheet_row` give the row. "
+            "The only change: an e-mail address is replaced by `[e-mail removed]`.",
+            "- Every column after `Relation` was added by the study. None was stated by the delegate.",
+            "- `org_id` points to `organisations.csv`, where the name, spellings, pages and quotes are. A few "
+            "`org_id` have no row there (see below).",
+            "- `kind`, `kind_how`, `kind_confidence`: the kind of body, the method and the confidence.",
+            "- `business_sector`, `sector_code`, `sector_name`, `sector_how`: for businesses. `NaN` = not a business, "
+            "`null` = a business with no sector found.",
+            "- `energy_category`, `energy_confidence`: fossil link (tier 1 or 2), renewables named only, no link found, "
+            f"proposed neither, or `{OPEN}`.",
+            f"- A fossil link is shown only at confidence high. `{OPEN}` covers everything not decided: no result "
+            "yet, a result waiting for review, a draft. It says nothing about the organisation either way.",
+            "- COP28 to COP30: the values are those of the COP31 organisation with the same name (`match_how`). "
+            "They were not checked again for that year, and an organisation can change. Blank = no match, so nothing "
+            "is known; it does not mean no link.",
+            "",
+            "## organisations.csv",
+            "",
+            f"{len(o):,} organisations, one row each.",
+            "",
+            "- `entity`: a clean name for display. `entity_how` says what was changed; `organisation_as_identified` "
+            "keeps the text it came from. `spellings`: every form found on the lists, separated by ` | `.",
+            "- `kind_url`, `kind_quote`, `sector_url`, `fossil_url`, `fossil_quote`, `tier_url`, `tier_quote`: the pages "
+            "and exact words on file. Several are separated by ` | `. Quotes were stored at look-up time.",
+            "- `rows_disagree`: the organisation had several rows at COP31 that differ in these columns; all values "
+            "are given.",
+            f"- {len(links):,} organisations carry a fossil link here. For `{OPEN}` the sector and the fossil pages "
+            "are left out.",
+            "- `cop28_party` ... `cop31_other_sheets`: delegates matched to the organisation by name. `observer`: "
+            "sheets for observer States, UN bodies, agencies, intergovernmental and non-governmental organisations. "
+            "`other_sheets`: media, global climate action, host country guests, invitees, temporary passes.",
+            f"- Matching across years is possible for {matched:,} organisations (`matched_across_years`). For the "
+            "others those cells are blank: not matched, which is not the same as not there.",
+            "- A 0 means no row matched the spellings on file. Another spelling would not be found.",
+            "- Left out: "
+            + ("; ".join(f"{n:,} ({r})" for r, n in sorted(withheld.items())) or "none")
+            + ".",
+            "",
+        ]
+    )
 
 
 def build(out: Path = OUT, today: str | None = None) -> dict:
@@ -481,9 +652,13 @@ def build(out: Path = OUT, today: str | None = None) -> dict:
     for cop, f in E.COPS.items():
         if cop in EARLIER:
             d = load_rows(E.RAW / f)
-            ck = {normalise_org_name(x, strip_legal=False)
-                  for x in set(d["Nominated by"].dropna()) | set(COUNTRY_ALIASES)}
-            frames[cop] = earlier_table(E.classify(d, m, {}, ck), cop, facts)     # the expansion list is not used
+            ck = {
+                normalise_org_name(x, strip_legal=False)
+                for x in set(d["Nominated by"].dropna()) | set(COUNTRY_ALIASES)
+            }
+            frames[cop] = earlier_table(
+                E.classify(d, m, {}, ck), cop, facts
+            )  # the expansion list is not used
             hit = frames[cop][frames[cop]["org_id"] != ""]
             for oid, text in zip(hit["org_id"], hit["Home organization"], strict=True):
                 spellings[oid].add(text)
@@ -495,9 +670,15 @@ def build(out: Path = OUT, today: str | None = None) -> dict:
         for oid, texts in seen.items():
             spellings[oid] |= texts
     names = PR.load_names()
-    orgs, withheld = organisations_table(tables.read(tables.ORGANISATIONS, blanks=True), facts,
-                                         pd.concat(counts, ignore_index=True), spellings, set(ref["org_id"]),
-                                         names, OP.held_keys())
+    orgs, withheld = organisations_table(
+        tables.read(tables.ORGANISATIONS, blanks=True),
+        facts,
+        pd.concat(counts, ignore_index=True),
+        spellings,
+        set(ref["org_id"]),
+        names,
+        OP.held_keys(),
+    )
     entity = dict(zip(orgs["org_id"], orgs["entity"], strict=True))
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("delegates_cop*.csv"):
@@ -507,12 +688,19 @@ def build(out: Path = OUT, today: str | None = None) -> dict:
         d[DELEGATE_COLUMNS].to_csv(out / f"delegates_{cop.lower()}.csv", index=False)
     orgs.to_csv(out / "organisations.csv", index=False)
     (out / "README.md").write_text(readme(frames, orgs, withheld, today), encoding="utf-8")
-    run = {"date": today, "client": "Claude Code", "model": MODEL, "provisional": True, "version": 2,
-           "codebook_at_reference_build": sorted(set(ref.get("codebook_at_build", [])) - {""}),
-           "delegate_rows": {c: len(d) for c, d in frames.items()}, "organisation_rows": len(orgs),
-           "organisations_left_out": withheld,
-           "organisations_with_a_fossil_link_shown": int(orgs["energy_category"].isin(LINKS).sum()),
-           "organisations_open_not_settled": int((orgs["energy_category"] == OPEN).sum())}
+    run = {
+        "date": today,
+        "client": "Claude Code",
+        "model": MODEL,
+        "provisional": True,
+        "version": 2,
+        "codebook_at_reference_build": sorted(set(ref.get("codebook_at_build", [])) - {""}),
+        "delegate_rows": {c: len(d) for c, d in frames.items()},
+        "organisation_rows": len(orgs),
+        "organisations_left_out": withheld,
+        "organisations_with_a_fossil_link_shown": int(orgs["energy_category"].isin(LINKS).sum()),
+        "organisations_open_not_settled": int((orgs["energy_category"] == OPEN).sum()),
+    }
     (out / "run.json").write_text(json.dumps(run, indent=1), encoding="utf-8")
     return run
 

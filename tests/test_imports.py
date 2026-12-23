@@ -16,12 +16,16 @@ def study_imports(path: Path) -> set[str]:
     found = set()
     for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
         if isinstance(node, ast.ImportFrom) and node.module:
-            names = [node.module] if node.module != "ti.studies" else [STUDIES + a.name for a in node.names]
+            names = (
+                [node.module]
+                if node.module != "ti.studies"
+                else [STUDIES + a.name for a in node.names]
+            )
         elif isinstance(node, ast.Import):
             names = [a.name for a in node.names]
         else:
             continue
-        found |= {n[len(STUDIES):].split(".")[0] for n in names if n.startswith(STUDIES)}
+        found |= {n[len(STUDIES) :].split(".")[0] for n in names if n.startswith(STUDIES)}
     return found
 
 
@@ -34,7 +38,9 @@ def test_shared_code_imports_no_study():
 
 def test_no_study_imports_another():
     wrong = {}
-    for study in sorted(p for p in (PACKAGE / "studies").iterdir() if p.is_dir() and p.name != "__pycache__"):
+    for study in sorted(
+        p for p in (PACKAGE / "studies").iterdir() if p.is_dir() and p.name != "__pycache__"
+    ):
         for f in study.rglob("*.py"):
             others = study_imports(f) - {study.name}
             if others:
@@ -59,19 +65,28 @@ def delegates_folder_imports(path: Path) -> set[str]:
     found = set()
     for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
         if isinstance(node, ast.ImportFrom) and node.module:
-            names = [node.module] if node.module != DELEGATES[:-1] else [DELEGATES + a.name for a in node.names]
+            names = (
+                [node.module]
+                if node.module != DELEGATES[:-1]
+                else [DELEGATES + a.name for a in node.names]
+            )
         elif isinstance(node, ast.Import):
             names = [a.name for a in node.names]
         else:
             continue
-        found |= {n[len(DELEGATES):].split(".")[0] for n in names if n.startswith(DELEGATES)}
+        found |= {n[len(DELEGATES) :].split(".")[0] for n in names if n.startswith(DELEGATES)}
     return found & set(DELEGATES_ORDER)
 
 
 def test_delegates_folders_exist_in_the_order_list():
-    folders = {p.name for p in (PACKAGE / "studies" / "unfccc_delegates").iterdir()
-               if p.is_dir() and p.name != "__pycache__"}
-    assert folders == set(DELEGATES_ORDER), f"folders and DELEGATES_ORDER differ: {folders ^ set(DELEGATES_ORDER)}"
+    folders = {
+        p.name
+        for p in (PACKAGE / "studies" / "unfccc_delegates").iterdir()
+        if p.is_dir() and p.name != "__pycache__"
+    }
+    assert folders == set(DELEGATES_ORDER), (
+        f"folders and DELEGATES_ORDER differ: {folders ^ set(DELEGATES_ORDER)}"
+    )
 
 
 def test_delegates_folders_import_only_downward():
@@ -80,8 +95,11 @@ def test_delegates_folders_import_only_downward():
     for folder in DELEGATES_ORDER:
         rank = DELEGATES_ORDER.index(folder)
         for f in (root / folder).rglob("*.py"):
-            bad = {d for d in delegates_folder_imports(f)
-                   if DELEGATES_ORDER.index(d) > rank and (folder, d) not in DELEGATES_EXCEPTIONS}
+            bad = {
+                d
+                for d in delegates_folder_imports(f)
+                if DELEGATES_ORDER.index(d) > rank and (folder, d) not in DELEGATES_EXCEPTIONS
+            }
             if bad:
                 wrong[str(f.relative_to(PACKAGE))] = sorted(bad)
     assert not wrong, f"a folder imports a later one: {wrong}"

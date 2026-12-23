@@ -20,8 +20,15 @@ REPO = layout.STUDY
 SERVER_SOURCE = Path(server.__file__).parent
 
 TOOLS = {
-    "get_operating_guide", "list_skills", "get_skill", "list_studies", "get_study",
-    "get_decisions", "search_research", "search_literature", "get_evidence",
+    "get_operating_guide",
+    "list_skills",
+    "get_skill",
+    "list_studies",
+    "get_study",
+    "get_decisions",
+    "search_research",
+    "search_literature",
+    "get_evidence",
 }
 
 # name -> {parameter: (type, required)}
@@ -31,16 +38,22 @@ INPUTS = {
     "get_skill": {"skill": ("string", True)},
     "list_studies": {},
     "get_study": {
-        "study": ("string", True), "document": ("string", False),
-        "offset": ("integer", False), "max_chars": ("integer", False),
+        "study": ("string", True),
+        "document": ("string", False),
+        "offset": ("integer", False),
+        "max_chars": ("integer", False),
     },
     "get_decisions": {"study": ("string", True), "contains": ("string", False)},
     "search_research": {
-        "query": ("string", True), "study": ("string", False), "limit": ("integer", False),
+        "query": ("string", True),
+        "study": ("string", False),
+        "limit": ("integer", False),
     },
     "search_literature": {
-        "query": ("string", True), "k": ("integer", False),
-        "source_id": ("string", False), "library": ("string", False),
+        "query": ("string", True),
+        "k": ("integer", False),
+        "source_id": ("string", False),
+        "library": ("string", False),
     },
     "get_evidence": {"source_id": ("string", True), "library": ("string", False)},
 }
@@ -52,21 +65,48 @@ OUTPUT_KEYS = {
     "get_skill": {"skill", "text", "note"},
     "get_study_listing": {"study", "documents", "not_served", "next"},
     "get_study_document": {
-        "study", "document", "text", "total_characters", "next_offset", "status", "status_note",
+        "study",
+        "document",
+        "text",
+        "total_characters",
+        "next_offset",
+        "status",
+        "status_note",
     },
     "get_decisions": {"study", "decisions", "open", "document_status", "searched", "note"},
     "search_research": {"query", "results", "found", "searched", "note"},
     "search_literature": {
-        "query", "results", "library", "libraries_searched", "libraries_not_searched",
-        "searched", "index", "records_not_indexed", "note",
+        "query",
+        "results",
+        "library",
+        "libraries_searched",
+        "libraries_not_searched",
+        "searched",
+        "index",
+        "records_not_indexed",
+        "note",
     },
     "get_evidence": {
-        "library", "source", "held", "in_search_index", "index_built", "reading_record", "note",
+        "library",
+        "source",
+        "held",
+        "in_search_index",
+        "index_built",
+        "reading_record",
+        "note",
     },
 }
 LIST_STUDIES_KEYS = {"study", "parts", "documents"}
 HIT_KEYS = {
-    "library", "source_id", "title", "year", "location", "section", "text", "rank", "scores",
+    "library",
+    "source_id",
+    "title",
+    "year",
+    "location",
+    "section",
+    "text",
+    "rank",
+    "scores",
     "has_reading_record",
 }
 RESEARCH_HIT_KEYS = {"study", "document", "status", "line", "text", "score"}
@@ -103,6 +143,7 @@ needs_index = pytest.mark.skipif(
 
 # ---------------------------------------------------------------- the tools
 
+
 def test_exactly_these_nine_tools_exist_and_all_are_read_only():
     tools = asyncio.run(server.mcp.list_tools())
     assert {t.name for t in tools} == TOOLS
@@ -124,11 +165,14 @@ def test_each_tool_takes_the_parameters_it_always_took():
     for name, expected in INPUTS.items():
         schema = tools[name].input_schema
         required = set(schema.get("required", []))
-        found = {p: (_param_type(s), p in required) for p, s in schema.get("properties", {}).items()}
+        found = {
+            p: (_param_type(s), p in required) for p, s in schema.get("properties", {}).items()
+        }
         assert found == expected, name
 
 
 # ---------------------------------------------------------------- output shape, this workspace
+
 
 def test_answers_have_their_fixed_keys():
     assert OUTPUT_KEYS["get_operating_guide"] <= set(payload(call("get_operating_guide")))
@@ -190,6 +234,7 @@ def test_a_search_of_every_library_gives_the_same_hit_shape():
 
 # ---------------------------------------------------------------- errors, one shape
 
+
 @pytest.fixture
 def error_cases():
     """(tool, arguments) pairs a client could send wrongly. Each must be refused plainly."""
@@ -250,7 +295,9 @@ def test_absurd_limits_are_bounded_not_refused():
     assert len(big["text"]) <= ws.MAX_CHARS
     past = payload(call("get_study", {"study": study, "document": doc, "offset": 10**12}))
     assert past["text"] == "" and past["next_offset"] is None
-    assert len(payload(call("get_study", {"study": study, "document": doc, "offset": -9}))["text"]) > 0
+    assert (
+        len(payload(call("get_study", {"study": study, "document": doc, "offset": -9}))["text"]) > 0
+    )
 
 
 @needs_index
@@ -258,8 +305,14 @@ def test_an_absurd_literature_limit_is_capped_at_25():
     lib = indexed_libraries()[0]
     huge = payload(call("search_literature", {"query": "lobbying", "k": 10**9, "library": lib}))
     assert 0 < len(huge["results"]) <= 25
-    assert len(payload(call("search_literature", {"query": "lobbying", "k": -3, "library": lib}))[
-        "results"]) == 1
+    assert (
+        len(
+            payload(call("search_literature", {"query": "lobbying", "k": -3, "library": lib}))[
+                "results"
+            ]
+        )
+        == 1
+    )
 
 
 # ---------------------------------------------------------------- reach
@@ -288,9 +341,20 @@ def planted(tmp_path, monkeypatch):
 
 
 TRAVERSAL = [
-    "../", "..", "../..", "../../data/raw", "data/raw", "data/processed", "/etc/passwd",
-    "docs/demo/../../data/raw/records.md", "../secret.md", "docs/../data/raw/records.md",
-    "..\\..\\data\\raw", "%2e%2e/data/raw", "demo/../../data", "\x00",
+    "../",
+    "..",
+    "../..",
+    "../../data/raw",
+    "data/raw",
+    "data/processed",
+    "/etc/passwd",
+    "docs/demo/../../data/raw/records.md",
+    "../secret.md",
+    "docs/../data/raw/records.md",
+    "..\\..\\data\\raw",
+    "%2e%2e/data/raw",
+    "demo/../../data",
+    "\x00",
 ]
 
 
@@ -305,9 +369,13 @@ def test_no_tool_returns_data_raw_or_data_processed_text(planted):
     seen = []
     for bad in TRAVERSAL:
         for name, key in [
-            ("get_study", "study"), ("get_decisions", "study"), ("search_research", "study"),
-            ("get_skill", "skill"), ("get_operating_guide", "document"),
-            ("search_literature", "library"), ("get_evidence", "library"),
+            ("get_study", "study"),
+            ("get_decisions", "study"),
+            ("search_research", "study"),
+            ("get_skill", "skill"),
+            ("get_operating_guide", "document"),
+            ("search_literature", "library"),
+            ("get_evidence", "library"),
         ]:
             args = {key: bad}
             if name in ("search_research", "search_literature"):
@@ -316,13 +384,18 @@ def test_no_tool_returns_data_raw_or_data_processed_text(planted):
                 args["source_id"] = "x"
             seen.append(_everything_returned(name, args))
         seen.append(_everything_returned("get_study", {"study": "demo", "document": bad}))
-        seen.append(_everything_returned(
-            "search_literature", {"query": "x", "source_id": bad, "library": "demo"}))
+        seen.append(
+            _everything_returned(
+                "search_literature", {"query": "x", "source_id": bad, "library": "demo"}
+            )
+        )
         seen.append(_everything_returned("get_evidence", {"source_id": bad, "library": "demo"}))
     for name, args in [
-        ("get_study", {"study": "demo"}), ("search_research", {"query": "threshold"}),
+        ("get_study", {"study": "demo"}),
+        ("search_research", {"query": "threshold"}),
         ("get_decisions", {"study": "demo", "contains": "participant"}),
-        ("search_research", {"query": "participant record"}), ("list_studies", {}),
+        ("search_research", {"query": "participant record"}),
+        ("list_studies", {}),
     ]:
         seen.append(_everything_returned(name, args))
     assert seen and not any(SENTINEL in text for text in seen)
@@ -331,8 +404,10 @@ def test_no_tool_returns_data_raw_or_data_processed_text(planted):
 def test_a_traversal_in_a_name_is_refused_as_an_unknown_name(planted):
     for bad in TRAVERSAL:
         for name, args in [
-            ("get_study", {"study": bad}), ("get_decisions", {"study": bad}),
-            ("get_skill", {"skill": bad}), ("get_operating_guide", {"document": bad}),
+            ("get_study", {"study": bad}),
+            ("get_decisions", {"study": bad}),
+            ("get_skill", {"skill": bad}),
+            ("get_operating_guide", {"document": bad}),
             ("get_study", {"study": "demo", "document": bad}),
         ]:
             if bad == "" or (name == "get_study" and "document" in args and bad == "docs/plan.md"):
@@ -348,7 +423,11 @@ def test_the_real_workspace_refuses_paths_into_the_data_folder():
             call("get_study", {"study": studies[0], "document": bad})
         with pytest.raises(ws.ToolError):
             call("get_study", {"study": bad})
-    served = [d["document"] for s in studies for d in payload(call("get_study", {"study": s}))["documents"]]
+    served = [
+        d["document"]
+        for s in studies
+        for d in payload(call("get_study", {"study": s}))["documents"]
+    ]
     assert served and all(d.startswith("docs/") for d in served)
 
 
@@ -358,12 +437,24 @@ def test_the_server_code_names_no_data_folder_to_open():
     for path in SERVER_SOURCE.glob("*.py"):
         code = re.sub(r'""".*?"""', "", path.read_text(), flags=re.S)
         code = "\n".join(line.split("#")[0] for line in code.splitlines())
-        for forbidden in ("data/raw", "data/processed", '"raw"', '"processed"', "one-pass", "held_keys"):
+        for forbidden in (
+            "data/raw",
+            "data/processed",
+            '"raw"',
+            '"processed"',
+            "one-pass",
+            "held_keys",
+        ):
             assert forbidden not in code, (path.name, forbidden)
-        assert not re.search(r"""open\([^)]*["'][wax]|write_text|write_bytes|unlink|rmtree|requests|urllib|httpx""", code), path.name
+        assert not re.search(
+            r"""open\([^)]*["'][wax]|write_text|write_bytes|unlink|rmtree|requests|urllib|httpx""",
+            code,
+        ), path.name
     # Every server file, since workspace.py was split by job (2026-12-23); reading it alone would pass on nothing.
     reads = set()
     for path in SERVER_SOURCE.glob("*.py"):
         reads |= set(re.findall(r'root / "([^"]+)"|root / ([A-Z_]+)', path.read_text()))
-    assert reads, "no path built from the workspace root was found: the check is reading the wrong files"
+    assert reads, (
+        "no path built from the workspace root was found: the check is reading the wrong files"
+    )
     assert {a or b for a, b in reads} <= {"DOCS", "SKILLS", "docs"}

@@ -19,9 +19,15 @@ repos:
     hooks:
       # Same gate as CI. No --fix: a fix made mid-commit means the diff reviewed is not the diff committed.
       - id: ruff
-        name: ruff (errors and import order)
+        name: ruff (the rule set in pyproject.toml)
         language: system
-        entry: uv run ruff check --select F,I,E9
+        entry: uv run ruff check
+        types: [python]
+
+      - id: ruff-format
+        name: ruff format (check only)
+        language: system
+        entry: uv run ruff format --check
         types: [python]
 
       - id: no-dotenv-staged

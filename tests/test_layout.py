@@ -11,7 +11,12 @@ def test_the_named_folders_exist():
 
 def test_the_report_sits_with_the_documents_and_what_code_writes_sits_in_the_study():
     assert layout.REPORT.relative_to(layout.DELEGATES_DOCS)
-    for path in (layout.REPORT_TABLES, layout.REPORT_CHARTS, layout.REPORT_NUMBERS, layout.GROUP_REPORTS):
+    for path in (
+        layout.REPORT_TABLES,
+        layout.REPORT_CHARTS,
+        layout.REPORT_NUMBERS,
+        layout.GROUP_REPORTS,
+    ):
         assert path.relative_to(layout.STUDY / "data")
 
 

@@ -129,47 +129,76 @@ def build(root: Path | str) -> dict:
 
 def markdown(d: dict, library: str = "") -> str:
     idn = d["identified"]
-    lines = [f"# Flow of sources{' - ' + library if library else ''}", "",
-             "Written by `rag flow` from the ledger and the reading records. Each source is counted "
-             "once, under its first route of identification.", "",
-             "## Flow (PRISMA 2020 shape)", "", "| Stage | n |", "|---|---:|"]
+    lines = [
+        f"# Flow of sources{' - ' + library if library else ''}",
+        "",
+        "Written by `rag flow` from the ledger and the reading records. Each source is counted "
+        "once, under its first route of identification.",
+        "",
+        "## Flow (PRISMA 2020 shape)",
+        "",
+        "| Stage | n |",
+        "|---|---:|",
+    ]
     lines += [f"| Identified: {k} | {v} |" for k, v in idn.items()]
-    lines += [f"| Identified, all routes | {d['total']} |",
-              f"| Duplicates removed | {d['duplicates_removed']} |",
-              f"| Not yet screened | {d['waiting_to_be_screened']} |",
-              f"| Screened | {d['screened']} |",
-              f"| Excluded at screening | {d['excluded']} |",
-              f"| Sought (screened in) | {d['sought']} |",
-              f"| Not retrieved | {d['not_retrieved']} |",
-              f"| Held, not yet read | {d['held_not_yet_read']} |",
-              f"| Read (reading record) | {d['read']} |", "",
-              "### Reasons for exclusion", "", "| Reason | n |", "|---|---:|"]
+    lines += [
+        f"| Identified, all routes | {d['total']} |",
+        f"| Duplicates removed | {d['duplicates_removed']} |",
+        f"| Not yet screened | {d['waiting_to_be_screened']} |",
+        f"| Screened | {d['screened']} |",
+        f"| Excluded at screening | {d['excluded']} |",
+        f"| Sought (screened in) | {d['sought']} |",
+        f"| Not retrieved | {d['not_retrieved']} |",
+        f"| Held, not yet read | {d['held_not_yet_read']} |",
+        f"| Read (reading record) | {d['read']} |",
+        "",
+        "### Reasons for exclusion",
+        "",
+        "| Reason | n |",
+        "|---|---:|",
+    ]
     lines += [f"| {r} | {n} |" for r, n in d["excluded_reasons"]] or ["| none | 0 |"]
     lines += ["", "### Why sources were not retrieved", "", "| Reason | n |", "|---|---:|"]
     lines += [f"| {r} | {n} |" for r, n in d["not_retrieved_reasons"]] or ["| none | 0 |"]
     lines += ["", "### Diagram", "", "```mermaid", "flowchart TD"]
     for i, (k, v) in enumerate(idn.items()):
         lines.append(f'  I{i}["Identified: {k} (n = {v})"] --> D')
-    lines += [f'  D["After duplicates removed (n = {d["total"] - d["duplicates_removed"]})"] --> S',
-              f'  D --> W["Not yet screened (n = {d["waiting_to_be_screened"]})"]',
-              f'  S["Screened (n = {d["screened"]})"] --> X["Excluded (n = {d["excluded"]})"]',
-              f'  S --> G["Sought (n = {d["sought"]})"]',
-              f'  G --> N["Not retrieved (n = {d["not_retrieved"]})"]',
-              f'  G --> H["Held, not yet read (n = {d["held_not_yet_read"]})"]',
-              f'  G --> R["Read (n = {d["read"]})"]', "```", "",
-              "## Search saturation", ""]
+    lines += [
+        f'  D["After duplicates removed (n = {d["total"] - d["duplicates_removed"]})"] --> S',
+        f'  D --> W["Not yet screened (n = {d["waiting_to_be_screened"]})"]',
+        f'  S["Screened (n = {d["screened"]})"] --> X["Excluded (n = {d["excluded"]})"]',
+        f'  S --> G["Sought (n = {d["sought"]})"]',
+        f'  G --> N["Not retrieved (n = {d["not_retrieved"]})"]',
+        f'  G --> H["Held, not yet read (n = {d["held_not_yet_read"]})"]',
+        f'  G --> R["Read (n = {d["read"]})"]',
+        "```",
+        "",
+        "## Search saturation",
+        "",
+    ]
     if not d["searches"]:
-        lines.append("No logged searches in the ledger (`found_by_search` is empty), so coverage "
-                     "cannot be measured.")
+        lines.append(
+            "No logged searches in the ledger (`found_by_search` is empty), so coverage "
+            "cannot be measured."
+        )
     else:
-        cov = "not measurable (no relevant source came from a search)" if d["coverage"] is None \
+        cov = (
+            "not measurable (no relevant source came from a search)"
+            if d["coverage"] is None
             else f"{d['coverage']:.2f}"
-        lines += [f"Sample coverage: {cov} ({d['found_by_one_search_only']} of "
-                  f"{d['relevant_from_searches']} relevant sources were found by one search only). "
-                  "Advisory: the stopping rule in the search log decides.", "",
-                  "| Search | Found | Screened in | Found by no other search |", "|---|---:|---:|---:|"]
-        lines += [f"| {s['query'].replace('|', '/')} | {s['found']} | {s['relevant']} | {s['only_here']} |"
-                  for s in d["searches"]]
+        )
+        lines += [
+            f"Sample coverage: {cov} ({d['found_by_one_search_only']} of "
+            f"{d['relevant_from_searches']} relevant sources were found by one search only). "
+            "Advisory: the stopping rule in the search log decides.",
+            "",
+            "| Search | Found | Screened in | Found by no other search |",
+            "|---|---:|---:|---:|",
+        ]
+        lines += [
+            f"| {s['query'].replace('|', '/')} | {s['found']} | {s['relevant']} | {s['only_here']} |"
+            for s in d["searches"]
+        ]
     return "\n".join(lines) + "\n"
 
 

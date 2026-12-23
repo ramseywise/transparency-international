@@ -34,6 +34,7 @@ them, acronyms, bracketed parts, legal forms and accents counting as the same (s
 the reply are dropped and never stored (workspace rule 8).
 Run from unfccc/: uv run python -I -m ti.studies.unfccc_delegates.rules.sector lookup-fr <wave>
 """
+
 import json
 import re
 import sys
@@ -98,8 +99,24 @@ GROUPS = (
     ("unknown", "Sector unknown"),
 )
 LABEL = dict(GROUPS)
-FOSSIL_RELEVANT = ("B05", "B06.1", "B06.2", "B06", "B09.1", "B09", "C19.1", "C19.2", "C19",
-                   "D35.1F", "D35.1", "D35.2", "D35.3", "G46.81", "H49.5", "64-66")
+FOSSIL_RELEVANT = (
+    "B05",
+    "B06.1",
+    "B06.2",
+    "B06",
+    "B09.1",
+    "B09",
+    "C19.1",
+    "C19.2",
+    "C19",
+    "D35.1F",
+    "D35.1",
+    "D35.2",
+    "D35.3",
+    "G46.81",
+    "H49.5",
+    "64-66",
+)
 
 # Electricity is split by source only in NACE Rev. 2.1 (2025 edition, p. 213: 35.11 "from
 # non-renewable sources (e.g. natural gas, coal and other fossil fuels), and from emission-free
@@ -119,14 +136,31 @@ def nace_version(text: str | None) -> str:
     version of it, else '' (not known)."""
     return "2.1" if text and REV21.search(text) else ""
 
+
 # Division ranges, checked against NACE Rev. 2.1 p. 33 (table 4) and the first division of each
 # section in the structure (pp. 46-74). Divisions 97-99 (households, extraterritorial bodies) are
 # not a business sector and stay "unknown".
-SECTION_OF = [((1, 3), "01-03"), ((5, 9), "07-08"), ((10, 33), "10-33"), ((36, 39), "36-39"),
-              ((41, 43), "41-43"), ((45, 47), "45-47"), ((49, 53), "49-53"), ((55, 56), "55-56"),
-              ((58, 60), "58-60"), ((61, 63), "61-63"), ((64, 66), "64-66"), ((68, 68), "68"),
-              ((69, 75), "69-75"), ((77, 82), "77-82"), ((84, 84), "84"), ((85, 85), "85"),
-              ((86, 88), "86-88"), ((90, 93), "90-93"), ((94, 96), "94-96")]
+SECTION_OF = [
+    ((1, 3), "01-03"),
+    ((5, 9), "07-08"),
+    ((10, 33), "10-33"),
+    ((36, 39), "36-39"),
+    ((41, 43), "41-43"),
+    ((45, 47), "45-47"),
+    ((49, 53), "49-53"),
+    ((55, 56), "55-56"),
+    ((58, 60), "58-60"),
+    ((61, 63), "61-63"),
+    ((64, 66), "64-66"),
+    ((68, 68), "68"),
+    ((69, 75), "69-75"),
+    ((77, 82), "77-82"),
+    ((84, 84), "84"),
+    ((85, 85), "85"),
+    ((86, 88), "86-88"),
+    ((90, 93), "90-93"),
+    ((94, 96), "94-96"),
+]
 
 
 def group_of_code(code: str, version: str = "") -> str:
@@ -167,66 +201,97 @@ def group_of_code(code: str, version: str = "") -> str:
     return "unknown"
 
 
-BY_TYPE = {"financial_institution": "64-66", "consultancy": "70.2", "law_firm": "69.1",
-           "trade_or_industry_association": "94.1"}
+BY_TYPE = {
+    "financial_institution": "64-66",
+    "consultancy": "70.2",
+    "law_firm": "69.1",
+    "trade_or_industry_association": "94.1",
+}
 
 # Fossil-relevant activity words, in the languages of the lists. Kept narrow on purpose:
 # "pipeline" alone, "energy" or "utility" would match too much.
 WORDS = (
-    ("B05", r"coal min(e|es|ing)\b|lignite min|braunkohletagebau|extraction de charbon"
-            r"|estrazione di carbone|extracción de carbón"),
-    ("B06", r"oil and gas (exploration|production|extraction)|upstream oil|crude oil production"
-            r"|natural gas production|erdöl- und erdgasförderung|extraction de (pétrole|gaz)"
-            r"|estrazione di (petrolio|gas)|extracción de (petróleo|gas)"
-            # added 2026-11-30 (decisions.md): the company describing itself as an oil or gas firm
-            r"|\b(integrated |independent )?oil and (natural )?gas (company|corporation|producer"
-            r"|operator|group)|national oil (and gas )?company"
-            r"|exploration and production (company|of oil|of (natural )?gas)|upstream (oil|gas)"
-            r"|\blng (producer|production|exporter)|liquefied natural gas (producer|production)"
-            r"|(natural )?gas (producer|production company)|crude oil (producer|exporter)"
-            r"|companhia de petróleo|petróleo e gás natural|empresa de petróleo y gas"
-            r"|société pétrolière|compagnia petrolifera|нефтегаз|нефтяная компания"
-            r"|добыч[аиу] нефти|石油天然气"
-            r"|production of (crude )?oil\b|production of natural gas|gas condensate"),
-    ("B09", r"oilfield services|drilling services|support activities for petroleum"
-            r"|oil and gas (services|drilling) (company|contractor)|offshore drilling"),
-    ("C19", r"\brefiner(y|ies)\b|oil refining|raffinerie|raffineria|refinería"
-            r"|refin(es|ing) (crude|petroleum)|petroleum products (company|producer|marketer)"
-            r"|refinaria|нефтепереработ"
-            r"|石油炼制|炼油"),
-    ("D35.1", r"electricity (generation|production|supply|distribution|transmission)"
-              r"|power (generation|plants?|stations?)|transmission system operator"
-              r"|stromerzeugung|stromversorgung|production d'électricité"
-              r"|produzione di energia elettrica|generación eléctrica"
-              # added 2026-11-30 (decisions.md)
-              r"|electric(ity|al)? (power )?(utility|company|producer)|power (company|utility"
-              r"|producer)|independent power producer|generation, transmission and distribution"
-              r"|electric power (generation|supply|transmission|distribution)"
-              r"|distribuidora de energia elétrica"
-              r"|producteur d'électricité|empresa eléctrica|società elettrica"
-              r"|электроэнергетическ\w+ компани|генерирующ\w+ компани|发电|电力公司|電力会社|발전소|발전회사"
-              r"|production et (de )?la distribution d'électricité|generation of electricity"),
+    (
+        "B05",
+        r"coal min(e|es|ing)\b|lignite min|braunkohletagebau|extraction de charbon"
+        r"|estrazione di carbone|extracción de carbón",
+    ),
+    (
+        "B06",
+        r"oil and gas (exploration|production|extraction)|upstream oil|crude oil production"
+        r"|natural gas production|erdöl- und erdgasförderung|extraction de (pétrole|gaz)"
+        r"|estrazione di (petrolio|gas)|extracción de (petróleo|gas)"
+        # added 2026-11-30 (decisions.md): the company describing itself as an oil or gas firm
+        r"|\b(integrated |independent )?oil and (natural )?gas (company|corporation|producer"
+        r"|operator|group)|national oil (and gas )?company"
+        r"|exploration and production (company|of oil|of (natural )?gas)|upstream (oil|gas)"
+        r"|\blng (producer|production|exporter)|liquefied natural gas (producer|production)"
+        r"|(natural )?gas (producer|production company)|crude oil (producer|exporter)"
+        r"|companhia de petróleo|petróleo e gás natural|empresa de petróleo y gas"
+        r"|société pétrolière|compagnia petrolifera|нефтегаз|нефтяная компания"
+        r"|добыч[аиу] нефти|石油天然气"
+        r"|production of (crude )?oil\b|production of natural gas|gas condensate",
+    ),
+    (
+        "B09",
+        r"oilfield services|drilling services|support activities for petroleum"
+        r"|oil and gas (services|drilling) (company|contractor)|offshore drilling",
+    ),
+    (
+        "C19",
+        r"\brefiner(y|ies)\b|oil refining|raffinerie|raffineria|refinería"
+        r"|refin(es|ing) (crude|petroleum)|petroleum products (company|producer|marketer)"
+        r"|refinaria|нефтепереработ"
+        r"|石油炼制|炼油",
+    ),
+    (
+        "D35.1",
+        r"electricity (generation|production|supply|distribution|transmission)"
+        r"|power (generation|plants?|stations?)|transmission system operator"
+        r"|stromerzeugung|stromversorgung|production d'électricité"
+        r"|produzione di energia elettrica|generación eléctrica"
+        # added 2026-11-30 (decisions.md)
+        r"|electric(ity|al)? (power )?(utility|company|producer)|power (company|utility"
+        r"|producer)|independent power producer|generation, transmission and distribution"
+        r"|electric power (generation|supply|transmission|distribution)"
+        r"|distribuidora de energia elétrica"
+        r"|producteur d'électricité|empresa eléctrica|società elettrica"
+        r"|электроэнергетическ\w+ компани|генерирующ\w+ компани|发电|电力公司|電力会社|발전소|발전회사"
+        r"|production et (de )?la distribution d'électricité|generation of electricity",
+    ),
     # the plant or its output, not the technology: an equipment maker writes "hydropower" or
     # "wind turbines" too (Andritz Hydro, wave 1, makes turbines and is not a generator)
-    ("D35.1R", r"(wind|offshore wind|onshore wind|solar|photovoltaic|pv) (farms?|parks?)|windparks?"
-               r"|solarparks?|(solar|photovoltaic|hydro(power|electric)?) (power )?(plants?|stations?)"
-               r"|renewable (electricity|power) (generation|production)|parcs? (éoliens?|solaires?"
-               r"|photovoltaïques?)|centrales? (hydroélectriques?|solaires?)|parchi? eolici"
-               r"|parco eolico|impianti? (fotovoltaici?|idroelettrici?)|parques? (eólicos?|solares?)"
-               r"|wasserkraftwerke?"
-               # added 2026-11-30: the company says it produces or develops renewable power
-               r"|renewable (energy|power) (company|producer|generator|developer|ipp)"
-               r"|(wind|solar) (energy|power) (company|producer|developer|operator)"
-               r"|(wind|solar) (farm|park|project) developer|produtora de energia renovável"
-               r"|producteur d'énergies? renouvelables?|productora de energ[ií]a renovable"),
-    ("D35.2", r"gas (supply|distribution|transmission|grid|network|storage)\b|lng terminal"
-              r"|gasversorgung|gasnetz|distribution de gaz|distribuzione (del )?gas"
-              r"|trade of gas through mains"),
+    (
+        "D35.1R",
+        r"(wind|offshore wind|onshore wind|solar|photovoltaic|pv) (farms?|parks?)|windparks?"
+        r"|solarparks?|(solar|photovoltaic|hydro(power|electric)?) (power )?(plants?|stations?)"
+        r"|renewable (electricity|power) (generation|production)|parcs? (éoliens?|solaires?"
+        r"|photovoltaïques?)|centrales? (hydroélectriques?|solaires?)|parchi? eolici"
+        r"|parco eolico|impianti? (fotovoltaici?|idroelettrici?)|parques? (eólicos?|solares?)"
+        r"|wasserkraftwerke?"
+        # added 2026-11-30: the company says it produces or develops renewable power
+        r"|renewable (energy|power) (company|producer|generator|developer|ipp)"
+        r"|(wind|solar) (energy|power) (company|producer|developer|operator)"
+        r"|(wind|solar) (farm|park|project) developer|produtora de energia renovável"
+        r"|producteur d'énergies? renouvelables?|productora de energ[ií]a renovable",
+    ),
+    (
+        "D35.2",
+        r"gas (supply|distribution|transmission|grid|network|storage)\b|lng terminal"
+        r"|gasversorgung|gasnetz|distribution de gaz|distribuzione (del )?gas"
+        r"|trade of gas through mains",
+    ),
     ("D35.3", r"district heating|fernwärme|chauffage urbain|teleriscaldamento"),
-    ("H49.5", r"(oil|gas) pipelines?\b|pipeline operator|oléoduc|gazoduc|gasdotto|oleodotto"
-              r"|gasoducto|oleoducto"),
-    ("G46.81", r"\boil trading|trad(er|ing) of (crude )?(oil|petroleum|fuels)|fuel distribut(or|ion company)"
-               r"|wholesale of (solid, liquid and gaseous )?fuels"),
+    (
+        "H49.5",
+        r"(oil|gas) pipelines?\b|pipeline operator|oléoduc|gazoduc|gasdotto|oleodotto"
+        r"|gasoducto|oleoducto",
+    ),
+    (
+        "G46.81",
+        r"\boil trading|trad(er|ing) of (crude )?(oil|petroleum|fuels)|fuel distribut(or|ion company)"
+        r"|wholesale of (solid, liquid and gaseous )?fuels",
+    ),
 )
 # Words for other divisions, added 2026-11-26 after the wave 1 results were seen (decisions.md).
 # Each is a body describing its own main activity, not a topic it works on: "renewable energy
@@ -237,80 +302,128 @@ WORDS = (
 # the same rule, more self-descriptions, in the languages of the lists. Coal is kept out of
 # "mining company" so that a coal miner stays B05 and does not become two groups.
 OTHER_WORDS = (
-    ("64-66", r"venture capital fund|\bsicav\b|bank and securities licen[cs]es|management of state"
-              r" funds|stock exchange operator"
-              r"|\b(commercial|investment|retail|private|universal|cooperative|savings) bank\b"
-              r"|\bbank(ing)? (group|services)\b|banking and (insurance|finance)"
-              r"|\binsurance (company|group|provider|undertaking)|\b(re)?insurer\b|reinsurance"
-              r"|asset manage(r|ment) (company|firm)|\binvestment (company|firm|manager)"
-              r"|private equity (firm|fund|investor)|pension fund|banque (commerciale|d'investissement|privée)"
-              r"|banco (comercial|de investimento|de inversión)|versicherungs(gruppe|unternehmen)"
-              r"|compagnie d'assurance|companhia de seguros|коммерческий банк"),
+    (
+        "64-66",
+        r"venture capital fund|\bsicav\b|bank and securities licen[cs]es|management of state"
+        r" funds|stock exchange operator"
+        r"|\b(commercial|investment|retail|private|universal|cooperative|savings) bank\b"
+        r"|\bbank(ing)? (group|services)\b|banking and (insurance|finance)"
+        r"|\binsurance (company|group|provider|undertaking)|\b(re)?insurer\b|reinsurance"
+        r"|asset manage(r|ment) (company|firm)|\binvestment (company|firm|manager)"
+        r"|private equity (firm|fund|investor)|pension fund|banque (commerciale|d'investissement|privée)"
+        r"|banco (comercial|de investimento|de inversión)|versicherungs(gruppe|unternehmen)"
+        r"|compagnie d'assurance|companhia de seguros|коммерческий банк",
+    ),
     ("holding", r"\bholding company\b|investment holding|société holding|holding (group|company)"),
-    ("01-03", r"\b(agricultural|farming|forestry|fishing|aquaculture) (company|producer"
-              r"|enterprise)|plantation company"
-              r"|(pig|poultry|cattle|livestock) farming|egg production"),
-    ("07-08", r"(?<!coal )\bmining (company|group|corporation)|\b(gold|copper|iron ore|lithium"
-              r"|tungsten|nickel|bauxite|precious metals?|diamond) (mining|miner|producer)"
-              r"|mineração|minería"),
-    ("10-33", r"integrated steel|steel (maker|producer)s?\b|manufactur(er|ers|ing) of (\w+ ){0,2}"
-              r"(turbines?|generators?|rail vehicles)"
-              r"|\bmanufactur(er|ers|es|ing) (company|group|firm)|\b(car|auto|vehicle)\s?makers?"
-              r"|automotive (manufacturer|company|group|supplier)|commercial vehicles? manufactur"
-              r"|electronics manufactur|(aluminium|aluminum|cement|chemicals?|petrochemicals?"
-              r"|fertili[sz]ers?|polymers?|plastics|glass|paper|textiles?|pharmaceuticals?)"
-              r" (producer|manufacturer|maker|company|group)|food (company|producer|manufacturer"
-              r"|processing company)|dairy (company|producer|cooperative)|poultry (producer"
-              r"|processor|company)|meat (processing|processor|producer)|beverage (company"
-              r"|producer)|brewer(y|ies)\b|(wind turbine|solar (panel|module)|battery)"
-              r" (manufacturer|maker|producer)|green hydrogen (producer|production)"
-              r"|food (packaging and )?processing company|protein company|food (companies|corporation)"
-              r"|manufacture and sale of|petrochemical corporation|石油化工"),
-    ("36-39", r"water (supply company|and sewerage|and wastewater|services company)"
-              r"|wastewater (treatment|services|company)|sewerage|waste (management|collection"
-              r"|disposal|treatment) (company|services|operator)|recycling (company|operator)"
-              r"|gestion des déchets"
-              r"|traitement des eaux|gestione (dei )?rifiuti|servizio idrico|gestión de residuos"
-              r"|abfallwirtschaft|wasserversorgung|abwasser"
-              r"|fornitura di acqua"),
-    ("41-43", r"construction (company|group|firm|contractor)|civil engineering (contractor"
-              r"|company)|engineering and construction|\bepc contractor|general contractor"
-              r"|building contractor|construtora|construção civil|bâtiment et travaux publics"
-              r"|\bbtp\b|impresa di costruzioni|constructora|bauunternehmen|строительн"
-              r"|建设|建筑|建設|건설"),
-    ("45-47", r"\b(wholesale|retail) (company|chain|group|trade)|\bwholesaler\b|\bretailer\b"
-              r"|trading (company|house)\b"),
-    ("49-53", r"railway (company|operator)|\brail operator|(urban|public) transport (operator"
-              r"|company)|port (management|operator|authority)|shipping (company|line|group)"
-              r"|\bairline\b|logistics (company|provider|group)|tanker (company|operator|fleet)"
-              r"|expressway (company|operator)|toll road operator"),
-    ("55-56", r"hotel (group|company|chain)|hospitality (company|group)|catering (company"
-              r"|services)"),
-    ("58-60", r"media (company|group)|publishing (house|company)|\bbroadcaster\b"
-              r"|newspaper (publisher|company)"),
-    ("61-63", r"\bsoftware (company|developer|publisher)\b|transmission (and transfer )?of digital"
-              r" signals|telecommunications? operator"
-              r"|\bsoftware (provider|solutions company)|\bit (services|solutions) (company"
-              r"|provider)|information technology (company|services)|cloud (computing|services)"
-              r" provider|e-commerce (company|platform)|telecom(munications)? (company|provider"
-              r"|group)|internet service provider|data cent(er|re) operator"),
-    ("68", r"real estate (company|developer|development|investment|group)|property developer"
-           r"|property (company|management company)|imobiliária|immobilière|inmobiliaria"),
+    (
+        "01-03",
+        r"\b(agricultural|farming|forestry|fishing|aquaculture) (company|producer"
+        r"|enterprise)|plantation company"
+        r"|(pig|poultry|cattle|livestock) farming|egg production",
+    ),
+    (
+        "07-08",
+        r"(?<!coal )\bmining (company|group|corporation)|\b(gold|copper|iron ore|lithium"
+        r"|tungsten|nickel|bauxite|precious metals?|diamond) (mining|miner|producer)"
+        r"|mineração|minería",
+    ),
+    (
+        "10-33",
+        r"integrated steel|steel (maker|producer)s?\b|manufactur(er|ers|ing) of (\w+ ){0,2}"
+        r"(turbines?|generators?|rail vehicles)"
+        r"|\bmanufactur(er|ers|es|ing) (company|group|firm)|\b(car|auto|vehicle)\s?makers?"
+        r"|automotive (manufacturer|company|group|supplier)|commercial vehicles? manufactur"
+        r"|electronics manufactur|(aluminium|aluminum|cement|chemicals?|petrochemicals?"
+        r"|fertili[sz]ers?|polymers?|plastics|glass|paper|textiles?|pharmaceuticals?)"
+        r" (producer|manufacturer|maker|company|group)|food (company|producer|manufacturer"
+        r"|processing company)|dairy (company|producer|cooperative)|poultry (producer"
+        r"|processor|company)|meat (processing|processor|producer)|beverage (company"
+        r"|producer)|brewer(y|ies)\b|(wind turbine|solar (panel|module)|battery)"
+        r" (manufacturer|maker|producer)|green hydrogen (producer|production)"
+        r"|food (packaging and )?processing company|protein company|food (companies|corporation)"
+        r"|manufacture and sale of|petrochemical corporation|石油化工",
+    ),
+    (
+        "36-39",
+        r"water (supply company|and sewerage|and wastewater|services company)"
+        r"|wastewater (treatment|services|company)|sewerage|waste (management|collection"
+        r"|disposal|treatment) (company|services|operator)|recycling (company|operator)"
+        r"|gestion des déchets"
+        r"|traitement des eaux|gestione (dei )?rifiuti|servizio idrico|gestión de residuos"
+        r"|abfallwirtschaft|wasserversorgung|abwasser"
+        r"|fornitura di acqua",
+    ),
+    (
+        "41-43",
+        r"construction (company|group|firm|contractor)|civil engineering (contractor"
+        r"|company)|engineering and construction|\bepc contractor|general contractor"
+        r"|building contractor|construtora|construção civil|bâtiment et travaux publics"
+        r"|\bbtp\b|impresa di costruzioni|constructora|bauunternehmen|строительн"
+        r"|建设|建筑|建設|건설",
+    ),
+    (
+        "45-47",
+        r"\b(wholesale|retail) (company|chain|group|trade)|\bwholesaler\b|\bretailer\b"
+        r"|trading (company|house)\b",
+    ),
+    (
+        "49-53",
+        r"railway (company|operator)|\brail operator|(urban|public) transport (operator"
+        r"|company)|port (management|operator|authority)|shipping (company|line|group)"
+        r"|\bairline\b|logistics (company|provider|group)|tanker (company|operator|fleet)"
+        r"|expressway (company|operator)|toll road operator",
+    ),
+    (
+        "55-56",
+        r"hotel (group|company|chain)|hospitality (company|group)|catering (company"
+        r"|services)",
+    ),
+    (
+        "58-60",
+        r"media (company|group)|publishing (house|company)|\bbroadcaster\b"
+        r"|newspaper (publisher|company)",
+    ),
+    (
+        "61-63",
+        r"\bsoftware (company|developer|publisher)\b|transmission (and transfer )?of digital"
+        r" signals|telecommunications? operator"
+        r"|\bsoftware (provider|solutions company)|\bit (services|solutions) (company"
+        r"|provider)|information technology (company|services)|cloud (computing|services)"
+        r" provider|e-commerce (company|platform)|telecom(munications)? (company|provider"
+        r"|group)|internet service provider|data cent(er|re) operator",
+    ),
+    (
+        "68",
+        r"real estate (company|developer|development|investment|group)|property developer"
+        r"|property (company|management company)|imobiliária|immobilière|inmobiliaria",
+    ),
     ("69.1", r"\blaw firm\b|\blegal practice\b|cabinet d'avocats|studio legale"),
-    ("70.2", r"(management )?consult(ing|ancy) (firm|company|group)|management consultan"
-             r"|société de conseil|empresa de consultoria|consultora"),
-    ("69-75", r"geotechnic(s|al studies)|engineering consultancy"
-              r"|\b(accounting|audit(ing)?) firm|engineering (firm|company|services company)"
-              r"|architect(ure|ural) (firm|practice)|bureau d'études"
-              r"|studi d'ingegneria|engineering services\b|greenhouse gas verification|verification body"
-              r"|creative (content )?agency|(advertising|marketing( communications)?) agency"),
-    ("77-82", r"\bevent services\b|organi[sz]ation of (conventions|trade shows)"
-              r"|event (management|organi[sz]ing) company|recruitment (agency|company)"
-              r"|organi[sz](e|es|ed) trade shows"),
+    (
+        "70.2",
+        r"(management )?consult(ing|ancy) (firm|company|group)|management consultan"
+        r"|société de conseil|empresa de consultoria|consultora",
+    ),
+    (
+        "69-75",
+        r"geotechnic(s|al studies)|engineering consultancy"
+        r"|\b(accounting|audit(ing)?) firm|engineering (firm|company|services company)"
+        r"|architect(ure|ural) (firm|practice)|bureau d'études"
+        r"|studi d'ingegneria|engineering services\b|greenhouse gas verification|verification body"
+        r"|creative (content )?agency|(advertising|marketing( communications)?) agency",
+    ),
+    (
+        "77-82",
+        r"\bevent services\b|organi[sz]ation of (conventions|trade shows)"
+        r"|event (management|organi[sz]ing) company|recruitment (agency|company)"
+        r"|organi[sz](e|es|ed) trade shows",
+    ),
     ("86-88", r"healthcare (company|provider|group)|hospital (group|operator)"),
-    ("94.1", r"business association|chamber of commerce|industry association"
-             r"|employers'? (association|federation|organi[sz]ation)|trade association"
-             r"|câmara de comércio|chambre de commerce|cámara de comercio|camera di commercio"),
+    (
+        "94.1",
+        r"business association|chamber of commerce|industry association"
+        r"|employers'? (association|federation|organi[sz]ation)|trade association"
+        r"|câmara de comércio|chambre de commerce|cámara de comercio|camera di commercio",
+    ),
 )
 
 
@@ -318,8 +431,11 @@ OTHER_WORDS = (
 # power activity beside others (a holding with power plants, a builder that runs gas pipelines) is
 # placed by that activity, as before the lists were widened; "holding" counts only when nothing else
 # is named. Words for several groups within one tier still give "unknown".
-TIERS = (WORDS, tuple(w for w in OTHER_WORDS if w[0] != "holding"),
-         tuple(w for w in OTHER_WORDS if w[0] == "holding"))
+TIERS = (
+    WORDS,
+    tuple(w for w in OTHER_WORDS if w[0] != "holding"),
+    tuple(w for w in OTHER_WORDS if w[0] == "holding"),
+)
 
 
 def from_text(texts: list[tuple[str, str]]) -> dict | None:
@@ -342,10 +458,15 @@ def from_text(texts: list[tuple[str, str]]) -> dict | None:
         # renewable words beside general power words: the source of the rest is not known
         hits = {"D35.1": hits["D35.1"]}
     if len(hits) > 1:
-        return {"group": "unknown", "basis": "word match",
-                "reason": "words for several groups: " + ", ".join(sorted(hits)),
-                "confidence": "low", "word": "; ".join(h["word"] for h in hits.values()),
-                "source_url": "", "quote": ""}
+        return {
+            "group": "unknown",
+            "basis": "word match",
+            "reason": "words for several groups: " + ", ".join(sorted(hits)),
+            "confidence": "low",
+            "word": "; ".join(h["word"] for h in hits.values()),
+            "source_url": "",
+            "quote": "",
+        }
     key, h = next(iter(hits.items()))
     return {"group": key, "basis": "word match", "reason": "", "confidence": "low"} | h
 
@@ -371,9 +492,16 @@ QUOTED_CODE = re.compile(
     r"\bsic\b[^0-9]{0,12}(\d{5})\b"
     r"|\b(?:nace|naf|ape|pkd|ateco|wz|caen|nkd|teáor|cnae|ekd)\b[^0-9]{0,12}(\d{2}\.?\d{2,3})"
     r"|^\s*(\d{2}\.\d{2,3})\s+[^\W\d]"
-    r"|\((\d{2}\.\d{2}\.?[a-z])\)", re.I)
-NACE_TEXT = (ROOT / "data/literature/unfccc-literature" / "processed" / "text"
-             / "europa-ks-gq-24-007-en-n.json")
+    r"|\((\d{2}\.\d{2}\.?[a-z])\)",
+    re.I,
+)
+NACE_TEXT = (
+    ROOT
+    / "data/literature/unfccc-literature"
+    / "processed"
+    / "text"
+    / "europa-ks-gq-24-007-en-n.json"
+)
 _TITLES: dict | None = None
 
 
@@ -387,7 +515,9 @@ def class_titles() -> dict:
             for p in json.loads(NACE_TEXT.read_text()).get("pages") or []:
                 if 46 <= p.get("page", 0) <= 74:
                     for b in p.get("blocks") or []:
-                        m = re.fullmatch(r"(\d{2}\.\d{2}) (.{4,120})", b if isinstance(b, str) else "")
+                        m = re.fullmatch(
+                            r"(\d{2}\.\d{2}) (.{4,120})", b if isinstance(b, str) else ""
+                        )
                         if m:
                             _TITLES.setdefault(m.group(2).strip().lower(), m.group(1))
     return _TITLES
@@ -407,17 +537,47 @@ def from_quoted_code(texts: list[tuple[str, str]]) -> dict | None:
         if g != "unknown":
             found.setdefault(g, {"code": code, "quote": t, "source_url": url})
     if len(found) != 1:
-        return None if not found else {"group": "unknown", "basis": "code in quote", "code": "",
-                                       "reason": "quoted codes for several groups: "
-                                       + ", ".join(sorted(found)), "confidence": "",
-                                       "source_url": "", "quote": "", "word": ""}
+        return (
+            None
+            if not found
+            else {
+                "group": "unknown",
+                "basis": "code in quote",
+                "code": "",
+                "reason": "quoted codes for several groups: " + ", ".join(sorted(found)),
+                "confidence": "",
+                "source_url": "",
+                "quote": "",
+                "word": "",
+            }
+        )
     g, h = next(iter(found.items()))
-    return {"group": g, "basis": "code in quote", "reason": "", "confidence": "medium",
-            "word": ""} | h
+    return {
+        "group": g,
+        "basis": "code in quote",
+        "reason": "",
+        "confidence": "medium",
+        "word": "",
+    } | h
 
 
-NACE_SYSTEMS = ("NACE", "NAF", "APE", "ATECO", "WZ", "PKD", "CAEN", "NKD", "TEÁOR", "CNAE", "EKD",
-                "EMTAK", "TOL", "KAD", "CAE")
+NACE_SYSTEMS = (
+    "NACE",
+    "NAF",
+    "APE",
+    "ATECO",
+    "WZ",
+    "PKD",
+    "CAEN",
+    "NKD",
+    "TEÁOR",
+    "CNAE",
+    "EKD",
+    "EMTAK",
+    "TOL",
+    "KAD",
+    "CAE",
+)
 
 
 # Systems outside the EU that are not NACE (ISIC agrees with NACE only at two digits; Brazil's
@@ -441,7 +601,7 @@ def sector(business_type: str, ev: dict, register: dict | None) -> dict:
     record, by the order in the module text."""
     ev_code = (ev.get("activity") or {}).get("code") or {}
     if register and register.get("activite_principale_naf25"):
-        code, version = register["activite_principale_naf25"], "2.1"     # NAF 2025 = NACE 2.1
+        code, version = register["activite_principale_naf25"], "2.1"  # NAF 2025 = NACE 2.1
     elif register and register.get("activite_principale"):
         code, version = register["activite_principale"], ""
     else:
@@ -451,23 +611,48 @@ def sector(business_type: str, ev: dict, register: dict | None) -> dict:
         src = register or ev_code
         g = group_of_code(code, version)
         if g != "unknown":
-            return {"group": g, "basis": "register code", "code": code,
-                    "confidence": src.get("confidence", "high"), "reason": "",
-                    "source_url": src.get("source_url", ""), "quote": "", "word": ""}
+            return {
+                "group": g,
+                "basis": "register code",
+                "code": code,
+                "confidence": src.get("confidence", "high"),
+                "reason": "",
+                "source_url": src.get("source_url", ""),
+                "quote": "",
+                "word": "",
+            }
     quoted = from_quoted_code(_texts(ev))
     if quoted and quoted["group"] != "unknown":
         return quoted
     if business_type in BY_TYPE:
-        return {"group": BY_TYPE[business_type], "basis": "business type (C4)", "code": "",
-                "confidence": "as the business type", "reason": "", "source_url": "",
-                "quote": "", "word": ""}
+        return {
+            "group": BY_TYPE[business_type],
+            "basis": "business type (C4)",
+            "code": "",
+            "confidence": "as the business type",
+            "reason": "",
+            "source_url": "",
+            "quote": "",
+            "word": "",
+        }
     found = from_text(_texts(ev))
     if found:
         return {"code": ""} | found
-    reason = ("no activity code, business type or activity word in the stored evidence"
-              if ev else "no evidence record")
-    return {"group": "unknown", "basis": "", "code": "", "confidence": "", "reason": reason,
-            "source_url": "", "quote": "", "word": ""}
+    reason = (
+        "no activity code, business type or activity word in the stored evidence"
+        if ev
+        else "no evidence record"
+    )
+    return {
+        "group": "unknown",
+        "basis": "",
+        "code": "",
+        "confidence": "",
+        "reason": reason,
+        "source_url": "",
+        "quote": "",
+        "word": "",
+    }
 
 
 # ---- fuels named ------------------------------------------------------------------------------
@@ -479,45 +664,76 @@ FUELS = ("coal", "oil", "gas", "oil or gas", "nuclear", "renewables")
 
 # groups whose code fixes the fuel (NACE 2.1 titles: pp. 48, 51, 57; 19.20 "from crude petroleum",
 # p. 134); every other group leaves it open
-FUEL_OF_GROUP = {"B05": ("coal",), "B06.1": ("oil",), "B06.2": ("gas",), "B06": ("oil or gas",),
-                 "B09.1": ("oil or gas",), "C19.1": ("coal",), "C19.2": ("oil",),
-                 "D35.1R": ("renewables",)}
+FUEL_OF_GROUP = {
+    "B05": ("coal",),
+    "B06.1": ("oil",),
+    "B06.2": ("gas",),
+    "B06": ("oil or gas",),
+    "B09.1": ("oil or gas",),
+    "C19.1": ("coal",),
+    "C19.2": ("oil",),
+    "D35.1R": ("renewables",),
+}
 # the classifier's tier 1 fuel (codebook F6)
-FUEL_OF_TIER1 = {"coal_only": ("coal",), "oil_gas_petrochemicals": ("oil or gas",),
-                 "both": ("coal", "oil or gas")}
+FUEL_OF_TIER1 = {
+    "coal_only": ("coal",),
+    "oil_gas_petrochemicals": ("oil or gas",),
+    "both": ("coal", "oil or gas"),
+}
 
 # Words that say the organisation runs the plant, mine, field or refinery, not that it talks about
 # the fuel: "gas-fired power generation", "nuclear power plant", not "LNG Task Force" (a German
 # agency) or "no policy on coal" (a fund). Low confidence, each with its quote, for a person.
 _PLANT = r"(power )?(plants?|stations?|units?|generation|capacity|reactors?)"
 FUEL_WORDS = (
-    ("coal", rf"coal[- ]fired|(hard )?coal {_PLANT}|coal (mines?|mining|production)|lignite "
-             r"(mines?|mining|power|plants?)|(braun)?kohlekraftwerke?|braunkohletagebau"
-             r"|centrales? (à|au) charbon|mines? de charbon|centrali? a carbone"
-             r"|centrales? de carbón|minas? de carbón"),
-    ("oil", r"oil[- ]fired|(?<!palm )(?<!olive )(?<!vegetable )(crude )?oil (production|"
-            r"extraction|exploration|refining|fields?)|(?<!sugar )\brefiner(y|ies)\b|raffinerie[ns]?|raffineri[ae]|refinería|upstream oil"
-            r"|erdölförderung|extraction de pétrole|estrazione di petrolio"),
-    ("gas", rf"gas[- ]fired|ccgt|(natural )?gas (power|turbine) {_PLANT}|natural gas (production|"
-            r"extraction|supply|distribution|transmission|storage)|lng (terminals?|plants?|export)"
-            r"|gaskraftwerke?|erdgasförderung|centrales? (à|au) gaz|centrali? a gas"
-            r"|centrales? de ciclo combinado|distribution de gaz naturel"),
-    ("oil and gas", r"oil and gas (exploration|production|extraction|fields?|operations)"
-                    r"|erdöl- und erdgasförderung"),
-    ("nuclear", rf"nuclear {_PLANT}|nuclear power|atomkraftwerke?|kernkraftwerke?"
-                r"|centrales? nucléaires?|centrali? nucleari|centrales? nucleares?"),
-    ("renewables", WORDS[[k for k, _ in WORDS].index("D35.1R")][1]
-                   + r"|(wind|solar|renewable) (power |energy )?(capacity|generation)"),
+    (
+        "coal",
+        rf"coal[- ]fired|(hard )?coal {_PLANT}|coal (mines?|mining|production)|lignite "
+        r"(mines?|mining|power|plants?)|(braun)?kohlekraftwerke?|braunkohletagebau"
+        r"|centrales? (à|au) charbon|mines? de charbon|centrali? a carbone"
+        r"|centrales? de carbón|minas? de carbón",
+    ),
+    (
+        "oil",
+        r"oil[- ]fired|(?<!palm )(?<!olive )(?<!vegetable )(crude )?oil (production|"
+        r"extraction|exploration|refining|fields?)|(?<!sugar )\brefiner(y|ies)\b|raffinerie[ns]?|raffineri[ae]|refinería|upstream oil"
+        r"|erdölförderung|extraction de pétrole|estrazione di petrolio",
+    ),
+    (
+        "gas",
+        rf"gas[- ]fired|ccgt|(natural )?gas (power|turbine) {_PLANT}|natural gas (production|"
+        r"extraction|supply|distribution|transmission|storage)|lng (terminals?|plants?|export)"
+        r"|gaskraftwerke?|erdgasförderung|centrales? (à|au) gaz|centrali? a gas"
+        r"|centrales? de ciclo combinado|distribution de gaz naturel",
+    ),
+    (
+        "oil and gas",
+        r"oil and gas (exploration|production|extraction|fields?|operations)"
+        r"|erdöl- und erdgasförderung",
+    ),
+    (
+        "nuclear",
+        rf"nuclear {_PLANT}|nuclear power|atomkraftwerke?|kernkraftwerke?"
+        r"|centrales? nucléaires?|centrali? nucleari|centrales? nucleares?",
+    ),
+    (
+        "renewables",
+        WORDS[[k for k, _ in WORDS].index("D35.1R")][1]
+        + r"|(wind|solar|renewable) (power |energy )?(capacity|generation)",
+    ),
 )
 # within the same sentence, before the word: the text says the opposite
-NEGATION = re.compile(r"\b(no|not|never|without|excludes?|excluding|phas(e|ed|ing)[- ]out|"
-                      r"divest\w*|closed|kein\w*|aucune?|sans|nessun\w*|ningun\w*)\b")
+NEGATION = re.compile(
+    r"\b(no|not|never|without|excludes?|excluding|phas(e|ed|ing)[- ]out|"
+    r"divest\w*|closed|kein\w*|aucune?|sans|nessun\w*|ningun\w*)\b"
+)
 # whose texts describe clients, members or investments, not own operations
 NOT_OWN = set(BY_TYPE)
 
 
-def fuels(business_type: str, ev: dict, group: str, tier_1_fuel: str = "",
-          sec: dict | None = None) -> list[dict]:
+def fuels(
+    business_type: str, ev: dict, group: str, tier_1_fuel: str = "", sec: dict | None = None
+) -> list[dict]:
     """The fuels named for one business organisation: each {"fuel", "basis", "word", "quote",
     "source_url"}, at most one per fuel, the strongest basis first (code, then classifier,
     then words). A fuel read from the sector group keeps the basis of that group (`sec`, the
@@ -525,34 +741,70 @@ def fuels(business_type: str, ev: dict, group: str, tier_1_fuel: str = "",
     out: dict = {}
     sec = sec or {"basis": "register code"}
     for f in FUEL_OF_GROUP.get(group, ()):
-        out[f] = {"fuel": f, "basis": sec["basis"], "word": sec.get("word") or group,
-                  "quote": sec.get("quote", ""), "source_url": sec.get("source_url", "")}
+        out[f] = {
+            "fuel": f,
+            "basis": sec["basis"],
+            "word": sec.get("word") or group,
+            "quote": sec.get("quote", ""),
+            "source_url": sec.get("source_url", ""),
+        }
     for f in FUEL_OF_TIER1.get(tier_1_fuel, ()):
-        out.setdefault(f, {"fuel": f, "basis": "classifier (F6)", "word": tier_1_fuel,
-                           "quote": "", "source_url": ""})
+        out.setdefault(
+            f,
+            {
+                "fuel": f,
+                "basis": "classifier (F6)",
+                "word": tier_1_fuel,
+                "quote": "",
+                "source_url": "",
+            },
+        )
     if business_type not in NOT_OWN:
         for text, url in _texts(ev):
             for sent in re.split(r"(?<=[.;!?])\s+", text or ""):
                 low = sent.lower()
                 for key, pattern in FUEL_WORDS:
                     for m in re.finditer(pattern, low):
-                        if NEGATION.search(low[:m.start()]):
+                        if NEGATION.search(low[: m.start()]):
                             continue
-                        for f in (("oil", "gas") if key == "oil and gas" else (key,)):
-                            out.setdefault(f, {"fuel": f, "basis": "word match",
-                                               "word": m.group(0), "quote": sent,
-                                               "source_url": url})
+                        for f in ("oil", "gas") if key == "oil and gas" else (key,):
+                            out.setdefault(
+                                f,
+                                {
+                                    "fuel": f,
+                                    "basis": "word match",
+                                    "word": m.group(0),
+                                    "quote": sent,
+                                    "source_url": url,
+                                },
+                            )
                         break
     return [out[f] for f in FUELS if f in out]
 
 
-COLUMNS = ("sector_group", "sector_basis", "sector_code", "sector_confidence", "sector_word",
-           "sector_source", "sector_reason", "fuels_named", "fuels_basis", "fuels_quote",
-           "fuels_source")
+COLUMNS = (
+    "sector_group",
+    "sector_basis",
+    "sector_code",
+    "sector_confidence",
+    "sector_word",
+    "sector_source",
+    "sector_reason",
+    "fuels_named",
+    "fuels_basis",
+    "fuels_quote",
+    "fuels_source",
+)
 
 
-def columns(is_business: bool, business_type: str, ev: dict, register: dict | None,
-            extra_text: str = "", tier_1_fuel: str = "") -> dict:
+def columns(
+    is_business: bool,
+    business_type: str,
+    ev: dict,
+    register: dict | None,
+    extra_text: str = "",
+    tier_1_fuel: str = "",
+) -> dict:
     """The sector and fuel columns of one row of the progress table: blank for an organisation
     that is not business. `extra_text` is stored text that is not in the evidence record (the
     country tests keep the evidence step's description of the body after its name)."""
@@ -563,13 +815,19 @@ def columns(is_business: bool, business_type: str, ev: dict, register: dict | No
         ev["evidence"] = list(ev.get("evidence") or []) + [{"quote": extra_text, "source_url": ""}]
     s = sector(business_type, ev, register)
     fs = fuels(business_type, ev, s["group"], tier_1_fuel, s)
-    return {"sector_group": s["group"], "sector_basis": s["basis"], "sector_code": s["code"],
-            "sector_confidence": s["confidence"], "sector_word": s.get("word", ""),
-            "sector_source": s.get("source_url", ""), "sector_reason": s["reason"],
-            "fuels_named": "; ".join(f["fuel"] for f in fs),
-            "fuels_basis": "; ".join(f"{f['fuel']}: {f['basis']} ({f['word']})" for f in fs),
-            "fuels_quote": " | ".join(f["quote"] for f in fs if f["quote"]),
-            "fuels_source": " | ".join(f["source_url"] for f in fs if f["source_url"])}
+    return {
+        "sector_group": s["group"],
+        "sector_basis": s["basis"],
+        "sector_code": s["code"],
+        "sector_confidence": s["confidence"],
+        "sector_word": s.get("word", ""),
+        "sector_source": s.get("source_url", ""),
+        "sector_reason": s["reason"],
+        "fuels_named": "; ".join(f["fuel"] for f in fs),
+        "fuels_basis": "; ".join(f"{f['fuel']}: {f['basis']} ({f['word']})" for f in fs),
+        "fuels_quote": " | ".join(f["quote"] for f in fs if f["quote"]),
+        "fuels_source": " | ".join(f["source_url"] for f in fs if f["source_url"]),
+    }
 
 
 def columns_from_snapshot(entry: dict) -> dict:
@@ -587,21 +845,40 @@ def columns_from_snapshot(entry: dict) -> dict:
     ev = {"evidence": entry.get("evidence") or []}
     basis = out["sector_basis"]
     not_own = next(iter(NOT_OWN)) if basis.startswith("business type") else ""
-    fs = fuels(not_own, ev, out["sector_group"], "",
-               {"basis": basis or "register code", "word": out["sector_word"],
-                "source_url": out["sector_source"]})
-    return out | {"fuels_named": "; ".join(f["fuel"] for f in fs),
-                  "fuels_basis": "; ".join(f"{f['fuel']}: {f['basis']} ({f['word']})" for f in fs),
-                  "fuels_quote": " | ".join(f["quote"] for f in fs if f["quote"]),
-                  "fuels_source": " | ".join(f["source_url"] for f in fs if f["source_url"])}
+    fs = fuels(
+        not_own,
+        ev,
+        out["sector_group"],
+        "",
+        {
+            "basis": basis or "register code",
+            "word": out["sector_word"],
+            "source_url": out["sector_source"],
+        },
+    )
+    return out | {
+        "fuels_named": "; ".join(f["fuel"] for f in fs),
+        "fuels_basis": "; ".join(f"{f['fuel']}: {f['basis']} ({f['word']})" for f in fs),
+        "fuels_quote": " | ".join(f["quote"] for f in fs if f["quote"]),
+        "fuels_source": " | ".join(f["source_url"] for f in fs if f["source_url"]),
+    }
 
 
 # ---- the French register --------------------------------------------------------------------
 
 API = "https://recherche-entreprises.api.gouv.fr/search"
-KEEP = ("siren", "nom_complet", "nom_raison_sociale", "sigle", "activite_principale",
-        "activite_principale_naf25", "nature_juridique", "etat_administratif", "date_creation",
-        "date_fermeture")
+KEEP = (
+    "siren",
+    "nom_complet",
+    "nom_raison_sociale",
+    "sigle",
+    "activite_principale",
+    "activite_principale_naf25",
+    "nature_juridique",
+    "etat_administratif",
+    "date_creation",
+    "date_fermeture",
+)
 
 
 def _norm(s: str) -> str:
@@ -618,10 +895,55 @@ def _get(query: str) -> list[dict]:
 
 # Legal forms and small words that do not tell two bodies apart (French, and the forms of the
 # other countries' lists, since a name is often typed with its home form).
-LEGAL = {"SA", "SAS", "SASU", "SARL", "EURL", "SCA", "SNC", "SE", "GIE", "SCOP", "GMBH", "AG",
-         "KG", "SPA", "SRL", "LTD", "LIMITED", "PLC", "INC", "LLC", "BV", "NV", "GROUPE", "GROUP"}
-SMALL = {"DE", "DU", "DES", "LA", "LE", "LES", "D", "L", "ET", "EN", "THE", "OF", "AND", "FOR",
-         "DI", "DEL", "DELLA", "Y", "UND", "DER", "DIE"}
+LEGAL = {
+    "SA",
+    "SAS",
+    "SASU",
+    "SARL",
+    "EURL",
+    "SCA",
+    "SNC",
+    "SE",
+    "GIE",
+    "SCOP",
+    "GMBH",
+    "AG",
+    "KG",
+    "SPA",
+    "SRL",
+    "LTD",
+    "LIMITED",
+    "PLC",
+    "INC",
+    "LLC",
+    "BV",
+    "NV",
+    "GROUPE",
+    "GROUP",
+}
+SMALL = {
+    "DE",
+    "DU",
+    "DES",
+    "LA",
+    "LE",
+    "LES",
+    "D",
+    "L",
+    "ET",
+    "EN",
+    "THE",
+    "OF",
+    "AND",
+    "FOR",
+    "DI",
+    "DEL",
+    "DELLA",
+    "Y",
+    "UND",
+    "DER",
+    "DIE",
+}
 
 
 def variants(name: str) -> set[str]:
@@ -647,8 +969,9 @@ def variants(name: str) -> set[str]:
 
 
 def _entry_forms(r: dict) -> set[str]:
-    return set().union(*(variants(r.get(k) or "") for k in ("nom_raison_sociale", "nom_complet",
-                                                             "sigle")))
+    return set().union(
+        *(variants(r.get(k) or "") for k in ("nom_raison_sociale", "nom_complet", "sigle"))
+    )
 
 
 def pick(names: list[str] | str, siren: str, results: list[dict]) -> tuple[dict | None, str]:
@@ -670,15 +993,18 @@ def pick(names: list[str] | str, siren: str, results: list[dict]) -> tuple[dict 
             found.append((r, sorted(shared, key=len)[-1]))
     if len(found) == 1:
         return found[0][0], f"matched by name ({found[0][1]}), one active entry"
-    return None, ("no active entry with this name" if not found
-                  else f"could be several entities: {len(found)} active entries with this name")
+    return None, (
+        "no active entry with this name"
+        if not found
+        else f"could be several entities: {len(found)} active entries with this name"
+    )
 
 
 SIREN = re.compile(r"\b(\d{3}\s?\d{3}\s?\d{3})\b")
 
 
 def siren_in(ev: dict) -> str:
-    code = ((ev.get("activity") or {}).get("register_id") or "")
+    code = (ev.get("activity") or {}).get("register_id") or ""
     m = SIREN.search(code)
     return m.group(1).replace(" ", "") if m else ""
 
@@ -696,21 +1022,34 @@ def lookup_fr(wave: int) -> None:
         case = path.stem
         ev_path = folder / "evidence" / f"{case}.json"
         ev = json.loads(ev_path.read_text()) if ev_path.exists() else {}
-        names = [n.get("name") if isinstance(n, dict) else n
-                 for n in (ev.get("matched_entity"), ev.get("name_native"),
-                           ev.get("name_as_written"), rec["name"])]
+        names = [
+            n.get("name") if isinstance(n, dict) else n
+            for n in (
+                ev.get("matched_entity"),
+                ev.get("name_native"),
+                ev.get("name_as_written"),
+                rec["name"],
+            )
+        ]
         names = list(dict.fromkeys(n for n in names if isinstance(n, str) and n.strip()))
         siren = siren_in(ev)
-        queries = [siren] if siren else names[:3]       # only the name or SIREN leaves the machine
+        queries = [siren] if siren else names[:3]  # only the name or SIREN leaves the machine
         results = list({r["siren"]: r for q in queries for r in _get(q)}.values())
         hit, why = pick(names, siren, results)
-        rec_out = {"case": case, "register": "recherche-entreprises (INSEE SIRENE / RNE)",
-                   "query": queries, "accessed": date.today().isoformat(), "match": why,
-                   "candidates": len(results)}
+        rec_out = {
+            "case": case,
+            "register": "recherche-entreprises (INSEE SIRENE / RNE)",
+            "query": queries,
+            "accessed": date.today().isoformat(),
+            "match": why,
+            "candidates": len(results),
+        }
         if hit:
-            rec_out |= hit | {"source_url": f"https://annuaire-entreprises.data.gouv.fr/entreprise/"
-                                            f"{hit['siren']}",
-                              "confidence": "high" if siren else "medium"}
+            rec_out |= hit | {
+                "source_url": f"https://annuaire-entreprises.data.gouv.fr/entreprise/"
+                f"{hit['siren']}",
+                "confidence": "high" if siren else "medium",
+            }
         (out / f"{case}.json").write_text(json.dumps(rec_out, ensure_ascii=False, indent=1))
         print(case, why)
 

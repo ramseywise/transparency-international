@@ -150,9 +150,15 @@ def test_more_company_forms_and_sector_words():
         assert N.kind(name)[0] == "business_and_commercial", name
     assert N.kind("Example Airways")[1] == "N-BUS-SECTOR"
     # a company form wins over a county or city in the address part
-    assert N.kind("Quyang Cultural Development Co., Ltd., Quyang County")[0] == "business_and_commercial"
+    assert (
+        N.kind("Quyang Cultural Development Co., Ltd., Quyang County")[0]
+        == "business_and_commercial"
+    )
     # a sector word never overrides a university or an authority
-    assert N.kind("Capital University of Science and Technology")[0] == "civil_society_and_other_non_state"
+    assert (
+        N.kind("Capital University of Science and Technology")[0]
+        == "civil_society_and_other_non_state"
+    )
     assert N.kind("Telecommunications Regulatory Authority")[0] != "business_and_commercial"
 
 
@@ -181,7 +187,9 @@ def test_new_business_rules_keep_energy_low_and_in_the_fossil_search():
 def test_colombian_regional_autonomous_corporation_is_public():
     """W12-0105: a Corporacion Autonoma Regional is a public environmental authority."""
     assert N.kind("Corporación Autónoma Regional de Cundinamarca") == (
-        "public_sector", "N-PUB-LOCAL")
+        "public_sector",
+        "N-PUB-LOCAL",
+    )
     assert N.kind("Corporacion Autonoma Regional del Valle del Cauca (CVC)")[0] == "public_sector"
 
 
@@ -189,7 +197,9 @@ def test_wave12_batch_rules_2026_11_30():
     """Brazil's state industry federations, Ukrainian sole traders, UNICEF country offices,
     bodies of the State Council (rule 9 logged in decisions.md, 2026-11-30)."""
     assert N.kind("Federação das Indústrias do Estado do Pará (FIEPA)", "Brazil") == (
-        "business_and_commercial", "N-BUS-ASSOC")
+        "business_and_commercial",
+        "N-BUS-ASSOC",
+    )
     assert N.kind("FOP Example Name", "Ukraine") == ("business_and_commercial", "N-BUS-FORM2")
     assert N.kind("Example FOP Network")[0] != "business_and_commercial"
     # a UNICEF office where there is no National Committee; a committee stays open
@@ -201,8 +211,13 @@ def test_wave12_batch_rules_2026_11_30():
     assert N.kind("Italian National Committee for UNICEF", "Italy")[0] == ""
     assert N.kind("UNICEF Example")[0] == ""  # no delegation, no inference
     # State Council: China's cabinet, and a Nigerian state's climate council
-    assert N.kind("The State-owned Assets Supervision and Administration Commission of the "
-                  "State Council", "China")[0] == "public_sector"
+    assert (
+        N.kind(
+            "The State-owned Assets Supervision and Administration Commission of the State Council",
+            "China",
+        )[0]
+        == "public_sector"
+    )
     assert N.kind("Oyo State Council on Climate Change", "Nigeria")[0] == "public_sector"
     assert N.kind("State Council of Churches")[0] != "public_sector"
 
@@ -213,9 +228,13 @@ def test_fourth_batch_2026_11_30():
     assert N.kind("Bank of Albania", "Albania") == ("public_sector", "N-PUB-CBANK")
     assert N.kind("Banque de France", "France") == ("public_sector", "N-PUB-CBANK")
     assert N.kind("Türkiye Vakıflar Bankası T.A.O.", "Türkiye") == (
-        "business_and_commercial", "N-BUS-BANK")
+        "business_and_commercial",
+        "N-BUS-BANK",
+    )
     assert N.kind("Kyrgyz Chamber of Commerce and Industry", "Kyrgyzstan") == (
-        "business_and_commercial", "N-BUS-ASSOC")
+        "business_and_commercial",
+        "N-BUS-ASSOC",
+    )
     assert N.kind("UNFAO")[0] == "other"
     assert N.kind("Smith & Associates")[0] == "business_and_commercial"
     assert N.kind("Baker & Partners")[0] == "business_and_commercial"
@@ -236,9 +255,11 @@ def test_fourth_batch_2026_11_30():
     assert N.kind("CHINA CITIC BANK", "China")[0] == ""
     # correctly spelt near-words are never "corrected"
     assert N.kind("FPS Foreign Affairs, Foreign Trade and Development Cooperation")[0] != (
-        "business_and_commercial")
+        "business_and_commercial"
+    )
     assert N.kind("New Energy and Industrial Technology Development Organization")[1] != (
-        "N-BUS~typo")
+        "N-BUS~typo"
+    )
     assert N.kind("Congreso de la Juventud")[0] != "public_sector"
 
 

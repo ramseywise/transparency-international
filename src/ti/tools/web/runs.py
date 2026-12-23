@@ -14,6 +14,7 @@ not open are different things, and none of them is a negative finding):
   already_saved       the key has a record and was not sent again
   not_in_table        the key matches no case the caller knows
 """
+
 from __future__ import annotations
 
 import json
@@ -28,7 +29,11 @@ from ti.tools.web.pages import NOT_ON_PAGE, NOT_OPENED, ON_PAGE
 from ti.tools.web.records import CouldNotSave, saved
 
 COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK = (
-    "completed", "quote_not_on_page", "page_not_opened", "nothing_to_check")
+    "completed",
+    "quote_not_on_page",
+    "page_not_opened",
+    "nothing_to_check",
+)
 NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR = "no_answer", "could_not_save", "provider_error"
 HELD, ALREADY_SAVED, NOT_IN_TABLE = "held", "already_saved", "not_in_table"
 SAVED_OUTCOMES = (COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK)
@@ -49,8 +54,9 @@ def outcome(result: dict) -> str:
     return BY_CHECK.get(result.get("check", ""), NOTHING_TO_CHECK)
 
 
-def run_all(rows: list[dict], one: Callable[[dict], dict], records: Path, held: set[str],
-            workers: int = 4) -> list[dict]:
+def run_all(
+    rows: list[dict], one: Callable[[dict], dict], records: Path, held: set[str], workers: int = 4
+) -> list[dict]:
     """`one(row)` for each row that is neither held nor saved. Held keys are refused here, whatever
     the caller sent. An error becomes {"key", "error", "outcome"} and saves nothing, so the key runs
     again."""
@@ -66,24 +72,50 @@ def run_all(rows: list[dict], one: Callable[[dict], dict], records: Path, held: 
         return list(pool.map(safe, rows))
 
 
-def manifest(command: str, model: str, version: str, plan: dict, results: list[dict],
-             usage: dict, date: str, root: Path) -> dict:
+def manifest(
+    command: str,
+    model: str,
+    version: str,
+    plan: dict,
+    results: list[dict],
+    usage: dict,
+    date: str,
+    root: Path,
+) -> dict:
     """One line for the run log. `plan` holds the keys by outcome: todo, held, saved, missing."""
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root,
-                            capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True
+    ).stdout.strip()
     done = [r for r in results if "error" not in r]
     ended = Counter(outcome(r) for r in results)
-    ended.update({HELD: len(plan["held"]), ALREADY_SAVED: len(plan["saved"]),
-                  NOT_IN_TABLE: len(plan["missing"])})
-    return {"org_id": "_run", "date": date, "command": command, "git_commit": commit,
-            "codebook_version": version, "model": model, "client": CLIENT,
-            "requested": sum(len(v) for v in plan.values()), "held": len(plan["held"]),
-            "already_saved": len(plan["saved"]), "not_in_table": len(plan["missing"]),
-            "saved": len(done), "errors": len(results) - len(done),
-            "quote_on_page": sum(r.get("check") == ON_PAGE for r in done),
-            "outcomes": {k: n for k, n in sorted(ended.items()) if n}, **usage,
-            "dollars_per_case": round(usage["estimated_dollars"] / len(results), 4)
-            if results else None}
+    ended.update(
+        {
+            HELD: len(plan["held"]),
+            ALREADY_SAVED: len(plan["saved"]),
+            NOT_IN_TABLE: len(plan["missing"]),
+        }
+    )
+    return {
+        "org_id": "_run",
+        "date": date,
+        "command": command,
+        "git_commit": commit,
+        "codebook_version": version,
+        "model": model,
+        "client": CLIENT,
+        "requested": sum(len(v) for v in plan.values()),
+        "held": len(plan["held"]),
+        "already_saved": len(plan["saved"]),
+        "not_in_table": len(plan["missing"]),
+        "saved": len(done),
+        "errors": len(results) - len(done),
+        "quote_on_page": sum(r.get("check") == ON_PAGE for r in done),
+        "outcomes": {k: n for k, n in sorted(ended.items()) if n},
+        **usage,
+        "dollars_per_case": round(usage["estimated_dollars"] / len(results), 4)
+        if results
+        else None,
+    }
 
 
 def past_cost_per_case(runs: Path) -> float | None:

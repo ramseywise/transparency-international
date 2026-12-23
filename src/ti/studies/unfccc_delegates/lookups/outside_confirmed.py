@@ -18,6 +18,7 @@ Run from the study folder, after open_call and before delegates_share.py:
     uv run python -I -m ti.studies.unfccc_delegates.lookups.outside_confirmed checklist   # list for the yes/no prompt
 Prints counts only.
 """
+
 from __future__ import annotations
 
 import json
@@ -37,8 +38,13 @@ SOURCE = "outside model (OpenAI, batch 2, model and run date not recorded); quot
 COLS = ("outside_fossil", "outside_url", "outside_quote", "outside_check", "outside_source")
 
 # org_id -> tier under the codebook (F1 transport -> tier_1; F7 utility burning fossil fuel -> tier_2)
-APPROVED = {"org_0206f89d3ff2": "tier_1", "org_1f5c6f69e6a5": "tier_2", "org_dcf5928baad2": "tier_2",
-            "org_f7652f2c2dd5": "tier_2", "org_3734521693a0": "tier_1"}
+APPROVED = {
+    "org_0206f89d3ff2": "tier_1",
+    "org_1f5c6f69e6a5": "tier_2",
+    "org_dcf5928baad2": "tier_2",
+    "org_f7652f2c2dd5": "tier_2",
+    "org_3734521693a0": "tier_1",
+}
 
 
 def page_text(url: str, pages: Path = PAGES) -> str | None:
@@ -59,7 +65,9 @@ def check(rec: dict, pages: Path = PAGES) -> str:
     return "on page" if quote_on_page(rec["quote"], text) else "not on page"
 
 
-def apply(d: pd.DataFrame, accepted: dict, pages: Path = PAGES, approved: dict = APPROVED) -> pd.DataFrame:
+def apply(
+    d: pd.DataFrame, accepted: dict, pages: Path = PAGES, approved: dict = APPROVED
+) -> pd.DataFrame:
     d = d.copy()
     for c in COLS:
         if c not in d:
@@ -81,11 +89,18 @@ def apply(d: pd.DataFrame, accepted: dict, pages: Path = PAGES, approved: dict =
 def checklist(d: pd.DataFrame, held: set[str]) -> pd.DataFrame:
     """Open business organisations to give the outside model for a yes/no check (docs/openai-yes-no-prompt.md).
     Organisation name and delegation only; never a held key, a one-word name or a name that is a delegate's own."""
-    op = d[(d.kind == L.BIZ) & d.energy_category_proposed.str.startswith("open") & (d["Home organization"] != "")]
+    op = d[
+        (d.kind == L.BIZ)
+        & d.energy_category_proposed.str.startswith("open")
+        & (d["Home organization"] != "")
+    ]
     op = op[~op.key.isin(held)]
     names = {L.N.norm(x) for x in d["Name"]}
-    g = op.groupby("key", sort=False).agg(organisation=("Home organization", "first"),
-                                          delegation=("Nominated by", "first"), delegates=("key", "size"))
+    g = op.groupby("key", sort=False).agg(
+        organisation=("Home organization", "first"),
+        delegation=("Nominated by", "first"),
+        delegates=("key", "size"),
+    )
     g = g[(g.organisation.str.split().str.len() > 1) & ~g.organisation.map(L.N.norm).isin(names)]
     g = g.sort_values(["delegates", "delegation", "organisation"], ascending=[False, True, True])
     return g.reset_index()[["key", "organisation", "delegation", "delegates"]]
@@ -93,6 +108,7 @@ def checklist(d: pd.DataFrame, held: set[str]) -> pd.DataFrame:
 
 def main() -> None:
     import sys
+
     if sys.argv[1:] == ["checklist"]:
         g = checklist(L.load(), L.OP.held_keys())
         g.to_csv(DIR / "to_check.csv", index=False, encoding="utf-8-sig")

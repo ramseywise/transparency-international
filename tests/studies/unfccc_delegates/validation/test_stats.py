@@ -142,12 +142,12 @@ def test_accuracy_by_group_rejects_cross_cutting_groups():
 def test_precision_recall_known_values_census():
     # Full census (n_h == N_h) so the answers are exact and checkable by hand.
     # predicted A: 10 records, 8 truly A, 2 truly B.  predicted B: 10 records, 1 truly A, 9 truly B.
-    rows = (
-        [("A", "A")] * 8 + [("A", "B")] * 2 + [("B", "A")] * 1 + [("B", "B")] * 9
-    )
+    rows = [("A", "A")] * 8 + [("A", "B")] * 2 + [("B", "A")] * 1 + [("B", "B")] * 9
     s = pd.DataFrame(rows, columns=["pred", "truth"])
     s["stratum"] = s["pred"]
-    res = precision_recall_by_category(s, "pred", "truth", population={"A": 10, "B": 10}).set_index("category")
+    res = precision_recall_by_category(s, "pred", "truth", population={"A": 10, "B": 10}).set_index(
+        "category"
+    )
     assert res.loc["A", "precision"] == pytest.approx(8 / 10)
     assert res.loc["A", "recall"] == pytest.approx(8 / 9)  # 9 true A, 8 found
     assert res.loc["B", "precision"] == pytest.approx(9 / 10)
@@ -197,7 +197,9 @@ def test_stratified_by_confidence_too():
     sample, _ = stratified_sample(pop, ["pred", "conf"], 250, seed=9, min_per_stratum=8)
     res = precision_recall_by_category(sample, "pred", "truth", n_boot=300, seed=1)
     assert res["precision"].between(0, 1).all() and res["recall"].between(0, 1).all()
-    assert ((res["precision_low"] <= res["precision"]) & (res["precision"] <= res["precision_high"])).all()
+    assert (
+        (res["precision_low"] <= res["precision"]) & (res["precision"] <= res["precision_high"])
+    ).all()
 
 
 # ------------------------------------------------ confusion table
@@ -212,7 +214,9 @@ def test_weighted_confusion_table():
     assert t.loc["A", "B"] == pytest.approx(10)
     assert t.loc["B", "B"] == pytest.approx(100)
     assert t.values.sum() == pytest.approx(140)
-    rn = weighted_confusion_table(s, "pred", "truth", population={"A": 40, "B": 100}, normalize="row")
+    rn = weighted_confusion_table(
+        s, "pred", "truth", population={"A": 40, "B": 100}, normalize="row"
+    )
     assert rn.loc["A", "A"] == pytest.approx(0.75)
     with pytest.raises(ValueError, match="no checked"):
         weighted_confusion_table(s, "pred", "truth", population={"A": 40, "B": 100, "C": 5})
@@ -261,7 +265,11 @@ def test_interval_coverage_simulation():
     reps = 400
     for seed in range(reps):
         sample, _ = stratified_sample(
-            pop, ["pred", "conf"], 250, seed=seed, min_per_stratum=10,
+            pop,
+            ["pred", "conf"],
+            250,
+            seed=seed,
+            min_per_stratum=10,
             oversample={("business", "low"): 3, ("other", "low"): 2},
         )
         r = stratified_proportion(sample, "stratum", "correct")
@@ -277,7 +285,9 @@ def test_interval_coverage_by_group_simulation():
     hits = {k: 0 for k in truth.index}
     reps = 250
     for seed in range(reps):
-        sample, _ = stratified_sample(pop, ["pred", "conf"], 250, seed=1000 + seed, min_per_stratum=10)
+        sample, _ = stratified_sample(
+            pop, ["pred", "conf"], 250, seed=1000 + seed, min_per_stratum=10
+        )
         res = accuracy_by_group(sample, "conf", "correct").set_index("conf")
         for k in truth.index:
             hits[k] += res.loc[k, "ci_low"] <= truth[k] <= res.loc[k, "ci_high"]
@@ -293,7 +303,9 @@ def test_recall_bootstrap_coverage_simulation():
     hits, reps = 0, 120
     for seed in range(reps):
         sample, _ = stratified_sample(pop, ["pred"], 250, seed=2000 + seed, min_per_stratum=20)
-        r = precision_recall_by_category(sample, "pred", "truth", categories=[cat], n_boot=300, seed=seed)
+        r = precision_recall_by_category(
+            sample, "pred", "truth", categories=[cat], n_boot=300, seed=seed
+        )
         hits += r.loc[0, "recall_low"] <= true_recall <= r.loc[0, "recall_high"]
     cov = hits / reps
     print(f"\nMEASURED recall (bootstrap) coverage: {cov:.3f} over {reps} reps")

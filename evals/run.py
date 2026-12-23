@@ -1,4 +1,5 @@
 """Run the evals and rewrite evals/results.md. See evals/__init__.py."""
+
 import json
 import sys
 from datetime import date
@@ -14,11 +15,24 @@ RESULTS = Path(__file__).parent / "results.md"
 
 
 def report(results: dict, day: str) -> str:
-    lines = ["# Eval results", "",
-             f"Written by `evals/run.py` on {day}. Counts only; no organisation or person is named. PROVISIONAL.", ""]
+    lines = [
+        "# Eval results",
+        "",
+        f"Written by `evals/run.py` on {day}. Counts only; no organisation or person is named. PROVISIONAL.",
+        "",
+    ]
     for name, r in results.items():
         doc = (EVALS[name].__doc__ or "").strip().splitlines()[0]
-        lines += [f"## {name}", "", doc, "", "```json", json.dumps(r, indent=2, ensure_ascii=False), "```", ""]
+        lines += [
+            f"## {name}",
+            "",
+            doc,
+            "",
+            "```json",
+            json.dumps(r, indent=2, ensure_ascii=False),
+            "```",
+            "",
+        ]
     return "\n".join(lines)
 
 

@@ -19,9 +19,11 @@ ROOT = layout.STUDY
 AGENTS = ROOT / ".claude" / "agents"
 MODEL_IDS = {"sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5", "opus": "claude-opus-5-5"}
 # Dollars per million tokens: input, output, cache read, cache write (5-minute).
-PRICES = {"claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.5),
-          "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
-          "claude-opus-5-5": (4.0, 20.0, 0.40, 5.0)}
+PRICES = {
+    "claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.5),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
+    "claude-opus-5-5": (4.0, 20.0, 0.40, 5.0),
+}
 SEARCH_PRICE = 10.0 / 1000  # per web search
 CHECKER = "claude-haiku-5-5"
 MAX_CONTINUES = 5
@@ -49,9 +51,12 @@ class Usage:
     def add(self, model: str, u, batch: bool = False) -> None:
         if u is None:
             return
-        vals = (getattr(u, "input_tokens", 0) or 0, getattr(u, "output_tokens", 0) or 0,
-                getattr(u, "cache_read_input_tokens", 0) or 0,
-                getattr(u, "cache_creation_input_tokens", 0) or 0)
+        vals = (
+            getattr(u, "input_tokens", 0) or 0,
+            getattr(u, "output_tokens", 0) or 0,
+            getattr(u, "cache_read_input_tokens", 0) or 0,
+            getattr(u, "cache_creation_input_tokens", 0) or 0,
+        )
         stu = getattr(u, "server_tool_use", None)
         n_search = (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
         with self._lock:
@@ -74,10 +79,15 @@ class Usage:
         return round(sum(self.by_model.values()), 4)
 
     def as_dict(self) -> dict:
-        return {"input_tokens": self.input, "output_tokens": self.output,
-                "cache_read_tokens": self.cache_read, "cache_write_tokens": self.cache_write,
-                "web_searches": self.searches, "calls": self.calls,
-                "estimated_dollars": self.dollars}
+        return {
+            "input_tokens": self.input,
+            "output_tokens": self.output,
+            "cache_read_tokens": self.cache_read,
+            "cache_write_tokens": self.cache_write,
+            "web_searches": self.searches,
+            "calls": self.calls,
+            "estimated_dollars": self.dollars,
+        }
 
 
 def make_client():
@@ -121,7 +131,7 @@ def json_of(blocks) -> dict:
             continue
     start, end = text.find("{"), text.rfind("}")
     if start >= 0 and end > start:
-        return json.loads(text[start:end + 1])
+        return json.loads(text[start : end + 1])
     raise ValueError("The reply held no JSON object.")
 
 
@@ -133,8 +143,9 @@ def cached_system(text: str) -> list[dict]:
     return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
 
 
-def run_batch(client, usage: Usage, requests: dict[str, dict], poll: float = 30.0,
-              log=print) -> dict[str, object]:
+def run_batch(
+    client, usage: Usage, requests: dict[str, dict], poll: float = 30.0, log=print
+) -> dict[str, object]:
     """Send `requests` ({custom_id: params}) as one batch at half price and wait for it.
 
     Returns {custom_id: message or None}. A batch can take up to a day; most finish
@@ -143,8 +154,10 @@ def run_batch(client, usage: Usage, requests: dict[str, dict], poll: float = 30.
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
-    reqs = [Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**p))
-            for cid, p in requests.items()]
+    reqs = [
+        Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**p))
+        for cid, p in requests.items()
+    ]
     batch = client.messages.batches.create(requests=reqs)
     log(f"Batch {batch.id} sent with {len(reqs)} requests; waiting for it to finish.")
     while batch.processing_status != "ended":

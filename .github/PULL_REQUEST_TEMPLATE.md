@@ -26,7 +26,7 @@
 ## Checks
 
 - [ ] `uv run pytest -q` passes (say how many passed, failed, skipped)
-- [ ] `uv run ruff check . --select F,I,E9` passes
+- [ ] `uv run ruff check .` and `uv run ruff format --check .` pass
 - [ ] `/check-work` run, or this PR says it is unchecked
 - [ ] `/run-evals` run if an agent, a skill or `CLAUDE.md` changed (or N/A)
 - [ ] `uv run python -I evals/run.py` run if a look-up, rule or search tool changed (or N/A)

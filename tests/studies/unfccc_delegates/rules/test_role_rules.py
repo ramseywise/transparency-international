@@ -1,4 +1,5 @@
 """Tests for ti.studies.unfccc_delegates.rules.role_rules: kinds and organisations inferred from the list's own text."""
+
 import pandas as pd
 
 from ti.studies.unfccc_delegates.rules import role_rules as R
@@ -48,9 +49,16 @@ def test_department_wins_over_title():
 
 
 def test_title_state_office_is_public_sector():
-    for t in ["Minister", "Ambassador, Director General", "Ambassadeur du Burkina Faso",
-              "Member of Parliament for Ankara", "Député National", "Sénateur",
-              "Special Advisor to the Deputy Minister", "Gouverneur de la Province"]:
+    for t in [
+        "Minister",
+        "Ambassador, Director General",
+        "Ambassadeur du Burkina Faso",
+        "Member of Parliament for Ankara",
+        "Député National",
+        "Sénateur",
+        "Special Advisor to the Deputy Minister",
+        "Gouverneur de la Province",
+    ]:
         r = row(title=t)
         assert r["role_kind"] == "public_sector", t
         assert r["role_rule"] == "R-TITLE-PUB", t
@@ -84,8 +92,19 @@ def test_professor_and_journalist():
 
 
 def test_ambiguous_titles_stay_blank():
-    for t in ["Expert", "Director General", "Head of Department", "Consultant", "Interpreter",
-              "Driver", "Jeune négociatrice", "Coordonnateur", "Student", "-", ""]:
+    for t in [
+        "Expert",
+        "Director General",
+        "Head of Department",
+        "Consultant",
+        "Interpreter",
+        "Driver",
+        "Jeune négociatrice",
+        "Coordonnateur",
+        "Student",
+        "-",
+        "",
+    ]:
         assert row(title=t)["role_kind"] == "", t
 
 
@@ -100,8 +119,10 @@ def test_energy_signal_is_a_flag_not_a_kind_or_tier():
     r = row(title="Scientific Coordinator for Gas Analysis")
     assert r["role_energy_signal"] == "fossil" and r["role_kind"] == ""
     assert row(dept="Expert on Energy and Climate")["role_energy_signal"] == "energy"
-    assert row(title="Oil and Gas Engineer", dept="Ministère du Pétrole")["role_energy_signal"] \
+    assert (
+        row(title="Oil and Gas Engineer", dept="Ministère du Pétrole")["role_energy_signal"]
         == "fossil"
+    )
     assert row(title="Third Secretary")["role_energy_signal"] == ""
     assert R.energy_signal("Agence Nationale de l'Energie Atomique") == "energy"
     # signal also set when a kind was inferred, never changes the kind
@@ -111,18 +132,29 @@ def test_energy_signal_is_a_flag_not_a_kind_or_tier():
 
 
 def test_kinds_are_codebook_kinds_only():
-    allowed = {"public_sector", "business_and_commercial",
-               "civil_society_and_other_non_state", "media", "other", ""}
+    allowed = {
+        "public_sector",
+        "business_and_commercial",
+        "civil_society_and_other_non_state",
+        "media",
+        "other",
+        "",
+    }
     for t in ["Minister", "Third Secretary", "Journaliste", "Branch Manager", "Prof. Dr."]:
         assert row(title=t)["role_kind"] in allowed
     assert row(dept="Pnud")["role_kind"] == "other"
 
 
 def test_infer_leaves_original_columns_and_index_untouched():
-    df = pd.DataFrame({"Home organization": ["", "Expert"],
-                       "Functional title": ["Minister", "-"],
-                       "Department": ["-", "Ministère de la Santé"],
-                       "delegation": ["X", "X"]}, index=[10, 20])
+    df = pd.DataFrame(
+        {
+            "Home organization": ["", "Expert"],
+            "Functional title": ["Minister", "-"],
+            "Department": ["-", "Ministère de la Santé"],
+            "delegation": ["X", "X"],
+        },
+        index=[10, 20],
+    )
     out = R.infer(df)
     assert list(out.index) == [10, 20]
     assert out["Home organization"].tolist() == ["", "Expert"]
@@ -133,9 +165,13 @@ def test_infer_leaves_original_columns_and_index_untouched():
 
 
 def test_summary_counts():
-    df = pd.DataFrame({"Functional title": ["Minister", "-", "-"],
-                       "Department": ["-", "Ministère de la Santé", "-"],
-                       "Relation": ["", "", ""]})
+    df = pd.DataFrame(
+        {
+            "Functional title": ["Minister", "-", "-"],
+            "Department": ["-", "Ministère de la Santé", "-"],
+            "Relation": ["", "", ""],
+        }
+    )
     s = R.summary(R.infer(df))
     assert s["delegates"] == 3 and s["org_from_department"] == 1
     assert s["kind_from_title"] == 1 and s["kind_any"] == 2
@@ -147,7 +183,10 @@ def test_open_questions_are_listed():
 
 def test_department_rules_added_2026_11_30():
     """Departments seen in the person-search queue: a type word decides, an acronym never does."""
-    k = lambda d: (R.infer_row("", d)["role_kind"], R.infer_row("", d)["role_rule"])
+
+    def k(d):
+        return (R.infer_row("", d)["role_kind"], R.infer_row("", d)["role_rule"])
+
     assert k("Province du Maï-Ndombe") == (R.PUB, "R-DEPT-FR-PUB")
     assert k("Fonds Forestier Nationale") == (R.PUB, "R-DEPT-FR-PUB")
     assert k("Croix Rouge Burkinabè") == (R.CSO, "R-DEPT-FR-CSO")
@@ -157,8 +196,15 @@ def test_department_rules_added_2026_11_30():
     assert k("MEDD-NEC") == ("", "R-DEPT-ORG")
     assert k("WASCAL") == ("", "R-DEPT-ORG")
     # a job, a status or a topic: stays with the person search
-    for d in ("Expert", "Independent Volunteer", "Lim consultant", "External Advisor for SEMARNAT",
-              ".", "Not available", "Protocol Service"):
+    for d in (
+        "Expert",
+        "Independent Volunteer",
+        "Lim consultant",
+        "External Advisor for SEMARNAT",
+        ".",
+        "Not available",
+        "Protocol Service",
+    ):
         assert k(d) == ("", ""), d
     # a title rule still wins over an unresolved body name
     assert R.infer_row("Ambassador", "CONAJEC")["role_rule"] == "R-TITLE-PUB"

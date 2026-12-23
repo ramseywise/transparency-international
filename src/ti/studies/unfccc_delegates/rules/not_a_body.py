@@ -16,6 +16,7 @@
    COLS, and kind_counted. Never from a place name. Sector and fossil link are not touched, and
    an earlier "none found" is not read as a finding for a body that was never identified.
 """
+
 from __future__ import annotations
 
 import re
@@ -30,7 +31,9 @@ KIND_STEP = "organisation search: kind"
 DEPT_STEP = "organisation search: name in Department"
 PERSON_STEP = "person search: employer"
 
-NAMES = {N.norm(x) for x in """
+NAMES = {
+    N.norm(x)
+    for x in """
 -|,|not applicable|kinshasa|kinshasa/gombe|uae|germany|france|nairobi|london|geneva|hanoi city
 kenya|ankra|turkye|muscat, sultanate of oman|crew|airplane crew|av crew|musician|geologist|artist
 guest|consultant|renewable energy consultant|freelance professional|academic|researcher|researchers
@@ -42,23 +45,35 @@ independent media|communication|immigration|oil and gas|upstream oil & gas|clima
 climate action|strategy|strategy & sustainability|sustainable development goals|gouvernment
 local collectivity|hydrogen company|new technologies|energy, environment and climate change
 energy direction|advisory practice|state-owned national minerals company|cop32|cop30|party overflow
-""".replace("\n", "|").split("|") if x.strip()}
-PATTERN = re.compile(r"woods hole road|^villa 563|^secretaire general : 15|^jeune nego"
-                     r"|paid relationship")
+""".replace("\n", "|").split("|")
+    if x.strip()
+}
+PATTERN = re.compile(
+    r"woods hole road|^villa 563|^secretaire general : 15|^jeune nego"
+    r"|paid relationship"
+)
 # Departments that name a unit, a job or nothing, not a body
-NO_BODY_DEPT = {N.norm(x) for x in """
+NO_BODY_DEPT = {
+    N.norm(x)
+    for x in """
 na|n/a|none|independent principle advisor|administration|energy|bioeconomy|hospitality
 special envoy for bioeconomy|hotel manager|environnement/social|finance & administration|finance
 influence climat, energie, sport durable|technolgies|secteur prive|imprimante|technicien
 global strategy|student|corporate security
-""".replace("\n", "|").split("|") if x.strip()}
+""".replace("\n", "|").split("|")
+    if x.strip()
+}
 
 
 # Entries seen in the still-unknown group that name a place, a job or nothing (after the fact, rule 9)
-MORE = {N.norm(x) for x in """
+MORE = {
+    N.norm(x)
+    for x in """
 kinshasa/ gombe|gbadolite|mbandaka|londres|doba|dammam|damma|riyadh|jeddah|manama|jordan|turkiya
 anqarah|angarah|amqarah|anqrah|academic and researcher|academic and researchers|p|parte
-""".replace("\n", "|").split("|") if x.strip()}
+""".replace("\n", "|").split("|")
+    if x.strip()
+}
 # on the older list, but it does identify a body once the country is known
 KEEP = {N.norm("chambre de commerce")}
 
@@ -75,8 +90,13 @@ def is_not_a_body(name) -> bool:
 
 def names_a_body(department, home="") -> bool:
     d = N.norm(department)
-    return bool(d) and d != N.norm(home) and d not in NO_BODY_DEPT and not is_not_a_body(d) \
+    return (
+        bool(d)
+        and d != N.norm(home)
+        and d not in NO_BODY_DEPT
+        and not is_not_a_body(d)
         and not N.is_placeholder(department)
+    )
 
 
 def department_case(home, home_case: str | None, dept_case: str | None, entries: dict):
@@ -91,9 +111,13 @@ def department_case(home, home_case: str | None, dept_case: str | None, entries:
 def infer(full: pd.DataFrame) -> pd.DataFrame:
     """COLS and kind_counted for the decision's rows, one kind per case (its commonest spelling)."""
     full = full.assign(**{c: "" for c in COLS})
-    m = (full["label_source"] == "organisation search") & (full["next_step"] == KIND_STEP) \
-        & full["kind_counted"].fillna("").isin(["", "unknown"]) \
-        & (full["case"].fillna("") != "") & (full["org_fossil_result"].fillna("") != "tier")
+    m = (
+        (full["label_source"] == "organisation search")
+        & (full["next_step"] == KIND_STEP)
+        & full["kind_counted"].fillna("").isin(["", "unknown"])
+        & (full["case"].fillna("") != "")
+        & (full["org_fossil_result"].fillna("") != "tier")
+    )
     for (deleg, _), g in full[m].groupby(["delegation", "case"]):
         once = g[g["counted_once"]]
         names = (once if len(once) else g)["Home organization"].fillna("")
@@ -109,15 +133,19 @@ def infer(full: pd.DataFrame) -> pd.DataFrame:
     return full
 
 
-def route(full: pd.DataFrame, rows: pd.DataFrame, by_key: dict, by_loose: dict,
-          loose) -> pd.DataFrame:
+def route(
+    full: pd.DataFrame, rows: pd.DataFrame, by_key: dict, by_loose: dict, loose
+) -> pd.DataFrame:
     """next_step for a searched name that is no body. A case reached through the Department is
     the Department's own body, already searched, and is left alone."""
     full = full.copy()
-    m = (full["next_step"] == KIND_STEP) & (full["case"].fillna("") != "") \
-        & full["kind_counted"].fillna("").isin(["", "unknown"]) \
-        & (full["org_fossil_result"].fillna("") != "tier") \
+    m = (
+        (full["next_step"] == KIND_STEP)
+        & (full["case"].fillna("") != "")
+        & full["kind_counted"].fillna("").isin(["", "unknown"])
+        & (full["org_fossil_result"].fillna("") != "tier")
         & full["Home organization"].map(is_not_a_body)
+    )
     for i in full.index[m]:
         d, home = rows.at[i, "delegation"], rows.at[i, "Home organization"]
         dept = rows.at[i, "Department"]

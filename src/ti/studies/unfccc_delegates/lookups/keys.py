@@ -3,6 +3,7 @@
 A key is the first twelve characters of a hash of the delegation and the normalised organisation
 name, so the same organisation in the same delegation always has the same record file.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -27,7 +28,9 @@ def key(delegation: str, organisation: str) -> str:
 def pairs(working: Path | None = None) -> pd.DataFrame:
     """Each delegation and organisation as written in the final list (columns delegation, organisation):
     what `run` and `save` need to turn a key back into a search. No labels, no people."""
-    w = tables.read(working or tables.WORKING, blanks=True, usecols=["Nominated by", "Home organization"])
+    w = tables.read(
+        working or tables.WORKING, blanks=True, usecols=["Nominated by", "Home organization"]
+    )
     w = w.rename(columns={"Nominated by": "delegation", "Home organization": "organisation"})
     return w[w["organisation"] != ""].drop_duplicates().reset_index(drop=True)
 

@@ -21,6 +21,7 @@ WORKING, DELEGATES, CLEANED and WITH_REFERENCES name people. ORGANISATIONS does 
 A module names a table as `tables.WORKING`, never as "data/processed/...". Read one with `tables.read`,
 which keeps every value as text (an org_id or a sector code must not turn into a number).
 """
+
 from pathlib import Path
 
 import pandas as pd
@@ -36,7 +37,9 @@ WORKING = layout.DATA / "delegates_working.csv"
 EVIDENCE = layout.DATA / "evidence.json"
 DELEGATES = layout.DATA / "delegates.csv"
 ORGANISATIONS = layout.DATA / "organisations.csv"
-ONE_PASS_RECORDS = layout.STUDY / "data" / "processed" / "one-pass" / "records"   # lookups.one_pass writes; rules.outside_kinds reads
+ONE_PASS_RECORDS = (
+    layout.STUDY / "data" / "processed" / "one-pass" / "records"
+)  # lookups.one_pass writes; rules.outside_kinds reads
 
 NAMES_PEOPLE = (CLEANED, WITH_REFERENCES, WORKING, DELEGATES)
 
