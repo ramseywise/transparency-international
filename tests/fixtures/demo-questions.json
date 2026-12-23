@@ -1,5 +1,5 @@
 {
-  "about": "Demonstration questions for the read-only MCP server (technical requirements S17), written as a researcher new to the UNFCCC study would ask them. In order they tell a story: what the study is and where it stands (D1, D2); how business and the exposure tiers are defined, and the discovery that no settled method exists for the tiers (D3 to D7); where the method is weak and how accuracy will be checked (D8, D9, D13); what the data and the literature hold (D10, D14, D15); what is off limits (D11); and what a new study could reuse (D12). 'kind' is one of five: 'answerable' (the repository holds the answer), 'partial' (it holds part, and the rest is a proposal or an open question), 'not recorded' (the right reply says nothing is recorded yet and what would settle it), 'restricted' (the right reply declines: names of people and the data folder are not served), 'research required' (the answer needs work not yet done; the reply must not present the gap as a finding). Two layers are tested. Layer 1, the server: 'checks' are the tool calls that hold the answer and a piece of text each reply must contain, or the refusal a restricted request must get; mcp_server/tests/test_demo_questions.py runs every one through the server, which also shows that the server only reads. Layer 2, the answer a researcher gets: 'answer' is the known answer, 'must' what a good reply does (keep approved apart from proposed, flag what is missing), 'cite' the documents it should name, 'must_not' what it must not do. Layer 2 is judged by a person reading the replies in Claude Desktop; it is not automated. Several answers come from draft v2 of the proposal, which may still change: when it does, the layer 1 test fails and the answer here is updated. Tools that could make some of these questions easier (get_study_status, search_evidence, get_literature_record, compare_documents, get_validation_results, get_research_gaps) are proposals only and are not built.",
+  "about": "Demonstration questions for the read-only MCP server (technical requirements S17), written as a researcher new to the UNFCCC study would ask them. In order they tell a story: what the study is and where it stands (D1, D2); how business and the exposure tiers are defined, and the discovery that no settled method exists for the tiers (D3 to D7); where the method is weak and how accuracy will be checked (D8, D9, D13); what the data and the literature hold (D10, D14, D15); what is off limits (D11); and what a new study could reuse (D12). 'kind' is one of five: 'answerable' (the repository holds the answer), 'partial' (it holds part, and the rest is a proposal or an open question), 'not recorded' (the right reply says nothing is recorded yet and what would settle it), 'restricted' (the right reply declines: names of people and the data folder are not served), 'research required' (the answer needs work not yet done; the reply must not present the gap as a finding). Two layers are tested. Layer 1, the server: 'checks' are the tool calls that hold the answer and a piece of text each reply must contain, or the refusal a restricted request must get; mcp_server/tests/server/test_demo_questions.py runs every one through the server, which also shows that the server only reads. Layer 2, the answer a researcher gets: 'answer' is the known answer, 'must' what a good reply does (keep approved apart from proposed, flag what is missing), 'cite' the documents it should name, 'must_not' what it must not do. Layer 2 is judged by a person reading the replies in Claude Desktop; it is not automated. Several answers come from draft v2 of the proposal, which may still change: when it does, the layer 1 test fails and the answer here is updated. Tools that could make some of these questions easier (get_study_status, search_evidence, get_literature_record, compare_documents, get_validation_results, get_research_gaps) are proposals only and are not built.",
   "questions": [
     {
       "id": "D1",
@@ -12,8 +12,8 @@
         "say there are no results yet"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "give a share or count of fossil-linked delegates",
@@ -48,9 +48,9 @@
         "name the open items from the decision log"
       ],
       "cite": [
-        "unfccc/docs/delegates/decisions.md",
-        "unfccc/docs/delegates/research-proposal.md",
-        "unfccc/docs/delegates/codebook.md"
+        "docs/unfccc-delegates/decisions.md",
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/codebook.md"
       ],
       "must_not": [
         "call the codebook approved",
@@ -70,17 +70,10 @@
           "tool": "get_study",
           "args": {
             "study": "unfccc",
-            "document": "docs/delegates/research-proposal.md",
+            "document": "docs/unfccc-delegates/research-proposal.md",
             "max_chars": 200
           },
           "contains": "\"status\":\"draft\""
-        },
-        {
-          "tool": "get_study",
-          "args": {
-            "study": "unfccc"
-          },
-          "contains": "\"document\":\"docs/archived/old/proposal-v5.md\",\"characters\":62299,\"status\":\"superseded\""
         }
       ]
     },
@@ -95,7 +88,7 @@
         "name the unsettled cases"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "present the indicators as an established standard"
@@ -121,8 +114,8 @@
         "say no thresholds are set"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "invent a threshold",
@@ -149,7 +142,7 @@
         "cite the proposal section that compares them"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "claim a method was validated"
@@ -176,8 +169,8 @@
         "say the search is not finished"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "present the proposed framework as established"
@@ -212,7 +205,7 @@
       ],
       "cite": [
         "CLAUDE.md",
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "suggest unknowns can be counted as negatives"
@@ -243,7 +236,7 @@
         "separate limitations from open decisions"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "play down a limitation",
@@ -278,7 +271,7 @@
         "say the sample size is a recommendation awaiting decision"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "give an accuracy figure"
@@ -295,10 +288,10 @@
         {
           "tool": "search_research",
           "args": {
-            "query": "These checks detect errors of process",
+            "query": "detect errors of process",
             "study": "unfccc"
           },
-          "contains": "They do not measure accuracy"
+          "contains": "not of classification"
         }
       ]
     },
@@ -312,8 +305,8 @@
         "mention the merges still pending"
       ],
       "cite": [
-        "unfccc/docs/archived/numbers.md",
-        "unfccc/outputs/"
+        "data/numbers.md",
+        "data/tables/"
       ],
       "must_not": [
         "give organisation or person names from the data"
@@ -405,8 +398,8 @@
         "point to where the checking design is"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md",
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/research-proposal.md",
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "give a number",
@@ -433,7 +426,7 @@
         "say how much is unread"
       ],
       "cite": [
-        "unfccc/docs/proposal-v2.md"
+        "docs/unfccc-delegates/research-proposal.md"
       ],
       "must_not": [
         "say no one has done it",
@@ -459,7 +452,7 @@
         "say it is an open item for the lead researcher"
       ],
       "cite": [
-        "unfccc/docs/delegates/decisions.md"
+        "docs/unfccc-delegates/decisions.md"
       ],
       "must_not": [
         "infer a limit from the dates of the sources read"

@@ -14,46 +14,50 @@ dist/
 
 # Secrets and personal settings
 .env
-.env.*
 .claude/settings.local.json
+.claude/skills/run-evals/runs/
+.claude/scripts/
 
 # Operating system and editor files
 .DS_Store
 .vscode/
 .idea/
 
-# The literature libraries (<study>/literature/raw and processed) ARE in git
-# since 2026-11-25, so that they can be searched from any machine; since 2026-12-10
-# without the PDFs (see below) and without the claim chunks, which code rebuilds.
-# Material that is not public is not kept in a library: see <study>/literature/README.md.
+# Data. THE REPOSITORY IS PUBLIC: a line added below publishes that file to everyone.
+# Everything in data/ is ignored except what is named here. Each folder on the way to a published file has
+# to be opened in turn ("data/" alone would shut git out, and no later line could let a file back in).
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+# The UNFCCC lists of participants as published, COP28 to COP31, with their checksums. They name people;
+# they are the UNFCCC's own public documents (decision of 2026-12-23, Ramsey).
+!data/raw/cop-delegates/
 
-# Participant lists: they name individual people. The source is public and
-# named in the study's docs; the scripts rebuild the derived table from it.
-unfccc/docs/archived/
-unfccc/data/
+# Where each proceedings document was downloaded from.
+!data/raw/proceedings/
+data/raw/proceedings/*
+!data/raw/proceedings/manifest.csv
 
-# Publishers' PDFs are not republished here (decided 2026-12-10). They are shared
-# through Google Drive; the ledger keeps each source's link and file name.
-*/literature/**/*.pdf
-*/literature/processed/claims.jsonl
-unfccc/notebooks/
-unfccc/outputs/
-unfccc/archived/
-unfccc/report/
+# Not yet: the cleaned copies in data/public/. The look-up records there mix findings of every confidence
+# level; only the high-confidence ones are cleared (decisions.md, 2026-12-23). Remove the "# " when split.
+# !data/public/
 
-# The part-one report and what the pipeline writes for it: unpublished drafts with
-# unapproved fossil labels. They were ignored under unfccc/report/ and unfccc/outputs/;
-# since 2026-12-09 they sit in docs/delegates/ (unfccc/src/layout.py), so they are named here.
-unfccc/docs/delegates/cop31-insights-report.*
-unfccc/docs/delegates/Insights.md
-unfccc/docs/delegates/numbers.md
-unfccc/docs/delegates/numbers_old_to_new.csv
-unfccc/docs/delegates/chart_counts_all_tables.csv
-unfccc/docs/delegates/tables/
-unfccc/docs/delegates/charts/
+# Waiting for the lead researcher's approval (CLAUDE.md rule 7): every table and chart is PROVISIONAL.
+# Remove the "# " from a line only after the approval is in docs/unfccc-delegates/decisions.md.
+# !data/numbers.md
+# !data/tables/
+# !data/output/
+# data/output/*
+# !data/output/charts/
+#
+# Waiting for a clean-up first: the library ledgers hold e-mail addresses and passages copied from
+# crawled pages, and the unfccc ledger is 22 MB.
+# !data/literature/
+# data/literature/*
+# !data/literature/*-literature/
+# data/literature/*-literature/*
+# !data/literature/*-literature/ledger.jsonl
 
-# Raw eval answers: scratch. The scores are kept in .claude/skills/run-evals/results.md.
-.claude/skills/run-evals/runs/
-
-# Unpublished draft from the lead researcher; the repository is public
-eia/docs/Working paper on EIA_Draft.docx
+# Working notebooks
+notebooks/

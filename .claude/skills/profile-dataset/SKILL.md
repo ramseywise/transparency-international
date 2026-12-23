@@ -7,9 +7,9 @@ description: Register a new dataset and produce a profile notebook describing it
 
 ## Steps
 
-1. **Register it.** Leave the file as downloaded in `<study>/data/raw/`. Add or update `<study>/data/SOURCES.md` with: file name, where it came from (URL), download date, SHA-256 hash, licence or terms if known, and whether it names people.
+1. **Register it.** Leave the file as downloaded in `data/raw/`. Add or update `data/SOURCES.md` with: file name, where it came from (URL), download date, SHA-256 hash, licence or terms if known, and whether it names people.
 2. **Look before loading.** Sheets or tables, header rows, row counts, merged cells, notes rows. Report anything odd.
-3. **Build the notebook** `<study>/notebooks/NN_<dataset>_profile.ipynb` with these sections. `unfccc/notebooks/01_unfccc_eda.ipynb` is the model.
+3. **Build the notebook** `notebooks/NN_<dataset>_profile.ipynb` with these sections. `notebooks/01_unfccc_eda.ipynb` is the model.
    1. Structure: tables, columns, types, row counts
    2. Completeness: blanks and placeholders such as `-`, `n/a`, `none`, per column and per group
    3. Duplicates and identity: is there a key; repeated rows; the same entity under several spellings
@@ -22,7 +22,7 @@ description: Register a new dataset and produce a profile notebook describing it
 
 ## Charts
 
-Load the `dataviz` skill before writing chart code. One message per chart, a title that states the finding, labelled axes with units, sorted bars. Use the chart style in `<study>/src/charts.py`.
+Load the `dataviz` skill before writing chart code. One message per chart, a title that states the finding, labelled axes with units, sorted bars. Use the chart style in `src/ti/tools/charts.py`.
 
 ## Rules
 

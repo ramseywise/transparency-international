@@ -1,0 +1,26 @@
+name: CI
+
+# Runs on every pull request and on main. The private data (data/) is not in the repository, so the tests
+# that need it skip here; they run on a researcher's own copy with `uv run pytest -q`.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --group dev
+      # The gate is on real errors (undefined names, unused imports, import order, syntax).
+      # The full rule set in pyproject.toml still reports about 2,000 long lines; it is not gated.
+      - run: uv run ruff check . --select F,I,E9
+      # One check of the assistant's setup looks for the private data folders; it is left out here.
+      - run: uv run pytest -q --deselect ".claude/skills/run-evals/tests/test_setup.py::test_paths_named_in_the_setup_exist"
+      # The repository is public: fail if a file from the private folders was added by force.
+      - name: No private data in git
+        run: |
+          bad=$(git ls-files 'data/processed/*' 'data/literature/*' 'notebooks/*' '.env')
+          if [ -n "$bad" ]; then echo "::error::private files are tracked:"; echo "$bad"; exit 1; fi

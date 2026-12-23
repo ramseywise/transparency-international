@@ -30,26 +30,32 @@ dev = [
     "ruff>=0.17.6",
 ]
 
+[project.scripts]
+ti = "ti.cli:entry"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-only-include = ["unfccc/src", "src"]
-sources = ["unfccc/src", "src"]
+only-include = ["src"]
+sources = ["src"]
 
 [tool.hatch.build]
-dev-mode-dirs = ["unfccc/src", "src"]
+dev-mode-dirs = ["src"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["unfccc/src", "unfccc/tests", "src", "tests", ".claude/skills/run-evals", ".claude/scripts"]
-extend-exclude = ["src/libmap/original"]  # the first map's scripts, kept as they ran
+src = ["src", "tests", ".claude/skills/run-evals", ".claude/scripts"]
 
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade, SIM simplify
 select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+# E501: line length is the formatter's job, not a finding (same as librarian). The code has not been
+# through `ruff format` yet, so about 2,000 long lines would otherwise drown the real findings in the editor.
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
-testpaths = ["unfccc/tests", "tests", ".claude/skills/run-evals/tests", ".claude/scripts/tests"]
+pythonpath = ["."]  # so tests can import the evals/ folder
+testpaths = ["tests", ".claude/skills/run-evals/tests", ".claude/scripts/tests"]

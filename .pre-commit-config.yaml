@@ -1,0 +1,38 @@
+# Runs before each commit. Set up once per copy:  uvx pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=10000"]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: detect-private-key
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.3
+    hooks:
+      - id: gitleaks
+        name: detect secrets (gitleaks)
+
+  - repo: local
+    hooks:
+      # Same gate as CI. No --fix: a fix made mid-commit means the diff reviewed is not the diff committed.
+      - id: ruff
+        name: ruff (errors and import order)
+        language: system
+        entry: uv run ruff check --select F,I,E9
+        types: [python]
+
+      - id: no-dotenv-staged
+        name: .env not staged
+        language: fail
+        entry: ".env must not be committed"
+        files: ^\.env$
+
+      # The repository is public. `git add -f` beats .gitignore silently, so this is the second lock.
+      - id: no-private-data-staged
+        name: private data not staged
+        language: fail
+        entry: "data/processed, data/literature and notebooks are private: never in git"
+        files: ^(data/processed/|data/literature/|notebooks/)

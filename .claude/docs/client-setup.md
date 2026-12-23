@@ -36,7 +36,7 @@ The server runs on the same computer as the workspace. In Claude Desktop, open S
   "mcpServers": {
     "ti-research": {
       "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/transparency-international", "python", "-m", "research_mcp"]
+      "args": ["run", "--directory", "/absolute/path/to/transparency-international", "python", "-m", "ti.server"]
     }
   }
 }
@@ -44,7 +44,9 @@ The server runs on the same computer as the workspace. In Claude Desktop, open S
 
 Replace the path with the real location of this folder. If Claude Desktop reports that it cannot find `uv`, replace `"uv"` with its full path (the output of `which uv` in a terminal). Restart Claude Desktop; the tools appear under the name ti-research.
 
-To use it from Claude Code in another folder: `claude mcp add ti-research -- uv run --directory /absolute/path/to/transparency-international python -m research_mcp`.
+A configuration written before 2026-12-23 starts the server as `python -m research_mcp`. That name is gone: change it to `python -m ti.server`.
+
+To use it from Claude Code in another folder: `claude mcp add ti-research -- uv run --directory /absolute/path/to/transparency-international python -m ti.server`.
 
 ## The tools
 
@@ -82,11 +84,11 @@ The server's own checks run with the rest: `uv run pytest -q`.
 
 ## Hosted copy (added 2026-12-10, not yet deployed)
 
-Reason: researchers should not have to install git or `uv`. With `TI_RESEARCH_TRANSPORT=http` (and `TI_RESEARCH_HOST`, `TI_RESEARCH_PORT`) the same server answers at a web address, `/mcp`, that is added to Claude as a custom connector. The sign-in is done by the host in front of it, not by the server. Two tools, `list_skills` and `get_skill`, hand over each skill's instructions; the server still runs no code, helpers or checks. Tests: `tests/test_research_mcp.py`.
+Reason: researchers should not have to install git or `uv`. With `TI_RESEARCH_TRANSPORT=http` (and `TI_RESEARCH_HOST`, `TI_RESEARCH_PORT`) the same server answers at a web address, `/mcp`, that is added to Claude as a custom connector. The sign-in is done by the host in front of it, not by the server. Two tools, `list_skills` and `get_skill`, hand over each skill's instructions; the server still runs no code, helpers or checks. Tests: `tests/server/test_server.py`.
 
 ## Connectors for researchers (decided 2026-12-10, not yet tested with a researcher)
 
-Reason: no install and no paid hosting. A researcher adds three connectors in Claude Desktop and uploads the skills.
+Reason: no install and no paid hosting. A researcher adds three connectors in Claude Desktop and takes the skills from `.claude/skills/` in GitHub.
 
 | Connector | Gives |
 |---|---|
@@ -94,9 +96,9 @@ Reason: no install and no paid hosting. A researcher adds three connectors in Cl
 | Weaviate Cloud, free cluster, at `https://<cluster>/v1/mcp` with read-only on | search by meaning and keyword over the claim chunks |
 | Google Drive | the PDFs (not in git), report tables, her drafts |
 
-- Claim chunks: `uv run python -I -m rag --library <study> claims` writes `processed/claims.jsonl`, one chunk per definition, indicator, finding, limitation or dataset in the reading records, each with quote, page and citation. Rebuilt by code, not in git.
+- Claim chunks: `uv run python -I -m ti.tools.library --library <study> claims` writes `processed/claims.jsonl`, one chunk per definition, indicator, finding, limitation or dataset in the reading records, each with quote, page and citation. Rebuilt by code, not in git.
 - Loading: `rag --library <study> weaviate` says what would be sent; `--send` uploads, with `WEAVIATE_URL` and `WEAVIATE_API_KEY` in the environment. Only the chunks are sent. Not yet run against a real cluster.
-- Skills: `desktop-skills/` (house rules, ask the library, literature review, report, plan a study). `uv run python -I .claude/scripts/build_desktop_skills.py` writes the ZIPs to `dist/desktop-skills/`.
+- Skills: the one set in `.claude/skills/` (decided 2026-12-22: the separate `desktop-skills/` copies were removed, to keep one version of each skill). A researcher updates hers from GitHub. Steps that run code (`uv run`, helpers) cannot run in Desktop; there the skill's rules still hold and the step is handed to Ramsey.
 - Anything that runs code (classification, tables, the index, `/check-work`) stays on Ramsey's machine.
 
-Tests: `tests/test_claims.py`, `tests/test_desktop_skills.py`.
+Tests: `tests/tools/library/search/test_claims.py`.

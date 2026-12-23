@@ -5,22 +5,22 @@ description: Classify organisations against the latest codebook, producing for e
 
 # Classify organisations
 
-One look-up per organisation, checked by code (decided 2026-12-03, `<study>/docs/decisions.md`). No API key is used.
+One look-up per organisation, checked by code (decided 2026-12-03, `docs/<study>/decisions.md`). No API key is used.
 
 ## Order of work
 
-1. **Hard rules first, in code, no model.** The latest codebook's name rules, role rules and reference lists settle what they can. Rebuild the tables: `PYTHONPATH=src uv run python -I -m analysis.final_dataset`, from the study folder.
+1. **Hard rules first, in code, no model.** The latest codebook's name rules, role rules and reference lists settle what they can. Rebuild the report's tables from the delegates table: `uv run python -I -m ti.studies.unfccc_delegates.report.report_final`, from the workspace root.
 2. **Fill gaps from evidence already held**, whatever codebook version produced it. Each record keeps its own version. Nothing already saved is looked up again.
 3. **Queue what is left, by size.** Only business organisations with no fossil result, largest delegate count first, down to two delegates:
-   `PYTHONPATH=src:../src uv run python -I -m analysis.one_pass queue`
-   Bodies of unknown kind that no search has covered are a second queue, for their kind first: `analysis.one_pass never-searched`, which writes `never_searched_inputs.json`. Run it only when the researcher asks.
+   `uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass queue`
+   Bodies of unknown kind that no search has covered are a second queue, for their kind first: `ti.studies.unfccc_delegates.lookups.one_pass never-searched`, which writes `never_searched_inputs.json`. Run it only when the researcher asks.
    Each prints its count; the first writes `data/processed/one-pass/inputs.json` (organisation names only). Public bodies, civil society, media and intergovernmental bodies are never searched for a fossil link. Banks and consultancies are left out too: earlier decisions settle them without a search.
-4. **Tell the researcher** how many organisations the run covers and the cost: `analysis.one_pass run <list> --dry-run` prints both, from the last logged run. Wait for a go-ahead for anything over 20.
+4. **Tell the researcher** how many organisations the run covers and the cost: `ti.studies.unfccc_delegates.lookups.one_pass run <list> --dry-run` prints both, from the last logged run. Wait for a go-ahead for anything over 20.
 5. **Look up in code when the run is over 20 cases** (the usual case):
-   `PYTHONPATH=src:../src uv run python -I -m analysis.one_pass run data/processed/one-pass/inputs.json [--limit N]`
+   `uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run data/processed/one-pass/inputs.json [--limit N]`
    It sends each case to the API with the `org-lookup` prompt and model, checks the quote, saves the record, and logs the run (commit, codebook version, model, counts, cost) in `data/processed/lookup_runs.jsonl`. It never sends a key in `held_keys.json`, and it resumes from the records saved. Run it in the background and report the counts it prints; do not read its records into the chat.
 6. **Twenty cases or fewer** may go to `org-lookup` helpers instead (`subagent_type: "org-lookup"`, no model override), all in one message. Give each the case key, the organisation's name and the delegation, and nothing else: no people's names, no expected answer. Never send a key in `held_keys.json`. Save each reply: write it to a scratch file, then
-   `PYTHONPATH=src:../src uv run python -I -m analysis.one_pass save <key> <reply file> <model id>`
+   `uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass save <key> <reply file> <model id>`
    Either way, code re-opens the cited page and tests that the quote is on it. A result whose quote is not on the page is kept in the record and never used.
 7. **Rebuild the tables** (step 1 again) and report.
 
@@ -38,4 +38,4 @@ One look-up per organisation, checked by code (decided 2026-12-03, `<study>/docs
 - The model id and codebook version go into every record.
 - No results by delegation and no conclusions here. That waits for validation.
 
-The older three-step route (`evidence-finder`, `evidence-reader`, `org-classifier`, `lookup.verify`) is kept for the records it already made and for its eval cases. Do not use it for new look-ups.
+The older three-step route (`evidence-finder`, `evidence-reader`, `org-classifier`) is retired: its code was removed on 2026-12-22 and only its agent files and eval cases remain. Do not use it for new look-ups.

@@ -1,0 +1,32 @@
+# How to cite this work. GitHub shows this as "Cite this repository".
+# TO CONFIRM before the first release: the authors' names and the title (Ramsey, lead researcher).
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below. Findings are provisional until a release is tagged."
+type: dataset
+title: "Who attends the UN climate talks: organisations at COP28 to COP31, by kind and fossil fuel link"
+authors:
+  - name: "The contributors to the transparency-international repository"
+repository-code: "https://github.com/ramseywise/transparency-international"
+url: "https://github.com/ramseywise/transparency-international"
+version: 0.1.0
+date-released: "2026-12-23"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - UNFCCC
+  - COP
+  - lobbying
+  - fossil fuels
+  - conflict of interest
+references:
+  - type: data
+    title: "Lists of participants, sessions of the Conference of the Parties (COP28 to COP31)"
+    authors:
+      - name: "UNFCCC secretariat"
+  - type: data
+    title: "UNFCCC Attendance Data"
+    authors:
+      - name: "Bagozzi et al."
+    url: "https://github.com/bagozzib/UNFCCC-Attendance-Data"
+    license: CC-BY-4.0

@@ -6,7 +6,7 @@ Runs before Agent (and Task, its older name). It counts dispatches of the look-u
 session has already sent LOOKUP_CAP of them (default 200; it was 20, then 100, both raised on 2026-12-09 at Ramsey's request
 because the code route needs an API key the workspace does not have). A larger run goes
 through code:
-`analysis.one_pass run` or `python -m lookup` (decision 2026-12-07). Each helper's reply
+`ti.studies.unfccc_delegates.lookups.one_pass run` (decision 2026-12-07). Each helper's reply
 lands in the chat, so a long helper run fills the context and forces compactions; the code
 route costs the same per case and keeps the chat small.
 
@@ -56,8 +56,7 @@ if sent >= cap:
     print(
         f"Blocked: this session has already dispatched {sent} look-up helpers (the cap is "
         f"{cap}). Run the rest through code: from the study folder, "
-        "`PYTHONPATH=src:../src uv run python -I -m analysis.one_pass run <keys.json>` "
-        "(or `python -m lookup` for the three-step route). It checks quotes, skips held "
+        "`uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run <keys.json>` " "It checks quotes, skips held "
         "keys, resumes, and logs cost. Ask the researcher before a paid run over 20 cases.",
         file=sys.stderr,
     )
