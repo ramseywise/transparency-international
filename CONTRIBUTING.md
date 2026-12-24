@@ -60,6 +60,17 @@ as a second language. Explain a technical term the first time you use it.
 Code contributions are accepted under [MIT](LICENSE). Documents and data are under
 [CC BY 4.0](LICENSE-DATA.md), which also lists what is not covered.
 
-## Conduct and security
+## Conduct
 
-See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
+This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)
+in issues, pull requests and discussions. Be respectful, disagree with ideas and not with
+people, and do not publish anyone's private information.
+
+To report someone's behaviour, contact the maintainer
+([@ramseywise](https://github.com/ramseywise)) privately, using the contact details on
+that GitHub profile. Do not open a public issue for a conduct report. Reports are kept
+confidential.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
