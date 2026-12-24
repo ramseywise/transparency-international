@@ -7,6 +7,7 @@ what it cost) is collected here, so the run log and each record can say it (rule
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import time
@@ -27,6 +28,37 @@ PRICES = {
 SEARCH_PRICE = 10.0 / 1000  # per web search
 CHECKER = "claude-haiku-5-5"
 MAX_CONTINUES = 5
+# The most one run may spend, by this module's own estimate, unless the run says otherwise
+# (TI_MAX_DOLLARS in the environment, or Usage(ceiling=...); "none" lifts it on purpose).
+DEFAULT_CEILING = 50.0
+CEILING_ENV = "TI_MAX_DOLLARS"
+# A batch can take a day; one that has not ended after this long is cancelled, not waited on for ever.
+MAX_BATCH_WAIT = 26 * 3600.0
+
+
+class SpendCeiling(RuntimeError):
+    """The run reached its spend ceiling: nothing further is sent."""
+
+
+class BatchTimeout(RuntimeError):
+    """A batch did not end within the time allowed and was cancelled."""
+
+
+def default_ceiling() -> float | None:
+    raw = os.environ.get(CEILING_ENV, "").strip().lower()
+    if not raw:
+        return DEFAULT_CEILING
+    if raw in ("none", "off"):
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        raise SystemExit(
+            f"{CEILING_ENV}={raw!r} is not a number of dollars: nothing was sent."
+        ) from None
+    if value <= 0:
+        raise SystemExit(f"{CEILING_ENV} must be above zero (or 'none'): nothing was sent.")
+    return value
 
 
 def agent_model(agent: str) -> str:
@@ -46,6 +78,7 @@ class Usage:
     searches: int = 0
     calls: int = 0
     by_model: dict = field(default_factory=dict)
+    ceiling: float | None = field(default_factory=default_ceiling)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     def add(self, model: str, u, batch: bool = False) -> None:
@@ -78,6 +111,15 @@ class Usage:
     def dollars(self) -> float:
         return round(sum(self.by_model.values()), 4)
 
+    def check(self) -> None:
+        """Called before every request. Requests already under way when the ceiling is reached
+        still finish, so a run with several workers can end a little above it."""
+        if self.ceiling is not None and self.dollars >= self.ceiling:
+            raise SpendCeiling(
+                f"spend ceiling reached: about ${self.dollars:.2f} of ${self.ceiling:.2f} "
+                f"(set {CEILING_ENV} to raise it)"
+            )
+
     def as_dict(self) -> dict:
         return {
             "input_tokens": self.input,
@@ -102,6 +144,7 @@ def call(client, usage: Usage, **params):
     messages = list(params.pop("messages"))
     blocks: list = []
     for _ in range(MAX_CONTINUES):
+        usage.check()
         msg = client.messages.create(messages=messages, **params)
         usage.add(params["model"], msg.usage)
         blocks += list(msg.content)
@@ -144,12 +187,18 @@ def cached_system(text: str) -> list[dict]:
 
 
 def run_batch(
-    client, usage: Usage, requests: dict[str, dict], poll: float = 30.0, log=print
+    client,
+    usage: Usage,
+    requests: dict[str, dict],
+    poll: float = 30.0,
+    log=print,
+    max_wait: float = MAX_BATCH_WAIT,
 ) -> dict[str, object]:
     """Send `requests` ({custom_id: params}) as one batch at half price and wait for it.
 
     Returns {custom_id: message or None}. A batch can take up to a day; most finish
-    within an hour. Searches cannot pause in a batch, so only steps without web search
+    within an hour. One that has not ended after `max_wait` seconds is cancelled and
+    BatchTimeout is raised with its id, so a stuck batch cannot hold a run for ever. Searches cannot pause in a batch, so only steps without web search
     are sent this way (classification and the check)."""
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
@@ -158,10 +207,19 @@ def run_batch(
         Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**p))
         for cid, p in requests.items()
     ]
+    usage.check()
     batch = client.messages.batches.create(requests=reqs)
     log(f"Batch {batch.id} sent with {len(reqs)} requests; waiting for it to finish.")
+    waited = 0.0
     while batch.processing_status != "ended":
+        if waited >= max_wait:
+            client.messages.batches.cancel(batch.id)
+            raise BatchTimeout(
+                f"batch {batch.id} had not ended after {waited / 3600:.1f} hours and was cancelled; "
+                "requests it had finished are still billed and can be read from the batch by its id"
+            )
         time.sleep(poll)
+        waited += poll
         batch = client.messages.batches.retrieve(batch.id)
     out: dict[str, object] = {cid: None for cid in requests}
     for r in client.messages.batches.results(batch.id):

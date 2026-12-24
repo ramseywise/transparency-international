@@ -1,4 +1,5 @@
-"""The tables of the delegates study that can be published (decisions of 2026-12-23, version 2, PROVISIONAL).
+"""The tables of the delegates study that can be published (decisions of 2026-12-23 and 2026-12-24,
+version 3, PROVISIONAL).
 
   delegates_cop28.csv ... delegates_cop31.csv
         one row per person on the Parties and Party overflow sheets of one conference, each person once.
@@ -14,15 +15,18 @@ Nothing is classified here. COP31 values are the working table's; for COP28 to C
 the COP31 organisation by name match and were not re-checked for that year.
 
 What is shown of the energy result (rule 7): a fossil link only where every COP31 row of the organisation
-has confidence high. A draft tier 3, a link at lower confidence and every open value are written as
-`open: not settled`, with the sector and the fossil pages and quotes left out, so that a suspected
-organisation cannot be told apart. The lead researcher has not approved a version of these files.
+has confidence high AND the decision log records this version of the tables as approved (`links_approved`:
+a row for `data/public/delegates/` under "## Document status" with status approved and this VERSION).
+Until then every fossil link, like a draft tier 3, a link at lower confidence and every open value, is
+written as `open: not settled`, with the sector, the fossil pages and quotes and the count of sources left
+out, so that a suspected organisation cannot be told apart. `tests/test_public_labels.py` refuses a
+published file that names a link without that row.
 
 Left out of the organisation table, as in `lookups/public_records.py`: rows that read like a person, contain
 a delegate's name, or sit under a held key. E-mail addresses are replaced.
 
-Run from the workspace root:
-    uv run python -I -m ti.studies.unfccc_delegates.report.public_tables
+Run from the workspace root (client and model are recorded in run.json as given; the code calls no model):
+    uv run python -I -m ti.studies.unfccc_delegates.report.public_tables [--client <name> --model <id>]
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from pathlib import Path
 import pandas as pd
 
 from ti import layout
+from ti.server import status
 from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.assemble.delegates_share import sector_cells
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
@@ -52,7 +57,10 @@ EARLIER = ("COP28", "COP29", "COP30")
 LATEST = "COP31"
 OBSERVER = {"observer state", "UN and agencies", "IGO", "NGO"}
 SIDES = ("party", "overflow", "observer", "other_sheets")
-MODEL = "claude-fable-5-2"
+VERSION = 3
+# The name this folder has in the decision log's status table. Approval there is for one version only.
+PUBLIC_NAME = "data/public/delegates/"
+NOT_STATED = "not stated"  # client and model are given by whoever runs the build, never assumed
 JOIN = " | "
 
 LIST_COLUMNS = [
@@ -98,7 +106,9 @@ HIDDEN_WHEN_OPEN = (
     "evidence_tier",
     "tier_url",
     "tier_quote",
+    "sources_on_file",  # a count that includes the fossil pages: it would tell a suspected body apart
 )
+QUOTE_COLUMNS = ("kind_quote", "fossil_quote", "tier_quote")
 ORG_COLUMNS = [
     "org_id",
     "entity",
@@ -147,17 +157,28 @@ def sensitive(category: str) -> bool:
     return category.startswith(("fossil link", "open"))
 
 
-def shown_energy(category: str, confidence: str) -> str:
-    """One row's energy result as it may be shown."""
+def links_approved(root: Path = layout.STUDY, version: int = VERSION) -> bool:
+    """Whether the decision log records this version of the public tables as approved (rule 7).
+
+    Read from the status table and nowhere else. No row, another status or another version is "no":
+    silence is not approval, and approval of one version does not cover the next."""
+    row = status.document_status(root, layout.NAME).get(PUBLIC_NAME)
+    if not row or row["status"] != "approved":
+        return False
+    return bool(re.search(rf"(?<![\d.])(?:v|version ){version}(?![\d.])", row["version"], re.I))
+
+
+def shown_energy(category: str, confidence: str, approved: bool = False) -> str:
+    """One row's energy result as it may be shown. A link needs confidence high and an approved version."""
     if category in LINKS:
-        return category if confidence == HIGH else OPEN
+        return category if approved and confidence == HIGH else OPEN
     return OPEN if sensitive(category) else category
 
 
-def org_facts(working: pd.DataFrame) -> dict[str, dict]:
+def org_facts(working: pd.DataFrame, approved: bool = False) -> dict[str, dict]:
     """org_id -> the distinct values of each fact over the organisation's COP31 rows, and `energy_shown`:
-    a link only if every row holds the same link at confidence high, `open: not settled` if any row is
-    sensitive, else None (each row keeps its own value)."""
+    a link only if this version is approved and every row holds the same link at confidence high,
+    `open: not settled` if any row is sensitive, else None (each row keeps its own value)."""
     w = working[working["org_id"] != ""]
     rows = w.to_dict("records")
     cells = [sector_cells(r) for r in rows]
@@ -181,7 +202,8 @@ def org_facts(working: pd.DataFrame) -> dict[str, dict]:
     for oid, v in values.items():
         cats = {c for c, _ in pairs[oid]}
         if (
-            len(cats) == 1
+            approved
+            and len(cats) == 1
             and next(iter(cats)) in LINKS
             and all(conf == HIGH for _, conf in pairs[oid])
         ):
@@ -393,14 +415,18 @@ def earlier_table(classified: pd.DataFrame, cop: str, facts: dict[str, dict]) ->
     return finish(out)
 
 
-def latest_table(working: pd.DataFrame, facts: dict[str, dict]) -> pd.DataFrame:
+def latest_table(
+    working: pd.DataFrame, facts: dict[str, dict], approved: bool = False
+) -> pd.DataFrame:
     """The public columns of COP31, from the working table: each person once."""
     d = working[working["counted_once"].str.lower() == "true"].copy()
     rows = d.to_dict("records")
     energy, conf, sectors = [], [], []
     for r in rows:
         f = facts.get(r["org_id"])
-        own = shown_energy(r.get("energy_category_proposed", ""), r.get("fossil_confidence", ""))
+        own = shown_energy(
+            r.get("energy_category_proposed", ""), r.get("fossil_confidence", ""), approved
+        )
         shown = own if not f or f["energy_shown"] is None or not own else f["energy_shown"]
         energy.append(shown)
         conf.append("" if shown in ("", OPEN) else r.get("fossil_confidence", ""))
@@ -495,9 +521,8 @@ def withheld_reason(r: dict, names: set[str], held: set[str]) -> str:
         return "held key"
     if any(PR.PERSON_LIKE.search(t) for t in (r["organisation"], r["spellings"])):
         return "reads like a person"
-    if any(
-        PR.contains_name(t, names) for t in (r["organisation"], r["spellings"], r["kind_quote"])
-    ):
+    texts = (r["organisation"], r["spellings"], *(r.get(c, "") for c in QUOTE_COLUMNS))
+    if any(PR.contains_name(t, names) for t in texts):
         return "contains a delegate's name"
     return ""
 
@@ -582,7 +607,12 @@ def organisations_table(
 
 # --- the folder -------------------------------------------------------------------------------------------
 def readme(
-    frames: dict[str, pd.DataFrame], o: pd.DataFrame, withheld: dict[str, int], today: str
+    frames: dict[str, pd.DataFrame],
+    o: pd.DataFrame,
+    withheld: dict[str, int],
+    today: str,
+    approved: bool = False,
+    model: str = NOT_STATED,
 ) -> str:
     links = o[o["energy_category"].isin(LINKS)]
     matched = int((o["matched_across_years"] == "yes").sum())
@@ -591,9 +621,14 @@ def readme(
         [
             "# Delegates study: public tables",
             "",
-            f"Written {today} by `src/ti/studies/unfccc_delegates/report/public_tables.py` ({MODEL}). "
-            "PROVISIONAL: not approved by the lead researcher, not checked by a second reader. "
-            "Definitions: `docs/unfccc-delegates/decisions.md`, rows of 2026-12-23.",
+            f"Version {VERSION}, written {today} by "
+            f"`src/ti/studies/unfccc_delegates/report/public_tables.py` (model: {model}). "
+            + (
+                f"Version {VERSION} is recorded as approved in the decision log. "
+                if approved
+                else "PROVISIONAL: not approved by the lead researcher, not checked by a second reader. "
+            )
+            + "Definitions: `docs/unfccc-delegates/decisions.md`, rows of 2026-12-23 and 2026-12-24.",
             "",
             "## delegates_cop28.csv, delegates_cop29.csv, delegates_cop30.csv, delegates_cop31.csv",
             "",
@@ -609,8 +644,16 @@ def readme(
             "`null` = a business with no sector found.",
             "- `energy_category`, `energy_confidence`: fossil link (tier 1 or 2), renewables named only, no link found, "
             f"proposed neither, or `{OPEN}`.",
-            f"- A fossil link is shown only at confidence high. `{OPEN}` covers everything not decided: no result "
-            "yet, a result waiting for review, a draft. It says nothing about the organisation either way.",
+            "- A fossil link is shown only at confidence high, and only once the lead researcher has approved "
+            "this version of the tables (a row in the decision log). "
+            + (
+                ""
+                if approved
+                else f"This version is not approved, so no fossil link is shown: each reads `{OPEN}`. "
+            )
+            + f"`{OPEN}` covers everything not decided: no result "
+            "yet, a result waiting for review or approval, a draft. It says nothing about the organisation "
+            "either way.",
             "- COP28 to COP30: the values are those of the COP31 organisation with the same name (`match_how`). "
             "They were not checked again for that year, and an organisation can change. Blank = no match, so nothing "
             "is known; it does not mean no link.",
@@ -625,8 +668,8 @@ def readme(
             "and exact words on file. Several are separated by ` | `. Quotes were stored at look-up time.",
             "- `rows_disagree`: the organisation had several rows at COP31 that differ in these columns; all values "
             "are given.",
-            f"- {len(links):,} organisations carry a fossil link here. For `{OPEN}` the sector and the fossil pages "
-            "are left out.",
+            f"- {len(links):,} organisations carry a fossil link here. For `{OPEN}` the sector, the fossil pages "
+            "and the count of sources are left out.",
             "- `cop28_party` ... `cop31_other_sheets`: delegates matched to the organisation by name. `observer`: "
             "sheets for observer States, UN bodies, agencies, intergovernmental and non-governmental organisations. "
             "`other_sheets`: media, global climate action, host country guests, invitees, temporary passes.",
@@ -641,11 +684,18 @@ def readme(
     )
 
 
-def build(out: Path = OUT, today: str | None = None) -> dict:
+def build(
+    out: Path = OUT,
+    today: str | None = None,
+    client: str = NOT_STATED,
+    model: str = NOT_STATED,
+    approved: bool | None = None,
+) -> dict:
     today = today or dt.date.today().isoformat()
+    approved = links_approved() if approved is None else approved
     ref = pd.read_csv(CF.OUT / "reference.csv", dtype=str).fillna("")
     working = pd.read_csv(tables.WORKING, dtype=str, encoding="utf-8-sig").fillna("")
-    facts = org_facts(working)
+    facts = org_facts(working, approved)
     m = E.Matcher(ref, E.parties_of(working[["org_id", "Nominated by"]]))
     frames: dict[str, pd.DataFrame] = {}
     counts, spellings = [], defaultdict(set)
@@ -663,7 +713,7 @@ def build(out: Path = OUT, today: str | None = None) -> dict:
             for oid, text in zip(hit["org_id"], hit["Home organization"], strict=True):
                 spellings[oid].add(text)
         else:
-            frames[cop] = latest_table(working, facts)
+            frames[cop] = latest_table(working, facts, approved)
         counts.append(badge_counts(frames[cop]))
         n, seen = sheet_counts(E.load_orgs(E.RAW / f), cop, m)
         counts.append(n)
@@ -687,13 +737,16 @@ def build(out: Path = OUT, today: str | None = None) -> dict:
         d.insert(d.columns.get_loc("org_id") + 1, "entity", d["org_id"].map(entity).fillna(""))
         d[DELEGATE_COLUMNS].to_csv(out / f"delegates_{cop.lower()}.csv", index=False)
     orgs.to_csv(out / "organisations.csv", index=False)
-    (out / "README.md").write_text(readme(frames, orgs, withheld, today), encoding="utf-8")
+    (out / "README.md").write_text(
+        readme(frames, orgs, withheld, today, approved, model), encoding="utf-8"
+    )
     run = {
         "date": today,
-        "client": "Claude Code",
-        "model": MODEL,
-        "provisional": True,
-        "version": 2,
+        "client": client,
+        "model": model,
+        "provisional": not approved,
+        "version": VERSION,
+        "fossil_links_approved": approved,
         "codebook_at_reference_build": sorted(set(ref.get("codebook_at_build", [])) - {""}),
         "delegate_rows": {c: len(d) for c, d in frames.items()},
         "organisation_rows": len(orgs),
@@ -706,7 +759,12 @@ def build(out: Path = OUT, today: str | None = None) -> dict:
 
 
 def main(argv: list[str]) -> None:
-    print(json.dumps(build(), indent=1))
+    """Optional: --client <name> --model <id>, recorded in run.json (rule 11). The code calls no model."""
+    given = dict(zip(argv[::2], argv[1::2], strict=False))
+    if len(argv) % 2 or set(given) - {"--client", "--model"}:
+        raise SystemExit(__doc__)
+    run = build(client=given.get("--client", NOT_STATED), model=given.get("--model", NOT_STATED))
+    print(json.dumps(run, indent=1))
 
 
 if __name__ == "__main__":

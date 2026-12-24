@@ -26,6 +26,7 @@ Writes layout.CARRY_FORWARD/earlier-years/. Prints counts only.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import sys
@@ -808,7 +809,12 @@ def main(argv: list[str]) -> None:
     )
     (OUT / "run.json").write_text(
         json.dumps(
-            {"reference_rows": len(ref), "files": COPS, "date": "2026-12-22", "provisional": True},
+            {
+                "reference_rows": len(ref),
+                "files": COPS,
+                "date": dt.date.today().isoformat(),
+                "provisional": True,
+            },
             indent=1,
         )
     )

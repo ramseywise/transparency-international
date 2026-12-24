@@ -23,10 +23,12 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import httpx
 
 from ti.tools.library import paths
+from ti.tools.web import pages as web
 
 USER_AGENT = "research-crawler/0.1"
 MIN_DELAY_SECONDS = 2.0
 MAX_BYTES = 60 * 1024 * 1024
+ROBOTS_BYTES = 1024 * 1024
 # Query parameters that act as access tokens. Kept out of every file we write.
 SECRET_PARAMS = {"x-craft-preview", "token", "access_token", "key"}
 TRACKING_PREFIXES = ("utm_",)
@@ -174,7 +176,8 @@ class Fetcher:
                 "User-Agent": USER_AGENT,
                 "Accept": "text/html,application/pdf;q=0.9,*/*;q=0.5",
             },
-            follow_redirects=True,
+            # redirects are followed by web.get_public, which checks every address on the way
+            follow_redirects=False,
             timeout=40,
             transport=transport,
         )
@@ -197,9 +200,11 @@ class Fetcher:
         if origin not in self._robots:
             self._wait(parts.netloc)
             try:
-                r = self.client.get(origin + "/robots.txt")
-                if r.status_code == 200:
-                    self._robots[origin] = Robots(r.text)
+                r, raw, error = web.get_public(self.client, origin + "/robots.txt", ROBOTS_BYTES)
+                if r is None or error:
+                    self._robots[origin] = Robots(None, allow_all=False)
+                elif r.status_code == 200:
+                    self._robots[origin] = Robots(raw.decode(r.encoding or "utf-8", "replace"))
                 elif r.status_code in (401, 403) or r.status_code >= 500:
                     self._robots[origin] = Robots(None, allow_all=False)
                 else:
@@ -287,19 +292,22 @@ class Fetcher:
             return fail("not a valid web address")
         if scheme not in ("http", "https"):
             return fail("not a web address")
+        if not web.public(url):  # before robots.txt: nothing is asked of a local or private machine
+            return fail(web.NOT_PUBLIC)
         if not self.robots(url).allowed(url):
             return fail("the site's robots.txt does not allow automated access to this page")
         self._wait(urlsplit(url).netloc)
         try:
-            r = self.client.get(url)
+            r, body, error = web.get_public(self.client, url, MAX_BYTES)
         except httpx.HTTPError as e:
             return fail(f"request failed: {type(e).__name__}")
+        if r is None:
+            return fail(error or web.NOT_PUBLIC)
         final = redact_url(str(r.url))
         ctype = r.headers.get("content-type", "").split(";")[0].strip().lower()
         if r.status_code != 200:
             return fail(f"HTTP {r.status_code}", r.status_code, final, ctype)
-        body = r.content
-        if len(body) > MAX_BYTES:
+        if error:
             return fail("file larger than 60 MB", 200, final, ctype)
         same = self.held(url=final, sha256=hashlib.sha256(body).hexdigest(), not_id=id)
         if same:

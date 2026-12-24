@@ -291,3 +291,16 @@ def test_a_rebuild_replaces_only_the_charts_it_draws(tmp_path):
     ):
         (tmp_path / name).write_text("x")
     assert [p.name for p in R.own_charts(tmp_path)] == ["chart12_b.png", "chart1_a.png"]
+
+
+def test_a_delegation_with_no_identified_delegate_has_no_pattern():
+    shares = pd.Series([0.2, 0.0, 0.0, 0.0])
+    civil = pd.Series([0.0, 0.3, 0.0, 0.0])
+    identified = pd.Series([10, 10, 10, 0])
+    assert list(R.pattern_of(shares, civil, identified)) == [
+        "High business",
+        "High civil society",
+        "High public office",
+        R.NO_PATTERN,
+    ]
+    assert R.NO_PATTERN not in R.PATTERNS

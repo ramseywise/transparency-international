@@ -94,6 +94,45 @@ def resolves_public(url: str) -> bool:
     return all(ipaddress.ip_address(info[4][0].split("%")[0]).is_global for info in found)
 
 
+NOT_PUBLIC = "not a public web address"
+REDIRECTED_AWAY = "redirected to a non-public address"
+TOO_MANY_REDIRECTS = "too many redirects"
+TOO_LARGE = "larger than the size limit"
+MAX_REDIRECTS = 10
+
+
+def public(url: str) -> bool:
+    return safe_url(url) and resolves_public(url)
+
+
+def get_public(
+    client: httpx.Client, url: str, max_bytes: int, **kw
+) -> tuple[httpx.Response | None, bytes, str | None]:
+    """The one way this workspace opens an address it was given: (response, body, error).
+
+    Redirects are followed one step at a time and every address on the way is checked, so a
+    public page cannot send the request on to a local or private machine. The body is read in
+    pieces and dropped as soon as it passes max_bytes, so a huge file is never held in memory.
+    The body of an error page (status 400 and up) is not read. Network errors are raised
+    (httpx.HTTPError) for the caller to word."""
+    for step in range(MAX_REDIRECTS + 1):
+        if not public(url):
+            return None, b"", REDIRECTED_AWAY if step else NOT_PUBLIC
+        with client.stream("GET", url, follow_redirects=False, **kw) as r:
+            if r.next_request is not None:
+                url = str(r.next_request.url)
+                continue
+            if r.status_code >= 400:
+                return r, b"", None
+            raw = b""
+            for chunk in r.iter_bytes():
+                raw += chunk
+                if len(raw) > max_bytes:
+                    return r, b"", TOO_LARGE
+            return r, raw, None
+    return None, b"", TOO_MANY_REDIRECTS
+
+
 def html_text(raw: bytes, encoding: str | None = None) -> tuple[str, str | None]:
     from bs4 import BeautifulSoup
 
@@ -182,30 +221,23 @@ def _fetch(url: str, client: httpx.Client) -> dict:
         "ok": False,
         "error": None,
     }
-    if not safe_url(url) or not resolves_public(url):
-        page["error"] = "not a public web address"
-        return page
     try:
-        with client.stream("GET", url, follow_redirects=True, timeout=TIMEOUT) as r:
-            page["final_url"] = str(r.url)
-            if not safe_url(page["final_url"]) or not resolves_public(page["final_url"]):
-                page["error"] = "redirected to a non-public address"
-                return page
-            if r.status_code >= 400:
-                page["error"] = f"HTTP {r.status_code}"
-                return page
-            raw = b""
-            for chunk in r.iter_bytes():
-                raw += chunk
-                if len(raw) > MAX_BYTES:
-                    page["error"] = "larger than 5 MB"
-                    return page
-            ctype = r.headers.get("content-type", "").lower()
-            encoding = r.encoding
+        r, raw, error = get_public(client, url, MAX_BYTES, timeout=TIMEOUT)
     except httpx.HTTPError as e:
         page["error"] = "network"
         page["detail"] = type(e).__name__
         return page
+    if r is not None:
+        page["final_url"] = str(r.url)
+    if error == TOO_LARGE:
+        error = "larger than 5 MB"
+    if not error and r is not None and r.status_code >= 400:
+        error = f"HTTP {r.status_code}"
+    if error or r is None:
+        page["error"] = error
+        return page
+    ctype = r.headers.get("content-type", "").lower()
+    encoding = r.encoding
     if "pdf" in ctype or raw[:5] == b"%PDF-":
         page["kind"] = "pdf"
         try:
@@ -332,9 +364,14 @@ def normalise(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+# A quote shorter than this (a name, a single word) is on almost any page about the
+# organisation and supports no finding, so it is never counted as checked.
+MIN_QUOTE_CHARS = 15
+
+
 def quote_on_page(quote: str, page_text: str) -> bool:
     q = normalise(quote).strip(" .\"'")
-    if not q:
+    if len(q) < MIN_QUOTE_CHARS:
         return False
     page = normalise(page_text)
     if q in page:

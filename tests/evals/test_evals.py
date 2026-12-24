@@ -112,3 +112,8 @@ def test_library_summary_has_intervals_and_slices_with_n():
         s["source_kind"]["pdf"]["n"] == 1 and s["question_language"]["de"]["first_five"]["k"] == 0
     )
     assert "source_language" not in s  # nothing records it
+
+
+def test_lookup_eval_says_so_when_the_records_are_not_here(tmp_path, monkeypatch):
+    monkeypatch.setattr(lookup, "RECORDS", tmp_path / "no-such-folder")
+    assert "skipped" in lookup.run()

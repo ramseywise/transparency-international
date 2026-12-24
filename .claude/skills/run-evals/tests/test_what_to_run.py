@@ -81,3 +81,37 @@ def test_every_agent_with_cases_is_known_to_the_scorer():
     for agent, cases in w.CASES.items():
         assert agent in w.AGENTS
         assert all(w.CASE_AGENT.get(c, c) == agent for c in cases)
+
+
+def scored(tmp_path, **summary):
+    import json
+
+    (tmp_path / "run-record.json").write_text("{}")
+    if summary:
+        (tmp_path / "summary.json").write_text(json.dumps(summary))
+    return tmp_path
+
+
+def test_a_run_that_did_not_pass_is_not_saved_as_tested(tmp_path, monkeypatch):
+    import pytest
+
+    monkeypatch.setattr(w, "SAVED", tmp_path / "last-tested.json")
+    failed = {"citation-checker": {"passed": False}, "numbers-checker": {"passed": True}}
+    cases = [
+        ({}, "never scored"),
+        ({"all_passed": False, "run_record": "matches", "agents": failed}, "citation-checker"),
+        ({"all_passed": True, "run_record": "differs", "agents": {}}, "differs"),
+        ({"all_passed": True, "run_record": "missing", "agents": {}}, "missing"),
+    ]
+    for summary, word in cases:
+        with pytest.raises(SystemExit) as stop:
+            w.save(str(scored(tmp_path, **summary)))
+        assert word in str(stop.value) and "untested" in str(stop.value)
+        assert not w.SAVED.exists()
+        (tmp_path / "summary.json").unlink(missing_ok=True)
+
+
+def test_a_run_that_passed_is_saved(tmp_path, monkeypatch):
+    monkeypatch.setattr(w, "SAVED", tmp_path / "last-tested.json")
+    run = scored(tmp_path, all_passed=True, run_record="matches", agents={})
+    assert w.save(str(run)).exists()

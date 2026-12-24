@@ -10,6 +10,7 @@ not open are different things, and none of them is a negative finding):
   no_answer           the model refused or gave no JSON; nothing saved, the case runs again
   could_not_save      the record could not be written whole; nothing saved, the case runs again
   provider_error      anything else went wrong on the way (the API, the network); nothing saved
+  not_sent_ceiling    the run reached its spend ceiling first; nothing sent, the case runs again
   held                the key is on the held list and was not sent
   already_saved       the key has a record and was not sent again
   not_in_table        the key matches no case the caller knows
@@ -24,6 +25,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from ti.tools.web.llm import SpendCeiling
 from ti.tools.web.lookup import CLIENT, NoAnswer
 from ti.tools.web.pages import NOT_ON_PAGE, NOT_OPENED, ON_PAGE
 from ti.tools.web.records import CouldNotSave, saved
@@ -35,15 +37,18 @@ COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK = (
     "nothing_to_check",
 )
 NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR = "no_answer", "could_not_save", "provider_error"
+NOT_SENT_CEILING = "not_sent_ceiling"
 HELD, ALREADY_SAVED, NOT_IN_TABLE = "held", "already_saved", "not_in_table"
 SAVED_OUTCOMES = (COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK)
-FAILED_OUTCOMES = (NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR)
+FAILED_OUTCOMES = (NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR, NOT_SENT_CEILING)
 BY_CHECK = {ON_PAGE: COMPLETED, NOT_ON_PAGE: QUOTE_NOT_ON_PAGE, NOT_OPENED: PAGE_NOT_OPENED}
 
 
 def failure(error: Exception) -> str:
     if isinstance(error, NoAnswer):
         return NO_ANSWER
+    if isinstance(error, SpendCeiling):
+        return NOT_SENT_CEILING
     return COULD_NOT_SAVE if isinstance(error, CouldNotSave) else PROVIDER_ERROR
 
 

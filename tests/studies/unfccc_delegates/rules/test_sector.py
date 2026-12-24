@@ -107,6 +107,11 @@ def test_from_text_several_groups_is_unknown_not_a_pick():
     assert S.from_text([("a bakery", "u")]) is None
 
 
+def test_a_sugar_refinery_is_not_a_petroleum_refinery():
+    assert S.from_text([("operates a refinery in the port", "u")])["group"] == "C19"
+    assert S.from_text([("operates a sugar refinery in the port", "u")]) is None
+
+
 def test_sector_order_register_then_type_then_words():
     ev = {"activity": {"text": "operates a gas pipeline", "source_url": "u"}}
     reg = {"activite_principale": "19.20Z", "source_url": "r", "confidence": "high"}

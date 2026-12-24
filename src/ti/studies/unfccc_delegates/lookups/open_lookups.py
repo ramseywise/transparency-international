@@ -197,7 +197,7 @@ def main(argv: list[str]) -> None:
     elif argv[:1] == ["apply"]:
         queued = {r["key"] for r in json.loads(QUEUE.read_text())} if QUEUE.exists() else set()
         before = d.energy_category_proposed.copy()
-        d = apply(d, OP.load(OP.RECORDS), queued)
+        d = apply(d, OP.reviewed(OP.RECORDS), queued)
         moved = d[before != d.energy_category_proposed]
         print(moved.energy_category_proposed.value_counts().to_dict())
         d.drop(columns="key").to_csv(DELEGATES, index=False, encoding="utf-8-sig")

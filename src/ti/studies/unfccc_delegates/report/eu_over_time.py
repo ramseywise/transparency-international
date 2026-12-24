@@ -232,8 +232,13 @@ def apply_lookup(
     from ti.studies.unfccc_delegates.report import eu_cop30_lookup as LK
     from ti.studies.unfccc_delegates.report import eu_earlier_lookup as EL
 
+    held = OP.holds(OP.RECORDS)  # the study's one hold file covers the earlier-year folders too
     records = (
-        {**OP.load(OP.RECORDS), **OP.load(EL.RECORDS), **OP.load(LK.RECORDS)}
+        {
+            **OP.reviewed(OP.RECORDS, held),
+            **OP.reviewed(EL.RECORDS, held),
+            **OP.reviewed(LK.RECORDS, held),
+        }
         if records is None
         else records
     )

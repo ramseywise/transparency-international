@@ -94,6 +94,8 @@ def against_expert(records: list[dict], expert: pd.DataFrame) -> dict:
 
 
 def run() -> dict:
+    if not RECORDS.is_dir():  # an empty result would read as "no records were checked"
+        return {"skipped": "data/processed/one-pass/records is not here"}
     records = load()
     result = {"evidence": evidence(records)}
     if tables.ADMITTED.exists():

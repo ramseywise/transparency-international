@@ -7,12 +7,24 @@ on:
     branches: [main]
   pull_request:
 
+# The job reads the repository and nothing else: no write token, no secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      # Actions are pinned to a commit, so a moved tag cannot change what runs. Dependabot proposes updates.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - run: uv sync --group dev
       # The full rule set in pyproject.toml, and the formatter. Both were brought to zero on 2026-12-23.
       - run: uv run ruff check .
@@ -21,6 +33,17 @@ jobs:
       - run: uv run mypy
       # One check of the assistant's setup looks for the private data folders; it is left out here.
       - run: uv run pytest -q --deselect ".claude/skills/run-evals/tests/test_setup.py::test_paths_named_in_the_setup_exist"
+      # The evals that cost nothing (rules, look-up records, library search). Each one skips the part whose
+      # private data is not here; named one by one so that evals/results.md is not rewritten. The agent
+      # evals (/run-evals) call paid models and are run by hand; their scorer is tested above.
+      - run: uv run python -I evals/run.py lookup rules library
+      # Secrets in the files as they are now (the same scanner and version as the pre-commit check, pinned
+      # by digest). Earlier commits are not scanned: they hold saved web pages with other sites' keys.
+      - name: No secrets in the files
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055 \
+            dir /repo --redact --no-banner
       # The repository is public: fail if a file from the private folders was added by force.
       - name: No private data in git
         run: |

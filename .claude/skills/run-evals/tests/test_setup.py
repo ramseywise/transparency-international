@@ -210,6 +210,19 @@ def run_bash_hook(command: str) -> subprocess.CompletedProcess:
         "chmod 644 data/literature/unfccc-literature/raw/pdfs/a.pdf",
         "dd if=/dev/zero of=data/raw/x.bin",
         "ls data/raw && rm data/raw/y.csv",
+        "git rm data/raw/proceedings/manifest.csv",
+        "git rm -r --cached data/raw",
+        "git mv data/raw/a.xlsx data/processed/a.xlsx",
+        "git checkout -- data/raw/proceedings/manifest.csv",
+        "git clean -fdx data/raw",
+        "find data/raw -name '*.tmp' -delete",
+        "find data/literature/eia-literature/raw -type f -exec rm {} +",
+        "python3 -c \"import os; os.remove('data/raw/x.csv')\"",
+        "uv run python -I -c \"open('data/raw/x.csv', 'w').write('')\"",
+        "uv run python -I -c \"from pathlib import Path; Path('data/raw/x.csv').unlink()\"",
+        "bash -c 'rm data/raw/x.csv'",
+        "python3 - <<'EOF'\nimport shutil\nshutil.rmtree('data/raw/proceedings')\nEOF",
+        "echo 'unclosed quote > data/raw/x.csv",
     ],
 )
 def test_guard_blocks_shell_writes_to_raw_files(command):
@@ -236,6 +249,12 @@ def test_guard_blocks_shell_writes_to_raw_files(command):
         "rm data/processed/old.csv",
         "echo 'data/raw is never edited' > notes.txt",
         "uv run pytest -q tests/test_raw_unchanged.py",
+        "git status data/raw",
+        "git log --oneline -- data/raw/proceedings/manifest.csv",
+        "find data/raw -type f -name '*.xlsx'",
+        "uv run python -I -c \"import pandas as pd; print(pd.read_excel('data/raw/a.xlsx').shape)\"",
+        "bash -c 'ls data/raw'",
+        "echo 'unclosed quote",
     ],
 )
 def test_guard_lets_shell_reads_through(command):

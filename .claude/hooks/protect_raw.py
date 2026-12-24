@@ -8,8 +8,12 @@ New files and anything outside those folders are allowed.
 
 For Bash the check is best effort: a command is blocked only when it names a raw path
 and looks like a write to it (redirect into it, rm, mv, cp or install into it, sed -i,
-tee, truncate, dd of=, chmod that gives write permission). Reads pass. A shell command can
-still get round this; tests/test_raw_unchanged.py catches a changed file afterwards.
+tee, truncate, dd of=, chmod that gives write permission, git rm / mv / clean / restore /
+checkout, find with -delete or a removing -exec, and code handed to an interpreter
+(python -c, sh -c, a here-document) that names a raw path and writes or deletes). Reads
+pass. A command that cannot be parsed and names a raw path is blocked: it cannot be shown
+to be a read. A shell command can still get round this; tests/test_raw_unchanged.py catches
+a changed file afterwards.
 """
 import json
 import os
@@ -27,6 +31,17 @@ REDIRECTS = ("&>>", ">>", ">|", "&>", ">")  # longest first
 SEPARATORS = set(";&|()")
 REMOVERS = {"rm", "rmdir", "unlink", "truncate", "shred", "tee", "mv"}
 COPIERS = {"cp", "install", "rsync", "ln"}
+GIT_WRITERS = {"rm", "mv", "clean", "restore", "checkout", "stash"}
+SHELLS = {"sh", "bash", "zsh", "dash"}
+INTERPRETERS = {"python", "node", "ruby", "perl", "php"}
+ANYWHERE = re.compile(r"(?:data/raw|data/literature/[^/\s]+/raw|[^/\s]+-literature/raw|literature/raw)(?:/|\b)")
+# what code that changes a file looks like; open(..., "r") and read_csv are not here
+CODE_WRITES = re.compile(
+    r"unlink|\bremove\(|rmtree|\brename\(|\breplace\(|\.write|write_text|write_bytes|truncate|"
+    r"\bto_(?:csv|parquet|excel|json|pickle)\b|open\([^)]*,\s*['\"][wax+]|['\"][rwa]b?\+|shutil\.|"
+    r"os\.system|subprocess|\bchmod\b|writeFile|appendFile|rmSync|File\.(?:write|delete)"
+)
+UNREADABLE = "a raw path, in a command that could not be read,"
 
 
 def is_raw(token: str) -> bool:
@@ -74,9 +89,33 @@ def writes_raw(words: list[str]) -> str | None:
     if i >= len(words):
         return None
     cmd, args = os.path.basename(words[i]), words[i + 1:]
+    if cmd == "uv" and args[:1] == ["run"]:  # uv run [options] python -c ...
+        rest = [a for a in args[1:] if not a.startswith("-")]
+        if rest:
+            at = args.index(rest[0])
+            cmd, args = os.path.basename(rest[0]), args[at + 1:]
+    cmd = re.sub(r"^(python|pypy)[\d.]*$", "python", cmd)
+    # code given to a shell is checked as a command of its own; code given to another
+    # interpreter is blocked when it names a raw path and looks like a write
+    for flag, code in zip(args, args[1:], strict=False):
+        if cmd in SHELLS and re.fullmatch(r"-[a-z]*c", flag):
+            return check_bash(code)
+        if cmd in INTERPRETERS and flag in ("-c", "-e"):
+            found = ANYWHERE.search(code)
+            if found and CODE_WRITES.search(code):
+                return found.group(0)
     raw = [a for a in args if is_raw(a)]
     if not raw:
         return None
+    if cmd == "git":
+        sub = next((a for a in args if not a.startswith("-")), "")
+        return raw[0] if sub in GIT_WRITERS else None
+    if cmd == "find":
+        removes = "-delete" in args or any(
+            a in ("-exec", "-execdir", "-ok") and os.path.basename(b) in REMOVERS | {"sed", "perl"}
+            for a, b in zip(args, args[1:], strict=False)
+        )
+        return raw[0] if removes else None
     plain = [a for a in args if not a.startswith("-")]
     if cmd in REMOVERS:
         return raw[0]
@@ -98,10 +137,16 @@ def writes_raw(words: list[str]) -> str | None:
 
 
 def check_bash(command: str) -> str | None:
+    # code fed to an interpreter on standard input (python - <<EOF ... EOF)
+    if re.search(r"<<-?\s*['\"]?\w+", command) and CODE_WRITES.search(command):
+        found = ANYWHERE.search(command)
+        if found:
+            return found.group(0)
     try:
         parts = segments(command)
     except ValueError:
-        return None  # not parseable: let it through, the test is the backstop
+        # not parseable, so not shown to be a read: blocked if it names a raw path at all
+        return UNREADABLE if ANYWHERE.search(command) else None
     for words in parts:
         hit = writes_raw(words)
         if hit:

@@ -145,12 +145,35 @@ def plan(now: dict, base: dict | None, before_full_run: bool = False) -> dict:
     }
 
 
+def not_passed(folder: Path) -> str | None:
+    """Why this run cannot count as tested, or None when every case in it passed.
+
+    Read from the scorer's own summary.json, so a run that was never scored, or that was
+    scored against other agent files than its run record names, does not count either."""
+    summary = folder / "summary.json"
+    if not summary.exists():
+        return "it has no summary.json, so it was never scored"
+    try:
+        s = json.loads(summary.read_text())
+    except ValueError:
+        return "its summary.json cannot be read"
+    if s.get("run_record") != "matches":
+        return f"its run record is '{s.get('run_record')}', not 'matches'"
+    if not s.get("all_passed"):
+        failed = sorted(k for k, a in (s.get("agents") or {}).items() if a.get("passed") is False)
+        return "it did not pass" + (f" ({', '.join(failed)})" if failed else "")
+    return None
+
+
 def save(run: str) -> Path:
     import datetime as dt
 
     folder = ROOT / run if not Path(run).is_absolute() else Path(run)
     if not (folder / "run-record.json").exists():
         raise SystemExit(f"{run} has no run-record.json: save only a scored run.")
+    why = not_passed(folder)
+    if why:
+        raise SystemExit(f"{run} is not saved as the tested point: {why}. The change stays untested.")
     SAVED.write_text(json.dumps({"run": run, "saved": dt.date.today().isoformat()} | current(),
                                 indent=1) + "\n")
     return SAVED

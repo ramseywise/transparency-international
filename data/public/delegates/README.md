@@ -1,6 +1,6 @@
 # Delegates study: public tables
 
-Written 2026-12-23 by `src/ti/studies/unfccc_delegates/report/public_tables.py` (claude-fable-5-2). PROVISIONAL: not approved by the lead researcher, not checked by a second reader. Definitions: `docs/unfccc-delegates/decisions.md`, rows of 2026-12-23.
+Version 3, written 2026-12-24 by `src/ti/studies/unfccc_delegates/report/public_tables.py` (model: claude-fable-5-2). PROVISIONAL: not approved by the lead researcher, not checked by a second reader. Definitions: `docs/unfccc-delegates/decisions.md`, rows of 2026-12-23 and 2026-12-24.
 
 ## delegates_cop28.csv, delegates_cop29.csv, delegates_cop30.csv, delegates_cop31.csv
 
@@ -12,7 +12,7 @@ One row per person on the Parties and Party overflow sheets, each person once pe
 - `kind`, `kind_how`, `kind_confidence`: the kind of body, the method and the confidence.
 - `business_sector`, `sector_code`, `sector_name`, `sector_how`: for businesses. `NaN` = not a business, `null` = a business with no sector found.
 - `energy_category`, `energy_confidence`: fossil link (tier 1 or 2), renewables named only, no link found, proposed neither, or `open: not settled`.
-- A fossil link is shown only at confidence high. `open: not settled` covers everything not decided: no result yet, a result waiting for review, a draft. It says nothing about the organisation either way.
+- A fossil link is shown only at confidence high, and only once the lead researcher has approved this version of the tables (a row in the decision log). This version is not approved, so no fossil link is shown: each reads `open: not settled`. `open: not settled` covers everything not decided: no result yet, a result waiting for review or approval, a draft. It says nothing about the organisation either way.
 - COP28 to COP30: the values are those of the COP31 organisation with the same name (`match_how`). They were not checked again for that year, and an organisation can change. Blank = no match, so nothing is known; it does not mean no link.
 
 ## organisations.csv
@@ -22,7 +22,7 @@ One row per person on the Parties and Party overflow sheets, each person once pe
 - `entity`: a clean name for display. `entity_how` says what was changed; `organisation_as_identified` keeps the text it came from. `spellings`: every form found on the lists, separated by ` | `.
 - `kind_url`, `kind_quote`, `sector_url`, `fossil_url`, `fossil_quote`, `tier_url`, `tier_quote`: the pages and exact words on file. Several are separated by ` | `. Quotes were stored at look-up time.
 - `rows_disagree`: the organisation had several rows at COP31 that differ in these columns; all values are given.
-- 41 organisations carry a fossil link here. For `open: not settled` the sector and the fossil pages are left out.
+- 0 organisations carry a fossil link here. For `open: not settled` the sector, the fossil pages and the count of sources are left out.
 - `cop28_party` ... `cop31_other_sheets`: delegates matched to the organisation by name. `observer`: sheets for observer States, UN bodies, agencies, intergovernmental and non-governmental organisations. `other_sheets`: media, global climate action, host country guests, invitees, temporary passes.
 - Matching across years is possible for 4,780 organisations (`matched_across_years`). For the others those cells are blank: not matched, which is not the same as not there.
 - A 0 means no row matched the spellings on file. Another spelling would not be found.

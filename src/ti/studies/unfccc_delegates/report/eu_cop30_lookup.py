@@ -20,10 +20,10 @@ from pathlib import Path
 
 from ti.studies.unfccc_delegates.lookups import one_pass as OP
 from ti.studies.unfccc_delegates.report import earlier_years as EY
+from ti.tools.web import llm
 
 QUEUE = EY.OUT / "eu_cop30_search_queue.json"
 RECORDS = EY.OUT / "eu-cop30-records"
-MODEL = "claude-sonnet-5-5"
 CLIENT = "Claude Code, org-lookup helper"
 
 
@@ -43,12 +43,14 @@ def save(
     """Save each reply whose case is in the queue; a case not in the queue (or held) is never saved."""
     by = {r["key"]: r for r in q}
     codebook = codebook or OP.codebook_version()
+    # the replies come from org-lookup helpers, so the model recorded is the one that agent file pins
+    model = llm.agent_model("org-lookup")
     out = []
     for rep in replies:
         row = by.get(str(rep.get("case", "")).strip())
         if row:
             out.append(
-                OP.save(row, rep, MODEL, codebook, client, records=records, client_name=CLIENT)
+                OP.save(row, rep, model, codebook, client, records=records, client_name=CLIENT)
             )
     return out
 

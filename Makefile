@@ -7,9 +7,10 @@
 #   make test      every test
 #   make lock-raw  remove write permission from the raw files held now (data/raw, each library's raw/); new files can still be added
 #   make evals     how often the tools are right; writes evals/results.md; nothing is paid for
-#   make check     lint, then test: what GitHub runs on a proposed change
+#   make types     the type check GitHub runs (the files named in pyproject.toml)
+#   make check     lint, types, then test: what GitHub runs on a proposed change
 
-.PHONY: setup lint lint-all fix test lock-raw evals check
+.PHONY: setup lint lint-all fix types test lock-raw evals check
 
 setup:
 	uv sync --group dev
@@ -25,6 +26,9 @@ fix:
 	uv run ruff check . --fix
 	uv run ruff format .
 
+types:
+	uv run mypy
+
 test:
 	uv run pytest -q
 
@@ -34,4 +38,4 @@ lock-raw:
 evals:
 	uv run python -I evals/run.py
 
-check: lint test
+check: lint types test

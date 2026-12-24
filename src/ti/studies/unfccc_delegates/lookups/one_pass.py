@@ -69,6 +69,7 @@ from ti.studies.unfccc_delegates.lookups.records import (  # noqa: F401
     holds,
     load,
     resting_on,
+    reviewed,
     save,
     typed,
 )

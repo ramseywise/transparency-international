@@ -3,6 +3,13 @@ organisation table.
 
 A result whose quote is not on the page is kept in the record and never used. Nor is one held for a
 person's review (data/processed/one-pass/held_for_review.json: key -> "all" or "fossil").
+
+Which loader to use:
+  reviewed()  any code that reads a record's RESULT (kind, sector, fossil, renewable) into a table, a
+              count or a published file. A held record is dropped, a held fossil result reads "unknown".
+              `tests/studies/unfccc_delegates/lookups/test_holds.py` fails if a module reads results
+              through `load` or straight from the folder.
+  load()      only to ask which keys have a record, or to work on the records themselves.
 """
 
 from __future__ import annotations
@@ -105,19 +112,26 @@ def behind(column: str, value: str, working: Path | None = None, records: Path =
 
 
 def held_for_review(done: dict, held: dict) -> dict:
-    """Records a person has still to review: "all" drops the record, "fossil" only its fossil result."""
+    """Records a person has still to review: "all" drops the record, "fossil" only its fossil result.
+    A hold this code does not know drops the record: an unreadable hold is not a release."""
     return {
         k: {**r, "fossil": "unknown"} if held.get(k) == "fossil" else r
         for k, r in done.items()
-        if held.get(k) != "all"
+        if held.get(k, "fossil") == "fossil"
     }
+
+
+def reviewed(records: Path = RECORDS, held: dict | None = None) -> dict:
+    """The records of one folder as any result-reading code may see them: without what a person has
+    still to review. `held` defaults to the hold file beside the folder; a folder kept elsewhere (the
+    second look-ups, the earlier-year records) is read with the main file by passing `holds()`."""
+    return held_for_review(load(records), holds(records) if held is None else held)
 
 
 def columns(orgs: pd.DataFrame, records: Path = RECORDS) -> pd.DataFrame:
     """COLS on the organisation table: blank except where a record's quote is on its page."""
     orgs = orgs.assign(**{c: "" for c in COLS})
-    done = {k: r for k, r in load(records).items() if r.get("check") == ON_PAGE}
-    done = held_for_review(done, holds(records))
+    done = {k: r for k, r in reviewed(records).items() if r.get("check") == ON_PAGE}
     if not done:
         return orgs
     for i, d, o in zip(orgs.index, orgs["delegation"], orgs["organisation"], strict=False):

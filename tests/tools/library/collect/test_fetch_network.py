@@ -264,7 +264,7 @@ def test_redirect_followed_and_final_url_recorded(make, tmp_path):
 def test_redirect_loop_is_a_logged_failure(make):
     site = Site({"/a": httpx.Response(302, headers={"location": "/a"})})
     rec = make(site).fetch("https://example.org/a", "loop")
-    assert not rec.ok and rec.note.startswith("request failed")
+    assert not rec.ok and rec.note == "too many redirects"
 
 
 def test_already_downloaded_is_not_fetched_again(make):
@@ -445,3 +445,64 @@ def test_a_duplicate_record_is_never_itself_treated_as_the_held_copy(make):
     f.fetch("https://example.org/a", "a")
     f.fetch("https://www.example.org/a", "b")
     assert f.fetch("https://example.org/a/", "c").duplicate_of == "a"
+
+
+# ---- only public addresses, on every step of a redirect ----
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1/admin",
+        "http://localhost:8080/",
+        "http://169.254.169.254/latest/meta-data/",
+        "http://10.0.0.5/report.pdf",
+        "http://printer.local/",
+    ],
+)
+def test_a_local_or_private_address_is_never_requested(make, url):
+    site = Site()
+    rec = make(site).fetch(url, "x")
+    assert not rec.ok and rec.note == "not a public web address"
+    assert site.requests == []  # not the page, and not its robots.txt
+
+
+def test_a_name_that_resolves_to_a_private_machine_is_never_requested(make, monkeypatch):
+    from ti.tools.web import pages
+
+    monkeypatch.setattr(pages, "RESOLVE", lambda host, port: [(2, 1, 6, "", ("10.0.0.5", 0))])
+    site = Site()
+    rec = make(site).fetch("https://intranet.example.org/a", "x")
+    assert not rec.ok and rec.note == "not a public web address"
+    assert site.requests == []
+
+
+def test_a_redirect_to_a_private_address_is_not_followed(make):
+    def handler(request):
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        if request.url.host == "example.org":
+            return httpx.Response(302, headers={"location": "http://169.254.169.254/secret"})
+        raise AssertionError(f"requested {request.url}")
+
+    rec = make(handler).fetch("https://example.org/a", "x")
+    assert not rec.ok and rec.note == "redirected to a non-public address"
+
+
+def test_a_file_over_the_limit_is_dropped_while_it_is_read(make, monkeypatch):
+    monkeypatch.setattr(fetch_mod, "MAX_BYTES", 1000)
+    read = []
+
+    def body():
+        for _ in range(100):
+            read.append(1)
+            yield b"x" * 500
+
+    def handler(request):
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(200, content=body(), headers={"content-type": "application/pdf"})
+
+    rec = make(handler).fetch("https://example.org/big.pdf", "x")
+    assert not rec.ok and rec.note == "file larger than 60 MB"
+    assert len(read) < 10  # stopped at the limit, not after the whole file

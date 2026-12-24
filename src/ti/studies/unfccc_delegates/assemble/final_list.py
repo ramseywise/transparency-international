@@ -154,10 +154,21 @@ def proposed(energy: str, energy9: str, sector: str) -> str:
     return "open: still unknown"
 
 
+PROVISIONAL_SCRIPT = Path("outputs/paper/figures_v18.py")
+
+
 def load_provisional() -> pd.DataFrame:
+    if not PROVISIONAL_SCRIPT.exists():
+        # The script was retired with draft v18 and was never in the repository, so this stage cannot be
+        # run again from a fresh copy. What it wrote (data/processed/delegates_working.csv) is the input of
+        # every later stage and is kept; rebuilding it needs the script restored or this step rewritten.
+        raise SystemExit(
+            f"final_list cannot run: it reads the provisional labels from {PROVISIONAL_SCRIPT}, which was "
+            "retired with draft v18 and is not in this workspace. Nothing was written."
+        )
     sys.argv = ["x"]
     with contextlib.redirect_stdout(io.StringIO()):
-        d = runpy.run_path("outputs/paper/figures_v18.py")["d"]
+        d = runpy.run_path(str(PROVISIONAL_SCRIPT))["d"]
     dp = pd.read_parquet(tables.CLEANED)
     dp["badge"] = dp.badge_type.replace({"Party overflow": "overflow"})
     d = d.merge(

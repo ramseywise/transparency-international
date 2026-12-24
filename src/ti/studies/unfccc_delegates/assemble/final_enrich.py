@@ -1081,7 +1081,7 @@ def main() -> None:
         OUT / "new_organisations_rules.csv", dtype=str, encoding="utf-8-sig"
     ).fillna("")
     rules = rules.set_index("key").to_dict("index")
-    recs = OP.load(OP.RECORDS)
+    recs = OP.reviewed(OP.RECORDS)
     keys = pd.Series(
         [
             OP.key(a, o)

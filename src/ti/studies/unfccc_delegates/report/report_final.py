@@ -137,6 +137,10 @@ ROUTES = [R_RULE, R_WEB, R_FOSSIL, R_TRIED, R_RULE_NONE, R_NONE]
 DECLARED = 0.80
 DECL_HI, DECL_LO = "mostly declared", "less declared"
 PATTERNS = ["High public office", "High civil society", "High business"]
+# A delegation with no delegate of an identified kind has no shares to compare. It is not "High public
+# office": that would turn "not known" into a finding (rules 3 and 4). No COP31 delegation is in this case
+# (0 of 194, data/tables/by_delegation.csv, 2026-12-24); the label is here for a group or a year that has one.
+NO_PATTERN = "Not known: no delegate identified"
 TIE_Y, TIE_N = "fossil tie", "no fossil tie"
 FOS_L, NOLINK = "fossil link (any tier)", "no fossil link"
 C4 = [FOS_L, REN_L, NOLINK, OPEN_L]
@@ -627,15 +631,21 @@ def fossil_tie_class(t):
     return out.where(t.business > 0, NO_BIZ)
 
 
+def pattern_of(bs, cs, identified):
+    """The delegation pattern from the business and civil society shares of identified delegates."""
+    known = np.where(
+        bs > HIGH, "High business", np.where(cs > HIGH, "High civil society", "High public office")
+    )
+    return np.where(np.asarray(identified) > 0, known, NO_PATTERN)
+
+
 def by_delegation(d):
     t = pd.crosstab(d.delegation, d.k6).reindex(columns=K6, fill_value=0)
     t["delegates"] = t.sum(axis=1)
     t["identified"] = t[K6[:4]].sum(axis=1)
     ida = t.identified.where(t.identified > 0)
     bs, cs = (t["business"] / ida).fillna(0), (t["civil society"] / ida).fillna(0)
-    t["pattern"] = np.where(
-        bs > HIGH, "High business", np.where(cs > HIGH, "High civil society", "High public office")
-    )
+    t["pattern"] = pattern_of(bs, cs, t.identified)
     t["business_share_of_identified"] = (100 * bs).round(1)
     t["civil_share_of_identified"] = (100 * cs).round(1)
 

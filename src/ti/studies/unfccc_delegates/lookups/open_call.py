@@ -34,7 +34,9 @@ SETTLED = (R.TWICE_SETTLED, R.FIRST_SETTLED)
 
 
 def records() -> tuple[dict, dict]:
-    """(first, second) look-up records by key, read as ti.studies.unfccc_delegates.lookups.open_business_remaining reads them."""
+    """(first, second) look-up records by key, read as ti.studies.unfccc_delegates.lookups.open_business_remaining
+    reads them, less what a person has still to review (held_for_review.json)."""
+    held = P.holds(P.RECORDS)  # one hold file for every record folder of the study
     second = {}
     for folder in R.SECOND:
         second.update(R.load(P.DIR / folder))
@@ -44,7 +46,7 @@ def records() -> tuple[dict, dict]:
             second[k] = r
         else:
             first[k] = {**r, "owed": True}
-    return first, second
+    return P.held_for_review(first, held), P.held_for_review(second, held)
 
 
 def apply(d: pd.DataFrame, first: dict, second: dict, held: set[str]) -> pd.DataFrame:

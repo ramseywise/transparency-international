@@ -25,6 +25,7 @@ Run from the workspace root:
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import sys
@@ -370,7 +371,7 @@ def main() -> int:
     orgs = ngo.drop_duplicates("Nominated by")
     any_bank = (merged["bank_in_home_org"] != "") | (merged["bank_in_nominator"] != "")
     stats = {
-        "made": "2026-11-25, Claude Code, claude-fable-5-2 (code only; no model reads the data)",
+        "made": f"{dt.date.today().isoformat()}, by code only: no model reads the data",
         "badges_all_sheets": len(merged),
         "ngo_sheet_badges": len(ngo),
         "ngo_sheet_nominating_organisations": len(orgs),

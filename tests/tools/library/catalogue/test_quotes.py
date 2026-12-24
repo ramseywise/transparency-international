@@ -97,6 +97,19 @@ def test_ellipsis_is_checked_piece_by_piece():
     assert _check("Fossil fuel interests … lobbyists and organisations", 1) == "not_found"
 
 
+def test_the_pieces_of_a_quote_must_be_in_the_order_given():
+    # both pieces are on page 1, but the source has them the other way round
+    assert _check("people and organisations ... Fossil fuel interests", 1) == "not_found"
+    # a piece cannot be used twice
+    assert _check("Fossil fuel interests ... Fossil fuel interests", 1) == "not_found"
+
+
+def test_a_quote_too_short_to_prove_anything_is_not_ok():
+    assert _check("Badge", 1) == "too_short"
+    assert _check("Fossil ... are", 1) == "too_short"
+    assert _check("A closing remark.", 3) == "ok"
+
+
 def test_curly_and_straight_quotes_match():
     assert _check('Undue influence is "not defined" - anywhere', 2) == "ok"
 
@@ -107,7 +120,7 @@ def test_table_cells_count_as_page_text():
 
 def test_web_page_has_no_page_check():
     assert _check("Every line was checked by hand", "para 1", WEB) == "ok"
-    assert _check("A web page", None, WEB) == "ok"
+    assert _check("A web page About badges", None, WEB) == "ok"
     assert _check("Every line was checked by machine", None, WEB) == "not_found"
 
 

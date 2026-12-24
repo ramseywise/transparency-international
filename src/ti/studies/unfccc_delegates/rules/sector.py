@@ -239,7 +239,8 @@ WORDS = (
     ),
     (
         "C19",
-        r"\brefiner(y|ies)\b|oil refining|raffinerie|raffineria|refinería"
+        # a sugar refinery is not a petroleum refinery: the same guard as the "oil" fuel rule below
+        r"(?<!sugar )\brefiner(y|ies)\b|oil refining|raffinerie|raffineria|refinería"
         r"|refin(es|ing) (crude|petroleum)|petroleum products (company|producer|marketer)"
         r"|refinaria|нефтепереработ"
         r"|石油炼制|炼油",

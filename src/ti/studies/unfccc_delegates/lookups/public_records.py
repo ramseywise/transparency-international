@@ -187,12 +187,20 @@ def run(
     out: Path = OUT,
     withheld: Path = WITHHELD,
 ) -> dict:
+    from ti.studies.unfccc_delegates.lookups import records as REC
+
     names = load_names(delegates)
     keys = held_keys(held)
+    waiting = REC.holds(records)  # held for a person's review: not published until released
     kept, flagged = [], []
     for f in sorted(records.glob("*.json")):
         record = json.loads(f.read_text(encoding="utf-8"))
-        why = review(record, names, keys)
+        # Any hold keeps the whole record out: with only the fossil result held, the page and quote
+        # would still say what the held result was.
+        if waiting.get(record.get("key", f.stem), ""):
+            why: tuple[str, list[str]] | None = ("held for a person's review", [])
+        else:
+            why = review(record, names, keys)
         if why:
             flagged.append(
                 {"key": record.get("key", f.stem), "reason": why[0], "fields": " ".join(why[1])}

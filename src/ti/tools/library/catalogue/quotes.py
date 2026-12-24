@@ -9,6 +9,11 @@ Results per quote:
   ok            found, and on the page the record gives (PDF) or anywhere (web page)
   wrong_page    found, but on a different page from the one given
   not_found     not in the source text
+  too_short     fewer than MIN_CHARS characters of wording, which would be found in
+                almost any text and so proves nothing
+
+The pieces of a quote with an ellipsis must be in the source in the order the quote
+gives them: the same pieces in another order are a different sentence.
 """
 
 from __future__ import annotations
@@ -20,6 +25,8 @@ from pathlib import Path
 
 from ti.tools.library import paths
 
+MIN_CHARS = 15
+RESULTS = ("ok", "wrong_page", "not_found", "too_short")
 QUOTE_FIELDS = ("definitions", "proxies", "findings", "limitations")
 _ELLIPSIS = re.compile(r"\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\(\s*(?:\.\.\.|…)\s*\)|\.\.\.|…)\s*")
 _TRANSLATE = str.maketrans(
@@ -98,10 +105,23 @@ def _page_number(page) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def in_order(segs: list[str], text: str) -> bool:
+    """Every piece is in the text, each one after the end of the piece before it."""
+    at = 0
+    for s in segs:
+        found = text.find(s, at)
+        if found < 0:
+            return False
+        at = found + len(s)
+    return True
+
+
 def check_quote(quote: str, page, whole: str, pages: dict) -> str:
     segs = _segments(quote)
-    if not segs or not all(s in whole for s in segs):
+    if not segs or not in_order(segs, whole):
         return "not_found"
+    if sum(len(s) for s in segs) < MIN_CHARS:
+        return "too_short"
     n = _page_number(page)
     if pages and n is not None:
         # a quote may run over a page break, so the next page counts as well
@@ -109,8 +129,9 @@ def check_quote(quote: str, page, whole: str, pages: dict) -> str:
             pages.get(n, ("", "")),
             pages.get(n + 1, ("", "")),
         )
+        # running text first and tables after, the order source_text joins them in
         here = " ".join((text, next_text, tables, next_tables))
-        if not all(s in here for s in segs):
+        if not in_order(segs, here):
             return "wrong_page"
     return "ok"
 
@@ -153,7 +174,7 @@ def check_all(root: Path | str = "literature", ids: list[str] | None = None) -> 
             problems.append({"id": path.stem, "problem": "no extracted text to check against"})
             continue
         results += check_record(record | {"id": path.stem}, json.loads(text.read_text()))
-    tally = {k: sum(r["result"] == k for r in results) for k in ("ok", "wrong_page", "not_found")}
+    tally = {k: sum(r["result"] == k for r in results) for k in RESULTS}
     return {
         "records": len({r["id"] for r in results}),
         "quotes": len(results),

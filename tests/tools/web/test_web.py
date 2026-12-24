@@ -129,3 +129,6 @@ def test_a_quote_counts_only_if_it_is_on_the_page():
     assert pages.quote_on_page("The Group is active in coal mining", text)
     assert not pages.quote_on_page("The Group is active in solar", text)
     assert not pages.quote_on_page("", text)
+    # a word or a name is on the page, and is no evidence of anything
+    assert not pages.quote_on_page("coal", text)
+    assert not pages.quote_on_page("The Group is", text)

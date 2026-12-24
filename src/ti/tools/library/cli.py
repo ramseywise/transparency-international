@@ -435,7 +435,8 @@ def cmd_check_quotes(a) -> None:
         return
     print(
         f"{res['quotes']} quotes in {res['records']} records: {res['ok']} found, "
-        f"{res['wrong_page']} on a different page, {res['not_found']} not found."
+        f"{res['wrong_page']} on a different page, {res['not_found']} not found, "
+        f"{res['too_short']} too short to check."
     )
     for p in res["problems"]:
         print(f"  PROBLEM {p['id']}: {p['problem']}")

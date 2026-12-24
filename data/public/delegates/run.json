@@ -1,9 +1,10 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "client": "Claude Code",
  "model": "claude-fable-5-2",
  "provisional": true,
- "version": 2,
+ "version": 3,
+ "fossil_links_approved": false,
  "codebook_at_reference_build": [
   "0.26"
  ],
@@ -19,6 +20,6 @@
   "held key": 76,
   "contains a delegate's name": 11
  },
- "organisations_with_a_fossil_link_shown": 41,
- "organisations_open_not_settled": 962
+ "organisations_with_a_fossil_link_shown": 0,
+ "organisations_open_not_settled": 1003
 }
