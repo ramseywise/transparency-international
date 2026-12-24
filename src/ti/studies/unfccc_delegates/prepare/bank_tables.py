@@ -45,8 +45,10 @@ FIELDS = (
 def parse_number(cell: str | None) -> float | None:
     """Turn a table cell into a number, or None where the source prints "-" (no value).
 
-    The PDF stores the decimal point and the minus sign on a second line of the cell:
-    "$3 6\\n." is $3.6, "$1 0 B\\n- ." is -$1.0 B, "12%\\n-" is -12%, "103%" is 103%.
+    Two forms are read, since the PDF reader has returned both. Newer versions (PyMuPDF
+    2.3) give the cell as printed: "$3.6", "-$1.0 B", "-12%". Older ones (2.1) gave the
+    decimal point and the minus sign on a second line: "$3 6\\n." is $3.6,
+    "$1 0 B\\n- ." is -$1.0 B, "12%\\n-" is -12%.
     """
     if cell is None:
         return None
@@ -58,11 +60,14 @@ def parse_number(cell: str | None) -> float | None:
         main, n = re.subn(r"(\d) (\d)", r"\1.\2", main, count=1)
         if n != 1:
             raise ValueError(f"decimal point with no place to put it: {cell!r}")
+    negative = "-" in marks
+    if main.startswith("-"):
+        negative, main = True, main[1:]
     digits = re.sub(r"[$+%B, ]", "", main)
     if not re.fullmatch(r"\d+(\.\d+)?", digits):
         raise ValueError(f"not a number: {cell!r}")
     value = float(digits)
-    return -value if "-" in marks else value
+    return -value if negative else value
 
 
 def clean_name(cell: str) -> str:
