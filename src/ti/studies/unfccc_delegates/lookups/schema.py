@@ -37,6 +37,65 @@ COLS = (
 )
 HOLD_ALL, HOLD_FOSSIL = "all", "fossil"
 NOT_DECIDED = "not decided"
+_TEXT = {"type": "string"}
+# A look-up record as stored (ti.tools.schemas checks it before it is written, and a test checks every
+# record on file). The labels are the codebook's; `kind` and `sector` stay open text because the codebook's
+# lists are not frozen. The fields after `expert_checked` are optional: the last five were written by the
+# second look-ups of December 2026 and are kept so that those records still read.
+RECORD = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "One look-up record",
+    "type": "object",
+    "required": [
+        "key",
+        "delegation",
+        "organisation",
+        "identified",
+        "kind",
+        "sector",
+        "fossil",
+        "renewable",
+        "url",
+        "quote",
+        "note",
+        "check",
+        "model",
+        "client",
+        "codebook_version",
+        "date",
+        "expert_checked",
+    ],
+    "properties": {
+        "key": {"type": "string", "minLength": 1},
+        "delegation": _TEXT,
+        "organisation": _TEXT,
+        "identified": {"enum": ["yes", "no"]},
+        "kind": _TEXT,
+        "sector": _TEXT,
+        "fossil": {"enum": list(FOSSIL)},
+        "renewable": {"enum": list(RENEWABLE)},
+        "url": _TEXT,
+        "quote": _TEXT,
+        "note": _TEXT,
+        "check": {"enum": list(CHECKS)},
+        "model": {"type": "string", "minLength": 1},
+        "client": {"type": "string", "minLength": 1},
+        "codebook_version": {"type": "string", "minLength": 1},
+        "date": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"},
+        "expert_checked": _TEXT,
+        # how the call was made, for a result that came through the API (ti.tools.web.llm)
+        "trace": _TEXT,
+        "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        # what on the cited page reads as an instruction to a model (ti.tools.web.untrusted)
+        "page_flags": {"type": "array", "items": _TEXT, "minItems": 1},
+        "department_sent": _TEXT,
+        "first_lookup": {"type": "object"},
+        "first_sector_sent": _TEXT,
+        "group_sent": _TEXT,
+        "lookup": _TEXT,
+    },
+    "additionalProperties": False,
+}
 
 
 def clean(reply: dict) -> dict:

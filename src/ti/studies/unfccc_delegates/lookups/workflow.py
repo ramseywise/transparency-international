@@ -19,6 +19,9 @@ from ti.tools.web import lookup as web
 from ti.tools.web import runs
 
 RUNS = ROOT / "data" / "processed" / "lookup_runs.jsonl"
+# One file per API call: the request and every response, to read or replay (ti.tools.web.llm). They hold
+# organisation names and what the model was given, and are never published.
+TRACES = ROOT / "data" / "processed" / "one-pass" / "traces"
 AGENT = ROOT / ".claude" / "agents" / "org-lookup.md"
 
 
@@ -35,7 +38,14 @@ def case_prompt(row: dict) -> str:
 
 def lookup(row: dict, api, usage, model: str, system: str) -> dict:
     """One look-up through the API; NoAnswer on a refusal or a reply without JSON (rule 4)."""
-    return web.ask(case_prompt(row), api, usage, model, system)
+    return web.ask(case_prompt(row), api, usage, model, system, trace=row["key"])
+
+
+def prompt_version(system: str) -> str:
+    """The checksum of the prompt a run sends: the org-lookup text and the search tools."""
+    from ti.tools.web import llm
+
+    return llm.prompt_sha256(llm.cached_system(system), web.API_TOOLS)
 
 
 def plan(
@@ -85,19 +95,37 @@ def run(
     workers: int = 4,
 ) -> list[dict]:
     """Look up, check and save each row. Held keys are refused here too, whatever the caller sent."""
+    from ti.tools.web import llm
+
     system = system_prompt()
+    more = {"prompt_sha256": prompt_version(system)}
 
     def one(row):
         reply = lookup(row, api, usage, model, system)
-        return save(row, reply, model, codebook, http, records, cache, client_name=web.CLIENT)
+        made = dict(more)
+        if getattr(usage, "trace_dir", None) is not None:
+            made["trace"] = llm.trace_name(row["key"])
+        return save(
+            row, reply, model, codebook, http, records, cache, client_name=web.CLIENT, more=made
+        )
 
     return runs.run_all(rows, one, records, held_keys() if held is None else held, workers)
 
 
 def manifest(
-    command: str, model: str, codebook: str, p: dict, results: list[dict], usage: dict, date: str
+    command: str,
+    model: str,
+    codebook: str,
+    p: dict,
+    results: list[dict],
+    usage: dict,
+    date: str,
+    traces: Path | None = None,
 ) -> dict:
-    return runs.manifest(command, model, codebook, p, results, usage, date, ROOT)
+    more = {"prompt_sha256": prompt_version(system_prompt())}
+    if traces is not None:
+        more["traces"] = traces.relative_to(ROOT).as_posix() if traces.is_relative_to(ROOT) else ""
+    return runs.manifest(command, model, codebook, p, results, usage, date, ROOT, more)
 
 
 def codebook_version() -> str:

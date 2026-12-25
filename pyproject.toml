@@ -21,6 +21,7 @@ dependencies = [
     "mcp>=2.3.0",
     "anthropic>=2.13.0",
     "scipy>=1.18.1",
+    "jsonschema>=4.23",
 ]
 
 [dependency-groups]

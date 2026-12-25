@@ -26,6 +26,7 @@ import pandas as pd
 
 from ti.tools.library import paths
 from ti.tools.library.search import embedding, fusion, keyword, store
+from ti.tools.library.search import rerank as rerank_stage
 from ti.tools.library.search.embedding import EMBED_MODEL
 from ti.tools.library.search.passages import MAX_WORDS, MIN_WORDS, passages
 from ti.tools.library.search.store import half_published
@@ -151,13 +152,28 @@ def scored(query: str, root: Path | str = "literature") -> pd.DataFrame:
     return df
 
 
+def _rerank(query: str, texts: list[str]) -> list[float]:
+    return rerank_stage.scores(query, texts)
+
+
 def search(
-    query: str, root: Path | str = "literature", k: int = 8, source: str | None = None
+    query: str,
+    root: Path | str = "literature",
+    k: int = 8,
+    source: str | None = None,
+    rerank: bool = False,
 ) -> list[dict]:
+    """The first `k` passages by fused score. With `rerank`, the first rerank.POOL of them are read
+    again by a cross-encoder and put in its order (rerank.py says what that gains and costs)."""
     df = scored(query, root)
     if source:
         df = df[df["source_id"] == source]
-    top = df.sort_values("score", ascending=False).head(k)
+    top = df.sort_values("score", ascending=False)
+    if rerank and len(top):
+        top = top.head(max(k, rerank_stage.POOL)).copy()
+        top["rerank"] = _rerank(query, top["text"].tolist())
+        top = top.sort_values("rerank", ascending=False, kind="stable")
+    top = top.head(k)
     hits = top[["source_id", "loc", "section", "text", "keyword", "meaning"]].to_dict("records")
     for h in hits:
         if not isinstance(h["section"], str):

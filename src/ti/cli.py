@@ -69,6 +69,7 @@ STAGES = (
             "data/processed/one-pass/records",
             "data/processed/pages",
             "data/processed/lookup_runs.jsonl",
+            "data/processed/one-pass/traces",
         ),
         network=True,
         sends=True,
@@ -124,6 +125,13 @@ STAGES = (
         ("data/tables/manifest.json",),
         (),
         args=("verify",),
+    ),
+    Stage(
+        "release",
+        "ti.studies.unfccc_delegates.report.release",
+        "the nine inputs behind one report version: write, show, verify, rebuild, audit (rule 11)",
+        ("data/tables/manifest.json",),
+        ("data/releases/unfccc-delegates",),
     ),
     Stage(
         "proceedings",

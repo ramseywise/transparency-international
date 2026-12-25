@@ -227,7 +227,7 @@ def cmd_index(a) -> None:
 def cmd_search(a) -> None:
     from ti.tools.library.search import index
 
-    hits = index.search(a.query, a.root, a.k, a.source)
+    hits = index.search(a.query, a.root, a.k, a.source, rerank=a.rerank)
     if a.json:
         print(json.dumps(hits, ensure_ascii=False, indent=1, default=float))
         return
@@ -555,6 +555,11 @@ def main(argv=None) -> None:
     s.add_argument("-k", type=int, default=8)
     s.add_argument("--source")
     s.add_argument("--json", action="store_true")
+    s.add_argument(
+        "--rerank",
+        action="store_true",
+        help="re-order the first 30 results with a cross-encoder (one library; slower; search/rerank.py)",
+    )
     s.set_defaults(fn=cmd_search)
 
     s = sub.add_parser(

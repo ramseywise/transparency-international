@@ -105,6 +105,7 @@ HIT_KEYS = {
     "location",
     "section",
     "text",
+    "instruction_like",
     "rank",
     "scores",
     "has_reading_record",

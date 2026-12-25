@@ -51,6 +51,10 @@ data/public/*
 !data/public/delegates/
 !data/public/literature/
 
+# The release record of each published report version: checksums, commits and counts that point to what the
+# report was built from. No names of people or organisations (ti.tools.release).
+!data/releases/
+
 # Not yet: data/public/lookups/. The look-up records there mix findings of every confidence level;
 # only the high-confidence ones are cleared (decisions.md, 2026-12-23).
 

@@ -285,3 +285,28 @@ def test_build_that_stops_between_the_two_moves_is_refused_by_search(root, monke
         and meta["embedding_dimensions"] == 3
     )
     assert json.loads((root / paths.INDEX_META).read_text())["passage_words"] == [60, 220]
+
+
+def test_reranking_reorders_the_first_results_and_is_off_by_default(root, monkeypatch):
+    from ti.tools.library.search import index
+
+    build(root, embed=False)
+    asked = []
+
+    def fake(query, texts):
+        asked.append((query, len(texts)))
+        return [1.0 if "Football results" in t else 0.0 for t in texts]
+
+    monkeypatch.setattr(index, "_rerank", fake)
+    plain = index.search("climate", root, 2)
+    assert asked == []  # off unless asked for: the frozen search check runs without it
+    again = index.search("climate", root, 2, rerank=True)
+    assert asked == [("climate", 2)]
+    assert "Football results" in again[0]["text"] and again[0] != plain[0]
+    assert {h["text"] for h in again} == {h["text"] for h in plain} and again[0].keys() == plain[
+        0
+    ].keys()
+    assert (
+        index.search("climate", root, 1, rerank=True)[0]["text"] == again[0]["text"]
+    )  # read past k, then cut
+    assert index.search("climate", root, 2, source="no-such", rerank=True) == []

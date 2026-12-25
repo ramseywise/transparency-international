@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from ti.tools import schemas
 from ti.tools.library import paths
 from ti.tools.library.collect.fetch import match_key, redact_url, tidy_url
 
@@ -122,6 +123,14 @@ class Ledger:
         return row
 
     def save(self) -> None:
+        """Write the ledger, whole. A row that does not match the ledger schema
+        (ti.tools.schemas.LEDGER_ROW) stops the save and nothing is written."""
+        for r in self.rows:
+            if faults := schemas.errors(r, schemas.LEDGER_ROW):
+                raise schemas.Invalid(
+                    f"ledger row {r.get('id')!r} does not match its schema: "
+                    + "; ".join(faults[:6])
+                )
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".jsonl.tmp")
         tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in self.rows))

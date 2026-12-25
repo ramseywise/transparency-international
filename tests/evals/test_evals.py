@@ -117,3 +117,67 @@ def test_library_summary_has_intervals_and_slices_with_n():
 def test_lookup_eval_says_so_when_the_records_are_not_here(tmp_path, monkeypatch):
     monkeypatch.setattr(lookup, "RECORDS", tmp_path / "no-such-folder")
     assert "skipped" in lookup.run()
+
+
+def test_trials_give_the_spread_between_runs_of_the_same_cases():
+    def run(kind_b, model):
+        return [
+            {
+                **rec("a", "A", kind=lookup.CIVIL, fossil="tier_1", check="quote on page"),
+                "model": model,
+            },
+            {**rec("b", "B", kind=kind_b), "model": model},
+        ]
+
+    runs = {
+        "t1": run(lookup.CIVIL, "m-1"),
+        "t2": run(lookup.BUSINESS, "m-1"),
+        "t3": run(lookup.CIVIL, "m-2"),
+    }
+    runs["t3"].append(rec("only-here", "C"))  # not in every trial: left out
+    expert = pd.DataFrame(
+        {"key": ["a", "b"], "kind": [lookup.CIVIL] * 2, "fossil": ["tier_1", None]}
+    )
+    r = lookup.trials(runs, expert)
+    assert (r["trials"], r["cases_in_every_trial"]) == (3, 2)
+    assert r["same_answer"] == {"kind": 1, "fossil": 2, "both": 1, "quote_check": 2}
+    assert r["models"]["t3"] == ["m-2", "none"] and r["models"]["t1"] == ["m-1"]
+    k = r["accuracy"]["kind"]
+    assert k["per_trial"] == {"t1": "2/2", "t2": "1/2", "t3": "2/2"}
+    assert (k["lowest"], k["highest"], k["mean"]) == (0.5, 1.0, 0.8333) and k["sd"] > 0
+    assert "accuracy" not in lookup.trials(runs)  # without an expert only stability is given
+
+
+def test_one_trial_has_no_spread_and_says_so(tmp_path):
+    assert "skipped" in lookup.trials({"t1": [rec("a", "A")]})
+    assert "skipped" in lookup.trials({"t1": [rec("a", "A")], "t2": [rec("b", "B")]})
+    assert lookup.load_trials(tmp_path / "none") == {}
+    for name, sub in (("t1", ""), ("t2", "records")):
+        d = tmp_path / name / sub
+        d.mkdir(parents=True)
+        (d / "a.json").write_text('{"key": "a", "organisation": "A"}')
+    assert sorted(lookup.load_trials(tmp_path)) == ["t1", "t2"]
+
+
+def test_expert_score_is_given_in_slices_with_small_groups_together():
+    records = [
+        {**rec(f"k{i}", "O", kind=lookup.CIVIL), "delegation": "X" if i < 5 else "Y", "model": "m"}
+        for i in range(6)
+    ]
+    expert = pd.DataFrame(
+        {
+            "key": [f"k{i}" for i in range(6)] + ["absent"],
+            "kind": [lookup.CIVIL] * 5 + [lookup.BUSINESS] * 2,
+            "fossil": [None] * 7,
+        }
+    )
+    s = lookup.expert_slices(records, expert)
+    assert set(s) == {"by_kind", "by_delegation", "by_model"}
+    assert (
+        s["by_delegation"]["X"]["kind"]["checked"] == 5
+        and s["by_delegation"]["other"]["kind"]["agree"] == 0
+    )
+    assert (
+        s["by_kind"][lookup.CIVIL]["kind"]["agree"] == 5
+        and s["by_model"]["m"]["kind"]["checked"] == 6
+    )

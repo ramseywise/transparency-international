@@ -21,7 +21,8 @@ import pandas as pd
 
 from ti.studies.unfccc_delegates import tables
 from ti.studies.unfccc_delegates.lookups.keys import key
-from ti.studies.unfccc_delegates.lookups.schema import COLS, Lookup, clean
+from ti.studies.unfccc_delegates.lookups.schema import COLS, RECORD, Lookup, clean
+from ti.tools import schemas
 from ti.tools.web import lookup as web
 from ti.tools.web import page_cache
 from ti.tools.web import records as store
@@ -46,22 +47,32 @@ def save(
     cache: Path | None = PAGES,
     date: str | None = None,
     client_name: str = "Claude Code",
+    more: dict | None = None,
 ) -> dict:
+    """Check the quote, and write the record if it matches the record schema (schema.RECORD); one that
+    does not is refused and nothing is written. `more` adds how an API call was made (trace,
+    prompt_sha256). A page that reads as an instruction to a model is noted in `page_flags`: the
+    record is kept as it is, and whether such records are held is a person's decision."""
     from ti.tools.web import pages
 
     rec = clean(reply)
+    checked = check(rec, client, cache)  # first: it saves the page that page_flags then reads
+    flags = web.page_flags(rec["url"], rec["quote"], client, cache)
     out = {
         "key": row["key"],
         "delegation": row["delegation"],
         "organisation": row["organisation"],
         **rec,
-        "check": check(rec, client, cache),
+        "check": checked,
         "model": model,
         "client": client_name,
         "codebook_version": codebook,
         "date": date or pages.today(),
         "expert_checked": "no",
+        **(more or {}),
+        **({"page_flags": flags} if flags else {}),
     }
+    schemas.require(out, RECORD, f"look-up record {row['key']}")
     return store.write(records, row["key"], out)
 
 

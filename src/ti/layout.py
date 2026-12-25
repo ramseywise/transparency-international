@@ -26,6 +26,9 @@ LIT_TABLES = LITERATURE / "processed/tables"
 # Cleaned copies made to be published (library ledgers and records, look-up records); ignored by git until
 # a line in .gitignore releases them after review (decision of 2026-12-23).
 PUBLIC = STUDY / "data/public"
+# One release record per published report version: what the report was built from, by checksum and id
+# (ti.tools.release). Pointers and counts only, no names; kept in git.
+RELEASES = STUDY / "data/releases"
 
 DOCS = STUDY / "docs"
 # The register of studies: each study and the folders under docs/ that are its parts. The server reads it

@@ -22,8 +22,11 @@ CANDIDATES = (
 SETS = {"benchmark_v1": QUESTIONS, "candidates": CANDIDATES}
 
 
-def ranks(workspace=layout.STUDY, questions=QUESTIONS) -> list[tuple[dict, int | None]]:
-    """(question, rank of the answering passage among the first eight, or None), for each indexed library."""
+def ranks(
+    workspace=layout.STUDY, questions=QUESTIONS, rerank: bool = False
+) -> list[tuple[dict, int | None]]:
+    """(question, rank of the answering passage among the first eight, or None), for each indexed library.
+    `rerank` scores the search with its optional reranking stage; `run` and the gate leave it off."""
     from ti.tools.library.search import index
 
     out = []
@@ -31,7 +34,7 @@ def ranks(workspace=layout.STUDY, questions=QUESTIONS) -> list[tuple[dict, int |
         root = paths.library(t.get("library", "unfccc"), workspace)
         if not (root / paths.VECTORS).exists():
             continue
-        hits = index.search(t["q"], root, 8)
+        hits = index.search(t["q"], root, 8, rerank=rerank)
         rank = next(
             (
                 i + 1

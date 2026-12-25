@@ -77,6 +77,7 @@ from ti.studies.unfccc_delegates.lookups.schema import COLS, FOSSIL, RENEWABLE, 
 from ti.studies.unfccc_delegates.lookups.workflow import (  # noqa: F401
     AGENT,
     RUNS,
+    TRACES,
     case_prompt,
     codebook_version,
     lookup,
@@ -152,7 +153,7 @@ def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:
     from ti.tools.web import llm, pages
 
     model, version = llm.agent_model("org-lookup"), codebook_version()
-    usage = llm.Usage()
+    usage = llm.Usage(trace_dir=TRACES)
     with pages.client() as http:
         results = run(rows, llm.make_client(), http, usage, model, version, RECORDS)
     for r in results:
@@ -162,7 +163,14 @@ def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:
             r.get("error") or f"{r['fossil']} {r['renewable']} {r['check']}",
         )
     entry = manifest(
-        " ".join(["one_pass"] + argv), model, version, p, results, usage.as_dict(), pages.today()
+        " ".join(["one_pass"] + argv),
+        model,
+        version,
+        p,
+        results,
+        usage.as_dict(),
+        pages.today(),
+        TRACES,
     )
     from ti.tools.web.llm import append_jsonl
 

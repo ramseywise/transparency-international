@@ -2,19 +2,29 @@
 
 Everything about the model that a result has to record (which model, how many tokens,
 what it cost) is collected here, so the run log and each record can say it (rule 11).
+
+A run can also keep a trace of every call: `Usage(trace_dir=...)` stores, per call, the whole request
+(system prompt, tools, messages) and every response as it came back, with a checksum of the prompt. A
+reviewer reads one with `read_trace` and runs the same code over the stored responses, with no request
+sent, by passing `Replay(trace)` where the client goes. Traces hold organisation names and the text the
+model was given: they stay under data/processed and are never published.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import threading
 import time
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 from ti import layout
+from ti.tools import schemas
 
 ROOT = layout.STUDY
 AGENTS = ROOT / ".claude" / "agents"
@@ -79,6 +89,9 @@ class Usage:
     calls: int = 0
     by_model: dict = field(default_factory=dict)
     ceiling: float | None = field(default_factory=default_ceiling)
+    trace_dir: Path | None = (
+        None  # where each call's request and responses are kept; None keeps none
+    )
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     def add(self, model: str, u, batch: bool = False) -> None:
@@ -138,20 +151,105 @@ def make_client():
     return anthropic.Anthropic(max_retries=4)
 
 
-def call(client, usage: Usage, **params):
+def _plain(o):
+    """Anything a request or a response holds, as plain JSON values."""
+    if o is None or isinstance(o, (str, int, float, bool)):
+        return o
+    if hasattr(o, "model_dump"):
+        return o.model_dump(mode="json")
+    if isinstance(o, dict):
+        return {str(k): _plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_plain(v) for v in o]
+    if hasattr(o, "__dict__"):
+        return {k: _plain(v) for k, v in vars(o).items() if not callable(v)}
+    return str(o)
+
+
+def prompt_sha256(system, tools=None) -> str:
+    """One checksum for the prompt a call ran under: the system text and the tools, nothing of the case.
+    Two results with the same checksum were made with the same prompt."""
+    text = json.dumps({"system": _plain(system), "tools": _plain(tools)}, sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def trace_name(name: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]", "_", name)[:150] + ".json"
+
+
+def write_trace(folder: Path, name: str, request: dict, responses: list) -> Path:
+    """Keep one call: the request as sent first, and every response in the order it came back."""
+    trace = {
+        "schema_version": 1,
+        "name": name,
+        "date": datetime.now(UTC).isoformat(timespec="seconds"),
+        "model": request["model"],
+        "prompt_sha256": prompt_sha256(request.get("system"), request.get("tools")),
+        "request": _plain(request),
+        "responses": [_plain(r) for r in responses],
+    }
+    schemas.require(trace, schemas.TRACE, f"trace {name}")
+    path = folder / trace_name(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(trace, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+    return path
+
+
+def read_trace(path: Path) -> dict:
+    trace = json.loads(path.read_text(encoding="utf-8"))
+    schemas.require(trace, schemas.TRACE, f"trace {path.name}")
+    return trace
+
+
+def _attrs(o):
+    if isinstance(o, dict):
+        return SimpleNamespace(**{k: _attrs(v) for k, v in o.items()})
+    return [_attrs(v) for v in o] if isinstance(o, list) else o
+
+
+class Replay:
+    """A stand-in for the client that answers from a stored trace and sends nothing: pass it where the
+    client goes and the same code reads the stored responses again, in order."""
+
+    def __init__(self, trace: dict):
+        self.trace, self._left = trace, list(trace["responses"])
+        self.messages = SimpleNamespace(create=self._create)
+
+    def _create(self, **params):
+        if prompt_sha256(params.get("system"), params.get("tools")) != self.trace["prompt_sha256"]:
+            raise ValueError(
+                "the prompt replayed is not the prompt of the trace: the stored responses answer "
+                "another prompt"
+            )
+        if not self._left:
+            raise ValueError("the trace holds no further response")
+        return _attrs(self._left.pop(0))
+
+
+def call(client, usage: Usage, trace: str | None = None, **params):
     """One request, continued if the server pauses a long search turn. Returns the final
-    message and every content block across the continuations, in order."""
+    message and every content block across the continuations, in order. With `usage.trace_dir` set
+    the request and every response are kept under the name `trace` (or the message id)."""
     messages = list(params.pop("messages"))
+    first, responses = list(messages), []
     blocks: list = []
-    for _ in range(MAX_CONTINUES):
-        usage.check()
-        msg = client.messages.create(messages=messages, **params)
-        usage.add(params["model"], msg.usage)
-        blocks += list(msg.content)
-        if msg.stop_reason != "pause_turn":
-            return msg, blocks
-        messages = messages + [{"role": "assistant", "content": msg.content}]
-    return msg, blocks
+    try:
+        for _ in range(MAX_CONTINUES):
+            usage.check()
+            msg = client.messages.create(messages=messages, **params)
+            responses.append(msg)
+            usage.add(params["model"], msg.usage)
+            blocks += list(msg.content)
+            if msg.stop_reason != "pause_turn":
+                return msg, blocks
+            messages = messages + [{"role": "assistant", "content": msg.content}]
+        return msg, blocks
+    finally:
+        if usage.trace_dir is not None and responses:
+            name = trace or str(getattr(responses[0], "id", "") or f"call-{usage.calls}")
+            write_trace(usage.trace_dir, name, {**params, "messages": first}, responses)
 
 
 def text_of(blocks) -> str:

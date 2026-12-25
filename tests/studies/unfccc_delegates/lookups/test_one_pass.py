@@ -663,3 +663,69 @@ def test_the_old_import_path_still_gives_every_name():
         "ON_PAGE",
     ):
         assert hasattr(tool, name), name
+
+
+def test_a_run_that_keeps_traces_names_each_call_and_its_prompt_on_the_record(
+    tmp_path, monkeypatch
+):
+    from ti.studies.unfccc_delegates.lookups import workflow
+    from ti.studies.unfccc_delegates.lookups.schema import RECORD
+    from ti.tools import schemas
+    from ti.tools.web import llm, pages
+
+    monkeypatch.setattr(
+        pages,
+        "fetch",
+        lambda url, client, cache=None: {"ok": True, "text": "We produce oil and gas."},
+    )
+    answer = {
+        "identified": "yes",
+        "fossil": "tier_1",
+        "url": "https://x.org",
+        "quote": "produce oil and gas",
+    }
+    rows = [{"key": "k1", "delegation": "A", "organisation": "k1"}]
+    records, traces = tmp_path / "records", tmp_path / "traces"
+    usage = llm.Usage(trace_dir=traces)
+    (out,) = OP.run(
+        rows,
+        _Api({"k1": answer}),
+        None,
+        usage,
+        "claude-sonnet-5-5",
+        "0.26",
+        records,
+        None,
+        workers=1,
+    )
+    assert out["trace"] == "k1.json" and schemas.errors(out, RECORD) == []
+    trace = llm.read_trace(traces / out["trace"])
+    assert trace["request"]["messages"][0]["content"].startswith("case: k1")
+    # the record, the trace and the run line carry one checksum for the prompt they were made under
+    assert out["prompt_sha256"] == trace["prompt_sha256"]
+    assert out["prompt_sha256"] == workflow.prompt_version(workflow.system_prompt())
+    line = workflow.manifest(
+        "run",
+        "claude-sonnet-5-5",
+        "0.26",
+        {"todo": ["k1"], "held": [], "saved": [], "missing": []},
+        [out],
+        usage.as_dict(),
+        "2026-12-25",
+        workflow.TRACES,
+    )
+    assert line["prompt_sha256"] == out["prompt_sha256"]
+    assert line["traces"] == "data/processed/one-pass/traces"
+    # without a trace folder a record names its prompt and no trace
+    (plain,) = OP.run(
+        rows,
+        _Api({"k1": answer}),
+        None,
+        llm.Usage(),
+        "claude-sonnet-5-5",
+        "0.26",
+        tmp_path / "again",
+        None,
+        workers=1,
+    )
+    assert "trace" not in plain and plain["prompt_sha256"] == out["prompt_sha256"]

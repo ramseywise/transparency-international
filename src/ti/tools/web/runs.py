@@ -25,6 +25,7 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from ti.tools import schemas
 from ti.tools.web.llm import SpendCeiling
 from ti.tools.web.lookup import CLIENT, NoAnswer
 from ti.tools.web.pages import NOT_ON_PAGE, NOT_OPENED, ON_PAGE
@@ -86,8 +87,11 @@ def manifest(
     usage: dict,
     date: str,
     root: Path,
+    more: dict | None = None,
 ) -> dict:
-    """One line for the run log. `plan` holds the keys by outcome: todo, held, saved, missing."""
+    """One line for the run log, checked against its schema (ti.tools.schemas.RUN_LINE). `plan` holds
+    the keys by outcome: todo, held, saved, missing. `more` adds the prompt's checksum and the folder
+    of the run's call traces."""
     commit = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True
     ).stdout.strip()
@@ -100,7 +104,7 @@ def manifest(
             NOT_IN_TABLE: len(plan["missing"]),
         }
     )
-    return {
+    line = {
         "org_id": "_run",
         "date": date,
         "command": command,
@@ -120,7 +124,10 @@ def manifest(
         "dollars_per_case": round(usage["estimated_dollars"] / len(results), 4)
         if results
         else None,
+        **(more or {}),
     }
+    schemas.require(line, schemas.RUN_LINE, "run line")
+    return line
 
 
 def past_cost_per_case(runs: Path) -> float | None:
