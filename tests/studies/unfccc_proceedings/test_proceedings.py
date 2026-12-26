@@ -186,6 +186,139 @@ def test_a_failed_download_is_logged_not_saved(tmp_path):
     assert rows[0]["status"] == "failed: HTTP 403"
 
 
+CHALLENGE = (
+    b'<html><head><META NAME="robots" CONTENT="noindex,nofollow"><script '
+    b'src="/_Incapsula_Resource?SWJIYLWA=1"></script></head><body>Request unsuccessful. '
+    b"Incapsula incident ID: 0-0</body></html>"
+)
+RAW = "data/" + "raw/proceedings"
+
+
+def serving(bodies, index=INDEX):
+    """A client whose site answers 200 with the given body for every document address."""
+    asked = []
+
+    def handler(request):
+        asked.append(str(request.url))
+        if request.url.path == "/documents/metadata/all":
+            return httpx.Response(200, stream=httpx.ByteStream(json.dumps(index).encode()))
+        for part, body in bodies.items():
+            if part in str(request.url):
+                return httpx.Response(200, stream=httpx.ByteStream(body))
+        return httpx.Response(404)
+
+    return httpx.Client(transport=httpx.MockTransport(handler)), asked
+
+
+def test_a_challenge_page_is_refused_not_saved_as_the_document(tmp_path):
+    client, asked = serving({"/files/en/": CHALLENGE})
+    out = collect.collect(tmp_path, client=client, delay=0, day="2026-12-09")
+    assert (out["refused_wrong_type"], out["downloaded"], out["failed"]) == (2, 0, 0)
+    raw = tmp_path / RAW
+    assert not (raw / "unfccc-docs").exists(), "the challenge page was saved"
+    rows = list(csv.DictReader((raw / "manifest.csv").open()))
+    assert rows[0]["status"] == "refused: not a pdf file (a web page)" and rows[0]["sha256"] == ""
+    # nothing was saved, so the next run asks again
+    n = len(asked)
+    collect.collect(tmp_path, client=client, delay=0, day="2026-12-10")
+    assert len(asked) == n + 3
+
+
+def test_a_challenge_page_already_held_is_reported_and_not_passed_on(tmp_path):
+    bad = tmp_path / RAW / "unfccc-docs/1/en/a v1.pdf"
+    bad.parent.mkdir(parents=True)
+    bad.write_bytes(CHALLENGE)
+    client, _ = serving({"/files/en/": make_pdf(V2)})
+    out = collect.collect(tmp_path, client=client, delay=0, day="2026-12-09")
+    assert out["held_wrong_type"] == ["unfccc-docs/1/en/a v1.pdf"]
+    assert bad.read_bytes() == CHALLENGE  # a raw file is never changed
+    docs = pd.read_parquet(tmp_path / "data/processed/proceedings/documents.parquet")
+    assert docs.loc[docs["id"] == 1, "file_en"].item() == ""
+
+
+def test_the_type_check_goes_by_the_file_name():
+    assert collect.wrong_type(b"%PDF-1.7", "a.pdf") == ""
+    assert collect.wrong_type(b"\xef\xbb\xbf\n%PDF-1.4", "a.PDF") == ""
+    assert collect.wrong_type(b"PK\x03\x04rest", "a.docx") == ""
+    assert (
+        collect.wrong_type(b"%PDF-1.7", "a.docx")
+        == "refused: not a docx file (another kind of file)"
+    )
+    assert (
+        collect.wrong_type(b"  <!DOCTYPE html>", "a.odt") == "refused: not a odt file (a web page)"
+    )
+    assert collect.wrong_type(b"anything", "a.odt") == ""
+
+
+WITH_SYMBOLS = {
+    "dumpedAt": "2026-12-08T22:41:19+00:00",
+    "documentMetadata": [
+        {"id": 5, "symbol": "FCCC/CP/2026/L.1", "attachments": {}},
+        {"id": 6, "symbol": "FCCC/CP/2026/L.2", "attachments": {"fr": {"filename": "f.pdf"}}},
+        {"id": 7, "symbol": "", "attachments": {}},
+        {"id": 8, "symbol": "FCCC/CP/2026/L.3", "attachments": {"en": {"filename": "e.pdf"}}},
+    ],
+}
+
+
+def test_the_second_route_is_off_unless_asked_for_and_names_its_source(tmp_path):
+    client, asked = serving({"L.1": make_pdf(V1), "/files/en/": make_pdf(V2)}, WITH_SYMBOLS)
+    collect.collect(tmp_path, client=client, delay=0, day="2026-12-09")
+    assert not [u for u in asked if "documents.un.org" in u]
+
+    out = collect.collect(tmp_path, client=client, delay=0, day="2026-12-09", ods=True)
+    assert (out["downloaded"], out["failed"], out["held"]) == (1, 1, 1)
+    assert "https://documents.un.org/api/symbol/access?s=FCCC%2FCP%2F2026%2FL.1&l=en&t=pdf" in asked
+    raw = tmp_path / RAW
+    assert (raw / "ods/5/en/FCCC_CP_2026_L.1.pdf").read_bytes().startswith(b"%PDF")
+    rows = list(csv.DictReader((raw / "manifest.csv").open()))
+    assert [(r["id"], r["source"]) for r in rows] == [
+        ("8", "unfccc-index"),
+        ("5", "ods"),
+        ("6", "ods"),
+    ]
+    assert all(r["terms"].startswith("not read") and r["attribution"] for r in rows)
+    docs = pd.read_parquet(tmp_path / "data/processed/proceedings/documents.parquet")
+    assert docs.loc[docs["id"] == 5, "file_en"].item() == "ods/5/en/FCCC_CP_2026_L.1.pdf"
+
+
+def test_a_manifest_with_the_earlier_columns_is_left_as_it_is(tmp_path, site):
+    raw = tmp_path / RAW
+    raw.mkdir(parents=True)
+    old = (
+        "id,language,filename,url,date,status,bytes,sha256,path\n"
+        "9,en,old.pdf,https://docs.unfccc.int/documents/9/files/en/old.pdf,2026-12-01,downloaded,"
+        "10,abc,unfccc-docs/9/en/old.pdf\n"
+    )
+    (raw / "manifest.csv").write_text(old, encoding="utf-8")
+    client, _ = site
+    collect.collect(tmp_path, client=client, delay=0, day="2026-12-09")
+    assert (raw / "manifest.csv").read_text(encoding="utf-8") == old
+    assert collect._header(raw / "manifest-2.csv") == collect.MANIFEST_COLUMNS
+    every = pd.read_csv(tmp_path / "data/processed/proceedings/downloads.csv")
+    assert list(every["id"]) == [9, 1, 2, 3]
+    assert list(every["source"].fillna("")) == ["unfccc-index", "unfccc-index", "unfccc-index", ""]
+    assert every.loc[0, "attribution"] == collect.SOURCES["unfccc-index"]["attribution"]
+
+
+def test_the_probe_counts_both_routes_and_saves_no_document(tmp_path):
+    page = b"<!doctype html><html><a href='/documents/5/files/en/x.pdf'>English</a></html>"
+    client, asked = serving(
+        {"s=FCCC%2FCP%2F2026%2FL.1": make_pdf(V1), "L.2": CHALLENGE, "/documents/5": page},
+        WITH_SYMBOLS,
+    )
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps(WITH_SYMBOLS), encoding="utf-8")
+    out = collect.probe(tmp_path, client=client, delay=0, index_file=index, day="2026-12-09")
+    assert out["records_with_a_symbol_and_no_english_file"] == 2
+    assert (out["ods_returned_a_pdf"], out["ods_hit_rate"]) == (1, 0.5)
+    assert (out["landing_pages_opened"], out["landing_pages_with_an_english_file"]) == (1, 1)
+    assert len(asked) == 4 and not (tmp_path / "data" / "raw").exists()
+    rows = pd.read_csv(tmp_path / "data/processed/proceedings/route-probe.csv")
+    assert list(rows.columns) == collect.PROBE_COLUMNS and list(rows["ods_status"]) == [200, 200]
+    assert list(rows["ods_is_pdf"]) == [True, False]
+
+
 def test_extract_flags_footnotes_and_keeps_the_page():
     lines = extract.pdf_lines(make_pdf(V1))
     assert [ln["text"] for ln in lines if not ln["small"]] == V1
@@ -381,7 +514,8 @@ def frames(root):
     """Every table the four steps write, with the columns that record when it was made left out."""
     out = {}
     for f in sorted((root / "data/processed/proceedings").iterdir()):
-        if f.suffix == ".xlsx":
+        # the spreadsheets are copies; downloads.csv is the log of attempts, which grows by design
+        if f.suffix == ".xlsx" or f.name == "downloads.csv":
             continue
         df = pd.read_parquet(f) if f.suffix == ".parquet" else pd.read_csv(f)
         out[f.name] = df.drop(columns=[c for c in ("index_date", "date") if c in df.columns])

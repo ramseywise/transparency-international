@@ -57,9 +57,16 @@ def test_one_lookup_writes_a_line_for_each_call_under_one_run_id(log):
         ("model", MODEL, "error"),
         ("tool", "lookup", "error"),
     ]
-    assert {r["run_id"] for r in lines} == {runlog.run_id()} and {r["entry"] for r in lines} == {"test"}
+    assert {r["run_id"] for r in lines} == {runlog.run_id()} and {r["entry"] for r in lines} == {
+        "test"
+    }
     assert all(r["duration_ms"] >= 0 for r in lines)
-    assert [r.get("error_class") for r in lines] == [None, None, "ConnectionError", "ConnectionError"]
+    assert [r.get("error_class") for r in lines] == [
+        None,
+        None,
+        "ConnectionError",
+        "ConnectionError",
+    ]
 
 
 def test_a_reply_that_is_no_answer_is_a_failed_lookup_and_a_finished_model_call(log):
@@ -76,13 +83,19 @@ def test_no_line_holds_the_query_the_page_or_the_error_text(log):
     assert set(json.loads(log.read_text().splitlines()[0])) <= set(runlog.FIELDS)
 
 
-def test_a_new_run_has_a_new_id_and_the_environment_can_move_or_stop_the_log(log, tmp_path, monkeypatch):
+def test_a_new_run_has_a_new_id_and_the_environment_can_move_or_stop_the_log(
+    log, tmp_path, monkeypatch
+):
     first = runlog.run_id()
     assert runlog.start("test", to=log) != first
     monkeypatch.setenv(runlog.ENV, str(tmp_path / "other.jsonl"))
     runlog.write(runlog.TOOL, "fetch", 0.25, "PageNotOpened")
     (line,) = runlog.read(tmp_path / "other.jsonl")
-    assert (line["duration_ms"], line["outcome"], line["error_class"]) == (250, "error", "PageNotOpened")
+    assert (line["duration_ms"], line["outcome"], line["error_class"]) == (
+        250,
+        "error",
+        "PageNotOpened",
+    )
     monkeypatch.setenv(runlog.ENV, "off")
     runlog.write(runlog.TOOL, "fetch", 0.1)
     assert not log.exists() and len(runlog.read(tmp_path / "other.jsonl")) == 1
@@ -90,6 +103,7 @@ def test_a_new_run_has_a_new_id_and_the_environment_can_move_or_stop_the_log(log
 
 def test_a_server_request_is_a_run_of_its_own(log, monkeypatch):
     monkeypatch.setenv(runlog.ENV, str(log))  # a server writes to the error stream unless told
+
     @runlog.request("server")
     def get_thing(name: str) -> str:
         if name == "missing":

@@ -118,7 +118,9 @@ def test_a_search_that_ran_and_an_error_about_the_page_still_give_the_answer():
     for tool, code in (("web_fetch", "url_not_accessible"), ("web_search", "max_uses_exceeded")):
         error = NS(type=f"{tool}_tool_result_error", error_code=code)
         assert ask(Api(tool_reply(tool, error)), llm.Usage()) == ANSWER
-        assert lookup.tool_errors(tool_reply(tool, error).content) == [(f"{tool}_tool_result", code)]
+        assert lookup.tool_errors(tool_reply(tool, error).content) == [
+            (f"{tool}_tool_result", code)
+        ]
 
 
 def test_a_trace_missing_a_part_is_refused(tmp_path):

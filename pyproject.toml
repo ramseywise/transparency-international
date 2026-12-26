@@ -22,6 +22,7 @@ dependencies = [
     "anthropic>=2.13.0",
     "scipy>=1.18.1",
     "jsonschema>=4.23",
+    "pycountry>=24.6",
 ]
 
 [dependency-groups]
@@ -51,6 +52,9 @@ dev-mode-dirs = ["src"]
 line-length = 100
 target-version = "py312"
 src = ["src", "tests", ".claude/skills/run-evals", ".claude/scripts"]
+# The page builder is one long script of HTML strings, written to be read top to bottom. It was outside
+# these checks while `.claude/scripts/` was git-ignored (until 2026-12-26) and is left as written.
+extend-exclude = [".claude/scripts/build_system_design.py"]
 
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I isort, B bugbear, UP pyupgrade, SIM simplify

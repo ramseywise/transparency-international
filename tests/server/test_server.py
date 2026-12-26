@@ -151,7 +151,9 @@ def test_documents_outside_the_served_set_are_refused(root, document):
         ws.get_study(root, "demo", document)
 
 
-RAW_LIST = "data/" + "raw/list.csv"  # the made-up list the `root` fixture writes; never the real folder
+RAW_LIST = (
+    "data/" + "raw/list.csv"
+)  # the made-up list the `root` fixture writes; never the real folder
 SPELLINGS = [
     "docs/demo/people.csv",  # a link in the study folder to the file under data/
     "docs/demo/tables/people.csv",  # the same, in a served sub-folder

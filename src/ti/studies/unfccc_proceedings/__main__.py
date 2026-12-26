@@ -1,4 +1,4 @@
-"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff``."""
+"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|groups``."""
 
 from __future__ import annotations
 
@@ -12,8 +12,12 @@ ROOT = layout.STUDY
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ti.studies.unfccc_proceedings")
-    ap.add_argument("step", choices=["collect", "probe", "extract", "segment", "diff"])
-    ap.add_argument("--study", default="unfccc")
+    ap.add_argument("step", choices=["collect", "probe", "extract", "segment", "diff", "groups"])
+    ap.add_argument(
+        "--study",
+        default="",
+        help="a study folder under the workspace; by default the workspace itself, where data/ is",
+    )
     ap.add_argument(
         "--languages", nargs="*", default=["en"], help="collect: which languages (default en)"
     )
@@ -44,6 +48,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import extract
 
         out = extract.run(study)
+    elif a.step == "groups":
+        from . import groups
+
+        out = groups.run(study)
     elif a.step == "segment":
         from . import segment
 

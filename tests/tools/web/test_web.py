@@ -135,10 +135,14 @@ def test_a_quote_counts_only_if_it_is_on_the_page():
 
 
 def test_the_quote_check_says_where_the_quote_is():
-    text = "Intro.\nThe Group is active in “coal mining” [5] and\nsteel-\nmaking across Annual cycles."
+    text = (
+        "Intro.\nThe Group is active in “coal mining” [5] and\nsteel-\nmaking across Annual cycles."
+    )
     span = pages.quote_span('the group is active in "coal mining" and steelmaking', text)
     assert span is not None
-    assert text[span[0] : span[1]].startswith("The Group is active") and text[: span[1]].endswith("making")
+    assert text[span[0] : span[1]].startswith("The Group is active") and text[: span[1]].endswith(
+        "making"
+    )
     assert pages.quote_span("The Group is active in solar power", text) is None
     assert pages.quote_span("too short", text) is None
     assert pages.quote_span_on("The Group is active in", {"ok": False, "text": text}) is None
@@ -148,4 +152,6 @@ def test_a_quote_is_not_found_inside_a_longer_word():
     text = "The Annual General Meeting elected Ann Example Holdings as auditor."
     assert pages.quote_on_page("General Meeting elected Ann Example Holdings", text)
     assert not pages.quote_on_page("nual General Meeting elected", text)  # starts inside "Annual"
-    assert not pages.quote_on_page("The Annual General Meeting elected An", text)  # ends inside "Ann"
+    assert not pages.quote_on_page(
+        "The Annual General Meeting elected An", text
+    )  # ends inside "Ann"

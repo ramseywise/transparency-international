@@ -94,7 +94,9 @@ def _ask(prompt, api, usage, model, system, tools, trace) -> dict:
     )
     if msg.stop_reason == "refusal":
         raise NoAnswer("the model refused this case")
-    failed = [f"{kind}: {code}" for kind, code in tool_errors(blocks) if code in TRANSIENT_TOOL_ERRORS]
+    failed = [
+        f"{kind}: {code}" for kind, code in tool_errors(blocks) if code in TRANSIENT_TOOL_ERRORS
+    ]
     if failed:
         raise NoAnswer(f"a search or fetch did not run ({'; '.join(failed)})")
     try:

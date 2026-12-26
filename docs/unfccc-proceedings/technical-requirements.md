@@ -43,6 +43,23 @@ These were recomputed with Python on 2026-12-09 from `unfccc/data/processed/proc
   - Those 27 give 40 version pairs.
 - **Changes:** 2,097 unit comparisons: 685 removed, 531 modified, 457 unchanged and 424 added. Recounted; the diff has not been validated by eye.
 
+### Added 2026-12-26 (draft, unchecked)
+
+The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -I -m ti.studies.unfccc_proceedings <command>`. The table and counts above are as they stood on 2026-12-09. Added since:
+
+| Command | Added | Writes |
+|---|---|---|
+| `collect` | Checks the first bytes of each download against its file type and refuses a web page sent in place of a document; reports held files of the wrong type. Each manifest row names its source, the terms of use and the attribution. With `--ods`, also asks the UN Official Document System for texts with no English file (off unless asked) | new rows go to `data/raw/proceedings/manifest-2.csv` (the first manifest is left as it is); `data/processed/proceedings/downloads.csv` |
+| `probe` | Asks, for records with no English file, whether the Official Document System or the document's own page has one. Saves no document | `route-probe.csv` |
+| `diff` | Two more labels: *moved* (the same unit at another place) and *renumbered* (the same words under another number). Follows each bracketed passage and option to the next version: still bracketed, lifted, lifted and reworded, deleted; still an option, kept, deleted. Counts the words in and out of brackets and the listed modal words and qualifiers. No strength score | `bracket-fates.parquet`; an Excel copy of each table |
+| `groups` | Builds the table of negotiating groups and members from the lists held in the literature library, each row with its source and the date read, and checks each list against its expected count | `data/processed/reference/party-groups.csv` |
+
+- **Terms of use not read.** The terms pages of unfccc.int and the Official Document System could not be opened from this workspace on 2026-12-26. Each manifest row says "not read", not a guess.
+- **Hit rates not measured.** `probe` has not been run against the live sites; it needs Ramsey's word.
+- **Word lists are a draft.** The modal words (shall, should, may) and qualifiers (as appropriate, national circumstances) are not fixed in a codebook. `bracket-fates.parquet` says so in each row.
+- **Groups.** 15 groups, 451 rows on 2026-12-26 (provisional). Five lists (African Group, Arab Group, Group SUR, LLDC, Mountain Group) have no expected count checked against a source. No list is approved. Which groups count is decision 6.
+- **Diff, rerun 2026-12-26 (provisional).** 2,024 unit comparisons: 612 removed, 531 modified, 457 unchanged, 351 added, 64 moved, 9 renumbered. 898 brackets and options followed. No moved or renumbered pair has been checked by eye.
+
 ### Not checked
 
 - `/check-work` has not been run on this code or on these numbers.
@@ -81,10 +98,19 @@ These were recomputed with Python on 2026-12-09 from `unfccc/data/processed/proc
 - the act (position, objection or holding-up act) and, for a position, the stance and the direction, using codebook values
 - the session type
 - the exact quote
-- the coder's initials
+- who assigned the label (`assigned_by`): a coder code such as `person:C1`, or `rule:<name>` for a label set by a written rule. No initials and no names. Code refuses a table with a label that has no such entry, or any other entry (added 2026-12-26)
 - the date
 
 No model reads the Bulletin without permission from the publisher (IISD). Asking for it is Ramsey's question.
+
+**Counting rules (draft of 2026-12-26; for the `enb` codebook; not approved).** They are written before any coding starts (rule 9). Rules 1 and 2 are the practice reported for Castro et al. 2025, taken from the project's issue list and not yet checked against that codebook.
+
+1. **Which issues are coded.** Daily reports only. Curtain-raisers are dropped. The end-of-meeting summary is dropped where daily reports exist.
+2. **Shares per meeting.** Any comparison across meetings uses each actor's share of the coded acts in that meeting, not counts, because the Bulletin's length varies from meeting to meeting.
+3. **Ties counted once.** "A agrees with B" and "B agrees with A" in the same source paragraph are one tie.
+4. **A full grid.** The summary of `enb-coded.csv` has a row for every meeting and every actor, with zero where nothing was coded. A meeting with no coded act has no share.
+
+The Bulletin is a summary. A share measures how visible an actor is in that summary, not speaking time. Rules 2 to 4 are built and tested in `coding.py` (`enb_grid`, `ties`); the column names are a draft until the codebook fixes them.
 
 **Why this design.**
 
@@ -208,6 +234,7 @@ Raw files are never edited. The index is re-downloaded on a new date and each co
 3. **Part one's validation.** The Q2 comparison waits for part one's flag to be frozen and validated (proposal, decision 3). By what date?
 4. **Clean-up.** The clean-up from version 1, section 11 is still open: archive the modules nothing calls, and compress then delete the snapshot folders in `outputs/`, which cannot be recovered. Each step needs your explicit word.
 5. **Language.** Collect French and Spanish files for texts that have no English version?
+6. **Other routes to missing texts** (added 2026-12-26). May `probe` be run against the UN Official Document System and the documents' own pages, to measure how many of the missing English texts each holds? And who reads the two sites' terms of use, which could not be opened from here?
 
 ### For Gvantsa (research)
 
@@ -219,3 +246,6 @@ All research decisions are in the proposal, section 9 (ten, eight before the pil
 4. **Thresholds** (decision 7, Annex C). Agreement, validation, trace and the rate floor.
 5. **Fossil-interest measures and the part-one gate** (decisions 2 and 3).
 6. **Agenda items** (decision 4). Code produces the screening table; she approves the short list.
+7. **The Castro et al. 2025 dataset** (open; added 2026-12-26). Bulletin interventions and interactions for 1995 to 2025, coded by an algorithm; free on request, derived data under a non-commercial licence (DOI 10.48573/ycjn-zs13, as given in the project's issue 16; terms not read here). Options: (a) request it and use it for comparison only: files kept in a folder marked non-commercial, apart from our releases; only counts compared with ours are published, never its rows; TI does not run its algorithm; (b) do not request it. Recommendation: (a), once the publisher question in Ramsey's point 1 is settled, since the data is derived from the Bulletin. It covers COP30 at most, so COP31 stays our own collection either way.
+8. **Counting rules for the Bulletin** (section 3.1; added 2026-12-26). Approve, change or reject the four draft rules before coding starts.
+9. **Words counted in bracketed text** (added 2026-12-26). The draft lists are: shall, should, may; as appropriate, national circumstances. Approve or change them for the codebook. They are counted, never scored.

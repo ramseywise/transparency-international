@@ -52,7 +52,7 @@ def start(entry: str, to: Path | str | None = None, whole_process: bool = True) 
     if whole_process:
         _process.clear()
         _process.update(run)
-    return run["run_id"]
+    return str(run["run_id"])
 
 
 def current() -> dict[str, Any] | None:

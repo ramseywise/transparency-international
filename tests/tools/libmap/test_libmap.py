@@ -246,7 +246,14 @@ def test_build_only_read_drops_unread_before_neighbours(tmp_path):
 
 @pytest.mark.parametrize(
     "tags, expected",
-    [("Q1", ["Q1"]), ("Q2, Q1", ["Q1", "Q2"]), ("Q10,Q2", ["Q2", "Q10"]), ("context", []), (None, []), ("Q1, Q1", ["Q1"])],
+    [
+        ("Q1", ["Q1"]),
+        ("Q2, Q1", ["Q1", "Q2"]),
+        ("Q10,Q2", ["Q2", "Q10"]),
+        ("context", []),
+        (None, []),
+        ("Q1, Q1", ["Q1"]),
+    ],
 )
 def test_questions(tags, expected):
     from ti.tools.libmap.graph import questions
