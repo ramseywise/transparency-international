@@ -20,9 +20,9 @@ Modal verbs and qualifiers are reported as words, in plain columns: which stand 
 and how often each stands in the unit before and after. There is no strength score and no
 "stronger" or "weaker": the reader sees the words (research proposal, section on text changes).
 
-``MODALS`` and ``QUALIFIERS`` are a draft, taken from issue #12 as written. They are fixed in the
-codebook, with the lead researcher's approval, before any COP31 text is read; until then the four
-columns built from them are provisional.
+``MODALS`` and ``QUALIFIERS`` are taken from issue #12 as written and were approved by Ramsey on
+2026-12-26 (decision log). No codebook holds them yet, and the lead researcher's confirmation is
+not on record; the four columns built from them stay provisional until both are.
 
 All of this is code; no model is involved.
 """
@@ -36,7 +36,7 @@ MATCH = 0.5  # the same threshold as MATCH (a test holds the two together)
 
 MODALS = ("shall", "should", "may")
 QUALIFIERS = ("as appropriate", "national circumstances")
-LISTS_STATUS = "draft: not yet fixed in the codebook"
+LISTS_STATUS = "approved 2026-12-26 (Ramsey); not yet in a codebook"
 
 TOKEN = re.compile(r"\[|\]|\w+(?:[-'’]\w+)*")
 PAIRED = ("unchanged", "modified", "moved", "renumbered")

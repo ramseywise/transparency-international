@@ -56,7 +56,7 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 
 - **Terms of use not read.** The terms pages of unfccc.int and the Official Document System could not be opened from this workspace on 2026-12-26. Each manifest row says "not read", not a guess.
 - **Hit rates not measured.** `probe` has not been run against the live sites; it needs Ramsey's word.
-- **Word lists are a draft.** The modal words (shall, should, may) and qualifiers (as appropriate, national circumstances) are not fixed in a codebook. `bracket-fates.parquet` says so in each row.
+- **Word lists.** The modal words (shall, should, may) and qualifiers (as appropriate, national circumstances) were approved by Ramsey on 2026-12-26; the lead researcher's confirmation is not on record, and no codebook holds them yet. `bracket-fates.parquet` says so in each row.
 - **Groups.** 15 groups, 451 rows on 2026-12-26 (provisional). Five lists (African Group, Arab Group, Group SUR, LLDC, Mountain Group) have no expected count checked against a source. No list is approved. Which groups count is decision 6.
 - **Diff, rerun 2026-12-26 (provisional).** 2,024 unit comparisons: 612 removed, 531 modified, 457 unchanged, 351 added, 64 moved, 9 renumbered. 898 brackets and options followed. No moved or renumbered pair has been checked by eye.
 
@@ -103,7 +103,7 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 
 No model reads the Bulletin without permission from the publisher (IISD). Asking for it is Ramsey's question.
 
-**Counting rules (draft of 2026-12-26; for the `enb` codebook; not approved).** They are written before any coding starts (rule 9). Rules 1 and 2 are the practice reported for Castro et al. 2025, taken from the project's issue list and not yet checked against that codebook.
+**Counting rules (written 2026-12-26; approved by Ramsey the same day, in chat; the lead researcher's confirmation is not on record; for the `enb` codebook).** They are written before any coding starts (rule 9). Rules 1 and 2 are the practice reported for Castro et al. 2025, taken from the project's issue list and not yet checked against that codebook.
 
 1. **Which issues are coded.** Daily reports only. Curtain-raisers are dropped. The end-of-meeting summary is dropped where daily reports exist.
 2. **Shares per meeting.** Any comparison across meetings uses each actor's share of the coded acts in that meeting, not counts, because the Bulletin's length varies from meeting to meeting.
@@ -246,6 +246,6 @@ All research decisions are in the proposal, section 9 (ten, eight before the pil
 4. **Thresholds** (decision 7, Annex C). Agreement, validation, trace and the rate floor.
 5. **Fossil-interest measures and the part-one gate** (decisions 2 and 3).
 6. **Agenda items** (decision 4). Code produces the screening table; she approves the short list.
-7. **The Castro et al. 2025 dataset** (open; added 2026-12-26). Bulletin interventions and interactions for 1995 to 2025, coded by an algorithm; free on request, derived data under a non-commercial licence (DOI 10.48573/ycjn-zs13, as given in the project's issue 16; terms not read here). Options: (a) request it and use it for comparison only: files kept in a folder marked non-commercial, apart from our releases; only counts compared with ours are published, never its rows; TI does not run its algorithm; (b) do not request it. Recommendation: (a), once the publisher question in Ramsey's point 1 is settled, since the data is derived from the Bulletin. It covers COP30 at most, so COP31 stays our own collection either way.
-8. **Counting rules for the Bulletin** (section 3.1; added 2026-12-26). Approve, change or reject the four draft rules before coding starts.
-9. **Words counted in bracketed text** (added 2026-12-26). The draft lists are: shall, should, may; as appropriate, national circumstances. Approve or change them for the codebook. They are counted, never scored.
+7. **The Castro et al. 2025 dataset** (decided 2026-12-26, Ramsey: "dont request the dataset, approve the counting rules and bracketed texts"). It is not requested. COP31 and any comparison rest on our own collection. For her to confirm.
+8. **Counting rules for the Bulletin** (section 3.1). Approved by Ramsey, 2026-12-26. For her to confirm before coding starts.
+9. **Words counted in bracketed text.** The lists (shall, should, may; as appropriate, national circumstances) were approved by Ramsey, 2026-12-26. For her to confirm when the codebook is written. They are counted, never scored.
