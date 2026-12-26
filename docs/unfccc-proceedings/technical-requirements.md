@@ -51,6 +51,7 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 |---|---|---|
 | `collect` | Checks the first bytes of each download against its file type and refuses a web page sent in place of a document; reports held files of the wrong type. Each manifest row names its source, the terms of use and the attribution. `--ods` is refused (see below) | new rows go to `data/raw/proceedings/manifest-2.csv` (the first manifest is left as it is); `data/processed/proceedings/downloads.csv` |
 | `probe` | Asks, for records with no English file, whether the document's own page has one. Saves no document. The Official Document System is not asked | `route-probe.csv` |
+| `group-statements` | Counts, per meeting and approved group, the coded Bulletin rows of the group (its own, or made on its behalf) and of its members speaking in their own name, with zeros; lists which Party delivered the group's statements. Stops when no coded rows exist, as now | `group-statements.csv`, `group-statements-delivered-by.csv` |
 | `eyecheck` | Draws five version pairs at random (fixed seed) and lists their moved and renumbered units for a person to mark | `eye-check.xlsx` |
 | `diff` | Two more labels: *moved* (the same unit at another place) and *renumbered* (the same words under another number). Follows each bracketed passage and option to the next version: still bracketed, lifted, lifted and reworded, deleted; still an option, kept, deleted. Counts the words in and out of brackets and the listed modal words and qualifiers. No strength score | `bracket-fates.parquet`; an Excel copy of each table |
 | `groups` | Builds the table of negotiating groups and members from the lists held in the literature library, each row with its source and the date read, and checks each list against its expected count | `data/processed/reference/party-groups.csv` |
@@ -59,7 +60,7 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 - **Official Document System closed.** Its robots file (`documents.un.org/robots.txt`, read 2026-12-26) disallows `/api`, where this route's address is. The code does not ask it; its hit rate is unknown.
 - **Documents' own pages measured, 2026-12-26 (provisional).** 144 records with a symbol and no English file; all 144 pages opened; none shows an English file or a time the index lacks. This route recovers nothing.
 - **Word lists.** The modal words (shall, should, may) and qualifiers (as appropriate, national circumstances) were approved by Ramsey on 2026-12-26; the lead researcher's confirmation is not on record, and no codebook holds them yet. `bracket-fates.parquet` says so in each row.
-- **Groups.** 15 groups, 451 rows on 2026-12-26 (provisional). Five lists (African Group, Arab Group, Group SUR, LLDC, Mountain Group) have no expected count checked against a source. No list is approved. Which groups count is decision 6.
+- **Groups.** 15 groups, 451 rows on 2026-12-26 (provisional). Five lists (African Group, Arab Group, Group SUR, LLDC, Mountain Group) have no expected count checked against a source. The fifteen groups and these lists were approved for counting by Ramsey on 2026-12-26, in chat; the lead researcher's confirmation is not on record, and the five lists stay marked "list not verified". The Like-Minded Developing Countries have no list and are left out.
 - **Diff, rerun 2026-12-26 (provisional).** 2,024 unit comparisons: 612 removed, 531 modified, 457 unchanged, 351 added, 64 moved, 9 renumbered. 898 brackets and options followed. No moved or renumbered pair has been checked by eye; a sheet of 19 units from five pairs is with Ramsey (`eye-check.xlsx`).
 
 ### Not checked
@@ -161,6 +162,8 @@ The output is a candidate link, labelled as **textual overlap**, never as influe
 
 This module counts, per group and session, the statements made on the group's behalf in opening and closing plenaries. It records which Party delivers each statement and, separately, which Party chairs the group, from the session documents. A statement made "on behalf of" a group is the group's and is not spread to its members (proposal, section 4). The input is the coded Bulletin rows and the session documents; Gvantsa decides the groups. Neither cue is called leadership.
 
+**Built 2026-12-26.** For every meeting and approved group the module reports two actors: the group, and "members of <group> individually", which pools the rows its members made in their own name. A Party in several groups counts under each, so the pooled rows are not added up across groups. It was tested on invented rows; no Bulletin row has been coded yet. The chair, and the cut to opening and closing plenaries, are not built.
+
 **Why this proxy.** Chan (2013) identifies coalitions as "those that speak as a group during these plenary sessions" (doi-10-5287-ora-ero6e0oo6, p. 18).
 
 **Its limits, stated by the author.** "This formal criterion admittedly does not capture the informal fluidity of the negotiating process, where often just a handful of countries may be heavily active on a particular issue" (p. 18). On who delivers a group's statements, the author calls it "one indication (although far from conclusive) of the balance of influence within the group" (p. 236).
@@ -200,7 +203,7 @@ Every module has unit tests on small fixture files, and one end-to-end test runs
 | `enb` | to do: splitting; finding Party and group names; source sheet complete | two-coder test items double-coded, with raw agreement, kappa and alpha per act; every coded quote found in its file |
 | `positions` | to do: schema; quote check rejects an invented quote | two-coder agreement reported separately for actor, act type, stance and paragraph; the quote rejection rate is reported; the fossil-interest join fails without a registered part-one flag |
 | `match` | to do: candidates from the agenda item's adopted text first, then all adopted texts after a "none"; "none" allowed; "not dated" where the chain is incomplete | two-coder agreement on reflected, once the adopted texts are held; expert check of "reflected" in validation |
-| `group-statements` | to do: counts per group and session; the delivering Party; the chair | counts reproduce from `enb-coded.csv` and the session documents |
+| `group-statements` | built 2026-12-26, tested on invented rows: counts per group and meeting, the group beside its members individually; the delivering Party. To do: the chair; the cut to plenaries | counts reproduce from `enb-coded.csv` and the session documents |
 | `report` | to do: rebuild from a clean folder | `numbers-checker` reproduces every number in `numbers.md` |
 
 The agreement thresholds for `enb`, `positions` and `match` and the validation pass marks are fixed in the codebook before the pilot (proposal, Annex C, decision 7).
@@ -243,7 +246,7 @@ Raw files are never edited. The index is re-downloaded on a new date and each co
 All research decisions are in the proposal, section 9 (ten, eight before the pilot). Those that shape the modules here:
 
 1. **Scope** (decision 6). Are the June sessions (SBI and SBSTA 64) and the 77 submissions in scope, or only COP31, CMA 8, CMP 21, SBI 65, SBSTA 65 and SB 65?
-2. **Groups** (decision 6). Which groups count for `group-statements`?
+2. **Groups** (decision 6). Which groups count for `group-statements`? Ramsey approved the fifteen groups on 2026-12-26; her confirmation, and a list for the Like-Minded Developing Countries, are open.
 3. **Main evidence** (decision 5). One attributed source, with two-source confirmation as a check, or two independent sources?
 4. **Thresholds** (decision 7, Annex C). Agreement, validation, trace and the rate floor.
 5. **Fossil-interest measures and the part-one gate** (decisions 2 and 3).

@@ -1,4 +1,4 @@
-"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|groups``."""
+"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|groups|group-statements``."""
 
 from __future__ import annotations
 
@@ -13,7 +13,17 @@ ROOT = layout.STUDY
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ti.studies.unfccc_proceedings")
     ap.add_argument(
-        "step", choices=["collect", "probe", "extract", "segment", "diff", "eyecheck", "groups"]
+        "step",
+        choices=[
+            "collect",
+            "probe",
+            "extract",
+            "segment",
+            "diff",
+            "eyecheck",
+            "groups",
+            "group-statements",
+        ],
     )
     ap.add_argument(
         "--study",
@@ -56,6 +66,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import groups
 
         out = groups.run(study)
+    elif a.step == "group-statements":
+        from . import group_statements
+
+        out = group_statements.run(study)
     elif a.step == "segment":
         from . import segment
 

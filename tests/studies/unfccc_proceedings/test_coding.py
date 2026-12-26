@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from ti import layout
-from ti.studies.unfccc_proceedings import coding, groups
+from ti.studies.unfccc_proceedings import coding, group_statements, groups
 
 
 def coded(**columns):
@@ -116,8 +116,16 @@ def test_the_groups_table_keeps_a_name_it_cannot_resolve_and_marks_an_unverified
     assert by_member.loc["Atlantis", "iso3"] == "" and groups.unresolved(table) == ["Atlantis"]
     assert by_member.loc["Iran (Islamic Republic of)", "list_status"] == "list not verified"
     assert by_member.loc["Brazil", "list_status"] == "sourced list"
-    assert set(table["approved"]) == {"no"} and set(table["date_read"]) == {"2026-12-04"}
+    assert set(table["date_read"]) == {"2026-12-04"}
     assert groups.check(table) == []
+
+
+def test_the_approval_names_who_and_when_and_covers_only_the_lists_it_was_given_for():
+    got = set(groups.build(BLOCS)["approved"])
+    assert got == {"yes (Ramsey, 2026-12-26; lists of 2026-12-09)"}
+    # a list read on another day was never reviewed, so it is not approved
+    later = groups.build(BLOCS, lists_of="2027-01-15")
+    assert set(later["approved"]) == {"no"} and len(group_statements.approved(later)) == 0
 
 
 def test_a_list_whose_count_differs_from_the_expected_count_fails(monkeypatch):
@@ -147,6 +155,75 @@ def test_the_lists_held_here_have_their_expected_counts():
     assert not table["member"].isna().any() and len(table) == sum(groups.EXPECTED.values())
 
 
+MEMBERSHIP = pd.DataFrame(
+    {
+        "group": ["AOSIS", "G-77 and China", "LMDC"],
+        "member": ["Fiji", "Fiji", "India"],
+        "approved": ["yes (x, 2026-12-26; lists of 2026-12-09)"] * 2 + ["no"],
+    }
+)
+
+
+def test_group_statements_reports_the_group_and_its_members_individually():
+    rows = coded(
+        actor=["AOSIS", "Fiji", "India", "Fiji"],
+        on_behalf_of=["", "", "LMDC", "AOSIS"],
+    )
+    got = group_statements.count(rows, MEMBERSHIP, meetings=["SB65"])
+    # 3 meetings × 2 approved groups × 2 actors; the group that is not approved is not counted
+    assert len(got) == 3 * 2 * 2 and set(got["group"]) == {"AOSIS", "G-77 and China"}
+    cell = got.set_index(["meeting", "actor"])
+    assert cell.loc[("COP31", "AOSIS"), "acts"] == 1  # the group named as the actor
+    assert cell.loc[("SB64", "AOSIS"), "acts"] == 1  # Fiji on its behalf: the group's, not Fiji's
+    assert cell.loc[("SB64", "members of AOSIS individually"), "acts"] == 0
+    assert cell.loc[("COP31", "members of AOSIS individually"), "acts"] == 1
+    assert cell.loc[("COP31", "members of G-77 and China individually"), "acts"] == 1
+    assert cell.loc[("COP31", "G-77 and China"), "acts"] == 0
+    assert cell.loc[("COP31", "AOSIS"), "share_of_meeting"] == pytest.approx(1 / 3)
+    assert (
+        cell.loc["SB65", "share_of_meeting"].isna().all() and (cell.loc["SB65", "acts"] == 0).all()
+    )
+    assert set(got["kind"]) == {"the group", "members individually"}
+
+    delivered = group_statements.delivered_by(rows, MEMBERSHIP)
+    assert delivered.to_dict("records") == [
+        {"meeting": "SB64", "group": "AOSIS", "delivered_by": "Fiji", "statements": 1}
+    ]
+    assert group_statements.not_counted(rows, MEMBERSHIP) == {
+        "spoken_for_but_not_an_approved_group": ["LMDC"],
+        "own_name_actors_in_no_approved_list": [],
+    }
+
+
+def test_group_statements_cuts_by_session_type_and_refuses_an_unsigned_table():
+    rows = coded(session_type=["opening plenary", "contact group", "contact group", "closing"])
+    got = group_statements.count(rows, MEMBERSHIP, session_types=["opening plenary"])
+    assert got["acts"].sum() == 1 and set(got["meeting"]) == {"COP31"}
+    with pytest.raises(coding.NotAccepted, match="session_type"):
+        group_statements.count(coded(), MEMBERSHIP, session_types=["opening plenary"])
+    with pytest.raises(coding.NotAccepted):
+        group_statements.count(coded(assigned_by=["model:x"] * 4), MEMBERSHIP)
+
+
+def test_group_statements_writes_both_tables_and_says_what_is_missing(tmp_path):
+    with pytest.raises(FileNotFoundError, match="party-groups"):
+        group_statements.run(tmp_path)
+    lists = tmp_path / groups.OUT
+    lists.parent.mkdir(parents=True)
+    MEMBERSHIP.to_csv(lists, index=False)
+    with pytest.raises(FileNotFoundError, match="People code them"):
+        group_statements.run(tmp_path)
+    source = tmp_path / group_statements.CODED
+    source.parent.mkdir(parents=True)
+    coded(actor=["AOSIS", "Fiji", "Norway", "Fiji"]).to_csv(source, index=False)
+    out = group_statements.run(tmp_path)
+    assert out["groups"] == 2 and out["meetings"] == 2 and out["rows"] == 8
+    assert out["own_name_actors_in_no_approved_list"] == ["Norway"]
+    written = pd.read_csv(tmp_path / group_statements.OUT)
+    assert written["acts"].sum() == 4  # AOSIS twice, Fiji alone under each of its two groups
+    assert len(pd.read_csv(tmp_path / group_statements.DELIVERED)) == 1
+
+
 def test_the_command_line_works_in_the_workspace_where_the_data_is(monkeypatch, capsys):
     from ti.studies.unfccc_proceedings import __main__ as cli
 
@@ -154,3 +231,6 @@ def test_the_command_line_works_in_the_workspace_where_the_data_is(monkeypatch, 
     monkeypatch.setattr(groups, "run", lambda study: seen.setdefault("study", study) and {})
     assert cli.main(["groups"]) == 0
     assert seen["study"] == layout.STUDY
+    monkeypatch.setattr(group_statements, "run", lambda study: {"step": "group-statements"})
+    assert cli.main(["group-statements"]) == 0
+    assert "group-statements" in capsys.readouterr().out

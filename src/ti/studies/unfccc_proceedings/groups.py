@@ -16,7 +16,7 @@ date_read        the day it was read (for a decision, its date); membership chan
                  holds for that day only
 expected_count   how many members the list had when it was read (``EXPECTED``)
 list_status      'sourced list', or 'list not verified' with the reason in ``basis``
-approved         'no': which groups count, and on which list, is the lead researcher's decision 6
+approved         who approved the group and its list for counting, and when (``APPROVED``), or 'no'
 basis            what the list is, in the words of the table it comes from
 
 ``check`` fails when a list no longer has its expected count: a member was added or lost without
@@ -60,6 +60,12 @@ EXPECTED = {
 # A list whose basis says the members were not read from a list of the group itself.
 NOT_A_LIST_OF_THE_GROUP = ("taken as", "contact listed", "not stated")
 SOURCED, NOT_VERIFIED = "sourced list", "list not verified"
+# Which groups count, and on which list (proposal, decision 6). Approved in chat on 2026-12-26 by
+# the maintainer for the lists of ``BLOCS_DATE``; the lead researcher's own confirmation is not on
+# record (decision log, 2026-12-26). It covers these lists only: a new list is not approved, and
+# a list marked "list not verified" stays so marked.
+APPROVED = {"by": "Ramsey", "date": "2026-12-26", "lists_of": BLOCS_DATE}
+NOT_APPROVED = "no"
 
 COLUMNS = [
     "group",
@@ -95,8 +101,15 @@ def iso3(name: str) -> str:
     return ""
 
 
-def build(blocs: pd.DataFrame) -> pd.DataFrame:
-    """The party-groups table from the sourced membership lists."""
+def approval(lists_of: str) -> str:
+    """The ``approved`` entry for lists of that date: the approval on record, or 'no'."""
+    if lists_of != APPROVED["lists_of"]:
+        return NOT_APPROVED
+    return f"yes ({APPROVED['by']}, {APPROVED['date']}; lists of {lists_of})"
+
+
+def build(blocs: pd.DataFrame, lists_of: str = BLOCS_DATE) -> pd.DataFrame:
+    """The party-groups table from the sourced membership lists read on ``lists_of``."""
     codes = {n: iso3(n) for n in sorted(set(blocs["delegation"]))}
     basis = blocs["basis"].fillna("")
     source_id = blocs["source_id"].fillna("")
@@ -114,7 +127,7 @@ def build(blocs: pd.DataFrame) -> pd.DataFrame:
                 NOT_VERIFIED if any(w in b for w in NOT_A_LIST_OF_THE_GROUP) else SOURCED
                 for b in basis
             ],
-            "approved": "no",
+            "approved": approval(lists_of),
             "basis": basis,
         },
         columns=COLUMNS,
@@ -160,6 +173,6 @@ def run(study: Path) -> dict:
         "rows": len(table),
         "lists_not_verified": sorted(status[status == NOT_VERIFIED].index),
         "names_without_iso3": unresolved(table),
-        "approved": "none (decision 6 is open)",
+        "approved": approval(BLOCS_DATE) + "; the lead researcher's confirmation is not on record",
         "written": OUT,
     }
