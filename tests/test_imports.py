@@ -103,3 +103,39 @@ def test_delegates_folders_import_only_downward():
             if bad:
                 wrong[str(f.relative_to(PACKAGE))] = sorted(bad)
     assert not wrong, f"a folder imports a later one: {wrong}"
+
+
+# The proceedings study's rule: no model reads the negotiation record. People assign every label and
+# code checks the quotes, so nothing in the study may reach a model client, directly or through the
+# shared look-up code that calls one.
+MODEL_CLIENTS = ("ti.tools.web.llm", "ti.tools.web.lookup", "anthropic", "openai")
+
+
+def model_imports(path: Path) -> set[str]:
+    """The model clients a file imports (inside functions too)."""
+    found = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
+        elif isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        else:
+            continue
+        found |= {m for n in names for m in MODEL_CLIENTS if n == m or n.startswith(m + ".")}
+    return found
+
+
+def test_the_import_check_sees_a_model_client_inside_a_function(tmp_path):
+    planted = tmp_path / "planted.py"
+    planted.write_text(
+        "def label(text):\n    import anthropic\n    from ti.tools.web import llm\n    return text\n",
+        encoding="utf-8",
+    )
+    assert model_imports(planted) == {"anthropic", "ti.tools.web.llm"}
+
+
+def test_the_proceedings_study_imports_no_model_client():
+    files = list((PACKAGE / "studies" / "unfccc_proceedings").rglob("*.py"))
+    assert files
+    wrong = {str(f.relative_to(PACKAGE)): sorted(m) for f in files if (m := model_imports(f))}
+    assert not wrong, f"the proceedings study imports a model client: {wrong}"

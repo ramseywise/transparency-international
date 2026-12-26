@@ -17,7 +17,8 @@ One look-up per organisation, checked by code (decided 2026-12-03, `docs/<study>
    Each prints its count; the first writes `data/processed/one-pass/inputs.json` (organisation names only). Public bodies, civil society, media and intergovernmental bodies are never searched for a fossil link. Banks and consultancies are left out too: earlier decisions settle them without a search.
 4. **Tell the researcher** how many organisations the run covers and the cost: `ti.studies.unfccc_delegates.lookups.one_pass run <list> --dry-run` prints both, from the last logged run. Wait for a go-ahead for anything over 20.
 5. **Look up in code when the run is over 20 cases** (the usual case):
-   `uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run data/processed/one-pass/inputs.json [--limit N]`
+   `uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run data/processed/one-pass/inputs.json [--limit N] --approved-cases N`
+   The code refuses a run of more than 20 cases unless `--approved-cases N` gives the number the researcher approved in step 4 (N at least the size of the run).
    It sends each case to the API with the `org-lookup` prompt and model, checks the quote, saves the record, and logs the run (commit, codebook version, model, counts, cost) in `data/processed/lookup_runs.jsonl`. It never sends a key in `held_keys.json`, and it resumes from the records saved. Run it in the background and report the counts it prints; do not read its records into the chat.
 6. **Twenty cases or fewer** may go to `org-lookup` helpers instead (`subagent_type: "org-lookup"`, no model override), all in one message. Give each the case key, the organisation's name and the delegation, and nothing else: no people's names, no expected answer. Never send a key in `held_keys.json`. Save each reply: write it to a scratch file, then
    `uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass save <key> <reply file> <model id>`

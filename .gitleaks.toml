@@ -1,0 +1,13 @@
+# Secret scan settings (the pre-commit check and the check on GitHub read this file).
+# The default rules apply. One exception, 2026-12-26: the EIA list of candidate sources is not
+# scanned. The rule for generic keys took 293 of its library ids (for example "doi-10-1016-...",
+# after the words "open access") for keys. They are ids of sources, not credentials.
+# The older form `[allowlist]` is used because the scanner pinned in `.pre-commit-config.yaml`
+# (v8.24.3) reads it; it leaves the whole file out, not only that rule. With a newer scanner this
+# can be narrowed to the one rule (`[[allowlists]]` with `targetRules = ["generic-api-key"]`).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "library ids in the EIA candidate list are not keys"
+paths = ['''docs/eia/source-candidates-eia\.csv$''']

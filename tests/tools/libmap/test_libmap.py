@@ -242,3 +242,20 @@ def test_build_only_read_drops_unread_before_neighbours(tmp_path):
     assert {n["id"] for n in part["nodes"]} == {"a1", "a3", "b1", "b2"}
     assert all("a2" not in (e["source"], e["target"]) for e in part["edges"])
     assert part["meta"]["only_read"] and part["meta"]["studies"]["alpha"]["sources"] == 2
+
+
+@pytest.mark.parametrize(
+    "tags, expected",
+    [
+        ("Q1", ["Q1"]),
+        ("Q2, Q1", ["Q1", "Q2"]),
+        ("Q10,Q2", ["Q2", "Q10"]),
+        ("context", []),
+        (None, []),
+        ("Q1, Q1", ["Q1"]),
+    ],
+)
+def test_questions(tags, expected):
+    from ti.tools.libmap.graph import questions
+
+    assert questions(tags) == expected

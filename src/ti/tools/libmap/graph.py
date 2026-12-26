@@ -55,6 +55,15 @@ def topic(question: str | None, labels: dict) -> str:
     return next((t for t in tags if t in labels), UNKNOWN)
 
 
+def questions(question: str | None) -> list[str]:
+    """Every research question (Q1, Q2, ...) a source is tagged with, in number order.
+
+    Used by the page's question filter: a source tagged ``Q1, Q2`` matches both Q1 and Q2.
+    """
+    tags = {t.strip() for t in (question or "").split(",")}
+    return sorted((t for t in tags if re.fullmatch(r"Q\d+", t)), key=lambda t: int(t[1:]))
+
+
 def read_jsonl(p: Path) -> dict:
     out = {}
     if p.is_file():
@@ -169,6 +178,7 @@ def build_library(
                 "year": c.get("year") or L.get("year"),
                 "kind": L.get("source_type") or UNKNOWN,
                 "topic": topic(L.get("question"), cfg["questions"]),
+                "qs": questions(L.get("question")),
                 "read": bool(R),
                 "question": (R.get("question") or "")[:400],
                 "terms": [d["term"] for d in R.get("definitions", []) if d.get("term")][:12],

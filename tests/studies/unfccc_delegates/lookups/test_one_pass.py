@@ -196,7 +196,7 @@ def test_run_saves_nothing_when_the_api_fails(tmp_path):
         Down(),
         None,
         llm.Usage(),
-        "m",
+        "claude-sonnet-5-5",
         "0.22",
         tmp_path,
         None,
@@ -267,7 +267,7 @@ def test_the_general_tool_serves_another_study(tmp_path, monkeypatch):
     api = _Api({"a1": {"year": "1999", "url": "https://x.org", "quote": "founded in 1999"}})
 
     def one(row):
-        reply = tool.ask(f"case: {row['key']}", api, llm.Usage(), "m", system)
+        reply = tool.ask(f"case: {row['key']}", api, llm.Usage(), "claude-sonnet-5-5", system)
         check = tool.check(reply["url"], reply["quote"], None, None)
         return tool.write(
             tmp_path / "records", row["key"], {"key": row["key"], **reply, "check": check}
@@ -383,7 +383,16 @@ def test_every_way_a_case_can_end_has_its_own_name(tmp_path, monkeypatch):
         for k in ("on", "off", "shut", "none", "refused", "words", "api", "held")
     ]
     out = OP.run(
-        rows, api, None, llm.Usage(), "m", "0.26", tmp_path, None, held={"held"}, workers=1
+        rows,
+        api,
+        None,
+        llm.Usage(),
+        "claude-sonnet-5-5",
+        "0.26",
+        tmp_path,
+        None,
+        held={"held"},
+        workers=1,
     )
     assert {r["key"]: runs.outcome(r) for r in out} == {
         "on": "completed",
@@ -437,7 +446,7 @@ def test_a_failed_save_is_named_and_the_case_runs_again(tmp_path, monkeypatch):
         _Api({"k": {"identified": "no"}}),
         None,
         llm.Usage(),
-        "m",
+        "claude-sonnet-5-5",
         "0.26",
         tmp_path,
         None,
@@ -729,3 +738,118 @@ def test_a_run_that_keeps_traces_names_each_call_and_its_prompt_on_the_record(
         workers=1,
     )
     assert "trace" not in plain and plain["prompt_sha256"] == out["prompt_sha256"]
+
+
+# Issue 17 (2026-12-26): the case ceiling is counted by code, and a stopped run keeps its log line.
+
+
+def _many(tmp_path, monkeypatch, n):
+    w = tmp_path / "delegates_working.csv"
+    names = [f"Acme Oil {i}" for i in range(n)]
+    pd.DataFrame({"Nominated by": ["Chile"] * n, "Home organization": names}).to_csv(w, index=False)
+    monkeypatch.setattr(OP.tables, "WORKING", w)
+    monkeypatch.setattr(OP, "RECORDS", tmp_path / "records")
+    monkeypatch.setattr(OP, "RUNS", tmp_path / "runs.jsonl")
+    monkeypatch.setattr(OP, "past_cost_per_case", lambda: None)
+    keys = tmp_path / "keys.json"
+    keys.write_text(json.dumps([OP.key("Chile", x) for x in names]))
+    return keys
+
+
+def test_a_run_over_twenty_cases_is_refused_by_code_unless_its_size_was_approved(
+    tmp_path, monkeypatch, capsys
+):
+    from ti.tools.web import llm, runs
+
+    keys = _many(tmp_path, monkeypatch, 21)
+    monkeypatch.setattr(llm, "make_client", lambda: pytest.fail("a client was made"))
+    with pytest.raises(runs.CaseCeiling, match="21 cases is over the ceiling of 20"):
+        OP.main(["run", str(keys)])
+    with pytest.raises(runs.CaseCeiling, match="20 approved"):
+        OP.main(["run", str(keys), "--approved-cases", "20"])
+    assert not (tmp_path / "runs.jsonl").exists()
+    OP.main(["run", str(keys), "--dry-run"])  # a dry run still plans, and says what the run needs
+    assert "--approved-cases" in capsys.readouterr().out
+    # with the approved number the run starts: here it gets as far as making the client
+    with pytest.raises(pytest.fail.Exception, match="a client was made"):
+        OP.main(["run", str(keys), "--approved-cases", "21"])
+    with pytest.raises(pytest.fail.Exception, match="a client was made"):
+        OP.main(["run", str(keys), "--limit", "20"])
+
+
+def test_a_model_without_a_price_stops_the_run_before_a_client_is_made(tmp_path, monkeypatch):
+    from ti.tools.web import llm
+
+    keys = _many(tmp_path, monkeypatch, 1)
+    monkeypatch.setattr(llm, "agent_model", lambda agent: "claude-dearer-9")
+    monkeypatch.setattr(llm, "make_client", lambda: pytest.fail("a client was made"))
+    with pytest.raises(llm.UnknownModel):
+        OP.main(["run", str(keys)])
+    assert not (tmp_path / "runs.jsonl").exists()
+
+
+def test_a_run_that_is_stopped_half_way_still_writes_its_line(tmp_path, monkeypatch):
+    from ti.studies.unfccc_delegates.lookups import workflow
+    from ti.tools.web import llm, pages
+
+    monkeypatch.setattr(
+        pages,
+        "fetch",
+        lambda url, client, cache=None: {"ok": True, "text": "We produce oil and gas."},
+    )
+    answer = {"identified": "yes", "fossil": "tier_1", "renewable": "no", "url": "https://x.org"}
+    answer |= {"quote": "produce oil and gas", "kind": "business_and_commercial"}
+
+    class Stopped(_Api):
+        def create(self, **params):
+            if len(self.sent) == 1:
+                raise KeyboardInterrupt  # the researcher stops the run at the second case
+            msg = super().create(**params)
+            msg.usage = type("U", (), {"input_tokens": 1_000_000, "output_tokens": 0})()
+            return msg
+
+    rows = [{"key": k, "delegation": "A", "organisation": k} for k in ("k1", "k2", "k3")]
+    p = {"todo": rows, "held": [], "saved": [], "missing": []}
+    log = tmp_path / "runs.jsonl"
+    with pytest.raises(KeyboardInterrupt):
+        workflow.run_logged(
+            "one_pass run x",
+            p,
+            rows,
+            Stopped({"k1": answer, "k3": answer}),
+            None,
+            llm.Usage(ceiling=None),
+            "claude-sonnet-5-5",
+            "0.26",
+            "2026-12-26",
+            records=tmp_path / "records",
+            log=log,
+            cache=None,
+            held=set(),
+            workers=1,
+        )
+    (line,) = [json.loads(x) for x in log.read_text().splitlines()]
+    assert line["aborted"] == "KeyboardInterrupt" and line["saved"] == 1
+    assert line["outcomes"] == {"completed": 1, "not_finished": 2}
+    assert line["estimated_dollars"] == 2.0  # what the finished case cost is on the line
+    assert (tmp_path / "records" / "k1.json").exists()
+    # a stopped run says nothing about the cost of a case
+    assert workflow.past_cost_per_case(log) is None
+    # and a run that ends writes the same line without the mark
+    _, entry = workflow.run_logged(
+        "one_pass run x",
+        p,
+        rows,
+        _Api({"k2": answer, "k3": answer}),
+        None,
+        llm.Usage(ceiling=None),
+        "claude-sonnet-5-5",
+        "0.26",
+        "2026-12-26",
+        records=tmp_path / "records",
+        log=log,
+        cache=None,
+        held=set(),
+        workers=1,
+    )
+    assert "aborted" not in entry and entry["saved"] == 2 and len(log.read_text().splitlines()) == 2

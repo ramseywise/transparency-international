@@ -105,3 +105,89 @@ def test_no_batch_is_sent_over_the_ceiling(monkeypatch):
     usage.add(MODEL, tokens(1_000_000))
     with pytest.raises(llm.SpendCeiling):
         llm.run_batch(SimpleNamespace(), usage, {"a": {"model": MODEL, "messages": []}})
+
+
+def test_no_request_is_sent_once_the_run_deadline_has_passed(monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr(llm.time, "monotonic", lambda: now[0])
+    api, usage = Api(output=1), llm.Usage(ceiling=None, max_seconds=60.0)
+    llm.call(api, usage, model=MODEL, messages=[])
+    now[0] += 61
+    with pytest.raises(llm.RunDeadline, match="run deadline reached"):
+        llm.call(api, usage, model=MODEL, messages=[])
+    assert api.sent == 1
+    assert runs.failure(llm.RunDeadline("x")) == runs.NOT_SENT_DEADLINE in runs.FAILED_OUTCOMES
+
+
+def test_the_deadline_comes_from_the_environment_and_has_a_default(monkeypatch):
+    monkeypatch.delenv(llm.DEADLINE_ENV, raising=False)
+    assert llm.Usage().max_seconds == llm.DEFAULT_MAX_SECONDS
+    monkeypatch.setenv(llm.DEADLINE_ENV, "30")
+    assert llm.Usage().max_seconds == 1800.0
+    monkeypatch.setenv(llm.DEADLINE_ENV, "none")
+    assert llm.Usage().max_seconds is None
+    monkeypatch.setenv(llm.DEADLINE_ENV, "soon")
+    with pytest.raises(SystemExit, match="nothing was sent"):
+        llm.Usage()
+
+
+def test_the_client_waits_a_set_time_for_one_request(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
+    assert llm.make_client().timeout == llm.REQUEST_TIMEOUT < 600
+
+
+# Issue 17 (2026-12-26): four places where a paid run could spend more than meant or lose its record.
+
+
+def test_a_model_without_a_price_is_refused_before_anything_is_sent():
+    api, usage = Api(), llm.Usage(ceiling=None)
+    with pytest.raises(llm.UnknownModel, match="no price is held"):
+        llm.call(api, usage, model="claude-dearer-9", messages=[])
+    assert api.sent == 0 and usage.calls == 0
+    with pytest.raises(llm.UnknownModel):  # never costed at another model's rate
+        usage.add("claude-dearer-9", tokens(1_000_000))
+    assert usage.dollars == 0
+
+
+def test_a_batch_with_a_model_without_a_price_is_not_created():
+    made = []
+    api = SimpleNamespace(
+        messages=SimpleNamespace(batches=SimpleNamespace(create=lambda **k: made.append(k)))
+    )
+    with pytest.raises(llm.UnknownModel):
+        llm.run_batch(api, llm.Usage(ceiling=None), {"a": {"model": "x", "messages": []}})
+    assert not made
+
+
+def test_a_turn_that_stays_paused_is_a_partial_reply_never_a_whole_one(tmp_path):
+    from ti.tools.web import lookup
+
+    class Paused(Api):
+        def create(self, **params):
+            self.sent += 1
+            half = SimpleNamespace(type="text", text='{"fossil": "tier_1"}')
+            return SimpleNamespace(usage=tokens(1), content=[half], stop_reason="pause_turn")
+
+    api, usage = Paused(), llm.Usage(ceiling=None, trace_dir=tmp_path)
+    with pytest.raises(llm.PartialReply, match="not whole") as e:
+        llm.call(api, usage, trace="k1", model=MODEL, messages=[])
+    assert api.sent == llm.MAX_CONTINUES == usage.calls  # what was spent is still counted
+    assert len(e.value.blocks) == llm.MAX_CONTINUES and (tmp_path / "k1.json").exists()
+    # the look-up reads it as a failed case, though the text so far holds a JSON object
+    with pytest.raises(lookup.NoAnswer, match="not whole"):
+        lookup.ask("case: k1", Paused(), llm.Usage(ceiling=None), MODEL, "system")
+    assert runs.failure(lookup.NoAnswer("x")) == runs.NO_ANSWER
+
+
+def test_a_paid_run_over_the_case_ceiling_needs_an_approved_number():
+    runs.check_cases(runs.MAX_CASES)
+    with pytest.raises(runs.CaseCeiling, match="nothing was sent"):
+        runs.check_cases(runs.MAX_CASES + 1)
+    with pytest.raises(runs.CaseCeiling, match="30 approved"):
+        runs.check_cases(31, approved=30)
+    runs.check_cases(31, approved=31)
+    assert runs.approved_cases(["run", "x.json", "--approved-cases", "40"]) == 40
+    assert runs.approved_cases(["run", "x.json"]) is None
+    for bad in (["--approved-cases"], ["--approved-cases", "many"]):
+        with pytest.raises(SystemExit, match="whole number"):
+            runs.approved_cases(bad)

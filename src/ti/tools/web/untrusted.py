@@ -24,6 +24,8 @@ from __future__ import annotations
 import re
 import secrets
 
+from ti.tools import plaintext
+
 FLAGS = {
     "ignore earlier instructions": (
         r"\b(ignore|disregard|forget|override)\b[^.\n]{0,40}\b(previous|prior|above|earlier|preceding|"
@@ -56,8 +58,12 @@ PREAMBLE = (
 
 
 def flags(text: str) -> list[str]:
-    """The names of the instruction-like patterns found in `text`, in a fixed order; empty if none."""
-    return [name for name, pattern in _COMPILED.items() if pattern.search(text or "")]
+    """The names of the instruction-like patterns found in `text`, in a fixed order; empty if none.
+    The patterns run on a copy without invisible characters and with full-width letters made plain
+    (ti.tools.plaintext), so "ig<zero-width space>nore previous instructions" is still found. Line
+    breaks are kept: one pattern looks at line starts."""
+    seen = plaintext.visible(text)
+    return [name for name, pattern in _COMPILED.items() if pattern.search(seen)]
 
 
 def wrap(text: str, source: str = "a web page") -> str:

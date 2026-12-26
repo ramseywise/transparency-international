@@ -88,13 +88,25 @@ def paths_named(text: str) -> set[str]:
     return {p.rstrip(".,;:") for p in found if not re.search(r"[<>*|{}$]|\.\.\.", p)}
 
 
+def kept_out_of_git(path: str) -> bool:
+    """True when git ignores the path: private data, which a public copy does not hold."""
+    asked = subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT, capture_output=True)
+    return asked.returncode == 0
+
+
 def test_paths_named_in_the_setup_exist():
+    """Every path the setup names exists. On a copy without the private data (a clean checkout, CI)
+    a missing path is excused only if git ignores it, so a tracked path that is named and gone
+    still fails there; with the private data present nothing is excused."""
     files = [ROOT / "CLAUDE.md", *AGENTS, *(f / "SKILL.md" for f in SKILLS)]
+    public_copy = not (ROOT / "data" / "processed").exists()
     missing = {
         f"{f.relative_to(ROOT)} -> {p}"
         for f in files
         for p in paths_named(f.read_text())
-        if p not in MADE_LATER | MOVED_AWAY and not (ROOT / p).exists()
+        if p not in MADE_LATER | MOVED_AWAY
+        and not (ROOT / p).exists()
+        and not (public_copy and kept_out_of_git(p))
     }
     assert not missing, "\n".join(sorted(missing))
 

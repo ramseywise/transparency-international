@@ -19,7 +19,7 @@ save    stores replies that org-lookup helpers gave in a chat session (one JSON 
 
 Run from the study folder:
     uv run python -I -m ti.studies.unfccc_delegates.lookups.final_new_orgs build
-    uv run python -I -m ti.studies.unfccc_delegates.lookups.final_new_orgs run 1 [--limit N] [--dry-run]
+    uv run python -I -m ti.studies.unfccc_delegates.lookups.final_new_orgs run 1 [--limit N] [--dry-run] [--approved-cases N]
     uv run python -I -m ti.studies.unfccc_delegates.lookups.final_new_orgs save <replies.jsonl> <model>
 Prints counts only, never names. Provisional: not independently checked.
 """
@@ -187,22 +187,27 @@ def run_batch(argv: list[str]) -> None:
         return
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise SystemExit("ANTHROPIC_API_KEY is not set: nothing was sent.")
-    from ti.tools.web import llm, pages
-    from ti.tools.web.llm import append_jsonl
+    from ti.tools.web import llm, pages, runs
 
+    approved = runs.approved_cases(argv)
+    runs.check_cases(len(p["todo"]), approved)
     model, version, usage = llm.agent_model("org-lookup"), OP.codebook_version(), llm.Usage()
+    llm.price(model)
     with pages.client() as http:
-        results = OP.run(p["todo"], llm.make_client(), http, usage, model, version)
-    entry = OP.manifest(
-        "final_new_orgs run " + " ".join(argv),
-        model,
-        version,
-        p,
-        results,
-        usage.as_dict(),
-        pages.today(),
-    )
-    append_jsonl(OP.RUNS, entry)
+        _, entry = OP.run_logged(
+            "final_new_orgs run " + " ".join(argv),
+            p,
+            p["todo"],
+            llm.make_client(),
+            http,
+            usage,
+            model,
+            version,
+            pages.today(),
+            approved=approved,
+            records=OP.RECORDS,
+            log=OP.RUNS,
+        )
     print(
         f"saved {entry['saved']}, errors {entry['errors']}, quote on page {entry['quote_on_page']},",
         f"about ${entry['estimated_dollars']}",

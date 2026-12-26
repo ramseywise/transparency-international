@@ -24,7 +24,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from ti import layout
-from ti.tools import schemas
+from ti.tools import runlog, schemas
 
 ROOT = layout.STUDY
 AGENTS = ROOT / ".claude" / "agents"
@@ -44,14 +44,50 @@ DEFAULT_CEILING = 50.0
 CEILING_ENV = "TI_MAX_DOLLARS"
 # A batch can take a day; one that has not ended after this long is cancelled, not waited on for ever.
 MAX_BATCH_WAIT = 26 * 3600.0
+# One request waits this long for the model and no longer (the client's own default is ten
+# minutes with no say of ours); a turn with several searches takes a few minutes at most.
+REQUEST_TIMEOUT = 300.0
+# One deadline per run: after this long no further request is sent (TI_MAX_MINUTES in the
+# environment, or Usage(max_seconds=...); "none" lifts it on purpose). A batch has its own wait.
+DEFAULT_MAX_SECONDS = 8 * 3600.0
+DEADLINE_ENV = "TI_MAX_MINUTES"
 
 
 class SpendCeiling(RuntimeError):
     """The run reached its spend ceiling: nothing further is sent."""
 
 
+class RunDeadline(RuntimeError):
+    """The run reached its deadline: nothing further is sent."""
+
+
 class BatchTimeout(RuntimeError):
     """A batch did not end within the time allowed and was cancelled."""
+
+
+class UnknownModel(ValueError):
+    """The model has no price here, so its cost cannot be counted: nothing is sent."""
+
+
+class PartialReply(RuntimeError):
+    """The server paused the turn more often than a call may continue it: the reply is not whole.
+    `msg` and `blocks` hold what had come back; the requests made are counted and traced."""
+
+    def __init__(self, text: str, msg=None, blocks=None):
+        super().__init__(text)
+        self.msg, self.blocks = msg, list(blocks or [])
+
+
+def price(model: str) -> tuple[float, float, float, float]:
+    """Dollars per million tokens for `model`. A model without a price raises: it is never costed
+    at another model's rate, because the spend ceiling would then count the wrong money."""
+    try:
+        return PRICES[model]
+    except KeyError:
+        raise UnknownModel(
+            f"no price is held for the model {model!r} (known: {', '.join(sorted(PRICES))}): "
+            "nothing was sent. Add its price to PRICES in ti.tools.web.llm first."
+        ) from None
 
 
 def default_ceiling() -> float | None:
@@ -69,6 +105,23 @@ def default_ceiling() -> float | None:
     if value <= 0:
         raise SystemExit(f"{CEILING_ENV} must be above zero (or 'none'): nothing was sent.")
     return value
+
+
+def default_max_seconds() -> float | None:
+    raw = os.environ.get(DEADLINE_ENV, "").strip().lower()
+    if not raw:
+        return DEFAULT_MAX_SECONDS
+    if raw in ("none", "off"):
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        raise SystemExit(
+            f"{DEADLINE_ENV}={raw!r} is not a number of minutes: nothing was sent."
+        ) from None
+    if value <= 0:
+        raise SystemExit(f"{DEADLINE_ENV} must be above zero (or 'none'): nothing was sent.")
+    return value * 60.0
 
 
 def agent_model(agent: str) -> str:
@@ -89,6 +142,8 @@ class Usage:
     calls: int = 0
     by_model: dict = field(default_factory=dict)
     ceiling: float | None = field(default_factory=default_ceiling)
+    max_seconds: float | None = field(default_factory=default_max_seconds)
+    started: float = field(default_factory=lambda: time.monotonic())
     trace_dir: Path | None = (
         None  # where each call's request and responses are kept; None keeps none
     )
@@ -115,7 +170,7 @@ class Usage:
         self.cache_write += vals[3]
         self.searches += n_search
         self.calls += 1
-        p = PRICES.get(model, PRICES["claude-sonnet-5-5"])
+        p = price(model)
         dollars = sum(v * r for v, r in zip(vals, p, strict=True)) / 1e6 * (0.5 if batch else 1.0)
         dollars += n_search * SEARCH_PRICE
         self.by_model[model] = self.by_model.get(model, 0.0) + dollars
@@ -125,8 +180,13 @@ class Usage:
         return round(sum(self.by_model.values()), 4)
 
     def check(self) -> None:
-        """Called before every request. Requests already under way when the ceiling is reached
-        still finish, so a run with several workers can end a little above it."""
+        """Called before every request. Requests already under way when the ceiling or the
+        deadline is reached still finish, so a run with several workers can end a little past it."""
+        if self.max_seconds is not None and time.monotonic() - self.started >= self.max_seconds:
+            raise RunDeadline(
+                f"run deadline reached: {self.max_seconds / 60:.0f} minutes "
+                f"(set {DEADLINE_ENV} to raise it)"
+            )
         if self.ceiling is not None and self.dollars >= self.ceiling:
             raise SpendCeiling(
                 f"spend ceiling reached: about ${self.dollars:.2f} of ${self.ceiling:.2f} "
@@ -148,7 +208,7 @@ class Usage:
 def make_client():
     import anthropic
 
-    return anthropic.Anthropic(max_retries=4)
+    return anthropic.Anthropic(max_retries=4, timeout=REQUEST_TIMEOUT)
 
 
 def _plain(o):
@@ -231,21 +291,29 @@ class Replay:
 def call(client, usage: Usage, trace: str | None = None, **params):
     """One request, continued if the server pauses a long search turn. Returns the final
     message and every content block across the continuations, in order. With `usage.trace_dir` set
-    the request and every response are kept under the name `trace` (or the message id)."""
+    the request and every response are kept under the name `trace` (or the message id).
+    A model without a price raises UnknownModel before anything is sent. A turn still paused after
+    MAX_CONTINUES requests raises PartialReply: an unfinished reply is never returned as a whole one."""
+    price(params["model"])
     messages = list(params.pop("messages"))
     first, responses = list(messages), []
     blocks: list = []
     try:
         for _ in range(MAX_CONTINUES):
             usage.check()
-            msg = client.messages.create(messages=messages, **params)
+            with runlog.step(runlog.MODEL, str(params.get("model", ""))):
+                msg = client.messages.create(messages=messages, **params)
             responses.append(msg)
             usage.add(params["model"], msg.usage)
             blocks += list(msg.content)
             if msg.stop_reason != "pause_turn":
                 return msg, blocks
             messages = messages + [{"role": "assistant", "content": msg.content}]
-        return msg, blocks
+        raise PartialReply(
+            f"the turn was still paused after {MAX_CONTINUES} requests: the reply is not whole",
+            msg,
+            blocks,
+        )
     finally:
         if usage.trace_dir is not None and responses:
             name = trace or str(getattr(responses[0], "id", "") or f"call-{usage.calls}")
@@ -301,12 +369,15 @@ def run_batch(
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
+    for p in requests.values():
+        price(p["model"])
     reqs = [
         Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**p))
         for cid, p in requests.items()
     ]
     usage.check()
-    batch = client.messages.batches.create(requests=reqs)
+    with runlog.step(runlog.MODEL, "batch", requests=len(reqs)):
+        batch = client.messages.batches.create(requests=reqs)
     log(f"Batch {batch.id} sent with {len(reqs)} requests; waiting for it to finish.")
     waited = 0.0
     while batch.processing_status != "ended":

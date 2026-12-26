@@ -58,6 +58,7 @@ def save(
     rec = clean(reply)
     checked = check(rec, client, cache)  # first: it saves the page that page_flags then reads
     flags = web.page_flags(rec["url"], rec["quote"], client, cache)
+    span = web.quote_span(rec["url"], rec["quote"], client, cache) if checked == ON_PAGE else None
     out = {
         "key": row["key"],
         "delegation": row["delegation"],
@@ -71,6 +72,7 @@ def save(
         "expert_checked": "no",
         **(more or {}),
         **({"page_flags": flags} if flags else {}),
+        **({"quote_span": span} if span else {}),
     }
     schemas.require(out, RECORD, f"look-up record {row['key']}")
     return store.write(records, row["key"], out)

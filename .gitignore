@@ -16,7 +16,6 @@ dist/
 .env
 .claude/settings.local.json
 .claude/skills/run-evals/runs/
-.claude/scripts/
 
 # Operating system and editor files
 .DS_Store
@@ -38,6 +37,7 @@ data/raw/*
 !data/raw/proceedings/
 data/raw/proceedings/*
 !data/raw/proceedings/manifest.csv
+!data/raw/proceedings/manifest-2.csv
 
 # The public tables of the delegates study: one file per COP (COP28 to COP31) with the list's own columns
 # and the added ones, and one row per organisation with its evidence. A fossil link is shown only with

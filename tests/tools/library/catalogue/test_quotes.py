@@ -175,3 +175,31 @@ def test_cli_exits_with_an_error_only_when_a_quote_fails(tmp_path, capsys):
     else:
         raise AssertionError("a failed quote must stop the command")
     assert "NOT_FOUND good findings[0]" in capsys.readouterr().out
+
+
+def test_a_found_quote_comes_back_with_where_it_is():
+    from ti.tools.library.catalogue.quotes import locate
+
+    whole, pages = source_text(PDF)
+    result, span = locate('undue influence is "not defined" - anywhere', 2, whole, pages)
+    assert result == "ok"
+    assert whole.original[span[0] : span[1]] == "Undue influence is “not defined” – anywhere"
+    # with an ellipsis: from the first piece to the last
+    result, span = locate("Fossil fuel interests [...] and organisations", 1, whole, pages)
+    assert result == "ok"
+    assert whole.original[span[0] : span[1]].startswith("Fossil fuel interests are defined")
+    assert locate("Fossil fuel lobbyists are defined", 1, whole, pages) == ("not_found", None)
+    (row,) = check_record({"id": "x", "findings": [{"quote": "A closing remark.", "page": 3}]}, PDF)
+    assert (
+        row["result"] == "ok"
+        and whole.original[row["span"][0] : row["span"][1]] == "A closing remark"
+    )
+
+
+def test_a_quote_must_begin_and_end_at_the_edge_of_a_word():
+    doc = {"pages": [{"page": 1, "blocks": ["The Annual report names Annex I parties only."]}]}
+    assert _check("report names Annex I parties", 1, doc) == "ok"
+    assert (
+        _check("nual report names Annex I parties", 1, doc) == "not_found"
+    )  # starts inside "Annual"
+    assert _check("The Annual report names Ann", 1, doc) == "not_found"  # ends inside "Annex"

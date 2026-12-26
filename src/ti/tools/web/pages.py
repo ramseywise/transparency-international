@@ -22,6 +22,8 @@ from urllib.parse import urlparse
 
 import httpx
 
+from ti.tools import plaintext, runlog
+
 USER_AGENT = "research-organisation-lookup/0.1 (public-interest research; httpx)"
 MAX_BYTES = 5_000_000
 TIMEOUT = 20.0
@@ -45,6 +47,12 @@ def check_quote(quote: str, page: dict) -> str:
     if not page.get("ok"):
         return NOT_OPENED
     return ON_PAGE if quote_on_page(quote, page.get("text") or "") else NOT_ON_PAGE
+
+
+def quote_span_on(quote: str, page: dict) -> tuple[int, int] | None:
+    """Where the quote is in the text of a fetched page; None when the page did not open or the
+    quote is not on it."""
+    return quote_span(quote, page.get("text") or "") if page.get("ok") else None
 
 
 def today() -> str:
@@ -203,7 +211,10 @@ def fetch(url: str, client: httpx.Client, cache: Path | None = None) -> dict:
         path = cache / f"{_key(url)}.json"
         if path.exists():
             return json.loads(path.read_text())
-    page = _fetch(url, client)
+    with runlog.step(runlog.TOOL, "fetch") as seen:
+        page = _fetch(url, client)
+        if not page["ok"]:
+            seen["error_class"] = "PageNotOpened"
     if cache is not None and (page["ok"] or not retryable(page["error"])):
         cache.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(page, ensure_ascii=False))
@@ -369,31 +380,36 @@ def normalise(s: str) -> str:
 MIN_QUOTE_CHARS = 15
 
 
-def quote_on_page(quote: str, page_text: str) -> bool:
-    q = normalise(quote).strip(" .\"'")
-    if len(q) < MIN_QUOTE_CHARS:
-        return False
-    page = normalise(page_text)
-    if q in page:
-        return True
+# Encyclopaedia footnote markers inside a sentence ("party [5] [6] ."), which a quote leaves out
+# and the pronunciation an encyclopaedia puts after a name ("s.a. ( french pronunciation:
+# [ sɛ̃ ɡɔbɛ̃ ] ) is a"), which a quote of the sentence leaves out (wave 2, 2026-11-26)
+MARKERS = re.compile(
+    r"\[\s*(\d+|[a-z]|note \d+|citation needed)\s*\]"
+    r"|\(\s*[^()]{0,40}pronunciation:\s*\[[^\]]*\]\s*\)"
+)
+SPACE = re.compile(r"\s+")
 
+
+def quote_span(quote: str, page_text: str) -> tuple[int, int] | None:
+    """Where the quote is on the page: (start, end) with `page_text[start:end]` the passage, or
+    None when it is not there. The comparison is exact after folding (case, spaces, quote marks,
+    dashes, hidden characters, words a PDF broke across lines); a quote must begin and end at the
+    edge of a word, so "Ann" is not found inside "Annual". There is no "close enough"."""
+    q = plaintext.fold(quote, join_broken_words=True)
+    needle = q.text.strip(" .\"'")
+    if len(needle) < MIN_QUOTE_CHARS:
+        return None
+    page = plaintext.fold(page_text, join_broken_words=True)
+    found = plaintext.find(needle, page, page_text)
+    if found:
+        return found
     # HTML breaks lines inside inline markup ("\nName\n", "LEGMC\n)"): same characters, spacing ignored
-    def tight(s):
-        return re.sub(r"\s+", "", s)
+    found = plaintext.find(SPACE.sub("", needle), page.without(SPACE), page_text)
+    if found:
+        return found
+    unmarked = SPACE.sub("", MARKERS.sub("", needle))
+    return plaintext.find(unmarked, page.without(MARKERS).without(SPACE), page_text)
 
-    if tight(q) in tight(page):
-        return True
 
-    # Encyclopaedia footnote markers inside a sentence ("party [5] [6] ."), which a quote leaves out
-    # and the pronunciation an encyclopaedia puts after a name ("s.a. ( french pronunciation:
-    # [ sɛ̃ ɡɔbɛ̃ ] ) is a"), which a quote of the sentence leaves out (wave 2, 2026-11-26)
-    def unmark(s):
-        return tight(
-            re.sub(
-                r"\[\s*(\d+|[a-z]|note \d+|citation needed)\s*\]|\(\s*[^()]{0,40}pronunciation:\s*\[[^\]]*\]\s*\)",
-                "",
-                s,
-            )
-        )
-
-    return unmark(q) in unmark(page)
+def quote_on_page(quote: str, page_text: str) -> bool:
+    return quote_span(quote, page_text) is not None

@@ -88,6 +88,7 @@ a{color:var(--q1)}
 .link.on{opacity:.75}
 .link.ghost{opacity:.03}
 .dim{opacity:.12}
+.off{opacity:.2}
 .node.sel circle{stroke:var(--focus);stroke-width:2.5}
 .open{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .open a{font-size:15.5px;font-weight:600;padding:7px 12px;border-radius:6px;border:1px solid var(--line);text-decoration:none;color:var(--fg)}
@@ -133,6 +134,7 @@ ol.fx .pg{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:
       <input type="search" id="q" placeholder="Find a source, term, method or finding" aria-label="Find a source, term, method or finding">
       <details class="fold" id="filters" open><summary>Filters</summary><div class="inner">
       <div class="ctl"><span class="clbl">Study</span><div class="seg" role="group" aria-label="Study" id="studySeg"></div></div>
+      <div class="ctl" id="qCtl" hidden><span class="clbl">Question</span><div class="seg" role="group" aria-label="Show sources for one question" id="qSeg"></div></div>
       <div class="ctl"><span class="clbl">Group by</span><div class="seg" role="group" aria-label="Group by">
         <button id="cStudy" aria-pressed="false">Study</button>
         <button id="cTopic" aria-pressed="true">Question</button>
@@ -156,7 +158,7 @@ ol.fx .pg{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:
 // question groups keep one colour per key; labels come from each study's map.json via graph.json
 const QCOL={Q1:"--q1",Q2:"--q2",Q3:"--lH",Q4:"--lI","Q1+Q2":"--both",method:"--method",context:"--context",multi:"--lG",unknown:"--unk"};
 const STUDY_COL=["--q1","--q2","--method","--context","--both","--lH","--lI","--lG"];
-let pick=null,STUDY="all",ALL=null,REPAINT=()=>{},STUDIES={};
+let pick=null,QF=null,STUDY="all",ALL=null,REPAINT=()=>{},STUDIES={};
 const KINDS=["scholarly","ti","report","official","data","news","other","unknown"];
 const KIND_LBL={scholarly:"Scholarly",ti:"Transparency International",report:"NGO / think-tank report",official:"Official (UN, government)",data:"Dataset",news:"News",other:"Other web",unknown:"Unrecorded"};
 const KIND_COL=["--q1","--q2","--method","--context","--both","--unk","--edge","--lJ"];
@@ -172,6 +174,12 @@ function boot(G){
   seg.innerHTML=keys.map(k=>`<button data-s="${k}" aria-pressed="${k===STUDY}">${k==="all"?"All studies":esc(STUDIES[k].name)}</button>`).join("");
   seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(STUDY===b.dataset.s)return;STUDY=b.dataset.s;
     seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+  // question filter: sources tagged with the chosen question stay full colour, the rest turn pale
+  const QK=[...new Set(Object.values(STUDIES).flatMap(x=>Object.keys(x.questions||{})).filter(k=>/^Q\d+$/.test(k)))].sort((a,b)=>a.slice(1)-b.slice(1));
+  const qs=document.getElementById("qSeg");document.getElementById("qCtl").hidden=!QK.length;
+  qs.innerHTML=["all",...QK].map(k=>`<button data-q="${k}" aria-pressed="${k==="all"}">${k==="all"?"All":k}</button>`).join("");
+  qs.querySelectorAll("button").forEach(b=>b.onclick=()=>{QF=b.dataset.q==="all"?null:b.dataset.q;
+    qs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));REPAINT();});
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>REPAINT());
   new MutationObserver(()=>REPAINT()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   render();
@@ -322,8 +330,10 @@ function init(G){
   // highlight state: `base` is what a click, search or legend pick lit up; hover sits on top of it
   let base=null,hover=null;
   function applyDim(){
-    const ids=hover||base;
-    node.classed("dim",d=>ids&&!ids.has(d.id));
+    const ids=hover||base,off=d=>QF&&!(d.qs||[]).includes(QF);
+    node.classed("dim",d=>ids&&!ids.has(d.id)).classed("off",d=>!(ids&&!ids.has(d.id))&&off(d));
+    bar.classed("off",o=>off(o.n));
+    link.classed("off",d=>off(d.source)||off(d.target));
     bar.classed("dim",o=>ids&&!ids.has(o.n.id)).classed("hot",o=>hover&&o.n.id===hover.id0);
     link.classed("ghost",!!hover).classed("on",d=>!hover&&base&&base.has(d.source.id)&&base.has(d.target.id)).classed("dim",d=>!hover&&base&&!(base.has(d.source.id)&&base.has(d.target.id)));
     paintLabels();
@@ -353,8 +363,9 @@ function init(G){
     const L=document.getElementById("legend");
     const _u=`<div class="row"><span class="dot" style="background:${shade(css("--fg"))}"></span>darker: not yet read</div>`;
     const lib=colourBy==="lib";
-    L.innerHTML=(lib?`<div class="row"><b>Topic</b>&nbsp;total (placed)</div>`:"")+GS.map(x=>{const m=nodes.filter(n=>groupOf(n)===x.k);
-      return `<div class="row pick${pick===x.k?" on":""}" data-k="${esc(x.k)}" role="button" tabindex="0"><span class="dot" style="background:${gcol(x.k)}"></span><b>${esc(groupLabel(x.k))}</b> ${m.length}${lib?` (${m.filter(n=>n.isNew).length})`:""}</div>`;}).join("")
+    const inQ=n=>(n.qs||[]).includes(QF);
+    L.innerHTML=(QF?`<div class="row"><b>${esc(QF)}</b>&nbsp;sources in each group, of all; the rest are pale</div>`:lib?`<div class="row"><b>Topic</b>&nbsp;total (placed)</div>`:"")+GS.map(x=>{const m=nodes.filter(n=>groupOf(n)===x.k);
+      return `<div class="row pick${pick===x.k?" on":""}" data-k="${esc(x.k)}" role="button" tabindex="0"><span class="dot" style="background:${gcol(x.k)}"></span><b>${esc(groupLabel(x.k))}</b> ${QF?`${m.filter(inQ).length} of ${m.length}`:m.length}${!QF&&lib?` (${m.filter(n=>n.isNew).length})`:""}</div>`;}).join("")
       +`<div class="row"><span class="ring"></span>thin ring: placed by nearest topic</div>`+(nodes.some(n=>!n.read)?_u:"");
     L.querySelectorAll(".pick").forEach(el=>{const go=()=>{pick=pick===el.dataset.k?null:el.dataset.k;selected=null;node.classed("sel",false);highlight(pick?new Set(nodes.filter(n=>groupOf(n)===pick).map(n=>n.id)):null);paint();};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter")go();};});
     ring(); paintLabels();
@@ -412,7 +423,7 @@ function init(G){
   const setLines=()=>Object.entries(LINES).forEach(([id,[c,m]])=>document.getElementById(id).setAttribute("aria-pressed",show.cites===c&&show.similar===m?"true":"false"));
   Object.entries(LINES).forEach(([id,[c,m]])=>document.getElementById(id).onclick=()=>{show.cites=c;show.similar=m;setLines();paint();if(selected)select(selected);});
   setLines();
-  REPAINT=paint;
+  REPAINT=()=>{paint();applyDim();};
   paint(); fit(); window.onresize=fit;
 }
 function short(t){t=t||"";return t.length>34?t.slice(0,32)+"…":t;}

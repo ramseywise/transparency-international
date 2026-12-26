@@ -76,8 +76,20 @@ def _study_folder(root: Path, study: str) -> Path:
 def _documents(root: Path, study: str) -> list[Path]:
     found = []
     for part in _parts(root, study):
-        found += [p for p in part.rglob("*") if p.is_file() and _served(root, study, p)]
+        found += [
+            p
+            for p in part.rglob("*")
+            if p.is_file() and _served(root, study, p) and _is_itself(root, study, p)
+        ]
     return sorted(found)
+
+
+def _is_itself(root: Path, study: str, path: Path) -> bool:
+    """A link is served only if the file it points to is a served document too. Search and the
+    listing read every path this returns, so a link in a study folder to a file elsewhere (the
+    data folder, another workspace) must not be listed or read under the link's name."""
+    real = path.resolve()
+    return real.is_relative_to(root.resolve()) and _served(root.resolve(), study, real)
 
 
 DOCUMENT_STATUSES = ("draft", "sent", "approved", "superseded")

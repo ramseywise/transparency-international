@@ -88,6 +88,13 @@ RECORD = {
         "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
         # what on the cited page reads as an instruction to a model (ti.tools.web.untrusted)
         "page_flags": {"type": "array", "items": _TEXT, "minItems": 1},
+        # where the quote is in the text of the cited page as saved: [start, end]
+        "quote_span": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0},
+            "minItems": 2,
+            "maxItems": 2,
+        },
         "department_sent": _TEXT,
         "first_lookup": {"type": "object"},
         "first_sector_sent": _TEXT,

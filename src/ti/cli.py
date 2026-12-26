@@ -18,9 +18,11 @@ Run from the workspace root.
 import runpy
 import sys
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 from ti import layout
+from ti.tools import runlog
 
 
 @dataclass(frozen=True)
@@ -230,7 +232,10 @@ def main(argv: list[str]) -> None:
         raise SystemExit(f"{stage.name} is not ready: missing {', '.join(gone)}")
     rest = argv[2:]
     sys.argv = [stage.module, *stage.args, *(rest[1:] if rest[:1] == ["--"] else rest)]
-    runpy.run_module(stage.module, run_name="__main__", alter_sys=True)
+    # one run id for everything this command does; the lines go to a private, untracked file
+    runlog.start(f"ti run {stage.name}", to=layout.DATA / "run-log" / f"{date.today()}.jsonl")
+    with runlog.step(runlog.TOOL, f"stage:{stage.name}"):
+        runpy.run_module(stage.module, run_name="__main__", alter_sys=True)
     if stage.name == "report":  # rule 6: the run that wrote the tables records them
         sys.argv = ["ti.tools.manifest", *BY_NAME["manifest"].args]
         runpy.run_module("ti.tools.manifest", run_name="__main__", alter_sys=True)

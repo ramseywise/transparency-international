@@ -112,9 +112,14 @@ def get_study(
             "next": "Call get_study again with one 'document' to read it. Start with "
             f"{_logs_phrase(root, study)} and the technical requirements beside it.",
         }
-    path = (folder / document).resolve()
+    try:
+        path: Path | None = (folder / document).resolve()
+    except (ValueError, OSError):
+        # a name the file system cannot hold (a NUL byte, a name too long) is not a served document
+        path = None
     if (
-        not path.is_relative_to(folder.resolve())
+        path is None
+        or not path.is_relative_to(folder.resolve())
         or not path.is_file()
         or not _served(folder.resolve(), study, path)
     ):

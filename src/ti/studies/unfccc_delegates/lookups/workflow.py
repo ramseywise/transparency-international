@@ -93,8 +93,10 @@ def run(
     cache: Path | None = PAGES,
     held: set[str] | None = None,
     workers: int = 4,
+    done: list[dict] | None = None,
 ) -> list[dict]:
-    """Look up, check and save each row. Held keys are refused here too, whatever the caller sent."""
+    """Look up, check and save each row. Held keys are refused here too, whatever the caller sent.
+    `done` collects each result as its case ends (see `run_logged`)."""
     from ti.tools.web import llm
 
     system = system_prompt()
@@ -109,7 +111,45 @@ def run(
             row, reply, model, codebook, http, records, cache, client_name=web.CLIENT, more=made
         )
 
-    return runs.run_all(rows, one, records, held_keys() if held is None else held, workers)
+    return runs.run_all(rows, one, records, held_keys() if held is None else held, workers, done)
+
+
+def run_logged(
+    command: str,
+    p: dict,
+    rows: list[dict],
+    api,
+    http,
+    usage,
+    model: str,
+    codebook: str,
+    date: str,
+    traces: Path | None = None,
+    approved: int | None = None,
+    records: Path = RECORDS,
+    log: Path = RUNS,
+    **more,
+) -> tuple[list[dict], dict]:
+    """A paid run with its line in the run log, whatever happens: `run`, then one line appended to
+    `log`. Before anything is sent the model must have a price and the number of cases must be under
+    the ceiling or approved (ti.tools.web.runs.check_cases). A run that stops half way (an interrupt,
+    a crash) still writes its line, marked `aborted`, with what it spent, and the error goes on."""
+    from ti.tools.web import llm
+
+    llm.price(model)
+    runs.check_cases(len(rows), approved)
+    done: list[dict] = []
+    try:
+        results = run(rows, api, http, usage, model, codebook, records, done=done, **more)
+    except BaseException as e:
+        results = done + runs.unfinished(rows, done)
+        why = f"{type(e).__name__}: {e}".rstrip(": ")
+        entry = manifest(command, model, codebook, p, results, usage.as_dict(), date, traces, why)
+        llm.append_jsonl(log, entry)
+        raise
+    entry = manifest(command, model, codebook, p, results, usage.as_dict(), date, traces)
+    llm.append_jsonl(log, entry)
+    return results, entry
 
 
 def manifest(
@@ -121,8 +161,11 @@ def manifest(
     usage: dict,
     date: str,
     traces: Path | None = None,
+    aborted: str | None = None,
 ) -> dict:
     more = {"prompt_sha256": prompt_version(system_prompt())}
+    if aborted:
+        more["aborted"] = aborted
     if traces is not None:
         more["traces"] = traces.relative_to(ROOT).as_posix() if traces.is_relative_to(ROOT) else ""
     return runs.manifest(command, model, codebook, p, results, usage, date, ROOT, more)

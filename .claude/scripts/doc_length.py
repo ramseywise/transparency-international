@@ -16,8 +16,9 @@ import sys
 from pathlib import Path
 
 WORDS_PER_PAGE = 450
-BACK_MATTER = re.compile(r"^#{1,3}\s+(annex|appendix|endnotes|references|notes|bibliography)\b",
-                         re.IGNORECASE)
+BACK_MATTER = re.compile(
+    r"^#{1,3}\s+(annex|appendix|endnotes|references|notes|bibliography)\b", re.IGNORECASE
+)
 HEADING = re.compile(r"^(#{1,2})\s+(.*)")
 
 
@@ -48,12 +49,20 @@ def report(path: Path, max_words: int | None) -> tuple[str, bool]:
     back = sum(s["words"] for s in secs if s["back"])
     lines = [f"{path.name}", f"{'words':>7}  section"]
     lines += [f"{s['words']:>7}  {'(back) ' if s['back'] else ''}{s['title']}" for s in secs]
-    lines.append(f"main text: {main} words, about {main / WORDS_PER_PAGE:.0f} pages; "
-                 f"annexes and notes: {back} words")
+    lines.append(
+        f"main text: {main} words, about {main / WORDS_PER_PAGE:.0f} pages; "
+        f"annexes and notes: {back} words"
+    )
     over = max_words is not None and main > max_words
     if max_words is not None:
-        lines.append(f"budget: {max_words} words. " + (
-            f"OVER by {main - max_words}: cut before handing over." if over else "Within budget."))
+        lines.append(
+            f"budget: {max_words} words. "
+            + (
+                f"OVER by {main - max_words}: cut before handing over."
+                if over
+                else "Within budget."
+            )
+        )
     return "\n".join(lines), over
 
 
