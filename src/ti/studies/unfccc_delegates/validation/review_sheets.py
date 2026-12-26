@@ -15,6 +15,7 @@ The files name people and carry fossil labels that are not approved: study team 
 
 Run from the study folder:
     uv run python -I -m ti.studies.unfccc_delegates.validation.review_sheets
+    uv run python -I -m ti.studies.unfccc_delegates.validation.review_sheets --eu   (the EU delegations only)
 """
 
 import csv
@@ -170,5 +171,46 @@ def main() -> None:
         )
 
 
+REVIEW_COLUMNS = ("review (ok, or the corrected label)", "review_notes", "reviewer", "review_date")
+
+
+def for_group(
+    sheets: dict[str, pd.DataFrame], delegations: list[str] | set[str]
+) -> dict[str, pd.DataFrame]:
+    """The two sheets cut down to the delegates of some delegations, with empty columns in front
+    for the reviewer. No label is changed and no row is chosen by its label: every row of those
+    delegations stays. Code never fills the reviewer's columns."""
+    out = {}
+    for name, t in sheets.items():
+        cut = t[t["state"].isin(set(delegations))].copy()
+        for c in reversed(REVIEW_COLUMNS):
+            cut.insert(0, c, "")
+        out[name] = cut
+    return out
+
+
+def eu_main() -> None:
+    """The sheets for the hand review of the EU delegations (Ramsey, 2026-12-26): the report's 28 EU
+    delegations, one reviewer. Written to data/processed/review-eu/, as .csv and .xlsx."""
+    from ti.studies.unfccc_delegates.report.report_final import BLOCS_FILE
+    from ti.tools import readercopy
+
+    b = pd.read_csv(BLOCS_FILE)
+    eu = sorted(b.delegation[b.bloc == "EU"])
+    folder = OUT / "review-eu"
+    folder.mkdir(exist_ok=True)
+    cut = for_group(build(), eu)
+    for name, file in (("fossil", "eu-fossil-review"), ("unknown", "eu-unknown-review")):
+        t = cut[name]
+        t.to_csv(folder / f"{file}.csv", index=False)
+        readercopy.write(t, folder / f"{file}.xlsx", sheet=file)
+        print(
+            f"{file}: {len(t)} delegates, {t.org_id[t.org_id != ''].nunique()} organisations, "
+            f"{t.state.nunique()} of {len(eu)} EU delegations"
+        )
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    eu_main() if "--eu" in sys.argv[1:] else main()
