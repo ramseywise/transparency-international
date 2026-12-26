@@ -18,10 +18,10 @@ that sits behind a bot filter can answer 200 with a challenge page; saved once u
 name it would never be fetched again, so it is refused: a manifest row, no file. A file already
 held that is not what its name says is counted and left out of ``file_en``; it is not deleted.
 
-Second route (off by default): a record with a symbol and no English file can be asked for at the
-UN Official Document System by symbol (``ods_url``). ``probe`` measures first how often that works,
-and what the records' landing pages show; it saves no document. Turn the route on only if the
-measured share makes it worth it.
+Second route (closed): a record with a symbol and no English file could be asked for at the UN
+Official Document System by symbol (``ods_url``). That site's robots file forbids automated access
+to the address (``ODS_CLOSED``), so the command line refuses it and ``probe`` does not ask it.
+``probe`` measures what the records' own pages at the UNFCCC site show; it saves no document.
 
 The manifest's first nine columns are as before; ``source``, ``terms`` and ``attribution`` were
 added on 2026-12-26. A manifest written before that keeps its nine columns untouched, and later
@@ -54,6 +54,12 @@ TIMEOUT = 60.0
 DELAY = 1.0
 MAX_BYTES = 50_000_000
 ODS = "https://documents.un.org/api/symbol/access"
+# The route is built and tested against a stand-in, and is not used against the live site.
+ODS_CLOSED = (
+    "the UN Official Document System is not asked: https://documents.un.org/robots.txt, read "
+    "2026-12-26, says 'User-agent: *' with 'Disallow: /doc', 'Disallow: /access' and "
+    "'Disallow: /api', and the route's address is under /api"
+)
 # Where a record's own page is taken to be. Not verified against the site: the probe reports the
 # HTTP status of every page, so a wrong address shows as refusals, not as "no English file".
 LANDING = BASE + "/documents/{id}"
@@ -459,12 +465,15 @@ def probe(
     limit: int | None = None,
     index_file: Path | None = None,
     day: str | None = None,
+    ods: bool = False,
 ) -> dict:
-    """Measure, for the records with a symbol and no English file, how often ODS returns a PDF by
-    symbol and what the record's landing page shows. One request per second by default, with the
-    collector's User-Agent. No document is saved: the answers are counted and one row per record
-    is written to ``processed/proceedings/route-probe.csv``. Reads the newest index already held
-    (or ``index_file``); it does not download the index."""
+    """Measure, for the records with a symbol and no English file, what the record's landing page
+    shows. One request per second by default, with the collector's User-Agent. No document is
+    saved: the answers are counted and one row per record is written to
+    ``processed/proceedings/route-probe.csv``. Reads the newest index already held (or
+    ``index_file``); it does not download the index. ODS is asked only with ``ods=True``, which the
+    command line never passes (``ODS_CLOSED``); without it the two ODS columns are empty, which
+    means "not asked", never "no file"."""
     day = day or date.today().isoformat()
     raw_root = study / "data" / "raw" / "proceedings"
     out_root = study / "data" / "processed" / "proceedings"
@@ -485,15 +494,18 @@ def probe(
     def ask(url: str) -> tuple[int, bytes]:
         if delay:
             time.sleep(delay)
+        # The decoded body, not the bytes as sent: the site compresses its pages, and a compressed
+        # page read as it came never looked like a page (found on the first live run, 2026-12-26).
         try:
-            return _get(client, url)
+            r = client.get(url)
+            return r.status_code, (r.content if r.status_code == 200 else b"")
         except httpx.HTTPError:
             return 0, b""
 
     rows = []
     try:
         for rec in records:
-            ods_status, body = ask(ods_url(str(rec["symbol"]).strip()))
+            ods_status, body = ask(ods_url(str(rec["symbol"]).strip())) if ods else (None, b"")
             page_status, page = ask(LANDING.format(id=int(rec["id"])))
             is_page = page_status == 200 and bool(HTML.match(page))
             rows.append(
@@ -502,7 +514,9 @@ def probe(
                     "symbol": str(rec["symbol"]).strip(),
                     "date": day,
                     "ods_status": ods_status,
-                    "ods_is_pdf": ods_status == 200 and not wrong_type(body, "x.pdf"),
+                    "ods_is_pdf": (ods_status == 200 and not wrong_type(body, "x.pdf"))
+                    if ods
+                    else None,
                     "landing_status": page_status,
                     "landing_is_page": is_page,
                     "landing_english_link": is_page
@@ -521,8 +535,12 @@ def probe(
     n = len(df)
     return {
         "records_with_a_symbol_and_no_english_file": n,
-        "ods_returned_a_pdf": int(df["ods_is_pdf"].sum()),
-        "ods_hit_rate": round(float(df["ods_is_pdf"].mean()), 3) if n else None,
+        "ods_returned_a_pdf": int(df["ods_is_pdf"].sum()) if ods else None,
+        "ods_hit_rate": round(float(df["ods_is_pdf"].mean()), 3) if ods and n else None,
+        "ods": "asked" if ods else f"not asked ({ODS_CLOSED})",
+        "landing_statuses": {
+            str(k): int(v) for k, v in df["landing_status"].value_counts().items()
+        },
         "landing_pages_opened": int(df["landing_is_page"].sum()),
         "landing_pages_with_an_english_file": int(df["landing_english_link"].sum()),
         "landing_pages_with_a_time_the_index_lacks": int(df["landing_time_the_index_lacks"].sum()),

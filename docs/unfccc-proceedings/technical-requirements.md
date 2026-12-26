@@ -49,16 +49,18 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 
 | Command | Added | Writes |
 |---|---|---|
-| `collect` | Checks the first bytes of each download against its file type and refuses a web page sent in place of a document; reports held files of the wrong type. Each manifest row names its source, the terms of use and the attribution. With `--ods`, also asks the UN Official Document System for texts with no English file (off unless asked) | new rows go to `data/raw/proceedings/manifest-2.csv` (the first manifest is left as it is); `data/processed/proceedings/downloads.csv` |
-| `probe` | Asks, for records with no English file, whether the Official Document System or the document's own page has one. Saves no document | `route-probe.csv` |
+| `collect` | Checks the first bytes of each download against its file type and refuses a web page sent in place of a document; reports held files of the wrong type. Each manifest row names its source, the terms of use and the attribution. `--ods` is refused (see below) | new rows go to `data/raw/proceedings/manifest-2.csv` (the first manifest is left as it is); `data/processed/proceedings/downloads.csv` |
+| `probe` | Asks, for records with no English file, whether the document's own page has one. Saves no document. The Official Document System is not asked | `route-probe.csv` |
+| `eyecheck` | Draws five version pairs at random (fixed seed) and lists their moved and renumbered units for a person to mark | `eye-check.xlsx` |
 | `diff` | Two more labels: *moved* (the same unit at another place) and *renumbered* (the same words under another number). Follows each bracketed passage and option to the next version: still bracketed, lifted, lifted and reworded, deleted; still an option, kept, deleted. Counts the words in and out of brackets and the listed modal words and qualifiers. No strength score | `bracket-fates.parquet`; an Excel copy of each table |
 | `groups` | Builds the table of negotiating groups and members from the lists held in the literature library, each row with its source and the date read, and checks each list against its expected count | `data/processed/reference/party-groups.csv` |
 
-- **Terms of use not read.** The terms pages of unfccc.int and the Official Document System could not be opened from this workspace on 2026-12-26. Each manifest row says "not read", not a guess.
-- **Hit rates not measured.** `probe` has not been run against the live sites; it needs Ramsey's word.
+- **Terms of use not read.** The terms pages of unfccc.int (empty page) and the UN (403) could not be opened from this workspace on 2026-12-26. Each manifest row says "not read", not a guess. `unfccc.int/robots.txt` has no rule on documents or files.
+- **Official Document System closed.** Its robots file (`documents.un.org/robots.txt`, read 2026-12-26) disallows `/api`, where this route's address is. The code does not ask it; its hit rate is unknown.
+- **Documents' own pages measured, 2026-12-26 (provisional).** 144 records with a symbol and no English file; all 144 pages opened; none shows an English file or a time the index lacks. This route recovers nothing.
 - **Word lists.** The modal words (shall, should, may) and qualifiers (as appropriate, national circumstances) were approved by Ramsey on 2026-12-26; the lead researcher's confirmation is not on record, and no codebook holds them yet. `bracket-fates.parquet` says so in each row.
 - **Groups.** 15 groups, 451 rows on 2026-12-26 (provisional). Five lists (African Group, Arab Group, Group SUR, LLDC, Mountain Group) have no expected count checked against a source. No list is approved. Which groups count is decision 6.
-- **Diff, rerun 2026-12-26 (provisional).** 2,024 unit comparisons: 612 removed, 531 modified, 457 unchanged, 351 added, 64 moved, 9 renumbered. 898 brackets and options followed. No moved or renumbered pair has been checked by eye.
+- **Diff, rerun 2026-12-26 (provisional).** 2,024 unit comparisons: 612 removed, 531 modified, 457 unchanged, 351 added, 64 moved, 9 renumbered. 898 brackets and options followed. No moved or renumbered pair has been checked by eye; a sheet of 19 units from five pairs is with Ramsey (`eye-check.xlsx`).
 
 ### Not checked
 
@@ -234,7 +236,7 @@ Raw files are never edited. The index is re-downloaded on a new date and each co
 3. **Part one's validation.** The Q2 comparison waits for part one's flag to be frozen and validated (proposal, decision 3). By what date?
 4. **Clean-up.** The clean-up from version 1, section 11 is still open: archive the modules nothing calls, and compress then delete the snapshot folders in `outputs/`, which cannot be recovered. Each step needs your explicit word.
 5. **Language.** Collect French and Spanish files for texts that have no English version?
-6. **Other routes to missing texts** (added 2026-12-26). May `probe` be run against the UN Official Document System and the documents' own pages, to measure how many of the missing English texts each holds? And who reads the two sites' terms of use, which could not be opened from here?
+6. **Other routes to missing texts** (added 2026-12-26). Answered 2026-12-26: the documents' own pages hold none of the 144, and the Official Document System forbids automated access, so both routes are closed. Still open: who reads the two sites' terms of use in a browser, which could not be opened from here?
 
 ### For Gvantsa (research)
 

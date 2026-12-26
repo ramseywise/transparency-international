@@ -1,4 +1,4 @@
-"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|groups``."""
+"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|groups``."""
 
 from __future__ import annotations
 
@@ -12,7 +12,9 @@ ROOT = layout.STUDY
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ti.studies.unfccc_proceedings")
-    ap.add_argument("step", choices=["collect", "probe", "extract", "segment", "diff", "groups"])
+    ap.add_argument(
+        "step", choices=["collect", "probe", "extract", "segment", "diff", "eyecheck", "groups"]
+    )
     ap.add_argument(
         "--study",
         default="",
@@ -28,8 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--ods",
         action="store_true",
-        help="collect: also ask the UN Official Document System, by symbol, for records with no "
-        "English file (run probe first and use this only if the hit rate is worth it)",
+        help="collect: refused. The UN Official Document System's robots file forbids automated "
+        "access to the address this route uses",
     )
     a = ap.parse_args(argv)
     study = ROOT / a.study
@@ -37,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.step == "collect":
         from . import collect
 
+        if a.ods:
+            raise SystemExit(f"--ods is refused: {collect.ODS_CLOSED}. Nothing was sent.")
         out = collect.collect(
             study, languages=tuple(a.languages), delay=a.delay, limit=a.limit, ods=a.ods
         )
@@ -56,6 +60,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import segment
 
         out = segment.run(study)
+    elif a.step == "eyecheck":
+        from . import diff
+
+        out = diff.eye_check_run(study)
     else:
         from . import diff
 

@@ -1,16 +1,16 @@
 # Research proposal: Corruption risks and vulnerabilities in environmental impact assessment: a global scoping study with insights from Peru and Indonesia
 
-Drafted 30 November 2026 (version 2)
+Drafted 26 December 2026 (version 3)
 
-*Status: draft for the lead researcher, version 2, 30 November 2026. Version 2 combines the proposed method of version 1 with what the study's library can add to each heading of the lead researcher's working-paper draft (section 3) and a design for interviews in Peru (6.6); the full literature review is reproduced as Annex C. Checked on 30 November 2026 by three independent reviewers (citations, methods, numbers); the fixes have not been re-checked. It is not approved. Decision numbers refer to section 9; section 11 sets out three research choices (R1–R3).*
+*Status: draft for the lead researcher, version 3, 26 December 2026. Version 3 updates version 2 (30 November) for the Q1 searches of 26 December. The library has grown from 128 to 239 read sources. What Q1 covers is stated in section 2; what the new sources add is in 3.3, 3.5, 3.6 and Annex E; how they were found is in Annex B. No definition or method step has changed (4.3). The literature review in Annex C is still the version of 30 November and does not cover the new sources. Version 2 was checked by three independent reviewers (citations, methods, numbers); the changes made in version 3 have not been independently checked. It is not approved. Decision numbers refer to section 9; section 11 sets out three research choices (R1–R3).*
 
 ## 1. Summary
 
 Environmental impact assessment (EIA) decides whether mines, dams, roads and power plants go ahead. The working paper asks two core questions: how and where corruption or undue political or industry influence enters EIA (Q1), and what makes an EIA system effective and how that is measured (Q2). Public participation and agency independence (Q3) and climate (Q4) are of secondary interest.
 
-The literature shows integrity risks at every stage of EIA, and several sources name the developer paying for the report as a structural conflict of interest. It does not show how often any risk materialises: no source measures frequency, and much of the evidence is allegation or perception (3.5, 3.7). The study therefore does not measure prevalence. It proposes a frame that defines integrity risk, separates corruption, undue influence and other integrity failures, and grades evidence on three levels (section 4), and applies it to Peru and Indonesia.
+The literature shows integrity risks at every stage of EIA, and several sources name the developer paying for the report as a structural conflict of interest. A search for Q1 on 26 December added 111 read sources. They bring two reported convictions for corruption tied to EIA approvals, one in each case country, and more on capture and on the weakening of EIA law (3.5, 3.6). The literature still does not show how often any risk materialises: no source measures frequency in a way that can be checked, and much of the evidence is allegation or perception (3.5, 3.7). The study therefore does not measure prevalence. It proposes a frame that defines integrity risk, separates corruption, undue influence and other integrity failures, and grades evidence on three levels (section 4), and applies it to Peru and Indonesia.
 
-The study has four parts: what the library of 128 read sources can add to each heading of the working-paper draft (section 3; the full review is Annex C); a claims table for each country from laws, audits, court rulings and studies, each claim tagged by stage, kind and evidence level; a comparison table reporting what was found, not reported and not searched (section 6); and, for Peru, where documents say least about practice, about 20 to 30 semi-structured interviews (6.6). A language model helps read documents and check citations but is not given interview material; every decision on definitions, disputed cases and conclusions is the researcher's. The model's core cost is about USD 14 to 19, or 20 to 28 with a margin of half again (section 7); the cost of fieldwork is not estimated.
+The study has four parts: what the library of 239 read sources can add to each heading of the working-paper draft (section 3; the full review is Annex C); a claims table for each country from laws, audits, court rulings and studies, each claim tagged by stage, kind and evidence level; a comparison table reporting what was found, not reported and not searched (section 6); and, for Peru, where documents say least about practice, about 20 to 30 semi-structured interviews (6.6). A language model helps read documents and check citations but is not given interview material; every decision on definitions, disputed cases and conclusions is the researcher's. The model's core cost is about USD 14 to 19, or 20 to 28 with a margin of half again (section 7); the cost of fieldwork is not estimated.
 
 The lead researcher is asked to decide 18 points: nine before the pilot, five before the Peru interviews, two before the final draft and two before publication (section 9). Three research choices within them, on evidence levels, the global sections and interview claims, are set out with options in section 11 (R1–R3).
 
@@ -27,6 +27,8 @@ The working questions, as recorded in the decision log (row of 29 November) and 
 - **Q3 (of interest).** How do public participation and the independence of the reviewing agency protect EIA, or fail to?
 - **Q4 (of interest).** How are climate and fossil-fuel emissions treated in EIA?
 
+**What Q1 covers.** The wording of Q1 is unchanged. To sort the library on 26 December, Q1 was taken to cover corruption, political or industry influence on EIA decisions, capture of agencies or consultants, and the weakening of EIA law. Sources on EIA performance, report quality, review and monitoring were tagged Q2, and those on participation Q3; a source may carry two tags. Within Q1, one search round looked only for corruption inside the EIA process: bribery of officials or reviewers, falsified reports, capture of consultants or agencies, and corruption in permits and inspection (Annex B). The technical contact set this boundary; it is put to the lead researcher in decision 1.
+
 The questions remain provisional until the lead researcher confirms the brief (decision 1). Peru and Indonesia were chosen by the lead researcher as cases where the global review is applied; they are not a sample and not separate studies (8).
 
 ## 3. What the library adds to the working paper
@@ -35,7 +37,9 @@ For each heading of the lead researcher's working-paper draft, this section list
 
 ### 3.1 The sources and their limits
 
-The library holds 128 read sources out of 3,698 items found (Annex B): 38 peer reviewed, 32 not and 58 unknown; 60 from 2020 or later and 14 with no year. The EIA effectiveness literature is well covered. Studies of corruption in EIA are thin: two linked studies for the U4 Anti-Corruption Resource Centre carry most of the stage analysis. The rest are country reports by NGOs and officials, law and guidance, and a few studies of regulation, mostly from the United States. The search was not systematic, exhaustive or double-screened, and 816 screened-in items remain unread; nothing here rests on them. Missing bodies of work are listed in 3.7.
+The library holds 239 read sources out of 7,679 items found (Annex B): 57 peer reviewed, 39 not and 143 unknown; 125 from 2020 or later and 20 with no year. Of these, 111 were read on 26 December after the Q1 searches, and the reader marked 102 of them as relevant to Q1. The EIA effectiveness literature is well covered. Work on corruption inside EIA is still small: two linked studies for the U4 Anti-Corruption Resource Centre carry most of the stage analysis, and the targeted search returned mostly off-topic results (Annex B). The new sources are mainly reports by NGOs and international bodies, corruption risk tools, single-country case studies and theory on regulatory capture.
+
+Limits of the new material: most sources were read in part, from passages chosen by code; three are not the published version and two scanned papers could not be read; at least ten proved not to be about EIA; and the screening was done by the assistant alone. The search was not systematic, exhaustive or double-screened, and 1,076 screened-in items remain unread; nothing here rests on them. Missing bodies of work are listed in 3.7.
 
 ### 3.2 To the section on the global development of EIA
 
@@ -48,40 +52,47 @@ A U4 paper, a related journal article by its authors, and UNEP's global review t
 
 | Stage | Weak point named in the library |
 |---|---|
-| Screening | Bribes so that no EIA is required;[16] fixed thresholds invite projects to be split or sized just below them[17] |
-| Scoping | Impacts left out of the terms of reference[18] |
-| Preparing the report | The consultant paid by the developer, a "direct conflict of interest";[19] payment used as leverage over findings[20] |
+| Screening | Bribes so that no EIA is required;[16] fixed thresholds invite projects to be split or sized just below them;[17] ambiguous rules let developers and regulators "negotiate what standards apply"[115] |
+| Scoping | Impacts left out of the terms of reference;[18] unclear criteria and unverified data allow "false baselines", a Transparency International risk tool argues[116] |
+| Preparing the report | The consultant paid by the developer, a "direct conflict of interest";[19] payment used as leverage over findings;[20] many assessments "lean toward conclusions favoring" the project (Israel, interviews);[117] falsified reports reported as acknowledged by China's environment ministry[119] |
 | Participation | Comes when decision-makers "have often become attached to a particular course of action";[21] consultations staged, according to interviewees[22] |
-| Review | Under-resourced review;[23] reported kickbacks in China and company staff editing studies in Peru[24] |
-| Decision | In most systems the authority may approve whatever the EIA found[25] |
-| Follow-up | Monitoring under-resourced;[26] "political intervention" in monitoring named by interviewees in Indonesia[27] |
+| Review | Under-resourced review;[23] reported kickbacks in China and company staff editing studies in Peru;[24] review "easily derailed by corruption", according to consultants interviewed in Kenya[120] |
+| Decision | In most systems the authority may approve whatever the EIA found;[25] in Malaysia a dam was started before its EIA was approved[122] |
+| Follow-up | Monitoring under-resourced;[26] "political intervention" in monitoring named by interviewees in Indonesia;[27] local departments in China reported to have told monitoring stations to "fabricate and tamper with" data[124] |
 
-The U4 authors call the framework theoretical, and its peer-reviewed version exploratory and based on interviews about perceptions.[28] The table shows where risks are said to arise, not how often.
+The U4 authors call the framework theoretical, and its peer-reviewed version exploratory and based on interviews about perceptions.[28] The additions of version 3 (notes 115 onwards) are of the same kind: arguments, interviews and reported statements. The table shows where risks are said to arise, not how often.
 
 ### 3.4 To the section on the principles of an effective EIA system
 
 - **Dimensions.** Effectiveness is usually split into procedural, substantive and transactive, following Sadler;[29] normative effectiveness[30][31] and legitimacy[32] were added later. One review splits legitimacy into organisational and knowledge legitimacy and argues that the field is biased to the first.[33] The definitions are not agreed.[34]
-- **Evaluation tools.** Report-review packages (Oxford Brookes, eight categories scored 0 to 5;[35] Lee and colleagues, the European Commission, CIEEM[36]); Wood's 14 system criteria, adapted by Ahmad and Wood;[37][38] 49 criteria agreed by 55 experts in a Delphi exercise;[39] and an index of 18 Latin American systems.[40]
+- **Evaluation tools.** Report-review packages (Oxford Brookes;[35] Lee and colleagues, the European Commission, CIEEM[36]); Wood's 14 system criteria;[37][38] 49 criteria agreed in a Delphi exercise;[39] and an index of 18 Latin American systems.[40]
 - **What has been measured.** Of 280 documents, 62.5 per cent study procedural effectiveness, 11.8 per cent substantive and 1.4 per cent transactive.[41] No satisfactory measure of influence on decisions exists,[42] and that EIA is worth its cost has not been shown.[43] The recurring finding is that EIA is procedurally effective and substantively weak.[44]
-- **Report quality.** Shares of satisfactory reports look alike: 69 per cent in Egypt[45] and in Cambodia,[46] 68 per cent in the United Kingdom and 71 per cent in the European Union.[47] In Egypt firms outscored single consultants (81 against 50 per cent), and every unsatisfactory report was accepted.[48] A complete report is not evidence of an honest or influential one.
-- **Disagreements.** Who grades decides the result: planning officers rated 70 per cent of reports satisfactory where 23 per cent met the review-package criteria.[49] Frameworks rarely transfer,[50] though Hanna and Noble argue that context "is not an excuse" for escaping evaluation.[51] One review links weak transactive performance to deregulation pressure.[52]
+- **Report quality.** Shares of satisfactory reports look alike: 69 per cent in Egypt[45] and in Cambodia,[46] 68 per cent in the United Kingdom and 71 per cent in the European Union.[47] In Egypt every unsatisfactory report was accepted.[48] A complete report is not evidence of an honest or influential one.
+- **Disagreements.** Who grades decides the result: planning officers rated 70 per cent of reports satisfactory where 23 per cent met the review-package criteria.[49] Frameworks rarely transfer,[50] though context "is not an excuse" for escaping evaluation.[51] One review links weak transactive performance to deregulation pressure.[52]
 - **What makes a system effective.** Not procedure alone,[53] but accurate prediction and follow-up,[54] distance from political decision[55] and decision-makers acting in the public interest, which no mechanism ensures.[56]
 
 ### 3.5 To the section on corruption and integrity risks
 
 - **Approval rates.** Chile rejected 13 of 380 energy projects;[57] India approved 587 and rejected 10 in 2006–2008, as reported by Human Rights Watch;[58] in Sardinia 12 per cent of screened projects were changed before decision.[59] An approval rate alone shows neither rubber-stamping nor improvement.
 - **Institutional vulnerabilities.** Economic ministries "typically win" against environmental agencies;[60] in South Africa the department promoting mining also licenses it.[61] Two United States studies show political influence on regulators, though not on project EIA.[62][63]
-- **Conflict of interest.** The developer pays for the assessment and employs those who prepare it.[64][65][66]
+- **Conflict of interest.** The developer pays for the assessment and employs those who prepare it.[64][65][66] In Brazil a 1997 rule change ending consultants' independence raised "suspicions concerning the honesty of the process".[118]
+- **Reported convictions (new).** In Indonesia a district head took "kickbacks and bribes from 2010 to 2017 in exchange for issuing coal mining licences and approving environmental impact assessments", as a Transparency International case atlas reports.[121] The UN Office on Drugs and Crime reports the 2019 conviction of a director in Peru's agriculture ministry who had approved EIAs for four palm-oil projects.[137] Both are second-hand reports of official findings; the judgments are sought in 6.2.
+- **Capture (new).** The theory warns that capture "is often misdiagnosed" on "weak evidentiary standards".[128] Case studies read it from the revolving door, which is legal in Brazil and "reinforced by illegal practices",[136] and from laws shaped "through excessive influence by the economic elite" in Peru.[132] A Brazilian study finds that licensing limits deforestation "when technical recommendations are diligently followed", and that limits are exceeded under high-level political pressure.[123]
+- **Other explanations (new).** In a Taiwanese case the developer and local government "appear to have worked together to circumvent" the EIA, yet the authors found "little evidence" of "bribes and kickbacks".[126] A Malaysian court rejected deliberate exemption "in favour of bureaucratic ineptitude".[127] Collusion without payment, and incompetence, must be ruled out before corruption is inferred (4.2).
+- **Risk tools (new).** An assessment of mining approvals in 18 countries found vulnerabilities "irrespective of their stage of economic development".[129] The OECD, as cited, places "one in four cases of corruption in the extractive sector" at licensing.[130] A UN guide warns that a loose definition of corruption is "often a precursor to an unfocused assessment".[131] These are tools and arguments, not tests of how often risks materialise.
 - **Where interference enters.** At the approval decision, "behind closed doors";[67] before review, through political assurances (Chile);[68] or behind technical justifications that "serve as a curtain" (Puerto Rico).[69] In Sardinia formally political decisions matched the technical evaluation in every case analysed.[70] A political decision step is a vulnerability, not proof of interference.
 - **Three things often run together.** Payments: a Cambodian consultancy was reportedly asked unofficially for USD 20,000 (about 13 per cent of its fee) to have a report approved, which the authors did not investigate.[71] Manipulated or bypassed procedure: an official committee in Goa found EIA studies manipulated;[72] a Cambodian hydropower assessment was approved after construction.[73] Lawful but undue influence: a Chilean minister replaced a reform bill within weeks of consulting business;[74] construction-sector lawyers shaped Puerto Rico's rules.[75] In the library payments rest on allegations and lawful influence is best documented, since it leaves a public record (the study's inference). Section 4.2 builds the frame on this.
 - **Participation.** An Indian court warned that such treatment would "reduce every public hearing to a farce", as reported by Human Rights Watch;[76] in Indonesia a coal company paid a village head monthly while persuading farmers to sell land.[77]
-- **Fast-tracking.** Brazil's 2025 licensing law, in force after Congress overrode presidential vetoes,[78][79] and Puerto Rico's permanent emergency procedure[80] make exemptions the rule. Nothing in the library covers digital permitting.
+- **Weakening the law.** Brazil's 2025 licensing law, in force after Congress overrode presidential vetoes,[78][79] and Puerto Rico's permanent emergency procedure[80] make exemptions the rule. New in version 3: India's 2020 draft exempted expansions of up to 50 per cent from public consultation;[135] for Indonesia and Peru see 3.6. Nothing in the library covers digital permitting.
 - **Remedies.** Proposed far more than tested; even bribery and collusion in Albania proved hard to show empirically.[81] An absence of sanctions does not show an absence of corruption.[82]
 
 ### 3.6 To the country sections on Peru and Indonesia
 
-**Peru.** The library holds no documented finding of corruption in Peruvian EIA. It holds:
+**Peru.** In version 2 the library held no documented finding of corruption in Peruvian EIA. It now holds one reported conviction (3.5),[137] and:
 
+- new on structure: the mining ministry's functions were "designed with a conflict of interest built into their very core"; with SENACE "there is still some room" for conflicts, since ministries can exempt projects from its review.[138] The ministry is said to keep the "final say", and the Conga review was criticised as "a mere formality";[140]
+- new on the rules: Law 30230 of 2014 set a limit of 45 business days for approving any EIA[132] and made sanctions by the enforcement agency exceptional for three years;[133]
+- new on consultants: the OECD found "recurrent problems" with the quality of consultants' documents, and a penalty regime since 2016;[139]
 - the law: the 2001 EIA law, its 2009 regulation, the 2008 legislative decree and the 2012 law creating SENACE;[83] SENACE's 2017 climate-adaptation guidelines;[84] draft mitigation guidelines of March 2025, adoption unknown;[85]
 - structural risks: ministries licensed the sectors they promoted until SENACE took over, partially and sector by sector;[86][87] a regional index rates Peru 2.5, in its "Low" band (1 means "High");[88] consultation was found opaque;[89]
 - one report (Dougherty 2015, cited by Williams and Dupuy) of companies helping ministry staff edit studies by flash drive;[90]
@@ -89,8 +100,11 @@ The U4 authors call the framework theoretical, and its peer-reviewed version exp
 
 **Indonesia.** The library holds:
 
-- the law: the 2009 environmental law, a 2012 regulation on implementing EIA[93] and the instruments (AMDAL, UKL-UPL, strategic assessment);[94] nothing on the 2020 job-creation law;
-- one case: a KPK prosecution for abuse of authority over a mining permit in Southeast Sulawesi, 2008–2014, the first using an EIA as evidence, reported in a 2024 preprint of unknown peer review.[95] The corruption concerned the permit, not the EIA;
+- the law: the 2009 environmental law, a 2012 regulation on implementing EIA[93] and the instruments (AMDAL, UKL-UPL, strategic assessment);[94]
+- new on the 2020 job-creation law: any project in an area with a detailed spatial plan "is exempted from the obligation to conduct EIA";[134]
+- two cases: the reported conviction of a district head for bribes tied to approving EIAs (3.5),[121] and a KPK prosecution for abuse of authority over a mining permit in Southeast Sulawesi, 2008–2014, the first using an EIA as evidence, reported in a 2024 preprint of unknown peer review.[95] In the second the corruption concerned the permit, not the EIA;
+- new on the courts and the appraisal: the Supreme Court annulled a cement company's environmental permit in 2016, and the province issued a new one on an addendum EIA, "bypassing the substantive grounds" of the ruling;[142] one legal study calls the independence of EIA appraisal "merely a 'myth' and 'illusion'";[141]
+- new on corruption risk: a KPK review found 18 of 21 forestry regulations "particularly susceptible to corruption";[143] and neither environmental nor anti-corruption law treats an environmental breach as corruption;[144]
 - allegations: projects going ahead without EIA approval;[96] "political intervention" in monitoring, named by interviewees;[97] and public participation in the mineral industry described as dominated by a "political-economy game".[98]
 
 Both share the structural risks in 3.3. For neither can the library say who funds reports, how often projects are refused, or what audits found (3.7, 6.2, 6.6).
@@ -104,11 +118,13 @@ Both share the structural risks in 3.3. For neither can the library say who fund
 | Evidence rests on allegations and perceptions | Method decision | Evidence levels kept apart in every table (4.4, decision 5) |
 | Corruption measurement, capture, process tracing, coder reliability, collective action | Knowledge | Targeted search; for method, before the pilot (decision 8) |
 | Peru: any audit, court ruling or anti-corruption finding on an EIA; how practitioners see the system | Knowledge and empirical | New document search (6.2) and interviews (6.6) |
-| Indonesia: the 2020 job-creation law; the court judgment in the KPK case | Knowledge | New document search (6.2) |
-| Seven unread library items on the two countries | Knowledge | Read before the country analysis (6.2) |
+| Indonesia: the text of the 2020 job-creation law; the judgments in the two cases in 3.6 | Knowledge | New document search (6.2) |
+| Peru: the judgment behind the reported 2019 conviction | Knowledge | New document search (6.2) |
+| Much new Q1 material is about mining, forest and other permits or inspection, not EIA itself | Method decision | Recorded under "the permit chain" (4.5, 4.7); the lead researcher confirms what Q1 covers (decision 1) |
+| Seven unread library items whose titles name the two countries | Knowledge | Read before the country analysis (6.2) |
 | Whether remedies work | Empirical | Out of scope; the paper reports the strength of evidence for each |
 
-The study adds a stage-by-stage, evidence-graded and traceable account of integrity risk in two countries and, for Peru, of how practitioners see the system. It does not claim to be the first while 816 screened-in sources remain unread.
+The study adds a stage-by-stage, evidence-graded and traceable account of integrity risk in two countries and, for Peru, of how practitioners see the system. It does not claim to be the first while 1,076 screened-in sources remain unread.
 
 ## 4. Proposed definitions
 
@@ -137,6 +153,8 @@ The kind is set by the act described, not by how well it is proven; proof is car
 ### 4.3 Departures from the literature review
 
 Where this proposal and the literature review (Annex C) differ, this proposal is the current plan. (1) The narrow and broad versions of undue influence are withdrawn; the evidence level (4.4) does that work. (2) Allegations, which the review recorded as "unknown", are recorded as level-3 claims: counted, but no finding rests on them (6.3). (3) Stages: the source's four plus the study's own, with the review's five mapped onto them (4.5). (4) Effectiveness adds legitimacy (4.6). (5) Evidence levels are set by what a claim rests on, not by peer review (4.4). (6) Rejection rates are read only beside withdrawal rates, and the indicators for Q3 and Q4 are those in 6.3.
+
+Version 3 changes none of these definitions. An outside reviewer of the Q1 source list proposed nine stages and five evidence levels; these proposals have not been assessed or adopted, and are named as options in decisions 4 and 5.
 
 ### 4.4 Levels of evidence
 
@@ -176,7 +194,7 @@ Each claim is recorded on separate dimensions: **country** (Peru or Indonesia; t
 
 There is no dataset of people or organisations. The study uses two kinds of source:
 
-- **The library**: 128 read sources for the global review (3.1), and seven unread items on the two countries.
+- **The library**: 239 read sources for the global review (3.1), and seven unread items whose titles name the two countries.
 - **Country documents**, still to be gathered: for each country, the EIA law and regulations, the decisions setting up the agencies, official reports (audits, annual reports, anti-corruption and court findings), and studies and NGO reports on specific cases. The expected number is 40 to 80 documents across both countries; this is a planning figure, not a count.
 
 What these sources cannot show: how often corruption happens (3.7), or its absence where nothing is documented. Official findings depend on enforcement, so a country with more prosecutions may look more corrupt (8). Documents are in Spanish and Indonesian, and are searched and read in their own language (6.2).
@@ -185,7 +203,9 @@ What these sources cannot show: how often corruption happens (3.7), or its absen
 
 ### 6.1 The global review
 
-The literature review is drafted from the 128 records and has been citation-checked (decision log, row of 30 November). It becomes the paper's sections on principles and on corruption risks; reading more is decision 15.
+The literature review is drafted from the first 128 records and has been citation-checked (decision log, row of 30 November). The 111 records added on 26 December are summarised for Q1 in Annex E and are to be worked into the review before it becomes the paper's sections on principles and on corruption risks. Reading more is decision 15.
+
+**How the Q1 sources were found** (detail in Annex B). Each round had its question, scope and stopping rule written down before any result was seen. Round one started from the technical contact's Q1 list and an outside reviewer's suggestions, ran eight searches of the OpenAlex index and followed the references of the new sources one step. At the technical contact's request a second step followed the references of the newly held texts. Round two ran eight further index searches and four web searches for reports by anti-corruption and governance bodies, limited to corruption inside EIA, permits and inspection. A candidate was screened in when its title or citing text showed it to be about influence on a stage of EIA, the weakening of EIA law, capture of licensing or an anti-corruption tool for approvals, and kept in when unsure. The stopping rule (a round that adds no new screened-in source) has not been met.
 
 ### 6.2 Gathering country documents
 

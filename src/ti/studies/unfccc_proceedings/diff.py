@@ -301,3 +301,53 @@ def run(study: Path) -> dict:
         "reader_copies": sorted(f"{n}.xlsx" for n in copies),
         "reader_copy_cells_cut": sum(c["cells_cut"] for c in copies.values()),
     }
+
+
+EYE_PAIRS = 5
+EYE_SEED = 12
+EYE_COLUMNS = ("right (yes / no / unsure)", "note")
+
+
+def eye_check(changes: pd.DataFrame, pairs: int = EYE_PAIRS, seed: int = EYE_SEED) -> pd.DataFrame:
+    """A sheet for a person to mark: every 'moved' and 'renumbered' unit of a few version pairs.
+
+    The pairs are drawn at random, with a fixed seed, from the pairs that have at least one such
+    unit, so the choice does not depend on what the units say. The two answer columns are left
+    empty: nothing here fills them in.
+    """
+    paired = changes[changes["change"].isin(["moved", "renumbered"])]
+    keys = paired[["from_id", "to_id"]].drop_duplicates().sort_values(["from_id", "to_id"])
+    drawn = keys.sample(n=min(pairs, len(keys)), random_state=seed)
+    out = paired.merge(drawn, on=["from_id", "to_id"]).sort_values(["from_id", "to_id", "from_seg"])
+    out = out[
+        [
+            "from_symbol",
+            "to_symbol",
+            "from_id",
+            "to_id",
+            "from_version",
+            "to_version",
+            "change",
+            "similarity",
+            "from_label",
+            "to_label",
+            "from_text",
+            "to_text",
+        ]
+    ].reset_index(drop=True)
+    for c in EYE_COLUMNS:
+        out[c] = ""
+    return out
+
+
+def eye_check_run(study: Path) -> dict:
+    out_root = study / "data" / "processed" / "proceedings"
+    sheet = eye_check(pd.read_parquet(out_root / "changes.parquet"))
+    copy = readercopy.write(sheet, out_root / "eye-check.xlsx")
+    return {
+        "file": str(out_root / "eye-check.xlsx"),
+        "version_pairs": int(sheet[["from_id", "to_id"]].drop_duplicates().shape[0]),
+        "units": len(sheet),
+        "by_change": {k: int(v) for k, v in sheet["change"].value_counts().items()},
+        "cells_cut": copy["cells_cut"],
+    }

@@ -309,7 +309,9 @@ def test_the_probe_counts_both_routes_and_saves_no_document(tmp_path):
     )
     index = tmp_path / "index.json"
     index.write_text(json.dumps(WITH_SYMBOLS), encoding="utf-8")
-    out = collect.probe(tmp_path, client=client, delay=0, index_file=index, day="2026-12-09")
+    out = collect.probe(
+        tmp_path, client=client, delay=0, index_file=index, day="2026-12-09", ods=True
+    )
     assert out["records_with_a_symbol_and_no_english_file"] == 2
     assert (out["ods_returned_a_pdf"], out["ods_hit_rate"]) == (1, 0.5)
     assert (out["landing_pages_opened"], out["landing_pages_with_an_english_file"]) == (1, 1)
@@ -317,6 +319,22 @@ def test_the_probe_counts_both_routes_and_saves_no_document(tmp_path):
     rows = pd.read_csv(tmp_path / "data/processed/proceedings/route-probe.csv")
     assert list(rows.columns) == collect.PROBE_COLUMNS and list(rows["ods_status"]) == [200, 200]
     assert list(rows["ods_is_pdf"]) == [True, False]
+
+
+def test_the_official_document_system_is_not_asked_unless_told_to(tmp_path):
+    """Its robots file forbids automated access to the route's address (read 2026-12-26)."""
+    from ti.studies.unfccc_proceedings import __main__ as cli
+
+    client, asked = serving({"/documents/5": b"<!doctype html><html></html>"}, WITH_SYMBOLS)
+    index = tmp_path / "index.json"
+    index.write_text(json.dumps(WITH_SYMBOLS), encoding="utf-8")
+    out = collect.probe(tmp_path, client=client, delay=0, index_file=index, day="2026-12-09")
+    assert len(asked) == 2 and not any("documents.un.org" in str(u) for u in asked)
+    assert out["ods_hit_rate"] is None and out["ods"].startswith("not asked")
+    rows = pd.read_csv(tmp_path / "data/processed/proceedings/route-probe.csv")
+    assert rows["ods_status"].isna().all() and rows["ods_is_pdf"].isna().all()  # not "no file"
+    with pytest.raises(SystemExit, match="robots.txt"):
+        cli.main(["collect", "--ods", "--study", str(tmp_path)])
 
 
 def test_extract_flags_footnotes_and_keeps_the_page():
@@ -566,3 +584,36 @@ def test_the_four_steps_run_end_to_end(tmp_path, site):
     row77 = chains[chains["chain"] == 77].iloc[0]
     assert (row77["versions_in_index"], row77["versions_with_text"]) == (2, 2)
     assert chains[chains["chain"] == 78].iloc[0]["versions_withdrawn"] == 1
+
+
+def test_the_eye_check_sheet_holds_only_moved_and_renumbered_units_and_no_answers():
+    import pandas as pd
+
+    from ti.studies.unfccc_proceedings import diff
+
+    rows = [
+        {
+            "from_id": i,
+            "to_id": i + 100,
+            "from_symbol": f"S/{i}",
+            "to_symbol": f"S/{i}/Rev.1",
+            "from_version": 1.0,
+            "to_version": 2.0,
+            "change": change,
+            "similarity": 0.9,
+            "from_seg": seg,
+            "from_label": "1",
+            "to_label": "2",
+            "from_text": "a",
+            "to_text": "a",
+        }
+        for i in range(8)
+        for seg, change in enumerate(["moved", "renumbered", "modified"])
+    ] + [{"from_id": 99, "to_id": 199, "change": "modified", "from_seg": 0}]
+    changes = pd.DataFrame(rows)
+    sheet = diff.eye_check(changes)
+    assert set(sheet["change"]) == {"moved", "renumbered"}
+    assert sheet[["from_id", "to_id"]].drop_duplicates().shape[0] == diff.EYE_PAIRS
+    assert 99 not in set(sheet["from_id"])  # a pair with no such unit is never drawn
+    assert (sheet[list(diff.EYE_COLUMNS)] == "").all().all()
+    assert sheet.equals(diff.eye_check(changes))  # the same draw each time
