@@ -73,3 +73,7 @@ Not yet found and worth a manual look: TI Indonesia's own MACRA country report; 
 2. Record each approved item: `screen in <id> --question Q1 --reason "..."` for existing ids; `fetch <url>` or `add` for new ones.
 3. Retry the open-access copies; list the rest as "no access" for Gvantsa or a library.
 4. `chunks`, `source-reader`, `index`, search-quality test, `flow`, as in `/find-sources`.
+
+### Download attempt, 2026-12-26 (later the same day)
+
+Ramsey approved the download. It could not be done from the cloud session (no private library, not linked to Ramsey's computer, publisher sites blocked). Links for every source are in `docs/eia/q1-download-list.md`; the full screened-in list is `docs/eia/screened-list.csv`. Both were made from the public ledger and the candidate CSV by a one-off script that was not kept in the repository.
