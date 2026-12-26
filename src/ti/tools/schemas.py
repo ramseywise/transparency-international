@@ -93,6 +93,8 @@ RUN_LINE = {
         "client": {"type": "string", "minLength": 1},
         "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
         "traces": TEXT,
+        # set only on the line of a run that stopped before its end: what stopped it
+        "aborted": {"type": "string", "minLength": 1},
         **{
             k: COUNT
             for k in (

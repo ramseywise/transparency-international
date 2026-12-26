@@ -12,6 +12,7 @@ not open are different things, and none of them is a negative finding):
   provider_error      anything else went wrong on the way (the API, the network); nothing saved
   not_sent_ceiling    the run reached its spend ceiling first; nothing sent, the case runs again
   not_sent_deadline   the run reached its deadline first; nothing sent, the case runs again
+  not_finished        the run stopped (an interrupt, a crash) before this case ended; the case runs again
   held                the key is on the held list and was not sent
   already_saved       the key has a record and was not sent again
   not_in_table        the key matches no case the caller knows
@@ -42,7 +43,47 @@ NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR = "no_answer", "could_not_save", "prov
 NOT_SENT_CEILING, NOT_SENT_DEADLINE = "not_sent_ceiling", "not_sent_deadline"
 HELD, ALREADY_SAVED, NOT_IN_TABLE = "held", "already_saved", "not_in_table"
 SAVED_OUTCOMES = (COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK)
-FAILED_OUTCOMES = (NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR, NOT_SENT_CEILING, NOT_SENT_DEADLINE)
+NOT_FINISHED = "not_finished"
+FAILED_OUTCOMES = (
+    NO_ANSWER,
+    COULD_NOT_SAVE,
+    PROVIDER_ERROR,
+    NOT_SENT_CEILING,
+    NOT_SENT_DEADLINE,
+    NOT_FINISHED,
+)
+# A paid run of more cases than this is refused unless the caller says how many cases the
+# researcher approved (issue 17: the ceiling was a sentence in a hook's message, counted nowhere).
+MAX_CASES = 20
+APPROVED_FLAG = "--approved-cases"
+
+
+class CaseCeiling(SystemExit):
+    """A paid run over the case ceiling with no approval for its size: nothing is sent."""
+
+
+def check_cases(n: int, approved: int | None = None, ceiling: int = MAX_CASES) -> None:
+    """Refuse a paid run of more than `ceiling` cases unless `approved` covers all `n` of them."""
+    if n <= ceiling or (approved is not None and n <= approved):
+        return
+    said = f"{approved} approved" if approved is not None else "no approval given"
+    raise CaseCeiling(
+        f"{n} cases is over the ceiling of {ceiling} for a paid run ({said}): nothing was sent. "
+        f"Ask the researcher, then run again with {APPROVED_FLAG} N (N at least {n}), "
+        "or use --limit for a smaller run."
+    )
+
+
+def approved_cases(argv: list[str]) -> int | None:
+    """The number after --approved-cases on a command line, or None."""
+    if APPROVED_FLAG not in argv:
+        return None
+    try:
+        return int(argv[argv.index(APPROVED_FLAG) + 1])
+    except (IndexError, ValueError):
+        raise SystemExit(f"{APPROVED_FLAG} needs a whole number: nothing was sent.") from None
+
+
 BY_CHECK = {ON_PAGE: COMPLETED, NOT_ON_PAGE: QUOTE_NOT_ON_PAGE, NOT_OPENED: PAGE_NOT_OPENED}
 
 
@@ -64,21 +105,44 @@ def outcome(result: dict) -> str:
 
 
 def run_all(
-    rows: list[dict], one: Callable[[dict], dict], records: Path, held: set[str], workers: int = 4
+    rows: list[dict],
+    one: Callable[[dict], dict],
+    records: Path,
+    held: set[str],
+    workers: int = 4,
+    done: list[dict] | None = None,
 ) -> list[dict]:
     """`one(row)` for each row that is neither held nor saved. Held keys are refused here, whatever
     the caller sent. An error becomes {"key", "error", "outcome"} and saves nothing, so the key runs
-    again."""
+    again. Each result is also added to `done` as its case ends, so a run that is stopped half way
+    still knows what it finished."""
     rows = [r for r in rows if r["key"] not in held and not saved(records, r["key"])]
 
     def safe(row):
         try:
-            return one(row)
+            out = one(row)
         except Exception as e:
-            return {"key": row["key"], "error": f"{type(e).__name__}: {e}", "outcome": failure(e)}
+            out = {"key": row["key"], "error": f"{type(e).__name__}: {e}", "outcome": failure(e)}
+        if done is not None:
+            done.append(out)
+        return out
 
     with ThreadPoolExecutor(workers) as pool:
         return list(pool.map(safe, rows))
+
+
+def unfinished(rows: list[dict], done: list[dict]) -> list[dict]:
+    """A failure line for each row a stopped run has no result for."""
+    got = {r["key"] for r in done}
+    return [
+        {
+            "key": r["key"],
+            "error": "the run stopped before this case ended",
+            "outcome": NOT_FINISHED,
+        }
+        for r in rows
+        if r["key"] not in got
+    ]
 
 
 def manifest(
@@ -138,6 +202,9 @@ def past_cost_per_case(runs: Path) -> float | None:
     if not runs.exists():
         return None
     rows = [json.loads(x) for x in runs.read_text().splitlines() if x.strip()]
-    rows = [r for r in rows if r.get("client") == CLIENT and r.get("saved")]
+    # a run that was stopped counts cases it never sent, so it says nothing about the cost of one
+    rows = [
+        r for r in rows if r.get("client") == CLIENT and r.get("saved") and not r.get("aborted")
+    ]
     n = sum(r["saved"] + r["errors"] for r in rows)
     return sum(r["estimated_dollars"] for r in rows) / n if n else None

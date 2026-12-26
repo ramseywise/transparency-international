@@ -65,6 +65,31 @@ class BatchTimeout(RuntimeError):
     """A batch did not end within the time allowed and was cancelled."""
 
 
+class UnknownModel(ValueError):
+    """The model has no price here, so its cost cannot be counted: nothing is sent."""
+
+
+class PartialReply(RuntimeError):
+    """The server paused the turn more often than a call may continue it: the reply is not whole.
+    `msg` and `blocks` hold what had come back; the requests made are counted and traced."""
+
+    def __init__(self, text: str, msg=None, blocks=None):
+        super().__init__(text)
+        self.msg, self.blocks = msg, list(blocks or [])
+
+
+def price(model: str) -> tuple[float, float, float, float]:
+    """Dollars per million tokens for `model`. A model without a price raises: it is never costed
+    at another model's rate, because the spend ceiling would then count the wrong money."""
+    try:
+        return PRICES[model]
+    except KeyError:
+        raise UnknownModel(
+            f"no price is held for the model {model!r} (known: {', '.join(sorted(PRICES))}): "
+            "nothing was sent. Add its price to PRICES in ti.tools.web.llm first."
+        ) from None
+
+
 def default_ceiling() -> float | None:
     raw = os.environ.get(CEILING_ENV, "").strip().lower()
     if not raw:
@@ -145,7 +170,7 @@ class Usage:
         self.cache_write += vals[3]
         self.searches += n_search
         self.calls += 1
-        p = PRICES.get(model, PRICES["claude-sonnet-5-5"])
+        p = price(model)
         dollars = sum(v * r for v, r in zip(vals, p, strict=True)) / 1e6 * (0.5 if batch else 1.0)
         dollars += n_search * SEARCH_PRICE
         self.by_model[model] = self.by_model.get(model, 0.0) + dollars
@@ -266,7 +291,10 @@ class Replay:
 def call(client, usage: Usage, trace: str | None = None, **params):
     """One request, continued if the server pauses a long search turn. Returns the final
     message and every content block across the continuations, in order. With `usage.trace_dir` set
-    the request and every response are kept under the name `trace` (or the message id)."""
+    the request and every response are kept under the name `trace` (or the message id).
+    A model without a price raises UnknownModel before anything is sent. A turn still paused after
+    MAX_CONTINUES requests raises PartialReply: an unfinished reply is never returned as a whole one."""
+    price(params["model"])
     messages = list(params.pop("messages"))
     first, responses = list(messages), []
     blocks: list = []
@@ -281,7 +309,11 @@ def call(client, usage: Usage, trace: str | None = None, **params):
             if msg.stop_reason != "pause_turn":
                 return msg, blocks
             messages = messages + [{"role": "assistant", "content": msg.content}]
-        return msg, blocks
+        raise PartialReply(
+            f"the turn was still paused after {MAX_CONTINUES} requests: the reply is not whole",
+            msg,
+            blocks,
+        )
     finally:
         if usage.trace_dir is not None and responses:
             name = trace or str(getattr(responses[0], "id", "") or f"call-{usage.calls}")
@@ -337,6 +369,8 @@ def run_batch(
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
+    for p in requests.values():
+        price(p["model"])
     reqs = [
         Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**p))
         for cid, p in requests.items()

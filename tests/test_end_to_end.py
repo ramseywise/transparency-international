@@ -60,6 +60,8 @@ def test_a_made_up_run_from_list_to_checked_record(tmp_path, monkeypatch):
     monkeypatch.setattr(
         socket, "socket", lambda *a, **k: pytest.fail("the made-up run opened a connection")
     )
+    # a model must have a price before anything is sent (issue 17): the made-up one is given one
+    monkeypatch.setitem(llm.PRICES, "made-up-model", (1.0, 1.0, 1.0, 1.0))
     monkeypatch.setattr(
         pages,
         "fetch",

@@ -25,7 +25,7 @@ Run from the workspace root:
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass queue [min_delegates]    (stopped, see NO_QUEUE_TABLE)
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass save <key> <reply.json> <model>
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass never-searched           (stopped, same reason)
-  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run <keys.json> [--limit N] [--dry-run]
+  uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass run <keys.json> [--limit N] [--dry-run] [--approved-cases N]
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass source <url>              (which records rest on a page)
   uv run python -I -m ti.studies.unfccc_delegates.lookups.one_pass finding <column> <value>  (which records are behind a label, e.g. fossil_tier "tier 1")
 `run` looks each key up through the Anthropic API (the org-lookup prompt and model, server web search
@@ -34,6 +34,8 @@ keys that already have a record and every key in held_keys.json, so it resumes w
 <keys.json> is a list of keys (blocks/blockN.json) or of entries with a "key" (inputs.json).
 Each run appends one line to data/processed/lookup_runs.jsonl: command, git commit, codebook
 version, model, counts and estimated cost. --dry-run calls nothing and prints what would run.
+A run of more than 20 cases is refused unless --approved-cases N says the researcher approved N
+cases or more. A run that is stopped half way still writes its line, marked "aborted".
 The last lists bodies of unknown kind that no search has covered, in never_searched_inputs.json;
 a kind found for one is counted by ti.studies.unfccc_delegates.rules.outside_kinds.
 Writes data/processed/one-pass/inputs.json (organisation names only, no people) and
@@ -85,6 +87,7 @@ from ti.studies.unfccc_delegates.lookups.workflow import (  # noqa: F401
     past_cost_per_case,
     plan,
     run,
+    run_logged,
     system_prompt,
 )
 from ti.tools.web import runs
@@ -148,33 +151,42 @@ def run_command(orgs: pd.DataFrame, argv: list[str]) -> None:
     )
     if p["missing"]:
         print("not in the table:", " ".join(p["missing"][:20]))
+    approved = runs.approved_cases(argv)
     if dry or not rows:
+        if len(rows) > runs.MAX_CASES and (approved is None or len(rows) > approved):
+            print(
+                f"over the ceiling of {runs.MAX_CASES} cases: the run itself needs "
+                f"{runs.APPROVED_FLAG} N once the researcher has approved its size"
+            )
         return
+    runs.check_cases(len(rows), approved)
     from ti.tools.web import llm, pages
 
     model, version = llm.agent_model("org-lookup"), codebook_version()
+    llm.price(model)
     usage = llm.Usage(trace_dir=TRACES)
     with pages.client() as http:
-        results = run(rows, llm.make_client(), http, usage, model, version, RECORDS)
+        results, entry = run_logged(
+            " ".join(["one_pass"] + argv),
+            p,
+            rows,
+            llm.make_client(),
+            http,
+            usage,
+            model,
+            version,
+            pages.today(),
+            TRACES,
+            approved,
+            RECORDS,
+            RUNS,
+        )
     for r in results:
         print(
             r["key"],
             runs.outcome(r),
             r.get("error") or f"{r['fossil']} {r['renewable']} {r['check']}",
         )
-    entry = manifest(
-        " ".join(["one_pass"] + argv),
-        model,
-        version,
-        p,
-        results,
-        usage.as_dict(),
-        pages.today(),
-        TRACES,
-    )
-    from ti.tools.web.llm import append_jsonl
-
-    append_jsonl(RUNS, entry)
     print(
         f"saved {entry['saved']}, errors {entry['errors']}, quote on page "
         f"{entry['quote_on_page']}; ${entry['estimated_dollars']:.2f} "

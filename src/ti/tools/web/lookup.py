@@ -69,8 +69,8 @@ def ask(
     tools: list | None = None,
     trace: str | None = None,
 ) -> dict:
-    """One look-up through the API. A refusal, a reply without JSON, or a search or fetch the service
-    did not run raises NoAnswer: it is a failed look-up, not "searched and not found", so the caller
+    """One look-up through the API. A refusal, a reply without JSON, a reply the service never
+    finished, or a search or fetch the service did not run raises NoAnswer: it is a failed look-up, not "searched and not found", so the caller
     writes no record and the case runs again.
     `trace` names the stored copy of the call when the run keeps traces (llm.Usage.trace_dir)."""
     from ti.tools import runlog
@@ -82,16 +82,19 @@ def ask(
 def _ask(prompt, api, usage, model, system, tools, trace) -> dict:
     from ti.tools.web import llm
 
-    msg, blocks = llm.call(
-        api,
-        usage,
-        trace=trace,
-        model=model,
-        max_tokens=4000,
-        system=llm.cached_system(system),
-        tools=API_TOOLS if tools is None else tools,
-        messages=[{"role": "user", "content": prompt}],
-    )
+    try:
+        msg, blocks = llm.call(
+            api,
+            usage,
+            trace=trace,
+            model=model,
+            max_tokens=4000,
+            system=llm.cached_system(system),
+            tools=API_TOOLS if tools is None else tools,
+            messages=[{"role": "user", "content": prompt}],
+        )
+    except llm.PartialReply as e:
+        raise NoAnswer(str(e)) from None
     if msg.stop_reason == "refusal":
         raise NoAnswer("the model refused this case")
     failed = [
