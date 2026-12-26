@@ -10,7 +10,7 @@ import pandas as pd
 import pymupdf
 import pytest
 
-from ti.studies.unfccc_proceedings import collect, diff, extract, segment
+from ti.studies.unfccc_proceedings import brackets, collect, diff, extract, segment
 
 INDEX = {
     "dumpedAt": "2026-12-08T22:41:19+00:00",
@@ -264,6 +264,153 @@ def test_align_finds_modified_added_removed():
     assert "with concern" in mod["words_removed"] and "in funding." in mod["words_added"]
 
 
+def units(texts):
+    return [r for r in segment.segment(as_lines(texts)) if r["kind"] != "bracket"]
+
+
+def test_a_paragraph_that_changes_place_is_moved_not_removed_and_added():
+    first = "The COP welcomes the report of the Standing Committee on Finance."
+    second = "The COP requests the secretariat to prepare a synthesis report by June."
+    third = "The COP decides to convene a workshop on adaptation finance next year."
+    old = units(["1.", first, "2.", second, "3.", third])
+    # paragraph 3 now stands first, with one word changed; the other two follow in their old order
+    new = units(["1.", third.replace("next year", "in 2027"), "2.", first, "3.", second])
+    rows = diff.align(old, new)
+    got = {(r["change"], r["from_label"], r["to_label"]) for r in rows}
+    assert got == {("unchanged", "1", "2"), ("unchanged", "2", "3"), ("moved", "3", "1")}
+    moved = next(r for r in rows if r["change"] == "moved")
+    assert moved["words_removed"] == "next year." and moved["words_added"] == "in 2027."
+    assert (moved["from_seg"], moved["to_seg"]) == (old[2]["seg"], new[0]["seg"])
+
+
+def test_the_same_words_under_another_number_are_renumbered():
+    first = "The COP welcomes the report of the Standing Committee on Finance."
+    second = "The COP requests the secretariat to prepare a synthesis report by June."
+    rows = diff.align(units(["1.", first, "2.", second]), units(["1.", second, "2.", first]))
+    assert sorted(r["change"] for r in rows) == ["renumbered", "unchanged"]
+    assert all(r["words_removed"] == "" for r in rows)
+
+
+def test_unlike_leftovers_stay_removed_and_added():
+    rows = diff.align(
+        units(["1.", "The COP welcomes the report."]),
+        units(["1.", "Parties shall submit national plans by 2030."]),
+    )
+    assert sorted(r["change"] for r in rows) == ["added", "removed"]
+
+
+def test_each_bracket_has_a_fate_in_the_next_version():
+    old = (
+        "Parties [shall] [should] report [as appropriate] on [new and additional] finance "
+        "[in the light of national circumstances]."
+    )
+    new = "Parties shall report [as appropriate] on new and scaled-up finance."
+    got = {b["text"]: b for b in brackets.bracket_fates(old, new)}
+    assert got["shall"]["fate"] == "lifted"
+    assert got["should"]["fate"] == "deleted"
+    assert got["as appropriate"]["fate"] == "still bracketed"
+    assert got["new and additional"]["fate"] == "lifted and reworded"
+    assert (got["new and additional"]["words"], got["new and additional"]["words_kept"]) == (3, 2)
+    assert got["in the light of national circumstances"]["fate"] == "deleted"
+    assert {b["fate"] for b in brackets.bracket_fates(old, None)} == {"deleted"}
+
+
+def test_nested_brackets_are_numbered_as_the_segments_are():
+    text = "The COP [notes [with concern] the gap] and [decides]."
+    rows = segment.segment(as_lines(["1.", text]))
+    by_label = {r["label"]: r["text"] for r in rows if r["kind"] == "bracket"}
+    fates = brackets.fates(units(["1.", text]), units(["1.", text]), [])
+    assert fates and all(f["fate"] == "deleted" for f in fates)  # nothing paired: nothing kept
+    assert {f["label"]: f["text"] for f in fates} == by_label
+
+
+def test_the_bracket_table_reports_words_not_strength():
+    old, new = units(V1), units(V2)
+    rows = brackets.fates(old, new, diff.align(old, new))
+    got = {r["label"]: r for r in rows}
+    assert got["2 / Option 1"]["fate"] == "kept" and got["2 / Option 1"]["to_label"] == "2"
+    assert got["2 / Option 2"]["fate"] == "deleted"
+    assert got["2 / Option 1 / [1]"]["fate"] == "lifted and reworded"
+    assert got["2 / Option 1 / [2]"]["fate"] == "deleted"
+    assert set(rows[0]) == set(brackets.COLUMNS)
+    assert not [c for c in brackets.COLUMNS if "strength" in c or "score" in c]
+    assert brackets.MATCH == diff.MATCH
+
+
+def test_modals_and_qualifiers_are_counted_as_whole_words():
+    text = "Parties shall, as appropriate, and [may] report; the marshall mayor shall not."
+    assert brackets.counts(text, brackets.MODALS) == "shall 2; may 1"
+    assert brackets.counts(text, brackets.QUALIFIERS) == "as appropriate 1"
+
+
+def test_a_bracket_is_held_since_the_first_version_that_carries_it_without_a_gap(tmp_path):
+    out = tmp_path / "data/processed/proceedings"
+    out.mkdir(parents=True)
+    texts = {
+        1: "Parties [shall] report.",
+        2: "Parties [shall] report [annually].",
+        3: "Parties [shall] report [annually] to the COP.",
+        4: "Parties shall report annually to the COP.",
+    }
+    pd.DataFrame(
+        [
+            {
+                "id": i,
+                "codocMainItemId": "9",
+                "version": float(i),
+                "publicationDate": f"2026-11-1{i}",
+                "symbol": f"DT.{i}",
+                "title": "t",
+                "session": "COP 31",
+                "unpublished": None,
+            }
+            for i in texts
+        ]
+    ).to_parquet(out / "documents.parquet", index=False)
+    rows = [{"id": i, **r} for i, t in texts.items() for r in segment.segment(as_lines(["1.", t]))]
+    pd.DataFrame(rows, columns=segment.COLUMNS).to_parquet(out / "segments.parquet", index=False)
+    diff.run(tmp_path)
+    bf = pd.read_parquet(out / "bracket-fates.parquet")
+    last = bf[bf["from_id"] == 3].set_index("text")
+    assert last.loc["shall", "held_since_id"] == 1 and last.loc["annually", "held_since_id"] == 2
+    assert set(last["fate"]) == {"lifted"}
+    assert set(bf["word_lists"]) == {brackets.LISTS_STATUS}
+
+
+def frames(root):
+    """Every table the four steps write, with the columns that record when it was made left out."""
+    out = {}
+    for f in sorted((root / "data/processed/proceedings").iterdir()):
+        if f.suffix == ".xlsx":
+            continue
+        df = pd.read_parquet(f) if f.suffix == ".parquet" else pd.read_csv(f)
+        out[f.name] = df.drop(columns=[c for c in ("index_date", "date") if c in df.columns])
+    return out
+
+
+def test_running_the_four_steps_twice_gives_the_same_tables(tmp_path, site):
+    client, _ = site
+
+    def run(day):
+        collect.collect(tmp_path, client=client, delay=0, day=day)
+        extract.run(tmp_path)
+        segment.run(tmp_path)
+        diff.run(tmp_path)
+        return frames(tmp_path)
+
+    first, second = run("2026-12-09"), run("2026-12-10")
+    assert set(first) == set(second) and len(first) >= 5
+    for name, df in first.items():
+        pd.testing.assert_frame_equal(df, second[name], obj=name)
+    seg = first["segments.parquet"]
+    assert not seg.duplicated(["id", "seg"]).any(), "a unit id is used twice"
+    assert seg["seg"].gt(0).all()
+    ch = first["changes.parquet"]
+    assert set(zip(ch["from_id"], ch["from_seg"], strict=True)) - {(1, 0)} <= set(
+        zip(seg["id"], seg["seg"], strict=True)
+    )
+
+
 def test_the_four_steps_run_end_to_end(tmp_path, site):
     client, _ = site
     collect.collect(tmp_path, client=client, delay=0, day="2026-12-09")
@@ -272,6 +419,15 @@ def test_the_four_steps_run_end_to_end(tmp_path, site):
     assert seg["documents"] == 2 and seg["by_kind"]["option"] == 2
     out = diff.run(tmp_path)
     assert out["version_pairs_compared"] == 1 and out["by_change"]["added"] == 1
+    # option 2, its bracket and "[with concern]" are gone; option 1 was kept and its bracket lifted
+    assert out["by_fate"] == {"deleted": 3, "kept": 1, "lifted and reworded": 1}
+    # the reader's copy holds the same rows as the table of record
+    folder = tmp_path / "data/processed/proceedings"
+    assert out["reader_copies"] == ["bracket-fates.xlsx", "changes.xlsx", "version-chains.xlsx"]
+    copy = pd.read_excel(folder / "bracket-fates.xlsx", keep_default_na=False)
+    table = pd.read_parquet(folder / "bracket-fates.parquet")
+    assert list(copy.columns) == list(table.columns)
+    assert list(copy["text"]) == list(table["text"]) and list(copy["fate"]) == list(table["fate"])
     chains = pd.read_csv(tmp_path / "data/processed/proceedings/version-chains.csv")
     row77 = chains[chains["chain"] == 77].iloc[0]
     assert (row77["versions_in_index"], row77["versions_with_text"]) == (2, 2)

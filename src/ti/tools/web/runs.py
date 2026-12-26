@@ -11,6 +11,7 @@ not open are different things, and none of them is a negative finding):
   could_not_save      the record could not be written whole; nothing saved, the case runs again
   provider_error      anything else went wrong on the way (the API, the network); nothing saved
   not_sent_ceiling    the run reached its spend ceiling first; nothing sent, the case runs again
+  not_sent_deadline   the run reached its deadline first; nothing sent, the case runs again
   held                the key is on the held list and was not sent
   already_saved       the key has a record and was not sent again
   not_in_table        the key matches no case the caller knows
@@ -26,7 +27,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from ti.tools import schemas
-from ti.tools.web.llm import SpendCeiling
+from ti.tools.web.llm import RunDeadline, SpendCeiling
 from ti.tools.web.lookup import CLIENT, NoAnswer
 from ti.tools.web.pages import NOT_ON_PAGE, NOT_OPENED, ON_PAGE
 from ti.tools.web.records import CouldNotSave, saved
@@ -38,10 +39,10 @@ COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK = (
     "nothing_to_check",
 )
 NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR = "no_answer", "could_not_save", "provider_error"
-NOT_SENT_CEILING = "not_sent_ceiling"
+NOT_SENT_CEILING, NOT_SENT_DEADLINE = "not_sent_ceiling", "not_sent_deadline"
 HELD, ALREADY_SAVED, NOT_IN_TABLE = "held", "already_saved", "not_in_table"
 SAVED_OUTCOMES = (COMPLETED, QUOTE_NOT_ON_PAGE, PAGE_NOT_OPENED, NOTHING_TO_CHECK)
-FAILED_OUTCOMES = (NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR, NOT_SENT_CEILING)
+FAILED_OUTCOMES = (NO_ANSWER, COULD_NOT_SAVE, PROVIDER_ERROR, NOT_SENT_CEILING, NOT_SENT_DEADLINE)
 BY_CHECK = {ON_PAGE: COMPLETED, NOT_ON_PAGE: QUOTE_NOT_ON_PAGE, NOT_OPENED: PAGE_NOT_OPENED}
 
 
@@ -50,6 +51,8 @@ def failure(error: Exception) -> str:
         return NO_ANSWER
     if isinstance(error, SpendCeiling):
         return NOT_SENT_CEILING
+    if isinstance(error, RunDeadline):
+        return NOT_SENT_DEADLINE
     return COULD_NOT_SAVE if isinstance(error, CouldNotSave) else PROVIDER_ERROR
 
 

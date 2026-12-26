@@ -1,13 +1,19 @@
 version: 2
 updates:
+  # A release must be a week old before it is proposed, so one that is withdrawn or found to be
+  # tampered with in its first days never reaches the lock file. Security updates are not delayed.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]

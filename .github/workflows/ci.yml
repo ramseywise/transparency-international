@@ -31,12 +31,29 @@ jobs:
       - run: uv run ruff format --check .
       # Types: the look-up record and workflow modules and the stage list (the files named in pyproject.toml).
       - run: uv run mypy
-      # One check of the assistant's setup looks for the private data folders; it is left out here.
-      - run: uv run pytest -q --deselect ".claude/skills/run-evals/tests/test_setup.py::test_paths_named_in_the_setup_exist"
+      # Every test runs. The check of the paths the setup names excuses, on a copy without the private
+      # data, only paths that git ignores.
+      - run: uv run pytest -q
       # The evals that cost nothing (rules, look-up records, library search). Each one skips the part whose
       # private data is not here; named one by one so that evals/results.md is not rewritten. The agent
       # evals (/run-evals) call paid models and are run by hand; their scorer is tested above.
       - run: uv run python -I evals/run.py lookup rules library
+      # Known vulnerabilities in the locked dependencies (pip-audit, pinned). The list is the lock file,
+      # exported with hashes, so what is audited is what is installed. Report only until 2027-02-01:
+      # from that date remove `continue-on-error` so a finding fails the job. The result is written
+      # to the job summary either way.
+      - name: Audit the locked dependencies
+        continue-on-error: true
+        run: |
+          uv export --frozen --all-groups --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/locked.txt"
+          status=0
+          uvx pip-audit==2.9.0 --requirement "$RUNNER_TEMP/locked.txt" --require-hashes --disable-pip \
+            --format markdown --output "$RUNNER_TEMP/audit.md" || status=$?
+          {
+            echo "### Dependency audit (pip-audit 2.9.0, report only until 2027-02-01)"
+            if [ -s "$RUNNER_TEMP/audit.md" ]; then cat "$RUNNER_TEMP/audit.md"; else echo "No known vulnerabilities found."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       # Secrets in the files as they are now (the same scanner and version as the pre-commit check, pinned
       # by digest). Earlier commits are not scanned: they hold saved web pages with other sites' keys.
       - name: No secrets in the files

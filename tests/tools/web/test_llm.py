@@ -105,3 +105,32 @@ def test_no_batch_is_sent_over_the_ceiling(monkeypatch):
     usage.add(MODEL, tokens(1_000_000))
     with pytest.raises(llm.SpendCeiling):
         llm.run_batch(SimpleNamespace(), usage, {"a": {"model": MODEL, "messages": []}})
+
+
+def test_no_request_is_sent_once_the_run_deadline_has_passed(monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr(llm.time, "monotonic", lambda: now[0])
+    api, usage = Api(output=1), llm.Usage(ceiling=None, max_seconds=60.0)
+    llm.call(api, usage, model=MODEL, messages=[])
+    now[0] += 61
+    with pytest.raises(llm.RunDeadline, match="run deadline reached"):
+        llm.call(api, usage, model=MODEL, messages=[])
+    assert api.sent == 1
+    assert runs.failure(llm.RunDeadline("x")) == runs.NOT_SENT_DEADLINE in runs.FAILED_OUTCOMES
+
+
+def test_the_deadline_comes_from_the_environment_and_has_a_default(monkeypatch):
+    monkeypatch.delenv(llm.DEADLINE_ENV, raising=False)
+    assert llm.Usage().max_seconds == llm.DEFAULT_MAX_SECONDS
+    monkeypatch.setenv(llm.DEADLINE_ENV, "30")
+    assert llm.Usage().max_seconds == 1800.0
+    monkeypatch.setenv(llm.DEADLINE_ENV, "none")
+    assert llm.Usage().max_seconds is None
+    monkeypatch.setenv(llm.DEADLINE_ENV, "soon")
+    with pytest.raises(SystemExit, match="nothing was sent"):
+        llm.Usage()
+
+
+def test_the_client_waits_a_set_time_for_one_request(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
+    assert llm.make_client().timeout == llm.REQUEST_TIMEOUT < 600

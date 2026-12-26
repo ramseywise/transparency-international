@@ -88,6 +88,39 @@ def test_the_prompt_checksum_ignores_the_case_and_follows_the_prompt():
     assert a != llm.prompt_sha256(llm.cached_system("p"), [])
 
 
+def tool_reply(tool, content):
+    """A reply whose search or fetch block holds `content`, followed by a valid JSON answer."""
+    msg = message(json.dumps(ANSWER))
+    msg.content.insert(0, NS(type=f"{tool}_tool_result", tool_use_id="srvtoolu_1", content=content))
+    return msg
+
+
+@pytest.mark.parametrize("tool", ["web_search", "web_fetch"])
+@pytest.mark.parametrize("code", lookup.TRANSIENT_TOOL_ERRORS)
+def test_an_answer_written_after_a_search_that_did_not_run_is_no_answer(tmp_path, tool, code):
+    """The reply is a success and holds valid JSON, but the service never ran the search: a
+    "nothing found" here would rest on no search at all, so nothing is saved and the case runs again."""
+    error = NS(type=f"{tool}_tool_result_error", error_code=code)
+    with pytest.raises(lookup.NoAnswer, match=code):
+        ask(Api(tool_reply(tool, error)), llm.Usage(trace_dir=tmp_path))
+    # what came back is still kept, and replaying the stored reply (plain dicts turned back into
+    # objects) is refused the same way
+    (path,) = tmp_path.iterdir()
+    with pytest.raises(lookup.NoAnswer, match=code):
+        ask(llm.Replay(llm.read_trace(path)), llm.Usage())
+
+
+def test_a_search_that_ran_and_an_error_about_the_page_still_give_the_answer():
+    found = [NS(type="web_search_result", url="https://x.org", title="X", page_age=None)]
+    assert ask(Api(tool_reply("web_search", found)), llm.Usage()) == ANSWER
+    # the page could not be opened, or the three uses were spent: a result about the page or the
+    # budget, which a retry would only repeat
+    for tool, code in (("web_fetch", "url_not_accessible"), ("web_search", "max_uses_exceeded")):
+        error = NS(type=f"{tool}_tool_result_error", error_code=code)
+        assert ask(Api(tool_reply(tool, error)), llm.Usage()) == ANSWER
+        assert lookup.tool_errors(tool_reply(tool, error).content) == [(f"{tool}_tool_result", code)]
+
+
 def test_a_trace_missing_a_part_is_refused(tmp_path):
     (tmp_path / "t.json").write_text(json.dumps({"schema_version": 1, "name": "t"}))
     with pytest.raises(schemas.Invalid, match="required"):

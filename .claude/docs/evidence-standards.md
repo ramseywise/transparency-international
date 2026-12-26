@@ -57,6 +57,7 @@ In any answer or report, keep four things apart:
 
 1. what was **retrieved from the repository** (a study document, a decision, a reading record);
 2. what was **independently verified** against an outside source in this task;
+   two sources are independent only if neither depends on the other: the same author, organisation or vendor, a repost or copy of a page, and a report and the page it cites each count as one source, not two;
 3. what is **new analysis** done in this task;
 4. what is an **assumption** or an unresolved question.
 

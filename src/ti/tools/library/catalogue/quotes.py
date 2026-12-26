@@ -14,15 +14,21 @@ Results per quote:
 
 The pieces of a quote with an ellipsis must be in the source in the order the quote
 gives them: the same pieces in another order are a different sentence.
+
+A quote that is found comes back with where it is: `span`, (start, end) in the text of the
+source as `source_text` joins it (`Source.original[start:end]` is the passage). A quote must
+begin and end at the edge of a word, and there is one exact comparison: nothing "close enough"
+counts as found.
 """
 
 from __future__ import annotations
 
 import json
 import re
-import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 
+from ti.tools import plaintext
 from ti.tools.library import paths
 
 MIN_CHARS = 15
@@ -50,16 +56,12 @@ _TRANSLATE = str.maketrans(
 )
 
 
-# zero-width space, non-joiner, joiner, word joiner, byte-order mark: written as numbers so
-# that no invisible character sits in this file
-_ZERO_WIDTH = dict.fromkeys((0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF))
-
-
 def normalise(text: str) -> str:
     """Lower case, plain quotes and dashes, single spaces. Wording is not touched."""
-    text = unicodedata.normalize("NFKC", text or "").translate(_TRANSLATE)
-    # invisible zero-width characters (some PDF exports put one round every word) are not wording
-    text = text.translate(_ZERO_WIDTH)
+    # invisible characters (some PDF exports put a zero-width space round every word) are not
+    # wording; plaintext.visible removes them, and the research server and the look-up use the
+    # same function before they look for instruction-like text
+    text = plaintext.visible(text).translate(_TRANSLATE)
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
@@ -73,29 +75,39 @@ def _strings(node) -> list[str]:
     return []
 
 
-def source_text(doc: dict) -> tuple[str, dict[int, tuple[str, str]]]:
+@dataclass(frozen=True)
+class Source:
+    """A text as it was extracted, and its comparison form (folded once, used for every quote)."""
+
+    original: str
+    folded: plaintext.Folded
+
+    @classmethod
+    def of(cls, text: str) -> Source:
+        return cls(text, plaintext.fold(text))
+
+
+def source_text(doc: dict) -> tuple[Source, dict[int, tuple[str, str]]]:
     """The whole text of an extracted source, and the text of each page if it has pages."""
     if doc.get("pages"):
         # running text and table cells are kept apart, so that a table at the foot of a
         # page does not sit between the two halves of a sentence that crosses the page break
         pages = {
-            p["page"]: (
-                normalise(" ".join(_strings(p.get("blocks")))),
-                normalise(" ".join(_strings(p.get("tables")))),
-            )
+            p["page"]: (" ".join(_strings(p.get("blocks"))), " ".join(_strings(p.get("tables"))))
             for p in doc["pages"]
         }
         whole = " ".join([t for t, _ in pages.values()] + [t for _, t in pages.values()])
-        return whole, pages
+        return Source.of(whole), pages
     parts = [doc.get("title") or "", doc.get("description") or ""]
     parts += _strings(doc.get("sections")) + _strings(doc.get("figures"))
-    return normalise(" ".join(parts)), {}
+    return Source.of(" ".join(parts)), {}
 
 
 def _segments(quote: str) -> list[str]:
     """A quote with an ellipsis is checked piece by piece."""
     quote = quote.strip().strip('"“”')
-    return [s for s in (normalise(p).strip(" .,;:") for p in _ELLIPSIS.split(quote)) if len(s) >= 3]
+    pieces = (plaintext.fold(p).text.strip(" .,;:") for p in _ELLIPSIS.split(quote))
+    return [s for s in pieces if len(s) >= 3]
 
 
 def _page_number(page) -> int | None:
@@ -105,23 +117,24 @@ def _page_number(page) -> int | None:
     return int(m.group(1)) if m else None
 
 
-def in_order(segs: list[str], text: str) -> bool:
-    """Every piece is in the text, each one after the end of the piece before it."""
-    at = 0
-    for s in segs:
-        found = text.find(s, at)
-        if found < 0:
-            return False
-        at = found + len(s)
-    return True
+def in_order(segs: list[str], text: Source) -> tuple[int, int] | None:
+    """Where the pieces are, first to last, when every piece is in the text, each one after the
+    end of the piece before it and each at the edges of words; None otherwise."""
+    return plaintext.find_in_order(segs, text.folded, text.original)
 
 
-def check_quote(quote: str, page, whole: str, pages: dict) -> str:
+def check_quote(quote: str, page, whole: Source, pages: dict) -> str:
+    return locate(quote, page, whole, pages)[0]
+
+
+def locate(quote: str, page, whole: Source, pages: dict) -> tuple[str, tuple[int, int] | None]:
+    """The result for one quote and, when it is in the source, its span in `whole.original`."""
     segs = _segments(quote)
-    if not segs or not in_order(segs, whole):
-        return "not_found"
+    span = in_order(segs, whole) if segs else None
+    if span is None:
+        return "not_found", None
     if sum(len(s) for s in segs) < MIN_CHARS:
-        return "too_short"
+        return "too_short", span
     n = _page_number(page)
     if pages and n is not None:
         # a quote may run over a page break, so the next page counts as well
@@ -130,10 +143,10 @@ def check_quote(quote: str, page, whole: str, pages: dict) -> str:
             pages.get(n + 1, ("", "")),
         )
         # running text first and tables after, the order source_text joins them in
-        here = " ".join((text, next_text, tables, next_tables))
-        if not in_order(segs, here):
-            return "wrong_page"
-    return "ok"
+        here = Source.of(" ".join((text, next_text, tables, next_tables)))
+        if in_order(segs, here) is None:
+            return "wrong_page", span
+    return "ok", span
 
 
 def check_record(record: dict, doc: dict) -> list[dict]:
@@ -144,6 +157,7 @@ def check_record(record: dict, doc: dict) -> list[dict]:
             quote = (item or {}).get("quote")
             if not quote:
                 continue
+            result, span = locate(quote, item.get("page"), whole, pages)
             out.append(
                 {
                     "id": record.get("id"),
@@ -151,7 +165,8 @@ def check_record(record: dict, doc: dict) -> list[dict]:
                     "item": i,
                     "page": item.get("page"),
                     "quote": quote,
-                    "result": check_quote(quote, item.get("page"), whole, pages),
+                    "result": result,
+                    "span": list(span) if span else None,
                 }
             )
     return out

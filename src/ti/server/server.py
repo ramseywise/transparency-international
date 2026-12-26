@@ -13,6 +13,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
 from ti.server import workspace as ws
+from ti.tools import runlog
 
 INSTRUCTIONS = """\
 Read-only access to a Transparency International research workspace: its studies, \
@@ -59,6 +60,7 @@ def guide_resource() -> str:
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def get_operating_guide(document: str | None = None) -> dict:
     """Return the rules for working in this workspace. Call this first.
 
@@ -72,6 +74,7 @@ def get_operating_guide(document: str | None = None) -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def list_skills() -> dict:
     """List the workflow skills of this workspace (plan a study, find sources,
     literature review, proposal, codebook, draft report and so on), each with when
@@ -81,6 +84,7 @@ def list_skills() -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def get_skill(skill: str) -> dict:
     """Return the full instructions of one workflow skill, by the name list_skills gives.
 
@@ -92,12 +96,14 @@ def get_skill(skill: str) -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def list_studies() -> list[dict]:
     """List the studies in the workspace, with the number of readable documents in each."""
     return ws.list_studies(ws.workspace_root())
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def get_study(
     study: str, document: str | None = None, offset: int = 0, max_chars: int = ws.MAX_CHARS
 ) -> dict:
@@ -114,6 +120,7 @@ def get_study(
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def get_decisions(study: str, contains: str | None = None) -> dict:
     """Return a study's decision log: dated decisions with who decided, and open items.
 
@@ -126,6 +133,7 @@ def get_decisions(study: str, contains: str | None = None) -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def search_research(query: str, study: str | None = None, limit: int = 10) -> dict:
     """Search the study documents (plans, proposals, logs, reports) for a few words.
 
@@ -137,6 +145,7 @@ def search_research(query: str, study: str | None = None, limit: int = 10) -> di
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def search_literature(
     query: str,
     k: int = 8,
@@ -160,6 +169,7 @@ def search_literature(
 
 
 @mcp.tool(annotations=READ_ONLY)
+@runlog.request("server")
 def get_evidence(source_id: str, library: str | None = None) -> dict:
     """Return one source: its ledger entry and, if it was read, its reading record.
 

@@ -151,6 +151,54 @@ def test_documents_outside_the_served_set_are_refused(root, document):
         ws.get_study(root, "demo", document)
 
 
+RAW_LIST = "data/" + "raw/list.csv"  # the made-up list the `root` fixture writes; never the real folder
+SPELLINGS = [
+    "docs/demo/people.csv",  # a link in the study folder to the file under data/
+    "docs/demo/tables/people.csv",  # the same, in a served sub-folder
+    "docs/demo/linked/list.csv",  # through a linked folder
+    "{root}/" + RAW_LIST,  # an absolute path
+    "{root}/src/code.py",
+    RAW_LIST + "/.",  # a trailing "/."
+    "docs/demo/tables/delegates_all.csv/.",
+    "docs/demo/tables/DELEGATES_ALL.CSV",  # changed case, name and extension
+    RAW_LIST.upper(),
+    "docs/demo/tables//delegates_all.csv",  # a doubled slash
+    RAW_LIST.replace("/", "//"),
+    "docs/demo/./tables/../../../" + RAW_LIST,
+    "docs/demo/plan.md\x00",  # a NUL byte after a served name
+    RAW_LIST + "\x00.md",
+    "docs/demo/outside.md",  # a link to a served-looking file outside the workspace
+    "{outside}",  # that file by its absolute path
+    "../{outside_name}",  # and by a walk up out of the workspace
+]
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_a_file_outside_the_served_list_stays_refused_however_its_path_is_spelt(root, spelling):
+    """The rule: get_study returns text only for a path the served list names. The guard resolves the
+    path before it compares, so a link, an absolute path, a changed case or a stray character must
+    not turn a refused file into a served one. Every file here is made up, under the test's folder."""
+    target = root / RAW_LIST
+    (root / "docs" / "demo" / "people.csv").symlink_to(target)
+    (root / "docs" / "demo" / "tables" / "people.csv").symlink_to(target)
+    (root / "docs" / "demo" / "linked").symlink_to(target.parent, target_is_directory=True)
+    outside = root.parent / f"{root.name}-outside.md"  # beside the workspace, not in it
+    outside.write_text("# Not served\n\nA Person\n")
+    (root / "docs" / "demo" / "outside.md").symlink_to(outside)
+    listed = [d["document"] for d in ws.get_study(root, "demo")["documents"]]
+    assert not any(word in " ".join(listed) for word in ("people", "linked", "outside"))
+    try:
+        out = ws.get_study(
+            root, "demo", spelling.format(root=root, outside=outside, outside_name=outside.name)
+        )
+    except ws.NotAvailable:
+        return
+    # a file system that ignores case can open a served file under another spelling of its own
+    # name; then the text is that served file's and never a refused one's
+    assert out["document"].lower() in {d.lower() for d in listed}, f"{spelling!r} was served"
+    assert "A Person" not in out["text"]
+
+
 def test_unknown_study_is_refused_with_the_known_names(root):
     with pytest.raises(ws.NotAvailable, match="demo"):
         ws.get_study(root, "literature")
