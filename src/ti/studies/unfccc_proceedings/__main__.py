@@ -1,4 +1,4 @@
-"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|eyecheck-all|wording|survival|eu|enb|report|groups|group-statements``."""
+"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|eyecheck-all|eyecheck-score|eyecheck-all-score|wording|survival|eu|enb|report|groups|group-statements``."""
 
 from __future__ import annotations
 
@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
             "diff",
             "eyecheck",
             "eyecheck-all",
+            "eyecheck-score",
+            "eyecheck-all-score",
             "wording",
             "survival",
             "eu",
@@ -88,6 +90,13 @@ def main(argv: list[str] | None = None) -> int:
         from . import diff
 
         out = diff.eye_check_run(study, everything=True)
+    elif a.step in ("eyecheck-score", "eyecheck-all-score"):
+        from . import diff
+
+        try:
+            out = diff.eye_check_score_run(study, everything=a.step == "eyecheck-all-score")
+        except ValueError as e:
+            raise SystemExit(str(e)) from e
     elif a.step == "wording":
         from . import wording
 

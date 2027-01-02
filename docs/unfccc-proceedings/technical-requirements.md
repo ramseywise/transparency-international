@@ -70,11 +70,12 @@ Asked for by Ramsey on 2027-01-02 (decision log, same date, which also holds the
 | Command | Added | Writes |
 |---|---|---|
 | `eyecheck-all` | Every unit of the five drawn version pairs, whatever its label, with a column for a pairing the code missed. This is the sheet the 90 per cent test is made on (proposal, Annex C.2) | `eye-check-all.xlsx` |
+| `eyecheck-score`, `eyecheck-all-score` | Counts a person's marks on the two sheets. False moves (a moved or renumbered unit marked "no") are given only when every such unit is marked; the share of agreement, on the sheet with every unit, only when every unit is marked, against the 90 per cent mark of Annex C.2. "No", "unsure" and a missed pairing all count as disagreement. `eyecheck` and `eyecheck-all` now refuse to draw over a sheet that holds marks | `eye-check-score.json`, `eye-check-all-score.json` |
 | `wording` | For each unit that changed wording: whether listed words moved down or up a list (directive verbs, modals, nouns), whether a qualifier came in or went out, whether years or numbered sessions moved later or earlier, and whether the unit names renewables or fossil terms. Candidates for a person to mark; "for or against" is the person's column | `wording-shifts.parquet`, `wording-shifts.xlsx` |
 | `survival` | Follows each unit from its first version until it is removed or the last version held, and each bracket and option until it is lifted, kept or deleted. Kaplan-Meier table by kind and by topic (energy, other), in version steps | `survival-spells.parquet`, `survival-table.csv` |
 | `eu` | One row per EU delegation (the EU and its 27 member states): Party and overflow badges, delegates by fossil tier from the report table, submissions held, coded statements ("not coded" until the Bulletin is coded) | `eu-delegations.csv` |
 
-- **Eye check.** 392 units in the five pairs: 128 modified, 117 removed, 65 unchanged, 63 added, 17 moved, 2 renumbered. None marked.
+- **Eye check.** 392 units in the five pairs: 128 modified, 117 removed, 65 unchanged, 63 added, 17 moved, 2 renumbered. None marked. Scored 2027-01-02 (`eyecheck-score`, `eyecheck-all-score`): 0 of 19 and 0 of 392 marked, so no count of false moves and no share of agreement yet.
 - **Wording, run 2027-01-02.** 595 units stand in both versions with other words. 36 are candidates (20 weaker, 12 stronger, 4 mixed) and 14 have a date that moved (9 later, 5 earlier). 29 units name an energy term, in five texts; one of them is a candidate (weaker).
 - **Survival, run 2027-01-02.** 1,245 units, 561 brackets, 166 options. 318 spells could be watched for more than one step. Energy: 21 units (12 removed), 6 brackets (all deleted), 6 options (4 deleted).
 - **EU, run 2027-01-02.** 28 delegations, 1,283 Party and 2,195 overflow badges; 50 delegates with a tier 1 or tier 2 organisation (2 Party, 48 overflow), in 10 delegations. One submission for the EU and one by a member state alone.
@@ -107,6 +108,13 @@ Asked for by Ramsey on 2027-01-02 (decision log, same date, which also holds the
 - **Evidence ladder.** Both reports now say which of six kinds of claim (presence, representation, position, participation, correspondence, influence) the work reaches: the first two. Version steps with no daily report between their dates are counted (5 of 9) and called unknown.
 - **Coding sheet.** `tables/energy-sentences-to-code.csv`: the 14 sentences with empty columns for a person. The position list on it is a proposal; no part-two codebook exists.
 - 88 tests pass in `tests/studies/unfccc_proceedings`.
+
+### Added 2027-01-02, fifth part: episodes (draft, unchecked)
+
+- `episodes.py`: for each version step of the four energy texts, the units with a renewables or fossil term and what became of them; the Bulletin sentences naming a speaker between the two dates; and each speaker's delegation (delegates and documented tier 1 and 2 links, Party and overflow badges; a group is the sum over its approved members; no approved list means unknown). A step is an episode when a unit was removed or added, or reworded in words that hold an energy term.
+- Reads, besides the proceedings tables: `data/processed/delegates.csv` (state and badge only), `data/tables/energy_by_delegation_badge.csv`, `data/processed/reference/party-groups.csv` (approved lists).
+- The report step writes, in both report folders: `episodes.csv`, `episode-units.csv`, `episode-sentences.csv` (with empty columns for a person's mark), `episode-speakers.csv`, and two charts. No side (for or against) is decided by code.
+- Tests: `tests/studies/unfccc_proceedings/test_episodes.py` (7).
 
 ### Not checked
 

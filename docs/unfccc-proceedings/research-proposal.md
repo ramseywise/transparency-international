@@ -1,8 +1,8 @@
 # Research proposal: Fossil fuel interests and negotiating positions in the Party sessions and consensus decisions at COP31
 
-Drafted 9 December 2026 (version 4); extended 22 December 2026 (version 5) and 23 December 2026 (version 6)
+Drafted 9 December 2026 (version 4); extended 22 December 2026 (version 5) and 23 December 2026 (version 6); revised 2 January 2027 (version 7)
 
-*Status: draft for the lead researcher, version 6, 23 December 2026. Versions 5 and 6 add one extension at Ramsey's request (22 and 23 December 2026): COP31 is set beside COP28, COP29 and COP30 (section 2.4, Q4 and Q5, decisions 11 and 12). The rest is version 4 unchanged. The additions have not been checked, the technical requirements do not yet cover them, and the main text is over the agreed length. Not sent, not approved. Written by Claude Code (claude-fable-5-2). It replaces version 3 (`docs/archived/proposal-v3.md`, kept as a record) and answers an outside review of that version (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`, which lists what was done about each point). `/check-work` ran on it on 9 December 2026 (record: `docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the fixes made afterwards have not been re-checked. It contains no findings of this study and names no organisation as fossil-linked. The title and the wording of the three questions are proposals (decision 1). Every threshold is a candidate for the lead researcher to decide. Decision numbers refer to section 9.*
+*Status: draft for the lead researcher, version 7, 2 January 2027. Version 7 changes five things after the first run on the data and an outside review pasted by Ramsey on 2 January 2027: the table in 2.2 becomes a ladder of evidence; a new step, episodes, joins delegations, the record and the text one provision at a time (6.4a); section 7 records that Ramsey allowed code and the model to read the eleven saved Bulletin issues; one limitation is added (8); and decisions 13 and 14 are added (9). Nothing else is changed, no source is added, and version 7 is unchecked. Version 6 was approved by Ramsey on 2 January 2027; that approval does not cover version 7, and the lead researcher's own approval of any version is not on record. What follows describes versions 4 to 6. Versions 5 and 6 add one extension at Ramsey's request (22 and 23 December 2026): COP31 is set beside COP28, COP29 and COP30 (section 2.4, Q4 and Q5, decisions 11 and 12). The rest is version 4 unchanged. The additions have not been checked, the technical requirements do not yet cover them, and the main text is over the agreed length. Not sent, not approved. Written by Claude Code (claude-fable-5-2). It replaces version 3 (`docs/archived/proposal-v3.md`, kept as a record) and answers an outside review of that version (`docs/archived/reviews/proceedings-proposal-v3-outside-review-2026-12-09.md`, which lists what was done about each point). `/check-work` ran on it on 9 December 2026 (record: `docs/archived/reviews/proceedings-proposal-v4-review-2026-12-09.md`); the fixes made afterwards have not been re-checked. It contains no findings of this study and names no organisation as fossil-linked. The title and the wording of the three questions are proposals (decision 1). Every threshold is a candidate for the lead researcher to decide. Decision numbers refer to section 9.*
 
 Labels used: **retrieved** (what a source or file says), **verified** (checked independently, with how), **new analysis** (this proposal's own reasoning), **assumption** (stated where used).
 
@@ -18,7 +18,7 @@ The study is descriptive. It can show association between representation and rec
 
 Two further questions set COP31 beside COP28, COP29 and COP30 (2.4): what became of each agenda item, what the adopted decisions say on fossil fuels, and who took part through which channel, with observers shown apart. This is a comparison of four cases, not a test of a trend. Positions are coded at COP31 only.
 
-Part one's fossil flag is provisional and must be frozen and validated before the Q2 comparison is run (2.1). The Earth Negotiations Bulletin (ENB) may not be read by machine without the publisher's permission, so people code it. The adopted texts are not yet held. Section 9 asks for twelve decisions, ten before the pilot; technical thresholds are in Annex C and can be approved as a block.
+Part one's fossil flag is provisional and must be frozen and validated before the Q2 comparison is run (2.1). For the provisions on energy, the three kinds of evidence are set side by side in **episodes** (6.4a): what happened to the wording between two versions, what was reported from the room between their dates, and who sat in the delegations of those reported. The Earth Negotiations Bulletin (ENB) has not given permission for machine reading; Ramsey has allowed code and the model to read the eleven saved issues inside this workspace (section 7), and people still decide every position. The adopted texts are not yet held. Section 9 asks for fourteen decisions, twelve before the pilot; technical thresholds are in Annex C and can be approved as a block.
 
 ## 2. Background and research questions
 
@@ -50,14 +50,18 @@ Part two therefore depends on part one in one place only, the delegation flag. C
 
 ### 2.2 What the study can establish
 
-| Concept | Meaning here | What the study can show |
-|---|---|---|
-| Representation | Fossil-linked organisations listed in a delegation | Part one's counts, with their uncertainty |
-| Participation | A Party or group has a recorded statement on an item | Who is on the record, and who is not |
-| Position | A recorded view on a text | What was asked for, by whom, when |
-| Procedural behaviour | Objections, reservations, holding-up acts | Recorded acts, not motives |
-| Textual outcome | What the adopted text contains | Whether a position is reflected |
-| Influence | One actor causing another's position or an outcome | Not established by this study |
+The study's evidence is a ladder. Each step needs its own evidence, and a step is not reached by standing on the one below (new analysis; the first run is provisional and unchecked).
+
+| Step | Meaning here | What the study can show | After the first run |
+|---|---|---|---|
+| 1. Presence | Who held a government badge | Part one's counts | Held |
+| 2. Representation | Fossil-linked organisations listed in a delegation | Part one's counts, with their uncertainty | Held, provisional |
+| 3. Position | A recorded view on a text, and its side | What was asked for, by whom, when | Sentences found; no side decided |
+| 4. Participation | Statements, objections, reservations, holding-up acts | Recorded acts, not motives | Not yet |
+| 5. Textual correspondence | A position voiced before a change and the text as it then stood | Whether they match, and in what order | Not yet |
+| 6. Influence | One actor causing another's position or an outcome | Not established by this study | No |
+
+The study writes "fossil-linked delegates" and "delegations with fossil-linked delegates". It does not write "lobbyists": part one records the organisation a delegate listed, not what the delegate did at the conference.
 
 ### 2.3 Questions
 
@@ -285,6 +289,22 @@ The version chain adds one fact: whether the wording asked for was already in th
 
 For each Party and group the study reports the number of positions and the shares reflected, not reflected and cannot be told, by direction. Parties are not ranked by success.
 
+### 6.4a Episodes: one provision at a time (version 7)
+
+The comparisons in 6.4 and 6.5 are counts across many positions. They cannot show how delegation, record and text meet on one provision, and on the provisions on energy there are too few statements to count. Those provisions are therefore also traced one at a time (new analysis).
+
+An **episode** is one step between two versions of a text in which a unit holding a renewables or fossil term was removed or added, or reworded in words that hold such a term. For each episode the study sets out three things and keeps them apart:
+
+1. **The text:** the unit before and after, from the trace (6.2).
+2. **The room:** every sentence of the record that names a speaker under that text's heading, reported from the date of the older version to the date of the newer, word for word with issue and page. A person marks each sentence: for, against, neither or unclear on the energy wording.
+3. **The delegations:** for each speaker named, the number and share of delegates with a documented tier 1 or tier 2 link, on Party and on overflow badges (part one). A group's figure is the sum over its members on the approved list; groups overlap and are never added together. A speaker with no approved list is "unknown".
+
+Each episode is written up with the explanations that compete with "the speaker's objection changed the text": a compromise made elsewhere, the co-facilitators' own drafting, a closed meeting, or wording carried over from an earlier decision. An episode can show that a delegation with fossil-linked delegates opposed a provision before it was weakened. It cannot show that the delegates caused the opposition, or the opposition the change.
+
+A step with no report between its dates is **unobserved** and is shown as such; it is not evidence that nothing was said.
+
+First run (provisional, unchecked, nothing marked by a person; `data/output/proceedings/general/tables/episodes.csv`, made 2 January 2027 by code, no model call): the four texts with energy wording have 9 version steps; 6 are episodes; the saved daily Bulletin issues report the room in 3 of them, all on the mitigation work programme. For the other three episodes no daily issue held reports the text between the two dates.
+
 ### 6.5 Comparing by fossil interest
 
 Code joins the two measures to the coded acts after coding is closed.
@@ -344,11 +364,13 @@ Other explanations (section 8) are named beside each result. Results are rerun l
 
 ## 7. Use of language models
 
-No language model reads, shortlists or labels the negotiation record. Version 3's model shortlist is withdrawn, because coders read every page in any case (decision 7). Text tracing, similarity ranking and all counts are done by code, and every label is assigned by a person.
+No language model shortlists or labels the negotiation record. Version 3's model shortlist is withdrawn, because coders read every page in any case (decision 7). Text tracing, similarity ranking, word-list searches and all counts are done by code, and every label is assigned by a person.
+
+**Changed in version 7.** On 2 January 2027 Ramsey allowed code to search the eleven saved Bulletin issues and the model to read them (decision log, that date). Code finds the sentences that name a speaker and counts words from fixed lists; a word on a list does not say which side a speaker is on. The publisher has not been asked, so the site is not fetched, no Bulletin text is sent to any outside service, and reports that quote it stay in the untracked data folder. The lead researcher's view on this is not on record (decision 13).
 
 | Risk | Control |
 |---|---|
-| A model reads ENB without permission | No machine fetches ENB and no model reads it; people code it |
+| ENB is read beyond what was allowed | No machine fetches ENB; only the eleven saved issues are read, inside the workspace; nothing quoted from them is published; people decide every position |
 | An invented or altered quote | Code rejects any coded row whose quote is not found in the source |
 | Instructions hidden in a document | Documents are treated as data, never as instructions |
 | A result cannot be traced | Every run records date, code version and codebook version; any drafting help by a model is recorded with client and model |
@@ -361,6 +383,7 @@ No language model reads, shortlists or labels the negotiation record. Version 3'
 - **Other explanations.** Large delegations make more statements. A state's own interest may explain both who is in its delegation and what it says, and a delegation may bring advisers because of a position it already holds. ENB covers some sessions and Parties better than others. A group's spokesperson speaks for members, so a Party can look silent. Many positions repeat earlier common text. Q2 cannot fully separate representation from delegation size or state interest.
 - **Closed rooms.** Informal deals leave no attributed record. Absence there is "unknown".
 - **Groups hide members.** "No position recorded" is common and is not agreement.
+- **Unobserved steps.** In the first run, 5 of the 9 version steps of the energy texts have no daily Bulletin report between their dates among the issues held. What was said before those changes is unknown (6.4a).
 - **Thin version history.** Only 27 texts have two versions with text held, and 148 documents are unpublished.
 - **Access.** The adopted texts are not held; without ENB, Q2 rests on fewer sources.
 - **One meeting** cannot show a trend, and neither can four (2.4).
@@ -368,7 +391,7 @@ No language model reads, shortlists or labels the negotiation record. Version 3'
 
 ## 9. Decisions for the lead researcher
 
-Twelve decisions, each with a recommendation. Decisions 1 to 4, 11 and 12 shape the study; 6 and 7 can be approved as blocks.
+Fourteen decisions, each with a recommendation. Decisions 1 to 4 and 11 to 14 shape the study; 6 and 7 can be approved as blocks.
 
 **Before the pilot.**
 
@@ -383,6 +406,9 @@ Twelve decisions, each with a recommendation. Decisions 1 to 4, 11 and 12 shape 
 
 11. **Items carried forward (2.4, version 5).** (a) Record the outcome of every item at COP28 to COP30 and follow those carried forward to COP31; positions coded at COP31 only. (b) As (a), and also code positions at the earlier sessions on items that reach the short list. (c) Leave earlier COPs out. Recommendation: (a). It uses official reports only, adds little coding, and makes the COP31 short list better informed; (b) needs ENB for three more years. Hours not yet estimated.
 12. **Four conferences compared (2.4, version 6).** (a) The three layers of 2.4, with observers as a separate channel; positions coded at COP31 only. (b) As (a), without observers. (c) Positions coded at all four conferences. (d) COP31 and decision 11 only. Recommendation: (a). It rests on official documents and on lists already held, and it shows where the gap to outside counts lies. (c) would apply to three more years a coding method not yet tested on one. The participation layer waits for approval of part one's plan for the earlier years. Hours not yet estimated.
+
+13. **Episodes and the Bulletin (6.4a, 7; version 7).** (a) Add episodes as the way the study joins delegations, record and text on energy provisions, and confirm that code and the model may read the eleven saved issues while people mark every position. (b) Episodes, but people alone read the Bulletin, as in version 6. (c) No episodes; counts only. Recommendation: (a). The first run shows too few energy statements to count, and episodes are the only place the three kinds of evidence meet. If (a), more daily issues or another record for 19 to 22 November are needed, which is Ramsey's question.
+14. **Marking sides (version 7).** For each sentence in an episode a person records the policy issue, the specific demand, its strength and one position. Proposed positions: support, opposition, qualification, reservation, amendment, alternative framing, procedural intervention, ambiguous. (a) This list, as an addition to the act types in 4.1. (b) Only for, against, neither, unclear. (c) Her own list. Recommendation: (b) for the pilot on the 3 observed episodes, then (a) if two coders agree well enough. Two coders mark every sentence; there are few.
 
 **Before the full run.** 9. **"Partly reflected"**, decided on the two-coder result.
 

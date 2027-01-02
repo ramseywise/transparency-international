@@ -617,3 +617,71 @@ def test_the_eye_check_sheet_holds_only_moved_and_renumbered_units_and_no_answer
     assert 99 not in set(sheet["from_id"])  # a pair with no such unit is never drawn
     assert (sheet[list(diff.EYE_COLUMNS)] == "").all().all()
     assert sheet.equals(diff.eye_check(changes))  # the same draw each time
+
+
+def _eye_sheet(changes, answers, missed=None):
+    import pandas as pd
+
+    from ti.studies.unfccc_proceedings import diff
+
+    sheet = pd.DataFrame({"change": changes, diff.EYE_COLUMNS[0]: answers, "note": ""})
+    if missed is not None:
+        sheet[diff.EYE_MISSED] = missed
+    return sheet
+
+
+def test_false_moves_are_counted_only_when_every_moved_unit_is_marked():
+    from ti.studies.unfccc_proceedings import diff
+
+    done = diff.eye_check_score(
+        _eye_sheet(["moved", "moved", "renumbered", "moved"], ["yes", " No ", "yes", "unsure"])
+    )
+    assert (done["false_moves"], done["moves_unsure"], done["status"]) == (1, 1, "complete")
+    assert "agreement" not in done  # the 90 per cent test is made on the other sheet
+
+    part = diff.eye_check_score(_eye_sheet(["moved", "moved"], ["no", ""]))
+    assert part["false_moves"] is None and part["status"] == "part marked: 1 of 2"
+    empty = diff.eye_check_score(_eye_sheet(["moved"], [None]))
+    assert empty["false_moves"] is None and empty["status"] == "not marked"
+
+
+def test_agreement_counts_no_unsure_and_a_missed_pairing_as_disagreement():
+    import pytest
+
+    from ti.studies.unfccc_proceedings import diff
+
+    changes = ["moved"] + ["modified"] * 9
+    nine = diff.eye_check_score(_eye_sheet(changes, ["no"] + ["yes"] * 9, [""] * 10))
+    assert (nine["agree"], nine["agreement"], nine["passes"]) == (9, 0.9, True)
+    assert nine["false_moves"] == 1
+    missed = diff.eye_check_score(_eye_sheet(changes, ["no"] + ["yes"] * 9, [""] * 9 + ["para 4"]))
+    assert (missed["agree"], missed["missed_pairings"], missed["passes"]) == (8, 1, False)
+    unsure = diff.eye_check_score(_eye_sheet(changes, ["yes"] * 8 + ["unsure"] * 2, [""] * 10))
+    assert unsure["passes"] is False
+    part = diff.eye_check_score(_eye_sheet(changes, ["yes"] * 9 + [""], [""] * 10))
+    assert part["agreement"] is None and part["passes"] is None
+    with pytest.raises(ValueError, match="maybe"):
+        diff.eye_check_score(_eye_sheet(["moved"], ["maybe"]))
+
+
+def test_a_marked_eye_check_sheet_is_scored_from_the_file_and_never_drawn_over(tmp_path):
+    import json
+
+    import pandas as pd
+    import pytest
+
+    from ti.studies.unfccc_proceedings import diff
+    from ti.tools import readercopy
+
+    folder = tmp_path / "data" / "processed" / "proceedings"
+    folder.mkdir(parents=True)
+    readercopy.write(_eye_sheet(["moved", "renumbered"], ["yes", "no"]), folder / "eye-check.xlsx")
+    out = diff.eye_check_score_run(tmp_path)
+    assert out["false_moves"] == 1
+    assert json.loads((folder / "eye-check-score.json").read_text())["false_moves"] == 1
+    with pytest.raises(SystemExit, match="2 marked"):
+        diff.eye_check_run(tmp_path)
+    assert pd.read_excel(folder / "eye-check.xlsx", dtype=str)[diff.EYE_COLUMNS[0]].tolist() == [
+        "yes",
+        "no",
+    ]
