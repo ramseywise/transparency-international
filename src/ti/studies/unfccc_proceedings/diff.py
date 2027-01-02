@@ -26,6 +26,7 @@ filters on; ``ti.tools.readercopy``). All of this is code; no model is involved.
 
 from __future__ import annotations
 
+import json
 import re
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -340,9 +341,125 @@ def eye_check(changes: pd.DataFrame, pairs: int = EYE_PAIRS, seed: int = EYE_SEE
     return out
 
 
-def eye_check_run(study: Path) -> dict:
+def eye_check_all(
+    changes: pd.DataFrame, pairs: int = EYE_PAIRS, seed: int = EYE_SEED
+) -> pd.DataFrame:
+    """Every unit of the same version pairs as ``eye_check``, whatever its label, in the order of
+    the older version: the sheet the 90 per cent test is made on (proposal, Annex C.2). The last
+    column is for a pairing the code missed, which counts as a disagreement."""
+    drawn = eye_check(changes, pairs, seed)[["from_id", "to_id"]].drop_duplicates()
+    out = changes.merge(drawn.astype(changes[["from_id", "to_id"]].dtypes), on=["from_id", "to_id"])
+    out = out[list(eye_check(changes.iloc[0:0]).columns[:-2])].reset_index(drop=True)
+    for c in (*EYE_COLUMNS, "missed pairing (label of the unit it belongs with)"):
+        out[c] = ""
+    return out
+
+
+EYE_MISSED = "missed pairing (label of the unit it belongs with)"
+EYE_ANSWERS = ("yes", "no", "unsure")
+EYE_PASS = 0.90  # proposal, Annex C.2: set before any unit was marked
+
+
+def _eye_marks(sheet: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """The answer of each row in lower case ('' when empty) and whether a missed pairing is noted."""
+
+    def text(col: str) -> pd.Series:
+        if col not in sheet.columns:
+            return pd.Series("", index=sheet.index)
+        return sheet[col].fillna("").astype(str).str.strip()
+
+    right = text(EYE_COLUMNS[0]).str.lower()
+    odd = sorted(set(right) - {*EYE_ANSWERS, ""})
+    if odd:
+        raise ValueError(
+            f"answers that are not yes, no or unsure: {', '.join(odd)}. Nothing was counted."
+        )
+    return right, text(EYE_MISSED) != ""
+
+
+def eye_check_score(sheet: pd.DataFrame) -> dict:
+    """Count a person's marks on an eye-check sheet. Nothing here marks a unit or guesses a mark.
+
+    A false move is a 'moved' or 'renumbered' unit marked 'no'. On the sheet with every unit, a
+    unit agrees when it is marked 'yes' and no missed pairing is noted beside it; 'no', 'unsure'
+    and a missed pairing all count as disagreement, so the share is the lowest the marks allow.
+    The counts of false moves and the share are given only when every unit they rest on is marked:
+    a part-marked sheet gives how far the marking has got and no result.
+    """
+    right, missed = _eye_marks(sheet)
+    paired = sheet["change"].isin(["moved", "renumbered"])
+    marked = (right != "") | missed
+    out = {
+        "units": len(sheet),
+        "marked": int(marked.sum()),
+        "unmarked": int((~marked).sum()),
+        "yes": int((right == "yes").sum()),
+        "no": int((right == "no").sum()),
+        "unsure": int((right == "unsure").sum()),
+        "moved_and_renumbered": int(paired.sum()),
+        "moved_and_renumbered_marked": int((paired & (right != "")).sum()),
+        "false_moves": None,
+        "moves_unsure": None,
+    }
+    if paired.any() and (right[paired] != "").all():
+        out["false_moves"] = int((paired & (right == "no")).sum())
+        out["moves_unsure"] = int((paired & (right == "unsure")).sum())
+    if EYE_MISSED in sheet.columns:
+        out["missed_pairings"] = int(missed.sum())
+        out["agreement"] = out["passes"] = None
+        out["pass_mark"] = EYE_PASS
+        if len(sheet) and not out["unmarked"]:
+            agree = int(((right == "yes") & ~missed).sum())
+            out["agree"] = agree
+            out["agreement"] = round(agree / len(sheet), 4)
+            out["passes"] = agree >= EYE_PASS * len(sheet)
+    out["status"] = (
+        "not marked"
+        if not out["marked"]
+        else "complete"
+        if not out["unmarked"]
+        else f"part marked: {out['marked']} of {out['units']}"
+    )
+    return out
+
+
+def _eye_path(study: Path, everything: bool) -> Path:
+    name = "eye-check-all.xlsx" if everything else "eye-check.xlsx"
+    return study / "data" / "processed" / "proceedings" / name
+
+
+def eye_check_score_run(study: Path, everything: bool = False) -> dict:
+    """Read the marked sheet, count the marks and write the counts beside it."""
+    path = _eye_path(study, everything)
+    sheet = pd.read_excel(path, dtype=str, keep_default_na=False)
+    out = {"file": str(path), **eye_check_score(sheet)}
+    result = path.with_name(path.stem + "-score.json")
+    result.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    return {**out, "written": str(result)}
+
+
+def eye_check_run(study: Path, everything: bool = False) -> dict:
     out_root = study / "data" / "processed" / "proceedings"
-    sheet = eye_check(pd.read_parquet(out_root / "changes.parquet"))
+    path = _eye_path(study, everything)
+    if path.is_file():
+        right, missed = _eye_marks(pd.read_excel(path, dtype=str, keep_default_na=False))
+        if n := int(((right != "") | missed).sum()):
+            raise SystemExit(
+                f"{path.name} holds {n} marked unit(s); drawing the sheet again would erase them. "
+                "Nothing written. Move the marked sheet away first if a new one is wanted."
+            )
+    changes = pd.read_parquet(out_root / "changes.parquet")
+    if everything:
+        sheet = eye_check_all(changes)
+        copy = readercopy.write(sheet, out_root / "eye-check-all.xlsx")
+        return {
+            "file": str(out_root / "eye-check-all.xlsx"),
+            "version_pairs": int(sheet[["from_id", "to_id"]].drop_duplicates().shape[0]),
+            "units": len(sheet),
+            "by_change": {k: int(v) for k, v in sheet["change"].value_counts().items()},
+            "cells_cut": copy["cells_cut"],
+        }
+    sheet = eye_check(changes)
     copy = readercopy.write(sheet, out_root / "eye-check.xlsx")
     return {
         "file": str(out_root / "eye-check.xlsx"),

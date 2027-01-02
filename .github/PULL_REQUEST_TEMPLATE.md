@@ -2,6 +2,12 @@
 
 <!-- What this changes and why, in one or two plain sentences. -->
 
+## Issue
+
+<!-- "Closes #N" when the issue is finished (one keyword per issue), "Part of #N" when it
+     stays open, or "No issue: <reason>". The pr-issue-link check reads this. -->
+Closes #
+
 ## Type of change
 
 - [ ] Research content: codebook, definitions, thresholds, report text or numbers

@@ -63,6 +63,59 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 - **Groups.** 15 groups, 451 rows on 2026-12-26 (provisional). Five lists (African Group, Arab Group, Group SUR, LLDC, Mountain Group) have no expected count checked against a source. The fifteen groups and these lists were approved for counting by Ramsey on 2026-12-26, in chat; the lead researcher's confirmation is not on record, and the five lists stay marked "list not verified". The Like-Minded Developing Countries have no list and are left out.
 - **Diff, rerun 2026-12-26 (provisional).** 2,024 unit comparisons: 612 removed, 531 modified, 457 unchanged, 351 added, 64 moved, 9 renumbered. 898 brackets and options followed. No moved or renumbered pair has been checked by eye; a sheet of 19 units from five pairs is with Ramsey (`eye-check.xlsx`).
 
+### Added 2027-01-02 (draft, unchecked)
+
+Asked for by Ramsey on 2027-01-02 (decision log, same date, which also holds the word lists). All four are code; no model reads the texts. Every count is provisional: the comparison has not passed its eye check, and the lists are not in a codebook.
+
+| Command | Added | Writes |
+|---|---|---|
+| `eyecheck-all` | Every unit of the five drawn version pairs, whatever its label, with a column for a pairing the code missed. This is the sheet the 90 per cent test is made on (proposal, Annex C.2) | `eye-check-all.xlsx` |
+| `eyecheck-score`, `eyecheck-all-score` | Counts a person's marks on the two sheets. False moves (a moved or renumbered unit marked "no") are given only when every such unit is marked; the share of agreement, on the sheet with every unit, only when every unit is marked, against the 90 per cent mark of Annex C.2. "No", "unsure" and a missed pairing all count as disagreement. `eyecheck` and `eyecheck-all` now refuse to draw over a sheet that holds marks | `eye-check-score.json`, `eye-check-all-score.json` |
+| `wording` | For each unit that changed wording: whether listed words moved down or up a list (directive verbs, modals, nouns), whether a qualifier came in or went out, whether years or numbered sessions moved later or earlier, and whether the unit names renewables or fossil terms. Candidates for a person to mark; "for or against" is the person's column | `wording-shifts.parquet`, `wording-shifts.xlsx` |
+| `survival` | Follows each unit from its first version until it is removed or the last version held, and each bracket and option until it is lifted, kept or deleted. Kaplan-Meier table by kind and by topic (energy, other), in version steps | `survival-spells.parquet`, `survival-table.csv` |
+| `eu` | One row per EU delegation (the EU and its 27 member states): Party and overflow badges, delegates by fossil tier from the report table, submissions held, coded statements ("not coded" until the Bulletin is coded) | `eu-delegations.csv` |
+
+- **Eye check.** 392 units in the five pairs: 128 modified, 117 removed, 65 unchanged, 63 added, 17 moved, 2 renumbered. None marked. Scored 2027-01-02 (`eyecheck-score`, `eyecheck-all-score`): 0 of 19 and 0 of 392 marked, so no count of false moves and no share of agreement yet.
+- **Wording, run 2027-01-02.** 595 units stand in both versions with other words. 36 are candidates (20 weaker, 12 stronger, 4 mixed) and 14 have a date that moved (9 later, 5 earlier). 29 units name an energy term, in five texts; one of them is a candidate (weaker).
+- **Survival, run 2027-01-02.** 1,245 units, 561 brackets, 166 options. 318 spells could be watched for more than one step. Energy: 21 units (12 removed), 6 brackets (all deleted), 6 options (4 deleted).
+- **EU, run 2027-01-02.** 28 delegations, 1,283 Party and 2,195 overflow badges; 50 delegates with a tier 1 or tier 2 organisation (2 Party, 48 overflow), in 10 delegations. One submission for the EU and one by a member state alone.
+- **Known faults.** Footnote text that runs into a paragraph can bring a listed word in or out (seen in a sample of 12 candidates). "renewable" also matches a term of office ("renewable for a further five years"). Neither is corrected: the lists stay as logged until a person has marked the sheet.
+
+### Added 2027-01-02, second part: the Bulletin step (draft, unchecked)
+
+| Step | What it does | Output |
+|---|---|---|
+| `enb` | Splits the 11 saved Bulletin issues into paragraphs and sentences; flags in each sentence the Parties, groups and observer constituencies named in capitals, words of three fixed lists (delay, oppose, insist), the energy topic, and which of the five texts with energy units the heading names. Codes nothing | `enb-sources.csv`, `enb-passages.parquet`, `enb-flags.xlsx` (for a person's marks), `enb-actors.csv`, `enb-text-steps.csv`, `enb-unresolved.csv` |
+
+- The rules, what was changed after the issues were opened, the counts of the run and the known faults are in `decisions.md` (two rows of 2027-01-02).
+- `enb-actors.csv` sets beside each Party its delegation's fossil-tier counts from the part one report table, and beside each approved group the sum over its members. Two counts side by side; no claim that one explains the other.
+- `enb-text-steps.csv` shows what was reported on a text between two of its versions. It does not show who wrote a change: the texts carry no author.
+- Not built: the source sheet's address column (the issues print only the meeting's page), people's coding (`enb-coded.csv`), the two-coder test.
+
+### Added 2027-01-02, third part: "tripling" narrowed, and a first report step (draft, unchecked)
+
+| Step | What it does | Output |
+|---|---|---|
+| `report` | Counts the tables of the steps above, draws them with the shared chart helper and copies exact Bulletin sentences with issue, day and page. Two reports: one general, one for the EU and its member states. Python only | `data/output/proceedings/general/` and `data/output/proceedings/eu/`: `report.md`, `charts/` (PNG, SVG, CSV), `tables/` (CSV, with `numbers.csv` for every number in the text) |
+
+- **"tripling" is off the renewables word list** (Ramsey, 2027-01-02; `decisions.md`). It matched "tripling adaptation finance". The counts above this block are from before the change. After it: 20 changed units name an energy term (was 29), in four texts (was five: the adaptation goal text held only "tripling adaptation finance" and is no longer followed in the Bulletin step); still one candidate (weaker). Survival, energy: 14 units (was 21), 6 brackets, 6 options. Bulletin: 50 energy sentences (was 85), 23 naming an actor (was 43), 14 of them in the daily issues; 140 sentences naming an actor under a heading of the four texts (34 with an oppose word, 79 insist, 0 delay); 211 rows on `enb-flags.xlsx`; 9 version steps.
+- The reports are in `data/`, so they are not tracked and not published: they quote the Bulletin. This is a first step towards 3.5, not 3.5: there is no codebook, nothing in them has been marked by a person, and `/check-work` has not been run.
+
+### Added 2027-01-02, fourth part: themes, energy sentences by speaker, evidence ladder (draft, unchecked)
+
+- **Themes for the other agenda items.** `report.THEMES` sorts an item heading by the first word list it hits (Article 6, loss and damage, finance, technology, adaptation, science and review, process). The Bulletin's own section names change between issues, so they are not used. A theme is drawn only with more than 5 sentences; the rest are folded into "Other items". The list was written after the headings had been read.
+- **Energy sentences by speaker.** The 14 daily sentences that name a speaker and hold a renewables or fossil term, by the word lists they hit. It counts words, not sides: one sentence against targeting fossil fuels hits an insisting word.
+- **Evidence ladder.** Both reports now say which of six kinds of claim (presence, representation, position, participation, correspondence, influence) the work reaches: the first two. Version steps with no daily report between their dates are counted (5 of 9) and called unknown.
+- **Coding sheet.** `tables/energy-sentences-to-code.csv`: the 14 sentences with empty columns for a person. The position list on it is a proposal; no part-two codebook exists.
+- 88 tests pass in `tests/studies/unfccc_proceedings`.
+
+### Added 2027-01-02, fifth part: episodes (draft, unchecked)
+
+- `episodes.py`: for each version step of the four energy texts, the units with a renewables or fossil term and what became of them; the Bulletin sentences naming a speaker between the two dates; and each speaker's delegation (delegates and documented tier 1 and 2 links, Party and overflow badges; a group is the sum over its approved members; no approved list means unknown). A step is an episode when a unit was removed or added, or reworded in words that hold an energy term.
+- Reads, besides the proceedings tables: `data/processed/delegates.csv` (state and badge only), `data/tables/energy_by_delegation_badge.csv`, `data/processed/reference/party-groups.csv` (approved lists).
+- The report step writes, in both report folders: `episodes.csv`, `episode-units.csv`, `episode-sentences.csv` (with empty columns for a person's mark), `episode-speakers.csv`, and two charts. No side (for or against) is decided by code.
+- Tests: `tests/studies/unfccc_proceedings/test_episodes.py` (7).
+
 ### Not checked
 
 - `/check-work` has not been run on this code or on these numbers.
@@ -104,7 +157,7 @@ The code is now in `src/ti/studies/unfccc_proceedings/`, run as `uv run python -
 - who assigned the label (`assigned_by`): a coder code such as `person:C1`, or `rule:<name>` for a label set by a written rule. No initials and no names. Code refuses a table with a label that has no such entry, or any other entry (added 2026-12-26)
 - the date
 
-No model reads the Bulletin without permission from the publisher (IISD). Asking for it is Ramsey's question.
+Until 2027-01-02 no model read the Bulletin. On that day Ramsey confirmed for TI that code and the model may read the 11 saved issues (`decisions.md`); the publisher (IISD) has not been asked, and the lead researcher's confirmation is not on record. The site is still not fetched.
 
 **Counting rules (written 2026-12-26; approved by Ramsey the same day, in chat; the lead researcher's confirmation is not on record; for the `enb` codebook).** They are written before any coding starts (rule 9). Rules 1 and 2 are the practice reported for Castro et al. 2025, taken from the project's issue list and not yet checked against that codebook.
 
@@ -222,7 +275,7 @@ Raw files are never edited. The index is re-downloaded on a new date and each co
 
 ## 7. Limits of this environment
 
-- **Earth Negotiations Bulletin.** It is not fetched, and no model reads it without permission. People can read, quote and code it.
+- **Earth Negotiations Bulletin.** It is not fetched. Code and the model may read the 11 issues saved by hand (Ramsey, 2027-01-02); no other issue. People can read, quote and code it.
 - **Adopted decisions.** `unfccc.int/decisions` refused automated reading and is not fetched. The adopted texts must be supplied by hand or taken from the session report once it is posted.
 - **Publisher refusals.** When a publisher refuses with a 403, that refusal is not worked around.
 - **No speech data.** There are no audio or webcast transcripts, so none are used. Closed and informal sessions leave no attributed record, so absence there is "unknown", not "no position". The proxy for closed sessions is the informal consultations listed in the daily programme.

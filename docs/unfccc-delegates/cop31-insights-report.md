@@ -2,7 +2,7 @@
 
 ## **Business participation, fossil fuel links and gaps in disclosure**
 
-**Draft v27 — 22 December 2026** (v26 with section 5.12 added; not yet reviewed)
+**Draft v28 — 30 December 2026** (v27 with every figure brought up to the current tables; not yet reviewed)
 
 -----
 
@@ -15,28 +15,28 @@ Governments determine who is listed in their national delegations to the UN clim
 | Delegates analysed, in 194 delegations | 28,467 |
 | Identified as business | 4,717 (16.6%) |
 | *of which on Party overflow badges* | *3,994 (85%)* |
-| Tier 1 or Tier 2 fossil fuel link documented by a source | 611 |
-| *of which the tier is taken from the source page* | *520* |
+| Tier 1 or Tier 2 fossil fuel link documented by a source | 631 |
+| *of which the tier is taken from the source page* | *540* |
 | *of which the tier is taken from the expansion-company list* | *91* |
 | Further cases counted from the sector code alone, no page read | 56 |
-| Business delegates whose energy link is unresolved | 1,433 |
-| Delegates for whom a commercial energy interest is not known | 6,080 (21.4%) |
+| Business delegates whose energy link is unresolved | 1,354 |
+| Delegates for whom a commercial energy interest is not known | 6,001 (21.1%) |
 
 Of the delegates listed, 4,717 (16.6%) are identified as representing business. Business participation is not evenly distributed across delegations or badge types. Some 3,994 business delegates (85%) hold Party overflow badges, compared with 723 on Party badges. Twelve delegations account for half of all identified business delegates, while 58 delegations list none.
 
-**Fossil fuel exposure is identifiable for a smaller subset of business delegates.** The study identifies 611 business delegates with a Tier 1 or Tier 2 fossil fuel link documented by a source: 315 with organisations whose core business is fossil fuels and 296 with utilities that generate or supply electricity from fossil fuels. A further 56 are counted from their organisation's sector code alone (coal mining, oil and gas extraction, refining or pipelines), with no page read. The resulting total of 667, or 14% of identified business delegates in 65 delegations, is provisional and subject to approval of the classification rules. For 91 of the 611 the tier rests on a match to an external list of expansion companies; without those and the sector-code cases the count is 520. A further 95 delegates fall within a proposed Tier 3 category covering financiers and suppliers, which is excluded from the principal count.
+**Fossil fuel exposure is identifiable for a smaller subset of business delegates.** The study identifies 631 business delegates with a Tier 1 or Tier 2 fossil fuel link documented by a source: 328 with organisations whose core business is fossil fuels and 303 with utilities that generate or supply electricity from fossil fuels. A further 56 are counted from their organisation's sector code alone (coal mining, oil and gas extraction, refining or pipelines), with no page read. The resulting total of 687, or 15% of identified business delegates in 66 delegations, is provisional and subject to approval of the classification rules. For 91 of the 631 the tier rests on a match to an external list of expansion companies; without those and the sector-code cases the count is 540. A further 95 delegates fall within a proposed Tier 3 category covering financiers and suppliers, which is excluded from the principal count.
 
-**The link differs by negotiating group.** Delegations are compared by the groups in which Parties negotiate, which overlap. A third of the business delegates of the Arab Group (116 of 356, 33%) have a Tier 1 or Tier 2 link. The share is 16% to 17% in the G-77 and China, the African Group, the Coalition for Rainforest Nations and the Environmental Integrity Group, 8% in the European Union and 3% to 4% in the Alliance of Small Island States, AILAC and Group SUR.
+**The link differs by negotiating group.** Delegations are compared by the groups in which Parties negotiate, which overlap. A third of the business delegates of the Arab Group (119 of 356, 33%) have a Tier 1 or Tier 2 link. The share is 16% to 20% in the G-77 and China, the African Group, the Coalition for Rainforest Nations and the Environmental Integrity Group, 8% in the European Union and 3% to 4% in the Alliance of Small Island States, AILAC and Group SUR.
 
-**Fossil-linked delegates hold both kinds of badge.** Overflow delegates cannot negotiate or speak on behalf of a country; Party-badge delegates are part of the official delegation. Some 166 Tier 1 and Tier 2 delegates hold Party badges, in 32 delegations, and 501 hold overflow badges, in 47 delegations. The share is higher on Party badges: 23% of business delegates there, against 12.5% on overflow badges. In the Arab Group more than half of Party-badge business delegates have such a link (61 of 111), and in the African Group and the G-77 and China about a quarter. In the European Union, the Umbrella Group and the Environmental Integrity Group nearly all fossil-linked delegates are on overflow badges.
+**Fossil-linked delegates hold both kinds of badge.** Overflow delegates cannot negotiate or speak on behalf of a country; Party-badge delegates are part of the official delegation. Some 171 Tier 1 and Tier 2 delegates hold Party badges, in 33 delegations, and 516 hold overflow badges, in 47 delegations. The share is higher on Party badges: 24% of business delegates there, against 12.9% on overflow badges. In the Arab Group more than half of Party-badge business delegates have such a link (64 of 111), and in the African Group and the G-77 and China about a quarter. In the European Union, the Umbrella Group and the Environmental Integrity Group nearly all fossil-linked delegates are on overflow badges.
 
-**Among business delegates paid by the government that nominated them and holding a Party badge, two in five are fossil-linked.** Of 123 such delegates, 52 (42%) have a Tier 1 or Tier 2 link, against 8% of the 1,404 business delegates listed as guests on overflow badges. The 149 fossil-linked business delegates who state that they are paid by the nominating entity or an affiliate are concentrated: 17 delegations list all of them, and 16 of these list 148.
+**Among business delegates paid by the government that nominated them and holding a Party badge, two in five are fossil-linked.** Of 123 such delegates, 52 (42%) have a Tier 1 or Tier 2 link, against 8% of the 1,404 business delegates listed as guests on overflow badges. The 155 fossil-linked business delegates who state that they are paid by the nominating entity or an affiliate are concentrated: 18 delegations list all of them, and 17 of these list 154.
 
-**The evidence has three levels.** The energy label is documented by a source for 1,106 business delegates (23%): a fossil link, renewables only, or no link after a full search. A further 2,178 (46%) are screened but not documented: 2,122 for whom screening found no fossil link (their organisation works in another sector, or one look-up found no fossil activity), and the 56 sector-code cases. A sector outside fossil fuels does not establish that an organisation has no fossil fuel interest. Both readings await the lead researcher's approval. The remaining 1,433 (30%) are unresolved. The 667 delegates are therefore a minimum, not an estimate of the full extent of fossil fuel exposure.
+**The evidence has three levels.** The energy label is documented by a source for 1,126 business delegates (24%): a fossil link, renewables only, or no link after a full search. A further 2,237 (47%) are screened but not documented: 2,181 for whom screening found no fossil link (their organisation works in another sector, or one look-up found no fossil activity), and the 56 sector-code cases. A sector outside fossil fuels does not establish that an organisation has no fossil fuel interest. Both readings await the lead researcher's approval. The remaining 1,354 (29%) are unresolved. The 687 delegates are therefore a minimum, not an estimate of the full extent of fossil fuel exposure.
 
 The quality of the underlying participant information is another important finding. Some 3,101 delegates provide no usable organisational affiliation, and a further 1,612 name an organisation whose kind could not be established. These gaps are highly concentrated: Türkiye alone accounts for 1,816 delegates without a usable organisation, or 59% of the total.
 
-**In every negotiating group, more is unknown than known.** For 6,080 delegates (21%) the question of a commercial energy interest cannot be answered: they give no usable organisation, name an organisation that could not be identified, or work for a business whose energy link is still open. That is nine delegates for every known Tier 1 or Tier 2 link. The ratio is lowest in the Environmental Integrity Group, BASIC and the Coalition for Rainforest Nations (three to five) and highest among the least developed countries, the small island states, the Latin American groups and the delegations in no listed group (20 to 39). Not known does not mean fossil-linked.
+**In every negotiating group, more is unknown than known.** For 6,001 delegates (21%) the question of a commercial energy interest cannot be answered: they give no usable organisation, name an organisation that could not be identified, or work for a business whose energy link is still open. That is nearly nine delegates for every known Tier 1 or Tier 2 link. The ratio is lowest in the Environmental Integrity Group, BASIC and the Coalition for Rainforest Nations (three to five) and highest among the least developed countries, the small island states, the Latin American groups and the delegations in no listed group (20 to 39). Not known does not mean fossil-linked.
 
 The findings also show the limits of what can be established from participant lists alone. Organisational affiliation and badge type indicate presence within a delegation, not participation in particular negotiations or influence over government positions.
 
@@ -157,7 +157,7 @@ A Tier 1 or Tier 2 classification rests on a source page and a quote, with one e
 
 The third category is a screening result, not a finding that the organisation has no fossil fuel interest. It is counted as no fossil link in the headline figures. Because it awaits approval, every open count is given twice: with it (the headline) and without it (the strict reading).
 
-**Counted from the sector code.** Fifty-six business delegates whose fossil classification was open work for organisations whose sector code is itself a fossil fuel activity: coal and lignite mining, oil and gas extraction, coke and refined petroleum, or pipelines. They are counted with Tier 1 and Tier 2. The link is inferred from the sector code alone: no page was read for these organisations, they are not named, and the earlier open label is kept beside the new one. The decision was taken on 8 December 2026, after the results had been seen, and the lead researcher's approval is not yet on record. Figures are therefore also given without these delegates (611) and, because the pipeline code does not say what is carried, without pipelines (650).
+**Counted from the sector code.** Fifty-six business delegates whose fossil classification was open work for organisations whose sector code is itself a fossil fuel activity: coal and lignite mining, oil and gas extraction, coke and refined petroleum, or pipelines. They are counted with Tier 1 and Tier 2. The link is inferred from the sector code alone: no page was read for these organisations, they are not named, and the earlier open label is kept beside the new one. The decision was taken on 8 December 2026, after the results had been seen, and the lead researcher's approval is not yet on record. Figures are therefore also given without these delegates (631) and, because the pipeline code does not say what is carried, without pipelines (670).
 
 An absence of evidence is not treated as evidence of no connection.
 
@@ -172,7 +172,7 @@ The analysis distinguishes four forms of uncertainty.
 
 These categories should not be conflated. Missing information in the original UNFCCC list is different from incomplete research into an organisation that has been identified.
 
-For the comparison of negotiating groups (section 5.11), three of these are added up as delegates for whom a commercial energy interest is **not known**: no usable organisation (3,101), organisation named but kind not identified (1,612), and business delegates with a usable organisation whose energy link is open (1,367). No delegate is counted twice. The total is 6,080 (21.4%). The measure was defined on 9 December 2026, after the results had been seen, and its approval is not yet on record. It counts what the list and the research leave unanswered; it is not an estimate of hidden fossil links.
+For the comparison of negotiating groups (section 5.11), three of these are added up as delegates for whom a commercial energy interest is **not known**: no usable organisation (3,101), organisation named but kind not identified (1,612), and business delegates with a usable organisation whose energy link is open (1,288). No delegate is counted twice. The total is 6,001 (21.1%). The measure was defined on 9 December 2026, after the results had been seen, and its approval is not yet on record. It counts what the list and the research leave unanswered; it is not an estimate of hidden fossil links.
 
 ## **4.6 Negotiating groups**
 
@@ -334,16 +334,16 @@ The sector is established for 2,511 of the 4,717 business delegates, approximate
 
 | **Sector block** | **Business delegates** | **Share of business delegates** | **Tier 1 and Tier 2** | **Share of the block** | **Open** |
 | :-- | --: | --: | --: | --: | --: |
-| Fossil fuel sectors | 237 | 5.0% | 229 | 96.6% | 7 |
-| Energy supply (mixed) | 477 | 10.1% | 206 | 43.2% | 126 |
+| Fossil fuel sectors | 237 | 5.0% | 236 | 99.6% | 0 |
+| Energy supply (mixed) | 477 | 10.1% | 211 | 44.2% | 121 |
 | Industry, transport and trade | 306 | 6.5% | 27 | 8.8% | 18 |
-| Finance and holding companies | 651 | 13.8% | 35 | 5.4% | 23 |
-| Professional and other services | 840 | 17.8% | 1 | 0.1% | 20 |
-| Sector not established | 2,206 | 46.8% | 169 | 7.7% | 1,239 |
+| Finance and holding companies | 651 | 13.8% | 35 | 5.4% | 22 |
+| Professional and other services | 840 | 17.8% | 1 | 0.1% | 19 |
+| Sector not established | 2,206 | 46.8% | 177 | 8.0% | 1,174 |
 
-Within the fossil fuel sectors, the largest are oil and gas extraction (122 delegates) and coke and refined petroleum (65). In these sectors 173 delegates have a documented Tier 1 or Tier 2 link. A further 56 are counted from the sector code: 21 in oil and gas extraction, 17 in pipelines, 10 in coke and refined petroleum and 8 in coal and lignite mining. They are spread over 19 delegations, with the most in Indonesia (12) and Tunisia (8). Seven delegates in mining support services stay open because that code also covers other mining.
+Within the fossil fuel sectors, the largest are oil and gas extraction (122 delegates) and coke and refined petroleum (65). In these sectors 180 delegates have a documented Tier 1 or Tier 2 link. A further 56 are counted from the sector code: 21 in oil and gas extraction, 17 in pipelines, 10 in coke and refined petroleum and 8 in coal and lignite mining. They are spread over 19 delegations, with the most in Indonesia (12) and Tunisia (8).
 
-Energy supply is mixed. It is almost entirely electricity whose source the code does not give (431). Of its 477 delegates, 206 have a Tier 1 or Tier 2 link, 127 are with organisations classified as renewables only, and 126 are open.
+Energy supply is mixed. It is almost entirely electricity whose source the code does not give (431). Of its 477 delegates, 211 have a Tier 1 or Tier 2 link, 127 are with organisations classified as renewables only, and 121 are open.
 
 In industry, transport and trade the largest sectors are other manufacturing (150), other transport (63) and construction (46). Twenty-seven of the 306 delegates have a Tier 1 or Tier 2 link.
 
@@ -351,55 +351,55 @@ Finance and holding companies are kept apart: 531 delegates in finance and insur
 
 Professional and other services are the largest block with an established sector, led by business associations (309) and consultancy (201). One delegate in the block has a fossil link, in consultancy. Consultancy therefore stays with services.
 
-Where the sector is not established, 169 of the 667 fossil-linked delegates are found, and more than half of the delegates (1,239) are open. Most of what remains unknown about fossil fuel exposure sits in this group.
+Where the sector is not established, 177 of the 687 fossil-linked delegates are found, and more than half of the delegates (1,174) are open. Most of what remains unknown about fossil fuel exposure sits in this group.
 
 Not every business delegate represents an organisation whose core activity is fossil fuel production, and not every organisation outside the fossil fuel sectors is free of fossil fuel exposure. The sector classification and the energy classification provide complementary rather than interchangeable information.
 
-## **5.6 611 business delegates have a documented Tier 1 or Tier 2 fossil fuel link, and 56 more are counted from the sector code**
+## **5.6 631 business delegates have a documented Tier 1 or Tier 2 fossil fuel link, and 56 more are counted from the sector code**
 
-Under the current provisional definitions, 667 business delegates (14.1% of identified business delegates) are counted with a Tier 1 or Tier 2 fossil fuel link: 611 documented by a source and 56 from the sector code.
+Under the current provisional definitions, 687 business delegates (14.6% of identified business delegates) are counted with a Tier 1 or Tier 2 fossil fuel link: 631 documented by a source and 56 from the sector code.
 
 | **Classification** | **Delegates** |
 | :-- | --: |
-| Tier 1: Core fossil fuel business | 315 |
-| Tier 2: Fossil fuel utilities | 296 |
+| Tier 1: Core fossil fuel business | 328 |
+| Tier 2: Fossil fuel utilities | 303 |
 | Fossil link counted from the sector code | 56 |
-| **Tier 1 and Tier 2** | **667** |
-| *without the sector-code delegates* | *611* |
+| **Tier 1 and Tier 2** | **687** |
+| *without the sector-code delegates* | *631* |
 | Proposed Tier 3 | 95 |
 | Renewables only | 197 |
 | No link after a full search | 203 |
-| No link by sector or look-up | 2,122 |
-| Fossil classification open | 1,433 |
-| *Open under the strict reading* | *3,555* |
+| No link by sector or look-up | 2,181 |
+| Fossil classification open | 1,354 |
+| *Open under the strict reading* | *3,535* |
 
-The 667 rest on three kinds of evidence, which do not overlap:
+The 687 rest on three kinds of evidence, which do not overlap:
 
 | **Evidence for the Tier 1 or Tier 2 link** | **Delegates** |
 | :-- | --: |
-| Source page read, tier taken from the page | 520 |
+| Source page read, tier taken from the page | 540 |
 | Source page read, tier taken from the expansion-company list | 91 |
 | Sector code alone, no page read | 56 |
 | *of which pipelines* | *17* |
-| **All** | **667** |
+| **All** | **687** |
 
-Without the sector-code delegates the count is 611; without pipelines 650; without the expansion-list matches 576; without both the sector-code delegates and the expansion-list matches 520 (11.0%). Tier 3 remains separate because its proposed definition has not been approved.
+Without the sector-code delegates the count is 631; without pipelines 670; without the expansion-list matches 596; without both the sector-code delegates and the expansion-list matches 540 (11.4%). Tier 3 remains separate because its proposed definition has not been approved.
 
-Read by strength of evidence, 1,106 business delegates (23.4%) have a label documented by a source (Tier 1, Tier 2, proposed Tier 3, renewables only, no link after a full search), 2,178 (46.2%) are screened but not documented (no link by sector or look-up, and the sector-code cases) and 1,433 (30.4%) are unresolved.
+Read by strength of evidence, 1,126 business delegates (23.9%) have a label documented by a source (Tier 1, Tier 2, proposed Tier 3, renewables only, no link after a full search), 2,237 (47.4%) are screened but not documented (no link by sector or look-up, and the sector-code cases) and 1,354 (28.7%) are unresolved.
 
-The 2,122 delegates for whom screening found no link (no link by sector or look-up) are made up as follows:
+The 2,181 delegates for whom screening found no link (no link by sector or look-up) are made up as follows:
 
-  - 570 work for organisations where a look-up found no fossil activity.
+  - 629 work for organisations where a look-up found no fossil activity.
   - 529 work for organisations where the search evidence points to another activity.
   - 464 are in finance, pending the Tier 3 rule.
   - 285 are in associations, 232 in services, 33 in industry and 9 in holding companies.
 
-Of the 1,433 business delegates with an open fossil classification:
+Of the 1,354 business delegates with an open fossil classification:
 
-  - 939 remain unknown.
-  - 250 have a label waiting to be confirmed.
+  - 846 remain unknown.
+  - 227 have a label waiting to be confirmed.
   - 213 work for an organisation whose sector is not established.
-  - 31 work for organisations where a look-up points to a fossil link that has to be confirmed.
+  - 68 work for organisations where a look-up points to a fossil link that has to be confirmed.
 
 **Renewables.** One renewables class is reported: the 197 business delegates whose organisation is classified as renewables only. A fossil-linked organisation that also names renewables is counted with its fossil tier, and a business whose classification is open is counted as open even if its look-up mentions renewables.
 
@@ -413,29 +413,29 @@ The energy link of business delegates differs between the negotiating groups. Th
 
 | **Negotiating group** | **Business delegates** | **Tier 1** | **Tier 2** | **From the sector code** | **Share with Tier 1 or Tier 2** | **Renewables only** |
 | :-- | --: | --: | --: | --: | --: | --: |
-| G-77 and China | 2,694 | 236 | 185 | 40 | 17.1% | 85 |
-| African Group | 895 | 78 | 52 | 16 | 16.3% | 31 |
-| Least Developed Countries | 487 | 15 | 26 | 3 | 9.0% | 16 |
-| Landlocked Developing Countries | 413 | 25 | 18 | 3 | 11.1% | 16 |
+| G-77 and China | 2,694 | 246 | 187 | 40 | 17.6% | 85 |
+| African Group | 895 | 78 | 54 | 16 | 16.5% | 31 |
+| Least Developed Countries | 487 | 15 | 28 | 3 | 9.4% | 16 |
+| Landlocked Developing Countries | 413 | 32 | 18 | 3 | 12.8% | 16 |
 | Alliance of Small Island States | 202 | 4 | 4 | 0 | 4.0% | 2 |
 | Coalition for Rainforest Nations | 1,836 | 144 | 132 | 20 | 16.1% | 64 |
-| Arab Group | 356 | 55 | 44 | 17 | 32.6% | 10 |
+| Arab Group | 356 | 58 | 44 | 17 | 33.4% | 10 |
 | ALBA | 11 | 2 | 0 | 0 | 18.2% | 0 |
 | AILAC | 72 | 2 | 0 | 0 | 2.8% | 0 |
 | Group SUR | 261 | 4 | 3 | 0 | 2.7% | 11 |
 | BASIC | 625 | 37 | 38 | 3 | 12.5% | 27 |
 | Mountain Group | 25 | 0 | 0 | 0 | 0.0% | 5 |
-| Environmental Integrity Group | 141 | 5 | 18 | 0 | 16.3% | 3 |
-| Umbrella Group | 674 | 29 | 33 | 8 | 10.4% | 44 |
+| Environmental Integrity Group | 141 | 5 | 23 | 0 | 19.9% | 3 |
+| Umbrella Group | 674 | 32 | 33 | 8 | 10.8% | 44 |
 | European Union | 725 | 14 | 36 | 8 | 8.0% | 17 |
 | *In none of the listed groups* | *427* | *31* | *23* | *0* | *12.6%* | *43* |
-| **All delegations** | **4,717** | **315** | **296** | **56** | **14.1%** | **197** |
+| **All delegations** | **4,717** | **328** | **303** | **56** | **14.6%** | **197** |
 
-A third of the Arab Group's business delegates have a Tier 1 or Tier 2 link, almost twice the share of any other group with more than a hundred business delegates. The G-77 and China lists 461 of the 667 fossil-linked delegates, which reflects its size: 132 delegations are members. Tier 1 outweighs Tier 2 in the G-77 and China, the African Group and the Arab Group; Tier 2, the utilities, outweighs Tier 1 in the European Union, the Environmental Integrity Group and among the least developed countries.
+A third of the Arab Group's business delegates have a Tier 1 or Tier 2 link, well above the share of any other group with more than a hundred business delegates (the next is the Environmental Integrity Group, at 20%). The G-77 and China lists 473 of the 687 fossil-linked delegates, which reflects its size: 132 delegations are members. Tier 1 outweighs Tier 2 in the G-77 and China, the African Group and the Arab Group; Tier 2, the utilities, outweighs Tier 1 in the European Union, the Environmental Integrity Group and among the least developed countries.
 
 Delegates with a fossil link outnumber those from renewables-only organisations in every group except Group SUR (7 against 11) and the Mountain Group (none against 5).
 
-The 667 Tier 1 and Tier 2 business delegates are distributed across 65 national delegations, 64 of them with a documented link. Nine delegations together account for half of the total and twenty for three quarters.
+The 687 Tier 1 and Tier 2 business delegates are distributed across 66 national delegations, 65 of them with a documented link. Nine delegations together account for half of the total and twenty for three quarters.
 
 The largest counts of documented links are:
 
@@ -446,16 +446,16 @@ The largest counts of documented links are:
 | Nigeria | 38 | 2 | 40 | 44 |
 | Türkiye | 21 | 12 | 33 | 33 |
 | Oman | 25 | 3 | 28 | 31 |
+| Republic of Korea | 4 | 23 | 27 | 27 |
 | Malaysia | 9 | 16 | 25 | 25 |
-| Republic of Korea | 4 | 18 | 22 | 22 |
-| Japan | 11 | 10 | 21 | 26 |
-| Russian Federation | 10 | 11 | 21 | 21 |
+| Japan | 14 | 10 | 24 | 29 |
+| Azerbaijan | 21 | 3 | 24 | 25 |
 
 Tier 1 delegates appear in 43 delegations.
 
 The comparison between fossil-linked and renewables-only organisations also reveals differences between countries. In the Russian Federation, 29 business delegates are associated with organisations classified as renewables only, outnumbering the 21 with a Tier 1 or Tier 2 fossil fuel link. The next largest renewables-only counts are China (17), Türkiye (14) and Japan (14).
 
-A delegation with no recorded fossil fuel link should not be interpreted as having no fossil fuel exposure. In 11 of the delegations with at least ten business delegates, half or more of those delegates still have an open classification.
+A delegation with no recorded fossil fuel link should not be interpreted as having no fossil fuel exposure. In 10 of the delegations with at least ten business delegates, half or more of those delegates still have an open classification.
 
 ## **5.8 Fossil-linked delegates hold both Party and overflow badges**
 
@@ -465,40 +465,40 @@ A delegation with no recorded fossil fuel link should not be interpreted as havi
 
 What each badge allows comes from earlier research, not from the participant list. Overflow delegates "cannot negotiate or speak on a country's behalf", but the badge admits them to the Blue Zone and "may grant them privileged access to national decision-makers and, at times, even to briefings and intelligence sharing" (Transparency International, 2026). In principle they "are generally not permitted to attend internal coordination meetings of Party delegations" and leave closed sessions with other observers, but "the rules and their implementation can vary" (Gverdtsiteli, 2025, p. 12). Petri et al. (2025, p. 14) describe overflow badges as giving access to restricted negotiation zones beyond observer access.
 
-Different delegations lead on each badge. On Party badges, the Russian Federation (21), Nigeria (15) and Kuwait (15) together list 51 of the 166 fossil-linked delegates, followed by Libya (12), Congo (11) and Zambia (10). On overflow badges the largest numbers are in Indonesia (81), China (64), Türkiye (33), Nigeria (29), Oman (27), Japan (25) and Malaysia (25). Fourteen delegations, among them Nigeria and the United Arab Emirates, list Tier 1 or Tier 2 delegates on both badges.
+Different delegations lead on each badge. On Party badges, the Russian Federation (21), Nigeria (15) and Kuwait (15) together list 51 of the 171 fossil-linked delegates, followed by Libya (12), Congo (11), the United Arab Emirates (11) and Zambia (10). On overflow badges the largest numbers are in Indonesia (81), China (64), Türkiye (33), Nigeria (29), Japan (28), Oman (27), the Republic of Korea (27) and Malaysia (25). Fourteen delegations, among them Nigeria and the United Arab Emirates, list Tier 1 or Tier 2 delegates on both badges.
 
 Across all delegations:
 
 | **Badge** | **Business delegates** | **Tier 1** | **Tier 2** | **From the sector code** | **Tier 1 and Tier 2** | **Share** | **Delegations** |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
-| Party | 723 | 94 | 61 | 11 | 166 | 23.0% | 32 |
-| Party overflow | 3,994 | 221 | 235 | 45 | 501 | 12.5% | 47 |
-| **Both** | **4,717** | **315** | **296** | **56** | **667** | **14.1%** | **65** |
+| Party | 723 | 97 | 63 | 11 | 171 | 23.7% | 33 |
+| Party overflow | 3,994 | 231 | 240 | 45 | 516 | 12.9% | 47 |
+| **Both** | **4,717** | **328** | **303** | **56** | **687** | **14.6%** | **66** |
 
-Three quarters of fossil-linked delegates are on overflow badges, but the share is almost twice as high on Party badges. The share of business delegates whose classification is open is similar on the two badges (29% and 31%), so the difference is not explained by uneven research coverage.
+Three quarters of fossil-linked delegates are on overflow badges, but the share is almost twice as high on Party badges. The share of business delegates whose classification is open is similar on the two badges (28% and 29%), so the difference is not explained by uneven research coverage.
 
 The negotiating groups use the two badges differently:
 
 | **Negotiating group** | **Party badge: Tier 1 and 2 of business delegates** | **Overflow badge: Tier 1 and 2 of business delegates** |
 | :-- | --: | --: |
-| G-77 and China | 138 of 519 (26.6%) | 323 of 2,175 (14.9%) |
-| African Group | 98 of 389 (25.2%) | 48 of 506 (9.5%) |
-| Least Developed Countries | 38 of 238 (16.0%) | 6 of 249 (2.4%) |
-| Landlocked Developing Countries | 25 of 168 (14.9%) | 21 of 245 (8.6%) |
+| G-77 and China | 143 of 519 (27.6%) | 330 of 2,175 (15.2%) |
+| African Group | 100 of 389 (25.7%) | 48 of 506 (9.5%) |
+| Least Developed Countries | 40 of 238 (16.8%) | 6 of 249 (2.4%) |
+| Landlocked Developing Countries | 25 of 168 (14.9%) | 28 of 245 (11.4%) |
 | Alliance of Small Island States | 0 of 16 | 8 of 186 (4.3%) |
 | Coalition for Rainforest Nations | 53 of 197 (26.9%) | 243 of 1,639 (14.8%) |
-| Arab Group | 61 of 111 (55.0%) | 55 of 245 (22.4%) |
+| Arab Group | 64 of 111 (57.7%) | 55 of 245 (22.4%) |
 | ALBA | 0 of 6 | 2 of 5 |
 | AILAC | 0 of 0 | 2 of 72 (2.8%) |
 | Group SUR | 1 of 10 | 6 of 251 (2.4%) |
 | BASIC | 2 of 10 | 76 of 615 (12.4%) |
 | Mountain Group | 0 of 5 | 0 of 20 |
-| Environmental Integrity Group | 0 of 1 | 23 of 140 (16.4%) |
-| Umbrella Group | 4 of 24 (16.7%) | 66 of 650 (10.2%) |
+| Environmental Integrity Group | 0 of 1 | 28 of 140 (20.0%) |
+| Umbrella Group | 4 of 24 (16.7%) | 69 of 650 (10.6%) |
 | European Union | 2 of 32 (6.2%) | 56 of 693 (8.1%) |
 | *In none of the listed groups* | *21 of 127 (16.5%)* | *33 of 300 (11.0%)* |
 
-Two routes appear. In the Arab Group more than half of Party-badge business delegates have a Tier 1 or Tier 2 link, and in the G-77 and China, the African Group and the Coalition for Rainforest Nations about a quarter. In the African Group and among the least developed countries most fossil-linked delegates are on Party badges (98 of 146, and 38 of 44). In the European Union, the Umbrella Group, the Environmental Integrity Group and BASIC, business delegates are almost all on overflow badges, and so are the fossil-linked delegates among them (56 of 58, 66 of 70, 23 of 23 and 76 of 78).
+Two routes appear. In the Arab Group more than half of Party-badge business delegates have a Tier 1 or Tier 2 link, and in the G-77 and China, the African Group and the Coalition for Rainforest Nations about a quarter. In the African Group and among the least developed countries most fossil-linked delegates are on Party badges (100 of 148, and 40 of 46). In the European Union, the Umbrella Group, the Environmental Integrity Group and BASIC, business delegates are almost all on overflow badges, and so are the fossil-linked delegates among them (56 of 58, 69 of 73, 28 of 28 and 76 of 78).
 
 These figures describe the composition of the two badge populations. The participant list shows the badge only. It does not show whether a Party-badge delegate held a negotiating role, attended closed sessions or spoke, nor what access an overflow delegate had in practice.
 
@@ -513,20 +513,20 @@ Nearly half of business delegates describe themselves as guests of the nominatin
 | **Declared relation** | **Party badge: Tier 1 and 2 of business delegates** | **Overflow badge: Tier 1 and 2 of business delegates** | **Both badges** |
 | :-- | --: | --: | --: |
 | Paid by the nominating entity | 52 of 123 (42%) | 23 of 165 (14%) | 75 of 288 (26.0%) |
-| Paid by an affiliate | 20 of 77 (26%) | 54 of 283 (19%) | 74 of 360 (20.6%) |
-| Guest of the nominating state | 14 of 104 (13%) | 112 of 1,404 (8%) | 126 of 1,508 (8.4%) |
+| Paid by an affiliate | 22 of 77 (29%) | 58 of 283 (20%) | 80 of 360 (22.2%) |
+| Guest of the nominating state | 14 of 104 (13%) | 113 of 1,404 (8%) | 127 of 1,508 (8.4%) |
 | Unpaid adviser, partner or stakeholder | 23 of 113 (20%) | 81 of 705 (11%) | 104 of 818 (12.7%) |
-| Chose not to disclose | 40 of 233 (17%) | 116 of 740 (16%) | 156 of 973 (16.0%) |
-| Other or blank | 17 of 73 (23%) | 115 of 697 (16%) | 132 of 770 (17.1%) |
+| Chose not to disclose | 43 of 233 (18%) | 123 of 740 (17%) | 166 of 973 (17.1%) |
+| Other or blank | 17 of 73 (23%) | 118 of 697 (17%) | 135 of 770 (17.5%) |
 
-The highest share is among business delegates who are paid by the nominating entity and hold a Party badge: 52 of 123. Thirty-three of them have a Tier 1 link, 13 a Tier 2 link and 6 are counted from the sector code, so core fossil fuel business dominates here. Among those paid by an affiliate on overflow badges the reverse holds: 35 of the 54 are Tier 2. The lowest share is among guests on overflow badges, the largest single group of business delegates (112 of 1,404).
+The highest share is among business delegates who are paid by the nominating entity and hold a Party badge: 52 of 123. Thirty-three of them have a Tier 1 link, 13 a Tier 2 link and 6 are counted from the sector code, so core fossil fuel business dominates here. Among those paid by an affiliate on overflow badges the reverse holds: 39 of the 58 are Tier 2. The lowest share is among guests on overflow badges, the largest single group of business delegates (113 of 1,404).
 
-The 149 fossil-linked business delegates who state that they are paid, by the nominating entity or by an affiliate, are listed by few delegations. Seventeen delegations list all of them, and 16 of these list 148. The nine largest are:
+The 155 fossil-linked business delegates who state that they are paid, by the nominating entity or by an affiliate, are listed by few delegations. Eighteen delegations list all of them, and 17 of these list 154. The nine largest are:
 
 | **Delegation** | **Paid business delegates** | **of whom Tier 1 or Tier 2** |
 | :-- | --: | --: |
+| Republic of Korea | 69 | 22 |
 | Oman | 60 | 20 |
-| Republic of Korea | 69 | 18 |
 | Nigeria | 70 | 16 |
 | Thailand | 38 | 15 |
 | Kuwait | 15 | 15 |
@@ -537,9 +537,9 @@ The 149 fossil-linked business delegates who state that they are paid, by the no
 
 In Kuwait and Libya every paid business delegate is fossil-linked, and in Congo and Tunisia most of them (11 of 14 and 9 of 10). In the Republic of Korea, Nigeria and Finland they are a minority of a larger paid business group.
 
-Across delegations the pattern is weaker than across delegates. Among the 97 delegations with at least five business delegates, the fossil-linked share of business delegates rises slightly with the share who are paid (Spearman 0.15) and falls with the share who are guests (−0.18) or on overflow badges (−0.22). With at least 20 business delegates (51 delegations) the figures are 0.08, −0.22 and −0.32. These are weak associations and describe no cause.
+Across delegations the pattern is weaker than across delegates. Among the 97 delegations with at least five business delegates, the fossil-linked share of business delegates rises slightly with the share who are paid (Spearman 0.16) and falls with the share who are guests (−0.18) or on overflow badges (−0.22). With at least 20 business delegates (51 delegations) the figures are 0.08, −0.24 and −0.32. These are weak associations and describe no cause.
 
-Under the strict reading, 81% of guests have an unresolved energy classification. Once sector and look-up results are counted, the share falls to 31%, and the largest share of unresolved classifications (37%) is among delegates who chose not to disclose their relationship.
+Under the strict reading, 81% of guests have an unresolved energy classification. Once sector and look-up results are counted, the share falls to 30%, and the largest share of unresolved classifications (35%) is among delegates who chose not to disclose their relationship.
 
 A delegate's status as a guest or unpaid adviser does not establish the absence of commercial interests or organisational connections. Nor does a paid relation show who the employer is: the participant list records what the delegate declared.
 
@@ -549,31 +549,31 @@ A delegate's status as a guest or unpaid adviser does not establish the absence 
 
 *Chart 10. Business delegates against Tier 1 and Tier 2 fossil-linked delegates, by delegation. Source: UNFCCC final list of participants, COP31; own classification, provisional.*
 
-Across all 194 delegations, the number of Tier 1 and Tier 2 fossil-linked delegates increases with the number of business delegates. The Spearman rank correlation is 0.74. The correlations in this section compare the rank order of delegations, not the raw numbers, and describe an association, not a cause.
+Across all 194 delegations, the number of Tier 1 and Tier 2 fossil-linked delegates increases with the number of business delegates. The Spearman rank correlation is 0.75. The correlations in this section compare the rank order of delegations, not the raw numbers, and describe an association, not a cause.
 
-However, among the 51 delegations with at least 20 business delegates, a delegation's business share is not related to the fossil-linked share of its business delegates (Spearman 0.02).
+However, among the 51 delegations with at least 20 business delegates, a delegation's business share is not related to the fossil-linked share of its business delegates (Spearman 0.04).
 
-At a threshold of ten business delegates the correlation is 0.14 (77 delegations); at 50 it is 0.17 (23 delegations).
+At a threshold of ten business delegates the correlation is 0.16 (77 delegations); at 50 it is 0.20 (23 delegations).
 
 With Tier 3 included, the correlation on absolute numbers is 0.79.
 
-A few delegations combine a small number of business delegates with a very high fossil-linked share. All 15 of Kuwait's business delegates, all 12 of Libya's and all 8 of Saudi Arabia's have a Tier 1 or Tier 2 link, as do 11 of 14 for Congo, 9 of 10 for Tunisia (8 of them counted from the sector code) and 15 of 27 for the United Kingdom. In 20 delegations a quarter or more of business delegates have such a link; in 45 the share is lower. Among the other delegations with business delegates, none has a Tier 1 or Tier 2 link: in 45 most business delegates are counted as having no fossil link, in 24 most are still open, and in 2 most are with renewables-only organisations.
+A few delegations combine a small number of business delegates with a very high fossil-linked share. All 15 of Kuwait's business delegates, all 12 of Libya's and all 8 of Saudi Arabia's have a Tier 1 or Tier 2 link, as do 11 of 14 for Congo, 9 of 10 for Tunisia (8 of them counted from the sector code) and 15 of 27 for the United Kingdom. In 20 delegations a quarter or more of business delegates have such a link; in 46 the share is lower. Among the other delegations with business delegates, none has a Tier 1 or Tier 2 link: in 45 the largest group of business delegates is counted as having no fossil link, in 23 most are still open, and in 2 most are with renewables-only organisations.
 
 The European Union does not show the small-base, high-share pattern. Ten of its 28 delegations list a Tier 1 or Tier 2 delegate, 58 of 725 business delegates in all (8.0%). The highest shares are Bulgaria (7 of 20, five of them counted from the sector code), Finland (9 of 59) and Italy (18 of 149).
 
 ### **Delegation patterns**
 
-Delegations are classified as high-business when business delegates are at least 15% of their identified delegates. The 57 such delegations account for 3,985 business delegates (84%) and 560 of the 667 Tier 1 and Tier 2 fossil-linked delegates.
+Delegations are classified as high-business when business delegates are at least 15% of their identified delegates. The 57 such delegations account for 3,985 business delegates (84%) and 580 of the 687 Tier 1 and Tier 2 fossil-linked delegates.
 
 The result is sensitive to the selected threshold:
 
 | **Business share threshold** | **High-business delegations** | **Fossil-linked delegates** |
 | :-- | --: | --: |
-| 10% | 85 | 619 |
-| 15% | 57 | 560 |
-| 20% | 43 | 539 |
+| 10% | 85 | 639 |
+| 15% | 57 | 580 |
+| 20% | 43 | 559 |
 
-The 80 delegations classified as high in public office have relatively few business delegates (352), but 75 of them have a Tier 1 or Tier 2 fossil fuel link.
+The 80 delegations classified as high in public office have relatively few business delegates (352), but 75 of those delegates, in 16 delegations, have a Tier 1 or Tier 2 fossil fuel link.
 
 ## **5.11 By negotiating group: what is known and what is not**
 
@@ -585,31 +585,31 @@ This section brings the measures together by negotiating group. "Not known" adds
 
 | **Negotiating group** | **Delegates** | **Tier 1 and Tier 2 per 1,000 delegates** | **Renewables only per 1,000** | **Not known** | **Share not known** | **Not known per known fossil link** |
 | :-- | --: | --: | --: | --: | --: | --: |
-| G-77 and China | 17,343 | 26.6 | 4.9 | 3,228 | 18.6% | 7.0 |
-| African Group | 8,023 | 18.2 | 3.9 | 1,700 | 21.2% | 11.6 |
-| Least Developed Countries | 5,445 | 8.1 | 2.9 | 1,229 | 22.6% | 27.9 |
-| Landlocked Developing Countries | 3,696 | 12.4 | 4.3 | 737 | 19.9% | 16.0 |
-| Alliance of Small Island States | 1,744 | 4.6 | 1.1 | 194 | 11.1% | 24.2 |
-| Coalition for Rainforest Nations | 9,789 | 30.2 | 6.5 | 1,433 | 14.6% | 4.8 |
-| Arab Group | 2,826 | 41.0 | 3.5 | 679 | 24.0% | 5.9 |
+| G-77 and China | 17,343 | 27.3 | 4.9 | 3,182 | 18.3% | 6.7 |
+| African Group | 8,023 | 18.4 | 3.9 | 1,686 | 21.0% | 11.4 |
+| Least Developed Countries | 5,445 | 8.4 | 2.9 | 1,218 | 22.4% | 26.5 |
+| Landlocked Developing Countries | 3,696 | 14.3 | 4.3 | 724 | 19.6% | 13.7 |
+| Alliance of Small Island States | 1,744 | 4.6 | 1.1 | 190 | 10.9% | 23.8 |
+| Coalition for Rainforest Nations | 9,789 | 30.2 | 6.5 | 1,404 | 14.3% | 4.7 |
+| Arab Group | 2,826 | 42.1 | 3.5 | 675 | 23.9% | 5.7 |
 | ALBA | 372 | 5.4 | 0.0 | 40 | 10.8% | 20.0 |
 | AILAC | 474 | 4.2 | 0.0 | 78 | 16.5% | 39.0 |
-| Group SUR | 1,429 | 4.9 | 7.7 | 172 | 12.0% | 24.6 |
-| BASIC | 2,587 | 30.2 | 10.4 | 333 | 12.9% | 4.3 |
-| Mountain Group | 302 | 0.0 | 16.6 | 38 | 12.6% | – |
-| Environmental Integrity Group | 670 | 34.3 | 4.5 | 80 | 11.9% | 3.5 |
-| Umbrella Group | 2,686 | 26.1 | 16.4 | 412 | 15.3% | 5.9 |
-| European Union | 3,478 | 16.7 | 4.9 | 310 | 8.9% | 5.3 |
-| *In none of the listed groups* | *3,538* | *15.3* | *12.2* | *1,966* | *55.6%* | *36.4* |
-| **All delegations** | **28,467** | **23.4** | **6.9** | **6,080** | **21.4%** | **9.1** |
+| Group SUR | 1,429 | 4.9 | 7.7 | 170 | 11.9% | 24.3 |
+| BASIC | 2,587 | 30.2 | 10.4 | 320 | 12.4% | 4.1 |
+| Mountain Group | 302 | 0.0 | 16.6 | 36 | 11.9% | – |
+| Environmental Integrity Group | 670 | 41.8 | 4.5 | 75 | 11.2% | 2.7 |
+| Umbrella Group | 2,686 | 27.2 | 16.4 | 400 | 14.9% | 5.5 |
+| European Union | 3,478 | 16.7 | 4.9 | 299 | 8.6% | 5.2 |
+| *In none of the listed groups* | *3,538* | *15.3* | *12.2* | *1,963* | *55.5%* | *36.4* |
+| **All delegations** | **28,467** | **24.1** | **6.9** | **6,001** | **21.1%** | **8.7** |
 
-**Where fossil links are known.** The Arab Group has the highest rate, 41 fossil-linked business delegates per 1,000 delegates, and also one of the highest shares not known (24.0%). The Environmental Integrity Group follows with 34 per 1,000, nearly all of them from one delegation: the Republic of Korea lists 22 of the group's 23. The Coalition for Rainforest Nations and BASIC stand at 30, the G-77 and China at 27 and the Umbrella Group at 26.
+**Where fossil links are known.** The Arab Group has the highest rate, 42.1 fossil-linked business delegates per 1,000 delegates, and also one of the highest shares not known (23.9%). The Environmental Integrity Group follows closely at 41.8 per 1,000, nearly all of them from one delegation: the Republic of Korea lists 27 of the group's 28. The Coalition for Rainforest Nations and BASIC stand at 30, and the G-77 and China and the Umbrella Group at 27.
 
 **Where renewables are known.** Renewables-only organisations are most frequent in the Umbrella Group (16.4 per 1,000) and BASIC (10.4). The Mountain Group's rate of 16.6 rests on five delegates. Among the delegations in no listed group the rate of 12.2 comes mostly from the Russian Federation.
 
-**Where little is known.** In no group do the known fossil links outnumber the delegates not known. Across all delegations there are 9.1 delegates not known for each known link. The ratio is lowest in the Environmental Integrity Group (3.5), BASIC (4.3) and the Coalition for Rainforest Nations (4.8). It is highest in AILAC (39.0), among the least developed countries (27.9), in Group SUR (24.6), the Alliance of Small Island States (24.2) and ALBA (20.0), and among the delegations in no listed group (36.4). The Mountain Group has no known link, so no ratio. In these groups few fossil links were found, and the count is small beside what could not be examined. The European Union has the smallest share not known (8.9%).
+**Where little is known.** In no group do the known fossil links outnumber the delegates not known. Across all delegations there are 8.7 delegates not known for each known link. The ratio is lowest in the Environmental Integrity Group (2.7), BASIC (4.1) and the Coalition for Rainforest Nations (4.7). It is highest in AILAC (39.0), among the least developed countries (26.5), in Group SUR (24.3), the Alliance of Small Island States (23.8) and ALBA (20.0), and among the delegations in no listed group (36.4). The Mountain Group has no known link, so no ratio. In these groups few fossil links were found, and the count is small beside what could not be examined. The European Union has the smallest share not known (8.6%).
 
-The three parts of "not known" differ by group. Among the least developed countries, in the African Group and in the Arab Group the largest part is delegates with no usable organisation (624 of 1,229, 821 of 1,700 and 346 of 679). In BASIC, the Umbrella Group and the European Union it is business delegates whose energy link is open. The 55.6% among delegations in no listed group comes mostly from Türkiye's delegates without a usable organisation (1,816 of the 1,966).
+The three parts of "not known" differ by group. Among the least developed countries, in the African Group and in the Arab Group the largest part is delegates with no usable organisation (624 of 1,218, 821 of 1,686 and 346 of 675). In BASIC, the Umbrella Group and the European Union it is business delegates whose energy link is open. The 55.5% among delegations in no listed group comes mostly from Türkiye's delegates without a usable organisation (1,816 of the 1,963).
 
 Not known does not mean fossil-linked. Most business delegates whose energy link has been resolved have none, and a delegate without a usable organisation may work for a ministry.
 
@@ -619,11 +619,11 @@ Not known does not mean fossil-linked. Most business delegates whose energy link
 
 The group figures are carried by few delegations, and the same delegations carry several groups. Indonesia, China, Nigeria, Malaysia and Thailand are in both the G-77 and China and the Coalition for Rainforest Nations; China is also in BASIC, and Nigeria in the African Group. Oman, the United Arab Emirates, Kuwait and Libya are in the Arab Group and the G-77 and China. Türkiye and the Russian Federation are in no group.
 
-Among these delegations the share not known ranges widely: 1.4% in Libya and 2.0% in the United Kingdom, 11.1% in Indonesia, 30.4% in Malaysia, 41.0% in Azerbaijan and 63.5% in Türkiye. Two delegations with similar known counts can therefore be very differently understood.
+Among these delegations the share not known ranges widely: 1.4% in Libya and 2.0% in the United Kingdom, 11.1% in Indonesia, 29.7% in Malaysia, 38.5% in Azerbaijan and 63.4% in Türkiye. Two delegations with similar known counts can therefore be very differently understood.
 
 ## **5.12 Over time: fossil-linked participants at COP28 to COP31 (provisional, not yet reviewed)**
 
-This section looks back from COP31. It asks whether the fossil-linked presence found at COP31 was there before, on which badge, and whether it is growing. It uses the lists of COP28, COP29 and COP30 with no new web search: the COP31 labels are carried to the earlier lists by organisation name (exact name, word order, part of the name, acronym). The definitions were fixed before any count was made (decision log, 22 December 2026). Carried by name, the labels reproduce 754 of the 782 fossil-linked delegates the report counts on COP31 Party and overflow badges (96%).
+This section looks back from COP31. It asks whether the fossil-linked presence found at COP31 was there before, on which badge, and whether it is growing. It uses the lists of COP28, COP29 and COP30 with no new web search: the COP31 labels are carried to the earlier lists by organisation name (exact name, word order, part of the name, acronym). The definitions were fixed before any count was made (decision log, 22 December 2026). Carried by name, the labels reproduce 750 of the 782 fossil-linked delegates the report counts on COP31 Party and overflow badges (96%).
 
 **What this method can and cannot show.** Our labels can reach only organisations that came to COP31 and were looked up there. An organisation that attended COP28 and never returned stays grey. A rise towards COP31 in our colours is therefore expected from the method alone. For this reason every chart is set beside an independent measure that does not depend on COP31: the Banking on Climate Chaos 2026 expansion list of fossil companies (BoCC), matched by exact name. A change is read as a change only where both measures move the same way.
 
@@ -652,7 +652,7 @@ On the Party and overflow badges the BoCC measure is flat over the four years. T
 
 *Chart 15. Party and Party overflow badges. Left: fossil-linked delegates per 1,000 delegates of each negotiating group, one dot per COP. Right: the 20 delegations with the most fossil-linked delegates across the four COPs. Source: as chart 13.*
 
-By negotiating group, the Arab Group's rate on our labels rises in each year, from 14.6 to 42.5 per 1,000, while its BoCC rate stays between 2.1 and 5.0. Across all delegations the BoCC rate stays between 6.3 and 7.4 per 1,000 in all four years. BASIC's BoCC rate is higher at COP29 and COP31 than at COP28 and COP30 (8.1, 14.0, 8.1 and 18.2). Small groups such as the Mountain Group, ALBA and AILAC have too few fossil-linked delegates for a rate to be read. The host delegation changes the picture each year: COP29's host sent about 3,200 delegates and COP31's host about 2,900, against a few hundred in other years.
+By negotiating group, the Arab Group's rate on our labels rises in each year, from 14.6 to 42.5 per 1,000, while its BoCC rate stays between 2.1 and 5.0. Across all delegations the BoCC rate stays between 6.3 and 7.4 per 1,000 in all four years. BASIC's BoCC rate is higher at COP29 and COP31 than at COP28 and COP30 (8.1, 14.0, 8.1 and 18.2). Small groups such as the Mountain Group, ALBA and AILAC have too few fossil-linked delegates for a rate to be read. The host delegation changes the picture each year: COP29's host sent about 3,200 delegates and COP31's host about 2,900, against 161 to 1,302 in the years they did not host.
 
 **Not yet done.** About 1,230 organisations that appear with an unknown kind on the Party badges of two or more earlier COPs, and 38 organisations that fossil-linked delegates named at another COP, have been listed for a web search. Until that search is run, the earlier years remain undercounted and the trend in our labels cannot be read. Tables: `tables/over_time_by_badge.csv`, `over_time_flows.csv`, `over_time_by_group.csv`, `over_time_by_delegation.csv`, `over_time_check_cop31.csv`.
 
@@ -674,13 +674,13 @@ The two badges point to two different transparency questions. For Party badges, 
 
 Delegates paid by the nominating entity have the highest observed proportion of Tier 1 and Tier 2 links, while guests have the lowest. The difference is sharpest on Party badges and comes from few delegations (section 5.9). Where a state-owned energy company is part of the official delegation, this is what the list would show; the list itself does not say who the employer is.
 
-However, a third of guests still have an unresolved energy classification, and four in five under the strict reading, so this comparison is tentative.
+However, three in ten guests still have an unresolved energy classification, and four in five under the strict reading, so this comparison is tentative.
 
 ## **6.4 Negotiating groups: known interests and what is not known**
 
 Read by negotiating group, the findings fall into three descriptive profiles. They are a reading of the group table in section 5.11, not the result of a statistical clustering, and the groups overlap.
 
-  - **Known fossil interest.** The Arab Group has the most fossil-linked business delegates for its size (41 per 1,000 delegates), followed by the Environmental Integrity Group, the Coalition for Rainforest Nations, BASIC, the G-77 and China and the Umbrella Group (26 to 34). In these groups there are four to seven delegates not known for every known link.
+  - **Known fossil interest.** The Arab Group has the most fossil-linked business delegates for its size (42.1 per 1,000 delegates), closely followed by the Environmental Integrity Group (41.8), and then by the Coalition for Rainforest Nations, BASIC, the G-77 and China and the Umbrella Group (27 to 30). In these groups there are three to seven delegates not known for every known link.
   - **Known renewables interest.** Delegates from renewables-only organisations are fewer than fossil-linked delegates in every group but two, Group SUR and the Mountain Group. They are most frequent in the Umbrella Group (16 per 1,000) and BASIC (10); the Mountain Group's 17 per 1,000 rests on five delegates.
   - **Little known, much not known.** The least developed countries, the small island states, AILAC, ALBA and Group SUR list few fossil-linked delegates (4 to 8 per 1,000), and for each known link there are 20 to 39 delegates whose interests are not known. The low count in these groups is the least certain.
 
@@ -700,9 +700,9 @@ Investigating this would require additional evidence, including:
 
   - Group statements and submissions, compared with the composition of the delegations behind them.
   - Records of who spoke or objected during plenary and contact-group discussions on fossil fuel-related issues.
-  - Examination of whether the 166 Party-badge delegates with a Tier 1 or Tier 2 fossil fuel link held negotiating roles.
+  - Examination of whether the 171 Party-badge delegates with a Tier 1 or Tier 2 fossil fuel link held negotiating roles.
   - The member list of the Like-Minded Developing Countries and confirmed lists for the groups whose membership is taken from other sources (section 4.6).
-  - Research into the 6,080 delegates whose interests are not known, starting with the 1,367 business delegates whose energy link is open.
+  - Research into the 6,001 delegates whose interests are not known, starting with the 1,288 business delegates whose energy link is open.
 
 -----
 
@@ -714,13 +714,13 @@ Investigating this would require additional evidence, including:
 
 **Provisional classification rules.** The working definition of business and the fossil fuel tiers have not yet been approved by the lead researcher. The treatment of state-owned and mixed-ownership companies needs particular attention, as does the proposed Tier 3 category, which combines financiers and suppliers and is kept out of the principal totals.
 
-**Unresolved fossil exposure.** The energy classification is unresolved for 1,433 business delegates and screened but not documented for 2,178. The 667 Tier 1 and Tier 2 delegates are therefore a minimum, not a complete measure of fossil fuel exposure.
+**Unresolved fossil exposure.** The energy classification is unresolved for 1,354 business delegates and screened but not documented for 2,237. The 687 Tier 1 and Tier 2 delegates are therefore a minimum, not a complete measure of fossil fuel exposure.
 
-**No link by sector or look-up.** The 2,122 delegates in this group are counted as having no fossil link on a weaker basis than a full search: the organisation's sector, or one look-up. A bank, a consultancy or an industry association can have fossil fuel interests that this basis does not capture. The reading awaits the lead researcher's approval (section 4.4).
+**No link by sector or look-up.** The 2,181 delegates in this group are counted as having no fossil link on a weaker basis than a full search: the organisation's sector, or one look-up. A bank, a consultancy or an industry association can have fossil fuel interests that this basis does not capture. The reading awaits the lead researcher's approval (section 4.4).
 
-**Fossil link counted from the sector code.** Fifty-six of the 667 delegates are counted on the sector code alone, with no source page read. A sector code describes an organisation's main activity, not its revenue, so these cases do not meet the Tier 1 revenue test. The decision was taken after the results had been seen and awaits approval (section 4.4). Without these delegates the count is 611 (13.0%) in 64 delegations, which is why 611 is given as the documented result.
+**Fossil link counted from the sector code.** Fifty-six of the 687 delegates are counted on the sector code alone, with no source page read. A sector code describes an organisation's main activity, not its revenue, so these cases do not meet the Tier 1 revenue test. The decision was taken after the results had been seen and awaits approval (section 4.4). Without these delegates the count is 631 (13.4%) in 65 delegations, which is why 631 is given as the documented result.
 
-**Expansion-list matching.** Ninety-one of the 667 Tier 1 and Tier 2 classifications (56 Tier 1, 35 Tier 2) rely on matches to the Banking on Climate Chaos expansion-company list. The matching and tier mapping were conducted by the research team after the companies had been identified. These cases have not been independently validated; 46 are held at low confidence, 11 at medium and 34 at high. None of the 91 is among the 56 sector-code delegates; the counts without each group are in section 5.6.
+**Expansion-list matching.** Ninety-one of the 687 Tier 1 and Tier 2 classifications (56 Tier 1, 35 Tier 2) rely on matches to the Banking on Climate Chaos expansion-company list. The matching and tier mapping were conducted by the research team after the companies had been identified. These cases have not been independently validated; 46 are held at low confidence, 11 at medium and 34 at high. None of the 91 is among the 56 sector-code delegates; the counts without each group are in section 5.6.
 
 **Labels carried from the provisional list.** Organisation labels were built on the provisional list and carried to the final list by matching delegation and organisation name (section 4.1). Forty labels rest on a weaker match and have not been reviewed one by one. The download address and date of the final list are not on record.
 
@@ -732,7 +732,7 @@ Investigating this would require additional evidence, including:
 
 **Negotiating groups.** Group memberships overlap, so group figures cannot be added up and the same few large delegations carry the figures of several groups. Only four of the fifteen member lists are official UNFCCC lists; the others are the groups' own or research-defined (section 4.6). The Like-Minded Developing Countries are missing. Small groups rest on few delegates: the Mountain Group has 25 business delegates and ALBA 11. The lists have not been approved by the lead researcher.
 
-**Not known is not hidden fossil.** The 6,080 delegates counted as not known are those for whom the question could not be answered. Most business delegates whose energy link has been resolved have no fossil link, and delegates without a usable organisation are more often paid by the nominating government than business delegates are. The measure shows where further research would change the picture most, not how many fossil links are missing.
+**Not known is not hidden fossil.** The 6,001 delegates counted as not known are those for whom the question could not be answered. Most business delegates whose energy link has been resolved have no fossil link, and delegates without a usable organisation are more often paid by the nominating government than business delegates are. The measure shows where further research would change the picture most, not how many fossil links are missing.
 
 **Badge type.** The list records the badge, not the role. What each badge allows is taken from earlier research and interviews, and practice differs between delegations. Counts on Party badges are small in several negotiating groups, so shares there should be read with care.
 
@@ -744,9 +744,9 @@ Investigating this would require additional evidence, including:
 
 The COP31 final participant list identifies 4,717 business delegates across 136 national delegations. Their participation is highly uneven, concentrated primarily on Party overflow badges and within a small number of delegations.
 
-Under the current provisional definitions, 667 business delegates are counted with a Tier 1 or Tier 2 fossil fuel link, 611 of them documented by a source and 56 counted from the sector code; the total is provisional. These delegates are found in 65 delegations, with a particularly high concentration in Indonesia, China, Nigeria, Türkiye and Oman. They hold both kinds of badge: 166 are on Party badges and 501 on overflow badges. By negotiating group, known fossil links are most frequent in the Arab Group, and the 149 fossil-linked business delegates who state that they are paid by the nominating entity or an affiliate sit in few delegations.
+Under the current provisional definitions, 687 business delegates are counted with a Tier 1 or Tier 2 fossil fuel link, 631 of them documented by a source and 56 counted from the sector code; the total is provisional. These delegates are found in 66 delegations, with a particularly high concentration in Indonesia, China, Nigeria, Türkiye and Oman. They hold both kinds of badge: 171 are on Party badges and 516 on overflow badges. By negotiating group, known fossil links are most frequent in the Arab Group, and the 155 fossil-linked business delegates who state that they are paid by the nominating entity or an affiliate sit in few delegations.
 
-The analysis also identifies substantial gaps in organisational disclosure and energy classification. Only 1,106 business delegates (23%) have an energy label documented by a source; for the others the label is a screening result or unresolved. For 6,080 delegates, nine for every known fossil link, the list and the research so far do not show whether a commercial energy interest is present, and in every negotiating group they outnumber the known links.
+The analysis also identifies substantial gaps in organisational disclosure and energy classification. Only 1,126 business delegates (24%) have an energy label documented by a source; for the others the label is a screening result or unresolved. For 6,001 delegates, nearly nine for every known fossil link, the list and the research so far do not show whether a commercial energy interest is present, and in every negotiating group they outnumber the known links.
 
 Establishing whether this presence translates into influence will require additional evidence about negotiating roles, statements, interventions and decision-making processes.
 
