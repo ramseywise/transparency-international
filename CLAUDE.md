@@ -36,6 +36,23 @@ Code and data are kept apart. All code is in `src/ti/`: shared tools in `tools/`
 14. **Shared tools** (`src/`, skills, templates) change only with tests and a documented reason.
 15. **New studies start from the template** in `.claude/templates/`.
 
+## Implementing an issue
+
+"Implement #N" means `/workflow-build <N>` (owned by guacamayo, available in every repo). It checks
+the issue is ready, moves it to In Progress, builds, reviews, checks each of the issue's done
+items against the diff, stages the changes and moves the issue to In Review, without asking
+in between. It stops only for a blocker finding, an issue that does not say what to build, or
+something that cannot be undone.
+This is for issues about the tools (code in `src/`, skills, tests). Research decisions still stop for approval under rule 7.
+
+- **Status moves** set the label and the project board together, in one command. Never edit
+  a workflow label by hand:
+  `uv run --project ~/workspace/guacamayo telemetry --issue-status transparency-international#<N> <backlog|refinement|blocked|ready|in-progress|in-review>`
+- **The commit message ends with `Closes #N`** when every done item is met, or `Part of #N`
+  when something is left (the rest is commented on the issue, which stays open). `make ship`
+  copies that line into the pull request, and the `pr-issue-link` check fails a pull request
+  with neither. Never `gh issue close`: the merge closes the issue and the board moves it to Done.
+
 ## Stages
 
 | Skill | Use |

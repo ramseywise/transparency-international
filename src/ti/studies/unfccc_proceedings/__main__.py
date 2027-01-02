@@ -1,4 +1,4 @@
-"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|groups|group-statements``."""
+"""Command line: ``uv run python -I -m ti.studies.unfccc_proceedings collect|probe|extract|segment|diff|eyecheck|eyecheck-all|wording|survival|eu|enb|report|groups|group-statements``."""
 
 from __future__ import annotations
 
@@ -21,6 +21,12 @@ def main(argv: list[str] | None = None) -> int:
             "segment",
             "diff",
             "eyecheck",
+            "eyecheck-all",
+            "wording",
+            "survival",
+            "eu",
+            "enb",
+            "report",
             "groups",
             "group-statements",
         ],
@@ -78,6 +84,30 @@ def main(argv: list[str] | None = None) -> int:
         from . import diff
 
         out = diff.eye_check_run(study)
+    elif a.step == "eyecheck-all":
+        from . import diff
+
+        out = diff.eye_check_run(study, everything=True)
+    elif a.step == "wording":
+        from . import wording
+
+        out = wording.run(study)
+    elif a.step == "survival":
+        from . import survival
+
+        out = survival.run(study)
+    elif a.step == "eu":
+        from . import eu
+
+        out = eu.run(study)
+    elif a.step == "report":
+        from . import report
+
+        out = report.run(study)
+    elif a.step == "enb":
+        from . import enb
+
+        out = enb.run(study)
     else:
         from . import diff
 

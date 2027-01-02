@@ -340,9 +340,34 @@ def eye_check(changes: pd.DataFrame, pairs: int = EYE_PAIRS, seed: int = EYE_SEE
     return out
 
 
-def eye_check_run(study: Path) -> dict:
+def eye_check_all(
+    changes: pd.DataFrame, pairs: int = EYE_PAIRS, seed: int = EYE_SEED
+) -> pd.DataFrame:
+    """Every unit of the same version pairs as ``eye_check``, whatever its label, in the order of
+    the older version: the sheet the 90 per cent test is made on (proposal, Annex C.2). The last
+    column is for a pairing the code missed, which counts as a disagreement."""
+    drawn = eye_check(changes, pairs, seed)[["from_id", "to_id"]].drop_duplicates()
+    out = changes.merge(drawn.astype(changes[["from_id", "to_id"]].dtypes), on=["from_id", "to_id"])
+    out = out[list(eye_check(changes.iloc[0:0]).columns[:-2])].reset_index(drop=True)
+    for c in (*EYE_COLUMNS, "missed pairing (label of the unit it belongs with)"):
+        out[c] = ""
+    return out
+
+
+def eye_check_run(study: Path, everything: bool = False) -> dict:
     out_root = study / "data" / "processed" / "proceedings"
-    sheet = eye_check(pd.read_parquet(out_root / "changes.parquet"))
+    changes = pd.read_parquet(out_root / "changes.parquet")
+    if everything:
+        sheet = eye_check_all(changes)
+        copy = readercopy.write(sheet, out_root / "eye-check-all.xlsx")
+        return {
+            "file": str(out_root / "eye-check-all.xlsx"),
+            "version_pairs": int(sheet[["from_id", "to_id"]].drop_duplicates().shape[0]),
+            "units": len(sheet),
+            "by_change": {k: int(v) for k, v in sheet["change"].value_counts().items()},
+            "cells_cut": copy["cells_cut"],
+        }
+    sheet = eye_check(changes)
     copy = readercopy.write(sheet, out_root / "eye-check.xlsx")
     return {
         "file": str(out_root / "eye-check.xlsx"),
